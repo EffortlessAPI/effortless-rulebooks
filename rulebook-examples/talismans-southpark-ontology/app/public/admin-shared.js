@@ -23,8 +23,10 @@ window.RulebookAdmin = (function () {
       return n === current ? `<span class="here" aria-current="page">${inner}</span>` : `<a href="${href[n]}" data-step="${n}">${inner}</a>`;
     };
     const jump = (n, key) => `<a class="step-jump" href="${href[n]}" data-step-jump="${n}">${esc(S(key).replace('{step}', S(`step-${n}`)))}</a>`;
+    // Every page also links to the rulebook's versions (current 0: a page that is none of the three views).
+    const versions = location.pathname === '/versions.html' ? '' : `<a class="step-jump" href="/versions.html" data-kind="page">${esc(S('step-versions'))}</a>`;
     el.innerHTML = `<span class="steps-label">${esc(S('step-label'))}</span>${[1, 2, 3].map(item).join('')}` +
-      `<span class="step-jumps">${current > 1 ? jump(current - 1, 'step-back') : ''}${current < 3 ? jump(current + 1, 'step-next') : ''}</span>`;
+      `<span class="step-jumps">${current > 1 ? jump(current - 1, 'step-back') : ''}${current >= 1 && current < 3 ? jump(current + 1, 'step-next') : ''}${versions}</span>`;
   }
 
   // Each control says what kind it is (data-kind: page, newtab, download, upload); the

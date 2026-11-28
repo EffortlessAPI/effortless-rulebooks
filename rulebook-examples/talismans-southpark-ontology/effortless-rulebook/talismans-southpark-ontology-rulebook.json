@@ -19,7 +19,7 @@
       {"MetaKey": "model_namespace", "ValueType": "string", "StringValue": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#", "JsonValue": null, "Name": "model_namespace"},
       {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The model follows the explainer page's own script as read on 2026-11-26: its ten facts, five rules, property wiring, provenance wording and the one-current-grade-and-role policy. Her starting state is the seed: facts on, rules off.", "JsonValue": null, "Name": "reference_note"},
       {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.", "JsonValue": null, "Name": "image_credit"},
-      {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "3", "JsonValue": null, "Name": "rulebook-version"}
+      {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"}
     ]
   },
   "Graphs": {
@@ -1532,7 +1532,29 @@
       {"PageTextId": "step-next", "Text": "Next: {step}", "Name": "step-next"},
       {"PageTextId": "step-back", "Text": "Back: {step}", "Name": "step-back"},
       {"PageTextId": "editor-heading-sdlaf", "Text": "The rulebook editor, on the model's rulebook", "Name": "editor-heading-sdlaf"},
-      {"PageTextId": "form-switch-sdlaf", "Text": "The town as a model", "Name": "form-switch-sdlaf"}
+      {"PageTextId": "form-switch-sdlaf", "Text": "The town as a model", "Name": "form-switch-sdlaf"},
+      {"PageTextId": "step-versions", "Text": "Versions", "Name": "step-versions"},
+      {"PageTextId": "versions-title", "Text": "Versions of the rulebook", "Name": "versions-title"},
+      {"PageTextId": "versions-intro", "Text": "Every Save is a version, kept on this machine and named by a hash of what it says: two versions that say the same have the same hash. Version 1 is the rulebook as the repo has it. Switch to any version and every view of the town shows it.", "Name": "versions-intro"},
+      {"PageTextId": "versions-current", "Text": "The rulebook is on version {number} ({hash}).", "Name": "versions-current"},
+      {"PageTextId": "versions-unsaved", "Text": "{count} changes are not saved yet: save them as a new version, or discard them, before switching.", "Name": "versions-unsaved"},
+      {"PageTextId": "versions-name-label", "Text": "Name for the new version (optional):", "Name": "versions-name-label"},
+      {"PageTextId": "versions-save", "Text": "Save as a new version", "Name": "versions-save"},
+      {"PageTextId": "versions-discard", "Text": "Discard the changes", "Name": "versions-discard"},
+      {"PageTextId": "versions-saved", "Text": "Saved as version {number} ({hash}).", "Name": "versions-saved"},
+      {"PageTextId": "versions-col-number", "Text": "Version", "Name": "versions-col-number"},
+      {"PageTextId": "versions-col-name", "Text": "Name", "Name": "versions-col-name"},
+      {"PageTextId": "versions-col-hash", "Text": "Hash", "Name": "versions-col-hash"},
+      {"PageTextId": "versions-col-saved", "Text": "Saved", "Name": "versions-col-saved"},
+      {"PageTextId": "versions-original", "Text": "the original, as the repo has it", "Name": "versions-original"},
+      {"PageTextId": "versions-same-as", "Text": "says the same as v{number}", "Name": "versions-same-as"},
+      {"PageTextId": "versions-here", "Text": "current", "Name": "versions-here"},
+      {"PageTextId": "versions-switch", "Text": "Switch to it", "Name": "versions-switch"},
+      {"PageTextId": "versions-switched", "Text": "Switched to version {number}. Every view of the town shows it now.", "Name": "versions-switched"},
+      {"PageTextId": "versions-reset", "Text": "Reset to version 1", "Name": "versions-reset"},
+      {"PageTextId": "versions-reset-hint", "Text": "Goes back to version 1 and deletes every later version kept on this machine. Unsaved changes go too.", "Name": "versions-reset-hint"},
+      {"PageTextId": "versions-reset-confirm", "Text": "Go back to version 1 and delete every later version on this machine? Unsaved changes are lost too.", "Name": "versions-reset-confirm"},
+      {"PageTextId": "versions-reset-done", "Text": "Back to version 1: the town as the repo has it. Every later version on this machine is deleted.", "Name": "versions-reset-done"}
     ]
   },
   "Engines": {

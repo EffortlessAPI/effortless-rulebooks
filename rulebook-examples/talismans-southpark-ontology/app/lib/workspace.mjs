@@ -31,8 +31,12 @@ function coerce(field, value, table) {
 }
 
 export class Workspace {
-  constructor(hubPath) {
+  // nextVersion(current): the number a Save that changes the file takes (one more, by default).
+  // onSaved(hub): told of each Save that made the file a new version (the app keeps it as one).
+  constructor(hubPath, { nextVersion = (current) => current + 1, onSaved = () => {} } = {}) {
     this.hubPath = hubPath;
+    this.nextVersion = nextVersion;
+    this.onSaved = onSaved;
     this.version = 0;
     this.tableVersion = {};
     this.reload();
@@ -240,11 +244,14 @@ export class Workspace {
   // the file refuses (it changed on disk) is none. Returns how many rows the save changed.
   // edited: the file was just taken as someone saved it from outside, with the version number
   // left as it was; that edit is the next version too, though no row differs from the file now.
-  save({ edited = false } = {}) {
-    const changed = this.changes().total, stamp = changed > 0 || edited;
+  // number: the version the file is to be (switching to a version that already exists).
+  save({ edited = false, number } = {}) {
+    const changed = this.changes().total;
     const row = this.get('__meta__', VERSION_KEY);
     const was = this.rulebookVersion();
-    if (stamp) { row.StringValue = String(was + 1); this.touch('__meta__'); }
+    const to = number ?? (changed > 0 || edited ? this.nextVersion(was) : was);
+    const stamp = to !== was;
+    if (stamp) { row.StringValue = String(to); this.touch('__meta__'); }
     try {
       this.hub = writeHub(this.hub, this.data);
     } catch (e) {
@@ -253,6 +260,7 @@ export class Workspace {
     }
     this.tables = this.hub.tables;
     this.saved = storedRows(this.hub);
+    if (stamp || changed) this.onSaved(this.hub);
     return changed;
   }
 }

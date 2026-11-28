@@ -16,7 +16,8 @@ import { createExplainer } from './lib/explainer.mjs';
 import { syncCandidates } from './lib/candidates.mjs';
 import { createConcepts } from './lib/concepts.mjs';
 import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
-import { rulebookWithRows, readHub, storedRows, layOut } from './lib/hub.mjs';
+import { createVersions, fromGit, describe, NAME_KEY } from './lib/versions.mjs';
+import { rulebookWithRows, readHub, parseHub, storedRows, layOut } from './lib/hub.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT = path.resolve(HERE, '..');
@@ -52,7 +53,26 @@ if (SDLAF_FILE !== SDLAF_SOURCE && !fs.existsSync(SDLAF_FILE)) fs.copyFileSync(S
 const SDLAF_DATABASE_URL = process.env.SDLAF_DATABASE_URL || `postgresql://postgres@localhost:5432/erb_${SDLAF_SLUG.replace(/-/g, '_')}`;
 const SDLAF_EDITOR_UI_URL = `http://localhost:${process.env.SDLAF_EDITOR_UI_PORT || 43632}`;
 
-const ws = new Workspace(HUB);
+// The versions of the rulebook (lib/versions.mjs): version 1 is the file as the repo has it, every
+// later one a Save on this machine, kept in a folder git ignores (beside the hub's copy when
+// RULEBOOK_PATH points the app at one, so a test never adds to the project's versions).
+const VERSIONS_DIR = process.env.RULEBOOK_VERSIONS_DIR || (process.env.RULEBOOK_PATH ? path.join(path.dirname(HUB), '.rulebook-versions') : path.join(PROJECT, '.rulebook-versions'));
+// RULEBOOK_V1_PATH names another file as version 1 (the tests' copy of the committed rulebook).
+const versions = createVersions({ dir: VERSIONS_DIR, original: process.env.RULEBOOK_V1_PATH
+  ? () => fs.readFileSync(process.env.RULEBOOK_V1_PATH, 'utf8') : fromGit(path.join(PROJECT, 'effortless-rulebook', `${SLUG}-rulebook.json`)) });
+
+const ws = new Workspace(HUB, { nextVersion: (current) => versions.next(current), onSaved: (hub) => versions.keep(hub.text) });
+// The file as this app finds it is a version too: version 1 when it says what the repo says, a
+// version already kept when it says what that one says, else kept now (under its own number
+// when that is free, else the next).
+{
+  const here = describe(ws.hub.text, HUB);
+  const known = versions.list();
+  const same = known.find((v) => v.hash === here.hash);
+  if (same) { if (same.number !== here.number) ws.save({ number: same.number }); }
+  else if (here.number > 1 && !known.some((v) => v.number === here.number)) versions.keep(ws.hub.text);
+  else ws.save({ number: versions.next(here.number) });
+}
 const engines = createEngines({ ws, projectDir: PROJECT, repoRoot: REPO, databaseUrl: DATABASE_URL });
 const explainer = createExplainer({ ws });
 const concepts = createConcepts({ ws, repoRoot: REPO });
@@ -152,7 +172,15 @@ app.delete('/api/admin/tables/:table/rows/:key', adminWrite((req, table) => { ws
 
 // How things stand. The pages ask every few seconds, which is also when a file saved from outside is taken in.
 app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); return fileState(); }));
+// A Save makes the next version; req.body.name names it (a version saved with no name has none).
+function nameVersion(name) {
+  const text = String(name ?? '').trim();
+  const row = ws.get('__meta__', NAME_KEY);
+  if (text) row ? ws.patch('__meta__', NAME_KEY, { StringValue: text }) : ws.insert('__meta__', { MetaKey: NAME_KEY, ValueType: 'string', StringValue: text, JsonValue: null });
+  else if (row) ws.remove('__meta__', NAME_KEY);
+}
 app.post('/api/admin/save', route((req) => write(async () => {
+  if (ws.changes().total) nameVersion(req.body?.name);
   const rows = ws.save();
   const message = rows ? fill(explainer.text('admin-saved'), { rows, file: path.relative(PROJECT, HUB) }) : explainer.text('admin-nothing-to-save');
   // The saved rows have a concept form too: its file follows the save (see "the concept rulebook as a file").
@@ -162,7 +190,7 @@ app.post('/api/admin/save', route((req) => write(async () => {
   // outside) is said, not thrown: its rows stay unsaved and the next Save tries again.
   let modelRows = 0, modelMessage = '', modelError = null;
   try {
-    modelRows = town.level().save();
+    modelRows = town.level().save({ number: ws.rulebookVersion() });     // the model's file is the same version
     if (modelRows) modelMessage = fill(modelText('saved-model'), { rows: modelRows, file: modelFileName });
   } catch (e) { modelError = modelMessage = e.message; }
   return { rows, version: ws.rulebookVersion(), file: path.relative(PROJECT, HUB), message: [message, concept?.message, modelMessage].filter(Boolean).join(' '), concept,
@@ -591,7 +619,7 @@ async function townView(req) {
     steps: Object.fromEntries(ws.rows('PageTexts').filter((r) => r.PageTextId.startsWith('step')).map((r) => [r.PageTextId, r.Text])),
     tables, patterns: patterns(s).rows, conclusions: [...said.conclusions].sort(), contradictions: [...said.contradictions].sort(),
     engine: id, engines: await modelEngines.list(), ms,
-    unsaved: { ontology: ws.changes().total, model: s.changes().total }, version: ws.rulebookVersion(), modelVersion: s.rulebookVersion(), file: modelFileName,
+    unsaved: { ontology: ws.changes().total, model: s.changes().total }, version: ws.rulebookVersion(), modelVersion: s.rulebookVersion(), hash: describe(ws.hub.text, HUB).hash, file: modelFileName,
   };
 }
 app.get('/api/sdlaf', route(async (req) => { await takeFiles(engineOf(req)); return townView(req); }));
@@ -638,6 +666,37 @@ app.post('/api/admin/jobs/model-import', express.raw({ type: () => true, limit: 
     });
   });
 }));
+
+// ------------------------------------------------------------------ versions: switch to any, or back to only version 1
+// Switching to a version loads what it says into the rows and writes every file as that
+// version: the ontology rulebook, its concept form and the model. Its facts are laid over the
+// rulebook's current schema, as an Excel import's are (a table the version lacks keeps its rows).
+async function becomeVersion(n, engine) {
+  const other = parseHub(versions.read(n), `version ${n}`);
+  const theirs = storedRows(other);
+  ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, other.tables[name] ? theirs[name] : ws.rows(name)])));
+  syncCandidates(ws, (await explainer.nextNumbers(engine)).candidate);
+  ws.save({ number: n });
+  engines.forgetSchema();
+  town.forget();
+  town.level().save({ number: n });
+  await writeConceptFile(engine);
+}
+const versionsView = () => ({ current: ws.rulebookVersion(), hash: describe(ws.hub.text, HUB).hash, name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
+  unsaved: ws.changes().total, versions: versions.list() });
+app.get('/api/versions', route(async (req) => { await takeFiles(engineOf(req)); return versionsView(); }));
+app.post('/api/versions/:number/switch', route((req) => write(async () => {
+  const n = Number(req.params.number);
+  if (!versions.list().some((v) => v.number === n)) throw new Error(`There is no version ${req.params.number}`);
+  if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
+  await becomeVersion(n, engineOf(req));
+  return { ...versionsView(), message: fill(explainer.text('versions-switched'), { number: n }) };
+})));
+app.post('/api/versions/reset', route((req) => write(async () => {
+  versions.forgetAll();
+  await becomeVersion(1, engineOf(req));
+  return { ...versionsView(), message: explainer.text('versions-reset-done') };
+})));
 
 // ------------------------------------------------------------------ the rulebook editors (each its own container)
 // Each form of the rulebook has the generated rulebook editor, in a container of its own, on

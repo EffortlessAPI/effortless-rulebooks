@@ -350,3 +350,14 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .steps small { color: var(--quiet); font-size: 0.78rem; max-width: 34ch; }
 .steps .step-jumps { margin-left: auto; display: flex; gap: 8px; }
 .steps a.step-jump { border-color: var(--ink); font-weight: 600; }
+
+/* The rulebook's versions (/versions.html). */
+.versions-page h1 { font-family: var(--display); font-size: 1.5rem; margin: 6px 0; }
+.versions-current { font-weight: 600; }
+.versions-save { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.versions-save input[type="text"] { width: 22em; }
+.versions-list { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 0.92rem; }
+.versions-list th, .versions-list td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.versions-list tr.here td { background: var(--fx-soft); }
+.versions-list code { font-size: 0.85rem; }
+button.danger { border-color: #b3261e; color: #b3261e; }

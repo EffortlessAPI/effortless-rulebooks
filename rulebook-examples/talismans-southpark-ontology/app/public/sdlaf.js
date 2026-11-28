@@ -686,7 +686,8 @@
     const unsaved = V.unsaved.ontology + V.unsaved.model;
     $('save').textContent = unsaved ? T('save-dirty', { count: unsaved }) : T('save-clean');
     $('save').disabled = !unsaved;
-    $('version').textContent = T('version-label', { ontology: V.version, model: V.modelVersion });
+    $('version').textContent = T('version-label', { number: V.version, hash: V.hash.slice(0, 12) });
+    $('reset').textContent = T('reset-button');
     $('tabs').innerHTML = ['people', 'relationships', 'model'].map((k) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${esc(T(`tab-${k}`))}</button>`).join('');
     for (const k of ['people', 'relationships', 'model']) $(`tab-${k}`).hidden = k !== tab;
     renderWorld();
@@ -770,6 +771,11 @@
       const values = {};
       for (const el of b.closest('tr').querySelectorAll('[data-new-cell]')) values[el.dataset.newCell] = typedValue(el);
       return edit([{ op: 'insert', table: d.insert, values }]);
+    }
+    if (b.id === 'reset') {
+      if (!window.confirm(T('reset-confirm'))) return null;
+      try { const r = await api('POST', '/api/versions/reset'); await load(); say(r.message); } catch (err) { say(err.message, true); }
+      return null;
     }
     if (b.id === 'save') {
       try { const r = await api('POST', '/api/admin/save'); await load(); say(r.message); } catch (err) { say(err.message, true); }

@@ -44,7 +44,11 @@ function keyField(schema) {
 }
 
 export function readHub(path) {
-  const text = fs.readFileSync(path, 'utf8');
+  return parseHub(fs.readFileSync(path, 'utf8'), path);
+}
+
+// A rulebook's text, read as readHub reads its file (path only names it in what is returned).
+export function parseHub(text, path) {
   const doc = JSON.parse(text);
   const tables = {};
   for (const [name, table] of Object.entries(doc)) {

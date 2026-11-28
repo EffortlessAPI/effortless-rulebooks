@@ -19,7 +19,7 @@
       {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.", "JsonValue": null},
       {"MetaKey": "form", "ValueType": "string", "StringValue": "sdlaf-of-an-ontology", "JsonValue": null},
       {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The data is her page's ten built-in facts as the page starts. Her page starts with every rule switched off; here the one Reasoning row switches them all on, so every conclusion shows. The ontology form of the same world is ../effortless-rulebook/.", "JsonValue": null},
-      {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "2", "JsonValue": null}
+      {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null}
     ]
   },
   "Reasoning": {
@@ -419,7 +419,7 @@
       {"PageTextId": "save-clean", "Text": "Saved"},
       {"PageTextId": "save-dirty", "Text": "Save {count} changes"},
       {"PageTextId": "saved-model", "Text": "{rows} rows of the model were saved to {file}."},
-      {"PageTextId": "version-label", "Text": "Rulebook version {ontology} · model version {model}"},
+      {"PageTextId": "version-label", "Text": "Version {number} · {hash}"},
       {"PageTextId": "world-title", "Text": "The town"},
       {"PageTextId": "rules-title", "Text": "Her five rules"},
       {"PageTextId": "rules-hint", "Text": "Switch one on and see what it concludes."},
@@ -525,7 +525,9 @@
       {"PageTextId": "no-rows", "Text": "No rows yet."},
       {"PageTextId": "model-index", "Text": "Jump to a table:"},
       {"PageTextId": "credits-summary", "Text": "Picture credits"},
-      {"PageTextId": "credits-note", "Text": "The portraits are Fandom images. The model's Portraits table links to them. Nothing is copied."}
+      {"PageTextId": "credits-note", "Text": "The portraits are Fandom images. The model's Portraits table links to them. Nothing is copied."},
+      {"PageTextId": "reset-button", "Text": "Reset to version 1"},
+      {"PageTextId": "reset-confirm", "Text": "Go back to version 1, the town as the repo has it, and delete every later version on this machine? Unsaved changes are lost too."}
     ]
   }
 }
