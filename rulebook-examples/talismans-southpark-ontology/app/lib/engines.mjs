@@ -208,12 +208,13 @@ class PostgresEngine {
     this.pool = new pg.Pool({ connectionString: databaseUrl, max: 4, connectionTimeoutMillis: 8000 });   // a database that does not answer is reported, never waited on
     this.pool.on('error', () => {});   // a dropped idle connection is reported by the next query, not by crashing
     this.synced = {};                  // table -> the workspace version its base table holds
+    this.filled = {};                  // base table -> the id it had in the database when this engine filled it
     this.names = null;                 // table -> { base, view, baseCols: {field: col}, viewCols: {field: col} }
     this.queue = Promise.resolve();
     this.lastMs = null;
   }
 
-  forget() { this.synced = {}; this.names = null; }
+  forget() { this.synced = {}; this.filled = {}; this.names = null; }
 
   async status() {
     try {
@@ -251,8 +252,15 @@ class PostgresEngine {
 
   // Brings the base tables level with the live rows: every table that changed
   // since it was last written is replaced, in one transaction.
+  // `synced` is true only of the tables it was written into. A build's database step, and any
+  // reset, drops the project's tables and loads them again from the rulebook file; they come back
+  // under new ids, holding the file's rows. When a table this engine filled is no longer the one
+  // there, everything is mirrored again and the names are read again.
   sync() {
     this.queue = this.queue.catch(() => {}).then(async () => {
+      const there = await this.pool.query("SELECT relname, oid::text AS id FROM pg_class WHERE relkind = 'r' AND relnamespace = 'public'::regnamespace");
+      const ids = Object.fromEntries(there.rows.map((r) => [r.relname, r.id]));
+      if (Object.entries(this.filled).some(([base, id]) => ids[base] !== id)) this.forget();
       const names = await this.mapping();
       const stale = Object.keys(this.ws.tables).filter((t) => names[t] && this.synced[t] !== this.ws.tableVersion[t]);
       if (!stale.length) return;
@@ -269,6 +277,7 @@ class PostgresEngine {
         }
         await client.query('COMMIT');
         Object.assign(this.synced, versions);
+        for (const t of stale) this.filled[names[t].base] = ids[names[t].base];
       } catch (e) {
         await client.query('ROLLBACK');
         throw e;

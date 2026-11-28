@@ -64,6 +64,12 @@ engines. The README is the user-facing account; this file is how to work on it.
   (`Date.now() - started`) shows about 1 ms for a computation that took 100 or 1500. Found
   twice: Compare (2026-11-26) and both pages (2026-11-28, when "1 ms" on the model's page made
   it look as if those engines did not run). A test in `testing/app/app.test.mjs` holds each.
+- **While the app runs, its databases hold the app's rows, not the file's.** A build's database
+  step and any reset drop a project's tables and load them from the rulebook file. The Postgres
+  engine sees that a table it filled is no longer the one there (`filled` in `engines.mjs`) and
+  mirrors the live rows again; until 2026-11-28 it went on answering for the file's rows, without
+  a word. So anything that needs the file's rows in the database (`test_sdlaf.py`,
+  `compare-with-her-app.mjs`, a conformance grade) still needs the app stopped.
 - Do not add another way to run a substrate, compare values, or write the rulebook.
   TypeScript is computed by the SDK's own `evaluate()`, which is the same computation
   (`erbCompute` in `erb_runtime.ts`) the conformance runner `main.ts` performs; a fix to

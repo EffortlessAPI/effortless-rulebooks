@@ -10,10 +10,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { expectedCandidates, syncCandidates } from '../../app/lib/candidates.mjs';
-import { PROJECT, startApp } from '../her-app/lib.mjs';
+import { PROJECT, TEST_DATABASE_URL, ensureTestDatabase, startApp } from '../her-app/lib.mjs';
 
 const HUB = path.join(PROJECT, 'effortless-rulebook', 'talismans-southpark-ontology-rulebook.json');
 function copyOfHub() {
@@ -267,6 +267,31 @@ test('the time beside the engine is its computation time, not the time to read a
       }
     }
     assert.deepEqual(wrong, []);
+  } finally {
+    app.stop();
+  }
+});
+
+// A build's database step, and any reset, drops the project's database and loads it again from
+// the rulebook file (scripts/erb_project.py reset_db). The Postgres engine went on believing its
+// tables held the rows it had mirrored there, so the views answered for the file's rows. On
+// 2026-11-28 another session's build reloaded the model's database under the running app, whose
+// page then failed with "The engine computed no row Kyle|isParentOf|Shelly of Parenthoods" (a
+// fact stated in the app and not yet saved). A change to a row the file also has is answered
+// wrongly and says nothing, which is what this test does.
+test('the Postgres engine mirrors the live rows again after its database is loaded again from the file', async () => {
+  const app = await startApp({ engine: 'postgres', port: 43290, env: { RULEBOOK_PATH: copyOfHub() } });
+  try {
+    const { api } = app;
+    const cards = async () => (await api('GET', '/api/page')).conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text}`).sort();
+    assert.deepEqual(await cards(), [], 'the stored rows have every rule off');
+    await api('POST', '/api/rules/inverse/switch', { on: true });
+    const live = ['Randy is child of Marvin', 'Shelly is child of Randy', 'Stan is child of Randy'];
+    assert.deepEqual(await cards(), live, 'the rule switched on in the app, not saved');
+    const name = new URL(TEST_DATABASE_URL).pathname.slice(1);
+    execFileSync('psql', ['-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-qAtc', `DROP DATABASE ${name} WITH (FORCE)`]);
+    ensureTestDatabase();   // made again and loaded from the build, as reset_db does
+    assert.deepEqual(await cards(), live, 'the page still answers for the rows the app holds');
   } finally {
     app.stop();
   }
