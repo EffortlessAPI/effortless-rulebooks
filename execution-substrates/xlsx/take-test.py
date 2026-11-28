@@ -26,6 +26,7 @@ script_dir = Path(__file__).parent
 
 try:
     from openpyxl import load_workbook
+    from openpyxl.worksheet.formula import ArrayFormula
 except ImportError:
     print("Error: openpyxl is required. Install with: pip install openpyxl")
     sys.exit(1)
@@ -624,6 +625,10 @@ def fill_null_fields_from_xlsx(xlsx_path, answers_path):
                 return eval_cache[col_letter]
 
             value = cell_data.get(col_letter)
+            if isinstance(value, ArrayFormula):
+                # openpyxl reads {=...} as an object; its formula is .text. Copied as is, it stopped
+                # json.dump half way through the answers file (customer-crm).
+                value = value.text
             if isinstance(value, str) and value.startswith('='):
                 # Recursively evaluate formula
                 value = evaluate_excel_formula_recursive(value, cell_data, col_to_header, get_cell_value)
@@ -673,8 +678,10 @@ def fill_null_fields_from_xlsx(xlsx_path, answers_path):
 
     print(f"Filled {fields_filled} null fields across {records_updated} records")
 
+    # Whole or not at all: a value json cannot write must not leave half a file to be graded.
+    text = json.dumps(answers, indent=2)
     with open(answers_path, 'w', encoding='utf-8') as f:
-        json.dump(answers, f, indent=2)
+        f.write(text)
 
     print(f"Updated {answers_path}")
 
