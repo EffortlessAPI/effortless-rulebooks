@@ -183,9 +183,11 @@ store and no rule engine. Its README maps each fact and rule to its field.
   are not.
 - **The model computes for itself.** The same three engines run it, from its own generated
   code and database (`modelEngines`); the page reads computed values only from them. Its
-  Postgres engine mirrors the live rows into `erb_talismans_southpark_sdlaf`, so stop the app
-  before `python3 talismans-southpark-sdlaf/testing/test_sdlaf.py` (the test loads the
-  database again from the file), and give a second copy of the app `SDLAF_DATABASE_URL`.
+  Postgres engine mirrors the live rows into `erb_talismans_southpark_sdlaf`, so nothing else
+  may load that database while the app runs: `talismans-southpark-sdlaf/testing/test_sdlaf.py`
+  and the app tests use `erb_talismans_southpark_sdlaf_test`, and a second copy of the app is
+  given `SDLAF_DATABASE_URL`. (The model's own build does reload it; the engine then mirrors
+  the live rows again on its next read.)
 - **`node --test testing/app/two-rulebooks.test.mjs` is what "the two say the same" means**:
   hundreds of states from both sides, the same facts in effect, conclusions, contradictions
   and counts after every step. Run it after any change to either rulebook's formulas, to

@@ -7,9 +7,10 @@ South Park Elementary as a School), and no contradiction. Each rule is then swit
 kinds of change are made (a new current value, a fact stated from the other end, a fact that
 contradicts the disjoint rule), each inside a transaction that is rolled back.
 
-Run after `effortless build` in this folder, with the South Park app stopped: the app keeps
-this database (erb_talismans_southpark_sdlaf) level with its live rows, so the tests first load
-it again from the rulebook, the way the build does.
+Run after `effortless build` in this folder. The tests load a database of their own
+(erb_talismans_southpark_sdlaf_test) from the build, the way the build loads the project's.
+They never touch the project's own database, which a running South Park app keeps level with
+its live rows: the app can stay up.
 
     python3 testing/test_sdlaf.py        (or pytest)
 
@@ -32,7 +33,8 @@ sys.path.insert(0, str(REPO / "scripts"))
 import erb_project  # noqa: E402  the platform's one way to load a project's database
 import live_substrates as live  # noqa: E402  the platform's one way to run a substrate on rows and compare
 from shared import to_snake_case  # noqa: E402  the harness's own naming rule
-DB = os.environ.get("DATABASE_URL") or "postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf"
+TEST_DB = "erb_talismans_southpark_sdlaf_test"   # the same one ../testing/app/two-rulebooks.test.mjs loads
+DB = os.environ.get("DATABASE_URL") or f"postgresql://postgres@localhost:5432/{TEST_DB}"
 
 
 def sql(script: str) -> list[list[str]]:
@@ -45,7 +47,14 @@ def sql(script: str) -> list[list[str]]:
 
 
 def setUpModule():
-    """The database as the rulebook file states it: the build's own reset, run again."""
+    """The tests' own database, as the rulebook file states it: made new, then loaded by the build's own reset."""
+    if not os.environ.get("DATABASE_URL"):
+        for statement in (f"DROP DATABASE IF EXISTS {TEST_DB} WITH (FORCE)", f"CREATE DATABASE {TEST_DB}"):
+            made = subprocess.run(["psql", "-X", "-v", "ON_ERROR_STOP=1", "-Atqc", statement, "postgresql://postgres@localhost:5432/postgres"],
+                                  capture_output=True, text=True)
+            if made.returncode != 0:
+                raise AssertionError(f"could not make {TEST_DB}: {made.stderr.strip()}")
+    os.environ["DATABASE_URL"] = DB      # erb_project loads the database this names, in place
     lines = []
     if erb_project.reset_db(HERE.name, HERE, lines.append) is None:      # it raises when the reset itself fails
         raise AssertionError(f"{HERE.name} has no Postgres build to load: run `effortless build` in it\n" + "\n".join(lines[-6:]))
@@ -241,6 +250,12 @@ class EveryEngineAgrees(unittest.TestCase):
 
 
 class TheFile(unittest.TestCase):
+    def test_these_tests_never_load_the_projects_own_database(self):
+        # Found 2026-11-28: these tests loaded erb_talismans_southpark_sdlaf again from the file, while the
+        # South Park app was running and keeping that database level with its live rows. The app's model
+        # page then failed ("The engine computed no row ...") until it was restarted.
+        self.assertNotEqual(DB.rsplit("/", 1)[-1], erb_project.db_name(HERE.name))
+
     def test_is_in_the_layout(self):
         run = subprocess.run([sys.executable, str(REPO / "scripts" / "rulebook_layout.py"), "--check", str(RULEBOOK)],
                              capture_output=True, text=True)

@@ -102,7 +102,7 @@ as her facts, and a workbook that breaks `FactPatterns` is refused whole. The ex
 ## Tests
 
 ```bash
-python3 testing/test_sdlaf.py                              # this model alone, on its database (stop the app first)
+python3 testing/test_sdlaf.py                              # this model alone, on a test database of its own
 node --test ../testing/app/two-rulebooks.test.mjs          # this model against her ontology
 ```
 
