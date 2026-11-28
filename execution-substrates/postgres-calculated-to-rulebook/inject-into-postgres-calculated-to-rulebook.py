@@ -229,6 +229,13 @@ def main() -> None:
 
         table_snake = postgres_key(raw_data, table_name)
         if table_snake is None:
+            if WRITE_COMPUTED:
+                # Answer keys from a table Postgres did not compute are the old values passed off as
+                # fresh (simpsons-paradox: its 03b dropped vw_stratum_variables CASCADE after making
+                # vw_studies on top of it, and Studies kept its stale keys behind a warning).
+                die(f"table '{table_name}' has derived fields but no vw_{snake(table_name)} in Postgres: "
+                    f"a view the build made is gone (a DROP ... CASCADE in a *b-customize-*.sql?), "
+                    f"so its answer keys cannot be refreshed")
             warn(f"table '{table_name}' ({snake(table_name)}) not found in raw-data JSON")
             continue
 

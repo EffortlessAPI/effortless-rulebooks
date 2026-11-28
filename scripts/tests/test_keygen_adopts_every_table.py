@@ -51,6 +51,19 @@ class AdoptsEveryTable(unittest.TestCase):
             self.assertEqual(row["SeatsNeeded"], 3)
             self.assertIs(row["IsAdjustedForAncestryPCs"], True)
 
+    def test_a_table_postgres_lost_stops_the_keygen(self):
+        with tempfile.TemporaryDirectory() as d:
+            rb, raw = Path(d) / "rulebook.json", Path(d) / "raw.json"
+            rb.write_text(json.dumps(RULEBOOK, indent=2), encoding="utf-8")
+            raw.write_text(json.dumps({"other_table": [{"x": 1}]}), encoding="utf-8")
+            env = {k: v for k, v in os.environ.items() if not k.startswith("ERB_")}
+            env["ERB_WRITE_COMPUTED"] = "true"
+            out = subprocess.run([sys.executable, str(ADOPTER), str(rb), str(raw)], env=env,
+                                 capture_output=True, text=True)
+            self.assertNotEqual(out.returncode, 0, out.stdout + out.stderr)
+            self.assertIn("RSVPs", out.stdout + out.stderr)
+            self.assertEqual(json.loads(rb.read_text(encoding="utf-8")), RULEBOOK)
+
 
 if __name__ == "__main__":
     unittest.main()
