@@ -152,7 +152,9 @@ them there. See "Two forms of one rulebook" in the README.
 The app is three views, in this order, with the same steps bar on every page (`steps` in
 `admin-shared.js`; its words are `step-*` in `PageTexts`):
 
-1. **Her explainer** (`/`, original mode): her page alone. A first visit opens here.
+1. **Talisman's explainer** (`/`, original mode): her page alone. A first visit opens here. It is
+   always computed by the `Engines` row marked `IsDefault` (TypeScript: her page runs in the browser),
+   whatever engine was picked in the tools; `testing/app/explainer-page.test.mjs` holds it.
 2. **The ontology underneath** (`/` in tools mode, `/admin.html`, `/concepts.html`): the same
    page with its rulebook showing.
 3. **The town as a model** (`/sdlaf.html`): the same facts in the SDLAF rulebook.
@@ -294,3 +296,8 @@ store and no rule engine. Its README maps each fact and rule to its field.
   screenshot, its workbook, docs and OWL). It is history, not input to the build.
 - `conversation.txt` and `original-post.txt` are that session's transcript and the
   LinkedIn post that pointed at her article.
+
+
+## Effortless Loops
+
+This project is also worked on in Effortless Loops: @LOOPS.md

@@ -4,3 +4,10 @@ rulespeak/rulespeak.html
 orchestration-report.html
 # This machine's saved versions of the rulebook (app/lib/versions.mjs); version 1 is the committed file.
 .rulebook-versions/
+
+.ssotme/
+.effortless/
+effortless.env
+.loops/
+node_modules/
+loops.json

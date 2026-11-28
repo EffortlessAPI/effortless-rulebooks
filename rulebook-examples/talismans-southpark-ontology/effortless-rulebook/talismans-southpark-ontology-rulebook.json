@@ -1523,7 +1523,7 @@
       {"PageTextId": "jsonfile-raw", "Text": "Open the plain JSON", "Name": "jsonfile-raw"},
       {"PageTextId": "jsonfile-size", "Text": "{file}: {lines} lines, {kb} KB", "Name": "jsonfile-size"},
       {"PageTextId": "step-label", "Text": "Three views of one town:", "Name": "step-label"},
-      {"PageTextId": "step-1", "Text": "1 · Her explainer", "Name": "step-1"},
+      {"PageTextId": "step-1", "Text": "1 · Talisman's explainer", "Name": "step-1"},
       {"PageTextId": "step-1-hint", "Text": "Jessica Talisman's page, as she built it.", "Name": "step-1-hint"},
       {"PageTextId": "step-2", "Text": "2 · The ontology underneath", "Name": "step-2"},
       {"PageTextId": "step-2-hint", "Text": "The same page with its rulebook showing: three engines, its tables, an editor and the documentation.", "Name": "step-2-hint"},
@@ -1563,14 +1563,14 @@
       {"name": "EngineId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the engine; the page sends it with every request."},
       {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "The engine's name in the switcher."},
       {"name": "Substrate", "datatype": "string", "type": "raw", "nullable": false, "Description": "The conformance harness's name for this substrate."},
-      {"name": "IsDefault", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The engine a new visitor starts on."},
+      {"name": "IsDefault", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The engine Talisman's explainer (the first view) is computed by, as her page runs in TypeScript in the browser; also the one a new visitor starts on in the tools."},
       {"name": "Description", "datatype": "string", "type": "raw", "nullable": false, "Description": "What computes the page on this engine."},
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the switcher."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The engine's name.", "formula": "={{Label}}"}
     ],
     "data": [
-      {"EngineId": "postgres", "Label": "Postgres views", "Substrate": "effortless-postgres", "IsDefault": true, "Description": "Every value is a column of a generated view; the database computes it when the page reads it.", "SortOrder": 1, "Name": "Postgres views"},
-      {"EngineId": "typescript", "Label": "TypeScript", "Substrate": "effortless-typescript", "IsDefault": false, "Description": "The generated TypeScript computes every field from the same rows, with no database.", "SortOrder": 2, "Name": "TypeScript"},
+      {"EngineId": "postgres", "Label": "Postgres views", "Substrate": "effortless-postgres", "IsDefault": false, "Description": "Every value is a column of a generated view; the database computes it when the page reads it.", "SortOrder": 1, "Name": "Postgres views"},
+      {"EngineId": "typescript", "Label": "TypeScript", "Substrate": "effortless-typescript", "IsDefault": true, "Description": "The generated TypeScript computes every field from the same rows, with no database.", "SortOrder": 2, "Name": "TypeScript"},
       {"EngineId": "owl", "Label": "OWL and SHACL rules", "Substrate": "effortless-owl", "IsDefault": false, "Description": "The generated ontology and SHACL rules, run over the same rows by a SPARQL engine.", "SortOrder": 3, "Name": "OWL and SHACL rules"}
     ]
   },
