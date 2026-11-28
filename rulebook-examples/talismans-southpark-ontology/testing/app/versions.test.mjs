@@ -121,3 +121,24 @@ test('a rulebook the app finds unlike version 1 is kept as a version when the ap
     a.stop();
   }
 });
+
+// Found 2026-11-28 in the owner's app: Reset as the first thing done with versions (the town page's
+// button) kept the file the app had found as a version after deleting the others, so version 1 was
+// not the only one left.
+test('reset as the first thing done leaves only version 1', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-versions-reset-'));
+  const hub = path.join(dir, HUB_NAME), original = path.join(dir, 'version-1.json');
+  fs.writeFileSync(original, committed());
+  const doc = JSON.parse(committed());
+  doc.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue = '12';
+  doc.Rules.data.find((r) => r.RuleId === 'chain').IsEnabled = true;
+  fs.writeFileSync(hub, JSON.stringify(doc));
+  const a = await startApp({ port: 43299, engine: 'typescript', env: { RULEBOOK_PATH: hub, RULEBOOK_V1_PATH: original, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+  try {
+    const v = await a.api('POST', '/api/versions/reset');
+    assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]]);
+    assert.deepEqual(fs.readdirSync(path.join(dir, '.rulebook-versions')).filter((f) => f.endsWith('.json')), []);
+  } finally {
+    a.stop();
+  }
+});

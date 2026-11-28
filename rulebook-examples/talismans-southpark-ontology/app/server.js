@@ -702,6 +702,7 @@ app.post('/api/versions/:number/switch', route((req) => write(async () => {
   return { ...versionsView(), message: fill(explainer.text('versions-switched'), { number: n }) };
 })));
 app.post('/api/versions/reset', route((req) => write(async () => {
+  adopt();                                          // the file the app found is a version too, and goes with the rest
   versions.forgetAll();
   await becomeVersion(1, engineOf(req));
   return { ...versionsView(), message: explainer.text('versions-reset-done') };
