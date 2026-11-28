@@ -8837,6 +8837,12 @@
         "Domain": "domain-lazr-coulombs-law",
         "RanOn": "2026-11-27T19:16:58",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 300, \"fields_passed\": 300, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-guessing-game-20261128-134028",
+        "Domain": "domain-guessing-game",
+        "RanOn": "2026-11-28T13:40:28",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 88.88888888888889}, \"last_successful_run\": null}}"
       }
     ]
   },
@@ -13893,6 +13899,17 @@
         "FieldsPassed": 300,
         "FieldsFailed": 0,
         "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-guessing-game-20261128-134028:effortless-postgres",
+        "Run": "run-guessing-game-20261128-134028",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 88.88888888888889,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 0.0
       }
     ]
   },

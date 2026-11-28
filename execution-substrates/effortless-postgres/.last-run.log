@@ -4,16 +4,8 @@ effortless-postgres: Starting test...
 effortless-postgres: Connecting to database and querying views...
 PostgreSQL Substrate: Starting test...
 PostgreSQL Substrate: Connected to database
-PostgreSQL Substrate: Found 10 views
-  -> charge_interactions: 5 records
-  -> charges: 7 records
-  -> electric_field_points: 7 records
-  -> force_vectors: 5 records
-  -> invariant_checks: 8 records
-  -> loops: 4 records
-  -> particles: 6 records
-  -> physics_constants: 6 records
-  -> system_summary: 3 records
-  -> systems: 3 records
-PostgreSQL Substrate: Processed 10 views, 54 total records
+PostgreSQL Substrate: Found 2 views
+  -> 形状: 3 records
+  -> 边: 9 records
+PostgreSQL Substrate: Processed 2 views, 12 total records
 

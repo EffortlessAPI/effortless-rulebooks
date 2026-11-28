@@ -2,25 +2,25 @@
 
 ## Configuration
 
-- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/lazr-coulombs-law/effortless-rulebook/effortless-rulebook.json`
+- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/guessing-game/effortless-rulebook/guessing-game-rulebook.json`
 - **Substrates Tested:** 1
-- **Computed Columns Tested:** 45
+- **Computed Columns Tested:** 14
 
 ## Summary by Substrate
 
 | Substrate | Passed | Failed | Total | Score | Duration | Status |
 |-----------|--------|--------|-------|-------|----------|--------|
-| effortless-postgres | 300 | 0 | 300 | 100.0% | 5s | PASS |
+| effortless-postgres | 72 | 9 | 81 | 88.9% | 5s | FAIL |
 
 ## Overall Statistics
 
 | Metric | Value |
 |--------|-------|
 | Total Substrates | 1 |
-| Total Fields Tested | 300 |
-| Total Passed | 300 |
-| Total Failed | 0 |
-| Overall Score | 100.0% |
+| Total Fields Tested | 81 |
+| Total Passed | 72 |
+| Total Failed | 9 |
+| Overall Score | 88.9% |
 | Total Duration | 5s |
 
 ---
