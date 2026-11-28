@@ -1287,5 +1287,15 @@
         ]
       }
     ]
-  }
+  },
+  "closures": [
+    {
+      "table": "Parenthoods",
+      "field": "AncestryClosure",
+      "edgeTable": "Parenthoods",
+      "fromField": "Parent",
+      "toField": "Child",
+      "property": "https://example.org/south-park-ontology-in-sdlaf#ancestry"
+    }
+  ]
 }

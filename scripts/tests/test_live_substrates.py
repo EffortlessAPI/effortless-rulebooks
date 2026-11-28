@@ -98,5 +98,36 @@ class AProjectInsideAProject(unittest.TestCase):
         self.assertEqual(result["differing"], [], json.dumps(result["differing"][:5], indent=1))
 
 
+class AClosureOnLiveRows(unittest.TestCase):
+    """Found 2026-11-27 on the same project: its rulebook counts the transitive closure of parenthood
+    (Individuals.DescendantCount, AncestorCount). rulebook-to-owl counts a closure against edge triples
+    that are no field's own property, and manifest.json did not name them, so the individuals written
+    here from live rows carried none: every count over the closure read 0 while everything else agreed.
+    The manifest now names each closure's edges and they are written; one it does not name is refused."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rulebook = live.load_rulebook(NESTED)
+        cls.rows = stored_rows(cls.rulebook)
+        cls.answers = {s: live.evaluate(NESTED, s, cls.rows)["tables"] for s in ("effortless-typescript", "effortless-owl")}
+
+    def test_owl_counts_the_closure(self):
+        counts = {r["IndividualId"]: (int(r["DescendantCount"]), int(r["AncestorCount"])) for r in self.answers["effortless-owl"]["Individuals"]}
+        self.assertEqual(counts["Marvin"], (3, 0))
+        self.assertEqual(counts["Stan"], (0, 2))
+
+    def test_owl_agrees_with_typescript_on_every_cell(self):
+        result = live.compare(NESTED, self.answers)
+        self.assertGreater(result["cells"], 400)
+        self.assertEqual(result["differing"], [], json.dumps(result["differing"][:5], indent=1))
+
+    def test_a_closure_the_manifest_does_not_name_is_refused(self):
+        src = NESTED / "effortless-owl" / "src"
+        manifest = json.loads((src / "manifest.json").read_text())
+        manifest.pop("closures")
+        with self.assertRaisesRegex(live.LiveSubstrateError, "does not name the edges of the closure Parenthoods.AncestryClosure"):
+            live.individuals_from_rows(self.rulebook, self.rows, manifest)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -73,8 +73,8 @@
       "RelativePath": "/effortless-owl",
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1353",
-      "LastUrl": "https://effortless-rulebook-to-owl-v2026-11-27-1353-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.11.28.1525",
+      "LastUrl": "https://effortless-rulebook-to-owl-v2026-11-28-1525-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "OWL and SHACL rules: the world back as an ontology, computed by a reasoner."
     },
     {

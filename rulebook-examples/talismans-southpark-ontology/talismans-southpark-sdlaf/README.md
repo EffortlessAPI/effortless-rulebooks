@@ -109,7 +109,7 @@ node --test ../testing/app/two-rulebooks.test.mjs          # this model against 
 - `test_sdlaf.py`: her facts, each conclusion, each rule switch, and her changes (a later
   grade, a parenthood stated from the child's end, two paths to one grandparent, a parent
   who is also the spouse), each inside a transaction that is rolled back. Postgres,
-  TypeScript and Python compute every cell alike in three scenarios, compared by the
+  TypeScript, Python and OWL compute every cell alike in three scenarios, compared by the
   harness's own `compare_values` through `orchestration/live_substrates.py`.
 - `two-rulebooks.test.mjs`: her ontology and this model, each computed by its own generated
   TypeScript, walked through 140 of her clicks and 90 of a modeller's edits. After every
@@ -119,8 +119,6 @@ node --test ../testing/app/two-rulebooks.test.mjs          # this model against 
   and the model goes to Excel and back.
 - `../testing/app/town-page.test.mjs`: the page in a real browser. A rule ticked and a fact
   stated from a card show on her page.
-- OWL agrees on every cell when it runs on the rows its own build wrote. On rows handed to
-  it live, `live_substrates.py` writes no edges for a closure (the OWL build's
-  `manifest.json` does not say which property holds them), so `DescendantCount` and
-  `AncestorCount` read 0: an expected failure in `test_sdlaf.py` until `rulebook-to-owl`
-  names that property.
+- OWL agrees too, on its build's own rows and on rows handed to it live. The model's closure is
+  why `rulebook-to-owl` now names each closure's edges in `manifest.json` (2026-11-28): until
+  then the live path wrote none, and `DescendantCount` and `AncestorCount` read 0 there.

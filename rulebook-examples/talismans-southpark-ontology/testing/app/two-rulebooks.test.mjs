@@ -331,12 +331,9 @@ test('the model on Postgres: the app reads it, closure and all, and its engines 
     assert.ok(ids.includes('postgres') && ids.includes('typescript'), `compared ${ids.join(', ')}`);
     assert.ok(compared.cells > 400);
     assert.equal(compared.missingRowCount, 0);
-    // Postgres and TypeScript agree on every value. OWL, run on live rows, is not handed the closure's
-    // edges yet (see the README's Tests), so the two closure counts are the only values it may differ on.
-    for (const d of compared.differing) {
-      assert.ok(['DescendantCount', 'AncestorCount'].includes(d.field), `${d.table}.${d.field} of ${d.key} differs: ${JSON.stringify(d.values)}`);
-      assert.equal(String(d.values.postgres), String(d.values.typescript), `${d.table}.${d.field} of ${d.key}`);
-    }
+    // All three agree on every value, the closure's counts included.
+    assert.ok(ids.includes('owl'), `compared ${ids.join(', ')}; skipped ${JSON.stringify(compared.skipped)}`);
+    assert.deepEqual(compared.differing, []);
   } finally {
     app.stop();
   }

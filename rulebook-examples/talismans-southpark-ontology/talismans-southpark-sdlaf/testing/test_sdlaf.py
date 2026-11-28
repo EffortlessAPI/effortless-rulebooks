@@ -217,7 +217,7 @@ SCENARIOS = {  # name: (the change in Postgres, the same change to the stored ro
 
 
 class EveryEngineAgrees(unittest.TestCase):
-    """Postgres (the views), TypeScript (the SDK's evaluate) and Python compute every cell alike,
+    """Postgres (the views), TypeScript (the SDK's evaluate), Python and OWL compute every cell alike,
     compared by the harness's own compare_values, in each scenario."""
 
     def compare(self, substrates):
@@ -234,10 +234,8 @@ class EveryEngineAgrees(unittest.TestCase):
     def test_postgres_typescript_and_python(self):
         self.compare(("effortless-typescript", "effortless-python"))
 
-    # OWL computes every cell alike from the rows its own build wrote (individuals.ttl), but on rows
-    # handed to it live, live_substrates writes no edges for a closure (manifest.json does not say
-    # which property holds them), so DescendantCount and AncestorCount read 0.
-    @unittest.expectedFailure
+    # OWL too, closure and all: live_substrates writes the closure's edges, which manifest.json names
+    # (until rulebook-to-owl of 2026-11-28 it named none, and DescendantCount and AncestorCount read 0).
     def test_owl_on_live_rows(self):
         self.compare(("effortless-owl",))
 
