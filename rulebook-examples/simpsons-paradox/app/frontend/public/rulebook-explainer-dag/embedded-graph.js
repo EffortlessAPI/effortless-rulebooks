@@ -9291,7 +9291,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "name": "MechanismClass", "datatype": "string", "type": "raw", "nullable": false, "Description": "Mechanism taxonomy token." },
       { "name": "Description", "datatype": "string", "type": "raw", "nullable": true, "Description": "Narrative description of confounding mechanism." },
       { "name": "PolicyDefault", "datatype": "string", "type": "raw", "nullable": true, "Description": "Default analytic policy for this confounding archetype." },
-      { "name": "StudyCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "Studies with a StratumVariable mapped to this identity.", "formula": "=COUNT(StratumVariableIdentityMaps!{{MapId}}, ConfounderIdentity, {{ConfounderIdentityId}})" }
+      { "name": "StudyCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "Studies with a StratumVariable mapped to this identity.", "formula": "=COUNTIFS(StratumVariableIdentityMaps!{{ConfounderIdentity}}, {{ConfounderIdentityId}})" }
     ],
     "data": [
       { "ConfounderIdentityId": "id-age-composition", "DisplayName": "Age Composition", "MechanismClass": "demographic-composition", "Description": "Age or cohort stratification shifts treatment exposure and baseline outcome rates independently — classic demographic confounding (CFR by age, trial subgroups, school entry age).", "PolicyDefault": "stratify-by-age" },
@@ -19091,13 +19091,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "ConfounderIdentities",
         "field": "StudyCount",
         "kind": "rollup",
-        "rule": "A confounder identity's study count is the number of the confounder identity's studies.",
+        "rule": "A confounder identity's study count is the number of stratum variable identity maps related to the confounder identity.",
         "mechanical": false,
         "refs": [
           {
             "table": "StratumVariableIdentityMaps",
-            "field": "MapId",
-            "label": "map ID"
+            "field": "ConfounderIdentity",
+            "label": "confounder identity"
           },
           {
             "table": "ConfounderIdentities",
@@ -19909,4 +19909,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "CorpusBalance": "corpus balance"
     }
   }
-}, stamp: "c7732055c1891360" };
+}, stamp: "e0ee7592a936faa2" };

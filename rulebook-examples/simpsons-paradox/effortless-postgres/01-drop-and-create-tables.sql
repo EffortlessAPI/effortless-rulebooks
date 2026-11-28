@@ -899,7 +899,6 @@ CREATE INDEX IF NOT EXISTS idx_methodology_pioneering_researcher ON methodology 
 -- Conclusions
 CREATE INDEX IF NOT EXISTS idx_conclusions_validating_hypothesis ON conclusions (validating_hypothesis);
 CREATE INDEX IF NOT EXISTS idx_conclusions_witnessed_in_loop ON conclusions (witnessed_in_loop);
-CREATE INDEX IF NOT EXISTS idx_conclusions_target_loop ON conclusions (target_loop);
 CREATE INDEX IF NOT EXISTS idx_conclusions_tradition_id ON conclusions (tradition_id);
 CREATE INDEX IF NOT EXISTS idx_conclusions_researcher_id ON conclusions (researcher_id);
 CREATE INDEX IF NOT EXISTS idx_conclusions_challenges_researcher ON conclusions (challenges_researcher);
@@ -923,15 +922,8 @@ CREATE INDEX IF NOT EXISTS idx_researchers_illustrates_conclusion ON researchers
 -- CandidateStudyCatalog
 CREATE INDEX IF NOT EXISTS idx_candidate_study_catalog_linked_study_id ON candidate_study_catalog (linked_study_id);
 
--- DomainExpansionTargets
-CREATE INDEX IF NOT EXISTS idx_domain_expansion_targets_domain ON domain_expansion_targets (domain);
-
--- DiscoveryHypotheses
-CREATE INDEX IF NOT EXISTS idx_discovery_hypotheses_registered_in_loop ON discovery_hypotheses (registered_in_loop);
-
 -- DiscoveryFindings
 CREATE INDEX IF NOT EXISTS idx_discovery_findings_hypothesis_id ON discovery_findings (hypothesis_id);
-CREATE INDEX IF NOT EXISTS idx_discovery_findings_witnessed_in_loop ON discovery_findings (witnessed_in_loop);
 
 -- StratumVariableIdentityMaps
 CREATE INDEX IF NOT EXISTS idx_stratum_variable_identity_maps_stratum_variable ON stratum_variable_identity_maps (stratum_variable);
@@ -946,4 +938,4 @@ CREATE INDEX IF NOT EXISTS idx_identity_domain_cells_confounder_identity ON iden
 -- ConfounderDistortionTimeline
 CREATE INDEX IF NOT EXISTS idx_confounder_distortion_timeline_confounder_identity ON confounder_distortion_timeline (confounder_identity);
 
--- 37 FK index(es) declared.
+-- 33 FK index(es) declared.

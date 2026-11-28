@@ -78,9 +78,6 @@ ALTER TABLE conclusions ADD CONSTRAINT fk_conclusions_validating_hypothesis
 ALTER TABLE conclusions DROP CONSTRAINT IF EXISTS fk_conclusions_witnessed_in_loop;
 ALTER TABLE conclusions ADD CONSTRAINT fk_conclusions_witnessed_in_loop
   FOREIGN KEY (witnessed_in_loop) REFERENCES loops (loop_id);
-ALTER TABLE conclusions DROP CONSTRAINT IF EXISTS fk_conclusions_target_loop;
-ALTER TABLE conclusions ADD CONSTRAINT fk_conclusions_target_loop
-  FOREIGN KEY (target_loop) REFERENCES loops (loop_id);
 ALTER TABLE conclusions DROP CONSTRAINT IF EXISTS fk_conclusions_tradition_id;
 ALTER TABLE conclusions ADD CONSTRAINT fk_conclusions_tradition_id
   FOREIGN KEY (tradition_id) REFERENCES research_traditions (tradition_id);
@@ -128,23 +125,10 @@ ALTER TABLE candidate_study_catalog DROP CONSTRAINT IF EXISTS fk_candidate_study
 ALTER TABLE candidate_study_catalog ADD CONSTRAINT fk_candidate_study_catalog_linked_study_id
   FOREIGN KEY (linked_study_id) REFERENCES treatment_rankings (treatment_ranking_id);
 
--- DomainExpansionTargets
-ALTER TABLE domain_expansion_targets DROP CONSTRAINT IF EXISTS fk_domain_expansion_targets_domain;
-ALTER TABLE domain_expansion_targets ADD CONSTRAINT fk_domain_expansion_targets_domain
-  FOREIGN KEY (domain) REFERENCES corpus_domains (domain_id);
-
--- DiscoveryHypotheses
-ALTER TABLE discovery_hypotheses DROP CONSTRAINT IF EXISTS fk_discovery_hypotheses_registered_in_loop;
-ALTER TABLE discovery_hypotheses ADD CONSTRAINT fk_discovery_hypotheses_registered_in_loop
-  FOREIGN KEY (registered_in_loop) REFERENCES loops (loop_id);
-
 -- DiscoveryFindings
 ALTER TABLE discovery_findings DROP CONSTRAINT IF EXISTS fk_discovery_findings_hypothesis_id;
 ALTER TABLE discovery_findings ADD CONSTRAINT fk_discovery_findings_hypothesis_id
   FOREIGN KEY (hypothesis_id) REFERENCES discovery_hypotheses (hypothesis_id);
-ALTER TABLE discovery_findings DROP CONSTRAINT IF EXISTS fk_discovery_findings_witnessed_in_loop;
-ALTER TABLE discovery_findings ADD CONSTRAINT fk_discovery_findings_witnessed_in_loop
-  FOREIGN KEY (witnessed_in_loop) REFERENCES loops (loop_id);
 
 -- StratumVariableIdentityMaps
 ALTER TABLE stratum_variable_identity_maps DROP CONSTRAINT IF EXISTS fk_stratum_variable_identity_maps_stratum_variable;
@@ -169,4 +153,4 @@ ALTER TABLE confounder_distortion_timeline DROP CONSTRAINT IF EXISTS fk_confound
 ALTER TABLE confounder_distortion_timeline ADD CONSTRAINT fk_confounder_distortion_timeline_confounder_identity
   FOREIGN KEY (confounder_identity) REFERENCES confounder_identities (confounder_identity_id);
 
--- 37 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- 33 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

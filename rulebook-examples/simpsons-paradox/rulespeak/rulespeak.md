@@ -751,7 +751,7 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Mechanism Class | A defined attribute. | _Mechanism taxonomy token._ |
 | Description | A defined attribute. | _Narrative description of confounding mechanism._ |
 | Policy Default | A defined attribute. | _Default analytic policy for this confounding archetype._ |
-| Study Count | The number of the confounder identity's studies. | _Studies with a StratumVariable mapped to this identity._ |
+| Study Count | The number of stratum variable identity maps related to the confounder identity. | _Studies with a StratumVariable mapped to this identity._ |
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1285,7 +1285,7 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-383 Evidence** | The discovery finding's evidence is determined by the following priority:<br>1. “PASS: ”, followed by the observed metric, if the is confirmed is true;<br>2. “FAIL: ”, followed by the observed metric, if the is confirmed is false;<br>3. in all other cases, an empty string. |
 | **DR-384 Name** | A corpus domain's name is the same as its domain ID. |
 | **DR-385 Name** | A confounder identity's name is the same as its confounder identity ID. |
-| **DR-386 Study Count** | A confounder identity's study count is the number of the confounder identity's studies. |
+| **DR-386 Study Count** | A confounder identity's study count is the number of stratum variable identity maps related to the confounder identity. |
 | **DR-387 Name** | A stratum variable identity map's name is the same as its map ID. |
 | **DR-388 Name** | An identity cluster summary's name is the same as its identity cluster ID. |
 | **DR-389 Display Name** | An identity cluster summary's display name is the value of LOOKUP(ConfounderIdentity, ConfounderIdentities[ConfounderIdentityId], ConfounderIdentities[DisplayName]). |
@@ -1703,7 +1703,7 @@ the same logic the rulebook stores, written for a business reader._
 | **DiscoveryFindings.Evidence** | formula | `If(IsConfirmed = True(), Concat("PASS: ", ObservedMetric), If(IsConfirmed = False(), Concat("FAIL: ", ObservedMetric), ""))` |
 | **CorpusDomains.Name** | formula | `DomainId` |
 | **ConfounderIdentities.Name** | formula | `ConfounderIdentityId` |
-| **ConfounderIdentities.StudyCount** | rollup | `Count(StratumVariableIdentityMaps.MapId, ConfounderIdentity, ConfounderIdentityId)` |
+| **ConfounderIdentities.StudyCount** | rollup | `Count(StratumVariableIdentityMaps via ConfounderIdentity)` |
 | **StratumVariableIdentityMaps.Name** | formula | `MapId` |
 | **IdentityClusterSummaries.Name** | formula | `IdentityClusterId` |
 | **IdentityClusterSummaries.DisplayName** | lookup | `LOOKUP(ConfounderIdentity, ConfounderIdentities[ConfounderIdentityId], ConfounderIdentities[DisplayName])` |

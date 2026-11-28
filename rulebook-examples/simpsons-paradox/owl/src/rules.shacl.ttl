@@ -1116,7 +1116,30 @@ effortless-ntwf-shapes:ConfounderIdentities_Name a sh:NodeShape ;
             }
         """ ;
     ] .
-# Rule for StudyCount - parse error: Expected TokenType.LPAREN, got TokenType.COMMA at position 63
+effortless-ntwf-shapes:ConfounderIdentities_StudyCount a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:ConfounderIdentities ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ConfounderIdentities_StudyCount" ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            CONSTRUCT {
+                $this effortless-ntwf:studyCount ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ConfounderIdentities .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-ntwf:ConfounderIdentities .
+                    ?child a effortless-ntwf:StratumVariableIdentityMaps .
+                    ?child effortless-ntwf:confounderIdentity $this .
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
 
 # === Rules for CorpusBalance ===
 effortless-ntwf-shapes:CorpusBalance_Name a sh:NodeShape ;
@@ -9402,4 +9425,4 @@ effortless-ntwf-shapes:TreatmentsCardinality a sh:NodeShape ;
     sh:targetClass effortless-ntwf:Treatments ;
     sh:property [ sh:path effortless-ntwf:study ; sh:maxCount 1 ] .
 
-# Generated 403 SHACL rules
+# Generated 404 SHACL rules

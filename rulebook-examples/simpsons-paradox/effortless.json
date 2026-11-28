@@ -25,6 +25,7 @@
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/simpsons-paradox-rulebook.json -p memoize_repeated_calls=true -p database=erb_simpsons_paradox",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.11.26.1400",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-11-26-1400-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Generate Postgres schema + seed data from the rulebook"
     },
     {

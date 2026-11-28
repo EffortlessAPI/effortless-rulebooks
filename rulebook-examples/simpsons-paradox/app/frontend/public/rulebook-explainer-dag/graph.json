@@ -109976,7 +109976,7 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "Studies with a StratumVariable mapped to this identity.",
-        "formula": "=COUNT(StratumVariableIdentityMaps!{{MapId}}, ConfounderIdentity, {{ConfounderIdentityId}})"
+        "formula": "=COUNTIFS(StratumVariableIdentityMaps!{{ConfounderIdentity}}, {{ConfounderIdentityId}})"
       }
     ],
     "data": [

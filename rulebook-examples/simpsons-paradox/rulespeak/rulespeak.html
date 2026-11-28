@@ -25694,24 +25694,24 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <p class="view-body">A confounder identity's <a class="ref" href="#en-f-confounderidentities-studycount">study count</a> is the number of the confounder identity's studies.</p>
+        <p class="view-body">A confounder identity's <a class="ref" href="#en-f-confounderidentities-studycount">study count</a> is the number of <a class="ref" href="#en-t-stratumvariableidentitymaps">stratum variable identity maps</a> related to the confounder identity.</p>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">Count(map ID, confounder identity, confounder identity ID).</p>
+        <p class="view-body">Count of <a class="ref" href="#en-t-stratumvariableidentitymaps">stratum variable identity maps</a> whose <a class="ref" href="#en-f-stratumvariableidentitymaps-confounderidentity">confounder identity</a> is confounder identity ID.</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>COUNT(<span class="fx-chip">Map ID</span>, ConfounderIdentity, <span class="fx-chip">Confounder Identity ID</span>)</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>COUNTIFS(<a class="fx-chip" href="#en-f-stratumvariableidentitymaps-confounderidentity">Confounder Identity</a>, <span class="fx-chip">Confounder Identity ID</span>)</div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
       <summary>Inputs <span class="count">2</span> <span class="prov-hint">fields this rule reads</span></summary>
       <div class="prov-grid">
-        <span class="input input-static tone-raw">
-          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Map ID</span><span class="input-table">Stratum Variable Identity Map</span></span>
-          <span class="input-en muted">Unique slug.</span>
-        </span>
+        <a class="input tone-rel" href="#en-f-stratumvariableidentitymaps-confounderidentity">
+          <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Confounder Identity</span><span class="input-table">Stratum Variable Identity Map</span></span>
+          <span class="input-en muted">FK → ConfounderIdentities.</span>
+        </a>
         <span class="input input-static tone-raw">
           <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Confounder Identity ID</span><span class="input-table">Confounder Identity</span></span>
           <span class="input-en muted">Unique slug (e.g. id-age-composition).</span>
@@ -25721,7 +25721,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <details class="prov prov-leaves elem elem-inputs">
       <summary>Ground truth at the leaves <span class="count">2</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
-        <span class="ref-pill tone-raw">● Map ID <span class="ref-pill-tbl">Stratum Variable Identity Map</span></span>
+        <a class="ref-pill tone-rel" href="#en-f-stratumvariableidentitymaps-confounderidentity">⇢ Confounder Identity <span class="ref-pill-tbl">Stratum Variable Identity Map</span></a>
         <span class="ref-pill tone-raw">● Confounder Identity ID <span class="ref-pill-tbl">Confounder Identity</span></span>
       </div>
     </details>
@@ -25795,6 +25795,12 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <div class="gt">
       <p class="gt-body">A pointer to <a href="#en-t-confounderidentities">Confounder Identity</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
     </div>
+    <details class="prov prov-consumers elem elem-consumers" open>
+      <summary>Consumers <span class="count">1 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-agg" href="#en-f-confounderidentities-studycount">Σ Study Count <span class="ref-pill-tbl">Confounder Identity</span></a>
+      </div>
+    </details>
     </article>
   <article class="field tone-raw" id="en-f-stratumvariableidentitymaps-variablenamenormalized" data-entity="Stratum Variable Identity Map" data-field="Variable Name Normalized">
     <div class="field-head">

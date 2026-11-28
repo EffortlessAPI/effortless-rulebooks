@@ -953,8 +953,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 407,
-    "fromAbsence": 260,
+    "derivedFields": 408,
+    "fromAbsence": 261,
     "neverFromAbsence": 147,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "AllocationSweep",
@@ -1195,6 +1195,18 @@
           {
             "kind": "blank",
             "of": "ConfounderDistortionTimeline.StudyCount"
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "ConfounderIdentities",
+        "field": "StudyCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "StratumVariableIdentityMaps",
+            "declaredComplete": false
           }
         ],
         "inherits": []
