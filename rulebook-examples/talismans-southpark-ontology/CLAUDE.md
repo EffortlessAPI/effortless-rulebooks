@@ -296,3 +296,8 @@ store and no rule engine. Its README maps each fact and rule to its field.
   screenshot, its workbook, docs and OWL). It is history, not input to the build.
 - `conversation.txt` and `original-post.txt` are that session's transcript and the
   LinkedIn post that pointed at her article.
+
+
+## Effortless Loops
+
+This project is also worked on in Effortless Loops: @LOOPS.md
