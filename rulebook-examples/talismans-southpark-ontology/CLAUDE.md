@@ -244,10 +244,17 @@ store and no rule engine. Its README maps each fact and rule to its field.
   `"download"` or `"upload"`. The stylesheet draws the mark and `nameKinds` gives it its
   words (`kind-*` in `PageTexts`). Never make a link look like a button, or a button like a link.
   The original view shows no marks.
-- **The rulebook's version** is the `rulebook-version` row of `__meta__` (a whole number).
-  `Workspace.save()` is the one place that raises it, and only for a save that changes the
-  file; every page shows it top right (`showVersion`). `ws.version` is something else: the
-  in-memory change counter the engines' caches watch.
+- **The rulebook's versions** (`app/lib/versions.mjs`, `/versions.html`, 2026-11-28). Version 1 is the
+  rulebook as git's HEAD has it; every Save on this machine is the next version, kept whole in
+  `.rulebook-versions/v<n>.json` (git ignores it). A version is named by the SHA-256 of what it says
+  (`describe`: every table's fields and stored rows, without the `rulebook-version` and
+  `version-name` rows of `__meta__`), so two versions that say the same share a hash. Switching
+  lays a version's facts over the current schema and writes every file (the hub, the concept
+  file, the model) as that version; Reset deletes every kept version and goes back to version 1.
+  `Workspace.save()` is still the one place that stamps the number; it asks the store for it.
+  The committed rulebook files carry version 1: keep it so.
+- **Tests start from the committed rulebooks** (`committed`, `committedHub` and `startApp` in
+  `testing/her-app/lib.mjs`), never from the project's own files, which hold whatever was last saved.
 - **Save writes stored rows only** (`app/lib/hub.mjs`): never schema, never computed
   values, and never over a file that changed on disk since it was loaded.
 - **Loading the database**: the build's `init-db` step fails on most builds (cr-20-02,
