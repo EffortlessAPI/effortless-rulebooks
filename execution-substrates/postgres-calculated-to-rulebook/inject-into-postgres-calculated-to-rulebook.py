@@ -75,10 +75,12 @@ def log(msg: str) -> None:
     sys.stdout.write(f"[postgres-calculated-to-rulebook] {msg}\n")
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "orchestration"))
+from shared import to_snake_case  # noqa: E402  the one column-name rule (scripts/tests/test_snake_case_matches_postgres.py)
+
+
 def snake(name: str) -> str:
-    s1 = re.sub(r"(.)([A-Z][a-z]+)", r"\1_\2", name)
-    s2 = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", s1)
-    return s2.lower()
+    return to_snake_case(name)
 
 
 def norm(v: Any) -> Any:

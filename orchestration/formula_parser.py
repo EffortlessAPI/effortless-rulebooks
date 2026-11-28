@@ -408,8 +408,9 @@ def to_snake_case(name: str) -> str:
         Bio_HockettScore -> bio_hockett_score
         Name -> name
     """
-    # Use [^_] to avoid doubling underscores when input already has them
-    s1 = re.sub('([^_])([A-Z][a-z]+)', r'\1_\2', name)
+    # Split only after an ASCII letter or digit, as rulebook-to-postgres does (never after '_', so no
+    # doubled underscores, and never after a Chinese character: 形状Id is 形状id there, not 形状_id)
+    s1 = re.sub('([A-Za-z0-9])([A-Z][a-z]+)', r'\1_\2', name)
     return re.sub('([a-z0-9])([A-Z])', r'\1_\2', s1).lower()
 
 
