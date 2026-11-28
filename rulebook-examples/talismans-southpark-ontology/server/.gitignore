@@ -1,0 +1,4 @@
+node_modules
+# The rulebook's API: generated from the rulebook and installed here by npm run dev (from the rulebook editor) and by a
+# release. It is built, never written by hand; custom routes go in src/routes/.
+api/
