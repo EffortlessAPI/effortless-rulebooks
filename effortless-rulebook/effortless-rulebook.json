@@ -1606,5 +1606,320 @@
       { "RulebookToolId": "concept-editor", "Label": "Rulebook editor", "Adds": "The generated editor for tables, fields and formulas, opened on the concept rulebook, with its own database and API. Its Save writes the concept rulebook file, and this app takes it into the ontology as the next version.", "Href": "editor", "LinkText": "Open the concept rulebook editor", "SortOrder": 8, "Form": "concept", "Name": "Rulebook editor" },
       { "RulebookToolId": "concept-rulebook", "Label": "The rulebook", "Adds": "One JSON file holds the concept rulebook, one field or one row per line. The build writes it from the rulebook, and so does Save.", "Href": "/file.html?form=concept", "LinkText": "Open the file", "SortOrder": 9, "Form": "concept", "Name": "The rulebook" }
     ]
+  },
+  "ERBTables": {
+    "Description": "One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names.",
+    "schema": [
+      { "name": "ERBTableId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The rulebook table name, exactly as it appears as a top-level key. Stable identity for this row." },
+      { "name": "TableName", "datatype": "string", "type": "raw", "nullable": true, "Description": "The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field." },
+      { "name": "Description", "datatype": "string", "type": "raw", "nullable": true, "Description": "What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick." },
+      { "name": "IsMetaTable", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync." },
+      { "name": "IsTenantScoped", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role." },
+      { "name": "TenantParentTable", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBTables", "Description": "For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through." },
+      { "name": "TenantParentField", "datatype": "string", "type": "raw", "nullable": true, "Description": "The field on this table that points at TenantParentTable, when tenancy is inherited from a parent." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Display order in lists and reports." }
+    ],
+    "data": []
+  },
+  "ERBFields": {
+    "Description": "One row per field of every table in this rulebook, mirrored by the Sync step. Field-level permissions point at these rows.",
+    "schema": [
+      { "name": "ERBFieldId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key in the form Table.Field, for example Orders.CustomerEmail." },
+      { "name": "ERBTable", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBTables", "Description": "The table this field belongs to." },
+      { "name": "FieldName", "datatype": "string", "type": "raw", "nullable": true, "Description": "The field name as it appears in the rulebook schema." },
+      { "name": "FieldType", "datatype": "string", "type": "raw", "nullable": true, "Description": "How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table." },
+      { "name": "Datatype", "datatype": "string", "type": "raw", "nullable": true, "Description": "The rulebook datatype: string, integer, number, boolean, datetime." },
+      { "name": "IsPrimaryKey", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True for the field that identifies a row of its table." },
+      { "name": "Description", "datatype": "string", "type": "raw", "nullable": true, "Description": "What this field means. Copied from the rulebook on first sync and never overwritten afterwards." }
+    ],
+    "data": []
+  },
+  "ERBRoles": {
+    "Description": "A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.",
+    "schema": [
+      { "name": "ERBRoleId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key such as admin or customer. Becomes the database role name with dashes replaced by underscores." },
+      { "name": "Title", "datatype": "string", "type": "raw", "nullable": true, "Description": "Human-readable name shown in the editor." },
+      { "name": "Description", "datatype": "string", "type": "raw", "nullable": true, "Description": "What this role is for and who typically holds it." },
+      { "name": "DefaultCRUD", "datatype": "string", "type": "raw", "nullable": true, "Description": "Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override." },
+      { "name": "DefaultRowFilter", "datatype": "string", "type": "raw", "nullable": true, "Description": "Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter." },
+      { "name": "IsAdminEquivalent", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True for a role that bypasses every restriction and sees every table and row." },
+      { "name": "IsTenantExempt", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Display order." }
+    ],
+    "data": [
+      { "ERBRoleId": "admin", "Title": "Administrator", "Description": "Sees and changes everything. The project owner holds it.", "DefaultCRUD": "CRUD", "IsAdminEquivalent": true, "IsTenantExempt": true, "SortOrder": 1 },
+      { "ERBRoleId": "customer", "Title": "Customer", "Description": "The person the app is for.", "DefaultCRUD": "CRUD", "DefaultRowFilter": null, "IsAdminEquivalent": false, "IsTenantExempt": false, "SortOrder": 2 }
+    ]
+  },
+  "ERBUsers": {
+    "Description": "The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id.",
+    "schema": [
+      { "name": "ERBUserId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key for this user, for example the lower-cased email address." },
+      { "name": "EmailAddress", "datatype": "string", "type": "raw", "nullable": true, "Description": "The email address the user signs in with. Unique." },
+      { "name": "DisplayName", "datatype": "string", "type": "raw", "nullable": true, "Description": "Name shown in the application." },
+      { "name": "ERBRole", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBRoles", "Description": "The role this user holds." },
+      { "name": "ExternalUserId", "datatype": "string", "type": "raw", "nullable": true, "Description": "The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email." },
+      { "name": "IsActive", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "False disables the account without deleting its history." }
+    ],
+    "data": [
+      { "ERBUserId": "ej@effortlessapi.com", "EmailAddress": "ej@effortlessapi.com", "DisplayName": "Ej effortless", "ERBRole": "admin", "IsActive": true }
+    ]
+  },
+  "ERBRoleTablePermissions": {
+    "Description": "A per-table override of one role default CRUD and row filter. A table with no row here inherits the role defaults.",
+    "schema": [
+      { "name": "ERBRoleTablePermissionId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key in the form role.table, for example customer.Orders." },
+      { "name": "ERBRole", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBRoles", "Description": "The role this override belongs to." },
+      { "name": "ERBTable", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBTables", "Description": "The table being overridden." },
+      { "name": "CRUD", "datatype": "string", "type": "raw", "nullable": true, "Description": "Permissions for this table as a subset of C, R, U and D. Empty means no access." },
+      { "name": "RowFilter", "datatype": "string", "type": "raw", "nullable": true, "Description": "Row restriction for this table as a predicate; may use {{variable}} placeholders. Empty falls back to the role default filter." }
+    ],
+    "data": []
+  },
+  "ERBRoleFieldPermissions": {
+    "Description": "A per-field override for one role, used to hide or protect individual columns such as cost, margin or personal data that the table-level grant would otherwise expose.",
+    "schema": [
+      { "name": "ERBRoleFieldPermissionId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key in the form role.table.field, for example customer.Orders.Margin." },
+      { "name": "ERBRole", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBRoles", "Description": "The role this override belongs to." },
+      { "name": "ERBField", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBFields", "Description": "The field being overridden." },
+      { "name": "CRUD", "datatype": "string", "type": "raw", "nullable": true, "Description": "Permissions for this field as a subset of C, R, U and D. Omitting R removes the column from the role view; omitting U removes it from the role update grant." }
+    ],
+    "data": []
+  },
+  "ERBContextVariables": {
+    "Description": "The identity facts a row filter may refer to as {{name}}. Each becomes a generated helper function app.name() that reads the current transaction token or resolves from other helpers. Seeded with user_id, email and role.",
+    "schema": [
+      { "name": "ERBContextVariableId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The variable name used as {{name}} in filters and as app.name() in the database, for example email." },
+      { "name": "Datatype", "datatype": "string", "type": "raw", "nullable": true, "Description": "The value type: string, integer, number or boolean. Drives the cast applied in generated SQL." },
+      { "name": "Source", "datatype": "string", "type": "raw", "nullable": true, "Description": "jwt-claim to read a claim from the transaction token, or resolver to compute the value with ResolverSql." },
+      { "name": "ClaimPath", "datatype": "string", "type": "raw", "nullable": true, "Description": "For jwt-claim: the claim to read, for example email or app_metadata.tenant." },
+      { "name": "ResolverSql", "datatype": "string", "type": "raw", "nullable": true, "Description": "For resolver: a SQL expression returning one value; may call other helpers such as app.email()." },
+      { "name": "Description", "datatype": "string", "type": "raw", "nullable": true, "Description": "What this variable represents and where its value ultimately comes from." }
+    ],
+    "data": [
+      { "ERBContextVariableId": "user_id", "Datatype": "string", "Source": "jwt-claim", "ClaimPath": "sub", "Description": "The identity provider subject of the signed-in user." },
+      { "ERBContextVariableId": "email", "Datatype": "string", "Source": "jwt-claim", "ClaimPath": "email", "Description": "The email address of the signed-in user." },
+      { "ERBContextVariableId": "role", "Datatype": "string", "Source": "resolver", "ResolverSql": "select erb_role from public.vw_erb_users where lower(email_address) = lower(app.email()) limit 1", "Description": "The role of the signed-in user, looked up in ERBUsers by email." }
+    ]
+  },
+  "ERBPackages": {
+    "Description": "The commercial packages work is sold in. Every epic and feature routes to one package.",
+    "schema": [
+      { "name": "ERBPackageId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key such as core." },
+      { "name": "Title", "datatype": "string", "type": "raw", "nullable": true, "Description": "Package name shown in the report." },
+      { "name": "Description", "datatype": "string", "type": "raw", "nullable": true, "Description": "One or two sentences on what the package gives, shown under its title on the proposal." },
+      { "name": "PrimaryPhase", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBBuildPhases", "Description": "The build phase this package is mainly delivered in." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Display order." }
+    ],
+    "data": []
+  },
+  "ERBEpics": {
+    "Description": "The large themes user stories are grouped under. Each epic belongs to one package.",
+    "schema": [
+      { "name": "ERBEpicId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key such as accounts." },
+      { "name": "Title", "datatype": "string", "type": "raw", "nullable": true, "Description": "Epic name shown in the report." },
+      { "name": "Description", "datatype": "string", "type": "raw", "nullable": true, "Description": "One line on what the epic covers, shown under its title on the proposal." },
+      { "name": "PriceAdjustment", "datatype": "number", "type": "raw", "nullable": true, "Description": "The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none." },
+      { "name": "SinglePackage", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment." },
+      { "name": "ImageUrl", "datatype": "string", "type": "raw", "nullable": true, "Description": "A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page." },
+      { "name": "ERBPackage", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBPackages", "Description": "The package this epic is sold as part of." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Display order within the package." }
+    ],
+    "data": [
+      { "ERBEpicId": "getting-started", "Title": "Getting started", "Description": "The first set of value: what someone can do on day one.", "ERBPackage": null, "SortOrder": 1 }
+    ]
+  },
+  "ERBFeatures": {
+    "Description": "A concrete capability within an epic. Stories point at a feature, and the feature routes them to a package.",
+    "schema": [
+      { "name": "ERBFeatureId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key such as signin." },
+      { "name": "Title", "datatype": "string", "type": "raw", "nullable": true, "Description": "Feature name." },
+      { "name": "ERBEpic", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBEpics", "Description": "The epic this feature belongs to." },
+      { "name": "ERBPackage", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBPackages", "Description": "The package this feature is delivered in; blank inherits the epic package." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Display order within the epic." }
+    ],
+    "data": []
+  },
+  "ERBEffortClasses": {
+    "Description": "Complexity bands a story is placed in. The weight multiplies acceptance criteria into units of work, so it moves the price. The most demanding band must be named G3.",
+    "schema": [
+      { "name": "ERBEffortClassId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key such as G1, G2 or G3." },
+      { "name": "Title", "datatype": "string", "type": "raw", "nullable": true, "Description": "Band name such as Routine or Demanding." },
+      { "name": "ComplexityWeight", "datatype": "number", "type": "raw", "nullable": true, "Description": "Multiplier applied per acceptance criterion. Must be non-zero for any band a story uses." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Display order from easiest to hardest." }
+    ],
+    "data": [
+      { "ERBEffortClassId": "G1", "Title": "Routine", "ComplexityWeight": 1, "SortOrder": 1 },
+      { "ERBEffortClassId": "G2", "Title": "Involved", "ComplexityWeight": 1.6, "SortOrder": 2 },
+      { "ERBEffortClassId": "G3", "Title": "Demanding", "ComplexityWeight": 2.5, "SortOrder": 3 }
+    ]
+  },
+  "ERBDeliveryDisciplines": {
+    "Description": "How every quoted price divides across kinds of work. The client-visible shares must sum to 100.",
+    "schema": [
+      { "name": "ERBDeliveryDisciplineId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key such as build or assure." },
+      { "name": "Title", "datatype": "string", "type": "raw", "nullable": true, "Description": "Discipline name." },
+      { "name": "SharePercent", "datatype": "number", "type": "raw", "nullable": true, "Description": "Percentage of every price attributed to this discipline." },
+      { "name": "Description", "datatype": "string", "type": "raw", "nullable": true, "Description": "What this discipline covers." },
+      { "name": "ClientVisible", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "False hides the discipline from the client-facing report and from the sum-to-100 check." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Display order." }
+    ],
+    "data": [
+      { "ERBDeliveryDisciplineId": "build", "Title": "Build", "SharePercent": 70, "Description": "Modelling and generation.", "ClientVisible": true, "SortOrder": 1 },
+      { "ERBDeliveryDisciplineId": "assure", "Title": "Assurance", "SharePercent": 30, "Description": "Testing and acceptance.", "ClientVisible": true, "SortOrder": 2 }
+    ]
+  },
+  "ERBBuildPhases": {
+    "Description": "The phases work is scheduled and priced in. Exactly one phase is the current bid.",
+    "schema": [
+      { "name": "ERBBuildPhaseId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key such as phase-1." },
+      { "name": "PhaseNumber", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Ordinal of this phase in the plan." },
+      { "name": "Title", "datatype": "string", "type": "raw", "nullable": true, "Description": "Phase name shown in the report." },
+      { "name": "Description", "datatype": "string", "type": "raw", "nullable": true, "Description": "One or two sentences on what the phase delivers, shown under its title on the proposal." },
+      { "name": "PriceAdjustment", "datatype": "number", "type": "raw", "nullable": true, "Description": "The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices." },
+      { "name": "SinglePackage", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping." },
+      { "name": "ImageUrl", "datatype": "string", "type": "raw", "nullable": true, "Description": "A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page." },
+      { "name": "QuotedPrice", "datatype": "number", "type": "raw", "nullable": true, "Description": "The price quoted for this phase, in the currency of the proposal." },
+      { "name": "DurationMonths", "datatype": "number", "type": "raw", "nullable": true, "Description": "Planned duration in months." },
+      { "name": "PhaseKind", "datatype": "string", "type": "raw", "nullable": true, "Description": "fixed-price, time-and-materials or priced-option. Drives the commercial grouping." },
+      { "name": "IsCurrentBid", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True for the single phase this document is asking for." }
+    ],
+    "data": [
+      { "ERBBuildPhaseId": "phase-1", "PhaseNumber": 1, "Title": "The first release", "Description": "What the first release delivers, and roughly when.", "QuotedPrice": null, "DurationMonths": null, "PhaseKind": "fixed-price", "IsCurrentBid": true }
+    ]
+  },
+  "ERBUserStories": {
+    "Description": "The atom of scope: one selectable piece of work, placed in a phase, an epic, a feature and an effort class.",
+    "schema": [
+      { "name": "ERBUserStoryId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key such as acc-01." },
+      { "name": "ReqId", "datatype": "string", "type": "raw", "nullable": true, "Description": "The requirement identifier shown to the client, for example ACC-01." },
+      { "name": "StoryText", "datatype": "string", "type": "raw", "nullable": true, "Description": "The story in the form: as a role I can do something so that outcome." },
+      { "name": "ShortTitle", "datatype": "string", "type": "raw", "nullable": true, "Description": "What the person gets, in a few words, the line the proposal leads with (for example \"My wallet\"). Blank shows the story text." },
+      { "name": "Description", "datatype": "string", "type": "raw", "nullable": true, "Description": "What the story gives, as the proposal tells it: a sentence or a short paragraph in plain words (Markdown). The story text stays the formal statement." },
+      { "name": "ImageUrl", "datatype": "string", "type": "raw", "nullable": true, "Description": "A picture shown with the story on the proposal: a web address, or image:<id> for one uploaded on the proposal page." },
+      { "name": "ERBBuildPhase", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBBuildPhases", "Description": "The phase this story is delivered in." },
+      { "name": "ERBEpic", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBEpics", "Description": "The epic this story sits under. Read directly, not inferred through the feature." },
+      { "name": "ERBFeature", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBFeatures", "Description": "The feature this story implements." },
+      { "name": "ERBEffortClass", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBEffortClasses", "Description": "The complexity band, chosen by what the work is." },
+      { "name": "DependsOnStory", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBUserStories", "Description": "A story that must exist before this one. Drives the scope cascade; must be acyclic." },
+      { "name": "NeedsNewRulebookModelling", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True when delivering this story requires new core modelling in the rulebook." },
+      { "name": "SpikeCoveragePercent", "datatype": "number", "type": "raw", "nullable": true, "Description": "How much of this story was prototyped before the bid, as a percentage." },
+      { "name": "RulebookGapNote", "datatype": "string", "type": "raw", "nullable": true, "Description": "The note shown when the story needs new modelling." },
+      { "name": "Roadblock", "datatype": "string", "type": "raw", "nullable": true, "Description": "When set, the story is waiting on someone outside the build." },
+      { "name": "IsInScope", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it." },
+      { "name": "ERBRole", "datatype": "string", "type": "raw", "nullable": true, "Description": "The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off." },
+      { "name": "Price", "datatype": "number", "type": "raw", "nullable": true, "Description": "The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price." },
+      { "name": "Priority", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Order of importance, 1 first. The proposal menu lists stories in this order within an epic." },
+      { "name": "IsOffered", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "False keeps the story off the proposal menu. Blank counts as offered." },
+      { "name": "IsIncludedByDefault", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True ticks the story when a prospect first opens the proposal (its prerequisites come with it)." },
+      { "name": "IsRequired", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional." }
+    ],
+    "data": [
+      { "ERBUserStoryId": "US-001", "ReqId": "US-001", "ShortTitle": "Sign in and see my work", "StoryText": "As a Customer, I can sign in and see my own work, so that I know where things stand.", "ERBBuildPhase": "phase-1", "ERBEpic": "getting-started", "ERBFeature": null, "ERBEffortClass": "G1", "DependsOnStory": null, "ERBRole": "customer", "Price": 100, "Priority": 1, "IsOffered": true, "IsIncludedByDefault": true, "IsRequired": false, "IsInScope": false }
+    ]
+  },
+  "ERBAcceptanceCriteria": {
+    "Description": "What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger.",
+    "schema": [
+      { "name": "ERBAcceptanceCriterionId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key such as acc-01-a." },
+      { "name": "ERBUserStory", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBUserStories", "Description": "The story this criterion belongs to." },
+      { "name": "Criterion", "datatype": "string", "type": "raw", "nullable": true, "Description": "The testable statement." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "The order criteria are read in." },
+      { "name": "DependsOnCriterion", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBAcceptanceCriteria", "Description": "A criterion that must pass before this one is meaningful." },
+      { "name": "IsAccepted", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True once the client has accepted this criterion as met." },
+      { "name": "AcceptedAt", "datatype": "datetime", "type": "raw", "nullable": true, "Description": "When IsAccepted was last set true. Cleared when the acceptance is withdrawn." },
+      { "name": "AcceptedBy", "datatype": "string", "type": "raw", "nullable": true, "Description": "Who accepted it: an email address or a name. Blank when the editor does not know." }
+    ],
+    "data": [
+      { "ERBAcceptanceCriterionId": "US-001-AC1", "ERBUserStory": "US-001", "Criterion": "A signed-in person sees only their own records.", "SortOrder": 1, "DependsOnCriterion": null, "IsAccepted": false, "AcceptedAt": null, "AcceptedBy": null }
+    ]
+  },
+  "ERBProposalSections": {
+    "Description": "Your own prose for the proposal, keyed by section. A meta table that drives the document only.",
+    "schema": [
+      { "name": "ERBProposalSectionId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key for this block of prose." },
+      { "name": "SectionKey", "datatype": "string", "type": "raw", "nullable": true, "Description": "Which section this targets, for example what-this-is or cost-curve." },
+      { "name": "Title", "datatype": "string", "type": "raw", "nullable": true, "Description": "Heading override; blank keeps the shipped heading." },
+      { "name": "Body", "datatype": "string", "type": "raw", "nullable": true, "Description": "The prose. Supports **bold**, *italic* and {placeholder} facts." },
+      { "name": "Mode", "datatype": "string", "type": "raw", "nullable": true, "Description": "replace, append or prepend; default append." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Order within a section key." },
+      { "name": "ClientVisible", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "False hides this row from the client-facing document." }
+    ],
+    "data": []
+  },
+  "ERBStatusSnapshots": {
+    "Description": "The delivery status at one moment, appended whenever acceptance or scope changes, so progress over time is a list of rows (a burn-up), not git archaeology. Counts cover the in-scope stories only.",
+    "schema": [
+      { "name": "ERBStatusSnapshotId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key such as snap-20261012T153000Z." },
+      { "name": "TakenAt", "datatype": "datetime", "type": "raw", "nullable": true, "Description": "When this status was recorded." },
+      { "name": "ERBBuildPhase", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBBuildPhases", "Description": "The phase that was the current bid when the snapshot was taken." },
+      { "name": "StoriesInScope", "datatype": "integer", "type": "raw", "nullable": true, "Description": "How many stories were in scope." },
+      { "name": "CriteriaTotal", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Acceptance criteria across the in-scope stories." },
+      { "name": "CriteriaAccepted", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Of those, how many were accepted." },
+      { "name": "UnitsTotal", "datatype": "number", "type": "raw", "nullable": true, "Description": "Units of work in scope: criteria times their story effort weight." },
+      { "name": "UnitsAccepted", "datatype": "number", "type": "raw", "nullable": true, "Description": "Units of work accepted." },
+      { "name": "AcceptedPercent", "datatype": "number", "type": "raw", "nullable": true, "Description": "UnitsAccepted as a percentage of UnitsTotal, 0 to 100." },
+      { "name": "Note", "datatype": "string", "type": "raw", "nullable": true, "Description": "What changed, for example criterion acc-01-a accepted." }
+    ],
+    "data": []
+  },
+  "ERBStoryDependencies": {
+    "Description": "One row per prerequisite: the story cannot be delivered without the one it depends on. A story may need several. Together with ERBUserStories.DependsOnStory these edges must stay acyclic; picking a story brings every prerequisite, dropping one takes every dependent.",
+    "schema": [
+      { "name": "ERBStoryDependencyId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key such as acc-02-needs-acc-01." },
+      { "name": "ERBUserStory", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBUserStories", "Description": "The story that has the prerequisite." },
+      { "name": "DependsOnStory", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "ERBUserStories", "Description": "The story it needs first." },
+      { "name": "Note", "datatype": "string", "type": "raw", "nullable": true, "Description": "Why the dependency exists, when it is not obvious." }
+    ],
+    "data": []
+  },
+  "ERBProposalLines": {
+    "Description": "Proposal lines beyond the stories: a deliverable we build, a service, a licence, maintenance, or a third party cost passed through at cost. Every amount is a stored number. The build total of a pick is its stories plus its one-time build lines; a percent line is a percent of that build total, worked out at pick time.",
+    "schema": [
+      { "name": "ERBProposalLineId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key such as maintenance." },
+      { "name": "Title", "datatype": "string", "type": "raw", "nullable": true, "Description": "The line as the customer reads it." },
+      { "name": "Description", "datatype": "string", "type": "raw", "nullable": true, "Description": "What it covers." },
+      { "name": "Kind", "datatype": "string", "type": "raw", "nullable": true, "Description": "build (a deliverable we build: counts toward the build total), service (time-based work such as lab or field-trial support), license, maintenance, pass-through (a third party cost charged at cost: never discounted, shown apart from our price) or other." },
+      { "name": "Basis", "datatype": "string", "type": "raw", "nullable": true, "Description": "fixed (Amount), percent (Percent of the picked build total: stories plus one-time build lines) or hourly (Hours times HourlyRate)." },
+      { "name": "Amount", "datatype": "number", "type": "raw", "nullable": true, "Description": "The amount of a fixed line." },
+      { "name": "Percent", "datatype": "number", "type": "raw", "nullable": true, "Description": "The percent of a percent line, 0 to 100." },
+      { "name": "Hours", "datatype": "number", "type": "raw", "nullable": true, "Description": "The hours of an hourly line." },
+      { "name": "HourlyRate", "datatype": "number", "type": "raw", "nullable": true, "Description": "The rate of an hourly line." },
+      { "name": "Recurrence", "datatype": "string", "type": "raw", "nullable": true, "Description": "one-time, monthly or yearly." },
+      { "name": "YearlyAmount", "datatype": "number", "type": "raw", "nullable": true, "Description": "For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only." },
+      { "name": "IsOptional", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True lets the customer leave the line out." },
+      { "name": "IsIncludedByDefault", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "For an optional line: true ticks it when the proposal first opens." },
+      { "name": "IsEstimate", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it." },
+      { "name": "LineGroup", "datatype": "string", "type": "raw", "nullable": true, "Description": "The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Display order." }
+    ],
+    "data": []
+  },
+  "ERBDiscountTiers": {
+    "Description": "Volume discount tiers. When the discountable total of a pick (every one-time line and story that is not pass-through) reaches MinimumAmount, Percent comes off it; the highest tier reached applies. Recurring and pass-through amounts are never discounted.",
+    "schema": [
+      { "name": "ERBDiscountTierId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Stable key such as tier-250k." },
+      { "name": "Title", "datatype": "string", "type": "raw", "nullable": true, "Description": "The tier as the customer reads it." },
+      { "name": "MinimumAmount", "datatype": "number", "type": "raw", "nullable": true, "Description": "The discountable total at which the tier starts." },
+      { "name": "Percent", "datatype": "number", "type": "raw", "nullable": true, "Description": "The discount, 0 to 100." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Display order." }
+    ],
+    "data": []
+  },
+  "_meta": {
+    "erb": {
+      "modules": {
+        "schema": {
+          "enabled": true
+        },
+        "security": {
+          "identity": "jwt",
+          "enabled": true
+        },
+        "delivery": {
+          "enabled": true
+        }
+      }
+    }
   }
 }
