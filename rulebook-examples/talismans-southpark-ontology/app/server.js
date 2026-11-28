@@ -571,6 +571,7 @@ async function townView(req) {
   const engine = modelEngineOf(req);
   const started = Date.now();
   const raw = await engine.answers();
+  const ms = engine.tookMs(started);   // the engine's own time to compute these rows (see tookMs in engines.mjs)
   const tables = {};
   for (const t of Object.values(s.tables)) {
     if (t.name === '__meta__') continue;
@@ -589,7 +590,7 @@ async function townView(req) {
     texts: Object.fromEntries(s.rows('PageTexts').map((r) => [r.PageTextId, r.Text])),
     steps: Object.fromEntries(ws.rows('PageTexts').filter((r) => r.PageTextId.startsWith('step')).map((r) => [r.PageTextId, r.Text])),
     tables, patterns: patterns(s).rows, conclusions: [...said.conclusions].sort(), contradictions: [...said.contradictions].sort(),
-    engine: id, engines: await modelEngines.list(), ms: Date.now() - started,
+    engine: id, engines: await modelEngines.list(), ms,
     unsaved: { ontology: ws.changes().total, model: s.changes().total }, version: ws.rulebookVersion(), modelVersion: s.rulebookVersion(), file: modelFileName,
   };
 }

@@ -134,6 +134,11 @@ class TypeScriptSdkEngine {
   }
 
   async answers() { return this.evaluate(); }
+
+  // The time a page shows for a read that began at `started`. This engine computes every table
+  // at once and keeps the answer until a row changes, so the time is that computation's, however
+  // short the read was (a read of the kept answer takes about a millisecond).
+  tookMs() { return this.lastMs; }
 }
 
 // ---------------------------------------------------------------------------
@@ -181,6 +186,11 @@ class LiveSubstrateEngine {
   }
 
   async answers() { return this.evaluate(); }
+
+  // The time a page shows for a read that began at `started`. This engine computes every table
+  // at once and keeps the answer until a row changes, so the time is that computation's, however
+  // short the read was (a read of the kept answer takes about a millisecond).
+  tookMs() { return this.lastMs; }
 }
 
 // ---------------------------------------------------------------------------
@@ -300,6 +310,10 @@ class PostgresEngine {
     this.lastMs = Date.now() - started;
     return out;
   }
+
+  // The time a page shows for a read that began at `started`: the read's own, since Postgres
+  // keeps no answer and computes a view each time the view is read.
+  tookMs(started) { return Date.now() - started; }
 }
 
 // ---------------------------------------------------------------------------

@@ -84,7 +84,7 @@ export function createExplainer({ ws }) {
       record: recordSummary(facts),
       unsaved: ws.changes().total,
       version: ws.rulebookVersion(),
-      pageMs: Date.now() - started,
+      pageMs: engine.tookMs(started),   // the engine's own time to compute these rows, not the time of a read it answered from memory
     };
   }
 

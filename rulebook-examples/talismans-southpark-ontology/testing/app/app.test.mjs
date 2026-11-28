@@ -237,6 +237,41 @@ test('Compare the engines reports each engine\'s computation time, not a cache r
   }
 });
 
+// The time beside "Computed by", on her page and on the model's page, is the engine's own time
+// to compute the rows the page shows. TypeScript and OWL compute every table at once and keep
+// the answer until a row changes, so a read they answer from it takes about a millisecond. The
+// pages timed that read: on 2026-11-28 the model's page said "1 ms" for both, when the
+// computations had taken 6 and 165 ms, and the owner asked whether those engines ran at all.
+test('the time beside the engine is its computation time, not the time to read a kept answer', async () => {
+  const port = 43291;
+  const app = await startApp({ port, env: { RULEBOOK_PATH: copyOfHub(), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+  try {
+    const get = async (url) => {
+      const r = await fetch(`http://127.0.0.1:${port}${url}`);
+      const j = await r.json();
+      assert.equal(r.status, 200, `${url}: ${j.error}`);
+      return j;
+    };
+    // Postgres keeps no answer: it computes a view each time the view is read.
+    const keeping = (await get('/api/engines')).engines.filter((e) => e.ok && e.id !== 'postgres');
+    assert.ok(keeping.some((e) => e.id === 'typescript'), 'TypeScript is available');
+    const wrong = [];
+    for (const e of keeping) {
+      for (const read of ['first', 'second']) {
+        const hers = await get(`/api/page?backend=${e.id}`);
+        const took = (await get('/api/engines')).engines.find((x) => x.id === e.id).lastMs;
+        if (hers.pageMs !== took) wrong.push(`her page, ${e.label}, ${read} read: shown ${hers.pageMs} ms, the computation took ${took} ms`);
+        const town = await get(`/api/sdlaf?backend=${e.id}`);
+        const modelTook = town.engines.find((x) => x.id === e.id).lastMs;
+        if (town.ms !== modelTook) wrong.push(`the model's page, ${e.label}, ${read} read: shown ${town.ms} ms, the computation took ${modelTook} ms`);
+      }
+    }
+    assert.deepEqual(wrong, []);
+  } finally {
+    app.stop();
+  }
+});
+
 // Excel, both ways, through the catalog's own tools: the app's export with one cell edited
 // comes back as exactly that one change. The workbook holds about 31,000 formula cells, each
 // saved with its result; the import reads those and computes nothing, so it answers in

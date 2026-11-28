@@ -58,6 +58,12 @@ engines. The README is the user-facing account; this file is how to work on it.
 - What the app may do itself is presentation and plumbing: drawing, dragging, selection,
   sorting rows for display, interpreting a button's declared baseline and changes
   (`runScenario`), and giving a new name its rows.
+- **The time shown beside an engine is the engine's own time to compute the rows**:
+  `engine.tookMs(started)` on a page, `engine.lastMs` in Compare. TypeScript and OWL compute
+  every table at once and keep the answer until a row changes, so timing the read
+  (`Date.now() - started`) shows about 1 ms for a computation that took 100 or 1500. Found
+  twice: Compare (2026-11-26) and both pages (2026-11-28, when "1 ms" on the model's page made
+  it look as if those engines did not run). A test in `testing/app/app.test.mjs` holds each.
 - Do not add another way to run a substrate, compare values, or write the rulebook.
   TypeScript is computed by the SDK's own `evaluate()`, which is the same computation
   (`erbCompute` in `erb_runtime.ts`) the conformance runner `main.ts` performs; a fix to
