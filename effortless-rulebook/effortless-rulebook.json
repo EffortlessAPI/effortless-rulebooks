@@ -1648,7 +1648,8 @@
     ],
     "data": [
       { "ERBRoleId": "admin", "Title": "Administrator", "Description": "Sees and changes everything. The project owner holds it.", "DefaultCRUD": "CRUD", "IsAdminEquivalent": true, "IsTenantExempt": true, "SortOrder": 1 },
-      { "ERBRoleId": "customer", "Title": "Customer", "Description": "The person the app is for.", "DefaultCRUD": "CRUD", "DefaultRowFilter": null, "IsAdminEquivalent": false, "IsTenantExempt": false, "SortOrder": 2 }
+      { "ERBRoleId": "customer", "Title": "Reader", "Description": "A visitor who explores the ontology, adds facts and switches rules to see what follows.", "DefaultCRUD": "CRUD", "DefaultRowFilter": null, "IsAdminEquivalent": false, "IsTenantExempt": false, "SortOrder": 2 },
+      { "ERBRoleId": "ontology-editor", "Title": "Ontology editor", "Description": "The person who keeps the cast, facts and rules up to date.", "DefaultCRUD": "CRUD", "IsAdminEquivalent": false, "IsTenantExempt": false, "SortOrder": 3 }
     ]
   },
   "ERBUsers": {
@@ -1726,7 +1727,8 @@
       { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Display order within the package." }
     ],
     "data": [
-      { "ERBEpicId": "getting-started", "Title": "Getting started", "Description": "The first set of value: what someone can do on day one.", "ERBPackage": null, "SortOrder": 1 }
+      { "ERBEpicId": "getting-started", "Title": "The explainer page", "Description": "What a reader can do on day one: see the cast and their links, add a fact, flip a rule and be told why something follows.", "ERBPackage": null, "SortOrder": 1 },
+      { "ERBEpicId": "making-it-your-own", "Title": "Making it your own", "Description": "How an editor changes the people, places, facts and rules, keeps the changes and checks the answers agree.", "SortOrder": 2 }
     ]
   },
   "ERBFeatures": {
@@ -1785,7 +1787,7 @@
       { "name": "IsCurrentBid", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True for the single phase this document is asking for." }
     ],
     "data": [
-      { "ERBBuildPhaseId": "phase-1", "PhaseNumber": 1, "Title": "The first release", "Description": "What the first release delivers, and roughly when.", "QuotedPrice": null, "DurationMonths": null, "PhaseKind": "fixed-price", "IsCurrentBid": true }
+      { "ERBBuildPhaseId": "phase-1", "PhaseNumber": 1, "Title": "The first release", "Description": "A working explainer for your ontology: readers see the town as a graph, add facts, switch rules on and off and see why each conclusion holds, and your editors keep the facts up to date in grids and Excel. Everything computes from one rulebook, so the answers on the page are always the answers of the rules.", "QuotedPrice": null, "DurationMonths": null, "PhaseKind": "fixed-price", "IsCurrentBid": true }
     ]
   },
   "ERBUserStories": {
@@ -1815,7 +1817,18 @@
       { "name": "IsRequired", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional." }
     ],
     "data": [
-      { "ERBUserStoryId": "US-001", "ReqId": "US-001", "ShortTitle": "Sign in and see my work", "StoryText": "As a Customer, I can sign in and see my own work, so that I know where things stand.", "ERBBuildPhase": "phase-1", "ERBEpic": "getting-started", "ERBFeature": null, "ERBEffortClass": "G1", "DependsOnStory": null, "ERBRole": "customer", "Price": 100, "Priority": 1, "IsOffered": true, "IsIncludedByDefault": true, "IsRequired": false, "IsInScope": false }
+      { "ERBUserStoryId": "US-001", "ReqId": "US-001", "ShortTitle": "See the town as a graph", "StoryText": "As a Reader, I can see the people, places and classes as a graph with their links, so that I understand who is related to whom.", "ERBBuildPhase": "phase-1", "ERBEpic": "getting-started", "ERBFeature": null, "ERBEffortClass": "G2", "DependsOnStory": null, "ERBRole": "customer", "Price": 200, "Priority": 1, "IsOffered": true, "IsIncludedByDefault": true, "IsRequired": true, "IsInScope": false, "Description": "The first thing a reader sees: every person and place with a portrait, and the stated facts drawn as links between them." },
+      { "ERBUserStoryId": "US-002", "ReqId": "US-002", "ShortTitle": "Add a fact and watch it ripple", "StoryText": "As a Reader, I can state a new fact, so that I see what follows from it.", "Description": "A small form to say something new about the cast; the graph updates and anything newly concluded is marked as concluded.", "ERBBuildPhase": "phase-1", "ERBEpic": "getting-started", "ERBEffortClass": "G2", "DependsOnStory": "US-001", "ERBRole": "customer", "Price": 200, "Priority": 2, "IsOffered": true, "IsIncludedByDefault": true, "IsRequired": false, "IsInScope": false },
+      { "ERBUserStoryId": "US-003", "ReqId": "US-003", "ShortTitle": "Switch the rules on and off", "StoryText": "As a Reader, I can switch each rule on or off, so that I see what each rule contributes.", "Description": "One switch per rule. Turning one off removes what only it concluded; turning it on brings it back.", "ERBBuildPhase": "phase-1", "ERBEpic": "getting-started", "ERBEffortClass": "G2", "DependsOnStory": "US-001", "ERBRole": "customer", "Price": 200, "Priority": 3, "IsOffered": true, "IsIncludedByDefault": true, "IsRequired": true, "IsInScope": false },
+      { "ERBUserStoryId": "US-004", "ReqId": "US-004", "ShortTitle": "See why a conclusion holds", "StoryText": "As a Reader, I can open a conclusion and read which rule and which facts produced it, so that I trust it.", "Description": "Each concluded fact carries a short note: the rule that worked it out and the facts it started from.", "ERBBuildPhase": "phase-1", "ERBEpic": "getting-started", "ERBEffortClass": "G1", "DependsOnStory": "US-003", "ERBRole": "customer", "Price": 100, "Priority": 4, "IsOffered": true, "IsIncludedByDefault": true, "IsRequired": false, "IsInScope": false },
+      { "ERBUserStoryId": "US-005", "ReqId": "US-005", "ShortTitle": "Contradiction alert", "StoryText": "As a Reader, I can be warned when two facts cannot both be true, so that I notice mistakes in the facts.", "Description": "If the same two people are recorded as both parent and spouse, the page says so and names them.", "ERBBuildPhase": "phase-1", "ERBEpic": "getting-started", "ERBEffortClass": "G2", "DependsOnStory": "US-003", "ERBRole": "customer", "Price": 200, "Priority": 5, "IsOffered": true, "IsIncludedByDefault": true, "IsRequired": false, "IsInScope": false },
+      { "ERBUserStoryId": "US-006", "ReqId": "US-006", "ShortTitle": "One-click scenarios", "StoryText": "As a Reader, I can press a button that sets up a ready-made situation, so that I can see a case without building it by hand.", "Description": "Buttons that reset the facts, add the next fact on the list, or set the rules to a known case.", "ERBBuildPhase": "phase-1", "ERBEpic": "getting-started", "ERBEffortClass": "G1", "DependsOnStory": "US-002", "ERBRole": "customer", "Price": 100, "Priority": 6, "IsOffered": true, "IsIncludedByDefault": false, "IsRequired": false, "IsInScope": false },
+      { "ERBUserStoryId": "US-007", "ReqId": "US-007", "ShortTitle": "Hover for the rule behind a value", "StoryText": "As a Reader, I can hover a number or label to see the rule behind it, so that I see where every value comes from.", "Description": "Counts and conclusions can be hovered to show their rule in plain words and the values it was worked out from.", "ERBBuildPhase": "phase-1", "ERBEpic": "getting-started", "ERBEffortClass": "G1", "DependsOnStory": "US-001", "ERBRole": "customer", "Price": 100, "Priority": 7, "IsOffered": true, "IsIncludedByDefault": false, "IsRequired": false, "IsInScope": false },
+      { "ERBUserStoryId": "US-008", "ReqId": "US-008", "ShortTitle": "Edit the facts in a grid", "StoryText": "As an Ontology editor, I can change the cast, properties, facts and wording in editable grids, so that I keep the town up to date.", "Description": "Every kind of record has its own grid you can add to and edit; the page shows a change at once.", "ERBBuildPhase": "phase-1", "ERBEpic": "making-it-your-own", "ERBEffortClass": "G1", "DependsOnStory": "US-001", "ERBRole": "ontology-editor", "Price": 100, "Priority": 1, "IsOffered": true, "IsIncludedByDefault": true, "IsRequired": false, "IsInScope": false },
+      { "ERBUserStoryId": "US-009", "ReqId": "US-009", "ShortTitle": "Save my changes", "StoryText": "As an Ontology editor, I can save my edits, so that they are still there next time.", "Description": "One Save button writes the facts back to the rulebook file; nothing is overwritten if the file changed meanwhile.", "ERBBuildPhase": "phase-1", "ERBEpic": "making-it-your-own", "ERBEffortClass": "G1", "DependsOnStory": "US-008", "ERBRole": "ontology-editor", "Price": 100, "Priority": 2, "IsOffered": true, "IsIncludedByDefault": true, "IsRequired": false, "IsInScope": false },
+      { "ERBUserStoryId": "US-010", "ReqId": "US-010", "ShortTitle": "Excel in and out", "StoryText": "As an Ontology editor, I can export everything to Excel and import it back, so that I can work in a spreadsheet.", "Description": "A workbook with every rule as a live formula; edit a cell, import it, and the page reflects it.", "ERBBuildPhase": "phase-1", "ERBEpic": "making-it-your-own", "ERBEffortClass": "G2", "DependsOnStory": "US-008", "ERBRole": "ontology-editor", "Price": 200, "Priority": 3, "IsOffered": true, "IsIncludedByDefault": false, "IsRequired": false, "IsInScope": false },
+      { "ERBUserStoryId": "US-011", "ReqId": "US-011", "ShortTitle": "Add a new person, place or class", "StoryText": "As an Ontology editor, I can add a new person, place, class or relationship, so that the town can grow.", "Description": "Add to the cast in a table-style view; the graph, rules and candidate facts are made for it.", "ERBBuildPhase": "phase-1", "ERBEpic": "making-it-your-own", "ERBEffortClass": "G2", "DependsOnStory": "US-008", "ERBRole": "ontology-editor", "Price": 200, "Priority": 4, "IsOffered": true, "IsIncludedByDefault": false, "IsRequired": false, "IsInScope": false },
+      { "ERBUserStoryId": "US-012", "ReqId": "US-012", "ShortTitle": "Same answers on three engines", "StoryText": "As an Ontology editor, I can compute the page with three different engines and compare them, so that I know the rules mean the same everywhere.", "Description": "Switch between database views, generated code and generated OWL rules, and see every answer compared value by value.", "ERBBuildPhase": "phase-1", "ERBEpic": "making-it-your-own", "ERBEffortClass": "G3", "DependsOnStory": "US-003", "ERBRole": "ontology-editor", "Price": 400, "Priority": 5, "IsOffered": true, "IsIncludedByDefault": false, "IsRequired": false, "IsInScope": false }
     ]
   },
   "ERBAcceptanceCriteria": {
@@ -1831,7 +1844,38 @@
       { "name": "AcceptedBy", "datatype": "string", "type": "raw", "nullable": true, "Description": "Who accepted it: an email address or a name. Blank when the editor does not know." }
     ],
     "data": [
-      { "ERBAcceptanceCriterionId": "US-001-AC1", "ERBUserStory": "US-001", "Criterion": "A signed-in person sees only their own records.", "SortOrder": 1, "DependsOnCriterion": null, "IsAccepted": false, "AcceptedAt": null, "AcceptedBy": null }
+      { "ERBAcceptanceCriterionId": "US-001-AC1", "ERBUserStory": "US-001", "Criterion": "Every person and place in the cast appears as a node with a portrait or a label.", "SortOrder": 1, "DependsOnCriterion": null, "IsAccepted": false, "AcceptedAt": null, "AcceptedBy": null },
+      { "ERBAcceptanceCriterionId": "US-001-AC2", "ERBUserStory": "US-001", "Criterion": "Each stated fact is drawn as a labelled link between its two nodes.", "SortOrder": 2, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-001-AC3", "ERBUserStory": "US-001", "Criterion": "The graph fits and is readable on a phone screen 360px wide.", "SortOrder": 3, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-002-AC1", "ERBUserStory": "US-002", "Criterion": "A reader can choose a subject, a property and an object and state the fact.", "SortOrder": 1, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-002-AC2", "ERBUserStory": "US-002", "Criterion": "The new fact appears in the graph without reloading the page.", "SortOrder": 2, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-002-AC3", "ERBUserStory": "US-002", "Criterion": "Anything newly concluded from it is marked as concluded, not stated.", "SortOrder": 3, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-003-AC1", "ERBUserStory": "US-003", "Criterion": "Each rule has its own switch with its explanation beside it.", "SortOrder": 1, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-003-AC2", "ERBUserStory": "US-003", "Criterion": "Turning a rule off removes the conclusions that only that rule produced.", "SortOrder": 2, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-003-AC3", "ERBUserStory": "US-003", "Criterion": "Turning it back on restores the same conclusions.", "SortOrder": 3, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-004-AC1", "ERBUserStory": "US-004", "Criterion": "Every concluded fact shows the rule that worked it out.", "SortOrder": 1, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-004-AC2", "ERBUserStory": "US-004", "Criterion": "The note names the facts the conclusion started from.", "SortOrder": 2, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-005-AC1", "ERBUserStory": "US-005", "Criterion": "Recording two people as both parent and spouse shows a contradiction alert naming them.", "SortOrder": 1, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-005-AC2", "ERBUserStory": "US-005", "Criterion": "The alert disappears when one of the two facts is removed.", "SortOrder": 2, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-005-AC3", "ERBUserStory": "US-005", "Criterion": "No alert shows while the disjointness rule is switched off.", "SortOrder": 3, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-006-AC1", "ERBUserStory": "US-006", "Criterion": "A button returns the facts and rules to their starting state.", "SortOrder": 1, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-006-AC2", "ERBUserStory": "US-006", "Criterion": "A button adds the next listed fact and the page updates.", "SortOrder": 2, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-007-AC1", "ERBUserStory": "US-007", "Criterion": "Hovering a count or conclusion shows its rule in plain words.", "SortOrder": 1, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-007-AC2", "ERBUserStory": "US-007", "Criterion": "The hover also shows the values it was worked out from.", "SortOrder": 2, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-008-AC1", "ERBUserStory": "US-008", "Criterion": "Each kind of record has a grid an editor can add a row to and change.", "SortOrder": 1, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-008-AC2", "ERBUserStory": "US-008", "Criterion": "A change made in a grid shows on the explainer page at once.", "SortOrder": 2, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-008-AC3", "ERBUserStory": "US-008", "Criterion": "Calculated columns are shown but cannot be typed over.", "SortOrder": 3, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-009-AC1", "ERBUserStory": "US-009", "Criterion": "Save writes the current facts to the rulebook file and reports success.", "SortOrder": 1, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-009-AC2", "ERBUserStory": "US-009", "Criterion": "Save refuses, and says why, if the file changed on disk since it was loaded.", "SortOrder": 2, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-010-AC1", "ERBUserStory": "US-010", "Criterion": "Export gives a workbook with every table and every rule as a live formula.", "SortOrder": 1, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-010-AC2", "ERBUserStory": "US-010", "Criterion": "Changing one cell and importing the workbook changes that value on the page.", "SortOrder": 2, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-010-AC3", "ERBUserStory": "US-010", "Criterion": "An import with an unknown name is refused with a message, and nothing changes.", "SortOrder": 3, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-011-AC1", "ERBUserStory": "US-011", "Criterion": "An editor can add a person, place, class or relationship from the table-style view.", "SortOrder": 1, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-011-AC2", "ERBUserStory": "US-011", "Criterion": "The new item appears in the graph and in the list of facts that can be stated.", "SortOrder": 2, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-011-AC3", "ERBUserStory": "US-011", "Criterion": "Rules apply to the new item as they do to the original cast.", "SortOrder": 3, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-012-AC1", "ERBUserStory": "US-012", "Criterion": "The page can be computed by each of the three engines and shows which is in use.", "SortOrder": 1, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-012-AC2", "ERBUserStory": "US-012", "Criterion": "A comparison view lists every value where two engines disagree, or says none do.", "SortOrder": 2, "IsAccepted": false },
+      { "ERBAcceptanceCriterionId": "US-012-AC3", "ERBUserStory": "US-012", "Criterion": "The time shown beside each engine is the time it took to compute.", "SortOrder": 3, "IsAccepted": false }
     ]
   },
   "ERBProposalSections": {
@@ -1845,7 +1889,10 @@
       { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Order within a section key." },
       { "name": "ClientVisible", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "False hides this row from the client-facing document." }
     ],
-    "data": []
+    "data": [
+      { "ERBProposalSectionId": "masthead", "SectionKey": "masthead", "Title": "The South Park Ontology Explainer", "SortOrder": 1, "ClientVisible": true },
+      { "ERBProposalSectionId": "thesis", "SectionKey": "thesis", "Title": "An ontology people can poke, and be told why", "Body": "A page where readers add a fact, flip a rule and see exactly what follows and why, backed by editing tools for the people who keep it current. You pick from {{stories}} stories; your pick comes to {{total}}.", "SortOrder": 2, "ClientVisible": true }
+    ]
   },
   "ERBStatusSnapshots": {
     "Description": "The delivery status at one moment, appended whenever acceptance or scope changes, so progress over time is a list of rows (a burn-up), not git archaeology. Counts cover the in-scope stories only.",
