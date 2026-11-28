@@ -1521,7 +1521,18 @@
       {"PageTextId": "jsonfile-jump-choose", "Text": "a table ({count})", "Name": "jsonfile-jump-choose"},
       {"PageTextId": "jsonfile-wrap", "Text": "Wrap long lines", "Name": "jsonfile-wrap"},
       {"PageTextId": "jsonfile-raw", "Text": "Open the plain JSON", "Name": "jsonfile-raw"},
-      {"PageTextId": "jsonfile-size", "Text": "{file}: {lines} lines, {kb} KB", "Name": "jsonfile-size"}
+      {"PageTextId": "jsonfile-size", "Text": "{file}: {lines} lines, {kb} KB", "Name": "jsonfile-size"},
+      {"PageTextId": "step-label", "Text": "Three views of one town:", "Name": "step-label"},
+      {"PageTextId": "step-1", "Text": "1 · Her explainer", "Name": "step-1"},
+      {"PageTextId": "step-1-hint", "Text": "Jessica Talisman's page, as she built it.", "Name": "step-1-hint"},
+      {"PageTextId": "step-2", "Text": "2 · The ontology underneath", "Name": "step-2"},
+      {"PageTextId": "step-2-hint", "Text": "The same page with its rulebook showing: three engines, its tables, an editor and the documentation.", "Name": "step-2-hint"},
+      {"PageTextId": "step-3", "Text": "3 · The town as a model", "Name": "step-3"},
+      {"PageTextId": "step-3-hint", "Text": "The same facts as people, families and schools, with everything that follows about each.", "Name": "step-3-hint"},
+      {"PageTextId": "step-next", "Text": "Next: {step}", "Name": "step-next"},
+      {"PageTextId": "step-back", "Text": "Back: {step}", "Name": "step-back"},
+      {"PageTextId": "editor-heading-sdlaf", "Text": "The rulebook editor, on the model's rulebook", "Name": "editor-heading-sdlaf"},
+      {"PageTextId": "form-switch-sdlaf", "Text": "The town as a model", "Name": "form-switch-sdlaf"}
     ]
   },
   "Engines": {

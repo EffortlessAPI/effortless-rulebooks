@@ -1,0 +1,369 @@
+// The two rulebooks of this project, kept level.
+//
+// The ontology rulebook (the hub) holds her world as things, properties and statements.
+// The SDLAF rulebook (talismans-southpark-sdlaf/) holds the same world as an ordinary
+// model: people, parenthoods, marriages, enrollments, with her rules as formulas. What
+// goes back and forth is the FACT PATTERN: which individuals there are, which facts are
+// stated, and which rules are switched on. Where each kind of fact lives in the SDLAF
+// model is the model's own FactPatterns table; this module reads those rows and decides
+// nothing about what a fact means.
+//
+//   project(hub, sdlaf)   her stated facts, as the SDLAF model's rows
+//   state(hub, sdlaf, …)  the SDLAF model's rows, stated as her facts
+//   outcome(sdlaf, rows)  what the SDLAF model computes, named as her facts
+//
+// Nothing here computes a conclusion: project and state move stored rows, and outcome
+// reads the flags an engine computed.
+
+const NUMERIC = new Set(['integer', 'number', 'decimal', 'float']);
+const blank = (v) => v === null || v === undefined || v === '';
+const factId = (s, p, o) => `${s}|${p}|${o}`;
+
+// The FactPatterns rows, by kind. A pattern that names a table or field the model lacks is
+// refused here, so a model edited out from under its contract says so at once.
+export function patterns(sdlaf) {
+  const rows = [...sdlaf.rows('FactPatterns')].sort((a, b) => a.SortOrder - b.SortOrder);
+  for (const p of rows) {
+    const t = sdlaf.tables[p.TableName];
+    if (!t) throw new Error(`FactPatterns ${p.FactPatternId} names the table ${p.TableName}, which the SDLAF rulebook does not have`);
+    for (const f of ['SubjectField', 'ObjectField', 'FlagField', 'InEffectField', 'SeqField', 'PropertyField']) {
+      if (!blank(p[f]) && !t.byName[p[f]]) throw new Error(`FactPatterns ${p.FactPatternId} names ${p.TableName}.${p[f]}, which the SDLAF rulebook does not have`);
+    }
+  }
+  const of = (kind) => rows.filter((p) => p.Kind === kind);
+  const one = (kind) => {
+    const found = of(kind);
+    if (found.length !== 1) throw new Error(`FactPatterns needs exactly one row of kind ${kind}; it has ${found.length}`);
+    return found[0];
+  };
+  return { rows, of, one, things: one('things'), other: one('other') };
+}
+
+// A stated value as the model's column holds it; undefined when it does not fit the column
+// (the fact is then carried word for word, never bent).
+function typed(field, text) {
+  if (field.datatype === 'boolean') return text === 'true' ? true : text === 'false' ? false : undefined;
+  if (NUMERIC.has(field.datatype)) {
+    if (!/^-?\d+(\.\d+)?$/.test(String(text))) return undefined;
+    const n = Number(text);
+    return field.datatype === 'integer' && !Number.isInteger(n) ? undefined : n;
+  }
+  return String(text);
+}
+const spoken = (value) => String(value);   // a column's value as her page writes it: 10, true, Student
+
+// ---------------------------------------------------------------------------
+// project: her stated facts, as the SDLAF model's rows
+// ---------------------------------------------------------------------------
+// Returns the rows of every SDLAF table. A table no pattern names (FactPatterns itself, the
+// page texts, anything a modeller adds) keeps its rows; a column no pattern names keeps the
+// value its row already had.
+export function project(hub, sdlaf) {
+  const P = patterns(sdlaf);
+  const worlds = sdlaf.rows('Reasoning');
+  if (worlds.length !== 1) throw new Error(`The SDLAF rulebook's Reasoning table holds ${worlds.length} rows; it describes exactly one world`);
+  const world = worlds[0].ReasoningId;
+  const out = Object.fromEntries(Object.keys(sdlaf.tables).map((name) => [name, sdlaf.rows(name).map((r) => ({ ...r }))]));
+
+  // A row of a pattern's table: the fields given, and for the rest the row's own earlier value.
+  const make = (tableName, key, values) => {
+    const t = sdlaf.tables[tableName];
+    const was = sdlaf.get(tableName, key);
+    const row = {};
+    for (const f of t.fields.filter((x) => x.stored)) {
+      if (f.name === t.key) row[f.name] = key;
+      else if (f.name in values) row[f.name] = values[f.name];
+      else if (was) row[f.name] = was[f.name];
+      else if (f.relatedTo === 'Reasoning') row[f.name] = world;
+      else row[f.name] = f.datatype === 'boolean' && !f.nullable ? false : null;
+    }
+    return row;
+  };
+
+  const things = hub.rows('Things');
+  const individuals = things.filter((t) => t.Kind === 'individual').sort((a, b) => a.SortOrder - b.SortOrder);
+  const isIndividual = new Set(individuals.map((t) => t.ThingId));
+  const stated = hub.rows('Statements').filter((r) => r.IsStated).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || (a.SortOrder - b.SortOrder));
+  const claimed = new Set();
+  const about = (subject, property) => stated.filter((r) => r.Subject === subject && r.Property === property);
+
+  // The individuals, with the classes asserted of each and the values stated of each.
+  const T = P.things.TableName, tThings = sdlaf.tables[T];
+  out[T] = individuals.map((thing) => {
+    const values = { Label: thing.Label, SortOrder: thing.SortOrder, Portrait: thing.Portrait ?? null };
+    for (const p of P.of('class').filter((x) => x.TableName === T)) {
+      const id = factId(thing.ThingId, p.Property, p.ObjectClass);
+      values[p.FlagField] = stated.some((r) => r.StatementId === id);
+      if (values[p.FlagField]) claimed.add(id);
+    }
+    for (const p of P.of('attribute').filter((x) => x.TableName === T)) {
+      const field = tThings.byName[p.ObjectField];
+      values[p.ObjectField] = null;
+      for (const r of about(thing.ThingId, p.Property).reverse()) {      // the latest stated value that fits the column
+        const v = r.ObjectThing == null ? typed(field, r.ObjectValue) : undefined;
+        if (v === undefined) continue;
+        values[p.ObjectField] = v;
+        claimed.add(r.StatementId);
+        break;
+      }
+    }
+    return make(T, thing.ThingId, values);
+  });
+
+  // A link between two individuals is a row; two properties that share a table (a parenthood
+  // stated from either end) are one row with a flag each.
+  const linkTables = [...new Set(P.of('link').map((p) => p.TableName))];
+  for (const tableName of linkTables) {
+    const mine = P.of('link').filter((p) => p.TableName === tableName);
+    const first = mine[0];
+    const rows = new Map();
+    for (const r of stated) {
+      const p = mine.find((x) => x.Property === r.Property);
+      if (!p || !isIndividual.has(r.Subject) || !isIndividual.has(r.ObjectThing)) continue;
+      const values = { [p.SubjectField]: r.Subject, [p.ObjectField]: r.ObjectThing };
+      const key = factId(values[first.SubjectField], first.Property, values[first.ObjectField]);
+      if (!rows.has(key)) rows.set(key, { ...values, ...Object.fromEntries(mine.filter((x) => !blank(x.FlagField)).map((x) => [x.FlagField, false])) });
+      if (!blank(p.FlagField)) rows.get(key)[p.FlagField] = true;
+      claimed.add(r.StatementId);
+    }
+    out[tableName] = [...rows].map(([key, values]) => make(tableName, key, values));
+  }
+
+  // A property with one current value: every statement ever made is a row, switched on or off,
+  // and when it was made says which is the latest. (In her ontology the latest one made is the
+  // only one that can be in effect: switching it off does not bring an earlier one back.)
+  for (const p of P.of('record')) {
+    const field = sdlaf.tables[p.TableName].byName[p.ObjectField];
+    out[p.TableName] = [];
+    const made = hub.rows('Statements').filter((x) => x.Property === p.Property && x.ObjectThing == null && isIndividual.has(x.Subject) && (x.IsStated || x.ActivationSeq > 0))
+      .sort((a, b) => a.ActivationSeq - b.ActivationSeq);
+    for (const r of made) {
+      const v = typed(field, r.ObjectValue);
+      if (v === undefined) continue;
+      out[p.TableName].push(make(p.TableName, factId(r.Subject, p.Property, r.ActivationSeq),
+        { [p.SubjectField]: r.Subject, [p.ObjectField]: v, [p.SeqField]: r.ActivationSeq, [p.FlagField]: !!r.IsStated }));
+      claimed.add(r.StatementId);
+    }
+  }
+
+  // Whatever is stated and has no home in the model is carried word for word.
+  const o = P.other;
+  out[o.TableName] = stated.filter((r) => !claimed.has(r.StatementId)).map((r) => make(o.TableName, r.StatementId,
+    { [o.SubjectField]: r.Subject, [o.PropertyField]: r.Property, [o.ObjectField]: r.ObjectThing ?? r.ObjectValue, [o.SeqField]: r.ActivationSeq }));
+
+  // Candidate rows: every ordered pair of another table's rows (a formula cannot add a row).
+  for (const p of P.of('pairs')) {
+    const source = out[p.SourceTable].map((r) => r[sdlaf.tables[p.SourceTable].key]);
+    out[p.TableName] = [];
+    source.forEach((upper, i) => source.forEach((lower, j) => {
+      if (i !== j) out[p.TableName].push(make(p.TableName, `${upper} then ${lower}`, { [p.SubjectField]: upper, [p.ObjectField]: lower, [p.SeqField]: i * source.length + j + 1 }));
+    }));
+  }
+
+  // Her rules' switches, and the pictures.
+  const switches = {};
+  for (const p of P.of('switch')) switches[p.ObjectField] = !!hub.need('Rules', p.Property).IsEnabled;
+  out.Reasoning = [make('Reasoning', world, switches)];
+  for (const p of P.of('portraits')) {
+    const t = sdlaf.tables[p.TableName];
+    out[p.TableName] = hub.rows('Portraits').map((r) => Object.fromEntries(t.stored.map((f) => [f, r[f] ?? null])));
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// stated: what the SDLAF model's rows say, in her fact pattern
+// ---------------------------------------------------------------------------
+export function stated(sdlaf) {
+  const P = patterns(sdlaf);
+  const T = P.things.TableName, tThings = sdlaf.tables[T];
+  const individuals = sdlaf.rows(T).map((r) => ({ id: String(r[tThings.key]), label: r.Label, sortOrder: r.SortOrder, portrait: r.Portrait ?? null }));
+  const facts = [];
+  const add = (pattern, subject, object, value, seq, on = true) => {
+    if (blank(subject) || (blank(object) && blank(value))) return;
+    facts.push({ pattern: pattern.FactPatternId, kind: pattern.Kind, property: pattern.Property, subject: String(subject), object: blank(object) ? null : String(object), value: blank(value) ? null : spoken(value), seq: seq ?? null, on });
+  };
+  for (const p of P.of('class')) for (const r of sdlaf.rows(p.TableName)) if (r[p.FlagField] === true) add(p, r[sdlaf.tables[p.TableName].key], p.ObjectClass);
+  for (const p of P.of('attribute')) for (const r of sdlaf.rows(p.TableName)) add(p, r[sdlaf.tables[p.TableName].key], null, r[p.ObjectField]);
+  for (const p of P.of('link')) for (const r of sdlaf.rows(p.TableName)) if (blank(p.FlagField) || r[p.FlagField] === true) add(p, r[p.SubjectField], r[p.ObjectField]);
+  for (const p of P.of('record')) for (const r of sdlaf.rows(p.TableName)) add(p, r[p.SubjectField], null, r[p.ObjectField], r[p.SeqField], r[p.FlagField] === true);
+  const o = P.other;
+  const others = sdlaf.rows(o.TableName).map((r) => ({ pattern: o.FactPatternId, property: r[o.PropertyField], subject: r[o.SubjectField], text: r[o.ObjectField], seq: r[o.SeqField] }));
+  const rules = Object.fromEntries(P.of('switch').map((p) => [p.Property, !!sdlaf.rows(p.TableName)[0][p.ObjectField]]));
+  const portraits = P.of('portraits').flatMap((p) => sdlaf.rows(p.TableName));
+  return { individuals, facts, others, rules, portraits };
+}
+
+// ---------------------------------------------------------------------------
+// state: the SDLAF model's rows, stated as her facts
+// ---------------------------------------------------------------------------
+// Brings the ontology's rows level with what the SDLAF rows say: individuals added, renamed
+// or removed, facts switched on and off, rules switched. A fact is switched on the way her
+// own Add fact form does it (explainer.stateFact), so it gets the same rows and numbers.
+// Rows that already agree are not written. Returns how many rows it wrote.
+export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
+  const want = stated(sdlaf);
+  const next = await explainer.nextNumbers(engine);        // read before anything changes
+  let wrote = 0;
+  const patch = (table, key, values) => {
+    const row = hub.need(table, key);
+    const changed = Object.fromEntries(Object.entries(values).filter(([f, v]) => (row[f] ?? null) !== (v ?? null)));
+    if (Object.keys(changed).length) { hub.patch(table, key, changed); wrote++; }
+  };
+
+  // Pictures first (an individual may point at a new one); a picture is never removed from here.
+  for (const p of want.portraits) {
+    const t = hub.table('Portraits');
+    const values = Object.fromEntries(t.stored.filter((f) => f in p).map((f) => [f, p[f]]));
+    if (hub.get('Portraits', p.PortraitId)) patch('Portraits', p.PortraitId, values);
+    else { hub.insert('Portraits', values); wrote++; }
+  }
+
+  // The cast.
+  const wanted = new Set(want.individuals.map((i) => i.id));
+  let castChanged = false;
+  for (const i of want.individuals) {
+    const thing = hub.get('Things', i.id);
+    if (thing && thing.Kind !== 'individual') throw new Error(`${i.id} is a ${thing.Kind} in the ontology; an individual cannot take its name`);
+    if (thing) patch('Things', i.id, { Label: i.label, SortOrder: i.sortOrder, Portrait: i.portrait });
+    else { hub.insert('Things', { ThingId: i.id, Label: i.label, Kind: 'individual', SortOrder: i.sortOrder, Portrait: i.portrait }); wrote++; castChanged = true; }
+  }
+  for (const thing of hub.rows('Things').filter((t) => t.Kind === 'individual' && !wanted.has(t.ThingId))) {
+    for (const [name, t] of Object.entries(hub.tables)) {
+      if (['Statements', 'Firings', 'DisjointChecks'].includes(name)) continue;     // candidate rows follow the cast
+      for (const f of t.fields.filter((x) => x.relatedTo === 'Things')) {
+        const user = hub.rows(name).find((r) => r[f.name] === thing.ThingId);
+        if (user) throw new Error(`${thing.Label} cannot be removed: ${name} ${user[t.key]} names it`);
+      }
+    }
+    hub.remove('Things', thing.ThingId); wrote++; castChanged = true;
+  }
+  if (castChanged) { const c = syncCandidates(hub, next.candidate); next.candidate = c.nextSortOrder; wrote += c.added + c.removed; }
+
+  // The rules.
+  for (const [rule, on] of Object.entries(want.rules)) patch('Rules', rule, { IsEnabled: on });
+
+  // The facts: each one's key in her ontology.
+  const desired = new Map();
+  const property = (id) => {
+    const prop = hub.get('Properties', id);
+    if (!prop) throw new Error(`The ontology has no property ${id}; add it to its Properties before stating a fact with it`);
+    return prop;
+  };
+  const thing = (id) => {
+    if (!hub.get('Things', id)) throw new Error(`The ontology has no thing ${id}`);
+    return id;
+  };
+  for (const f of want.facts) {
+    const prop = property(f.property);
+    const literal = prop.PropertyKind === 'datatype';
+    if (literal !== (f.object == null)) throw new Error(`${f.pattern}: ${f.property} is a ${prop.PropertyKind} property in the ontology, which does not fit this pattern`);
+    const id = factId(thing(f.subject), prop.PropertyId, literal ? f.value : thing(f.object));
+    desired.set(id, { ...f, id, prop });
+  }
+  for (const f of want.others) {
+    const prop = property(f.property);
+    const literal = prop.PropertyKind === 'datatype';
+    const id = factId(thing(f.subject), prop.PropertyId, literal ? f.text : thing(f.text));
+    desired.set(id, { ...f, id, prop, object: literal ? null : f.text, value: literal ? f.text : null });
+  }
+
+  const isOn = (id) => desired.has(id) && desired.get(id).on !== false;
+  for (const row of hub.rows('Statements').filter((r) => r.IsStated && !isOn(r.StatementId))) patch('Statements', row.StatementId, { IsStated: false });
+  const order = [...desired.values()].sort((a, b) => (a.seq ?? Infinity) - (b.seq ?? Infinity));
+  for (const f of order.filter((x) => x.on !== false)) {
+    const row = hub.get('Statements', f.id);
+    if (row && row.IsStated) continue;
+    explainer.stateFact(next, f.subject, f.prop, f.object, f.value); wrote++;
+  }
+  // One current value. In the ontology the statement made last is the only one that can be in
+  // effect, switched on or not. So a statement the model no longer holds was never made (its
+  // number goes back to 0), and the model's latest record is the ontology's latest statement.
+  const records = order.filter((x) => x.kind === 'record');
+  const kept = new Set(records.map((f) => f.id));
+  const recordProperties = new Set(patterns(sdlaf).of('record').map((p) => p.Property));
+  for (const row of hub.rows('Statements').filter((r) => recordProperties.has(r.Property) && r.ActivationSeq > 0 && !kept.has(r.StatementId))) patch('Statements', row.StatementId, { ActivationSeq: 0 });
+  const latest = new Map();
+  for (const f of records) latest.set(`${f.subject}|${f.property}`, f);      // order is by seq: the last one wins
+  for (const f of latest.values()) {
+    const made = hub.rows('Statements').filter((r) => r.Subject === f.subject && r.Property === f.property && (r.IsStated || r.ActivationSeq > 0));
+    const last = made.reduce((a, b) => (b.ActivationSeq > a.ActivationSeq ? b : a), made[0]);
+    if (last && last.StatementId !== f.id) {
+      if (!hub.get('Statements', f.id)) throw new Error(`${f.id} is the model's latest record but was never stated in the ontology; switch it on first`);
+      hub.patch('Statements', f.id, { ActivationSeq: next.seq++ }); wrote++;
+    }
+  }
+  return { wrote };
+}
+
+// ---------------------------------------------------------------------------
+// outcome: what the SDLAF model computes, named as her facts
+// ---------------------------------------------------------------------------
+// rows: every SDLAF table as an engine computed it (all fields). Gives the facts in effect,
+// the conclusions and the contradictions as the keys her ontology gives the same things, so
+// the two rulebooks can be held to each other fact for fact.
+export function outcome(sdlaf, rows) {
+  const P = patterns(sdlaf);
+  const on = (v) => v === true || v === 'true';
+  const inEffect = new Set(), conclusions = new Set(), contradictions = new Set();
+  // Stated facts are stored rows; of a property with one current value, the one an engine says is current.
+  const said = stated(sdlaf);
+  for (const f of said.facts) if (f.kind !== 'record') inEffect.add(factId(f.subject, f.property, f.object ?? f.value));
+  for (const f of said.others) inEffect.add(factId(f.subject, f.property, f.text));
+  for (const p of P.of('record')) for (const r of rows[p.TableName]) if (on(r[p.InEffectField])) inEffect.add(factId(r[p.SubjectField], p.Property, spoken(r[p.ObjectField])));
+  for (const p of P.of('conclusion')) for (const r of rows[p.TableName]) if (on(r[p.FlagField])) conclusions.add(factId(r[p.SubjectField], p.Property, blank(p.ObjectClass) ? r[p.ObjectField] : p.ObjectClass));
+  for (const p of P.of('contradiction')) {
+    const [first, second] = String(p.Property).split('~');
+    for (const r of rows[p.TableName]) if (on(r[p.FlagField])) contradictions.add(`${factId(r[p.SubjectField], first, r[p.ObjectField])}~${second}`);
+  }
+  return { inEffect, conclusions, contradictions };
+}
+
+// The two rulebooks of a running app, kept level: the SDLAF rows are her facts as of the hub's
+// last change (level), and an edit made to the SDLAF rows is stated back as her facts (edit).
+export function createSdlaf({ hub, sdlaf, explainer, syncCandidates }) {
+  let levelWith = null;
+  function level() {
+    if (levelWith !== hub.version) {
+      sdlaf.replaceAll(project(hub, sdlaf));
+      levelWith = hub.version;
+    }
+    return sdlaf;
+  }
+  // A change to the model's rows, stated back as her facts. One her ontology refuses changes neither rulebook.
+  async function change(engine, apply) {
+    level();
+    const before = { hub: hub.snapshot(), sdlaf: sdlaf.snapshot() };
+    try {
+      apply();
+      const result = await state(hub, sdlaf, { explainer, engine, syncCandidates });
+      levelWith = null;                 // what the ontology now says is what the model shows
+      level();
+      return result;
+    } catch (e) {
+      hub.restore(before.hub);
+      sdlaf.restore(before.sdlaf);
+      levelWith = null;
+      throw e;
+    }
+  }
+  return {
+    level,
+    forget() { levelWith = null; },
+    // edits: [{ op: 'patch' | 'insert' | 'remove', table, key, values }] on the SDLAF tables.
+    edit(engine, edits) {
+      if (!Array.isArray(edits) || !edits.length) throw new Error('Send the edits as a list of { op, table, ... }');
+      return change(engine, () => {
+        for (const e of edits) {
+          sdlaf.table(e.table);
+          if (e.op === 'patch') sdlaf.patch(e.table, e.key, e.values);
+          else if (e.op === 'insert') sdlaf.insert(e.table, e.values);
+          else if (e.op === 'remove') sdlaf.remove(e.table, e.key);
+          else throw new Error(`Unknown edit ${JSON.stringify(e.op)}: it is patch, insert or remove`);
+        }
+      });
+    },
+    // Every table's rows from elsewhere (a workbook, the model's rulebook editor), in place of the model's.
+    lay(engine, rows) { return change(engine, () => sdlaf.replaceAll(rows)); },
+  };
+}

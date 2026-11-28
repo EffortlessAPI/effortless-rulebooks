@@ -19,9 +19,6 @@ ALTER TABLE individuals ADD CONSTRAINT fk_individuals_reasoning
 ALTER TABLE individuals DROP CONSTRAINT IF EXISTS fk_individuals_portrait;
 ALTER TABLE individuals ADD CONSTRAINT fk_individuals_portrait
   FOREIGN KEY (portrait) REFERENCES portraits (portrait_id);
-ALTER TABLE individuals DROP CONSTRAINT IF EXISTS fk_individuals_attends;
-ALTER TABLE individuals ADD CONSTRAINT fk_individuals_attends
-  FOREIGN KEY (attends) REFERENCES individuals (individual_id);
 
 -- Parenthoods
 ALTER TABLE parenthoods DROP CONSTRAINT IF EXISTS fk_parenthoods_reasoning;
@@ -56,6 +53,17 @@ ALTER TABLE friendships DROP CONSTRAINT IF EXISTS fk_friendships_friend_b;
 ALTER TABLE friendships ADD CONSTRAINT fk_friendships_friend_b
   FOREIGN KEY (friend_b) REFERENCES individuals (individual_id);
 
+-- Enrollments
+ALTER TABLE enrollments DROP CONSTRAINT IF EXISTS fk_enrollments_reasoning;
+ALTER TABLE enrollments ADD CONSTRAINT fk_enrollments_reasoning
+  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
+ALTER TABLE enrollments DROP CONSTRAINT IF EXISTS fk_enrollments_student;
+ALTER TABLE enrollments ADD CONSTRAINT fk_enrollments_student
+  FOREIGN KEY (student) REFERENCES individuals (individual_id);
+ALTER TABLE enrollments DROP CONSTRAINT IF EXISTS fk_enrollments_school;
+ALTER TABLE enrollments ADD CONSTRAINT fk_enrollments_school
+  FOREIGN KEY (school) REFERENCES individuals (individual_id);
+
 -- Grandparenthoods
 ALTER TABLE grandparenthoods DROP CONSTRAINT IF EXISTS fk_grandparenthoods_reasoning;
 ALTER TABLE grandparenthoods ADD CONSTRAINT fk_grandparenthoods_reasoning
@@ -83,4 +91,9 @@ ALTER TABLE role_records DROP CONSTRAINT IF EXISTS fk_role_records_individual;
 ALTER TABLE role_records ADD CONSTRAINT fk_role_records_individual
   FOREIGN KEY (individual) REFERENCES individuals (individual_id);
 
--- 19 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- OtherFacts
+ALTER TABLE other_facts DROP CONSTRAINT IF EXISTS fk_other_facts_reasoning;
+ALTER TABLE other_facts ADD CONSTRAINT fk_other_facts_reasoning
+  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
+
+-- 22 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

@@ -28,6 +28,14 @@ function normalize(value, datatype) {
   return blank ? null : String(value);
 }
 
+// One computed value for a page that shows a whole row: like normalize, but a blank number
+// stays blank (a person with no age has no age, not 0).
+export function display(value, datatype) {
+  const blank = value === null || value === undefined || value === '';
+  if (NUMERIC.has(datatype)) return blank ? null : Number(value);
+  return normalize(value, datatype);
+}
+
 function run(cmd, args, { cwd, timeoutMs = 240000 } = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(cmd, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -178,10 +186,15 @@ class LiveSubstrateEngine {
 // ---------------------------------------------------------------------------
 // Postgres: the live rows mirrored into the base tables, values read from views
 // ---------------------------------------------------------------------------
+// A field of type closure is no column of its table's view: Postgres writes it as a view of its
+// own (vw_<edge>_closure), which the fields that count it read. Asked for with a row, it is blank.
+const inView = (f) => f.type !== 'closure';
+
 class PostgresEngine {
-  constructor({ ws, databaseUrl }) {
+  constructor({ ws, databaseUrl, slug }) {
     this.ws = ws;
     this.databaseUrl = databaseUrl;
+    this.slug = slug;
     this.pool = new pg.Pool({ connectionString: databaseUrl, max: 4, connectionTimeoutMillis: 8000 });   // a database that does not answer is reported, never waited on
     this.pool.on('error', () => {});   // a dropped idle connection is reported by the next query, not by crashing
     this.synced = {};                  // table -> the workspace version its base table holds
@@ -195,7 +208,7 @@ class PostgresEngine {
   async status() {
     try {
       const r = await this.pool.query("SELECT count(*)::int AS n FROM information_schema.views WHERE table_schema = 'public' AND table_name LIKE 'vw\\_%'");
-      if (r.rows[0].n === 0) return { ok: false, reason: `the database at ${this.databaseUrl} has no vw_* views; load it with scripts/erb_project.py talismans-southpark-ontology --reset-db` };
+      if (r.rows[0].n === 0) return { ok: false, reason: `the database at ${this.databaseUrl} has no vw_* views; load it by building the project ${this.slug} (effortless build there)` };
       return { ok: true };
     } catch (e) {
       return { ok: false, reason: `cannot reach ${this.databaseUrl}: ${e.message}` };
@@ -220,7 +233,7 @@ class PostgresEngine {
         if (!col) throw new Error(`${relation} has no column for ${name}.${f}: the database is from another build; reload it`);
         return [f, col];
       }));
-      names[name] = { base, view, baseCols: pick(base, table.stored), viewCols: pick(view, table.fields.map((f) => f.name)) };
+      names[name] = { base, view, baseCols: pick(base, table.stored), viewCols: pick(view, table.fields.filter(inView).map((f) => f.name)) };
     }
     this.names = names;
     return names;
@@ -262,10 +275,14 @@ class PostgresEngine {
     const names = (await this.mapping())[tableName];
     if (!names) throw new Error(`The Postgres build has no view for ${tableName}`);
     const wanted = fields || table.fields.map((f) => f.name);
-    const col = (f) => { if (!names.viewCols[f]) throw new Error(`${tableName} has no field ${f}`); return names.viewCols[f]; };
+    for (const f of wanted) if (!table.byName[f]) throw new Error(`${tableName} has no field ${f}`);
+    const col = (f) => { if (!names.viewCols[f]) throw new Error(`${tableName}.${f} is no column of ${names.view}`); return names.viewCols[f]; };
     const params = [];
     const conditions = Object.entries(where || {}).map(([f, v]) => { params.push(v); return `${col(f)} = $${params.length}`; });
-    const sql = `SELECT ${wanted.map((f) => `${col(f)} AS "${f}"`).join(', ')} FROM ${names.view}${conditions.length ? ` WHERE ${conditions.join(' AND ')}` : ''}`;
+    // A closure field is asked of no column: its cell comes back blank (see inView).
+    const columns = wanted.filter((f) => inView(table.byName[f]));
+    const selected = columns.length ? columns.map((f) => `${col(f)} AS "${f}"`).join(', ') : '1';
+    const sql = `SELECT ${selected} FROM ${names.view}${conditions.length ? ` WHERE ${conditions.join(' AND ')}` : ''}`;
     const result = await this.pool.query(sql, params);
     return result.rows.map((row) => Object.fromEntries(wanted.map((f) => [f, normalize(row[f], table.byName[f].datatype)])));
   }
@@ -277,7 +294,7 @@ class PostgresEngine {
     const out = {};
     for (const [name, table] of Object.entries(this.ws.tables)) {
       if (!names[name]) { out[name] = null; continue; }
-      const cols = table.fields.map((f) => `${names[name].viewCols[f.name]} AS "${f.name}"`).join(', ');
+      const cols = table.fields.filter(inView).map((f) => `${names[name].viewCols[f.name]} AS "${f.name}"`).join(', ');
       out[name] = (await this.pool.query(`SELECT ${cols} FROM ${names[name].view}`)).rows;
     }
     this.lastMs = Date.now() - started;
@@ -286,14 +303,19 @@ class PostgresEngine {
 }
 
 // ---------------------------------------------------------------------------
-export function createEngines({ ws, projectDir, repoRoot, databaseUrl }) {
+// One rulebook's engines: ws holds its live rows, projectDir its generated substrates and
+// databaseUrl its database. Which engines there are is the Engines table of the app's
+// rulebook (engineRows); a second rulebook of the same app (the SDLAF model) is run by the
+// same engines over its own rows, folder and database.
+export function createEngines({ ws, projectDir, repoRoot, databaseUrl, engineRows = () => ws.rows('Engines') }) {
+  const slug = path.basename(projectDir);
   const implementations = {
-    postgres: () => new PostgresEngine({ ws, databaseUrl }),
+    postgres: () => new PostgresEngine({ ws, databaseUrl, slug }),
     typescript: () => new TypeScriptSdkEngine({ ws, projectDir }),
     owl: () => new LiveSubstrateEngine({ ws, substrate: 'effortless-owl', projectDir, repoRoot, requires: ['effortless-owl/src/ontology.owl', 'effortless-owl/src/rules.shacl.ttl', 'effortless-owl/src/manifest.json'] }),
   };
   const made = {};
-  const rowsOf = () => [...ws.rows('Engines')].sort((a, b) => a.SortOrder - b.SortOrder);
+  const rowsOf = () => [...engineRows()].sort((a, b) => a.SortOrder - b.SortOrder);
 
   function get(id) {
     const row = rowsOf().find((e) => e.EngineId === id);

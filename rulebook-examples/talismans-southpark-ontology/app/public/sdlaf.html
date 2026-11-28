@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>South Park</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/sdlaf.css">
+</head>
+<!-- The third view: the same town as people, families and schools. The graph and her five rules stay in
+     view on the left; everything known about each individual, and every link, is on the right.
+     Every word on this page is a row of the SDLAF rulebook's PageTexts (data-text, data-label), a name
+     in that rulebook, or a step name from the ontology rulebook. -->
+<body class="town">
+<nav class="steps" id="steps" data-label="aria-views"></nav>
+<header class="town-head">
+  <div class="town-title">
+    <h1 data-text="title"></h1>
+    <p class="lede" data-text="lede"></p>
+  </div>
+  <div class="town-tools">
+    <div class="tool-row">
+      <span class="engine-label" data-text="engine-label"></span>
+      <span id="engines" class="engine-choices switch"></span>
+      <span id="timing" class="engine-timing"></span>
+      <button type="button" id="compare" data-text="compare"></button>
+    </div>
+    <div class="tool-row">
+      <button type="button" id="save" class="primary"></button>
+      <button type="button" id="export" data-kind="download"></button>
+      <label class="buttonish" id="import-label" data-kind="upload"><span id="import-text"></span><input type="file" id="import" accept=".xlsx" hidden></label>
+      <span class="version" id="version"></span>
+    </div>
+  </div>
+</header>
+<p id="message" class="form-message" role="status" aria-live="polite"></p>
+<div id="conformance" role="status" aria-live="polite"></div>
+
+<nav class="tabs switch" id="tabs" data-label="aria-tabs"></nav>
+
+<div class="town-grid">
+  <!-- The town itself: who is here, what links them, and her five rules. -->
+  <aside class="stage card" id="stage" data-label="aria-town">
+    <div class="stage-head">
+      <h2 data-text="world-title"></h2>
+      <dl id="headline" class="headline"></dl>
+    </div>
+    <svg id="graph" role="group"></svg>
+    <div class="key">
+      <span><span class="swatch"></span><span data-text="key-stated"></span></span>
+      <span><span class="swatch con"></span><span data-text="key-concluded"></span></span>
+      <span><span class="swatch bad"></span><span data-text="key-contradiction"></span></span>
+      <span data-text="key-help"></span>
+    </div>
+    <div id="alarms"></div>
+    <section class="rulebox">
+      <h3 data-text="rules-title"></h3>
+      <p class="hint" data-text="rules-hint"></p>
+      <ul id="rules" class="rules rows"></ul>
+    </section>
+  </aside>
+
+  <main class="town-main">
+    <section class="card follows">
+      <h2 data-text="inferences-title"></h2>
+      <p class="hint" data-text="inferences-hint"></p>
+      <ul id="inferences" class="rows inferred"></ul>
+    </section>
+    <section id="tab-people" class="tab">
+      <form id="new-person" class="adder">
+        <label for="new-name" data-text="new-person-label"></label>
+        <input type="text" id="new-name" autocomplete="off">
+        <button type="submit" data-text="new-person-button"></button>
+      </form>
+      <div id="cards" class="cards"></div>
+    </section>
+    <section id="tab-relationships" class="tab" hidden>
+      <p class="hint" data-text="relationships-hint"></p>
+      <div id="relationships"></div>
+    </section>
+  </main>
+</div>
+
+<section id="tab-model" class="tab" hidden>
+  <p class="hint" data-text="model-hint"></p>
+  <nav id="model-index" class="model-index"></nav>
+  <div id="model"></div>
+</section>
+
+<footer class="town-foot">
+  <section class="card foot-card">
+    <div>
+      <h2 data-text="numbers-title"></h2>
+      <ul id="counts" class="counts"></ul>
+    </div>
+    <div>
+      <h2 data-text="tools-title"></h2>
+      <ul id="tools" class="toollinks"></ul>
+    </div>
+  </section>
+  <details class="image-credits">
+    <summary data-text="credits-summary"></summary>
+    <p data-text="credits-note"></p>
+    <ul id="credits"></ul>
+  </details>
+</footer>
+
+<dialog id="detail" class="detail"></dialog>
+<script src="/admin-shared.js"></script>
+<script src="/sdlaf.js"></script>
+</body>
+</html>

@@ -5,7 +5,8 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const form = new URLSearchParams(location.search).get('form') || '';
-  const PAGE = { ontology: '/admin.html', concept: '/concepts.html' };
+  const PAGE = { ontology: '/admin.html', concept: '/concepts.html', sdlaf: '/sdlaf.html' };
+  const BACK = { ontology: 'form-switch-ontology', concept: 'form-switch-concepts', sdlaf: 'form-switch-sdlaf' };
   let texts = {};
   const T = (key, values) => {
     if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
@@ -54,7 +55,7 @@
     document.body.classList.toggle('concepts', form === 'concept');
     document.title = $('heading').textContent = T(`editor-heading-${form}`);
     $('back').href = PAGE[form];
-    $('back').textContent = T(form === 'concept' ? 'form-switch-concepts' : 'form-switch-ontology');
+    $('back').textContent = T(BACK[form]);
     window.RulebookAdmin.nameKinds(T, texts);
     await start();
   })().catch((e) => { console.error(e); $('status').textContent = e.message; $('status').classList.add('bad'); });

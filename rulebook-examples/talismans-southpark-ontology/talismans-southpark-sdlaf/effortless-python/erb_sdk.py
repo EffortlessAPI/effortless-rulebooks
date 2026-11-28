@@ -58,38 +58,38 @@ def compute___meta___fields(record: dict) -> dict:
 
 # =============================================================================
 # REASONING
-# The one world the rules reason over, and the switch of each of her five rules. Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up here.
+# The one world the rules reason over, and the switch of each of her five rules. Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row.
 # =============================================================================
 
 # Level 1
 
 def calc_reasoning_name(label):
     """
-    Order 1. The world's name.
+    The world's name.
     
     Formula: ={{Label}}
     """
     return label
 
-def calc_reasoning_count_of_stated_facts(count_of_stated_parenthoods, count_of_stated_marriages, count_of_stated_friendships, count_of_stated_individual_facts, count_of_current_grade_levels, count_of_current_roles):
+def calc_reasoning_count_of_stated_facts(count_of_stated_parent_of, count_of_stated_child_of, count_of_stated_marriages, count_of_stated_friendships, count_of_stated_enrollments, count_of_stated_individual_facts, count_of_current_grade_levels, count_of_current_roles, count_of_other_facts):
     """
-    Order 4. Every stated fact in effect, wherever it is held.
+    Every stated fact in effect: what her page counts as stated.
     
-    Formula: ={{CountOfStatedParenthoods}} + {{CountOfStatedMarriages}} + {{CountOfStatedFriendships}} + {{CountOfStatedIndividualFacts}} + {{CountOfCurrentGradeLevels}} + {{CountOfCurrentRoles}}
+    Formula: ={{CountOfStatedParentOf}} + {{CountOfStatedChildOf}} + {{CountOfStatedMarriages}} + {{CountOfStatedFriendships}} + {{CountOfStatedEnrollments}} + {{CountOfStatedIndividualFacts}} + {{CountOfCurrentGradeLevels}} + {{CountOfCurrentRoles}} + {{CountOfOtherFacts}}
     """
-    return _erb.erb_integer(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(count_of_stated_parenthoods, count_of_stated_marriages), count_of_stated_friendships), count_of_stated_individual_facts), count_of_current_grade_levels), count_of_current_roles))
+    return _erb.erb_integer(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(count_of_stated_parent_of, count_of_stated_child_of), count_of_stated_marriages), count_of_stated_friendships), count_of_stated_enrollments), count_of_stated_individual_facts), count_of_current_grade_levels), count_of_current_roles), count_of_other_facts))
 
-def calc_reasoning_count_of_conclusions(count_of_child_of_conclusions, count_of_mirrored_marriages, count_of_mirrored_friendships, count_of_grandparent_conclusions, count_of_person_conclusions, count_of_school_conclusions):
+def calc_reasoning_count_of_conclusions(count_of_child_of_conclusions, count_of_parent_of_conclusions, count_of_mirrored_marriages, count_of_mirrored_friendships, count_of_grandparent_conclusions, count_of_person_conclusions, count_of_school_conclusions):
     """
-    Order 5. Every fact the rules conclude that no one stated.
+    Every fact the rules conclude that nobody stated.
     
-    Formula: ={{CountOfChildOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfPersonConclusions}} + {{CountOfSchoolConclusions}}
+    Formula: ={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfPersonConclusions}} + {{CountOfSchoolConclusions}}
     """
-    return _erb.erb_integer(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(count_of_child_of_conclusions, count_of_mirrored_marriages), count_of_mirrored_friendships), count_of_grandparent_conclusions), count_of_person_conclusions), count_of_school_conclusions))
+    return _erb.erb_integer(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(count_of_child_of_conclusions, count_of_parent_of_conclusions), count_of_mirrored_marriages), count_of_mirrored_friendships), count_of_grandparent_conclusions), count_of_person_conclusions), count_of_school_conclusions))
 
 def calc_reasoning_is_consistent(count_of_contradictions):
     """
-    Order 5. No contradiction the disjoint rule can see.
+    No contradiction is found.
     
     Formula: ={{CountOfContradictions}} = 0
     """
@@ -99,7 +99,7 @@ def calc_reasoning_is_consistent(count_of_contradictions):
 
 def calc_reasoning_summary(count_of_stated_facts, count_of_conclusions, count_of_contradictions):
     """
-    Order 6. The world in one line.
+    The whole world in one line.
     
     Formula: =CONCAT({{CountOfStatedFacts}}, " stated facts, ", {{CountOfConclusions}}, " conclusions, ", {{CountOfContradictions}}, " contradictions")
     """
@@ -110,7 +110,7 @@ def compute_reasoning_fields(record: dict) -> dict:
     """
     Compute all calculated fields for Reasoning.
     
-    The one world the rules reason over, and the switch of each of her five rules. Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up here.
+    The one world the rules reason over, and the switch of each of her five rules. Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row.
     """
     result = dict(record)
 
@@ -121,12 +121,12 @@ def compute_reasoning_fields(record: dict) -> dict:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
     try:
-        result['count_of_stated_facts'] = calc_reasoning_count_of_stated_facts(result.get('count_of_stated_parenthoods'), result.get('count_of_stated_marriages'), result.get('count_of_stated_friendships'), result.get('count_of_stated_individual_facts'), result.get('count_of_current_grade_levels'), result.get('count_of_current_roles'))
+        result['count_of_stated_facts'] = calc_reasoning_count_of_stated_facts(result.get('count_of_stated_parent_of'), result.get('count_of_stated_child_of'), result.get('count_of_stated_marriages'), result.get('count_of_stated_friendships'), result.get('count_of_stated_enrollments'), result.get('count_of_stated_individual_facts'), result.get('count_of_current_grade_levels'), result.get('count_of_current_roles'), result.get('count_of_other_facts'))
     except Exception as _field_exc:
         result['count_of_stated_facts'] = None
         result.setdefault('_erb_errors', {})['count_of_stated_facts'] = str(_field_exc)
     try:
-        result['count_of_conclusions'] = calc_reasoning_count_of_conclusions(result.get('count_of_child_of_conclusions'), result.get('count_of_mirrored_marriages'), result.get('count_of_mirrored_friendships'), result.get('count_of_grandparent_conclusions'), result.get('count_of_person_conclusions'), result.get('count_of_school_conclusions'))
+        result['count_of_conclusions'] = calc_reasoning_count_of_conclusions(result.get('count_of_child_of_conclusions'), result.get('count_of_parent_of_conclusions'), result.get('count_of_mirrored_marriages'), result.get('count_of_mirrored_friendships'), result.get('count_of_grandparent_conclusions'), result.get('count_of_person_conclusions'), result.get('count_of_school_conclusions'))
     except Exception as _field_exc:
         result['count_of_conclusions'] = None
         result.setdefault('_erb_errors', {})['count_of_conclusions'] = str(_field_exc)
@@ -190,14 +190,14 @@ def compute_portraits_fields(record: dict) -> dict:
 
 # =============================================================================
 # INDIVIDUALS
-# Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, the place it attends, whether it is asserted to be a Person or a School. Its current grade level and role come from their records. Class membership is a formula, not a table, because it is concluded: no one stated that South Park Elementary is a School.
+# Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, and whether it is asserted to be a Person or a School. Whether it IS a Person or a School is a formula, because the Domain and range rule can conclude it. Everything it is linked to (parents, children, grandchildren, spouses, friends, schools, students) rolls up here.
 # =============================================================================
 
 # Level 1
 
 def calc_individuals_name(label):
     """
-    Order 1. The individual's name.
+    The individual's name.
     
     Formula: ={{Label}}
     """
@@ -205,97 +205,113 @@ def calc_individuals_name(label):
 
 def calc_individuals_has_age(age):
     """
-    Order 1. An age is stated.
+    An age is stated.
     
     Formula: ={{Age}} <> "" 
     """
     return (not (age is None or age == ""))
 
-def calc_individuals_has_attends(attends):
+def calc_individuals_latest_grade_level_record(count_of_grade_level_records, individual_id, latest_grade_level_seq):
     """
-    Order 1. A place attended is stated.
+    Key of the latest hasGradeLevel record.
     
-    Formula: ={{Attends}} <> "" 
+    Formula: =IF({{CountOfGradeLevelRecords}} > 0, CONCAT({{IndividualId}}, "|hasGradeLevel|", {{LatestGradeLevelSeq}}), "")
     """
-    return (not (attends is None or attends == ""))
+    return ((_erb.erb_text(individual_id) + '|hasGradeLevel|' + _erb.erb_text(latest_grade_level_seq)) if _erb.erb_bool3(_erb.erb_cmp(count_of_grade_level_records, '>', 0)) else '')
 
-def calc_individuals_has_grade_level(count_of_grade_levels_on):
+def calc_individuals_latest_role_record(count_of_role_records, individual_id, latest_role_seq):
     """
-    Order 2. A grade level is in effect.
+    Key of the latest hasRole record.
     
-    Formula: ={{CountOfGradeLevelsOn}} > 0
+    Formula: =IF({{CountOfRoleRecords}} > 0, CONCAT({{IndividualId}}, "|hasRole|", {{LatestRoleSeq}}), "")
     """
-    return _erb.erb_cmp(count_of_grade_levels_on, '>', 0)
+    return ((_erb.erb_text(individual_id) + '|hasRole|' + _erb.erb_text(latest_role_seq)) if _erb.erb_bool3(_erb.erb_cmp(count_of_role_records, '>', 0)) else '')
 
-def calc_individuals_has_role(count_of_roles_on):
+def calc_individuals_has_person_evidence(school_count, has_grade_level, has_role):
     """
-    Order 2. A role is in effect.
+    Something is stated that only a Person has: it attends a place, or has a grade level or a role.
     
-    Formula: ={{CountOfRolesOn}} > 0
+    Formula: =OR({{SchoolCount}} > 0, {{HasGradeLevel}}, {{HasRole}})
     """
-    return _erb.erb_cmp(count_of_roles_on, '>', 0)
+    return _erb.erb_or(_erb.erb_bool3(_erb.erb_cmp(school_count, '>', 0)), _erb.erb_bool3(has_grade_level), _erb.erb_bool3(has_role))
 
-def calc_individuals_is_school_by_range(domain_range_is_on, attended_by_count):
+def calc_individuals_is_school_by_range(domain_range_is_on, student_count):
     """
-    Order 2. The range rule makes this individual a School: someone attends it.
+    The Domain and range rule makes this individual a School: somebody attends it.
     
-    Formula: =AND({{DomainRangeIsOn}}, {{AttendedByCount}} > 0)
+    Formula: =AND({{DomainRangeIsOn}}, {{StudentCount}} > 0)
     """
-    return _erb.erb_and(_erb.erb_bool3(domain_range_is_on), _erb.erb_bool3(_erb.erb_cmp(attended_by_count, '>', 0)))
+    return _erb.erb_and(_erb.erb_bool3(domain_range_is_on), _erb.erb_bool3(_erb.erb_cmp(student_count, '>', 0)))
 
-def calc_individuals_spouse_count(stated_spouse_count, mirrored_spouse_count):
+def calc_individuals_is_spouse_of_fact_count(stated_spouse_count, mirrored_spouse_count):
     """
-    Order 4. Spouses: isSpouseOf facts about this individual, stated or mirrored.
+    Her isSpouseOf facts about this individual that hold.
     
     Formula: ={{StatedSpouseCount}} + {{MirroredSpouseCount}}
     """
     return _erb.erb_integer(_erb.erb_add(stated_spouse_count, mirrored_spouse_count))
 
-def calc_individuals_friend_count(stated_friend_count, mirrored_friend_count):
+def calc_individuals_spouse_count(stated_spouse_count, spouse_stated_only_by_other_count):
     """
-    Order 4. Friends: isFriendOf facts about this individual, stated or mirrored.
+    Spouses, whichever partner stated the marriage.
+    
+    Formula: ={{StatedSpouseCount}} + {{SpouseStatedOnlyByOtherCount}}
+    """
+    return _erb.erb_integer(_erb.erb_add(stated_spouse_count, spouse_stated_only_by_other_count))
+
+def calc_individuals_is_friend_of_fact_count(stated_friend_count, mirrored_friend_count):
+    """
+    Her isFriendOf facts about this individual that hold.
     
     Formula: ={{StatedFriendCount}} + {{MirroredFriendCount}}
     """
     return _erb.erb_integer(_erb.erb_add(stated_friend_count, mirrored_friend_count))
 
+def calc_individuals_friend_count(stated_friend_count, friend_stated_only_by_other_count):
+    """
+    Friends, whichever of the two stated the friendship.
+    
+    Formula: ={{StatedFriendCount}} + {{FriendStatedOnlyByOtherCount}}
+    """
+    return _erb.erb_integer(_erb.erb_add(stated_friend_count, friend_stated_only_by_other_count))
+
 # Level 2
 
-def calc_individuals_stated_fact_count(is_asserted_person, is_asserted_school, has_age, has_attends):
+def calc_individuals_stated_fact_count(is_asserted_person, is_asserted_school, has_age):
     """
-    Order 2. Stated facts held on this row: is a Person, is a School, has age, attends.
+    Facts stated on this row itself.
     
-    Formula: =IF({{IsAssertedPerson}}, 1, 0) + IF({{IsAssertedSchool}}, 1, 0) + IF({{HasAge}}, 1, 0) + IF({{HasAttends}}, 1, 0)
+    Formula: =IF({{IsAssertedPerson}}, 1, 0) + IF({{IsAssertedSchool}}, 1, 0) + IF({{HasAge}}, 1, 0)
     """
-    return _erb.erb_integer(_erb.erb_add(_erb.erb_add(_erb.erb_add((1 if (is_asserted_person is True) else 0), (1 if (is_asserted_school is True) else 0)), (1 if _erb.erb_bool3(has_age) else 0)), (1 if _erb.erb_bool3(has_attends) else 0)))
+    return _erb.erb_integer(_erb.erb_add(_erb.erb_add((1 if (is_asserted_person is True) else 0), (1 if (is_asserted_school is True) else 0)), (1 if _erb.erb_bool3(has_age) else 0)))
 
-def calc_individuals_current_grade_level_record(has_grade_level, individual_id, latest_grade_level_seq):
+def calc_individuals_current_grade_level_record(has_grade_level, latest_grade_level_record):
     """
-    Order 3. Key of the grade level record in effect.
+    Key of the hasGradeLevel record in effect, when there is one.
     
-    Formula: =IF({{HasGradeLevel}}, CONCAT({{IndividualId}}, "|grade|", {{LatestGradeLevelSeq}}), "")
+    Formula: =IF({{HasGradeLevel}}, {{LatestGradeLevelRecord}}, "")
     """
-    return ((_erb.erb_text(individual_id) + '|grade|' + _erb.erb_text(latest_grade_level_seq)) if _erb.erb_bool3(has_grade_level) else '')
+    return (latest_grade_level_record if _erb.erb_bool3(has_grade_level) else '')
 
-def calc_individuals_current_role_record(has_role, individual_id, latest_role_seq):
+def calc_individuals_current_role_record(has_role, latest_role_record):
     """
-    Order 3. Key of the role record in effect.
+    Key of the hasRole record in effect, when there is one.
     
-    Formula: =IF({{HasRole}}, CONCAT({{IndividualId}}, "|role|", {{LatestRoleSeq}}), "")
+    Formula: =IF({{HasRole}}, {{LatestRoleRecord}}, "")
     """
-    return ((_erb.erb_text(individual_id) + '|role|' + _erb.erb_text(latest_role_seq)) if _erb.erb_bool3(has_role) else '')
+    return (latest_role_record if _erb.erb_bool3(has_role) else '')
 
-def calc_individuals_has_person_evidence(has_attends, has_grade_level, has_role):
+def calc_individuals_is_person_by_domain(domain_range_is_on, has_person_evidence):
     """
-    Order 3. Something is stated that only a Person can have: a place attended, a grade level or a role (the domain of attends, hasGradeLevel and hasRole).
+    The Domain and range rule makes this individual a Person.
     
-    Formula: =OR({{HasAttends}}, {{HasGradeLevel}}, {{HasRole}})
+    Formula: =AND({{DomainRangeIsOn}}, {{HasPersonEvidence}})
     """
-    return _erb.erb_or(_erb.erb_bool3(has_attends), _erb.erb_bool3(has_grade_level), _erb.erb_bool3(has_role))
+    return _erb.erb_and(_erb.erb_bool3(domain_range_is_on), _erb.erb_bool3(has_person_evidence))
 
 def calc_individuals_is_school(is_asserted_school, is_school_by_range):
     """
-    Order 3. A School, asserted or concluded. Open world: true, or not known.
+    Known to be a School: asserted or concluded. Not known otherwise.
     
     Formula: =IF(OR({{IsAssertedSchool}}, {{IsSchoolByRange}}), TRUE())
     """
@@ -303,7 +319,7 @@ def calc_individuals_is_school(is_asserted_school, is_school_by_range):
 
 def calc_individuals_is_school_concluded(is_school_by_range, is_asserted_school):
     """
-    Order 3. A School only because the range rule says so.
+    Concluded to be a School, with nobody having stated it.
     
     Formula: =IF(AND({{IsSchoolByRange}}, NOT({{IsAssertedSchool}})), TRUE())
     """
@@ -311,19 +327,9 @@ def calc_individuals_is_school_concluded(is_school_by_range, is_asserted_school)
 
 # Level 3
 
-def calc_individuals_is_person_by_domain(domain_range_is_on, has_person_evidence):
-    """
-    Order 4. The domain rule makes this individual a Person.
-    
-    Formula: =AND({{DomainRangeIsOn}}, {{HasPersonEvidence}})
-    """
-    return _erb.erb_and(_erb.erb_bool3(domain_range_is_on), _erb.erb_bool3(has_person_evidence))
-
-# Level 4
-
 def calc_individuals_is_person(is_asserted_person, is_person_by_domain):
     """
-    Order 5. A Person, asserted or concluded. Open world: true, or not known.
+    Known to be a Person: asserted or concluded. Not known otherwise (never false).
     
     Formula: =IF(OR({{IsAssertedPerson}}, {{IsPersonByDomain}}), TRUE())
     """
@@ -331,18 +337,28 @@ def calc_individuals_is_person(is_asserted_person, is_person_by_domain):
 
 def calc_individuals_is_person_concluded(is_person_by_domain, is_asserted_person):
     """
-    Order 5. A Person only because the domain rule says so.
+    Concluded to be a Person, with nobody having stated it.
     
     Formula: =IF(AND({{IsPersonByDomain}}, NOT({{IsAssertedPerson}})), TRUE())
     """
     return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(is_person_by_domain), _erb.erb_bool3(_erb.erb_not((is_asserted_person is True))))) else None)
+
+# Level 4
+
+def calc_individuals_classes(is_person, is_school):
+    """
+    What this individual is known to be.
+    
+    Formula: =IF(AND({{IsPerson}}, {{IsSchool}}), "Person, School", IF({{IsPerson}}, "Person", IF({{IsSchool}}, "School", "")))
+    """
+    return ('Person, School' if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(is_person), _erb.erb_bool3(is_school))) else ('Person' if _erb.erb_bool3(is_person) else ('School' if _erb.erb_bool3(is_school) else '')))
 
 
 def compute_individuals_fields(record: dict) -> dict:
     """
     Compute all calculated fields for Individuals.
     
-    Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, the place it attends, whether it is asserted to be a Person or a School. Its current grade level and role come from their records. Class membership is a formula, not a table, because it is concluded: no one stated that South Park Elementary is a School.
+    Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, and whether it is asserted to be a Person or a School. Whether it IS a Person or a School is a formula, because the Domain and range rule can conclude it. Everything it is linked to (parents, children, grandchildren, spouses, friends, schools, students) rolls up here.
     """
     result = dict(record)
 
@@ -358,57 +374,67 @@ def compute_individuals_fields(record: dict) -> dict:
         result['has_age'] = None
         result.setdefault('_erb_errors', {})['has_age'] = str(_field_exc)
     try:
-        result['has_attends'] = calc_individuals_has_attends(result.get('attends'))
+        result['latest_grade_level_record'] = calc_individuals_latest_grade_level_record(result.get('count_of_grade_level_records'), result.get('individual_id'), result.get('latest_grade_level_seq'))
     except Exception as _field_exc:
-        result['has_attends'] = None
-        result.setdefault('_erb_errors', {})['has_attends'] = str(_field_exc)
+        result['latest_grade_level_record'] = None
+        result.setdefault('_erb_errors', {})['latest_grade_level_record'] = str(_field_exc)
     try:
-        result['has_grade_level'] = calc_individuals_has_grade_level(result.get('count_of_grade_levels_on'))
+        result['latest_role_record'] = calc_individuals_latest_role_record(result.get('count_of_role_records'), result.get('individual_id'), result.get('latest_role_seq'))
     except Exception as _field_exc:
-        result['has_grade_level'] = None
-        result.setdefault('_erb_errors', {})['has_grade_level'] = str(_field_exc)
+        result['latest_role_record'] = None
+        result.setdefault('_erb_errors', {})['latest_role_record'] = str(_field_exc)
     try:
-        result['has_role'] = calc_individuals_has_role(result.get('count_of_roles_on'))
+        result['has_person_evidence'] = calc_individuals_has_person_evidence(result.get('school_count'), result.get('has_grade_level'), result.get('has_role'))
     except Exception as _field_exc:
-        result['has_role'] = None
-        result.setdefault('_erb_errors', {})['has_role'] = str(_field_exc)
+        result['has_person_evidence'] = None
+        result.setdefault('_erb_errors', {})['has_person_evidence'] = str(_field_exc)
     try:
-        result['is_school_by_range'] = calc_individuals_is_school_by_range(result.get('domain_range_is_on'), result.get('attended_by_count'))
+        result['is_school_by_range'] = calc_individuals_is_school_by_range(result.get('domain_range_is_on'), result.get('student_count'))
     except Exception as _field_exc:
         result['is_school_by_range'] = None
         result.setdefault('_erb_errors', {})['is_school_by_range'] = str(_field_exc)
     try:
-        result['spouse_count'] = calc_individuals_spouse_count(result.get('stated_spouse_count'), result.get('mirrored_spouse_count'))
+        result['is_spouse_of_fact_count'] = calc_individuals_is_spouse_of_fact_count(result.get('stated_spouse_count'), result.get('mirrored_spouse_count'))
+    except Exception as _field_exc:
+        result['is_spouse_of_fact_count'] = None
+        result.setdefault('_erb_errors', {})['is_spouse_of_fact_count'] = str(_field_exc)
+    try:
+        result['spouse_count'] = calc_individuals_spouse_count(result.get('stated_spouse_count'), result.get('spouse_stated_only_by_other_count'))
     except Exception as _field_exc:
         result['spouse_count'] = None
         result.setdefault('_erb_errors', {})['spouse_count'] = str(_field_exc)
     try:
-        result['friend_count'] = calc_individuals_friend_count(result.get('stated_friend_count'), result.get('mirrored_friend_count'))
+        result['is_friend_of_fact_count'] = calc_individuals_is_friend_of_fact_count(result.get('stated_friend_count'), result.get('mirrored_friend_count'))
+    except Exception as _field_exc:
+        result['is_friend_of_fact_count'] = None
+        result.setdefault('_erb_errors', {})['is_friend_of_fact_count'] = str(_field_exc)
+    try:
+        result['friend_count'] = calc_individuals_friend_count(result.get('stated_friend_count'), result.get('friend_stated_only_by_other_count'))
     except Exception as _field_exc:
         result['friend_count'] = None
         result.setdefault('_erb_errors', {})['friend_count'] = str(_field_exc)
 
     # Level 2 calculations
     try:
-        result['stated_fact_count'] = calc_individuals_stated_fact_count(result.get('is_asserted_person'), result.get('is_asserted_school'), result.get('has_age'), result.get('has_attends'))
+        result['stated_fact_count'] = calc_individuals_stated_fact_count(result.get('is_asserted_person'), result.get('is_asserted_school'), result.get('has_age'))
     except Exception as _field_exc:
         result['stated_fact_count'] = None
         result.setdefault('_erb_errors', {})['stated_fact_count'] = str(_field_exc)
     try:
-        result['current_grade_level_record'] = calc_individuals_current_grade_level_record(result.get('has_grade_level'), result.get('individual_id'), result.get('latest_grade_level_seq'))
+        result['current_grade_level_record'] = calc_individuals_current_grade_level_record(result.get('has_grade_level'), result.get('latest_grade_level_record'))
     except Exception as _field_exc:
         result['current_grade_level_record'] = None
         result.setdefault('_erb_errors', {})['current_grade_level_record'] = str(_field_exc)
     try:
-        result['current_role_record'] = calc_individuals_current_role_record(result.get('has_role'), result.get('individual_id'), result.get('latest_role_seq'))
+        result['current_role_record'] = calc_individuals_current_role_record(result.get('has_role'), result.get('latest_role_record'))
     except Exception as _field_exc:
         result['current_role_record'] = None
         result.setdefault('_erb_errors', {})['current_role_record'] = str(_field_exc)
     try:
-        result['has_person_evidence'] = calc_individuals_has_person_evidence(result.get('has_attends'), result.get('has_grade_level'), result.get('has_role'))
+        result['is_person_by_domain'] = calc_individuals_is_person_by_domain(result.get('domain_range_is_on'), result.get('has_person_evidence'))
     except Exception as _field_exc:
-        result['has_person_evidence'] = None
-        result.setdefault('_erb_errors', {})['has_person_evidence'] = str(_field_exc)
+        result['is_person_by_domain'] = None
+        result.setdefault('_erb_errors', {})['is_person_by_domain'] = str(_field_exc)
     try:
         result['is_school'] = calc_individuals_is_school(result.get('is_asserted_school'), result.get('is_school_by_range'))
     except Exception as _field_exc:
@@ -422,13 +448,6 @@ def compute_individuals_fields(record: dict) -> dict:
 
     # Level 3 calculations
     try:
-        result['is_person_by_domain'] = calc_individuals_is_person_by_domain(result.get('domain_range_is_on'), result.get('has_person_evidence'))
-    except Exception as _field_exc:
-        result['is_person_by_domain'] = None
-        result.setdefault('_erb_errors', {})['is_person_by_domain'] = str(_field_exc)
-
-    # Level 4 calculations
-    try:
         result['is_person'] = calc_individuals_is_person(result.get('is_asserted_person'), result.get('is_person_by_domain'))
     except Exception as _field_exc:
         result['is_person'] = None
@@ -439,8 +458,15 @@ def compute_individuals_fields(record: dict) -> dict:
         result['is_person_concluded'] = None
         result.setdefault('_erb_errors', {})['is_person_concluded'] = str(_field_exc)
 
+    # Level 4 calculations
+    try:
+        result['classes'] = calc_individuals_classes(result.get('is_person'), result.get('is_school'))
+    except Exception as _field_exc:
+        result['classes'] = None
+        result.setdefault('_erb_errors', {})['classes'] = str(_field_exc)
+
     # Convert empty strings to None for string fields
-    for key in ['name', 'current_grade_level_record', 'current_role_record']:
+    for key in ['name', 'latest_grade_level_record', 'current_grade_level_record', 'latest_role_record', 'current_role_record', 'classes']:
         if result.get(key) == '':
             result[key] = None
 
@@ -448,49 +474,99 @@ def compute_individuals_fields(record: dict) -> dict:
 
 # =============================================================================
 # PARENTHOODS
-# One row per stated isParentOf fact. A person has many children and a child more than one parent, so the link is its own entity with two links to Individuals. The inverse rule's isChildOf is not stored: it is this row read from the child's end.
+# One row per parenthood: a parent and a child. Her ontology states it from either end (isParentOf, isChildOf), so the row says which end stated it, and her Inverse rule is the row read from the other end: nothing more is stored. A person has many children and a child more than one parent, so the link is an entity of its own.
 # =============================================================================
 
 # Level 1
 
 def calc_parenthoods_name(parent_label, child_label):
     """
-    Order 2. The stated fact in words.
+    The parenthood in words, from the parent's end.
     
     Formula: =CONCAT({{ParentLabel}}, " is parent of ", {{ChildLabel}})
     """
     return (_erb.erb_text(parent_label) + ' is parent of ' + _erb.erb_text(child_label))
 
-def calc_parenthoods_child_of_holds(inverse_is_on):
+def calc_parenthoods_parent_of_holds(is_stated_as_parent_of, inverse_is_on, is_stated_as_child_of):
     """
-    Order 2. The inverse rule concludes the child is child of the parent. Open world: true, or not known.
+    Her isParentOf fact holds: stated, or the Inverse rule reads it from the child's statement.
     
-    Formula: =IF({{InverseIsOn}}, TRUE())
+    Formula: =IF(OR({{IsStatedAsParentOf}}, AND({{InverseIsOn}}, {{IsStatedAsChildOf}})), TRUE())
     """
-    return (True if _erb.erb_bool3(inverse_is_on) else None)
+    return (True if _erb.erb_bool3(_erb.erb_or((is_stated_as_parent_of is True), _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(inverse_is_on), (is_stated_as_child_of is True))))) else None)
+
+def calc_parenthoods_child_of_holds(is_stated_as_child_of, inverse_is_on, is_stated_as_parent_of):
+    """
+    Her isChildOf fact holds: stated, or the Inverse rule reads it from the parent's statement.
+    
+    Formula: =IF(OR({{IsStatedAsChildOf}}, AND({{InverseIsOn}}, {{IsStatedAsParentOf}})), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_or((is_stated_as_child_of is True), _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(inverse_is_on), (is_stated_as_parent_of is True))))) else None)
 
 def calc_parenthoods_child_of_sentence(child_label, parent_label):
     """
-    Order 2. The inverse fact in words.
+    The parenthood in words, from the child's end.
     
     Formula: =CONCAT({{ChildLabel}}, " is child of ", {{ParentLabel}})
     """
     return (_erb.erb_text(child_label) + ' is child of ' + _erb.erb_text(parent_label))
 
-def calc_parenthoods_is_contradiction(disjoint_is_on, spouse_as_stated_count, spouse_as_mirrored_count):
+def calc_parenthoods_parent_child_key(parent, child):
     """
-    Order 4. The disjoint rule: the parent is also the child's spouse. Open world: true, or not known.
+    The pair, parent first.
     
-    Formula: =IF(AND({{DisjointIsOn}}, {{SpouseAsStatedCount}} + {{SpouseAsMirroredCount}} > 0), TRUE())
+    Formula: =CONCAT({{Parent}}, "|", {{Child}})
     """
-    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(disjoint_is_on), _erb.erb_bool3(_erb.erb_cmp(_erb.erb_add(spouse_as_stated_count, spouse_as_mirrored_count), '>', 0)))) else None)
+    return (_erb.erb_text(parent) + '|' + _erb.erb_text(child))
+
+def calc_parenthoods_child_parent_key(child, parent):
+    """
+    The pair, child first.
+    
+    Formula: =CONCAT({{Child}}, "|", {{Parent}})
+    """
+    return (_erb.erb_text(child) + '|' + _erb.erb_text(parent))
+
+def calc_parenthoods_parent_is_spouse_of_child(spouse_as_stated_count, symmetric_is_on, spouse_as_mirrored_count):
+    """
+    The parent is also the child's spouse: stated, or mirrored by the Symmetric rule.
+    
+    Formula: =OR({{SpouseAsStatedCount}} > 0, AND({{SymmetricIsOn}}, {{SpouseAsMirroredCount}} > 0))
+    """
+    return _erb.erb_or(_erb.erb_bool3(_erb.erb_cmp(spouse_as_stated_count, '>', 0)), _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(symmetric_is_on), _erb.erb_bool3(_erb.erb_cmp(spouse_as_mirrored_count, '>', 0)))))
+
+# Level 2
+
+def calc_parenthoods_parent_of_is_concluded(parent_of_holds, is_stated_as_parent_of):
+    """
+    isParentOf is a conclusion here: it holds and nobody stated it.
+    
+    Formula: =IF(AND({{ParentOfHolds}}, NOT({{IsStatedAsParentOf}})), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(parent_of_holds), _erb.erb_bool3(_erb.erb_not((is_stated_as_parent_of is True))))) else None)
+
+def calc_parenthoods_child_of_is_concluded(child_of_holds, is_stated_as_child_of):
+    """
+    isChildOf is a conclusion here: it holds and nobody stated it.
+    
+    Formula: =IF(AND({{ChildOfHolds}}, NOT({{IsStatedAsChildOf}})), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(child_of_holds), _erb.erb_bool3(_erb.erb_not((is_stated_as_child_of is True))))) else None)
+
+def calc_parenthoods_is_contradiction(disjoint_is_on, parent_of_holds, parent_is_spouse_of_child):
+    """
+    The Disjoint rule objects: the parent is also the spouse of the same person.
+    
+    Formula: =IF(AND({{DisjointIsOn}}, {{ParentOfHolds}}, {{ParentIsSpouseOfChild}}), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(disjoint_is_on), _erb.erb_bool3(parent_of_holds), _erb.erb_bool3(parent_is_spouse_of_child))) else None)
 
 
 def compute_parenthoods_fields(record: dict) -> dict:
     """
     Compute all calculated fields for Parenthoods.
     
-    One row per stated isParentOf fact. A person has many children and a child more than one parent, so the link is its own entity with two links to Individuals. The inverse rule's isChildOf is not stored: it is this row read from the child's end.
+    One row per parenthood: a parent and a child. Her ontology states it from either end (isParentOf, isChildOf), so the row says which end stated it, and her Inverse rule is the row read from the other end: nothing more is stored. A person has many children and a child more than one parent, so the link is an entity of its own.
     """
     result = dict(record)
 
@@ -501,7 +577,12 @@ def compute_parenthoods_fields(record: dict) -> dict:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
     try:
-        result['child_of_holds'] = calc_parenthoods_child_of_holds(result.get('inverse_is_on'))
+        result['parent_of_holds'] = calc_parenthoods_parent_of_holds(result.get('is_stated_as_parent_of'), result.get('inverse_is_on'), result.get('is_stated_as_child_of'))
+    except Exception as _field_exc:
+        result['parent_of_holds'] = None
+        result.setdefault('_erb_errors', {})['parent_of_holds'] = str(_field_exc)
+    try:
+        result['child_of_holds'] = calc_parenthoods_child_of_holds(result.get('is_stated_as_child_of'), result.get('inverse_is_on'), result.get('is_stated_as_parent_of'))
     except Exception as _field_exc:
         result['child_of_holds'] = None
         result.setdefault('_erb_errors', {})['child_of_holds'] = str(_field_exc)
@@ -511,13 +592,40 @@ def compute_parenthoods_fields(record: dict) -> dict:
         result['child_of_sentence'] = None
         result.setdefault('_erb_errors', {})['child_of_sentence'] = str(_field_exc)
     try:
-        result['is_contradiction'] = calc_parenthoods_is_contradiction(result.get('disjoint_is_on'), result.get('spouse_as_stated_count'), result.get('spouse_as_mirrored_count'))
+        result['parent_child_key'] = calc_parenthoods_parent_child_key(result.get('parent'), result.get('child'))
+    except Exception as _field_exc:
+        result['parent_child_key'] = None
+        result.setdefault('_erb_errors', {})['parent_child_key'] = str(_field_exc)
+    try:
+        result['child_parent_key'] = calc_parenthoods_child_parent_key(result.get('child'), result.get('parent'))
+    except Exception as _field_exc:
+        result['child_parent_key'] = None
+        result.setdefault('_erb_errors', {})['child_parent_key'] = str(_field_exc)
+    try:
+        result['parent_is_spouse_of_child'] = calc_parenthoods_parent_is_spouse_of_child(result.get('spouse_as_stated_count'), result.get('symmetric_is_on'), result.get('spouse_as_mirrored_count'))
+    except Exception as _field_exc:
+        result['parent_is_spouse_of_child'] = None
+        result.setdefault('_erb_errors', {})['parent_is_spouse_of_child'] = str(_field_exc)
+
+    # Level 2 calculations
+    try:
+        result['parent_of_is_concluded'] = calc_parenthoods_parent_of_is_concluded(result.get('parent_of_holds'), result.get('is_stated_as_parent_of'))
+    except Exception as _field_exc:
+        result['parent_of_is_concluded'] = None
+        result.setdefault('_erb_errors', {})['parent_of_is_concluded'] = str(_field_exc)
+    try:
+        result['child_of_is_concluded'] = calc_parenthoods_child_of_is_concluded(result.get('child_of_holds'), result.get('is_stated_as_child_of'))
+    except Exception as _field_exc:
+        result['child_of_is_concluded'] = None
+        result.setdefault('_erb_errors', {})['child_of_is_concluded'] = str(_field_exc)
+    try:
+        result['is_contradiction'] = calc_parenthoods_is_contradiction(result.get('disjoint_is_on'), result.get('parent_of_holds'), result.get('parent_is_spouse_of_child'))
     except Exception as _field_exc:
         result['is_contradiction'] = None
         result.setdefault('_erb_errors', {})['is_contradiction'] = str(_field_exc)
 
     # Convert empty strings to None for string fields
-    for key in ['name', 'child_of_sentence']:
+    for key in ['name', 'child_of_sentence', 'parent_child_key', 'child_parent_key']:
         if result.get(key) == '':
             result[key] = None
 
@@ -525,41 +633,83 @@ def compute_parenthoods_fields(record: dict) -> dict:
 
 # =============================================================================
 # MARRIAGES
-# One row per stated isSpouseOf fact. A marriage has no direction: the symmetric rule is the same row counted from its second partner's end.
+# One row per stated isSpouseOf fact. A marriage has no direction: her Symmetric rule is the same row read from its second partner's end, a conclusion unless that partner stated it too.
 # =============================================================================
 
 # Level 1
 
 def calc_marriages_name(partner_a_label, partner_b_label):
     """
-    Order 2. The stated fact in words.
+    The stated fact in words.
     
     Formula: =CONCAT({{PartnerALabel}}, " is spouse of ", {{PartnerBLabel}})
     """
     return (_erb.erb_text(partner_a_label) + ' is spouse of ' + _erb.erb_text(partner_b_label))
 
-def calc_marriages_mirror_holds(symmetric_is_on):
+def calc_marriages_pair_key(partner_a, partner_b):
     """
-    Order 2. The symmetric rule concludes the second partner is spouse of the first. Open world: true, or not known.
+    The pair as stated.
     
-    Formula: =IF({{SymmetricIsOn}}, TRUE())
+    Formula: =CONCAT({{PartnerA}}, "|", {{PartnerB}})
     """
-    return (True if _erb.erb_bool3(symmetric_is_on) else None)
+    return (_erb.erb_text(partner_a) + '|' + _erb.erb_text(partner_b))
+
+def calc_marriages_reverse_key(partner_b, partner_a):
+    """
+    The same pair from the other end.
+    
+    Formula: =CONCAT({{PartnerB}}, "|", {{PartnerA}})
+    """
+    return (_erb.erb_text(partner_b) + '|' + _erb.erb_text(partner_a))
+
+def calc_marriages_reverse_is_stated(reverse_stated_count):
+    """
+    The other one stated it too.
+    
+    Formula: ={{ReverseStatedCount}} > 0
+    """
+    return _erb.erb_cmp(reverse_stated_count, '>', 0)
 
 def calc_marriages_mirror_sentence(partner_b_label, partner_a_label):
     """
-    Order 2. The mirrored fact in words.
+    The mirrored fact in words.
     
     Formula: =CONCAT({{PartnerBLabel}}, " is spouse of ", {{PartnerALabel}})
     """
     return (_erb.erb_text(partner_b_label) + ' is spouse of ' + _erb.erb_text(partner_a_label))
+
+# Level 2
+
+def calc_marriages_is_only_statement(reverse_is_stated):
+    """
+    This is the only row for this pair.
+    
+    Formula: =NOT({{ReverseIsStated}})
+    """
+    return _erb.erb_not(_erb.erb_bool3(reverse_is_stated))
+
+def calc_marriages_mirror_holds(symmetric_is_on, reverse_is_stated):
+    """
+    Her isSpouseOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.
+    
+    Formula: =IF(OR({{SymmetricIsOn}}, {{ReverseIsStated}}), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(symmetric_is_on), _erb.erb_bool3(reverse_is_stated))) else None)
+
+def calc_marriages_mirror_is_concluded(symmetric_is_on, reverse_is_stated):
+    """
+    The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.
+    
+    Formula: =IF(AND({{SymmetricIsOn}}, NOT({{ReverseIsStated}})), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(symmetric_is_on), _erb.erb_bool3(_erb.erb_not(_erb.erb_bool3(reverse_is_stated))))) else None)
 
 
 def compute_marriages_fields(record: dict) -> dict:
     """
     Compute all calculated fields for Marriages.
     
-    One row per stated isSpouseOf fact. A marriage has no direction: the symmetric rule is the same row counted from its second partner's end.
+    One row per stated isSpouseOf fact. A marriage has no direction: her Symmetric rule is the same row read from its second partner's end, a conclusion unless that partner stated it too.
     """
     result = dict(record)
 
@@ -570,18 +720,45 @@ def compute_marriages_fields(record: dict) -> dict:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
     try:
-        result['mirror_holds'] = calc_marriages_mirror_holds(result.get('symmetric_is_on'))
+        result['pair_key'] = calc_marriages_pair_key(result.get('partner_a'), result.get('partner_b'))
     except Exception as _field_exc:
-        result['mirror_holds'] = None
-        result.setdefault('_erb_errors', {})['mirror_holds'] = str(_field_exc)
+        result['pair_key'] = None
+        result.setdefault('_erb_errors', {})['pair_key'] = str(_field_exc)
+    try:
+        result['reverse_key'] = calc_marriages_reverse_key(result.get('partner_b'), result.get('partner_a'))
+    except Exception as _field_exc:
+        result['reverse_key'] = None
+        result.setdefault('_erb_errors', {})['reverse_key'] = str(_field_exc)
+    try:
+        result['reverse_is_stated'] = calc_marriages_reverse_is_stated(result.get('reverse_stated_count'))
+    except Exception as _field_exc:
+        result['reverse_is_stated'] = None
+        result.setdefault('_erb_errors', {})['reverse_is_stated'] = str(_field_exc)
     try:
         result['mirror_sentence'] = calc_marriages_mirror_sentence(result.get('partner_b_label'), result.get('partner_a_label'))
     except Exception as _field_exc:
         result['mirror_sentence'] = None
         result.setdefault('_erb_errors', {})['mirror_sentence'] = str(_field_exc)
 
+    # Level 2 calculations
+    try:
+        result['is_only_statement'] = calc_marriages_is_only_statement(result.get('reverse_is_stated'))
+    except Exception as _field_exc:
+        result['is_only_statement'] = None
+        result.setdefault('_erb_errors', {})['is_only_statement'] = str(_field_exc)
+    try:
+        result['mirror_holds'] = calc_marriages_mirror_holds(result.get('symmetric_is_on'), result.get('reverse_is_stated'))
+    except Exception as _field_exc:
+        result['mirror_holds'] = None
+        result.setdefault('_erb_errors', {})['mirror_holds'] = str(_field_exc)
+    try:
+        result['mirror_is_concluded'] = calc_marriages_mirror_is_concluded(result.get('symmetric_is_on'), result.get('reverse_is_stated'))
+    except Exception as _field_exc:
+        result['mirror_is_concluded'] = None
+        result.setdefault('_erb_errors', {})['mirror_is_concluded'] = str(_field_exc)
+
     # Convert empty strings to None for string fields
-    for key in ['name', 'mirror_sentence']:
+    for key in ['name', 'pair_key', 'reverse_key', 'mirror_sentence']:
         if result.get(key) == '':
             result[key] = None
 
@@ -589,41 +766,83 @@ def compute_marriages_fields(record: dict) -> dict:
 
 # =============================================================================
 # FRIENDSHIPS
-# One row per stated isFriendOf fact, read both ways by the symmetric rule, like a marriage.
+# One row per stated isFriendOf fact, read both ways by the Symmetric rule, like a marriage.
 # =============================================================================
 
 # Level 1
 
 def calc_friendships_name(friend_a_label, friend_b_label):
     """
-    Order 2. The stated fact in words.
+    The stated fact in words.
     
     Formula: =CONCAT({{FriendALabel}}, " is friend of ", {{FriendBLabel}})
     """
     return (_erb.erb_text(friend_a_label) + ' is friend of ' + _erb.erb_text(friend_b_label))
 
-def calc_friendships_mirror_holds(symmetric_is_on):
+def calc_friendships_pair_key(friend_a, friend_b):
     """
-    Order 2. The symmetric rule concludes the second friend is friend of the first. Open world: true, or not known.
+    The pair as stated.
     
-    Formula: =IF({{SymmetricIsOn}}, TRUE())
+    Formula: =CONCAT({{FriendA}}, "|", {{FriendB}})
     """
-    return (True if _erb.erb_bool3(symmetric_is_on) else None)
+    return (_erb.erb_text(friend_a) + '|' + _erb.erb_text(friend_b))
+
+def calc_friendships_reverse_key(friend_b, friend_a):
+    """
+    The same pair from the other end.
+    
+    Formula: =CONCAT({{FriendB}}, "|", {{FriendA}})
+    """
+    return (_erb.erb_text(friend_b) + '|' + _erb.erb_text(friend_a))
+
+def calc_friendships_reverse_is_stated(reverse_stated_count):
+    """
+    The other one stated it too.
+    
+    Formula: ={{ReverseStatedCount}} > 0
+    """
+    return _erb.erb_cmp(reverse_stated_count, '>', 0)
 
 def calc_friendships_mirror_sentence(friend_b_label, friend_a_label):
     """
-    Order 2. The mirrored fact in words.
+    The mirrored fact in words.
     
     Formula: =CONCAT({{FriendBLabel}}, " is friend of ", {{FriendALabel}})
     """
     return (_erb.erb_text(friend_b_label) + ' is friend of ' + _erb.erb_text(friend_a_label))
+
+# Level 2
+
+def calc_friendships_is_only_statement(reverse_is_stated):
+    """
+    This is the only row for this pair.
+    
+    Formula: =NOT({{ReverseIsStated}})
+    """
+    return _erb.erb_not(_erb.erb_bool3(reverse_is_stated))
+
+def calc_friendships_mirror_holds(symmetric_is_on, reverse_is_stated):
+    """
+    Her isFriendOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.
+    
+    Formula: =IF(OR({{SymmetricIsOn}}, {{ReverseIsStated}}), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(symmetric_is_on), _erb.erb_bool3(reverse_is_stated))) else None)
+
+def calc_friendships_mirror_is_concluded(symmetric_is_on, reverse_is_stated):
+    """
+    The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.
+    
+    Formula: =IF(AND({{SymmetricIsOn}}, NOT({{ReverseIsStated}})), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(symmetric_is_on), _erb.erb_bool3(_erb.erb_not(_erb.erb_bool3(reverse_is_stated))))) else None)
 
 
 def compute_friendships_fields(record: dict) -> dict:
     """
     Compute all calculated fields for Friendships.
     
-    One row per stated isFriendOf fact, read both ways by the symmetric rule, like a marriage.
+    One row per stated isFriendOf fact, read both ways by the Symmetric rule, like a marriage.
     """
     result = dict(record)
 
@@ -634,18 +853,83 @@ def compute_friendships_fields(record: dict) -> dict:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
     try:
-        result['mirror_holds'] = calc_friendships_mirror_holds(result.get('symmetric_is_on'))
+        result['pair_key'] = calc_friendships_pair_key(result.get('friend_a'), result.get('friend_b'))
     except Exception as _field_exc:
-        result['mirror_holds'] = None
-        result.setdefault('_erb_errors', {})['mirror_holds'] = str(_field_exc)
+        result['pair_key'] = None
+        result.setdefault('_erb_errors', {})['pair_key'] = str(_field_exc)
+    try:
+        result['reverse_key'] = calc_friendships_reverse_key(result.get('friend_b'), result.get('friend_a'))
+    except Exception as _field_exc:
+        result['reverse_key'] = None
+        result.setdefault('_erb_errors', {})['reverse_key'] = str(_field_exc)
+    try:
+        result['reverse_is_stated'] = calc_friendships_reverse_is_stated(result.get('reverse_stated_count'))
+    except Exception as _field_exc:
+        result['reverse_is_stated'] = None
+        result.setdefault('_erb_errors', {})['reverse_is_stated'] = str(_field_exc)
     try:
         result['mirror_sentence'] = calc_friendships_mirror_sentence(result.get('friend_b_label'), result.get('friend_a_label'))
     except Exception as _field_exc:
         result['mirror_sentence'] = None
         result.setdefault('_erb_errors', {})['mirror_sentence'] = str(_field_exc)
 
+    # Level 2 calculations
+    try:
+        result['is_only_statement'] = calc_friendships_is_only_statement(result.get('reverse_is_stated'))
+    except Exception as _field_exc:
+        result['is_only_statement'] = None
+        result.setdefault('_erb_errors', {})['is_only_statement'] = str(_field_exc)
+    try:
+        result['mirror_holds'] = calc_friendships_mirror_holds(result.get('symmetric_is_on'), result.get('reverse_is_stated'))
+    except Exception as _field_exc:
+        result['mirror_holds'] = None
+        result.setdefault('_erb_errors', {})['mirror_holds'] = str(_field_exc)
+    try:
+        result['mirror_is_concluded'] = calc_friendships_mirror_is_concluded(result.get('symmetric_is_on'), result.get('reverse_is_stated'))
+    except Exception as _field_exc:
+        result['mirror_is_concluded'] = None
+        result.setdefault('_erb_errors', {})['mirror_is_concluded'] = str(_field_exc)
+
     # Convert empty strings to None for string fields
-    for key in ['name', 'mirror_sentence']:
+    for key in ['name', 'pair_key', 'reverse_key', 'mirror_sentence']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# ENROLLMENTS
+# One row per stated attends fact: who attends which place. Her Domain and range rule reads both ends: the one who attends is a Person, the place attended is a School.
+# =============================================================================
+
+# Level 1
+
+def calc_enrollments_name(student_label, school_label):
+    """
+    The stated fact in words.
+    
+    Formula: =CONCAT({{StudentLabel}}, " attends ", {{SchoolLabel}})
+    """
+    return (_erb.erb_text(student_label) + ' attends ' + _erb.erb_text(school_label))
+
+
+def compute_enrollments_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for Enrollments.
+    
+    One row per stated attends fact: who attends which place. Her Domain and range rule reads both ends: the one who attends is a Person, the place attended is a School.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_enrollments_name(result.get('student_label'), result.get('school_label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
         if result.get(key) == '':
             result[key] = None
 
@@ -653,49 +937,75 @@ def compute_friendships_fields(record: dict) -> dict:
 
 # =============================================================================
 # GRANDPARENTHOODS
-# The property chain isParentOf then isParentOf, as rows: every ordered pair of parenthoods is a candidate, and it holds when the first one's child is the second one's parent. A formula cannot add a row, so the candidates are data (every pair, decided by nothing about the family) and whether one holds is a formula.
+# Her Property chain rule (a parent of a parent is a grandparent), as rows: every ordered pair of parenthoods is a candidate, and it holds when both parenthoods hold and the first one's child is the second one's parent. A formula cannot add a row, so the candidates are rows; which of them hold is computed. Two paths between the same two people are one conclusion.
 # =============================================================================
 
 # Level 1
 
-def calc_grandparenthoods_links(upper_child, lower_parent):
+def calc_grandparenthoods_links(upper_child, lower_parent, grandparent, grandchild):
     """
-    Order 2. The upper link's child is the lower link's parent: the two links make a chain.
+    The two parenthoods meet in one person, and lead from one person to another.
     
-    Formula: ={{UpperChild}} = {{LowerParent}}
+    Formula: =AND({{UpperChild}} = {{LowerParent}}, {{Grandparent}} <> {{Grandchild}})
     """
-    return _erb.erb_eq(upper_child, lower_parent)
+    return _erb.erb_and(_erb.erb_bool3(_erb.erb_eq(upper_child, lower_parent)), _erb.erb_bool3(_erb.erb_ne(grandparent, grandchild)))
 
 # Level 2
 
 def calc_grandparenthoods_name(links, grandparent_label, grandchild_label, upper_link, lower_link):
     """
-    Order 4. The concluded fact in words, or why this pair concludes nothing.
+    The grandparenthood in words, or why this pair is none.
     
     Formula: =IF({{Links}}, CONCAT({{GrandparentLabel}}, " is grandparent of ", {{GrandchildLabel}}), CONCAT("(", {{UpperLink}}, " does not lead to ", {{LowerLink}}, ")"))
     """
     return ((_erb.erb_text(grandparent_label) + ' is grandparent of ' + _erb.erb_text(grandchild_label)) if _erb.erb_bool3(links) else ('(' + _erb.erb_text(upper_link) + ' does not lead to ' + _erb.erb_text(lower_link) + ')'))
 
-def calc_grandparenthoods_holds(links, chain_is_on):
+def calc_grandparenthoods_holds(links, chain_is_on, upper_holds, lower_holds):
     """
-    Order 3. The property chain concludes isGrandparentOf. Open world: true, or not known.
+    This path makes a grandparent: the rule is on, both parenthoods hold and they meet.
     
-    Formula: =IF(AND({{Links}}, {{ChainIsOn}}), TRUE())
+    Formula: =IF(AND({{Links}}, {{ChainIsOn}}, {{UpperHolds}}, {{LowerHolds}}), TRUE())
     """
-    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(links), _erb.erb_bool3(chain_is_on))) else None)
+    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(links), _erb.erb_bool3(chain_is_on), _erb.erb_bool3(upper_holds), _erb.erb_bool3(lower_holds))) else None)
+
+def calc_grandparenthoods_pair_key(links, grandparent, grandchild):
+    """
+    Her isGrandparentOf fact this path would conclude.
+    
+    Formula: =IF({{Links}}, CONCAT({{Grandparent}}, "|isGrandparentOf|", {{Grandchild}}), "")
+    """
+    return ((_erb.erb_text(grandparent) + '|isGrandparentOf|' + _erb.erb_text(grandchild)) if _erb.erb_bool3(links) else '')
+
+# Level 3
+
+def calc_grandparenthoods_holds_unit(holds):
+    """
+    1 when the path holds.
+    
+    Formula: =IF({{Holds}}, 1, 0)
+    """
+    return _erb.erb_integer((1 if _erb.erb_bool3(holds) else 0))
+
+def calc_grandparenthoods_is_concluded(holds, path_number, first_holding_path):
+    """
+    The grandparenthood as one conclusion: this path holds and is the first that does.
+    
+    Formula: =IF(AND({{Holds}}, {{PathNumber}} = {{FirstHoldingPath}}), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(holds), _erb.erb_bool3(_erb.erb_eq(_erb.erb_nullif(path_number), first_holding_path)))) else None)
 
 
 def compute_grandparenthoods_fields(record: dict) -> dict:
     """
     Compute all calculated fields for Grandparenthoods.
     
-    The property chain isParentOf then isParentOf, as rows: every ordered pair of parenthoods is a candidate, and it holds when the first one's child is the second one's parent. A formula cannot add a row, so the candidates are data (every pair, decided by nothing about the family) and whether one holds is a formula.
+    Her Property chain rule (a parent of a parent is a grandparent), as rows: every ordered pair of parenthoods is a candidate, and it holds when both parenthoods hold and the first one's child is the second one's parent. A formula cannot add a row, so the candidates are rows; which of them hold is computed. Two paths between the same two people are one conclusion.
     """
     result = dict(record)
 
     # Level 1 calculations
     try:
-        result['links'] = calc_grandparenthoods_links(result.get('upper_child'), result.get('lower_parent'))
+        result['links'] = calc_grandparenthoods_links(result.get('upper_child'), result.get('lower_parent'), result.get('grandparent'), result.get('grandchild'))
     except Exception as _field_exc:
         result['links'] = None
         result.setdefault('_erb_errors', {})['links'] = str(_field_exc)
@@ -707,13 +1017,30 @@ def compute_grandparenthoods_fields(record: dict) -> dict:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
     try:
-        result['holds'] = calc_grandparenthoods_holds(result.get('links'), result.get('chain_is_on'))
+        result['holds'] = calc_grandparenthoods_holds(result.get('links'), result.get('chain_is_on'), result.get('upper_holds'), result.get('lower_holds'))
     except Exception as _field_exc:
         result['holds'] = None
         result.setdefault('_erb_errors', {})['holds'] = str(_field_exc)
+    try:
+        result['pair_key'] = calc_grandparenthoods_pair_key(result.get('links'), result.get('grandparent'), result.get('grandchild'))
+    except Exception as _field_exc:
+        result['pair_key'] = None
+        result.setdefault('_erb_errors', {})['pair_key'] = str(_field_exc)
+
+    # Level 3 calculations
+    try:
+        result['holds_unit'] = calc_grandparenthoods_holds_unit(result.get('holds'))
+    except Exception as _field_exc:
+        result['holds_unit'] = None
+        result.setdefault('_erb_errors', {})['holds_unit'] = str(_field_exc)
+    try:
+        result['is_concluded'] = calc_grandparenthoods_is_concluded(result.get('holds'), result.get('path_number'), result.get('first_holding_path'))
+    except Exception as _field_exc:
+        result['is_concluded'] = None
+        result.setdefault('_erb_errors', {})['is_concluded'] = str(_field_exc)
 
     # Convert empty strings to None for string fields
-    for key in ['name']:
+    for key in ['name', 'pair_key']:
         if result.get(key) == '':
             result[key] = None
 
@@ -721,14 +1048,14 @@ def compute_grandparenthoods_fields(record: dict) -> dict:
 
 # =============================================================================
 # GRADELEVELRECORDS
-# Every grade level stated for an individual, kept when a later one replaces it: her page keeps one current grade, the latest switched on. The current value is time (which was stated last), not a flag.
+# Every grade level stated for an individual, kept when a later one replaces it: her page keeps one current grade. Which one is in effect is time (which was stated last); a record can also be switched off.
 # =============================================================================
 
 # Level 1
 
 def calc_grade_level_records_name(individual_label, grade_level):
     """
-    Order 2. The fact in words.
+    The stated fact in words.
     
     Formula: =CONCAT({{IndividualLabel}}, " has grade level ", {{GradeLevel}})
     """
@@ -736,7 +1063,7 @@ def calc_grade_level_records_name(individual_label, grade_level):
 
 def calc_grade_level_records_is_current(is_on, stated_seq, individual_latest_seq):
     """
-    Order 3. This value is the one in effect: switched on, and the latest switched on.
+    This is the record in effect: the latest one stated, and switched on.
     
     Formula: =AND({{IsOn}}, {{StatedSeq}} = {{IndividualLatestSeq}})
     """
@@ -744,18 +1071,18 @@ def calc_grade_level_records_is_current(is_on, stated_seq, individual_latest_seq
 
 def calc_grade_level_records_key_is_canonical(grade_level_record_id, individual, stated_seq):
     """
-    Order 1. The key is individual|grade|StatedSeq, the key the individual's current value is looked up by.
+    The key is individual|property|sequence, which the current-record lookup relies on.
     
-    Formula: ={{GradeLevelRecordId}} = CONCAT({{Individual}}, "|grade|", {{StatedSeq}})
+    Formula: ={{GradeLevelRecordId}} = CONCAT({{Individual}}, "|hasGradeLevel|", {{StatedSeq}})
     """
-    return _erb.erb_eq(_erb.erb_nullif(grade_level_record_id), (_erb.erb_text(individual) + '|grade|' + _erb.erb_text(stated_seq)))
+    return _erb.erb_eq(_erb.erb_nullif(grade_level_record_id), (_erb.erb_text(individual) + '|hasGradeLevel|' + _erb.erb_text(stated_seq)))
 
 
 def compute_grade_level_records_fields(record: dict) -> dict:
     """
     Compute all calculated fields for GradeLevelRecords.
     
-    Every grade level stated for an individual, kept when a later one replaces it: her page keeps one current grade, the latest switched on. The current value is time (which was stated last), not a flag.
+    Every grade level stated for an individual, kept when a later one replaces it: her page keeps one current grade. Which one is in effect is time (which was stated last); a record can also be switched off.
     """
     result = dict(record)
 
@@ -785,14 +1112,14 @@ def compute_grade_level_records_fields(record: dict) -> dict:
 
 # =============================================================================
 # ROLERECORDS
-# Every role stated for an individual; the latest one switched on is in effect, like a grade level.
+# Every role stated for an individual; the latest one stated is in effect, like a grade level.
 # =============================================================================
 
 # Level 1
 
 def calc_role_records_name(individual_label, role):
     """
-    Order 2. The fact in words.
+    The stated fact in words.
     
     Formula: =CONCAT({{IndividualLabel}}, " has role ", {{Role}})
     """
@@ -800,7 +1127,7 @@ def calc_role_records_name(individual_label, role):
 
 def calc_role_records_is_current(is_on, stated_seq, individual_latest_seq):
     """
-    Order 3. This value is the one in effect: switched on, and the latest switched on.
+    This is the record in effect: the latest one stated, and switched on.
     
     Formula: =AND({{IsOn}}, {{StatedSeq}} = {{IndividualLatestSeq}})
     """
@@ -808,18 +1135,18 @@ def calc_role_records_is_current(is_on, stated_seq, individual_latest_seq):
 
 def calc_role_records_key_is_canonical(role_record_id, individual, stated_seq):
     """
-    Order 1. The key is individual|role|StatedSeq, the key the individual's current value is looked up by.
+    The key is individual|property|sequence, which the current-record lookup relies on.
     
-    Formula: ={{RoleRecordId}} = CONCAT({{Individual}}, "|role|", {{StatedSeq}})
+    Formula: ={{RoleRecordId}} = CONCAT({{Individual}}, "|hasRole|", {{StatedSeq}})
     """
-    return _erb.erb_eq(_erb.erb_nullif(role_record_id), (_erb.erb_text(individual) + '|role|' + _erb.erb_text(stated_seq)))
+    return _erb.erb_eq(_erb.erb_nullif(role_record_id), (_erb.erb_text(individual) + '|hasRole|' + _erb.erb_text(stated_seq)))
 
 
 def compute_role_records_fields(record: dict) -> dict:
     """
     Compute all calculated fields for RoleRecords.
     
-    Every role stated for an individual; the latest one switched on is in effect, like a grade level.
+    Every role stated for an individual; the latest one stated is in effect, like a grade level.
     """
     result = dict(record)
 
@@ -839,6 +1166,120 @@ def compute_role_records_fields(record: dict) -> dict:
     except Exception as _field_exc:
         result['key_is_canonical'] = None
         result.setdefault('_erb_errors', {})['key_is_canonical'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# OTHERFACTS
+# Stated facts of her ontology that this model has no table or column for: a property nobody has modelled yet, a second age, a fact about a class. They are carried word for word, counted as stated, and go back to her ontology unchanged; no rule here reads them. Give a property a column or a table (and a FactPatterns row) and its facts move there.
+# =============================================================================
+
+# Level 1
+
+def calc_other_facts_name(subject, property, object_text):
+    """
+    The stated fact, in her ontology's own terms.
+    
+    Formula: =CONCAT({{Subject}}, " ", {{Property}}, " ", {{ObjectText}})
+    """
+    return (_erb.erb_text(subject) + ' ' + _erb.erb_text(property) + ' ' + _erb.erb_text(object_text))
+
+
+def compute_other_facts_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for OtherFacts.
+    
+    Stated facts of her ontology that this model has no table or column for: a property nobody has modelled yet, a second age, a fact about a class. They are carried word for word, counted as stated, and go back to her ontology unchanged; no rule here reads them. Give a property a column or a table (and a FactPatterns row) and its facts move there.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_other_facts_name(result.get('subject'), result.get('property'), result.get('object_text'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# FACTPATTERNS
+# Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
+# =============================================================================
+
+# Level 1
+
+def calc_fact_patterns_name(fact_pattern_id):
+    """
+    The pattern's key.
+    
+    Formula: ={{FactPatternId}}
+    """
+    return fact_pattern_id
+
+
+def compute_fact_patterns_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for FactPatterns.
+    
+    Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_fact_patterns_name(result.get('fact_pattern_id'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# PAGETEXTS
+# The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
+# =============================================================================
+
+# Level 1
+
+def calc_page_texts_name(page_text_id):
+    """
+    The text's key.
+    
+    Formula: ={{PageTextId}}
+    """
+    return page_text_id
+
+
+def compute_page_texts_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for PageTexts.
+    
+    The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_page_texts_name(result.get('page_text_id'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
 
     # Convert empty strings to None for string fields
     for key in ['name']:
@@ -878,12 +1319,20 @@ _ERB_COMPUTE_BY_NAME = {
     'marriages': compute_marriages_fields,
     'Friendships': compute_friendships_fields,
     'friendships': compute_friendships_fields,
+    'Enrollments': compute_enrollments_fields,
+    'enrollments': compute_enrollments_fields,
     'Grandparenthoods': compute_grandparenthoods_fields,
     'grandparenthoods': compute_grandparenthoods_fields,
     'GradeLevelRecords': compute_grade_level_records_fields,
     'grade_level_records': compute_grade_level_records_fields,
     'RoleRecords': compute_role_records_fields,
     'role_records': compute_role_records_fields,
+    'OtherFacts': compute_other_facts_fields,
+    'other_facts': compute_other_facts_fields,
+    'FactPatterns': compute_fact_patterns_fields,
+    'fact_patterns': compute_fact_patterns_fields,
+    'PageTexts': compute_page_texts_fields,
+    'page_texts': compute_page_texts_fields,
 }
 
 
@@ -893,7 +1342,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 43
+CALCULATED_FIELD_COUNT = 68
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -906,28 +1355,32 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Reasoning', 'file': 'reasoning', 'rulebook_rows': 1,
      'compute': compute_reasoning_fields,
-     'fields': ['reasoning_id', 'name', 'label', 'inverse_is_on', 'symmetric_is_on', 'chain_is_on', 'domain_range_is_on', 'disjoint_is_on', 'count_of_individuals', 'count_of_people', 'count_of_schools', 'count_of_stated_parenthoods', 'count_of_stated_marriages', 'count_of_stated_friendships', 'count_of_stated_individual_facts', 'count_of_current_grade_levels', 'count_of_current_roles', 'count_of_stated_facts', 'count_of_child_of_conclusions', 'count_of_mirrored_marriages', 'count_of_mirrored_friendships', 'count_of_grandparent_conclusions', 'count_of_person_conclusions', 'count_of_school_conclusions', 'count_of_conclusions', 'count_of_contradictions', 'is_consistent', 'summary'],
-     'datatypes': {'name': 'string', 'count_of_individuals': 'integer', 'count_of_people': 'integer', 'count_of_schools': 'integer', 'count_of_stated_parenthoods': 'integer', 'count_of_stated_marriages': 'integer', 'count_of_stated_friendships': 'integer', 'count_of_stated_individual_facts': 'integer', 'count_of_current_grade_levels': 'integer', 'count_of_current_roles': 'integer', 'count_of_stated_facts': 'integer', 'count_of_child_of_conclusions': 'integer', 'count_of_mirrored_marriages': 'integer', 'count_of_mirrored_friendships': 'integer', 'count_of_grandparent_conclusions': 'integer', 'count_of_person_conclusions': 'integer', 'count_of_school_conclusions': 'integer', 'count_of_conclusions': 'integer', 'count_of_contradictions': 'integer', 'is_consistent': 'boolean', 'summary': 'string'},
-     'calculated': {'is_consistent', 'summary', 'count_of_conclusions', 'count_of_stated_facts', 'name'},
+     'fields': ['reasoning_id', 'name', 'label', 'inverse_is_on', 'symmetric_is_on', 'chain_is_on', 'domain_range_is_on', 'disjoint_is_on', 'count_of_individuals', 'count_of_people', 'count_of_schools', 'count_of_stated_parent_of', 'count_of_stated_child_of', 'count_of_stated_marriages', 'count_of_stated_friendships', 'count_of_stated_enrollments', 'count_of_stated_individual_facts', 'count_of_current_grade_levels', 'count_of_current_roles', 'count_of_other_facts', 'count_of_stated_facts', 'count_of_child_of_conclusions', 'count_of_parent_of_conclusions', 'count_of_mirrored_marriages', 'count_of_mirrored_friendships', 'count_of_grandparent_conclusions', 'count_of_person_conclusions', 'count_of_school_conclusions', 'count_of_conclusions', 'count_of_contradictions', 'is_consistent', 'summary'],
+     'datatypes': {'name': 'string', 'count_of_individuals': 'integer', 'count_of_people': 'integer', 'count_of_schools': 'integer', 'count_of_stated_parent_of': 'integer', 'count_of_stated_child_of': 'integer', 'count_of_stated_marriages': 'integer', 'count_of_stated_friendships': 'integer', 'count_of_stated_enrollments': 'integer', 'count_of_stated_individual_facts': 'integer', 'count_of_current_grade_levels': 'integer', 'count_of_current_roles': 'integer', 'count_of_other_facts': 'integer', 'count_of_stated_facts': 'integer', 'count_of_child_of_conclusions': 'integer', 'count_of_parent_of_conclusions': 'integer', 'count_of_mirrored_marriages': 'integer', 'count_of_mirrored_friendships': 'integer', 'count_of_grandparent_conclusions': 'integer', 'count_of_person_conclusions': 'integer', 'count_of_school_conclusions': 'integer', 'count_of_conclusions': 'integer', 'count_of_contradictions': 'integer', 'is_consistent': 'boolean', 'summary': 'string'},
+     'calculated': {'name', 'count_of_stated_facts', 'count_of_conclusions', 'summary', 'is_consistent'},
      'lookups': [],
      'aggregations': [
         {'field': 'count_of_individuals', 'op': 'COUNTIFS', 'table': 'individuals', 'criteria': [('reasoning', 'raw_field', 'reasoning_id')]},
         {'field': 'count_of_people', 'op': 'COUNTIFS', 'table': 'individuals', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_person', 'literal', True)]},
         {'field': 'count_of_schools', 'op': 'COUNTIFS', 'table': 'individuals', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_school', 'literal', True)]},
-        {'field': 'count_of_stated_parenthoods', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id')]},
+        {'field': 'count_of_stated_parent_of', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_stated_as_parent_of', 'literal', True)]},
+        {'field': 'count_of_stated_child_of', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_stated_as_child_of', 'literal', True)]},
         {'field': 'count_of_stated_marriages', 'op': 'COUNTIFS', 'table': 'marriages', 'criteria': [('reasoning', 'raw_field', 'reasoning_id')]},
         {'field': 'count_of_stated_friendships', 'op': 'COUNTIFS', 'table': 'friendships', 'criteria': [('reasoning', 'raw_field', 'reasoning_id')]},
+        {'field': 'count_of_stated_enrollments', 'op': 'COUNTIFS', 'table': 'enrollments', 'criteria': [('reasoning', 'raw_field', 'reasoning_id')]},
         {'field': 'count_of_stated_individual_facts', 'op': 'SUM', 'table': 'individuals', 'target': 'stated_fact_count', 'criteria': [('reasoning', 'raw_field', 'reasoning_id')], 'suffix': None},
         {'field': 'count_of_current_grade_levels', 'op': 'COUNTIFS', 'table': 'grade_level_records', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_current', 'literal', True)]},
         {'field': 'count_of_current_roles', 'op': 'COUNTIFS', 'table': 'role_records', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_current', 'literal', True)]},
-        {'field': 'count_of_child_of_conclusions', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('child_of_holds', 'literal', True)]},
-        {'field': 'count_of_mirrored_marriages', 'op': 'COUNTIFS', 'table': 'marriages', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('mirror_holds', 'literal', True)]},
-        {'field': 'count_of_mirrored_friendships', 'op': 'COUNTIFS', 'table': 'friendships', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('mirror_holds', 'literal', True)]},
-        {'field': 'count_of_grandparent_conclusions', 'op': 'COUNTIFS', 'table': 'grandparenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('holds', 'literal', True)]},
+        {'field': 'count_of_other_facts', 'op': 'COUNTIFS', 'table': 'other_facts', 'criteria': [('reasoning', 'raw_field', 'reasoning_id')]},
+        {'field': 'count_of_child_of_conclusions', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('child_of_is_concluded', 'literal', True)]},
+        {'field': 'count_of_parent_of_conclusions', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('parent_of_is_concluded', 'literal', True)]},
+        {'field': 'count_of_mirrored_marriages', 'op': 'COUNTIFS', 'table': 'marriages', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('mirror_is_concluded', 'literal', True)]},
+        {'field': 'count_of_mirrored_friendships', 'op': 'COUNTIFS', 'table': 'friendships', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('mirror_is_concluded', 'literal', True)]},
+        {'field': 'count_of_grandparent_conclusions', 'op': 'COUNTIFS', 'table': 'grandparenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_concluded', 'literal', True)]},
         {'field': 'count_of_person_conclusions', 'op': 'COUNTIFS', 'table': 'individuals', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_person_concluded', 'literal', True)]},
         {'field': 'count_of_school_conclusions', 'op': 'COUNTIFS', 'table': 'individuals', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_school_concluded', 'literal', True)]},
         {'field': 'count_of_contradictions', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_contradiction', 'literal', True)]},]},
-    {'name': 'Portraits', 'file': 'portraits', 'rulebook_rows': 7,
+    {'name': 'Portraits', 'file': 'portraits', 'rulebook_rows': 13,
      'compute': compute_portraits_fields,
      'fields': ['portrait_id', 'display_name', 'page', 'image', 'crop', 'width', 'height', 'sort_order', 'name'],
      'datatypes': {'name': 'string'},
@@ -936,38 +1389,48 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Individuals', 'file': 'individuals', 'rulebook_rows': 7,
      'compute': compute_individuals_fields,
-     'fields': ['individual_id', 'name', 'label', 'sort_order', 'reasoning', 'portrait', 'portrait_image', 'symmetric_is_on', 'domain_range_is_on', 'is_asserted_person', 'is_asserted_school', 'age', 'attends', 'attends_label', 'has_age', 'has_attends', 'stated_fact_count', 'count_of_grade_levels_on', 'latest_grade_level_seq', 'has_grade_level', 'current_grade_level_record', 'grade_level', 'count_of_roles_on', 'latest_role_seq', 'has_role', 'current_role_record', 'role', 'has_person_evidence', 'is_person_by_domain', 'is_person', 'is_person_concluded', 'attended_by_count', 'is_school_by_range', 'is_school', 'is_school_concluded', 'child_count', 'parent_count', 'child_of_fact_count', 'grandchild_count', 'grandparent_count', 'descendant_count', 'ancestor_count', 'stated_spouse_count', 'mirrored_spouse_count', 'spouse_count', 'stated_friend_count', 'mirrored_friend_count', 'friend_count'],
-     'datatypes': {'name': 'string', 'portrait_image': 'string', 'symmetric_is_on': 'boolean', 'domain_range_is_on': 'boolean', 'attends_label': 'string', 'has_age': 'boolean', 'has_attends': 'boolean', 'stated_fact_count': 'integer', 'count_of_grade_levels_on': 'integer', 'latest_grade_level_seq': 'integer', 'has_grade_level': 'boolean', 'current_grade_level_record': 'string', 'grade_level': 'integer', 'count_of_roles_on': 'integer', 'latest_role_seq': 'integer', 'has_role': 'boolean', 'current_role_record': 'string', 'role': 'string', 'has_person_evidence': 'boolean', 'is_person_by_domain': 'boolean', 'is_person': 'boolean', 'is_person_concluded': 'boolean', 'attended_by_count': 'integer', 'is_school_by_range': 'boolean', 'is_school': 'boolean', 'is_school_concluded': 'boolean', 'child_count': 'integer', 'parent_count': 'integer', 'child_of_fact_count': 'integer', 'grandchild_count': 'integer', 'grandparent_count': 'integer', 'descendant_count': 'integer', 'ancestor_count': 'integer', 'stated_spouse_count': 'integer', 'mirrored_spouse_count': 'integer', 'spouse_count': 'integer', 'stated_friend_count': 'integer', 'mirrored_friend_count': 'integer', 'friend_count': 'integer'},
-     'calculated': {'has_age', 'has_attends', 'friend_count', 'is_person_by_domain', 'is_school_by_range', 'is_school_concluded', 'has_role', 'spouse_count', 'name', 'has_grade_level', 'stated_fact_count', 'is_person', 'is_school', 'current_role_record', 'is_person_concluded', 'has_person_evidence', 'current_grade_level_record'},
+     'fields': ['individual_id', 'name', 'label', 'sort_order', 'reasoning', 'portrait', 'portrait_image', 'portrait_name', 'portrait_page', 'portrait_crop', 'portrait_width', 'portrait_height', 'symmetric_is_on', 'domain_range_is_on', 'is_asserted_person', 'is_asserted_school', 'age', 'has_age', 'stated_fact_count', 'count_of_grade_level_records', 'latest_grade_level_seq', 'latest_grade_level_record', 'has_grade_level', 'current_grade_level_record', 'grade_level', 'count_of_role_records', 'latest_role_seq', 'latest_role_record', 'has_role', 'current_role_record', 'role', 'school_count', 'student_count', 'has_person_evidence', 'is_person_by_domain', 'is_person', 'is_person_concluded', 'is_school_by_range', 'is_school', 'is_school_concluded', 'classes', 'child_count', 'parent_count', 'is_parent_of_fact_count', 'is_child_of_fact_count', 'grandchild_count', 'grandparent_count', 'descendant_count', 'ancestor_count', 'stated_spouse_count', 'mirrored_spouse_count', 'is_spouse_of_fact_count', 'spouse_stated_only_by_other_count', 'spouse_count', 'stated_friend_count', 'mirrored_friend_count', 'is_friend_of_fact_count', 'friend_stated_only_by_other_count', 'friend_count'],
+     'datatypes': {'name': 'string', 'portrait_image': 'string', 'portrait_name': 'string', 'portrait_page': 'string', 'portrait_crop': 'string', 'portrait_width': 'integer', 'portrait_height': 'integer', 'symmetric_is_on': 'boolean', 'domain_range_is_on': 'boolean', 'has_age': 'boolean', 'stated_fact_count': 'integer', 'count_of_grade_level_records': 'integer', 'latest_grade_level_seq': 'integer', 'latest_grade_level_record': 'string', 'has_grade_level': 'boolean', 'current_grade_level_record': 'string', 'grade_level': 'integer', 'count_of_role_records': 'integer', 'latest_role_seq': 'integer', 'latest_role_record': 'string', 'has_role': 'boolean', 'current_role_record': 'string', 'role': 'string', 'school_count': 'integer', 'student_count': 'integer', 'has_person_evidence': 'boolean', 'is_person_by_domain': 'boolean', 'is_person': 'boolean', 'is_person_concluded': 'boolean', 'is_school_by_range': 'boolean', 'is_school': 'boolean', 'is_school_concluded': 'boolean', 'classes': 'string', 'child_count': 'integer', 'parent_count': 'integer', 'is_parent_of_fact_count': 'integer', 'is_child_of_fact_count': 'integer', 'grandchild_count': 'integer', 'grandparent_count': 'integer', 'descendant_count': 'integer', 'ancestor_count': 'integer', 'stated_spouse_count': 'integer', 'mirrored_spouse_count': 'integer', 'is_spouse_of_fact_count': 'integer', 'spouse_stated_only_by_other_count': 'integer', 'spouse_count': 'integer', 'stated_friend_count': 'integer', 'mirrored_friend_count': 'integer', 'is_friend_of_fact_count': 'integer', 'friend_stated_only_by_other_count': 'integer', 'friend_count': 'integer'},
+     'calculated': {'has_person_evidence', 'current_role_record', 'is_person_concluded', 'is_spouse_of_fact_count', 'latest_grade_level_record', 'friend_count', 'is_school_by_range', 'latest_role_record', 'name', 'has_age', 'is_school_concluded', 'classes', 'is_school', 'spouse_count', 'stated_fact_count', 'is_person', 'is_person_by_domain', 'current_grade_level_record', 'is_friend_of_fact_count'},
      'lookups': [
         {'field': 'portrait_image', 'target': 'portraits', 'return': 'image', 'key': 'portrait', 'match': 'portrait_id'},
+        {'field': 'portrait_name', 'target': 'portraits', 'return': 'display_name', 'key': 'portrait', 'match': 'portrait_id'},
+        {'field': 'portrait_page', 'target': 'portraits', 'return': 'page', 'key': 'portrait', 'match': 'portrait_id'},
+        {'field': 'portrait_crop', 'target': 'portraits', 'return': 'crop', 'key': 'portrait', 'match': 'portrait_id'},
+        {'field': 'portrait_width', 'target': 'portraits', 'return': 'width', 'key': 'portrait', 'match': 'portrait_id'},
+        {'field': 'portrait_height', 'target': 'portraits', 'return': 'height', 'key': 'portrait', 'match': 'portrait_id'},
         {'field': 'symmetric_is_on', 'target': 'reasoning', 'return': 'symmetric_is_on', 'key': 'reasoning', 'match': 'reasoning_id'},
         {'field': 'domain_range_is_on', 'target': 'reasoning', 'return': 'domain_range_is_on', 'key': 'reasoning', 'match': 'reasoning_id'},
-        {'field': 'attends_label', 'target': 'individuals', 'return': 'label', 'key': 'attends', 'match': 'individual_id'},
+        {'field': 'has_grade_level', 'target': 'grade_level_records', 'return': 'is_on', 'key': 'latest_grade_level_record', 'match': 'grade_level_record_id'},
         {'field': 'grade_level', 'target': 'grade_level_records', 'return': 'grade_level', 'key': 'current_grade_level_record', 'match': 'grade_level_record_id'},
+        {'field': 'has_role', 'target': 'role_records', 'return': 'is_on', 'key': 'latest_role_record', 'match': 'role_record_id'},
         {'field': 'role', 'target': 'role_records', 'return': 'role', 'key': 'current_role_record', 'match': 'role_record_id'},],
      'aggregations': [
-        {'field': 'count_of_grade_levels_on', 'op': 'COUNTIFS', 'table': 'grade_level_records', 'criteria': [('individual', 'raw_field', 'individual_id'), ('is_on', 'literal', True)]},
-        {'field': 'latest_grade_level_seq', 'op': 'MAX', 'table': 'grade_level_records', 'target': 'stated_seq', 'criteria': [('individual', 'raw_field', 'individual_id'), ('is_on', 'literal', True)], 'suffix': None, 'empty': 0},
-        {'field': 'count_of_roles_on', 'op': 'COUNTIFS', 'table': 'role_records', 'criteria': [('individual', 'raw_field', 'individual_id'), ('is_on', 'literal', True)]},
-        {'field': 'latest_role_seq', 'op': 'MAX', 'table': 'role_records', 'target': 'stated_seq', 'criteria': [('individual', 'raw_field', 'individual_id'), ('is_on', 'literal', True)], 'suffix': None, 'empty': 0},
-        {'field': 'attended_by_count', 'op': 'COUNTIFS', 'table': 'individuals', 'criteria': [('attends', 'raw_field', 'individual_id')]},
+        {'field': 'count_of_grade_level_records', 'op': 'COUNTIFS', 'table': 'grade_level_records', 'criteria': [('individual', 'raw_field', 'individual_id')]},
+        {'field': 'latest_grade_level_seq', 'op': 'MAX', 'table': 'grade_level_records', 'target': 'stated_seq', 'criteria': [('individual', 'raw_field', 'individual_id')], 'suffix': None, 'empty': 0},
+        {'field': 'count_of_role_records', 'op': 'COUNTIFS', 'table': 'role_records', 'criteria': [('individual', 'raw_field', 'individual_id')]},
+        {'field': 'latest_role_seq', 'op': 'MAX', 'table': 'role_records', 'target': 'stated_seq', 'criteria': [('individual', 'raw_field', 'individual_id')], 'suffix': None, 'empty': 0},
+        {'field': 'school_count', 'op': 'COUNTIFS', 'table': 'enrollments', 'criteria': [('student', 'raw_field', 'individual_id')]},
+        {'field': 'student_count', 'op': 'COUNTIFS', 'table': 'enrollments', 'criteria': [('school', 'raw_field', 'individual_id')]},
         {'field': 'child_count', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('parent', 'raw_field', 'individual_id')]},
         {'field': 'parent_count', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('child', 'raw_field', 'individual_id')]},
-        {'field': 'child_of_fact_count', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('child', 'raw_field', 'individual_id'), ('child_of_holds', 'literal', True)]},
-        {'field': 'grandchild_count', 'op': 'COUNTIFS', 'table': 'grandparenthoods', 'criteria': [('grandparent', 'raw_field', 'individual_id'), ('holds', 'literal', True)]},
-        {'field': 'grandparent_count', 'op': 'COUNTIFS', 'table': 'grandparenthoods', 'criteria': [('grandchild', 'raw_field', 'individual_id'), ('holds', 'literal', True)]},
+        {'field': 'is_parent_of_fact_count', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('parent', 'raw_field', 'individual_id'), ('parent_of_holds', 'literal', True)]},
+        {'field': 'is_child_of_fact_count', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('child', 'raw_field', 'individual_id'), ('child_of_holds', 'literal', True)]},
+        {'field': 'grandchild_count', 'op': 'COUNTIFS', 'table': 'grandparenthoods', 'criteria': [('grandparent', 'raw_field', 'individual_id'), ('is_concluded', 'literal', True)]},
+        {'field': 'grandparent_count', 'op': 'COUNTIFS', 'table': 'grandparenthoods', 'criteria': [('grandchild', 'raw_field', 'individual_id'), ('is_concluded', 'literal', True)]},
         {'field': 'descendant_count', 'op': 'COUNTIFS', 'table': 'vw_parenthoods_closure', 'criteria': [('from_id', 'raw_field', 'individual_id')]},
         {'field': 'ancestor_count', 'op': 'COUNTIFS', 'table': 'vw_parenthoods_closure', 'criteria': [('to_id', 'raw_field', 'individual_id')]},
         {'field': 'stated_spouse_count', 'op': 'COUNTIFS', 'table': 'marriages', 'criteria': [('partner_a', 'raw_field', 'individual_id')]},
-        {'field': 'mirrored_spouse_count', 'op': 'COUNTIFS', 'table': 'marriages', 'criteria': [('partner_b', 'raw_field', 'individual_id'), ('mirror_holds', 'literal', True)]},
+        {'field': 'mirrored_spouse_count', 'op': 'COUNTIFS', 'table': 'marriages', 'criteria': [('partner_b', 'raw_field', 'individual_id'), ('mirror_is_concluded', 'literal', True)]},
+        {'field': 'spouse_stated_only_by_other_count', 'op': 'COUNTIFS', 'table': 'marriages', 'criteria': [('partner_b', 'raw_field', 'individual_id'), ('is_only_statement', 'literal', True)]},
         {'field': 'stated_friend_count', 'op': 'COUNTIFS', 'table': 'friendships', 'criteria': [('friend_a', 'raw_field', 'individual_id')]},
-        {'field': 'mirrored_friend_count', 'op': 'COUNTIFS', 'table': 'friendships', 'criteria': [('friend_b', 'raw_field', 'individual_id'), ('mirror_holds', 'literal', True)]},]},
+        {'field': 'mirrored_friend_count', 'op': 'COUNTIFS', 'table': 'friendships', 'criteria': [('friend_b', 'raw_field', 'individual_id'), ('mirror_is_concluded', 'literal', True)]},
+        {'field': 'friend_stated_only_by_other_count', 'op': 'COUNTIFS', 'table': 'friendships', 'criteria': [('friend_b', 'raw_field', 'individual_id'), ('is_only_statement', 'literal', True)]},]},
     {'name': 'Parenthoods', 'file': 'parenthoods', 'rulebook_rows': 3,
      'compute': compute_parenthoods_fields,
-     'fields': ['parenthood_id', 'name', 'reasoning', 'parent', 'child', 'parent_label', 'child_label', 'inverse_is_on', 'symmetric_is_on', 'disjoint_is_on', 'child_of_holds', 'child_of_sentence', 'spouse_as_stated_count', 'spouse_as_mirrored_count', 'is_contradiction', 'ancestry_closure'],
-     'datatypes': {'name': 'string', 'parent_label': 'string', 'child_label': 'string', 'inverse_is_on': 'boolean', 'symmetric_is_on': 'boolean', 'disjoint_is_on': 'boolean', 'child_of_holds': 'boolean', 'child_of_sentence': 'string', 'spouse_as_stated_count': 'integer', 'spouse_as_mirrored_count': 'integer', 'is_contradiction': 'boolean'},
-     'calculated': {'child_of_sentence', 'child_of_holds', 'is_contradiction', 'name'},
+     'fields': ['parenthood_id', 'name', 'reasoning', 'parent', 'child', 'is_stated_as_parent_of', 'is_stated_as_child_of', 'parent_label', 'child_label', 'inverse_is_on', 'symmetric_is_on', 'disjoint_is_on', 'parent_of_holds', 'child_of_holds', 'parent_of_is_concluded', 'child_of_is_concluded', 'child_of_sentence', 'parent_child_key', 'child_parent_key', 'spouse_as_stated_count', 'spouse_as_mirrored_count', 'parent_is_spouse_of_child', 'is_contradiction', 'ancestry_closure'],
+     'datatypes': {'name': 'string', 'parent_label': 'string', 'child_label': 'string', 'inverse_is_on': 'boolean', 'symmetric_is_on': 'boolean', 'disjoint_is_on': 'boolean', 'parent_of_holds': 'boolean', 'child_of_holds': 'boolean', 'parent_of_is_concluded': 'boolean', 'child_of_is_concluded': 'boolean', 'child_of_sentence': 'string', 'parent_child_key': 'string', 'child_parent_key': 'string', 'spouse_as_stated_count': 'integer', 'spouse_as_mirrored_count': 'integer', 'parent_is_spouse_of_child': 'boolean', 'is_contradiction': 'boolean'},
+     'calculated': {'name', 'child_of_is_concluded', 'parent_of_holds', 'is_contradiction', 'child_of_sentence', 'parent_child_key', 'parent_is_spouse_of_child', 'parent_of_is_concluded', 'child_of_holds', 'child_parent_key'},
      'lookups': [
         {'field': 'parent_label', 'target': 'individuals', 'return': 'label', 'key': 'parent', 'match': 'individual_id'},
         {'field': 'child_label', 'target': 'individuals', 'return': 'label', 'key': 'child', 'match': 'individual_id'},
@@ -975,33 +1438,44 @@ ERB_TABLES = [
         {'field': 'symmetric_is_on', 'target': 'reasoning', 'return': 'symmetric_is_on', 'key': 'reasoning', 'match': 'reasoning_id'},
         {'field': 'disjoint_is_on', 'target': 'reasoning', 'return': 'disjoint_is_on', 'key': 'reasoning', 'match': 'reasoning_id'},],
      'aggregations': [
-        {'field': 'spouse_as_stated_count', 'op': 'COUNTIFS', 'table': 'marriages', 'criteria': [('partner_a', 'raw_field', 'parent'), ('partner_b', 'raw_field', 'child')]},
-        {'field': 'spouse_as_mirrored_count', 'op': 'COUNTIFS', 'table': 'marriages', 'criteria': [('partner_a', 'raw_field', 'child'), ('partner_b', 'raw_field', 'parent'), ('mirror_holds', 'literal', True)]},]},
+        {'field': 'spouse_as_stated_count', 'op': 'COUNTIFS', 'table': 'marriages', 'criteria': [('pair_key', 'field', 'parent_child_key')]},
+        {'field': 'spouse_as_mirrored_count', 'op': 'COUNTIFS', 'table': 'marriages', 'criteria': [('pair_key', 'field', 'child_parent_key')]},]},
     {'name': 'Marriages', 'file': 'marriages', 'rulebook_rows': 1,
      'compute': compute_marriages_fields,
-     'fields': ['marriage_id', 'name', 'reasoning', 'partner_a', 'partner_b', 'partner_a_label', 'partner_b_label', 'symmetric_is_on', 'mirror_holds', 'mirror_sentence'],
-     'datatypes': {'name': 'string', 'partner_a_label': 'string', 'partner_b_label': 'string', 'symmetric_is_on': 'boolean', 'mirror_holds': 'boolean', 'mirror_sentence': 'string'},
-     'calculated': {'mirror_holds', 'name', 'mirror_sentence'},
+     'fields': ['marriage_id', 'name', 'reasoning', 'partner_a', 'partner_b', 'partner_a_label', 'partner_b_label', 'symmetric_is_on', 'pair_key', 'reverse_key', 'reverse_stated_count', 'reverse_is_stated', 'is_only_statement', 'mirror_holds', 'mirror_is_concluded', 'mirror_sentence'],
+     'datatypes': {'name': 'string', 'partner_a_label': 'string', 'partner_b_label': 'string', 'symmetric_is_on': 'boolean', 'pair_key': 'string', 'reverse_key': 'string', 'reverse_stated_count': 'integer', 'reverse_is_stated': 'boolean', 'is_only_statement': 'boolean', 'mirror_holds': 'boolean', 'mirror_is_concluded': 'boolean', 'mirror_sentence': 'string'},
+     'calculated': {'name', 'reverse_is_stated', 'pair_key', 'reverse_key', 'is_only_statement', 'mirror_is_concluded', 'mirror_sentence', 'mirror_holds'},
      'lookups': [
         {'field': 'partner_a_label', 'target': 'individuals', 'return': 'label', 'key': 'partner_a', 'match': 'individual_id'},
         {'field': 'partner_b_label', 'target': 'individuals', 'return': 'label', 'key': 'partner_b', 'match': 'individual_id'},
         {'field': 'symmetric_is_on', 'target': 'reasoning', 'return': 'symmetric_is_on', 'key': 'reasoning', 'match': 'reasoning_id'},],
-     'aggregations': []},
+     'aggregations': [
+        {'field': 'reverse_stated_count', 'op': 'COUNTIFS', 'table': 'marriages', 'criteria': [('pair_key', 'field', 'reverse_key')]},]},
     {'name': 'Friendships', 'file': 'friendships', 'rulebook_rows': 1,
      'compute': compute_friendships_fields,
-     'fields': ['friendship_id', 'name', 'reasoning', 'friend_a', 'friend_b', 'friend_a_label', 'friend_b_label', 'symmetric_is_on', 'mirror_holds', 'mirror_sentence'],
-     'datatypes': {'name': 'string', 'friend_a_label': 'string', 'friend_b_label': 'string', 'symmetric_is_on': 'boolean', 'mirror_holds': 'boolean', 'mirror_sentence': 'string'},
-     'calculated': {'mirror_holds', 'name', 'mirror_sentence'},
+     'fields': ['friendship_id', 'name', 'reasoning', 'friend_a', 'friend_b', 'friend_a_label', 'friend_b_label', 'symmetric_is_on', 'pair_key', 'reverse_key', 'reverse_stated_count', 'reverse_is_stated', 'is_only_statement', 'mirror_holds', 'mirror_is_concluded', 'mirror_sentence'],
+     'datatypes': {'name': 'string', 'friend_a_label': 'string', 'friend_b_label': 'string', 'symmetric_is_on': 'boolean', 'pair_key': 'string', 'reverse_key': 'string', 'reverse_stated_count': 'integer', 'reverse_is_stated': 'boolean', 'is_only_statement': 'boolean', 'mirror_holds': 'boolean', 'mirror_is_concluded': 'boolean', 'mirror_sentence': 'string'},
+     'calculated': {'name', 'reverse_is_stated', 'pair_key', 'reverse_key', 'is_only_statement', 'mirror_is_concluded', 'mirror_sentence', 'mirror_holds'},
      'lookups': [
         {'field': 'friend_a_label', 'target': 'individuals', 'return': 'label', 'key': 'friend_a', 'match': 'individual_id'},
         {'field': 'friend_b_label', 'target': 'individuals', 'return': 'label', 'key': 'friend_b', 'match': 'individual_id'},
         {'field': 'symmetric_is_on', 'target': 'reasoning', 'return': 'symmetric_is_on', 'key': 'reasoning', 'match': 'reasoning_id'},],
+     'aggregations': [
+        {'field': 'reverse_stated_count', 'op': 'COUNTIFS', 'table': 'friendships', 'criteria': [('pair_key', 'field', 'reverse_key')]},]},
+    {'name': 'Enrollments', 'file': 'enrollments', 'rulebook_rows': 1,
+     'compute': compute_enrollments_fields,
+     'fields': ['enrollment_id', 'name', 'reasoning', 'student', 'school', 'student_label', 'school_label'],
+     'datatypes': {'name': 'string', 'student_label': 'string', 'school_label': 'string'},
+     'calculated': {'name'},
+     'lookups': [
+        {'field': 'student_label', 'target': 'individuals', 'return': 'label', 'key': 'student', 'match': 'individual_id'},
+        {'field': 'school_label', 'target': 'individuals', 'return': 'label', 'key': 'school', 'match': 'individual_id'},],
      'aggregations': []},
-    {'name': 'Grandparenthoods', 'file': 'grandparenthoods', 'rulebook_rows': 9,
+    {'name': 'Grandparenthoods', 'file': 'grandparenthoods', 'rulebook_rows': 6,
      'compute': compute_grandparenthoods_fields,
-     'fields': ['grandparenthood_id', 'name', 'reasoning', 'upper_link', 'lower_link', 'grandparent', 'upper_child', 'lower_parent', 'grandchild', 'grandparent_label', 'grandchild_label', 'links', 'chain_is_on', 'holds'],
-     'datatypes': {'name': 'string', 'grandparent': 'string', 'upper_child': 'string', 'lower_parent': 'string', 'grandchild': 'string', 'grandparent_label': 'string', 'grandchild_label': 'string', 'links': 'boolean', 'chain_is_on': 'boolean', 'holds': 'boolean'},
-     'calculated': {'links', 'holds', 'name'},
+     'fields': ['grandparenthood_id', 'name', 'reasoning', 'upper_link', 'lower_link', 'path_number', 'grandparent', 'upper_child', 'lower_parent', 'grandchild', 'grandparent_label', 'grandchild_label', 'upper_holds', 'lower_holds', 'links', 'chain_is_on', 'holds', 'holds_unit', 'pair_key', 'first_holding_path', 'is_concluded'],
+     'datatypes': {'name': 'string', 'grandparent': 'string', 'upper_child': 'string', 'lower_parent': 'string', 'grandchild': 'string', 'grandparent_label': 'string', 'grandchild_label': 'string', 'upper_holds': 'boolean', 'lower_holds': 'boolean', 'links': 'boolean', 'chain_is_on': 'boolean', 'holds': 'boolean', 'holds_unit': 'integer', 'pair_key': 'string', 'first_holding_path': 'integer', 'is_concluded': 'boolean'},
+     'calculated': {'name', 'pair_key', 'is_concluded', 'holds', 'links', 'holds_unit'},
      'lookups': [
         {'field': 'grandparent', 'target': 'parenthoods', 'return': 'parent', 'key': 'upper_link', 'match': 'parenthood_id'},
         {'field': 'upper_child', 'target': 'parenthoods', 'return': 'child', 'key': 'upper_link', 'match': 'parenthood_id'},
@@ -1009,13 +1483,16 @@ ERB_TABLES = [
         {'field': 'grandchild', 'target': 'parenthoods', 'return': 'child', 'key': 'lower_link', 'match': 'parenthood_id'},
         {'field': 'grandparent_label', 'target': 'parenthoods', 'return': 'parent_label', 'key': 'upper_link', 'match': 'parenthood_id'},
         {'field': 'grandchild_label', 'target': 'parenthoods', 'return': 'child_label', 'key': 'lower_link', 'match': 'parenthood_id'},
+        {'field': 'upper_holds', 'target': 'parenthoods', 'return': 'parent_of_holds', 'key': 'upper_link', 'match': 'parenthood_id'},
+        {'field': 'lower_holds', 'target': 'parenthoods', 'return': 'parent_of_holds', 'key': 'lower_link', 'match': 'parenthood_id'},
         {'field': 'chain_is_on', 'target': 'reasoning', 'return': 'chain_is_on', 'key': 'reasoning', 'match': 'reasoning_id'},],
-     'aggregations': []},
+     'aggregations': [
+        {'field': 'first_holding_path', 'op': 'MIN', 'table': 'grandparenthoods', 'target': 'path_number', 'criteria': [('pair_key', 'field', 'pair_key'), ('holds_unit', 'literal', 1)], 'suffix': None, 'empty': 0},]},
     {'name': 'GradeLevelRecords', 'file': 'grade_level_records', 'rulebook_rows': 1,
      'compute': compute_grade_level_records_fields,
      'fields': ['grade_level_record_id', 'name', 'reasoning', 'individual', 'individual_label', 'grade_level', 'stated_seq', 'is_on', 'individual_latest_seq', 'is_current', 'key_is_canonical'],
      'datatypes': {'name': 'string', 'individual_label': 'string', 'individual_latest_seq': 'integer', 'is_current': 'boolean', 'key_is_canonical': 'boolean'},
-     'calculated': {'is_current', 'name', 'key_is_canonical'},
+     'calculated': {'name', 'key_is_canonical', 'is_current'},
      'lookups': [
         {'field': 'individual_label', 'target': 'individuals', 'return': 'label', 'key': 'individual', 'match': 'individual_id'},
         {'field': 'individual_latest_seq', 'target': 'individuals', 'return': 'latest_grade_level_seq', 'key': 'individual', 'match': 'individual_id'},],
@@ -1024,10 +1501,31 @@ ERB_TABLES = [
      'compute': compute_role_records_fields,
      'fields': ['role_record_id', 'name', 'reasoning', 'individual', 'individual_label', 'role', 'stated_seq', 'is_on', 'individual_latest_seq', 'is_current', 'key_is_canonical'],
      'datatypes': {'name': 'string', 'individual_label': 'string', 'individual_latest_seq': 'integer', 'is_current': 'boolean', 'key_is_canonical': 'boolean'},
-     'calculated': {'is_current', 'name', 'key_is_canonical'},
+     'calculated': {'name', 'key_is_canonical', 'is_current'},
      'lookups': [
         {'field': 'individual_label', 'target': 'individuals', 'return': 'label', 'key': 'individual', 'match': 'individual_id'},
         {'field': 'individual_latest_seq', 'target': 'individuals', 'return': 'latest_role_seq', 'key': 'individual', 'match': 'individual_id'},],
+     'aggregations': []},
+    {'name': 'OtherFacts', 'file': 'other_facts', 'rulebook_rows': 0,
+     'compute': compute_other_facts_fields,
+     'fields': ['other_fact_id', 'name', 'reasoning', 'subject', 'property', 'object_text', 'stated_seq'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'FactPatterns', 'file': 'fact_patterns', 'rulebook_rows': 30,
+     'compute': compute_fact_patterns_fields,
+     'fields': ['fact_pattern_id', 'name', 'kind', 'property', 'object_class', 'wording', 'table_name', 'subject_field', 'object_field', 'flag_field', 'in_effect_field', 'seq_field', 'property_field', 'source_table', 'rule', 'count_field', 'sort_order'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 118,
+     'compute': compute_page_texts_fields,
+     'fields': ['page_text_id', 'name', 'text'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
      'aggregations': []},
 ]
 

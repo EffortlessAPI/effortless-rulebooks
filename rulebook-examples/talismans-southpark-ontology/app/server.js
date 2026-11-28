@@ -11,10 +11,11 @@ import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { Workspace } from './lib/workspace.mjs';
-import { createEngines } from './lib/engines.mjs';
+import { createEngines, display } from './lib/engines.mjs';
 import { createExplainer } from './lib/explainer.mjs';
 import { syncCandidates } from './lib/candidates.mjs';
 import { createConcepts } from './lib/concepts.mjs';
+import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
 import { rulebookWithRows, readHub, storedRows, layOut } from './lib/hub.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -40,10 +41,26 @@ const CONCEPT_FILE = process.env.CONCEPT_RULEBOOK_PATH
   || (process.env.RULEBOOK_PATH ? path.join(path.dirname(HUB), `${SLUG}-concepts.json`) : path.join(PROJECT, 'concept-rulebook', `${SLUG}-concepts.json`));
 const CONCEPT_EDITOR_UI_URL = `http://localhost:${process.env.CONCEPT_EDITOR_UI_PORT || 43622}`;
 
+// The SDLAF model: the same town as an ordinary rulebook, a project of its own inside this one
+// (its own generated substrates and its own database). Its file sits beside the hub when
+// RULEBOOK_PATH points the app at a copy, so a test never saves into the project's file.
+const SDLAF_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
+const SDLAF_SLUG = path.basename(SDLAF_DIR);
+const SDLAF_SOURCE = path.join(SDLAF_DIR, 'effortless-rulebook', `${SDLAF_SLUG}-rulebook.json`);
+const SDLAF_FILE = process.env.SDLAF_RULEBOOK_PATH || (process.env.RULEBOOK_PATH ? path.join(path.dirname(HUB), path.basename(SDLAF_SOURCE)) : SDLAF_SOURCE);
+if (SDLAF_FILE !== SDLAF_SOURCE && !fs.existsSync(SDLAF_FILE)) fs.copyFileSync(SDLAF_SOURCE, SDLAF_FILE);
+const SDLAF_DATABASE_URL = process.env.SDLAF_DATABASE_URL || `postgresql://postgres@localhost:5432/erb_${SDLAF_SLUG.replace(/-/g, '_')}`;
+const SDLAF_EDITOR_UI_URL = `http://localhost:${process.env.SDLAF_EDITOR_UI_PORT || 43632}`;
+
 const ws = new Workspace(HUB);
 const engines = createEngines({ ws, projectDir: PROJECT, repoRoot: REPO, databaseUrl: DATABASE_URL });
 const explainer = createExplainer({ ws });
 const concepts = createConcepts({ ws, repoRoot: REPO });
+// The model's rows are her facts as of the ontology's last change (town.level()); the same
+// engines compute them, from the model's own generated code and database.
+const model = new Workspace(SDLAF_FILE);
+const modelEngines = createEngines({ ws: model, projectDir: SDLAF_DIR, repoRoot: REPO, databaseUrl: SDLAF_DATABASE_URL, engineRows: () => ws.rows('Engines') });
+const town = createSdlaf({ hub: ws, sdlaf: model, explainer, syncCandidates });
 
 // Tables whose rows decide which candidate facts exist.
 const CANDIDATE_SOURCES = new Set(['Things', 'Properties', 'PropertyAxioms', 'FiringKinds', 'Statements']);
@@ -55,8 +72,8 @@ const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => valu
 let writing = Promise.resolve();
 function write(fn) {
   const run = writing.catch(() => {}).then(async () => {
-    const snapshot = ws.snapshot();
-    try { return await fn(); } catch (e) { ws.restore(snapshot); throw e; }
+    const snapshot = ws.snapshot(), modelSnapshot = model.snapshot();
+    try { return await fn(); } catch (e) { ws.restore(snapshot); model.restore(modelSnapshot); town.forget(); throw e; }
   });
   writing = run;
   return run;
@@ -99,7 +116,11 @@ const tableInfo = (t) => ({ name: t.name, description: t.description, key: t.key
 // What the rows are against the rulebook's two files: what differs from the rulebook file, whether
 // either file was saved from outside and is waiting, the file's version, and the last thing a
 // file saved from outside did here (news), which an open page shows when it sees a new one.
-const fileState = () => ({ changes: ws.changes(), hubChangedOnDisk: ws.hubChangedOnDisk(), version: ws.rulebookVersion(), file: conceptFileState(), news });
+// revision: a number that moves with every change of the rows, saved or not, so a page of another view knows to load again.
+const fileState = () => ({ changes: ws.changes(), hubChangedOnDisk: ws.hubChangedOnDisk(), version: ws.rulebookVersion(), file: conceptFileState(), model: modelFileState(), revision: ws.version, news });
+// The SDLAF rulebook's file against the model's rows (which follow the ontology's): how many rows differ, and its version.
+const modelFileName = path.relative(PROJECT, SDLAF_FILE);
+const modelFileState = () => ({ file: modelFileName, changes: town.level().changes().total, version: model.rulebookVersion(), changedOnDisk: model.hubChangedOnDisk() });
 
 app.get('/api/admin/tables', route(async (req) => { await takeFiles(engineOf(req)); return { tables: Object.values(ws.tables).map(tableInfo), ...fileState() }; }));
 
@@ -136,10 +157,21 @@ app.post('/api/admin/save', route((req) => write(async () => {
   const message = rows ? fill(explainer.text('admin-saved'), { rows, file: path.relative(PROJECT, HUB) }) : explainer.text('admin-nothing-to-save');
   // The saved rows have a concept form too: its file follows the save (see "the concept rulebook as a file").
   const concept = rows || !fs.existsSync(CONCEPT_FILE) ? await saveConceptFile(engineOf(req)) : null;
-  return { rows, version: ws.rulebookVersion(), file: path.relative(PROJECT, HUB), message: [message, concept?.message].filter(Boolean).join(' '), concept };
+  // And they are the model's rows: its file follows too, so its editor, documentation and build see the same town.
+  // The ontology's file is written by now, so a model file that cannot be (someone saved into it from
+  // outside) is said, not thrown: its rows stay unsaved and the next Save tries again.
+  let modelRows = 0, modelMessage = '', modelError = null;
+  try {
+    modelRows = town.level().save();
+    if (modelRows) modelMessage = fill(modelText('saved-model'), { rows: modelRows, file: modelFileName });
+  } catch (e) { modelError = modelMessage = e.message; }
+  return { rows, version: ws.rulebookVersion(), file: path.relative(PROJECT, HUB), message: [message, concept?.message, modelMessage].filter(Boolean).join(' '), concept,
+    model: { rows: modelRows, version: model.rulebookVersion(), file: modelFileName, error: modelError } };
 })));
 app.post('/api/admin/discard', route(() => write(async () => {
   ws.reload();
+  model.reload();
+  town.forget();
   engines.forgetSchema();
   return { message: explainer.text('admin-discarded'), changes: ws.changes() };
 })));
@@ -149,7 +181,7 @@ app.post('/api/admin/discard', route(() => write(async () => {
 // starts it and answers at once, GET /api/admin/jobs/<kind> says how it is going, and the
 // page polls that, so the page (and every other request) stays usable while it runs. One
 // job of each kind at a time; the last one's outcome stays readable until the next starts.
-const JOB_KINDS = new Set(['rebuild', 'export', 'import', 'concept-export', 'concept-import']);
+const JOB_KINDS = new Set(['rebuild', 'export', 'import', 'concept-export', 'concept-import', 'model-export', 'model-import']);
 const jobs = {};
 function startJob(kind, run) {
   if (jobs[kind]?.running) throw new Error(`An ${kind} is already running`);
@@ -236,6 +268,22 @@ app.get('/api/admin/jobs/:kind/download', (req, res) => {
   res.download(job.workbook, job.result.file);
 });
 
+// Tables, fields and formulas a workbook changed are reported, not applied: an import loads stored rows.
+function schemaDifferences(tables, imported) {
+  const differs = [];
+  for (const [name, table] of Object.entries(tables)) {
+    const other = imported.tables[name];
+    if (!other) throw new Error(`The synced rulebook has no table ${name}`);
+    for (const f of table.fields) {
+      const o = other.byName[f.name];
+      if (!o) differs.push(`${name}.${f.name} is missing`);
+      else if ((o.formula || '') !== (f.formula || '')) differs.push(`${name}.${f.name}: formula changed`);
+    }
+    for (const o of other.fields) if (!table.byName[o.name]) differs.push(`${name}.${o.name} is new`);
+  }
+  return differs;
+}
+
 // Import: the catalog's xlsx-to-rulebook syncs a workbook INTO a rulebook, so it is handed
 // the workbook and a copy of the live rulebook; what comes back is loaded as unsaved changes.
 // The tool runs outside the write queue, so edits are not held up meanwhile; if the rows
@@ -258,18 +306,7 @@ app.post('/api/admin/jobs/import', express.raw({ type: () => true, limit: '30mb'
     if (!fs.existsSync(summaryFile)) throw new Error('xlsx-to-rulebook returned no xlsx-sync-summary.json: the installed tool predates workbook-into-rulebook sync');
     const summary = JSON.parse(fs.readFileSync(summaryFile, 'utf8'));
     const imported = readHub(target);
-    // Tables, fields and formulas changed in the workbook are reported, not applied: this import loads stored rows.
-    const schemaDiffers = [];
-    for (const [name, table] of Object.entries(ws.tables)) {
-      const other = imported.tables[name];
-      if (!other) throw new Error(`The synced rulebook has no table ${name}`);
-      for (const f of table.fields) {
-        const o = other.byName[f.name];
-        if (!o) schemaDiffers.push(`${name}.${f.name} is missing`);
-        else if ((o.formula || '') !== (f.formula || '')) schemaDiffers.push(`${name}.${f.name}: formula changed`);
-      }
-      for (const o of other.fields) if (!table.byName[o.name]) schemaDiffers.push(`${name}.${o.name} is new`);
-    }
+    const schemaDiffers = schemaDifferences(ws.tables, imported);
     return write(async () => {
       if (ws.version !== version) throw new Error(explainer.text('admin-import-stale'));
       ws.replaceAll(storedRows(imported));
@@ -517,6 +554,90 @@ app.post('/api/admin/jobs/concept-import', express.raw({ type: () => true, limit
   });
 }));
 
+// ------------------------------------------------------------------ the town: the SDLAF model of the same facts
+// The third view. Its rows are her stated facts as the SDLAF rulebook holds them (people,
+// parenthoods, marriages, enrollments), every other value is computed by the request's engine
+// from the model's own generated code, and an edit made here is stated back as her facts
+// (app/lib/sdlaf.mjs). The page's words are the model's own PageTexts and its field names.
+const modelText = (key) => {
+  const row = model.get('PageTexts', key);
+  if (!row) throw new Error(`The SDLAF rulebook has no page text "${key}"`);
+  return row.Text;
+};
+const modelEngineOf = (req) => modelEngines.get(req.get('X-ERB-Backend') || req.query.backend || engines.defaultId());
+const fieldInfo = (f) => ({ name: f.name, type: f.type, datatype: f.datatype, stored: f.stored, nullable: f.nullable, relatedTo: f.relatedTo, formula: f.formula, description: f.description });
+async function townView(req) {
+  const s = town.level();
+  const engine = modelEngineOf(req);
+  const started = Date.now();
+  const raw = await engine.answers();
+  const tables = {};
+  for (const t of Object.values(s.tables)) {
+    if (t.name === '__meta__') continue;
+    if (!raw[t.name]) throw new Error(`The engine gave no rows for the model's table ${t.name}; build the project ${SDLAF_SLUG}`);
+    const computed = new Map(raw[t.name].map((row) => [String(row[t.key]), row]));
+    tables[t.name] = { name: t.name, description: t.description, key: t.key, fields: t.fields.map(fieldInfo),
+      rows: s.rows(t.name).map((row) => {
+        const c = computed.get(String(row[t.key]));
+        if (!c) throw new Error(`The engine computed no row ${row[t.key]} of ${t.name}`);
+        return Object.fromEntries(t.fields.map((f) => [f.name, f.stored ? row[f.name] ?? null : display(c[f.name], f.datatype)]));
+      }) };
+  }
+  const said = outcome(s, raw);
+  const id = req.get('X-ERB-Backend') || req.query.backend || engines.defaultId();
+  return {
+    texts: Object.fromEntries(s.rows('PageTexts').map((r) => [r.PageTextId, r.Text])),
+    steps: Object.fromEntries(ws.rows('PageTexts').filter((r) => r.PageTextId.startsWith('step')).map((r) => [r.PageTextId, r.Text])),
+    tables, patterns: patterns(s).rows, conclusions: [...said.conclusions].sort(), contradictions: [...said.contradictions].sort(),
+    engine: id, engines: await modelEngines.list(), ms: Date.now() - started,
+    unsaved: { ontology: ws.changes().total, model: s.changes().total }, version: ws.rulebookVersion(), modelVersion: s.rulebookVersion(), file: modelFileName,
+  };
+}
+app.get('/api/sdlaf', route(async (req) => { await takeFiles(engineOf(req)); return townView(req); }));
+// Edits to the model's rows ([{ op: 'patch' | 'insert' | 'remove', table, key, values }]), stated back as her facts.
+app.post('/api/sdlaf/edit', route((req) => write(async () => {
+  const result = await town.edit(engineOf(req), req.body.edits);
+  return { ...result, view: await townView(req) };
+})));
+app.post('/api/sdlaf/conformance', route(async () => { town.level(); return modelEngines.compare(); }));
+
+// The model in Excel, both ways, by the same catalog tools and the same kind of job as the ontology's
+// workbook. What an imported workbook says is stated back as her facts, like any edit made on the page.
+app.post('/api/admin/jobs/model-export', route(async () => {
+  const rulebook = JSON.stringify(rulebookWithRows(model.hub, town.level().data), null, 1);
+  return startJob('model-export', async (job) => {
+    const dir = freshDir('model-xlsx-export');
+    fs.writeFileSync(path.join(dir, 'working-rulebook.json'), rulebook);
+    await effortless(['rulebook-to-xlsx', '-i', 'working-rulebook.json'], dir);
+    const made = fs.readdirSync(dir).filter((f) => f.endsWith('.xlsx'));
+    if (made.length !== 1) throw new Error(`rulebook-to-xlsx left ${made.length} workbooks in ${dir}, expected one`);
+    job.workbook = path.join(dir, made[0]);
+    return { file: `${SDLAF_SLUG}.xlsx`, bytes: fs.statSync(job.workbook).size };
+  });
+}));
+app.post('/api/admin/jobs/model-import', express.raw({ type: () => true, limit: '30mb' }), route(async (req) => {
+  if (!Buffer.isBuffer(req.body) || req.body.length === 0) throw new Error('Send the workbook as the request body');
+  const workbook = req.body, engine = engineOf(req), version = ws.version;
+  const rulebook = JSON.stringify(rulebookWithRows(model.hub, town.level().data), null, 1);
+  return startJob('model-import', async () => {
+    const dir = freshDir('model-xlsx-import');
+    const target = path.join(dir, 'working-rulebook.json');
+    fs.writeFileSync(path.join(dir, 'upload.xlsx'), workbook);
+    fs.writeFileSync(target, rulebook);
+    await effortless(['xlsx-to-rulebook', '-i', 'upload.xlsx,working-rulebook.json'], dir, IMPORT_TIMEOUT_MS);
+    const summaryFile = path.join(dir, 'xlsx-sync-summary.json');
+    if (!fs.existsSync(summaryFile)) throw new Error('xlsx-to-rulebook returned no xlsx-sync-summary.json: the installed tool predates workbook-into-rulebook sync');
+    const summary = JSON.parse(fs.readFileSync(summaryFile, 'utf8'));
+    const imported = readHub(target);
+    const schemaDiffers = schemaDifferences(model.tables, imported);
+    return write(async () => {
+      if (ws.version !== version) throw new Error(modelText('import-stale'));
+      const { wrote } = await town.lay(engine, storedRows(imported));
+      return { message: fill(modelText('imported-model'), { rows: wrote }), wrote, changes: ws.changes(), schemaDiffers, summary };
+    });
+  });
+}));
+
 // ------------------------------------------------------------------ the rulebook editors (each its own container)
 // Each form of the rulebook has the generated rulebook editor, in a container of its own, on
 // ports start.sh pins. A page links to it: straight there when it answers, otherwise to
@@ -527,6 +648,7 @@ app.post('/api/admin/jobs/concept-import', express.raw({ type: () => true, limit
 const EDITORS = {
   ontology: { form: 'ontology', url: EDITOR_UI_URL, flag: '--editor' },
   concept: { form: 'concept', url: CONCEPT_EDITOR_UI_URL, flag: '--concept-editor' },
+  sdlaf: { form: 'sdlaf', url: SDLAF_EDITOR_UI_URL, flag: '--sdlaf-editor' },
 };
 const editorOf = (req) => {
   const editor = EDITORS[String(req.query.form ?? '')];
@@ -612,6 +734,9 @@ app.use('/effortless-xlsx', express.static(path.join(PROJECT, 'effortless-xlsx')
 app.use('/rulebook', express.static(path.join(PROJECT, 'effortless-rulebook')));
 // The concept rulebook's folder: its file, its documentation and its explainer, as the build wrote them.
 app.use('/concept-rulebook', express.static(path.join(PROJECT, 'concept-rulebook'), { maxAge: 0 }));
+// The SDLAF model's own folder: its rulebook file, documentation and explainer, as its build wrote them.
+app.use('/sdlaf-rulebook', express.static(path.dirname(SDLAF_FILE), { maxAge: 0 }));
+for (const folder of ['rulespeak', 'explainer']) app.use(`/sdlaf-model/${folder}`, express.static(path.join(SDLAF_DIR, folder), { maxAge: 0 }));
 app.use('/', express.static(path.join(HERE, 'public')));
 
 app.listen(PORT, '127.0.0.1', () => console.log(`South Park explainer on http://localhost:${PORT} (rulebook ${path.relative(REPO, HUB)}, database ${DATABASE_URL})`));

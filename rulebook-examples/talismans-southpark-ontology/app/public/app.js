@@ -8,7 +8,14 @@
   let engines = [];             // the execution engines the rulebook lists, with whether each is available
   let editor = { running: false, url: '' };
   // 'original' shows what the original explainer shows; 'tools' adds what the rulebook tools bring.
-  let mode = localStorage.getItem('southpark.mode') === 'original' ? 'original' : 'tools';
+  // Which view of the town this page is showing: her explainer alone (original), or with the rulebook
+  // underneath it (tools). A first visit opens on hers; ?step=1 or 2 (the steps bar's links) says which.
+  const asked = new URLSearchParams(location.search).get('step');
+  if (asked === '1' || asked === '2') {
+    localStorage.setItem('southpark.mode', asked === '2' ? 'tools' : 'original');
+    history.replaceState(null, '', location.pathname);
+  }
+  let mode = localStorage.getItem('southpark.mode') === 'tools' ? 'tools' : 'original';
   let engineId = localStorage.getItem('erb.backend');
   let pos = {};                 // node key -> [x, y]; layout and dragging are the page's own
   let slotIndex = 0, seen = {}, selected = null, selectedEdge = null, drag = null, explainerReady = false;
@@ -265,7 +272,7 @@
   // The tools layer: which engine computes the page, how the engines compare, and what each tool adds.
   function renderTools() {
     document.body.dataset.mode = mode;
-    for (const b of document.querySelectorAll('[data-mode-choice]')) b.setAttribute('aria-pressed', String(b.dataset.modeChoice === mode));
+    window.RulebookAdmin.steps($('steps'), P.texts, mode === 'tools' ? 2 : 1);
     const current = engines.find((e) => e.id === engineId);
     $('engines').innerHTML = engines.map((e) =>
       `<button type="button" data-engine="${esc(e.id)}" aria-pressed="${e.id === engineId}"${e.ok ? '' : ' disabled'} title="${esc(e.ok ? e.description : T('engine-unavailable', { engine: e.label, reason: e.reason }))}">${esc(e.label)}</button>`).join('');

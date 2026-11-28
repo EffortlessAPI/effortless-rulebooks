@@ -340,3 +340,13 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .j-num { color: var(--j-num); }
 .j-bool, .j-null { color: var(--j-lit); font-weight: 600; }
 .j-punct { color: var(--j-punct); }
+
+/* The three views of the town (her explainer, the ontology underneath, the town as a model): the same bar on every page. */
+.steps { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.steps .steps-label { align-self: center; color: var(--quiet); font-size: 0.9rem; margin-right: 4px; }
+.steps a, .steps .here { display: flex; flex-direction: column; justify-content: center; padding: 6px 14px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); background: var(--panel); min-width: 0; }
+.steps .here { border-color: var(--fx); background: var(--fx-soft); }
+.steps b { font-family: var(--display); font-weight: 600; }
+.steps small { color: var(--quiet); font-size: 0.78rem; max-width: 34ch; }
+.steps .step-jumps { margin-left: auto; display: flex; gap: 8px; }
+.steps a.step-jump { border-color: var(--ink); font-weight: 600; }

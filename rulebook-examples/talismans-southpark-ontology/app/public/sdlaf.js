@@ -1,0 +1,894 @@
+// The town: the same facts as the SDLAF model holds them.
+//
+// This page decides nothing about facts or rules. It draws the model's rows as the server gives
+// them (every table, with the values the chosen engine computed), and what it shows of them is
+// read from the model's own FactPatterns rows: which columns are attributes, which tables are
+// links or records, which flags say "stated", "in effect", "concluded", "contradiction". A change
+// made here is sent as an edit of the model's rows; the server states it as her facts, and every
+// view of the town (her page, the ontology's tables, this one) then shows it its own way.
+//
+// What the page does itself is presentation: where a portrait stands in the graph, which line is
+// solid or dashed, which facts sit together on a card, what is lit while you point at something.
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const svg = $('graph');
+  let V = null;                                  // the view the server last gave
+  let F = null;                                  // its facts, read off the rows through the patterns (readFacts)
+  let G = null;                                  // the graph as last drawn: where everybody stands
+  let engineId = new URLSearchParams(location.search).get('backend') || localStorage.getItem('erb.backend');   // ?backend= names an engine for one visit
+  let tab = localStorage.getItem('southpark.town-tab') || 'people';
+  let seen = '';                                 // what /api/admin/changes last said, to notice other pages' edits
+  let selected = null;                           // the individual picked in the graph or on a card
+  let lightKey = '';                             // what the pointer is on: 'rule:<id>', 'fact:<id>' or 'who:<id>'
+  let drag = null;
+  const moved = {};                              // individual -> [x, y], where a reader dragged it
+  const drawn = new Set();                       // people and lines already shown once: a new one fades in
+
+  const T = (key, values = {}) => {
+    if (V.texts[key] == null) throw new Error(`The SDLAF rulebook has no page text "${key}"`);
+    return V.texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
+  };
+  // A name of the rulebook as the page says it: its own PageTexts row when it has one, the name itself otherwise.
+  const worded = (key, name) => V.texts[key] ?? name;
+  const words = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase()).replace(/ ([A-Z])(?=[a-z])/g, (m, c) => ` ${c.toLowerCase()}`);
+  // raw: a file's bytes, sent as they are (the Excel import).
+  async function api(method, url, body, raw) {
+    const headers = raw ? {} : { 'content-type': 'application/json' };
+    if (engineId) headers['X-ERB-Backend'] = engineId;
+    const res = await fetch(url, { method, headers, body: raw || (body ? JSON.stringify(body) : undefined) });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || `${method} ${url} answered ${res.status}`);
+    return json;
+  }
+  const say = (message, bad) => { $('message').textContent = message || ''; $('message').classList.toggle('bad', !!bad); };
+
+  // ---- the model, as the patterns describe it
+  const kind = (k) => V.patterns.filter((p) => p.Kind === k);
+  const table = (name) => V.tables[name];
+  const things = () => table(kind('things')[0].TableName);
+  const worldTable = () => table(kind('switch')[0].TableName);
+  const world = () => worldTable().rows[0];
+  const worldKey = () => world()[worldTable().key];
+  // A new row's link to the one world: the field of its table that points there.
+  const worldLink = (t) => Object.fromEntries(t.fields.filter((f) => f.stored && f.relatedTo === worldTable().name).map((f) => [f.name, worldKey()]));
+  const person = (id) => things().rows.find((r) => String(r[things().key]) === String(id));
+  const nameOf = (id) => person(id)?.Label ?? id;
+  const isBlank = (v) => v === null || v === undefined || v === '';
+  const isNumber = (f) => ['integer', 'number'].includes(f.datatype);
+  const factId = (s, p, o) => `${s}|${p}|${o}`;    // a fact's key, as her ontology gives it
+  const classText = (p) => (isBlank(p.ObjectClass) ? p.Wording : `${p.Wording} ${p.ObjectClass}`);
+
+  async function edit(edits) {
+    say('');
+    try {
+      const r = await api('POST', '/api/sdlaf/edit', { edits });
+      V = r.view;
+      render();
+    } catch (e) { console.error(e); say(e.message, true); await load(); }
+  }
+  async function load() {
+    V = await api('GET', '/api/sdlaf');
+    render();
+  }
+
+  // ---- which rule answers for a conclusion, and which count of the town rolls it up: both are
+  // named on the conclusion's own FactPatterns row (Rule, CountField).
+  const gates = (p) => kind('switch').filter((s) => s.Property === p.Rule);
+  const rollup = (p) => worldTable().fields.find((f) => f.name === p.CountField);
+  const ruleNames = (rules) => rules.map((r) => r.Wording).join(', ');
+  const ruleIds = (rules) => rules.map((r) => r.Property).join(' ');
+
+  // ---- the facts of the view: every stated link, every concluded one, every contradiction.
+  // Each is a row whose flag the engine computed; the page only gathers them.
+  function readFacts() {
+    const rulesOf = new Map([...kind('conclusion'), ...kind('contradiction')].map((p) => [p.FactPatternId, gates(p)]));
+    const clashes = [], clashing = new Set();
+    for (const p of kind('contradiction')) {
+      const [first, second] = String(p.Property).split('~');
+      for (const r of table(p.TableName).rows) {
+        if (r[p.FlagField] !== true) continue;
+        const s = String(r[p.SubjectField]), o = String(r[p.ObjectField]);
+        clashing.add(factId(s, first, o)).add(factId(s, second, o));
+        clashes.push({ p, s, o, key: r[table(p.TableName).key], sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, rules: rulesOf.get(p.FactPatternId) });
+      }
+    }
+    const facts = [];
+    const gather = (p, state) => {
+      const t = table(p.TableName);
+      for (const r of t.rows) {
+        if (state === 'stated' ? !(isBlank(p.FlagField) || r[p.FlagField] === true) : r[p.FlagField] !== true) continue;
+        if (isBlank(r[p.SubjectField]) || isBlank(r[p.ObjectField])) continue;
+        const s = String(r[p.SubjectField]), o = String(r[p.ObjectField]), id = factId(s, p.Property, o);
+        facts.push({ id, state, p, key: r[t.key], s, o, bad: clashing.has(id), rules: state === 'concluded' ? rulesOf.get(p.FactPatternId) : [] });
+      }
+    };
+    for (const p of kind('link')) gather(p, 'stated');
+    for (const p of kind('conclusion')) if (isBlank(p.ObjectClass)) gather(p, 'concluded');
+    return { facts, clashes, clashing, rulesOf, is: (id, state) => facts.some((f) => f.id === id && f.state === state) };
+  }
+  // What an individual is known to be: each class as stated, concluded or not known.
+  const classesOf = (row) => kind('class').map((c) => {
+    const conclusion = kind('conclusion').find((x) => x.Property === c.Property && x.ObjectClass === c.ObjectClass);
+    const state = row[c.FlagField] === true ? 'stated' : (conclusion && row[conclusion.FlagField] === true ? 'concluded' : 'off');
+    return { c, state, rules: state === 'concluded' ? F.rulesOf.get(conclusion.FactPatternId) : [] };
+  });
+  const clashesOf = (id) => F.clashes.filter((c) => c.s === id || c.o === id);
+
+  // ---- pictures: the linked image, cropped as the individual's own row says (its lookups of its
+  // picture's row). Nothing is downloaded.
+  function portraitOf(row) {
+    if (isBlank(row.PortraitImage)) return null;
+    return { DisplayName: row.PortraitName, Page: row.PortraitPage, Crop: row.PortraitCrop, Width: row.PortraitWidth, Height: row.PortraitHeight };
+  }
+  const cropOf = (portrait) => {
+    const [x, y, w, h] = String(portrait?.Crop ?? '').split(/\s+/).map(Number);
+    return [x, y, w, h].every(Number.isFinite) && w > 0 && h > 0 && portrait.Width > 0 ? { x, y, w, h } : null;
+  };
+  const initial = (row) => [...String(row.Label || row[things().key])][0].toUpperCase();
+  function avatar(row, size = '') {
+    if (!row) return '';
+    if (!row.PortraitImage) return `<span class="avatar nopic ${size}" aria-hidden="true">${esc(initial(row))}</span>`;
+    const portrait = portraitOf(row), crop = cropOf(portrait);
+    const place = crop ? ` class="cropped" style="width:${(portrait.Width / crop.w * 100).toFixed(2)}%;left:${(-crop.x / crop.w * 100).toFixed(2)}%;top:${(-crop.y / crop.h * 100).toFixed(2)}%"` : '';
+    return `<span class="avatar ${size}" data-initial="${esc(initial(row))}" aria-hidden="true"><img src="${esc(row.PortraitImage)}" alt="" referrerpolicy="no-referrer" loading="lazy"${place}></span>`;
+  }
+  const triple = (s, wording, o) => `<span class="triple"><b>${esc(s)}</b><i>${esc(wording)}</i><b>${esc(o)}</b></span>`;
+
+  // =====================================================================================
+  // The graph: everybody in town as a portrait, generations top to bottom. A stated link is
+  // a solid line, a concluded one is dashed in the page's colour, a contradiction is red.
+  // =====================================================================================
+  // Beside the cards the graph is as wide as it is tall (a family tree); on a phone it stands taller, like hers.
+  const twoColumns = window.matchMedia('(min-width: 981px)');
+  const isWide = () => twoColumns.matches || $('stage').clientWidth >= 520;
+
+  // Where each individual stands. Generations come from the link tables that keep a closure (a
+  // parenthood leads on to another); everybody else stands with the first one a line joins them to.
+  function layout(ids, edges, wide) {
+    const order = new Map(ids.map((id, i) => [id, i]));
+    const byOrder = (a, b) => order.get(a) - order.get(b);
+    const lineages = kind('link').filter((p, i, all) => all.findIndex((x) => x.TableName === p.TableName) === i && table(p.TableName).fields.some((f) => f.type === 'closure'));
+    const above = new Map(), below = new Map();
+    for (const p of lineages) {
+      for (const r of table(p.TableName).rows) {
+        const a = String(r[p.SubjectField]), b = String(r[p.ObjectField]);
+        if (!order.has(a) || !order.has(b) || a === b) continue;
+        above.set(b, [...new Set([...(above.get(b) || []), a])]);
+        below.set(a, [...new Set([...(below.get(a) || []), b])]);
+      }
+    }
+    const tier = new Map();
+    const depth = (id, trail) => {
+      if (tier.has(id)) return tier.get(id);
+      if (trail.has(id)) return 0;                       // a circle of parents: stop here
+      trail.add(id);
+      const d = Math.max(-1, ...(above.get(id) || []).map((x) => depth(x, trail))) + 1;
+      trail.delete(id);
+      tier.set(id, d);
+      return d;
+    };
+    const rooted = ids.filter((id) => above.has(id) || below.has(id));
+    for (const id of rooted) depth(id, new Set());
+    // Somebody with no parents here stands just above their own children (beside the other parent).
+    for (const id of rooted) if (!above.has(id)) tier.set(id, Math.max(0, Math.min(...below.get(id).map((c) => tier.get(c))) - 1));
+
+    const host = new Map(), placed = new Set(rooted);
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const e of edges) {
+        const [a, b] = placed.has(e.s) && !placed.has(e.o) ? [e.s, e.o] : (placed.has(e.o) && !placed.has(e.s) ? [e.o, e.s] : []);
+        if (!a) continue;
+        host.set(b, a); placed.add(b); grew = true;
+      }
+    }
+    const guests = (id) => ids.filter((g) => host.get(g) === id);
+    // A place in each row: a parent stands over the middle of its children, a guest beside its host
+    // (on a narrow screen, under a host that has nobody below it).
+    const x = new Map(), row = new Map(), free = [];
+    const put = (id, r, want) => { const at = Math.max(want, free[r] ?? -Infinity); x.set(id, at); row.set(id, r); free[r] = at + 1; };
+    const settle = (id, beside) => {
+      const mine = guests(id), r = row.get(id);
+      mine.forEach((g, i) => {
+        put(g, beside ? r : r + 1, beside ? x.get(id) + 1 + i : x.get(id) + i - (mine.length - 1) / 2);
+        settle(g, true);
+      });
+    };
+    const visit = (id) => {
+      if (row.has(id)) return;
+      const r = tier.get(id);
+      row.set(id, r);                                       // met: a circle of parents stops here
+      const children = (below.get(id) || []).slice().sort((a, b) => (guests(a).length - guests(b).length) || byOrder(a, b));
+      for (const c of children) visit(c);
+      const under = children.filter((c) => x.has(c) && row.get(c) > r).map((c) => x.get(c));
+      put(id, r, under.length ? (Math.min(...under) + Math.max(...under)) / 2 : (free[r] ?? 0));
+      settle(id, wide || children.length > 0);
+    };
+    for (const id of rooted.filter((n) => !above.has(n)).sort(byOrder)) visit(id);
+    for (const id of rooted) visit(id);
+    // Nobody links the rest to a family yet: they stand in rows of their own, underneath.
+    const per = wide ? 6 : 3, left = Math.min(0, ...x.values()), last = Math.max(-1, ...row.values());
+    ids.filter((id) => !x.has(id)).forEach((id, i) => { x.set(id, left + (i % per)); row.set(id, last + 1 + Math.floor(i / per)); });
+
+    const gapX = wide ? 160 : 128, gapY = 154, top = 50;
+    const from = Math.min(0, ...x.values()), span = Math.max(0, ...x.values()) - from;
+    const W = Math.max(wide ? 600 : 360, span * gapX + 170);
+    const H = top + Math.max(0, ...row.values()) * gapY + 86;
+    const pos = {};
+    for (const id of ids) pos[id] = [(W - span * gapX) / 2 + (x.get(id) - from) * gapX, top + row.get(id) * gapY];
+    return { pos, W, H };
+  }
+
+  const twoLines = (name, x) => {
+    const parts = name.split(' '), cut = Math.ceil(parts.length / 2);
+    return `<tspan x="${x}">${esc(parts.slice(0, cut).join(' '))}</tspan><tspan x="${x}" dy="14">${esc(parts.slice(cut).join(' '))}</tspan>`;
+  };
+  const edgePoint = (c, r, toward) => {
+    const dx = toward[0] - c[0], dy = toward[1] - c[1];
+    if (!dx && !dy) return c.slice();
+    const t = r / Math.hypot(dx, dy);
+    return [c[0] + dx * t, c[1] + dy * t];
+  };
+
+  function drawGraph() {
+    const t = things();
+    const rows = t.rows.slice().sort((a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0));
+    const ids = rows.map((r) => String(r[t.key]));
+    const here = new Set(ids);
+    if (selected && !here.has(selected)) selected = null;
+    const edges = F.facts.filter((f) => here.has(f.s) && here.has(f.o) && f.s !== f.o);
+    const { pos, W, H } = layout(ids, edges, isWide());
+    const radius = Object.fromEntries(rows.map((r) => [String(r[t.key]), r.PortraitImage ? 31 : 25]));
+    for (const id of ids) {
+      if (!moved[id]) continue;
+      const r = radius[id];
+      pos[id] = [Math.max(r + 4, Math.min(W - r - 4, moved[id][0])), Math.max(r + 4, Math.min(H - r - 36, moved[id][1]))];
+    }
+    G = { pos, radius, W, H };
+    const before = new Set(drawn);                 // what the last drawing showed: anything else fades in
+    drawn.clear();
+
+    const near = new Set(selected ? [selected] : []);
+    if (selected) for (const e of edges) { if (e.s === selected) near.add(e.o); if (e.o === selected) near.add(e.s); }
+    const inClash = new Set(F.clashes.flatMap((c) => [c.s, c.o]));
+
+    const marker = (id, size, colour) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${size}" markerHeight="${size}" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${colour}"/></marker>`;
+    let out = `<defs>${marker('arrow-stated', 7, 'var(--ink)')}${marker('arrow-concluded', 6, 'var(--fx)')}${marker('arrow-bad', 5, 'var(--alarm)')}` +
+      ids.map((id, i) => `<clipPath id="face-${i}" clipPathUnits="userSpaceOnUse"><circle cx="${pos[id][0]}" cy="${pos[id][1]}" r="${radius[id] - 1}"/></clipPath>`).join('') + '</defs>';
+
+    // A line's label looks for a place along its line that is clear of the people, their names and the labels before it.
+    const taken = rows.flatMap((row) => {
+      const id = String(row[t.key]), [x, y] = pos[id], r = radius[id], w = Math.min(row.Label.length, 14) * 7 + 10;
+      return [[x - r - 4, y - r - 4, x + r + 4, y + r + 4], [x - w / 2, y + r + 3, x + w / 2, y + r + 32]];
+    });
+    const overlap = (b) => taken.reduce((n, o) => n + Math.max(0, Math.min(b[2], o[2]) - Math.max(b[0], o[0])) * Math.max(0, Math.min(b[3], o[3]) - Math.max(b[1], o[1])), 0);
+    // The lines. Two people can be joined by several: they fan out, and a line that would run
+    // through somebody standing between its ends bends round them.
+    const pairs = new Map();
+    for (const e of edges) { const k = e.s < e.o ? `${e.s}\n${e.o}` : `${e.o}\n${e.s}`; pairs.set(k, [...(pairs.get(k) || []), e]); }
+    for (const [k, group] of pairs) {
+      const [ka, kb] = k.split('\n'), A = pos[ka], B = pos[kb];
+      const vx = B[0] - A[0], vy = B[1] - A[1], len = Math.hypot(vx, vy) || 1, px = -vy / len, py = vx / len;
+      let bow = 0;
+      for (const id of ids) {
+        if (id === ka || id === kb) continue;
+        const N = pos[id], along = ((N[0] - A[0]) * vx + (N[1] - A[1]) * vy) / (len * len);
+        if (along < 0.08 || along > 0.92) continue;
+        const side = (N[0] - A[0]) * px + (N[1] - A[1]) * py, room = radius[id] + 50 - Math.abs(side);
+        if (room <= 0) continue;
+        const away = side > 0.5 ? -1 : (side < -0.5 ? 1 : (py > 0 ? -1 : 1));    // somebody right on the line: go over them
+        const need = away * room / (4 * along * (1 - along));
+        if (Math.abs(need) > Math.abs(bow)) bow = need;
+      }
+      group.forEach((e, i) => {
+        const fan = (i - (group.length - 1) / 2) * 32, off = bow + fan;
+        const c = [(A[0] + B[0]) / 2 + px * off * 2, (A[1] + B[1]) / 2 + py * off * 2];
+        const a = edgePoint(A, radius[ka], c), b = edgePoint(B, radius[kb], c);
+        const [from, to] = e.s === ka ? [a, b] : [b, a];
+        const at = group.length === 1 ? 0.5 : 0.5 + (i - (group.length - 1) / 2) * (0.36 / (group.length - 1));
+        const lift = Math.sign(fan) * 7, half = e.p.Wording.length * 2.9 + 4;      // a label sits on the outer side of its own line
+        let best = null;
+        for (const step of [0, -0.13, 0.13, -0.25, 0.25]) {
+          const u = Math.max(0.16, Math.min(0.84, at + step));
+          const x = (1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u ** 2 * b[0] + px * lift, y = (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u ** 2 * b[1] + py * lift;
+          const box = [x - half, y - 8, x + half, y + 6], cost = overlap(box);
+          if (!best || cost < best.cost) best = { x, y, box, cost };
+          if (!cost) break;
+        }
+        taken.push(best.box);
+        const lx = best.x, ly = best.y;
+        const sentence = `${nameOf(e.s)} ${e.p.Wording} ${nameOf(e.o)}`;
+        const why = e.state === 'stated' ? T('stated-tag') : T('concluded-by', { rule: ruleNames(e.rules) });
+        const key = `${e.state} ${e.id}`;
+        const cls = ['edge', e.state === 'concluded' ? 'con' : '', e.bad ? 'bad' : '', selected && e.s !== selected && e.o !== selected ? 'dim' : '', before.has(key) ? '' : 'fresh'].filter(Boolean).join(' ');
+        drawn.add(key);
+        const d = `M${from[0].toFixed(1)} ${from[1].toFixed(1)}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${to[0].toFixed(1)} ${to[1].toFixed(1)}`;
+        out += `<g class="${cls}" data-edge="${esc(e.id)}" data-state="${e.state}" data-s="${esc(e.s)}" data-o="${esc(e.o)}" data-rules="${esc(ruleIds(e.rules))}">` +
+          `<title>${esc(`${sentence} · ${why}`)}</title><path d="${d}" marker-end="url(#arrow-${e.bad ? 'bad' : e.state})"/><path class="hit" d="${d}"/>` +
+          `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle">${esc(e.p.Wording)}</text></g>`;
+      });
+    }
+
+    // The people: the same portrait circles as her graph, with what each is known to be underneath.
+    rows.forEach((row, i) => {
+      const id = String(row[t.key]), [x, y] = pos[id], r = radius[id];
+      const classes = classesOf(row).filter((c) => c.state !== 'off');
+      const portrait = portraitOf(row), crop = cropOf(portrait);
+      const known = [
+        ...classes.map((c) => classText(c.c)),
+        ...kind('attribute').filter((a) => !isBlank(row[a.ObjectField])).map((a) => `${a.Wording} ${row[a.ObjectField]}`),
+        ...kind('record').flatMap((p) => table(p.TableName).rows.filter((x) => x[p.SubjectField] === id && x[p.InEffectField] === true).map((x) => `${p.Wording} ${x[p.ObjectField]}`)),
+      ];
+      const cls = ['node', row.PortraitImage ? 'has-picture' : 'nopic', selected === id ? 'sel' : '', selected && !near.has(id) ? 'dim' : '', inClash.has(id) ? 'bad' : '', before.has(`who ${id}`) ? '' : 'fresh'].filter(Boolean).join(' ');
+      drawn.add(`who ${id}`);
+      const letter = `<text class="initial"${row.PortraitImage ? ' style="display:none"' : ''} x="${x}" y="${y + 7}" text-anchor="middle">${esc(initial(row))}</text>`;
+      const face = !row.PortraitImage ? '' : `<circle class="picture-backdrop" cx="${x}" cy="${y}" r="${r}"/><g class="node-picture" clip-path="url(#face-${i})" aria-hidden="true">` +
+        (crop ? `<svg x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}" viewBox="${crop.x} ${crop.y} ${crop.w} ${crop.h}" preserveAspectRatio="xMidYMid meet"><image href="${esc(row.PortraitImage)}" x="0" y="0" width="${portrait.Width}" height="${portrait.Height}"/></svg>`
+              : `<image href="${esc(row.PortraitImage)}" x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}" preserveAspectRatio="xMidYMin slice"/>`) + '</g>';
+      const long = row.Label.split(' ').length > 2;
+      const nameY = y + r + 15;
+      const kinds = classes.length ? `<text class="kind" x="${x}" y="${nameY + (long ? 27 : 13)}" text-anchor="middle">` +
+        classes.map((c, n) => `${n ? '<tspan> · </tspan>' : ''}<tspan class="${c.state}">${esc(c.c.ObjectClass)}</tspan>`).join('') + '</text>' : '';
+      out += `<g class="${cls}" data-node="${esc(id)}" data-rules="${esc(ruleIds(classes.flatMap((c) => c.rules)))}" tabindex="0" role="button" aria-pressed="${selected === id}" aria-label="${esc(row.Label)}">` +
+        `<title>${esc([row.Label, ...known].join(' · '))}</title>${face}<circle class="shape" cx="${x}" cy="${y}" r="${r}"/>${letter}` +
+        `<text x="${x}" y="${nameY}" text-anchor="middle">${long ? twoLines(row.Label, x) : esc(row.Label)}</text>${kinds}</g>`;
+    });
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('aria-label', T('aria-graph', { summary: world().Summary }));
+    svg.innerHTML = out;
+    applyLight();
+  }
+
+  // What the pointer is on lights its part of the graph: a rule's conclusions, one conclusion, one person.
+  function applyLight() {
+    const [what, ...rest] = lightKey.split(':'), value = rest.join(':');
+    const lit = new Set();
+    for (const g of svg.querySelectorAll('.edge, .node')) {
+      const mine = what === 'rule' ? (g.getAttribute('data-rules') || '').split(' ').includes(value)
+        : (what === 'fact' ? g.getAttribute('data-edge') === value && g.getAttribute('data-state') === 'concluded' : false);
+      if (mine) lit.add(g);
+    }
+    const ends = new Set([...lit].flatMap((g) => [g.getAttribute('data-s'), g.getAttribute('data-o')]));
+    if (what === 'fact') ends.add(value.split('|')[0]);
+    if (lit.size || what === 'fact') for (const g of svg.querySelectorAll('.node')) if (ends.has(g.getAttribute('data-node'))) lit.add(g);
+    svg.classList.toggle('lighting', lit.size > 0);
+    for (const g of svg.querySelectorAll('.edge, .node')) {
+      g.classList.toggle('lit', lit.has(g));
+      g.classList.toggle('hot', what === 'who' && g.getAttribute('data-node') === value);
+    }
+  }
+
+  // Picking somebody: the graph marks them and who they are linked to, and their card comes into view.
+  function select(id, from) {
+    selected = selected === id ? null : id;
+    drawGraph();
+    markSelected();
+    if (!selected) return;
+    const target = tab === 'people' ? document.querySelector(`.person[data-id="${CSS.escape(selected)}"]`) : document.querySelector('.linkrow.sel');
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    if (from === 'graph' && target) target.scrollIntoView({ behavior, block: 'nearest' });
+    if (from === 'card' && $('stage').getBoundingClientRect().bottom < 80) $('stage').scrollIntoView({ behavior, block: 'start' });
+  }
+  function markSelected() {
+    for (const el of document.querySelectorAll('.person')) {
+      el.classList.toggle('sel', el.dataset.id === selected);
+      el.querySelector('[data-select]')?.setAttribute('aria-pressed', String(el.dataset.id === selected));
+    }
+    for (const el of document.querySelectorAll('.linkrow')) el.classList.toggle('sel', !!selected && (el.dataset.s === selected || el.dataset.o === selected));
+  }
+
+  // ---- the town in numbers, her five rules, and what follows from them
+  function renderWorld() {
+    const w = world(), fields = worldTable().fields;
+    const outcomes = [...kind('conclusion'), ...kind('contradiction')];
+    const counted = new Map(outcomes.map((p) => [p.FactPatternId, rollup(p)]));
+    const countName = (f) => words(f.name.replace(/^CountOf/, ''));
+    // The headline: the town's totals, as its FactPatterns rows name them.
+    $('headline').innerHTML = kind('total').map((p) => {
+      const f = fields.find((x) => x.name === p.ObjectField);
+      const cls = p.Property === 'concluded' ? 'concluded' : p.Property === 'contradiction' ? `clash${w[f.name] > 0 ? ' some' : ''}` : '';
+      return `<div class="${cls}" title="${esc(f.description)}"><dt>${esc(p.Wording)}</dt><dd>${esc(w[f.name])}</dd></div>`;
+    }).join('');
+    $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('');
+
+    // Each rule is her checkbox, with what it concludes right now: one count per kind of conclusion it answers for.
+    $('rules').innerHTML = kind('switch').map((p) => {
+      const f = fields.find((x) => x.name === p.ObjectField);
+      const effects = outcomes.filter((o) => F.rulesOf.get(o.FactPatternId).includes(p)).map((o) => {
+        const count = counted.get(o.FactPatternId), n = count ? w[count.name] : null;
+        return `<span class="effect${o.Kind === 'contradiction' ? ' clash' : ''}${n > 0 ? ' some' : ''}" title="${esc(count ? count.description : '')}">${n === null ? '' : `<b>${esc(n)}</b> `}${esc(classText(o))}</span>`;
+      }).join('');
+      return `<li data-light="rule:${esc(p.Property)}"><label class="row" title="${esc(f.description)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${w[p.ObjectField] ? 'checked' : ''}>` +
+        `<span><span class="rule-name">${esc(p.Wording)}</span><span class="rule-desc">${esc(f.description)}</span>` +
+        `<span class="effects" aria-label="${esc(T('rule-effects', { rule: p.Wording }))}">${effects}</span></span></label></li>`;
+    }).join('');
+
+    const by = (rules) => (rules.length ? `<span class="by" title="${esc(T('concluded-by', { rule: ruleNames(rules) }))}">${esc(ruleNames(rules))}</span>` : '');
+    const clashes = F.clashes.map((c) => `<li class="clash"><span>${esc(T('contradiction', { sentence: c.sentence }))}</span><span class="by">${esc(ruleNames(c.rules))}</span></li>`);
+    const concluded = V.conclusions.map((id) => {
+      const [s, p, o] = id.split('|');
+      const pattern = kind('conclusion').find((x) => x.Property === p && (isBlank(x.ObjectClass) || x.ObjectClass === o));
+      const rules = pattern ? F.rulesOf.get(pattern.FactPatternId) : [];
+      return `<li data-light="fact:${esc(id)}">${triple(nameOf(s), pattern ? pattern.Wording : p, pattern && !isBlank(pattern.ObjectClass) ? pattern.ObjectClass : nameOf(o))}` +
+        `${by(rules)}</li>`;
+    });
+    $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
+
+    // The rest of the town's counts (the ones a rule already shows are beside that rule).
+    const shown = new Set([...counted.values()].filter(Boolean).map((f) => f.name));
+    $('counts').innerHTML = fields.filter((f) => f.type === 'aggregation' && w[f.name] > 0 && !shown.has(f.name))
+      .map((f) => `<li title="${esc(f.description)}"><b>${esc(w[f.name])}</b> ${esc(countName(f).toLowerCase())}</li>`).join('');
+
+    $('tools').innerHTML = [['tool-editor', '/editor.html?form=sdlaf'], ['tool-docs', '/sdlaf-model/rulespeak/rulespeak.html'],
+      ['tool-explainer', '/sdlaf-model/explainer/rulebook-explainer-dag/pages/index.html'], ['tool-file', `/sdlaf-rulebook/${V.file.split('/').pop()}`]]
+      .map(([key, href]) => `<li><a href="${esc(href)}" target="_blank" rel="noopener" data-kind="newtab">${esc(T(key))}</a></li>`).join('');
+    const credited = new Map(things().rows.map(portraitOf).filter((p) => p && p.Page).map((p) => [p.Page, p]));
+    $('credits').innerHTML = [...credited.values()].map((p) => `<li><a href="${esc(p.Page)}" target="_blank" rel="noopener noreferrer" data-kind="newtab">${esc(p.DisplayName)}</a></li>`).join('');
+  }
+
+  // ---- the people: a profile each, drawn from the patterns
+  function card(row) {
+    const t = things(), id = String(row[t.key]);
+    const classes = classesOf(row).map(({ c, state }) =>
+      `<button type="button" class="chip ${state}" data-flag="${esc(c.FlagField)}" data-on="${state === 'stated' ? '0' : '1'}" title="${esc(T(`class-${state}`))}">${esc(c.ObjectClass)}` +
+      (state === 'off' ? '' : `<small>${esc(T(state === 'stated' ? 'stated-tag' : 'concluded-tag'))}</small>`) + '</button>').join('');
+    const wording = [...new Set(kind('class').map((c) => c.Wording))].join(' / ');
+
+    // The facts about this individual, grouped the way the page words each table (Family, Friends, School...).
+    // Every card keeps the same order: the groups and their lines as the patterns list them, links first.
+    const groups = new Map();
+    const line = (p) => {
+      const g = worded(`group-${p.TableName}`, words(p.TableName));
+      if (!groups.has(g)) groups.set(g, new Map());
+      if (!groups.get(g).has(p.Wording)) groups.get(g).set(p.Wording, []);
+      return groups.get(g).get(p.Wording);
+    };
+    for (const p of [...kind('link'), ...kind('conclusion').filter((c) => isBlank(c.ObjectClass)), ...kind('record'), ...kind('attribute')]) line(p);
+    const put = (p, html) => line(p).push(html);
+    for (const f of F.facts) {
+      if (f.s !== id) continue;
+      const bad = f.bad ? ' bad' : '';
+      put(f.p, f.state === 'stated'
+        ? `<span class="chip stated${bad}" title="${esc(T('stated-tag'))}">${avatar(person(f.o), 'mini')}${esc(nameOf(f.o))}<button type="button" class="x" data-unstate="${esc(f.p.FactPatternId)}" data-key="${esc(f.key)}" aria-label="${esc(T('remove'))}">×</button></span>`
+        : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}">${avatar(person(f.o), 'mini')}${esc(nameOf(f.o))}<small>${esc(T('concluded-tag'))}</small></span>`);
+    }
+    for (const p of kind('record')) {
+      const tt = table(p.TableName);
+      for (const r of tt.rows) {
+        if (r[p.SubjectField] !== id) continue;
+        const current = r[p.InEffectField] === true, on = r[p.FlagField] === true;
+        put(p, `<span class="chip ${current ? 'stated' : 'off'}" title="${esc(T(current ? 'record-current' : on ? 'record-replaced' : 'record-off'))}">` +
+          `<button type="button" class="x value" data-record-switch="${esc(p.TableName)}" data-key="${esc(r[tt.key])}" data-flag="${esc(p.FlagField)}" data-on="${on ? '0' : '1'}">${esc(r[p.ObjectField])}</button>` +
+          `<button type="button" class="x" data-remove="${esc(p.TableName)}" data-key="${esc(r[tt.key])}" aria-label="${esc(T('remove'))}">×</button></span>`);
+      }
+    }
+    for (const a of kind('attribute')) put(a, `<input type="text" data-attr="${esc(a.ObjectField)}" value="${esc(row[a.ObjectField] ?? '')}" aria-label="${esc(`${row.Label} ${a.Wording}`)}">`);
+    const facts = [...groups].map(([name, lines]) => [name, [...lines].filter(([, chips]) => chips.length)]).filter(([, lines]) => lines.length)
+      .map(([name, lines]) => `<section class="group"><h4>${esc(name)}</h4><ul class="facts">` +
+        lines.map(([said, chips]) => `<li><span class="wording">${esc(said)}</span>${chips.join('')}</li>`).join('') + '</ul></section>').join('');
+
+    // The headline counts (ChildCount, FriendCount...); the counts behind them are under Everything known.
+    const stats = t.fields.filter((f) => !f.stored && isNumber(f) && row[f.name] > 0 && /^[A-Z][a-z]+Count$/.test(f.name))
+      .map((f) => `<div title="${esc(f.description)}"><dt>${esc(worded(`stat-${f.name}`, words(f.name.replace(/Count$/, ''))))}</dt><dd>${esc(row[f.name])}</dd></div>`).join('');
+    const clashes = clashesOf(id).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
+    const choices = [...kind('link'), ...kind('record')].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('');
+    return `<article class="person card${id === selected ? ' sel' : ''}${clashes ? ' clash' : ''}" data-id="${esc(id)}" data-light="who:${esc(id)}">
+      <div class="person-top">
+        <button type="button" class="face" data-select="${esc(id)}" aria-pressed="${id === selected}" title="${esc(T('show-in-graph', { name: row.Label }))}" aria-label="${esc(T('show-in-graph', { name: row.Label }))}">${avatar(row)}</button>
+        <div class="who">
+          <input type="text" class="name" data-attr="Label" value="${esc(row.Label)}" aria-label="${esc(T('name-label'))}">
+          <div class="classes"><span class="wording">${esc(wording)}</span>${classes}</div>
+        </div>
+      </div>
+      ${clashes}
+      ${stats ? `<dl class="tiles">${stats}</dl>` : ''}
+      ${facts}
+      <form class="person-actions" data-add>
+        <span class="wording">${esc(T('add-fact-title'))}</span>
+        <select aria-label="${esc(T('add-fact-what'))}">${choices}</select>
+        <input type="text" list="names" placeholder="${esc(T('add-fact-placeholder'))}" aria-label="${esc(T('add-fact-placeholder'))}">
+        <button type="submit" class="small">${esc(T('add-fact-button'))}</button>
+      </form>
+      <div class="person-foot">
+        <button type="button" class="small" data-details>${esc(T('details-button'))}</button>
+        <button type="button" class="small danger" data-remove-person>${esc(T('remove-person'))}</button>
+      </div>
+    </article>`;
+  }
+  function renderPeople() {
+    $('cards').innerHTML = `<datalist id="names">${things().rows.map((r) => `<option value="${esc(r.Label)}">`).join('')}</datalist>` + things().rows.map(card).join('');
+  }
+
+  // A name a reader typed: the individual it is, or the edits that make a new one.
+  function named(label, edits) {
+    const t = things();
+    const found = t.rows.find((r) => r.Label === label);
+    if (found) return String(found[t.key]);
+    const base = label.replace(/[^A-Za-z0-9]+/g, '') || 'Thing';
+    let id = base;
+    for (let n = 2; t.rows.some((r) => String(r[t.key]) === id) || edits.some((e) => e.values?.[t.key] === id); n++) id = `${base}-${n}`;
+    const last = Math.max(0, ...t.rows.map((r) => r.SortOrder || 0), ...edits.map((e) => e.values?.SortOrder || 0));
+    edits.push({ op: 'insert', table: t.name, values: { [t.key]: id, Label: label, SortOrder: last + 1, ...worldLink(t) } });
+    return id;
+  }
+  // The edits that state one link of a pattern between two individuals.
+  function stateLink(pattern, subject, object, edits) {
+    const tt = table(pattern.TableName);
+    if (object === subject) throw new Error(T('same-person'));
+    const there = tt.rows.find((r) => r[pattern.SubjectField] === subject && r[pattern.ObjectField] === object);
+    if (there && !isBlank(pattern.FlagField)) edits.push({ op: 'patch', table: tt.name, key: there[tt.key], values: { [pattern.FlagField]: true } });
+    else if (!there) edits.push({ op: 'insert', table: tt.name, values: { [tt.key]: `${subject}|${pattern.Property}|${object}`, ...worldLink(tt),
+      [pattern.SubjectField]: subject, [pattern.ObjectField]: object, ...(isBlank(pattern.FlagField) ? {} : { [pattern.FlagField]: true }) } });
+  }
+  // The edits that state one fact of a pattern about a subject, from what a reader typed.
+  function stating(pattern, subject, text, edits) {
+    if (pattern.Kind !== 'record') return stateLink(pattern, subject, named(text, edits), edits);
+    const tt = table(pattern.TableName);
+    const f = tt.fields.find((x) => x.name === pattern.ObjectField);
+    const value = isNumber(f) ? Number(text) : text;
+    if (Number.isNaN(value)) throw new Error(T('not-a-number', { value: text, field: pattern.Wording }));
+    const seq = Math.max(0, ...kind('record').flatMap((p) => table(p.TableName).rows.map((r) => r[p.SeqField]))) + 1;
+    edits.push({ op: 'insert', table: tt.name, values: { [tt.key]: `${subject}|${pattern.Property}|${seq}`, ...worldLink(tt),
+      [pattern.SubjectField]: subject, [pattern.ObjectField]: value, [pattern.SeqField]: seq, [pattern.FlagField]: true } });
+    return null;
+  }
+
+  // =====================================================================================
+  // Relationships: every link as the state it is in. Each row of a link table can hold a fact
+  // from either end; a fact is stated (a box to tick), concluded by a rule, or neither.
+  // =====================================================================================
+  const tagged = (rules) => `<span class="tag concluded">${esc(T('concluded-by', { rule: ruleNames(rules) }))}</span>`;
+  const sectionHead = (name) => `<div class="tablehead"><h3>${esc(words(name))}</h3><p>${esc(table(name).description)}</p></div>`;
+  const whoOptions = () => things().rows.map((r) => `<option value="${esc(r[things().key])}">${esc(r.Label)}</option>`).join('');
+  const none = () => `<li class="none">${esc(T('no-rows'))}</li>`;
+
+  function linkSection(name) {
+    const t = table(name);
+    const links = kind('link').filter((p) => p.TableName === name);
+    const conclusions = kind('conclusion').filter((p) => p.TableName === name && isBlank(p.ObjectClass));
+    const lanes = [];                                    // one per fact a row can hold: a property read from one end to the other
+    for (const p of [...links, ...conclusions]) {
+      let lane = lanes.find((x) => x.Property === p.Property && x.SubjectField === p.SubjectField && x.ObjectField === p.ObjectField);
+      if (!lane) lanes.push(lane = { Property: p.Property, SubjectField: p.SubjectField, ObjectField: p.ObjectField, Wording: p.Wording });
+      lane[p.Kind] = p;
+    }
+    const rows = t.rows.map((r) => {
+      const key = r[t.key], a = String(r[links[0].SubjectField]), b = String(r[links[0].ObjectField]);
+      const body = lanes.map((lane) => {
+        const s = String(r[lane.SubjectField]), o = String(r[lane.ObjectField]), id = factId(s, lane.Property, o);
+        const stated = F.is(id, 'stated'), concluded = F.is(id, 'concluded'), bad = F.clashing.has(id) && (stated || concluded);
+        const own = lane.link && !isBlank(lane.link.FlagField);
+        const again = links.find((p) => p.Property === lane.Property);           // the pattern that would state it from this end
+        const say = own ? `<label class="tick"><input type="checkbox" data-flag-cell="${esc(lane.link.FlagField)}" data-table="${esc(name)}" data-key="${esc(key)}" ${r[lane.link.FlagField] === true ? 'checked' : ''}>${esc(T('stated-tag'))}</label>`
+          : (stated ? `<span class="tag stated">${esc(T('stated-tag'))}</span>`
+            : (again ? `<button type="button" class="small" data-state-link="${esc(again.FactPatternId)}" data-s="${esc(s)}" data-o="${esc(o)}">${esc(T('add-fact-button'))}</button>` : ''));
+        return `<div class="lane ${stated ? 'stated' : (concluded ? 'concluded' : 'unknown')}${bad ? ' bad' : ''}"${concluded ? ` data-light="fact:${esc(id)}"` : ''}>` +
+          `${triple(nameOf(s), lane.Wording, nameOf(o))}<span class="marks">${concluded && lane.conclusion ? tagged(F.rulesOf.get(lane.conclusion.FactPatternId)) : ''}${say}</span></div>`;
+      }).join('');
+      const clashes = F.clashes.filter((c) => c.p.TableName === name && c.key === key).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
+      return `<li class="linkrow${clashes ? ' bad' : ''}${selected && (a === selected || b === selected) ? ' sel' : ''}" data-s="${esc(a)}" data-o="${esc(b)}">` +
+        `<div class="pair">${avatar(person(a), 'mid')}<span>${esc(nameOf(a))}</span><span class="tie"></span>${avatar(person(b), 'mid')}<span>${esc(nameOf(b))}</span>` +
+        `<button type="button" class="x" data-remove="${esc(name)}" data-key="${esc(key)}" aria-label="${esc(T('remove'))}">×</button></div>${body}${clashes}</li>`;
+    }).join('');
+    const pick = links.length > 1 ? `<select name="pattern" aria-label="${esc(T('add-fact-what'))}">${links.map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('')}</select>`
+      : `<input type="hidden" name="pattern" value="${esc(links[0].FactPatternId)}"><span class="wording">${esc(links[0].Wording)}</span>`;
+    return `<section class="rel">${sectionHead(name)}<ul class="linkrows">${rows || none()}</ul>
+      <form class="adder" data-add-link><select name="subject" aria-label="${esc(T('add-fact-who'))}">${whoOptions()}</select>${pick}
+      <select name="object" aria-label="${esc(T('add-fact-whom'))}">${whoOptions()}</select><button type="submit" class="small">${esc(T('add-fact-button'))}</button></form></section>`;
+  }
+  // Candidate rows (every ordered pair of another table's rows): the ones a rule concludes from, then the rest in the model's own words.
+  function pairsSection(p) {
+    const t = table(p.TableName), source = table(p.SourceTable);
+    const conclusions = kind('conclusion').filter((c) => c.TableName === p.TableName);
+    const from = (key) => source.rows.find((r) => String(r[source.key]) === String(key))?.Name ?? key;
+    const held = [], rest = [];
+    for (const r of t.rows) {
+      const c = conclusions.find((x) => r[x.FlagField] === true);
+      if (!c) { rest.push(`<li>${esc(r.Name)}</li>`); continue; }
+      const s = String(r[c.SubjectField]), o = String(r[c.ObjectField]);
+      held.push(`<li class="linkrow${selected && (s === selected || o === selected) ? ' sel' : ''}" data-s="${esc(s)}" data-o="${esc(o)}" data-light="fact:${esc(factId(s, c.Property, o))}">` +
+        `<div class="pair">${avatar(person(s), 'mid')}<span>${esc(nameOf(s))}</span><span class="tie con"></span>${avatar(person(o), 'mid')}<span>${esc(nameOf(o))}</span></div>` +
+        `<div class="lane concluded">${triple(nameOf(s), c.Wording, nameOf(o))}<span class="marks">${tagged(F.rulesOf.get(c.FactPatternId))}</span></div>` +
+        `<p class="because">${esc(T('pair-from', { upper: from(r[p.SubjectField]), lower: from(r[p.ObjectField]) }))}</p></li>`);
+    }
+    return `<section class="rel">${sectionHead(p.TableName)}<ul class="linkrows">${held.join('')}</ul>` +
+      (rest.length ? `<details class="candidates"><summary>${esc(T('pairs-none'))}</summary><ul>${rest.join('')}</ul></details>` : '') + '</section>';
+  }
+  // A property with one current value: every statement ever made, and which one is in effect.
+  function recordSection(p) {
+    const t = table(p.TableName);
+    const f = t.fields.find((x) => x.name === p.ObjectField);
+    const rows = t.rows.slice().sort((a, b) => (b[p.SeqField] ?? 0) - (a[p.SeqField] ?? 0)).map((r) => {
+      const s = String(r[p.SubjectField]), current = r[p.InEffectField] === true, on = r[p.FlagField] === true;
+      const state = current ? 'current' : (on ? 'replaced' : 'off');
+      return `<li class="linkrow${selected === s ? ' sel' : ''}" data-s="${esc(s)}" data-o="">` +
+        `<div class="lane ${current ? 'stated' : 'unknown'}">${avatar(person(s), 'mid')}${triple(nameOf(s), p.Wording, r[p.ObjectField])}<span class="marks">` +
+        `<span class="tag ${current ? 'stated' : 'off'}" title="${esc(T(`record-${state}`))}">${esc(T(`record-tag-${state}`))}</span>` +
+        `<label class="tick"><input type="checkbox" data-flag-cell="${esc(p.FlagField)}" data-table="${esc(t.name)}" data-key="${esc(r[t.key])}" ${on ? 'checked' : ''}>${esc(T('record-on'))}</label>` +
+        `<button type="button" class="x" data-remove="${esc(t.name)}" data-key="${esc(r[t.key])}" aria-label="${esc(T('remove'))}">×</button></span></div></li>`;
+    }).join('');
+    return `<section class="rel">${sectionHead(t.name)}<ul class="linkrows">${rows || none()}</ul>
+      <form class="adder" data-add-link><select name="subject" aria-label="${esc(T('add-fact-who'))}">${whoOptions()}</select>
+      <input type="hidden" name="pattern" value="${esc(p.FactPatternId)}"><span class="wording">${esc(p.Wording)}</span>
+      <input type="${isNumber(f) ? 'number' : 'text'}" name="value" aria-label="${esc(T('add-fact-value'))}"><button type="submit" class="small">${esc(T('add-fact-button'))}</button></form></section>`;
+  }
+  // Stated facts the model has no table for, word for word.
+  function otherSection(p) {
+    const t = table(p.TableName);
+    if (!t.rows.length) return '';
+    return `<section class="rel">${sectionHead(t.name)}<ul class="linkrows">` + t.rows.map((r) =>
+      `<li class="linkrow" data-s="" data-o=""><div class="lane stated"><span>${esc(r.Name)}</span><span class="marks"><span class="tag stated">${esc(T('stated-tag'))}</span>` +
+      `<button type="button" class="x" data-remove="${esc(t.name)}" data-key="${esc(r[t.key])}" aria-label="${esc(T('remove'))}">×</button></span></div></li>`).join('') + '</ul></section>';
+  }
+  function renderRelationships() {
+    $('relationships').innerHTML = [...new Set(kind('link').map((p) => p.TableName))].map(linkSection).join('') +
+      kind('pairs').map(pairsSection).join('') + kind('record').map(recordSection).join('') + kind('other').map(otherSection).join('');
+  }
+
+  // ---- every table of the model, as a grid: stored cells are edited in place, computed ones are shown
+  function control(f, v, at) {
+    if (f.datatype === 'boolean') return `<input type="checkbox" ${at} ${v === true ? 'checked' : ''}>`;
+    if (f.relatedTo && V.tables[f.relatedTo]) {
+      const rt = V.tables[f.relatedTo];
+      const options = rt.rows.map((r) => `<option value="${esc(r[rt.key])}" ${String(r[rt.key]) === String(v) ? 'selected' : ''}>${esc(r.Name ?? r.Label ?? r[rt.key])}</option>`).join('');
+      return `<select ${at}>${f.nullable ? '<option value=""></option>' : ''}${options}</select>`;
+    }
+    return `<input type="${isNumber(f) ? 'number' : 'text'}" ${at} value="${esc(v ?? '')}">`;
+  }
+  function cell(t, f, row, editable) {
+    const v = row[f.name];
+    if (f.stored && editable && f.name !== t.key) return `<td>${control(f, v, `data-cell="${esc(f.name)}"`)}</td>`;
+    const text = f.datatype === 'boolean' ? (v === true ? '✓' : v === false ? T('value-no') : '') : (v ?? '');
+    return `<td class="${f.stored ? '' : 'computed'}" title="${esc(f.formula || '')}">${esc(text)}</td>`;
+  }
+  function grid(name) {
+    const t = table(name);
+    const generated = kind('pairs').some((p) => p.TableName === name);     // candidate rows are made, not typed
+    const head = t.fields.map((f) => `<th class="${f.stored ? '' : 'computed'}" title="${esc(f.description)}">${esc(f.name)}<span class="kind">${esc(T(`kind-${f.type}`))}</span></th>`).join('');
+    const body = t.rows.map((row) => `<tr data-key="${esc(row[t.key])}">${t.fields.map((f) => cell(t, f, row, !generated)).join('')}` +
+      `<td>${generated ? '' : `<button type="button" class="x" data-remove="${esc(name)}" data-key="${esc(row[t.key])}" aria-label="${esc(T('remove'))}">×</button>`}</td></tr>`).join('');
+    const adder = generated ? '' : `<tr class="new">${t.fields.map((f) => (f.stored
+      ? `<td>${control(f, f.relatedTo === worldTable().name ? worldKey() : null, `data-new-cell="${esc(f.name)}" placeholder="${esc(f.name)}" aria-label="${esc(f.name)}"`)}</td>` : '<td></td>')).join('')}` +
+      `<td><button type="button" class="small" data-insert="${esc(name)}">${esc(T('add-row'))}</button></td></tr>`;
+    return `<div class="tablehead" id="table-${esc(name)}"><h3>${esc(name)}</h3><p>${esc(t.description)}</p></div><div class="gridwrap"><table class="rows" data-table="${esc(name)}"><thead><tr>${head}<th></th></tr></thead><tbody>${body}${adder}</tbody></table></div>`;
+  }
+  function renderGrids() {
+    const names = Object.keys(V.tables);
+    $('model-index').innerHTML = `<span>${esc(T('model-index'))}</span>` + names.map((n) => `<a href="#table-${esc(n)}">${esc(n)}</a>`).join('');
+    $('model').innerHTML = names.map(grid).join('');
+  }
+
+  // ---- everything the model knows about one individual, by how it is known
+  function details(id) {
+    const t = things(), row = person(id);
+    // A computed no or 0 says nothing is known (the model is open world), so it is not listed.
+    const group = (type) => t.fields.filter((f) => f.type === type && f.name !== t.key && !isBlank(row[f.name]) && (f.stored || (row[f.name] !== false && row[f.name] !== 0)))
+      .map((f) => `<dt>${esc(words(f.name))}</dt><dd>${esc(row[f.name] === true ? T('value-yes') : row[f.name] === false ? T('value-no') : row[f.name])}</dd><dd class="rule">${esc(f.description)}</dd>`).join('');
+    const sections = ['raw', 'relationship', 'lookup', 'aggregation', 'calculated'].map((type) => {
+      const body = group(type);
+      return body ? `<h3>${esc(T(`detail-${type}`))}</h3><dl>${body}</dl>` : '';
+    }).join('');
+    $('detail').innerHTML = `<div class="detail-top">${avatar(row)}<div><h2>${esc(T('details-title', { name: row.Label }))}</h2><p class="hint">${esc(T('details-hint'))}</p></div></div>` +
+      `${sections}<form method="dialog"><button>${esc(T('close'))}</button></form>`;
+    $('detail').showModal();
+    $('detail').scrollTop = 0;                     // the dialog opens at its top, not at its Close button
+  }
+
+  function render() {
+    F = readFacts();
+    for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
+    for (const el of document.querySelectorAll('[data-label]')) el.setAttribute('aria-label', T(el.dataset.label));
+    document.title = T('title');
+    document.body.dataset.tab = tab;
+    window.RulebookAdmin.steps($('steps'), V.steps, 3);
+    $('engines').innerHTML = V.engines.map((e) => `<button type="button" data-engine="${esc(e.id)}" aria-pressed="${e.id === V.engine}" ${e.ok ? '' : 'disabled'} title="${esc(e.ok ? e.description : e.reason)}">${esc(e.label)}</button>`).join('');
+    $('timing').textContent = T('engine-ms', { ms: V.ms });
+    const unsaved = V.unsaved.ontology + V.unsaved.model;
+    $('save').textContent = unsaved ? T('save-dirty', { count: unsaved }) : T('save-clean');
+    $('save').disabled = !unsaved;
+    $('version').textContent = T('version-label', { ontology: V.version, model: V.modelVersion });
+    $('tabs').innerHTML = ['people', 'relationships', 'model'].map((k) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${esc(T(`tab-${k}`))}</button>`).join('');
+    for (const k of ['people', 'relationships', 'model']) $(`tab-${k}`).hidden = k !== tab;
+    renderWorld();
+    drawGraph();
+    renderPeople();
+    renderRelationships();
+    renderGrids();
+  }
+
+  // ---- what a reader does
+  const typedValue = (el) => (el.type === 'checkbox' ? el.checked : el.value === '' ? null : el.type === 'number' ? Number(el.value) : el.value);
+  document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.dataset.rule) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.rule]: el.checked } }]);
+    if (el.dataset.flagCell) return edit([{ op: 'patch', table: el.dataset.table, key: el.dataset.key, values: { [el.dataset.flagCell]: el.checked } }]);
+    const personCard = el.closest('.person');
+    if (personCard && el.dataset.attr) {
+      const f = things().fields.find((x) => x.name === el.dataset.attr);
+      const value = el.value === '' ? null : isNumber(f) ? Number(el.value) : el.value;
+      if (Number.isNaN(value)) { say(T('not-a-number', { value: el.value, field: words(f.name) }), true); return load(); }
+      return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [el.dataset.attr]: value } }]);
+    }
+    const tr = el.closest('tr[data-key]');
+    if (tr && el.dataset.cell) return edit([{ op: 'patch', table: el.closest('table').dataset.table, key: tr.dataset.key, values: { [el.dataset.cell]: typedValue(el) } }]);
+    return null;
+  });
+  document.addEventListener('submit', (e) => {
+    if (e.target.method === 'dialog') return;
+    e.preventDefault();
+    try {
+      const edits = [];
+      if (e.target.id === 'new-person') {
+        const label = $('new-name').value.trim();
+        if (!label) return;
+        named(label, edits);
+        if (!edits.length) throw new Error(T('already-here', { name: label }));
+        $('new-name').value = '';
+      } else if (e.target.dataset.add !== undefined) {
+        const [select, input] = e.target.querySelectorAll('select, input[type="text"]');
+        const text = input.value.trim();
+        if (!text) return;
+        stating(V.patterns.find((p) => p.FactPatternId === select.value), e.target.closest('.person').dataset.id, text, edits);
+      } else if (e.target.dataset.addLink !== undefined) {
+        const form = e.target.elements, pattern = V.patterns.find((p) => p.FactPatternId === form.pattern.value);
+        if (form.object) stateLink(pattern, form.subject.value, form.object.value, edits);
+        else if (form.value.value.trim()) stating(pattern, form.subject.value, form.value.value.trim(), edits);
+      }
+      if (edits.length) edit(edits);
+    } catch (err) { say(err.message, true); }
+  });
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('button, [data-engine]');
+    if (!b) return;
+    const d = b.dataset, personCard = b.closest('.person');
+    if (d.engine && d.engine !== V.engine) {
+      // An engine that cannot compute the town says why, and the page stays with the one that can.
+      const was = engineId;
+      engineId = d.engine;
+      $('conformance').textContent = ''; $('conformance').className = '';
+      say('');
+      try { await load(); localStorage.setItem('erb.backend', engineId); } catch (err) { console.error(err); engineId = was; say(err.message, true); }
+      return null;
+    }
+    if (d.tab) { tab = d.tab; localStorage.setItem('southpark.town-tab', tab); return render(); }
+    if (d.select) return select(d.select, 'card');
+    if (personCard && d.flag && d.on !== undefined && !d.recordSwitch) return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [d.flag]: d.on === '1' } }]);
+    if (d.recordSwitch) return edit([{ op: 'patch', table: d.recordSwitch, key: d.key, values: { [d.flag]: d.on === '1' } }]);
+    if (d.unstate) {
+      const p = V.patterns.find((x) => x.FactPatternId === d.unstate);
+      return edit([isBlank(p.FlagField) ? { op: 'remove', table: p.TableName, key: d.key } : { op: 'patch', table: p.TableName, key: d.key, values: { [p.FlagField]: false } }]);
+    }
+    if (d.stateLink) {
+      const edits = [];
+      try { stateLink(V.patterns.find((x) => x.FactPatternId === d.stateLink), d.s, d.o, edits); } catch (err) { return say(err.message, true); }
+      return edits.length ? edit(edits) : null;
+    }
+    if (d.remove) return edit([{ op: 'remove', table: d.remove, key: d.key }]);
+    if (d.removePerson !== undefined) return edit([{ op: 'remove', table: things().name, key: personCard.dataset.id }]);
+    if (d.details !== undefined) return details(personCard.dataset.id);
+    if (d.insert) {
+      const values = {};
+      for (const el of b.closest('tr').querySelectorAll('[data-new-cell]')) values[el.dataset.newCell] = typedValue(el);
+      return edit([{ op: 'insert', table: d.insert, values }]);
+    }
+    if (b.id === 'save') {
+      try { const r = await api('POST', '/api/admin/save'); await load(); say(r.message); } catch (err) { say(err.message, true); }
+      return null;
+    }
+    if (b.id === 'compare') {
+      const box = $('conformance');
+      box.className = 'conformance'; box.textContent = T('compare-running');
+      try {
+        const r = await api('POST', '/api/sdlaf/conformance');
+        const agree = r.differingCount === 0 && r.missingRowCount === 0;
+        box.className = 'conformance' + (agree ? '' : ' differ');
+        box.innerHTML = esc(agree ? T('compare-agree', { engines: r.engines.length, cells: r.cells }) : T('compare-differ', { count: r.differingCount + r.missingRowCount, cells: r.cells })) +
+          `<div class="muted">${esc(r.engines.map((x) => `${x.label} ${T('engine-ms', { ms: x.ms })}`).join(' · '))}</div>` +
+          (r.skipped.length ? `<div class="muted">${r.skipped.map((s) => esc(`${s.label}: ${s.reason}`)).join('<br>')}</div>` : '') +
+          (agree ? '' : '<ul>' + r.differing.slice(0, 12).map((x) => `<li>${esc(x.table)}.${esc(x.field)} · ${esc(x.key)}: ${Object.entries(x.values).map(([k, v]) => `${esc(k)} = ${esc(JSON.stringify(v))}`).join(', ')}</li>`).join('') + '</ul>');
+      } catch (err) { box.className = 'conformance differ'; box.textContent = err.message; }
+    }
+    return null;
+  });
+
+  // The model in Excel, both ways: a job on the server that the page starts and then watches
+  // (RulebookAdmin.jobs, as on the ontology's page). An imported workbook is stated back as her facts.
+  const JOBS = {
+    'model-export': {
+      control: 'export', text: 'export', label: 'export-button', running: 'export-running',
+      async done() { say(T('export-done')); location.href = '/api/admin/jobs/model-export/download'; },
+      failed: (job) => job.error,
+    },
+    'model-import': {
+      control: 'import', text: 'import-text', label: 'import-button', running: 'import-running',
+      async done(job) {
+        const r = job.result;
+        await load();
+        say(r.message + (r.schemaDiffers.length ? ' ' + T('import-schema', { count: r.schemaDiffers.length }) : ''));
+      },
+      failed: (job) => job.error,
+    },
+  };
+  const jobs = window.RulebookAdmin.jobs({ api, say, T, $, kinds: JOBS });
+  $('export').addEventListener('click', () => jobs.start('model-export'));
+  $('import').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const body = await file.arrayBuffer();
+    e.target.value = '';
+    jobs.start('model-import', body);
+  });
+
+  // ---- the graph under the pointer: tap somebody to pick them, drag to move them (as on her page)
+  function svgPoint(e) {
+    const m = svg.getScreenCTM();
+    return m ? [(e.clientX - m.e) / m.a, (e.clientY - m.f) / m.d] : [0, 0];
+  }
+  svg.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('[data-node]');
+    if (!g) { if (selected) select(null, 'graph'); return; }
+    const id = g.getAttribute('data-node'), pt = svgPoint(e);
+    drag = { id, dx: G.pos[id][0] - pt[0], dy: G.pos[id][1] - pt[1], sx: e.clientX, sy: e.clientY, moved: false };
+    try { svg.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ }
+    e.preventDefault();
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    if (!drag.moved && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 5) return;
+    drag.moved = true;
+    const pt = svgPoint(e);
+    moved[drag.id] = [Math.round(pt[0] + drag.dx), Math.round(pt[1] + drag.dy)];
+    drawGraph();
+  });
+  svg.addEventListener('pointerup', () => {
+    if (!drag) return;
+    const { id, moved: wasMoved } = drag;
+    drag = null;
+    if (!wasMoved) select(id, 'graph');
+  });
+  svg.addEventListener('pointercancel', () => { drag = null; });
+  svg.addEventListener('keydown', (e) => {
+    const g = e.target.closest('[data-node]');
+    if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(g.getAttribute('data-node'), 'graph'); }
+  });
+  // A portrait that fails to load falls back to the name's first letter, in the graph and on a card.
+  document.addEventListener('error', (e) => {
+    const el = e.target;
+    if (el.matches?.('#graph image')) {
+      const node = el.closest('[data-node]');
+      node.querySelector('.node-picture').style.display = 'none';
+      node.querySelector('.initial').style.display = '';
+    } else if (el.matches?.('.avatar img')) {
+      const holder = el.parentElement;
+      holder.classList.add('nopic');
+      holder.textContent = holder.dataset.initial;
+    }
+  }, true);
+  document.addEventListener('pointerover', (e) => {
+    const key = e.target.closest?.('[data-light]')?.dataset.light || '';
+    if (key === lightKey) return;
+    lightKey = key;
+    applyLight();
+  });
+  let wasWide = null;
+  window.addEventListener('resize', () => { if (V && isWide() !== wasWide) { wasWide = isWide(); drawGraph(); } });
+
+  // Another view of the town changed the facts (her page, the ontology's tables, a rulebook editor's Save): show them here.
+  setInterval(async () => {
+    try {
+      const now = await api('GET', '/api/admin/changes');
+      const mark = [now.revision, now.version, now.model.version, now.news?.id ?? 0].join('|');
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') && document.activeElement.type !== 'checkbox';
+      if (mark === seen || typing || drag || $('detail').open) return;
+      const first = seen === '';
+      seen = mark;
+      if (!first) await load();
+    } catch (e) { console.error(e); }
+  }, 3000);
+
+  (async () => {
+    await load();
+    wasWide = isWide();
+    for (const k of Object.keys(JOBS)) await jobs.watch(k, false);
+  })().catch((e) => { console.error(e); document.getElementById('message').textContent = e.message; });
+})();

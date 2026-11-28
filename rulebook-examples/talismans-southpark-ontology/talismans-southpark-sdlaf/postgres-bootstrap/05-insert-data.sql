@@ -7,10 +7,10 @@
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
--- Reasoning: The one world the rules reason over, and the switch of each of her five rules. Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up here.
+-- Reasoning: The one world the rules reason over, and the switch of each of her five rules. Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row.
 -- ----------------------------------------------------------------------------
 INSERT INTO reasoning (reasoning_id, label, inverse_is_on, symmetric_is_on, chain_is_on, domain_range_is_on, disjoint_is_on)
-VALUES ('south-park', 'South Park', TRUE, TRUE, TRUE, TRUE, TRUE) ON CONFLICT (reasoning_id) DO UPDATE SET label = EXCLUDED.label, inverse_is_on = EXCLUDED.inverse_is_on, symmetric_is_on = EXCLUDED.symmetric_is_on, chain_is_on = EXCLUDED.chain_is_on, domain_range_is_on = EXCLUDED.domain_range_is_on, disjoint_is_on = EXCLUDED.disjoint_is_on;
+VALUES ('south-park', 'South Park', FALSE, FALSE, FALSE, FALSE, FALSE) ON CONFLICT (reasoning_id) DO UPDATE SET label = EXCLUDED.label, inverse_is_on = EXCLUDED.inverse_is_on, symmetric_is_on = EXCLUDED.symmetric_is_on, chain_is_on = EXCLUDED.chain_is_on, domain_range_is_on = EXCLUDED.domain_range_is_on, disjoint_is_on = EXCLUDED.disjoint_is_on;
 
 -- ----------------------------------------------------------------------------
 -- Portraits: The picture of each individual, linked from its Fandom page (never downloaded).
@@ -36,93 +36,558 @@ VALUES ('Kyle', 'Kyle Broflovski', 'https://southpark.fandom.com/wiki/Kyle_Brofl
 INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
 VALUES ('SouthParkElementary', 'South Park Elementary', 'https://southpark.fandom.com/wiki/South_Park_Elementary', 'https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359', '420 0 1080 1080', 1920, 1080, 7) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
 
--- ----------------------------------------------------------------------------
--- Individuals: Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, the place it attends, whether it is asserted to be a Person or a School. Its current grade level and role come from their records. Class membership is a formula, not a table, because it is concluded: no one stated that South Park Elementary is a School.
--- ----------------------------------------------------------------------------
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age, attends)
-VALUES ('Marvin', 'Marvin', 1, 'south-park', 'Marvin', FALSE, FALSE, NULL, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age, attends = EXCLUDED.attends;
+INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
+VALUES ('Kenny', 'Kenny McCormick', 'https://southpark.fandom.com/wiki/Kenny_McCormick', 'https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest', '10 0 840 840', 858, 948, 8) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age, attends)
-VALUES ('Randy', 'Randy', 2, 'south-park', 'Randy', FALSE, FALSE, NULL, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age, attends = EXCLUDED.attends;
+INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
+VALUES ('Butters', 'Butters Stotch', 'https://southpark.fandom.com/wiki/Butters_Stotch', 'https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest', '-20 -10 670 670', 627, 992, 9) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age, attends)
-VALUES ('Sharon', 'Sharon', 3, 'south-park', 'Sharon', FALSE, FALSE, NULL, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age, attends = EXCLUDED.attends;
+INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
+VALUES ('Ike', 'Ike Broflovski', 'https://southpark.fandom.com/wiki/Ike_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest', '-10 -10 405 405', 385, 480, 10) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age, attends)
-VALUES ('Stan', 'Stan', 4, 'south-park', 'Stan', TRUE, FALSE, 10, 'SouthParkElementary') ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age, attends = EXCLUDED.attends;
+INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
+VALUES ('Cartman', 'Eric Cartman', 'https://southpark.fandom.com/wiki/Eric_Cartman', 'https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest', '100 -10 800 800', 968, 891, 11) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age, attends)
-VALUES ('Shelly', 'Shelly', 5, 'south-park', 'Shelly', FALSE, FALSE, NULL, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age, attends = EXCLUDED.attends;
+INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
+VALUES ('Sheila', 'Sheila Broflovski', 'https://southpark.fandom.com/wiki/Sheila_Broflovski', 'https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest', '50 0 1400 1400', 1500, 2427, 12) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age, attends)
-VALUES ('Kyle', 'Kyle', 6, 'south-park', 'Kyle', FALSE, FALSE, NULL, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age, attends = EXCLUDED.attends;
-
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age, attends)
-VALUES ('SouthParkElementary', 'South Park Elementary', 7, 'south-park', 'SouthParkElementary', FALSE, FALSE, NULL, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age, attends = EXCLUDED.attends;
+INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
+VALUES ('Gerald', 'Gerald Broflovski', 'https://southpark.fandom.com/wiki/Gerald_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest', '-5 -10 420 420', 410, 1038, 13) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
--- Parenthoods: One row per stated isParentOf fact. A person has many children and a child more than one parent, so the link is its own entity with two links to Individuals. The inverse rule's isChildOf is not stored: it is this row read from the child's end.
+-- Individuals: Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, and whether it is asserted to be a Person or a School. Whether it IS a Person or a School is a formula, because the Domain and range rule can conclude it. Everything it is linked to (parents, children, grandchildren, spouses, friends, schools, students) rolls up here.
 -- ----------------------------------------------------------------------------
-INSERT INTO parenthoods (parenthood_id, reasoning, parent, child)
-VALUES ('Marvin|isParentOf|Randy', 'south-park', 'Marvin', 'Randy') ON CONFLICT (parenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, parent = EXCLUDED.parent, child = EXCLUDED.child;
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
+VALUES ('Marvin', 'Marvin', 1, 'south-park', 'Marvin', FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
 
-INSERT INTO parenthoods (parenthood_id, reasoning, parent, child)
-VALUES ('Randy|isParentOf|Stan', 'south-park', 'Randy', 'Stan') ON CONFLICT (parenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, parent = EXCLUDED.parent, child = EXCLUDED.child;
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
+VALUES ('Randy', 'Randy', 2, 'south-park', 'Randy', FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
 
-INSERT INTO parenthoods (parenthood_id, reasoning, parent, child)
-VALUES ('Randy|isParentOf|Shelly', 'south-park', 'Randy', 'Shelly') ON CONFLICT (parenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, parent = EXCLUDED.parent, child = EXCLUDED.child;
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
+VALUES ('Sharon', 'Sharon', 3, 'south-park', 'Sharon', FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
+
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
+VALUES ('Stan', 'Stan', 4, 'south-park', 'Stan', TRUE, FALSE, 10) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
+
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
+VALUES ('Shelly', 'Shelly', 5, 'south-park', 'Shelly', FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
+
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
+VALUES ('Kyle', 'Kyle', 6, 'south-park', 'Kyle', FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
+
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
+VALUES ('SouthParkElementary', 'South Park Elementary', 7, 'south-park', 'SouthParkElementary', FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
 
 -- ----------------------------------------------------------------------------
--- Marriages: One row per stated isSpouseOf fact. A marriage has no direction: the symmetric rule is the same row counted from its second partner's end.
+-- Parenthoods: One row per parenthood: a parent and a child. Her ontology states it from either end (isParentOf, isChildOf), so the row says which end stated it, and her Inverse rule is the row read from the other end: nothing more is stored. A person has many children and a child more than one parent, so the link is an entity of its own.
+-- ----------------------------------------------------------------------------
+INSERT INTO parenthoods (parenthood_id, reasoning, parent, child, is_stated_as_parent_of, is_stated_as_child_of)
+VALUES ('Marvin|isParentOf|Randy', 'south-park', 'Marvin', 'Randy', TRUE, FALSE) ON CONFLICT (parenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, parent = EXCLUDED.parent, child = EXCLUDED.child, is_stated_as_parent_of = EXCLUDED.is_stated_as_parent_of, is_stated_as_child_of = EXCLUDED.is_stated_as_child_of;
+
+INSERT INTO parenthoods (parenthood_id, reasoning, parent, child, is_stated_as_parent_of, is_stated_as_child_of)
+VALUES ('Randy|isParentOf|Stan', 'south-park', 'Randy', 'Stan', TRUE, FALSE) ON CONFLICT (parenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, parent = EXCLUDED.parent, child = EXCLUDED.child, is_stated_as_parent_of = EXCLUDED.is_stated_as_parent_of, is_stated_as_child_of = EXCLUDED.is_stated_as_child_of;
+
+INSERT INTO parenthoods (parenthood_id, reasoning, parent, child, is_stated_as_parent_of, is_stated_as_child_of)
+VALUES ('Randy|isParentOf|Shelly', 'south-park', 'Randy', 'Shelly', TRUE, FALSE) ON CONFLICT (parenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, parent = EXCLUDED.parent, child = EXCLUDED.child, is_stated_as_parent_of = EXCLUDED.is_stated_as_parent_of, is_stated_as_child_of = EXCLUDED.is_stated_as_child_of;
+
+-- ----------------------------------------------------------------------------
+-- Marriages: One row per stated isSpouseOf fact. A marriage has no direction: her Symmetric rule is the same row read from its second partner's end, a conclusion unless that partner stated it too.
 -- ----------------------------------------------------------------------------
 INSERT INTO marriages (marriage_id, reasoning, partner_a, partner_b)
 VALUES ('Randy|isSpouseOf|Sharon', 'south-park', 'Randy', 'Sharon') ON CONFLICT (marriage_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, partner_a = EXCLUDED.partner_a, partner_b = EXCLUDED.partner_b;
 
 -- ----------------------------------------------------------------------------
--- Friendships: One row per stated isFriendOf fact, read both ways by the symmetric rule, like a marriage.
+-- Friendships: One row per stated isFriendOf fact, read both ways by the Symmetric rule, like a marriage.
 -- ----------------------------------------------------------------------------
 INSERT INTO friendships (friendship_id, reasoning, friend_a, friend_b)
 VALUES ('Stan|isFriendOf|Kyle', 'south-park', 'Stan', 'Kyle') ON CONFLICT (friendship_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, friend_a = EXCLUDED.friend_a, friend_b = EXCLUDED.friend_b;
 
 -- ----------------------------------------------------------------------------
--- Grandparenthoods: The property chain isParentOf then isParentOf, as rows: every ordered pair of parenthoods is a candidate, and it holds when the first one's child is the second one's parent. A formula cannot add a row, so the candidates are data (every pair, decided by nothing about the family) and whether one holds is a formula.
+-- Enrollments: One row per stated attends fact: who attends which place. Her Domain and range rule reads both ends: the one who attends is a Person, the place attended is a School.
 -- ----------------------------------------------------------------------------
-INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link)
-VALUES ('Marvin|isParentOf|Randy then Marvin|isParentOf|Randy', 'south-park', 'Marvin|isParentOf|Randy', 'Marvin|isParentOf|Randy') ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link;
-
-INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link)
-VALUES ('Marvin|isParentOf|Randy then Randy|isParentOf|Stan', 'south-park', 'Marvin|isParentOf|Randy', 'Randy|isParentOf|Stan') ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link;
-
-INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link)
-VALUES ('Marvin|isParentOf|Randy then Randy|isParentOf|Shelly', 'south-park', 'Marvin|isParentOf|Randy', 'Randy|isParentOf|Shelly') ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link;
-
-INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link)
-VALUES ('Randy|isParentOf|Stan then Marvin|isParentOf|Randy', 'south-park', 'Randy|isParentOf|Stan', 'Marvin|isParentOf|Randy') ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link;
-
-INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link)
-VALUES ('Randy|isParentOf|Stan then Randy|isParentOf|Stan', 'south-park', 'Randy|isParentOf|Stan', 'Randy|isParentOf|Stan') ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link;
-
-INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link)
-VALUES ('Randy|isParentOf|Stan then Randy|isParentOf|Shelly', 'south-park', 'Randy|isParentOf|Stan', 'Randy|isParentOf|Shelly') ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link;
-
-INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link)
-VALUES ('Randy|isParentOf|Shelly then Marvin|isParentOf|Randy', 'south-park', 'Randy|isParentOf|Shelly', 'Marvin|isParentOf|Randy') ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link;
-
-INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link)
-VALUES ('Randy|isParentOf|Shelly then Randy|isParentOf|Stan', 'south-park', 'Randy|isParentOf|Shelly', 'Randy|isParentOf|Stan') ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link;
-
-INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link)
-VALUES ('Randy|isParentOf|Shelly then Randy|isParentOf|Shelly', 'south-park', 'Randy|isParentOf|Shelly', 'Randy|isParentOf|Shelly') ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link;
+INSERT INTO enrollments (enrollment_id, reasoning, student, school)
+VALUES ('Stan|attends|SouthParkElementary', 'south-park', 'Stan', 'SouthParkElementary') ON CONFLICT (enrollment_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, student = EXCLUDED.student, school = EXCLUDED.school;
 
 -- ----------------------------------------------------------------------------
--- GradeLevelRecords: Every grade level stated for an individual, kept when a later one replaces it: her page keeps one current grade, the latest switched on. The current value is time (which was stated last), not a flag.
+-- Grandparenthoods: Her Property chain rule (a parent of a parent is a grandparent), as rows: every ordered pair of parenthoods is a candidate, and it holds when both parenthoods hold and the first one's child is the second one's parent. A formula cannot add a row, so the candidates are rows; which of them hold is computed. Two paths between the same two people are one conclusion.
+-- ----------------------------------------------------------------------------
+INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link, path_number)
+VALUES ('Marvin|isParentOf|Randy then Randy|isParentOf|Stan', 'south-park', 'Marvin|isParentOf|Randy', 'Randy|isParentOf|Stan', 2) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
+
+INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link, path_number)
+VALUES ('Marvin|isParentOf|Randy then Randy|isParentOf|Shelly', 'south-park', 'Marvin|isParentOf|Randy', 'Randy|isParentOf|Shelly', 3) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
+
+INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link, path_number)
+VALUES ('Randy|isParentOf|Stan then Marvin|isParentOf|Randy', 'south-park', 'Randy|isParentOf|Stan', 'Marvin|isParentOf|Randy', 4) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
+
+INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link, path_number)
+VALUES ('Randy|isParentOf|Stan then Randy|isParentOf|Shelly', 'south-park', 'Randy|isParentOf|Stan', 'Randy|isParentOf|Shelly', 6) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
+
+INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link, path_number)
+VALUES ('Randy|isParentOf|Shelly then Marvin|isParentOf|Randy', 'south-park', 'Randy|isParentOf|Shelly', 'Marvin|isParentOf|Randy', 7) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
+
+INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link, path_number)
+VALUES ('Randy|isParentOf|Shelly then Randy|isParentOf|Stan', 'south-park', 'Randy|isParentOf|Shelly', 'Randy|isParentOf|Stan', 8) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
+
+-- ----------------------------------------------------------------------------
+-- GradeLevelRecords: Every grade level stated for an individual, kept when a later one replaces it: her page keeps one current grade. Which one is in effect is time (which was stated last); a record can also be switched off.
 -- ----------------------------------------------------------------------------
 INSERT INTO grade_level_records (grade_level_record_id, reasoning, individual, grade_level, stated_seq, is_on)
-VALUES ('Stan|grade|8', 'south-park', 'Stan', 4, 8, TRUE) ON CONFLICT (grade_level_record_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, individual = EXCLUDED.individual, grade_level = EXCLUDED.grade_level, stated_seq = EXCLUDED.stated_seq, is_on = EXCLUDED.is_on;
+VALUES ('Stan|hasGradeLevel|8', 'south-park', 'Stan', 4, 8, TRUE) ON CONFLICT (grade_level_record_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, individual = EXCLUDED.individual, grade_level = EXCLUDED.grade_level, stated_seq = EXCLUDED.stated_seq, is_on = EXCLUDED.is_on;
 
 -- ----------------------------------------------------------------------------
--- RoleRecords: Every role stated for an individual; the latest one switched on is in effect, like a grade level.
+-- RoleRecords: Every role stated for an individual; the latest one stated is in effect, like a grade level.
 -- ----------------------------------------------------------------------------
 INSERT INTO role_records (role_record_id, reasoning, individual, role, stated_seq, is_on)
-VALUES ('Stan|role|9', 'south-park', 'Stan', 'Student', 9, TRUE) ON CONFLICT (role_record_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, individual = EXCLUDED.individual, role = EXCLUDED.role, stated_seq = EXCLUDED.stated_seq, is_on = EXCLUDED.is_on;
+VALUES ('Stan|hasRole|9', 'south-park', 'Stan', 'Student', 9, TRUE) ON CONFLICT (role_record_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, individual = EXCLUDED.individual, role = EXCLUDED.role, stated_seq = EXCLUDED.stated_seq, is_on = EXCLUDED.is_on;
+
+-- ----------------------------------------------------------------------------
+-- FactPatterns: Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
+-- ----------------------------------------------------------------------------
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('individuals', 'things', NULL, NULL, NULL, 'Individuals', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('portraits', 'portraits', NULL, NULL, NULL, 'Portraits', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 2) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('isA:Person', 'class', 'isA', 'Person', 'is a', 'Individuals', NULL, NULL, 'IsAssertedPerson', NULL, NULL, NULL, NULL, NULL, NULL, 3) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('isA:School', 'class', 'isA', 'School', 'is a', 'Individuals', NULL, NULL, 'IsAssertedSchool', NULL, NULL, NULL, NULL, NULL, NULL, 4) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('hasAge', 'attribute', 'hasAge', NULL, 'has age', 'Individuals', NULL, 'Age', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 5) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('hasGradeLevel', 'record', 'hasGradeLevel', NULL, 'has grade level', 'GradeLevelRecords', 'Individual', 'GradeLevel', 'IsOn', 'IsCurrent', 'StatedSeq', NULL, NULL, NULL, NULL, 6) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('hasRole', 'record', 'hasRole', NULL, 'has role', 'RoleRecords', 'Individual', 'Role', 'IsOn', 'IsCurrent', 'StatedSeq', NULL, NULL, NULL, NULL, 7) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('isParentOf', 'link', 'isParentOf', NULL, 'is parent of', 'Parenthoods', 'Parent', 'Child', 'IsStatedAsParentOf', NULL, NULL, NULL, NULL, NULL, NULL, 8) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('isChildOf', 'link', 'isChildOf', NULL, 'is child of', 'Parenthoods', 'Child', 'Parent', 'IsStatedAsChildOf', NULL, NULL, NULL, NULL, NULL, NULL, 9) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('isSpouseOf', 'link', 'isSpouseOf', NULL, 'is spouse of', 'Marriages', 'PartnerA', 'PartnerB', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 10) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('isFriendOf', 'link', 'isFriendOf', NULL, 'is friend of', 'Friendships', 'FriendA', 'FriendB', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 11) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('attends', 'link', 'attends', NULL, 'attends', 'Enrollments', 'Student', 'School', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 12) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('other', 'other', NULL, NULL, NULL, 'OtherFacts', 'Subject', 'ObjectText', NULL, NULL, 'StatedSeq', 'Property', NULL, NULL, NULL, 13) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('paths:isGrandparentOf', 'pairs', 'isGrandparentOf', NULL, NULL, 'Grandparenthoods', 'UpperLink', 'LowerLink', NULL, NULL, 'PathNumber', NULL, 'Parenthoods', NULL, NULL, 14) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('concluded:isChildOf', 'conclusion', 'isChildOf', NULL, 'is child of', 'Parenthoods', 'Child', 'Parent', 'ChildOfIsConcluded', NULL, NULL, NULL, NULL, 'inverse', 'CountOfChildOfConclusions', 15) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('concluded:isParentOf', 'conclusion', 'isParentOf', NULL, 'is parent of', 'Parenthoods', 'Parent', 'Child', 'ParentOfIsConcluded', NULL, NULL, NULL, NULL, 'inverse', 'CountOfParentOfConclusions', 16) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('concluded:isSpouseOf', 'conclusion', 'isSpouseOf', NULL, 'is spouse of', 'Marriages', 'PartnerB', 'PartnerA', 'MirrorIsConcluded', NULL, NULL, NULL, NULL, 'symmetric', 'CountOfMirroredMarriages', 17) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('concluded:isFriendOf', 'conclusion', 'isFriendOf', NULL, 'is friend of', 'Friendships', 'FriendB', 'FriendA', 'MirrorIsConcluded', NULL, NULL, NULL, NULL, 'symmetric', 'CountOfMirroredFriendships', 18) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('concluded:isGrandparentOf', 'conclusion', 'isGrandparentOf', NULL, 'is grandparent of', 'Grandparenthoods', 'Grandparent', 'Grandchild', 'IsConcluded', NULL, NULL, NULL, NULL, 'chain', 'CountOfGrandparentConclusions', 19) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('concluded:isA:Person', 'conclusion', 'isA', 'Person', 'is a', 'Individuals', 'IndividualId', NULL, 'IsPersonConcluded', NULL, NULL, NULL, NULL, 'domain', 'CountOfPersonConclusions', 20) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('concluded:isA:School', 'conclusion', 'isA', 'School', 'is a', 'Individuals', 'IndividualId', NULL, 'IsSchoolConcluded', NULL, NULL, NULL, NULL, 'domain', 'CountOfSchoolConclusions', 21) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('contradiction:isParentOf~isSpouseOf', 'contradiction', 'isParentOf~isSpouseOf', NULL, 'is both parent and spouse of', 'Parenthoods', 'Parent', 'Child', 'IsContradiction', NULL, NULL, NULL, NULL, 'disjoint', 'CountOfContradictions', 22) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('rule:inverse', 'switch', 'inverse', NULL, 'Inverse', 'Reasoning', NULL, 'InverseIsOn', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 23) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('rule:symmetric', 'switch', 'symmetric', NULL, 'Symmetric', 'Reasoning', NULL, 'SymmetricIsOn', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 24) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('rule:chain', 'switch', 'chain', NULL, 'Property chain', 'Reasoning', NULL, 'ChainIsOn', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 25) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('rule:domain', 'switch', 'domain', NULL, 'Domain and range', 'Reasoning', NULL, 'DomainRangeIsOn', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 26) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('rule:disjoint', 'switch', 'disjoint', NULL, 'Disjoint', 'Reasoning', NULL, 'DisjointIsOn', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 27) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('total:stated', 'total', 'stated', NULL, 'Stated facts', 'Reasoning', NULL, 'CountOfStatedFacts', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 28) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('total:concluded', 'total', 'concluded', NULL, 'Conclusions', 'Reasoning', NULL, 'CountOfConclusions', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 29) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('total:contradiction', 'total', 'contradiction', NULL, 'Contradictions', 'Reasoning', NULL, 'CountOfContradictions', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 30) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
+-- PageTexts: The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
+-- ----------------------------------------------------------------------------
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('title', 'South Park, as a model') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('lede', 'The same facts as her explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology''s tables change with it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('engine-label', 'Computed by') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('engine-ms', '{ms} ms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('compare', 'Compare the engines') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('compare-running', 'Comparing every engine''s answers on these rows…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('compare-agree', '{engines} engines agree on all {cells} computed values.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('compare-differ', '{count} of {cells} computed values differ between the engines.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('save-clean', 'Saved') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('save-dirty', 'Save {count} changes') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('saved-model', '{rows} rows of the model were saved to {file}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('version-label', 'Rulebook version {ontology} · model version {model}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-title', 'The town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('rules-title', 'Her five rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('rules-hint', 'Switch one on and see what it concludes.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('inferences-title', 'What follows') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('inferences-hint', 'Facts nobody stated, concluded by the rules that are on.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('none-concluded', 'Nothing is concluded yet. Switch a rule on.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('contradiction', 'Contradiction: {sentence}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('concluded-tag', 'concluded') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('class-stated', 'Stated. Click to take the statement back.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('class-concluded', 'Concluded by the Domain and range rule, not stated. Click to state it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('class-off', 'Not known. Click to state it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('record-current', 'In effect: the latest one stated. Click the value to switch it off.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('record-replaced', 'Replaced by a later one. Click the value to switch it off.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('record-off', 'Switched off. Click the value to switch it on.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tools-title', 'The model''s own rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tool-editor', 'Rulebook editor') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tool-docs', 'Documentation') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tool-explainer', 'Explainer: any value, down to the facts it came from') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tool-file', 'The rulebook file') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tab-people', 'People and places') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tab-relationships', 'Relationships') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tab-model', 'The whole model') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('new-person-label', 'Someone new in town:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('new-person-button', 'Add') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('already-here', '{name} is already in town.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('name-label', 'Name') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-fact-what', 'What to state') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-fact-placeholder', 'who, or what value') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-fact-button', 'State it') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('same-person', 'A link needs two different individuals.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('not-a-number', '{value} is not a number, and {field} is one.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('details-button', 'Everything known') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('details-title', 'Everything the model knows about {name}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('details-hint', 'Grouped by how it is known. Only what has a value is listed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('detail-raw', 'Stated') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('detail-relationship', 'Linked') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('detail-lookup', 'Looked up') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('detail-aggregation', 'Rolled up') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('detail-calculated', 'Worked out') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('remove', 'Remove') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('remove-person', 'Leave town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('close', 'Close') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-row', 'Add') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('relationships-hint', 'Every link of the town and the state it is in: who stated it, what the rules conclude from it, and whether it contradicts another. Tick a box to state a fact. The graph answers at once.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('model-hint', 'Every table of the model. A stored cell can be edited here; a computed one shows its formula when you point at it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('kind-raw', 'stored') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('kind-relationship', 'link') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('kind-lookup', 'lookup') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('kind-aggregation', 'rollup') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('kind-calculated', 'formula') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('kind-closure', 'closure') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('value-yes', 'yes') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('value-no', 'no') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('export-button', 'Export to Excel') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('export-running', 'Exporting ({seconds} s)…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('export-done', 'The workbook is in your downloads: every table of the model, formulas included.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('import-button', 'Import from Excel') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('import-running', 'Importing ({seconds} s)…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('imported-model', 'The workbook was read. {rows} rows of her ontology changed to match it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('import-stale', 'The facts changed while the workbook was being read, so it was not loaded. Import it again.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('import-schema', 'The workbook also changes the model itself ({count} fields or formulas). Those are not loaded here: change them in the rulebook.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('aria-views', 'Views of the town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('aria-tabs', 'What to show') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('aria-town', 'The town, its graph and its rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('aria-graph', 'The town as a graph. {summary}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('key-stated', 'stated by someone') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('key-concluded', 'concluded by a rule') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('key-contradiction', 'a contradiction') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('key-help', 'Tap someone to find their profile. Drag to move them.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stated-tag', 'stated') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('concluded-by', 'Concluded by the {rule} rule.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('rule-effects', 'What the {rule} rule concludes right now') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('show-in-graph', 'Show {name} in the graph') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('numbers-title', 'The town in numbers') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-fact-title', 'State a fact') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-fact-who', 'Who') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-fact-whom', 'Whom') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-fact-value', 'What value') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('group-Parenthoods', 'Family') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('group-Grandparenthoods', 'Family') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('group-Marriages', 'Family') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('group-Friendships', 'Friends') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('group-Enrollments', 'School') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('group-GradeLevelRecords', 'School') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('group-RoleRecords', 'School') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('group-Individuals', 'About') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-ChildCount', 'Children') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-ParentCount', 'Parents') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-GrandchildCount', 'Grandchildren') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-GrandparentCount', 'Grandparents') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-DescendantCount', 'Descendants') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-AncestorCount', 'Ancestors') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-SpouseCount', 'Spouses') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-FriendCount', 'Friends') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-SchoolCount', 'Schools') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-StudentCount', 'Students') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('record-tag-current', 'in effect') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('record-tag-replaced', 'replaced') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('record-tag-off', 'switched off') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('record-on', 'Switched on') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('pairs-none', 'Candidates that conclude nothing right now') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('pair-from', 'From {upper} and {lower}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('no-rows', 'No rows yet.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('model-index', 'Jump to a table:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('credits-summary', 'Picture credits') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('credits-note', 'The portraits are Fandom images. The model''s Portraits table links to them. Nothing is copied.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 

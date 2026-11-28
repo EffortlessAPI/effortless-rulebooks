@@ -29,6 +29,24 @@ python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db   #
 ./start.sh --editor                                                            # optional: the rulebook editor, http://localhost:43612 (the admin's link starts it too)
 ```
 
+## Three views of one town
+
+The app is three views of the same facts, each richer than the one before. A bar at the top
+of every page steps between them.
+
+1. **Her explainer.** Her page as she built it: the facts, the five rules, the conclusions.
+2. **The ontology underneath.** The same page with its rulebook showing: three engines that
+   compute it, every table, a rulebook editor, the documentation, Excel.
+3. **The town as a model.** The same facts held the way a business holds them
+   ([talismans-southpark-sdlaf/](talismans-southpark-sdlaf/README.md)): people, parenthoods,
+   marriages, friendships and enrollments, with each rule a formula and a profile of
+   everything that follows about each person.
+
+Change a fact in any view and the other two show it. Her ontology and the model are two
+rulebooks; what goes between them is the fact pattern (who there is, what is stated, which
+rules are on), and a test walks both through hundreds of states to hold them to the same
+conclusions (`node --test testing/app/two-rulebooks.test.mjs`).
+
 ## What the rulebook tools add
 
 | Tool | What it adds | Where |

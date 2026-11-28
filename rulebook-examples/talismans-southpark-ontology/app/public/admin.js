@@ -54,6 +54,7 @@
     if (seen) seen(r);
     live = await api('GET', '/api/rows');
     texts = Object.fromEntries(live.PageTexts.map((x) => [x.PageTextId, x.Text]));
+    window.RulebookAdmin.steps($('steps'), texts, 2);       // both editors of the ontology belong to the second view
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
     nameKinds(T, texts);
     document.title = T('form-switch-ontology');

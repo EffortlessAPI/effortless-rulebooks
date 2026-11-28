@@ -2,6 +2,7 @@
 # ./start.sh            the explainer app (foreground; Ctrl-C stops it)
 # ./start.sh --editor   the generated rulebook editor, in its own container
 # ./start.sh --concept-editor   the same editor on the concept rulebook, in a second container
+# ./start.sh --sdlaf-editor     the same editor on the SDLAF model's rulebook (talismans-southpark-sdlaf/), in a third
 # (The app runs these two itself when a form's "Rulebook editor" link is opened: app/server.js.)
 set -euo pipefail
 
@@ -47,6 +48,11 @@ if [[ "${1:-}" == "--editor" ]]; then
   cd "$PROJECT_ROOT/effortless-rulebook"
   RULEBOOK_EDITOR_API_PORT="$EDITOR_API_PORT" RULEBOOK_EDITOR_UI_PORT="$EDITOR_UI_PORT" RULEBOOK_EDITOR_PG_PORT="$EDITOR_PG_PORT" \
     exec bash edit-rulebook.sh
+fi
+
+if [[ "${1:-}" == "--sdlaf-editor" ]]; then
+  # The SDLAF model is a project of its own inside this one; its start.sh pins its editor's ports (43631-43633).
+  exec bash "$PROJECT_ROOT/talismans-southpark-sdlaf/start.sh"
 fi
 
 if [[ "${1:-}" == "--concept-editor" ]]; then

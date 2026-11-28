@@ -30,6 +30,9 @@ engines. The README is the user-facing account; this file is how to work on it.
 - `node --test testing/app/admin-page.test.mjs` drives the admin page itself in headless Chrome
   (`testing/app/browser.mjs`): what a person does with the mouse, not only what the API accepts.
   A page behaviour that broke goes there.
+- `node --test testing/app/two-rulebooks.test.mjs` holds the SDLAF model to this rulebook (see
+  "Three views of one town"), and `node --test testing/app/town-page.test.mjs` drives the model's
+  page in headless Chrome.
 - The tests download her page each time, so they also report when her page changes. When
   her page and the rulebook disagree, the rulebook is wrong until shown otherwise: read
   her page's script (one inline script) before changing a rule.
@@ -131,17 +134,62 @@ them there. See "Two forms of one rulebook" in the README.
   covers it on each engine, through Excel and through the file;
   `python3 ../../scripts/tests/test_ontology_form.py` covers the mapping.
 
-## The SDLAF form: `talismans-southpark-sdlaf/` (2026-11-27)
+## Three views of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-28)
 
-A project of its own inside this one (its own `effortless.json`, database
-`erb_talismans_southpark_sdlaf`): the same world written as an ordinary rulebook, with no
-statement store and no rule engine. Facts are rows and columns of the tables they are about
-(`Individuals`, `Parenthoods`, `Marriages`, `Friendships`, `GradeLevelRecords`, `RoleRecords`) and
-each of her rules is a field, switched by the one `Reasoning` row. It is hand-written and is
-HEAD for itself; nothing generates it yet. Matching it to this project's rulebook (the same
-conclusions from both) is the next step, not done. Build it with `effortless build` in that
-folder and test it with `python3 testing/test_sdlaf.py` there; its README maps each fact and
-rule to its field.
+The app is three views, in this order, with the same steps bar on every page (`steps` in
+`admin-shared.js`; its words are `step-*` in `PageTexts`):
+
+1. **Her explainer** (`/`, original mode): her page alone. A first visit opens here.
+2. **The ontology underneath** (`/` in tools mode, `/admin.html`, `/concepts.html`): the same
+   page with its rulebook showing.
+3. **The town as a model** (`/sdlaf.html`): the same facts in the SDLAF rulebook.
+
+Each view may show more than the one before; none may show a different town. A change made
+in any view is in the others on their next read.
+
+`talismans-southpark-sdlaf/` is a project of its own inside this one (its own
+`effortless.json`, generated substrates, editor on 43631-43633 and database
+`erb_talismans_southpark_sdlaf`): the same world as an ordinary rulebook, with no statement
+store and no rule engine. Its README maps each fact and rule to its field.
+
+- **Only the fact pattern goes back and forth**: which individuals there are, which facts are
+  stated, which rules are on. `app/lib/sdlaf.mjs` is the one mapping: `project` (her stated
+  facts as the model's rows), `state` (the model's rows stated as her facts, through
+  `explainer.stateFact`, the Add fact form's own path) and `outcome` (the model's computed
+  flags, named as her facts). The two tools in `talismans-southpark-sdlaf/tools/` are that
+  module on the two files.
+- **`FactPatterns` (a table of the SDLAF rulebook) is the contract**: where each kind of fact
+  lives and which flag shows each kind of conclusion. The mapping, the page and the tests read
+  those rows. Never name an SDLAF table or field in `app/` code; add or change a pattern row.
+- **The ontology rulebook stays the store of facts.** The model's rows (`model` in
+  `server.js`) are re-made from it whenever it changes (`town.level()`); an edit to the
+  model's rows is stated back at once (`town.edit`), and what her ontology refuses changes
+  neither. The SDLAF file keeps what is its own: its schema, its formulas, `FactPatterns`,
+  its page's words (`PageTexts`) and any column no pattern names.
+- **Save writes both files** (and the concept file). `node tools/ontology-to-sdlaf.mjs --check`
+  in the SDLAF folder says whether the two are level; a test fails when the committed files
+  are not.
+- **The model computes for itself.** The same three engines run it, from its own generated
+  code and database (`modelEngines`); the page reads computed values only from them. Its
+  Postgres engine mirrors the live rows into `erb_talismans_southpark_sdlaf`, so stop the app
+  before `python3 talismans-southpark-sdlaf/testing/test_sdlaf.py` (the test loads the
+  database again from the file), and give a second copy of the app `SDLAF_DATABASE_URL`.
+- **`node --test testing/app/two-rulebooks.test.mjs` is what "the two say the same" means**:
+  hundreds of states from both sides, the same facts in effect, conclusions, contradictions
+  and counts after every step. Run it after any change to either rulebook's formulas, to
+  `FactPatterns` or to `sdlaf.mjs`. Two things it taught: a conclusion is a fact that holds
+  and that nobody stated (so the model tells `Holds` from `IsConcluded`), and of a property
+  with one current value the statement made last is the only one that can be in effect, even
+  switched off (so the record tables keep switched-off rows).
+- **The model's page (`app/public/sdlaf.js`) is drawn from `FactPatterns` and the rows.** Which
+  rule answers for a conclusion, which count rolls it up and which totals head the page are
+  columns and rows of `FactPatterns` (`Rule`, `CountField`, kind `total`); a picture's crop is a
+  lookup on `Individuals`. When the page wants to show something the rows do not say, add the
+  field to the SDLAF rulebook; never read it out of a formula's text or join rows in the page.
+  Its words are the SDLAF rulebook's own `PageTexts` (optional `group-<Table>` and
+  `stat-<Field>` rows name a table or a count in plain words).
+- A schema change to the SDLAF rulebook needs its build (`effortless build` in that folder)
+  and the app restarted; the app does not rebuild it.
 
 ## Formula traps found here (all three engines must agree)
 
@@ -216,6 +264,7 @@ rule to its field.
 
 ## Folders
 
+- `talismans-southpark-sdlaf/` the SDLAF model, a project of its own (see above).
 - `app/` the server, the page and the admin. `testing/` the tests. `effortless-*/`,
   `postgres-bootstrap/`, `rulespeak/`, `explainer/`, `concept-rulebook/` are build outputs;
   never edit them.

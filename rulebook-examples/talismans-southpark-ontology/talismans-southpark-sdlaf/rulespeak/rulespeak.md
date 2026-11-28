@@ -1,6 +1,6 @@
 # 📘 South Park ontology, in SDLAF — Docs
 
-_Jessica Talisman's South Park ontology as an ordinary rulebook: her ten stated facts are rows and columns of the tables they are about (people, parenthoods, marriages, friendships, grade and role records), and each of her five rules is a field: the inverse is the parenthood read from the child's end, the symmetric rule a link with no direction counted from both ends, the property chain a lookup through two parenthoods, domain and range a formula and a count on each individual, disjointness a check on each parenthood. Every rule is switched by the one Reasoning row. Nothing is a generic subject-property-object store: Schema, Data, Lookups, Aggregations and Formulas only._
+_Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and Formulas. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back._
 
 > Declarative business rules rendered from the rulebook. Every statement
 > below expresses truth in the business domain — it is neither a procedure
@@ -11,41 +11,45 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: her ten stated 
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Reasoning** | The one world the rules reason over, and the switch of each of her five rules. Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up here. | — |
-| Name | The same as its label. | _Order 1. The world's name._ |
-| Label | A defined attribute. | _The world's name._ |
-| Inverse is on | True when an empty string. | _Inverse rule: a parent link also gives a child link between the same two people (isChildOf, the inverse of isParentOf)._ |
-| Symmetric is on | True when an empty string. | _Symmetric rule: a spouse link or a friend link holds for both people._ |
-| Chain is on | True when an empty string. | _Property chain: a parent of a parent is a grandparent (isParentOf then isParentOf gives isGrandparentOf)._ |
-| Domain Range is on | True when an empty string. | _Domain and range: whoever attends something, or has a grade level or a role, is a Person; whatever is attended is a School._ |
-| Disjoint is on | True when an empty string. | _Disjoint: no one is both the parent and the spouse of the same person (isParentOf is disjoint with isSpouseOf)._ |
-| Count of Individuals | The number of individuals related to the reasoning. | _Order 1. Every individual of the world._ |
-| Count of People | The number of the reasoning's individuals that are people. | _Order 3. Individuals that are a Person, asserted or concluded._ |
-| Count of Schools | The number of the reasoning's individuals that are schools. | _Order 3. Individuals that are a School, asserted or concluded._ |
-| Count of Stated Parenthoods | The number of parenthoods related to the reasoning. | _Order 1. Stated isParentOf facts: one per Parenthoods row._ |
-| Count of Stated Marriages | The number of marriages related to the reasoning. | _Order 1. Stated isSpouseOf facts: one per Marriages row._ |
-| Count of Stated Friendships | The number of friendships related to the reasoning. | _Order 1. Stated isFriendOf facts: one per Friendships row._ |
-| Count of Stated Individual Facts | The total stated fact count across the individuals related to the reasoning. | _Order 3. Stated facts held as columns of an individual: attends, has age and is a._ |
-| Count of Current Grade Levels | The number of the reasoning's grade level records that are current. | _Order 3. Grade level facts in effect: each person's current grade._ |
-| Count of Current Roles | The number of the reasoning's role records that are current. | _Order 3. Role facts in effect: each person's current role._ |
-| Count of Stated Facts | Computed as the count of stated parenthoods plus the count of stated marriages plus the count of stated friendships plus the count of stated individual facts plus the count of current grade levels plus the count of current roles. | _Order 4. Every stated fact in effect, wherever it is held._ |
-| Count of Child of Conclusions | The number of the reasoning's parenthoods that are child of holds. | _Order 2. isChildOf facts the inverse rule concludes: one per parenthood._ |
-| Count of Mirrored Marriages | The number of the reasoning's marriages that are mirror holds. | _Order 2. isSpouseOf facts the symmetric rule concludes: one per marriage, read from its second partner._ |
-| Count of Mirrored Friendships | The number of the reasoning's friendships that are mirror holds. | _Order 2. isFriendOf facts the symmetric rule concludes: one per friendship, read from its second friend._ |
-| Count of Grandparent Conclusions | The number of the reasoning's grandparenthoods that hold. | _Order 4. isGrandparentOf facts the property chain concludes._ |
-| Count of Person Conclusions | The number of the reasoning's individuals that are person-concluded. | _Order 3. Individuals the domain rule makes a Person that no one asserted was one._ |
-| Count of School Conclusions | The number of the reasoning's individuals that are school-concluded. | _Order 3. Individuals the range rule makes a School that no one asserted was one._ |
-| Count of Conclusions | Computed as the count of child of conclusions plus the count of mirrored marriages plus the count of mirrored friendships plus the count of grandparent conclusions plus the count of person conclusions plus the count of school conclusions. | _Order 5. Every fact the rules conclude that no one stated._ |
-| Count of Contradictions | The number of the reasoning's parenthoods that are contradictions. | _Order 4. Parenthoods the disjoint rule flags: the parent is also the child's spouse._ |
-| Is Consistent | True when the count of contradictions is 0. | _Order 5. No contradiction the disjoint rule can see._ |
-| Summary | Computed as the count of stated facts, followed by “ stated facts, ”, followed by the count of conclusions, followed by “ conclusions, ”, followed by the count of contradictions, followed by “ contradictions”. | _Order 6. The world in one line._ |
+| **Reasoning** | The one world the rules reason over, and the switch of each of her five rules. Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row. | — |
+| Name | The same as its label. | _The world's name._ |
+| Label | A defined attribute. | _The name the page shows._ |
+| Inverse is on | True when an empty string. | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
+| Symmetric is on | True when an empty string. | _Her Symmetric rule: a marriage or a friendship is true for both people._ |
+| Chain is on | True when an empty string. | _Her Property chain rule: a parent of a parent is a grandparent._ |
+| Domain Range is on | True when an empty string. | _Her Domain and range rule: who attends, or has a grade level or a role, is a Person; the place attended is a School._ |
+| Disjoint is on | True when an empty string. | _Her Disjoint rule: nobody is both the parent and the spouse of the same person._ |
+| Count of Individuals | The number of individuals related to the reasoning. | _Individuals in the world._ |
+| Count of People | The number of the reasoning's individuals that are people. | _Individuals known to be a Person, asserted or concluded._ |
+| Count of Schools | The number of the reasoning's individuals that are schools. | _Individuals known to be a School, asserted or concluded._ |
+| Count of Stated Parent of | The number of the reasoning's parenthoods that are stated as parent ofs. | _Stated isParentOf facts._ |
+| Count of Stated Child of | The number of the reasoning's parenthoods that are stated as child ofs. | _Stated isChildOf facts._ |
+| Count of Stated Marriages | The number of marriages related to the reasoning. | _Stated isSpouseOf facts._ |
+| Count of Stated Friendships | The number of friendships related to the reasoning. | _Stated isFriendOf facts._ |
+| Count of Stated Enrollments | The number of enrollments related to the reasoning. | _Stated attends facts._ |
+| Count of Stated Individual Facts | The total stated fact count across the individuals related to the reasoning. | _Facts stated on an individual's own row: its asserted classes and its age._ |
+| Count of Current Grade Levels | The number of the reasoning's grade level records that are current. | _Grade levels in effect (one per individual)._ |
+| Count of Current Roles | The number of the reasoning's role records that are current. | _Roles in effect (one per individual)._ |
+| Count of Other Facts | The number of other facts related to the reasoning. | _Stated facts this model has no table or column for._ |
+| Count of Stated Facts | Computed as the count of stated parent of plus the count of stated child of plus the count of stated marriages plus the count of stated friendships plus the count of stated enrollments plus the count of stated individual facts plus the count of current grade levels plus the count of current roles plus the count of other facts. | _Every stated fact in effect: what her page counts as stated._ |
+| Count of Child of Conclusions | The number of the reasoning's parenthoods that are child of is concluded. | _isChildOf facts the Inverse rule concludes._ |
+| Count of Parent of Conclusions | The number of the reasoning's parenthoods that are parent of is concluded. | _isParentOf facts the Inverse rule concludes._ |
+| Count of Mirrored Marriages | The number of the reasoning's marriages that are mirror is concluded. | _isSpouseOf facts the Symmetric rule concludes._ |
+| Count of Mirrored Friendships | The number of the reasoning's friendships that are mirror is concluded. | _isFriendOf facts the Symmetric rule concludes._ |
+| Count of Grandparent Conclusions | The number of the reasoning's grandparenthoods that are concluded. | _isGrandparentOf facts the Property chain rule concludes, each pair once._ |
+| Count of Person Conclusions | The number of the reasoning's individuals that are person-concluded. | _Individuals concluded (not asserted) to be a Person._ |
+| Count of School Conclusions | The number of the reasoning's individuals that are school-concluded. | _Individuals concluded (not asserted) to be a School._ |
+| Count of Conclusions | Computed as the count of child of conclusions plus the count of parent of conclusions plus the count of mirrored marriages plus the count of mirrored friendships plus the count of grandparent conclusions plus the count of person conclusions plus the count of school conclusions. | _Every fact the rules conclude that nobody stated._ |
+| Count of Contradictions | The number of the reasoning's parenthoods that are contradictions. | _Parenthoods the Disjoint rule objects to._ |
+| Is Consistent | True when the count of contradictions is 0. | _No contradiction is found._ |
+| Summary | Computed as the count of stated facts, followed by “ stated facts, ”, followed by the count of conclusions, followed by “ conclusions, ”, followed by the count of contradictions, followed by “ contradictions”. | _The whole world in one line._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Label | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Count of Individuals ƒ | Count of People ƒ | Count of Schools ƒ | Count of Stated Parenthoods ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of School Conclusions ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Is Consistent ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | true | true | true | true | true | 7 | 1 | 1 | 3 | 1 | 1 | 3 | 1 | 1 | 10 | 3 | 1 | 1 | 2 | 0 | 1 | 8 | 0 | true | 10 stated facts, 8 conclusions, 0 contradictions |
+| Name ƒ | Label | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Count of Individuals ƒ | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of School Conclusions ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Is Consistent ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | false | false | false | false | false | 7 | 1 | 0 | 3 | 0 | 1 | 1 | 1 | 2 | 1 | 1 | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 10 stated facts, 0 conclusions, 0 contradictions |
 
 _ƒ marks a computed column._
 
@@ -78,63 +82,74 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Individual** | Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, the place it attends, whether it is asserted to be a Person or a School. Its current grade level and role come from their records. Class membership is a formula, not a table, because it is concluded: no one stated that South Park Elementary is a School. | — |
-| Name | The same as its label. | _Order 1. The individual's name._ |
-| Label | A defined attribute. | _The individual's name._ |
+| **Individual** | Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, and whether it is asserted to be a Person or a School. Whether it IS a Person or a School is a formula, because the Domain and range rule can conclude it. Everything it is linked to (parents, children, grandchildren, spouses, friends, schools, students) rolls up here. | — |
+| Name | The same as its label. | _The individual's name._ |
+| Label | A defined attribute. | _The name the page shows._ |
 | Sort Order | A defined attribute. | _Position in the cast._ |
-| Reasoning | A defined attribute. | _The world this individual belongs to._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
 | Portrait | A defined attribute. | _The individual's picture._ |
-| Portrait Image | Taken from the linked portrait. | _Order 1. The picture's image._ |
-| Symmetric is on | True when the linked reasoning is on. | _Order 1. The Symmetric rule's switch, read from the reasoning this row belongs to._ |
-| Domain Range is on | True when the linked reasoning is on. | _Order 1. The DomainRange rule's switch, read from the reasoning this row belongs to._ |
-| Is Asserted Person | True when an empty string. | _Stated: this individual is a Person (isA Person)._ |
-| Is Asserted School | True when an empty string. | _Stated: this individual is a School (isA School)._ |
-| Age | A defined attribute. | _Stated: hasAge._ |
-| Attends | A defined attribute. | _Stated: the place this individual attends (attends). Its range is School._ |
-| Attends Label | Taken from the linked attends. | _Order 1. The name of the place attended._ |
-| Has Age | True when the age has a value. | _Order 1. An age is stated._ |
-| Has Attends | True when the attends has a value. | _Order 1. A place attended is stated._ |
-| Stated Fact Count | Computed as the count of the following that hold: the asserted person flag is set; the asserted school flag is set; the age flag is set; and the attends flag is set. | _Order 2. Stated facts held on this row: is a Person, is a School, has age, attends._ |
-| Count of Grade Levels on | The number of the individual's grade level records that are on. | _Order 1. Grade level records switched on for this individual._ |
-| Latest Grade Level Seq | The largest stated seq across the individual's grade level records that are on. | _Order 1. When the latest grade level switched on was stated: the one in effect._ |
-| Has Grade Level | True when the count of grade levels on is greater than 0. | _Order 2. A grade level is in effect._ |
-| Current Grade Level Record | Determined by priority: the individual ID, followed by “|grade|”, followed by the latest grade level seq if the grade level flag is set; in all other cases, an empty string. | _Order 3. Key of the grade level record in effect._ |
-| Grade Level | Taken from the linked current grade level record. | _Order 4. The grade level in effect: the latest one switched on (hasGradeLevel keeps one current value)._ |
-| Count of Roles on | The number of the individual's role records that are on. | _Order 1. Role records switched on for this individual._ |
-| Latest Role Seq | The largest stated seq across the individual's role records that are on. | _Order 1. When the latest role switched on was stated: the one in effect._ |
-| Has Role | True when the count of roles on is greater than 0. | _Order 2. A role is in effect._ |
-| Current Role Record | Determined by priority: the individual ID, followed by “|role|”, followed by the latest role seq if the role flag is set; in all other cases, an empty string. | _Order 3. Key of the role record in effect._ |
-| Role | Taken from the linked current role record. | _Order 4. The role in effect: the latest one switched on (hasRole keeps one current value)._ |
-| Has Person Evidence | True when at least one of the following holds: the attends flag is set; the grade level flag is set; or the role flag is set. | _Order 3. Something is stated that only a Person can have: a place attended, a grade level or a role (the domain of attends, hasGradeLevel and hasRole)._ |
-| Is Person by Domain | True when all of the following hold: the domain range is on flag is set and the person evidence flag is set. | _Order 4. The domain rule makes this individual a Person._ |
-| Is Person | True when the IF of the OR of the is asserted person and the is person by domain and true. | _Order 5. A Person, asserted or concluded. Open world: true, or not known._ |
-| Is Person Concluded | True when the IF of the AND of the is person by domain and the asserted person flag is not set and true. | _Order 5. A Person only because the domain rule says so._ |
-| Attended by Count | The number of individuals related to the individual. | _Order 1. Individuals that attend this one._ |
-| Is School by Range | True when all of the following hold: the domain range is on flag is set and the attended by count is greater than 0. | _Order 2. The range rule makes this individual a School: someone attends it._ |
-| Is School | True when the IF of the OR of the is asserted school and the is school by range and true. | _Order 3. A School, asserted or concluded. Open world: true, or not known._ |
-| Is School Concluded | True when the IF of the AND of the is school by range and the asserted school flag is not set and true. | _Order 3. A School only because the range rule says so._ |
-| Child Count | The number of parenthoods related to the individual. | _Order 1. Children: parenthoods where this individual is the parent (isParentOf)._ |
-| Parent Count | The number of parenthoods related to the individual. | _Order 1. Parents: the same parenthoods read from the child's end. The link is there whatever the inverse rule says._ |
-| Child of Fact Count | The number of the individual's parenthoods that are child of holds. | _Order 2. isChildOf facts about this individual: its parenthoods read from its end, when the inverse rule is on._ |
-| Grandchild Count | The number of the individual's grandparenthoods that hold. | _Order 5. Grandchildren the property chain concludes (isGrandparentOf)._ |
-| Grandparent Count | The number of the individual's grandparenthoods that hold. | _Order 5. Grandparents the property chain concludes, read from the grandchild's end._ |
-| Descendant Count | The number of vw parenthoods closure related to the individual. | _Order 1. Everyone below this individual through one or more parenthoods: the transitive closure, which her page does not draw._ |
-| Ancestor Count | The number of vw parenthoods closure related to the individual. | _Order 1. Everyone above this individual through one or more parenthoods._ |
-| Stated Spouse Count | The number of marriages related to the individual. | _Order 2. Marriages that name this individual first: the stated isSpouseOf._ |
-| Mirrored Spouse Count | The number of the individual's marriages that are mirror holds. | _Order 3. Marriages that name this individual second, when the symmetric rule reads them both ways._ |
-| Spouse Count | Computed as the stated spouse count plus the mirrored spouse count. | _Order 4. Spouses: isSpouseOf facts about this individual, stated or mirrored._ |
-| Stated Friend Count | The number of friendships related to the individual. | _Order 2. Friendships that name this individual first: the stated isFriendOf._ |
-| Mirrored Friend Count | The number of the individual's friendships that are mirror holds. | _Order 3. Friendships that name this individual second, when the symmetric rule reads them both ways._ |
-| Friend Count | Computed as the stated friend count plus the mirrored friend count. | _Order 4. Friends: isFriendOf facts about this individual, stated or mirrored._ |
+| Portrait Image | Taken from the linked portrait. | _The picture's address._ |
+| Portrait Name | The display name of the individual's portrait. | _Whose picture it is._ |
+| Portrait Page | Taken from the linked portrait. | _The page the picture is linked from._ |
+| Portrait Crop | Taken from the linked portrait. | _The part of the picture to show: x y width height._ |
+| Portrait Width | Taken from the linked portrait. | _The picture's width._ |
+| Portrait Height | Taken from the linked portrait. | _The picture's height._ |
+| Symmetric is on | True when the linked reasoning is on. | _The Symmetric rule's switch._ |
+| Domain Range is on | True when the linked reasoning is on. | _The Domain and range rule's switch._ |
+| Is Asserted Person | True when an empty string. | _Stated: this individual is a Person (her isA Person)._ |
+| Is Asserted School | True when an empty string. | _Stated: this individual is a School (her isA School)._ |
+| Age | A defined attribute. | _Stated age (her hasAge)._ |
+| Has Age | True when the age has a value. | _An age is stated._ |
+| Stated Fact Count | Computed as the count of the following that hold: the asserted person flag is set; the asserted school flag is set; and the age flag is set. | _Facts stated on this row itself._ |
+| Count of Grade Level Records | The number of grade level records related to the individual. | _How many hasGradeLevel records this individual has, switched on or off._ |
+| Latest Grade Level Seq | The largest stated seq across the grade level records related to the individual. | _When the latest hasGradeLevel record was stated._ |
+| Latest Grade Level Record | Determined by priority: the individual ID, followed by “|hasGradeLevel|”, followed by the latest grade level seq if the count of grade level records is greater than 0; in all other cases, an empty string. | _Key of the latest hasGradeLevel record._ |
+| Has Grade Level | True when the individual's latest grade level record is on. | _A hasGradeLevel value is in effect: the latest record is switched on. Switching the latest one off does not bring an earlier one back._ |
+| Current Grade Level Record | Determined by priority: the latest grade level record if the grade level flag is set; in all other cases, an empty string. | _Key of the hasGradeLevel record in effect, when there is one._ |
+| Grade Level | Taken from the linked current grade level record. | _The hasGradeLevel value in effect._ |
+| Count of Role Records | The number of role records related to the individual. | _How many hasRole records this individual has, switched on or off._ |
+| Latest Role Seq | The largest stated seq across the role records related to the individual. | _When the latest hasRole record was stated._ |
+| Latest Role Record | Determined by priority: the individual ID, followed by “|hasRole|”, followed by the latest role seq if the count of role records is greater than 0; in all other cases, an empty string. | _Key of the latest hasRole record._ |
+| Has Role | True when the individual's latest role record is on. | _A hasRole value is in effect: the latest record is switched on. Switching the latest one off does not bring an earlier one back._ |
+| Current Role Record | Determined by priority: the latest role record if the role flag is set; in all other cases, an empty string. | _Key of the hasRole record in effect, when there is one._ |
+| Role | Taken from the linked current role record. | _The hasRole value in effect._ |
+| School Count | The number of enrollments related to the individual. | _Places this individual attends._ |
+| Student Count | The number of enrollments related to the individual. | _Individuals who attend this one._ |
+| Has Person Evidence | True when at least one of the following holds: the school count is greater than 0; the grade level flag is set; or the role flag is set. | _Something is stated that only a Person has: it attends a place, or has a grade level or a role._ |
+| Is Person by Domain | True when all of the following hold: the domain range is on flag is set and the person evidence flag is set. | _The Domain and range rule makes this individual a Person._ |
+| Is Person | True when the IF of the OR of the is asserted person and the is person by domain and true. | _Known to be a Person: asserted or concluded. Not known otherwise (never false)._ |
+| Is Person Concluded | True when the IF of the AND of the is person by domain and the asserted person flag is not set and true. | _Concluded to be a Person, with nobody having stated it._ |
+| Is School by Range | True when all of the following hold: the domain range is on flag is set and the student count is greater than 0. | _The Domain and range rule makes this individual a School: somebody attends it._ |
+| Is School | True when the IF of the OR of the is asserted school and the is school by range and true. | _Known to be a School: asserted or concluded. Not known otherwise._ |
+| Is School Concluded | True when the IF of the AND of the is school by range and the asserted school flag is not set and true. | _Concluded to be a School, with nobody having stated it._ |
+| Classes | Determined by priority: “Person, School” if all of the following hold: the person flag is set and the school flag is set; “Person” if the person flag is set; “School” if the school flag is set; in all other cases, an empty string. | _What this individual is known to be._ |
+| Child Count | The number of parenthoods related to the individual. | _Parenthoods in which this individual is the parent, whichever end stated them._ |
+| Parent Count | The number of parenthoods related to the individual. | _Parenthoods in which this individual is the child, whichever end stated them._ |
+| Is Parent of Fact Count | The number of the individual's parenthoods that are parent of holds. | _Her isParentOf facts about this individual that hold: stated, or concluded by the Inverse rule._ |
+| Is Child of Fact Count | The number of the individual's parenthoods that are child of holds. | _Her isChildOf facts about this individual that hold: stated, or concluded by the Inverse rule._ |
+| Grandchild Count | The number of the individual's grandparenthoods that are concluded. | _Grandchildren the Property chain rule concludes._ |
+| Grandparent Count | The number of the individual's grandparenthoods that are concluded. | _Grandparents the Property chain rule concludes._ |
+| Descendant Count | The number of vw parenthoods closure related to the individual. | _Everybody below this individual, at any depth (the closure of parenthood)._ |
+| Ancestor Count | The number of vw parenthoods closure related to the individual. | _Everybody above this individual, at any depth._ |
+| Stated Spouse Count | The number of marriages related to the individual. | _Marriages this individual stated._ |
+| Mirrored Spouse Count | The number of the individual's marriages that are mirror is concluded. | _Marriages stated by the other partner that the Symmetric rule mirrors to this one._ |
+| Is Spouse of Fact Count | True when the stated spouse count plus the mirrored spouse count. | _Her isSpouseOf facts about this individual that hold._ |
+| Spouse Stated Only by Other Count | The number of the individual's marriages that are only-statement. | _Marriages only the other partner stated._ |
+| Spouse Count | Computed as the stated spouse count plus the spouse stated only by other count. | _Spouses, whichever partner stated the marriage._ |
+| Stated Friend Count | The number of friendships related to the individual. | _Friendships this individual stated._ |
+| Mirrored Friend Count | The number of the individual's friendships that are mirror is concluded. | _Friendships stated by the other friend that the Symmetric rule mirrors to this one._ |
+| Is Friend of Fact Count | True when the stated friend count plus the mirrored friend count. | _Her isFriendOf facts about this individual that hold._ |
+| Friend Stated Only by Other Count | The number of the individual's friendships that are only-statement. | _Friendships only the other friend stated._ |
+| Friend Count | Computed as the stated friend count plus the friend stated only by other count. | _Friends, whichever of the two stated the friendship._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Label | Sort Order | Portrait Image ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Is Asserted Person | Is Asserted School | Age | Attends Label ƒ | Has Age ƒ | Has Attends ƒ | Stated Fact Count ƒ | Count of Grade Levels on ƒ | Latest Grade Level Seq ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Roles on ƒ | Latest Role Seq ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | Has Person Evidence ƒ | Is Person by Domain ƒ | Is Person ƒ | Is Person Concluded ƒ | Attended by Count ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Child Count ƒ | Parent Count ƒ | Child of Fact Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | true | true | false | false | — | — | false | false | 0 | 0 | — | false | — | — | 0 | — | false | — | — | false | false | — | — | 0 | false | — | — | 1 | 0 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | true | true | false | false | — | — | false | false | 0 | 0 | — | false | — | — | 0 | — | false | — | — | false | false | — | — | 0 | false | — | — | 2 | 1 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
-| Sharon | Sharon | 3 | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | true | true | false | false | — | — | false | false | 0 | 0 | — | false | — | — | 0 | — | false | — | — | false | false | — | — | 0 | false | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Portrait Crop ƒ | Portrait Width ƒ | Portrait Height ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Is Asserted Person | Is Asserted School | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Person Evidence ƒ | Is Person by Domain ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Is Parent of Fact Count ƒ | Is Child of Fact Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Is Spouse of Fact Count ƒ | Spouse Stated Only by Other Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Is Friend of Fact Count ƒ | Friend Stated Only by Other Count ƒ | Friend Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | 48 -5 280 280 | 375 | 536 | false | false | false | false | — | false | 0 | 0 | — | — | — | — | — | 0 | — | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 1 | 0 | 1 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | 0 -10 428 428 | 428 | 1057 | false | false | false | false | — | false | 0 | 0 | — | — | — | — | — | 0 | — | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 2 | 1 | 2 | 0 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Sharon | Sharon | 3 | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | 20 -10 390 390 | 439 | 1049 | false | false | false | false | — | false | 0 | 0 | — | — | — | — | — | 0 | — | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 _ƒ marks a computed column._
 
@@ -142,31 +157,39 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Parenthood** | One row per stated isParentOf fact. A person has many children and a child more than one parent, so the link is its own entity with two links to Individuals. The inverse rule's isChildOf is not stored: it is this row read from the child's end. | — |
-| Name | Computed as the parent label, followed by “ is parent of ”, followed by the child label. | _Order 2. The stated fact in words._ |
-| Reasoning | A defined attribute. | _The world this fact belongs to._ |
-| Parent | A defined attribute. | _The parent (the subject of isParentOf)._ |
-| Child | A defined attribute. | _The child (the object of isParentOf)._ |
-| Parent Label | Taken from the linked parent. | _Order 1. The parent's name._ |
-| Child Label | Taken from the linked child. | _Order 1. The child's name._ |
-| Inverse is on | True when the linked reasoning is on. | _Order 1. The Inverse rule's switch, read from the reasoning this row belongs to._ |
-| Symmetric is on | True when the linked reasoning is on. | _Order 1. The Symmetric rule's switch, read from the reasoning this row belongs to._ |
-| Disjoint is on | True when the linked reasoning is on. | _Order 1. The Disjoint rule's switch, read from the reasoning this row belongs to._ |
-| Child of Holds | True when the IF of the inverse is on and true. | _Order 2. The inverse rule concludes the child is child of the parent. Open world: true, or not known._ |
-| Child of Sentence | Computed as the child label, followed by “ is child of ”, followed by the parent label. | _Order 2. The inverse fact in words._ |
-| Spouse As Stated Count | The number of marriages related to the parenthood. | _Order 3. Marriages stated with the parent first and the child second._ |
-| Spouse As Mirrored Count | The number of marriages related to the parenthood. | _Order 3. Marriages stated with the child first, which make the parent the child's spouse when the symmetric rule mirrors them._ |
-| Is Contradiction | True when the IF of the AND of the disjoint is on and the spouse as stated count plus the spouse as mirrored count is greater than 0 and true. | _Order 4. The disjoint rule: the parent is also the child's spouse. Open world: true, or not known._ |
-| Ancestry Closure | A defined attribute. | _Transitive closure of isParentOf (an owl:TransitiveProperty reading of it, which her page does not draw): every (ancestor, descendant) pair through one or more parenthoods, materialized as vw_parenthoods_closure._ |
+| **Parenthood** | One row per parenthood: a parent and a child. Her ontology states it from either end (isParentOf, isChildOf), so the row says which end stated it, and her Inverse rule is the row read from the other end: nothing more is stored. A person has many children and a child more than one parent, so the link is an entity of its own. | — |
+| Name | Computed as the parent label, followed by “ is parent of ”, followed by the child label. | _The parenthood in words, from the parent's end._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Parent | A defined attribute. | _The parent._ |
+| Child | A defined attribute. | _The child._ |
+| Is Stated As Parent of | True when an empty string. | _Stated from the parent's end (her isParentOf)._ |
+| Is Stated As Child of | True when an empty string. | _Stated from the child's end (her isChildOf)._ |
+| Parent Label | Taken from the linked parent. | _The parent's name._ |
+| Child Label | Taken from the linked child. | _The child's name._ |
+| Inverse is on | True when the linked reasoning is on. | _The Inverse rule's switch._ |
+| Symmetric is on | True when the linked reasoning is on. | _The Symmetric rule's switch._ |
+| Disjoint is on | True when the linked reasoning is on. | _The Disjoint rule's switch._ |
+| Parent of Holds | True when the IF of the OR of the is stated as parent of and the AND of the inverse is on and the is stated as child of and true. | _Her isParentOf fact holds: stated, or the Inverse rule reads it from the child's statement._ |
+| Child of Holds | True when the IF of the OR of the is stated as child of and the AND of the inverse is on and the is stated as parent of and true. | _Her isChildOf fact holds: stated, or the Inverse rule reads it from the parent's statement._ |
+| Parent of is Concluded | True when the IF of the AND of the parent of holds and the stated as parent of flag is not set and true. | _isParentOf is a conclusion here: it holds and nobody stated it._ |
+| Child of is Concluded | True when the IF of the AND of the child of holds and the stated as child of flag is not set and true. | _isChildOf is a conclusion here: it holds and nobody stated it._ |
+| Child of Sentence | Computed as the child label, followed by “ is child of ”, followed by the parent label. | _The parenthood in words, from the child's end._ |
+| Parent Child Key | Computed as the parent, followed by “|”, followed by the child. | _The pair, parent first._ |
+| Child Parent Key | Computed as the child, followed by “|”, followed by the parent. | _The pair, child first._ |
+| Spouse As Stated Count | The number of marriages related to the parenthood. | _Marriages stated from this parent to this child._ |
+| Spouse As Mirrored Count | The number of marriages related to the parenthood. | _Marriages stated from this child to this parent, which the Symmetric rule mirrors._ |
+| Parent is Spouse of Child | True when at least one of the following holds: the spouse as stated count is greater than 0 or all of the following hold: the symmetric is on flag is set and the spouse as mirrored count is greater than 0. | _The parent is also the child's spouse: stated, or mirrored by the Symmetric rule._ |
+| Is Contradiction | True when the IF of the AND of the disjoint is on; the parent of holds; and the parent is spouse of child and true. | _The Disjoint rule objects: the parent is also the spouse of the same person._ |
+| Ancestry Closure | A defined attribute. | _Everybody a parenthood leads to, at any depth: vw_parenthoods_closure(from_id, to_id)._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Parent Label ƒ | Child Label ƒ | Inverse is on ƒ | Symmetric is on ƒ | Disjoint is on ƒ | Child of Holds ƒ | Child of Sentence ƒ | Spouse As Stated Count ƒ | Spouse As Mirrored Count ƒ | Is Contradiction ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is parent of Randy | Marvin | Randy | true | true | true | true | Randy is child of Marvin | 0 | 0 | — |
-| Randy is parent of Stan | Randy | Stan | true | true | true | true | Stan is child of Randy | 0 | 0 | — |
-| Randy is parent of Shelly | Randy | Shelly | true | true | true | true | Shelly is child of Randy | 0 | 0 | — |
+| Name ƒ | Is Stated As Parent of | Is Stated As Child of | Parent Label ƒ | Child Label ƒ | Inverse is on ƒ | Symmetric is on ƒ | Disjoint is on ƒ | Parent of Holds ƒ | Child of Holds ƒ | Parent of is Concluded ƒ | Child of is Concluded ƒ | Child of Sentence ƒ | Parent Child Key ƒ | Child Parent Key ƒ | Spouse As Stated Count ƒ | Spouse As Mirrored Count ƒ | Parent is Spouse of Child ƒ | Is Contradiction ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin is parent of Randy | true | false | Marvin | Randy | false | false | false | true | — | — | — | Randy is child of Marvin | Marvin\|Randy | Randy\|Marvin | 0 | 0 | false | — |
+| Randy is parent of Stan | true | false | Randy | Stan | false | false | false | true | — | — | — | Stan is child of Randy | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — |
+| Randy is parent of Shelly | true | false | Randy | Shelly | false | false | false | true | — | — | — | Shelly is child of Randy | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — |
 
 _ƒ marks a computed column._
 
@@ -174,23 +197,29 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Marriage** | One row per stated isSpouseOf fact. A marriage has no direction: the symmetric rule is the same row counted from its second partner's end. | — |
-| Name | Computed as the partner a label, followed by “ is spouse of ”, followed by the partner b label. | _Order 2. The stated fact in words._ |
-| Reasoning | A defined attribute. | _The world this fact belongs to._ |
-| Partner a | A defined attribute. | _The partner the stated fact names first._ |
-| Partner B | A defined attribute. | _The partner the stated fact names second._ |
-| Partner a Label | Taken from the linked partner a. | _Order 1. The partnera's name._ |
-| Partner B Label | Taken from the linked partner b. | _Order 1. The partnerb's name._ |
-| Symmetric is on | True when the linked reasoning is on. | _Order 1. The Symmetric rule's switch, read from the reasoning this row belongs to._ |
-| Mirror Holds | True when the IF of the symmetric is on and true. | _Order 2. The symmetric rule concludes the second partner is spouse of the first. Open world: true, or not known._ |
-| Mirror Sentence | Computed as the partner b label, followed by “ is spouse of ”, followed by the partner a label. | _Order 2. The mirrored fact in words._ |
+| **Marriage** | One row per stated isSpouseOf fact. A marriage has no direction: her Symmetric rule is the same row read from its second partner's end, a conclusion unless that partner stated it too. | — |
+| Name | Computed as the partner a label, followed by “ is spouse of ”, followed by the partner b label. | _The stated fact in words._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Partner a | A defined attribute. | _Who stated it (the subject of isSpouseOf)._ |
+| Partner B | A defined attribute. | _The other one (the object of isSpouseOf)._ |
+| Partner a Label | Taken from the linked partner a. | _The first one's name._ |
+| Partner B Label | Taken from the linked partner b. | _The other one's name._ |
+| Symmetric is on | True when the linked reasoning is on. | _The Symmetric rule's switch._ |
+| Pair Key | Computed as the partner a, followed by “|”, followed by the partner b. | _The pair as stated._ |
+| Reverse Key | Computed as the partner b, followed by “|”, followed by the partner a. | _The same pair from the other end._ |
+| Reverse Stated Count | The number of marriages related to the marriage. | _Rows stating the same link from the other end._ |
+| Reverse is Stated | True when the reverse stated count is greater than 0. | _The other one stated it too._ |
+| Is Only Statement | True when the reverse is stated flag is not set. | _This is the only row for this pair._ |
+| Mirror Holds | True when the IF of the OR of the symmetric is on and the reverse is stated and true. | _Her isSpouseOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row._ |
+| Mirror is Concluded | True when the IF of the AND of the symmetric is on and the reverse is stated flag is not set and true. | _The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it._ |
+| Mirror Sentence | Computed as the partner b label, followed by “ is spouse of ”, followed by the partner a label. | _The mirrored fact in words._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Partner a Label ƒ | Partner B Label ƒ | Symmetric is on ƒ | Mirror Holds ƒ | Mirror Sentence ƒ |
-|---|---|---|---|---|---|
-| Randy is spouse of Sharon | Randy | Sharon | true | true | Sharon is spouse of Randy |
+| Name ƒ | Partner a Label ƒ | Partner B Label ƒ | Symmetric is on ƒ | Pair Key ƒ | Reverse Key ƒ | Reverse Stated Count ƒ | Reverse is Stated ƒ | Is Only Statement ƒ | Mirror Holds ƒ | Mirror is Concluded ƒ | Mirror Sentence ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Randy is spouse of Sharon | Randy | Sharon | false | Randy\|Sharon | Sharon\|Randy | 0 | false | true | — | — | Sharon is spouse of Randy |
 
 _ƒ marks a computed column._
 
@@ -198,23 +227,29 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Friendship** | One row per stated isFriendOf fact, read both ways by the symmetric rule, like a marriage. | — |
-| Name | Computed as the friend a label, followed by “ is friend of ”, followed by the friend b label. | _Order 2. The stated fact in words._ |
-| Reasoning | A defined attribute. | _The world this fact belongs to._ |
-| Friend a | A defined attribute. | _The friend the stated fact names first._ |
-| Friend B | A defined attribute. | _The friend the stated fact names second._ |
-| Friend a Label | Taken from the linked friend a. | _Order 1. The frienda's name._ |
-| Friend B Label | Taken from the linked friend b. | _Order 1. The friendb's name._ |
-| Symmetric is on | True when the linked reasoning is on. | _Order 1. The Symmetric rule's switch, read from the reasoning this row belongs to._ |
-| Mirror Holds | True when the IF of the symmetric is on and true. | _Order 2. The symmetric rule concludes the second friend is friend of the first. Open world: true, or not known._ |
-| Mirror Sentence | Computed as the friend b label, followed by “ is friend of ”, followed by the friend a label. | _Order 2. The mirrored fact in words._ |
+| **Friendship** | One row per stated isFriendOf fact, read both ways by the Symmetric rule, like a marriage. | — |
+| Name | Computed as the friend a label, followed by “ is friend of ”, followed by the friend b label. | _The stated fact in words._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Friend a | A defined attribute. | _Who stated it (the subject of isFriendOf)._ |
+| Friend B | A defined attribute. | _The other one (the object of isFriendOf)._ |
+| Friend a Label | Taken from the linked friend a. | _The first one's name._ |
+| Friend B Label | Taken from the linked friend b. | _The other one's name._ |
+| Symmetric is on | True when the linked reasoning is on. | _The Symmetric rule's switch._ |
+| Pair Key | Computed as the friend a, followed by “|”, followed by the friend b. | _The pair as stated._ |
+| Reverse Key | Computed as the friend b, followed by “|”, followed by the friend a. | _The same pair from the other end._ |
+| Reverse Stated Count | The number of friendships related to the friendship. | _Rows stating the same link from the other end._ |
+| Reverse is Stated | True when the reverse stated count is greater than 0. | _The other one stated it too._ |
+| Is Only Statement | True when the reverse is stated flag is not set. | _This is the only row for this pair._ |
+| Mirror Holds | True when the IF of the OR of the symmetric is on and the reverse is stated and true. | _Her isFriendOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row._ |
+| Mirror is Concluded | True when the IF of the AND of the symmetric is on and the reverse is stated flag is not set and true. | _The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it._ |
+| Mirror Sentence | Computed as the friend b label, followed by “ is friend of ”, followed by the friend a label. | _The mirrored fact in words._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Friend a Label ƒ | Friend B Label ƒ | Symmetric is on ƒ | Mirror Holds ƒ | Mirror Sentence ƒ |
-|---|---|---|---|---|---|
-| Stan is friend of Kyle | Stan | Kyle | true | true | Kyle is friend of Stan |
+| Name ƒ | Friend a Label ƒ | Friend B Label ƒ | Symmetric is on ƒ | Pair Key ƒ | Reverse Key ƒ | Reverse Stated Count ƒ | Reverse is Stated ƒ | Is Only Statement ƒ | Mirror Holds ƒ | Mirror is Concluded ƒ | Mirror Sentence ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Stan is friend of Kyle | Stan | Kyle | false | Stan\|Kyle | Kyle\|Stan | 0 | false | true | — | — | Kyle is friend of Stan |
 
 _ƒ marks a computed column._
 
@@ -222,29 +257,20 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Grandparenthood** | The property chain isParentOf then isParentOf, as rows: every ordered pair of parenthoods is a candidate, and it holds when the first one's child is the second one's parent. A formula cannot add a row, so the candidates are data (every pair, decided by nothing about the family) and whether one holds is a formula. | — |
-| Name | Determined by priority: the grandparent label, followed by “ is grandparent of ”, followed by the grandchild label if the links flag is set; in all other cases, “(”, followed by the upper link, followed by “ does not lead to ”, followed by the lower link, followed by “)”. | _Order 4. The concluded fact in words, or why this pair concludes nothing._ |
-| Reasoning | A defined attribute. | _The world this candidate belongs to._ |
-| Upper Link | A defined attribute. | _The first link: grandparent to the middle generation._ |
-| Lower Link | A defined attribute. | _The second link: the middle generation to the grandchild._ |
-| Grandparent | Taken from the linked upper link. | _Order 1. The upper link's parent._ |
-| Upper Child | Taken from the linked upper link. | _Order 1. The upper link's child._ |
-| Lower Parent | Taken from the linked lower link. | _Order 1. The lower link's parent._ |
-| Grandchild | Taken from the linked lower link. | _Order 1. The lower link's child._ |
-| Grandparent Label | Taken from the linked upper link. | _Order 2. The grandparent's name._ |
-| Grandchild Label | Taken from the linked lower link. | _Order 2. The grandchild's name._ |
-| Links | True when the upper child is the lower parent. | _Order 2. The upper link's child is the lower link's parent: the two links make a chain._ |
-| Chain is on | True when the linked reasoning is on. | _Order 1. The Chain rule's switch, read from the reasoning this row belongs to._ |
-| Holds | True when the IF of the AND of the links and the chain is on and true. | _Order 3. The property chain concludes isGrandparentOf. Open world: true, or not known._ |
+| **Enrollment** | One row per stated attends fact: who attends which place. Her Domain and range rule reads both ends: the one who attends is a Person, the place attended is a School. | — |
+| Name | Computed as the student label, followed by “ attends ”, followed by the school label. | _The stated fact in words._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Student | A defined attribute. | _Who attends._ |
+| School | A defined attribute. | _The place attended._ |
+| Student Label | Taken from the linked student. | _The student's name._ |
+| School Label | Taken from the linked school. | _The place's name._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Links ƒ | Chain is on ƒ | Holds ƒ |
-|---|---|---|---|---|---|---|---|---|---|
-| (Marvin\|isParentOf\|Randy does not lead to Marvin\|isParentOf\|Randy) | Marvin | Randy | Marvin | Randy | Marvin | Randy | false | true | — |
-| Marvin is grandparent of Stan | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true |
-| Marvin is grandparent of Shelly | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true |
+| Name ƒ | Student Label ƒ | School Label ƒ |
+|---|---|---|
+| Stan attends South Park Elementary | Stan | South Park Elementary |
 
 _ƒ marks a computed column._
 
@@ -252,17 +278,54 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Grade Level Record** | Every grade level stated for an individual, kept when a later one replaces it: her page keeps one current grade, the latest switched on. The current value is time (which was stated last), not a flag. | — |
-| Name | Computed as the individual label, followed by “ has grade level ”, followed by the grade level. | _Order 2. The fact in words._ |
-| Reasoning | A defined attribute. | _The world this record belongs to._ |
-| Individual | A defined attribute. | _Whose value it is._ |
-| Individual Label | Taken from the linked individual. | _Order 1. Whose value it is, by name._ |
+| **Grandparenthood** | Her Property chain rule (a parent of a parent is a grandparent), as rows: every ordered pair of parenthoods is a candidate, and it holds when both parenthoods hold and the first one's child is the second one's parent. A formula cannot add a row, so the candidates are rows; which of them hold is computed. Two paths between the same two people are one conclusion. | — |
+| Name | Determined by priority: the grandparent label, followed by “ is grandparent of ”, followed by the grandchild label if the links flag is set; in all other cases, “(”, followed by the upper link, followed by “ does not lead to ”, followed by the lower link, followed by “)”. | _The grandparenthood in words, or why this pair is none._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Upper Link | A defined attribute. | _The parenthood nearer the grandparent._ |
+| Lower Link | A defined attribute. | _The parenthood nearer the grandchild._ |
+| Path Number | A defined attribute. | _A number of its own for each candidate, to tell two paths between the same two people apart._ |
+| Grandparent | Taken from the linked upper link. | _The upper parenthood's parent._ |
+| Upper Child | Taken from the linked upper link. | _The upper parenthood's child._ |
+| Lower Parent | Taken from the linked lower link. | _The lower parenthood's parent._ |
+| Grandchild | Taken from the linked lower link. | _The lower parenthood's child._ |
+| Grandparent Label | Taken from the linked upper link. | _The grandparent's name._ |
+| Grandchild Label | Taken from the linked lower link. | _The grandchild's name._ |
+| Upper Holds | True when the grandparenthood's upper link is parent of holds. | _The upper isParentOf fact holds._ |
+| Lower Holds | True when the grandparenthood's lower link is parent of holds. | _The lower isParentOf fact holds._ |
+| Links | True when all of the following hold: the upper child is the lower parent and the grandparent is not the grandchild. | _The two parenthoods meet in one person, and lead from one person to another._ |
+| Chain is on | True when the linked reasoning is on. | _The Property chain rule's switch._ |
+| Holds | True when the IF of the AND of the links; the chain is on; the upper holds; and the lower holds and true. | _This path makes a grandparent: the rule is on, both parenthoods hold and they meet._ |
+| Holds Unit | Determined by priority: 1 if the holds flag is set; in all other cases, 0. | _1 when the path holds._ |
+| Pair Key | Determined by priority: the grandparent, followed by “|isGrandparentOf|”, followed by the grandchild if the links flag is set; in all other cases, an empty string. | _Her isGrandparentOf fact this path would conclude._ |
+| First Holding Path | The smallest path number across the grandparenthood's grandparenthoods that hold a unit. | _The lowest-numbered path that holds between the same two people._ |
+| Is Concluded | True when the IF of the AND of the holds and the path number is the first holding path and true. | _The grandparenthood as one conclusion: this path holds and is the first that does._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | false | — | 0 | Marvin\|isGrandparentOf\|Stan | — | — |
+| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | false | — | 0 | Marvin\|isGrandparentOf\|Shelly | — | — |
+| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | false | — | 0 | — | — | — |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Grade Level Record** | Every grade level stated for an individual, kept when a later one replaces it: her page keeps one current grade. Which one is in effect is time (which was stated last); a record can also be switched off. | — |
+| Name | Computed as the individual label, followed by “ has grade level ”, followed by the grade level. | _The stated fact in words._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Individual | A defined attribute. | _Whose record this is._ |
+| Individual Label | Taken from the linked individual. | _The individual's name._ |
 | Grade Level | A defined attribute. | _The value stated._ |
-| Stated Seq | A defined attribute. | _When the value was switched on, in the order facts are stated (transaction time). The latest one switched on is in effect._ |
-| Is on | True when an empty string. | _The value is switched on. A value switched off stays in the record._ |
-| Individual Latest Seq | The latest grade level seq of the grade level record's individual. | _Order 2. When the individual's latest value switched on was stated._ |
-| Is Current | True when all of the following hold: the on flag is set and the stated seq is the individual latest seq. | _Order 3. This value is the one in effect: switched on, and the latest switched on._ |
-| Key is Canonical | True when the grade level record ID is the individual, followed by “|grade|”, followed by the stated seq. | _Order 1. The key is individual\|grade\|StatedSeq, the key the individual's current value is looked up by._ |
+| Stated Seq | A defined attribute. | _When it was stated: a later statement has a higher number._ |
+| Is on | True when an empty string. | _The statement is switched on. One switched off still counts as the latest: it replaces the earlier ones without being in effect itself._ |
+| Individual Latest Seq | The latest grade level seq of the grade level record's individual. | _When the individual's latest record of this kind was stated._ |
+| Is Current | True when all of the following hold: the on flag is set and the stated seq is the individual latest seq. | _This is the record in effect: the latest one stated, and switched on._ |
+| Key is Canonical | True when the grade level record ID is the individual, followed by “|hasGradeLevel|”, followed by the stated seq. | _The key is individual\|property\|sequence, which the current-record lookup relies on._ |
 
 <details open>
 <summary>Example data</summary>
@@ -277,17 +340,17 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Role Record** | Every role stated for an individual; the latest one switched on is in effect, like a grade level. | — |
-| Name | Computed as the individual label, followed by “ has role ”, followed by the role. | _Order 2. The fact in words._ |
-| Reasoning | A defined attribute. | _The world this record belongs to._ |
-| Individual | A defined attribute. | _Whose value it is._ |
-| Individual Label | Taken from the linked individual. | _Order 1. Whose value it is, by name._ |
+| **Role Record** | Every role stated for an individual; the latest one stated is in effect, like a grade level. | — |
+| Name | Computed as the individual label, followed by “ has role ”, followed by the role. | _The stated fact in words._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Individual | A defined attribute. | _Whose record this is._ |
+| Individual Label | Taken from the linked individual. | _The individual's name._ |
 | Role | A defined attribute. | _The value stated._ |
-| Stated Seq | A defined attribute. | _When the value was switched on, in the order facts are stated (transaction time). The latest one switched on is in effect._ |
-| Is on | True when an empty string. | _The value is switched on. A value switched off stays in the record._ |
-| Individual Latest Seq | The latest role seq of the role record's individual. | _Order 2. When the individual's latest value switched on was stated._ |
-| Is Current | True when all of the following hold: the on flag is set and the stated seq is the individual latest seq. | _Order 3. This value is the one in effect: switched on, and the latest switched on._ |
-| Key is Canonical | True when the role record ID is the individual, followed by “|role|”, followed by the stated seq. | _Order 1. The key is individual\|role\|StatedSeq, the key the individual's current value is looked up by._ |
+| Stated Seq | A defined attribute. | _When it was stated: a later statement has a higher number._ |
+| Is on | True when an empty string. | _The statement is switched on. One switched off still counts as the latest: it replaces the earlier ones without being in effect itself._ |
+| Individual Latest Seq | The latest role seq of the role record's individual. | _When the individual's latest record of this kind was stated._ |
+| Is Current | True when all of the following hold: the on flag is set and the stated seq is the individual latest seq. | _This is the record in effect: the latest one stated, and switched on._ |
+| Key is Canonical | True when the role record ID is the individual, followed by “|hasRole|”, followed by the stated seq. | _The key is individual\|property\|sequence, which the current-record lookup relies on._ |
 
 <details open>
 <summary>Example data</summary>
@@ -300,13 +363,75 @@ _ƒ marks a computed column._
 
 </details>
 
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Other Fact** | Stated facts of her ontology that this model has no table or column for: a property nobody has modelled yet, a second age, a fact about a class. They are carried word for word, counted as stated, and go back to her ontology unchanged; no rule here reads them. Give a property a column or a table (and a FactPatterns row) and its facts move there. | — |
+| Name | Computed as the subject, followed by a space, followed by the property, followed by a space, followed by the object text. | _The stated fact, in her ontology's own terms._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Subject | A defined attribute. | _The subject's key in her ontology._ |
+| Property | A defined attribute. | _The property's key in her ontology._ |
+| Object Text | A defined attribute. | _The object's key, or the value._ |
+| Stated Seq | A defined attribute. | _When it was stated._ |
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
+| Name | The same as its fact pattern ID. | _The pattern's key._ |
+| Kind | A defined attribute. | _things, portraits, class, attribute, record, link, other, pairs, conclusion, contradiction, switch or total._ |
+| Property | A defined attribute. | _Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)._ |
+| Object Class | A defined attribute. | _For isA: the class._ |
+| Wording | A defined attribute. | _The fact in words, between subject and object._ |
+| Table Name | A defined attribute. | _The table of this model that holds it._ |
+| Subject Field | A defined attribute. | _The field holding the fact's subject. Blank: the row itself is the subject._ |
+| Object Field | A defined attribute. | _The field holding the fact's object or value._ |
+| Flag Field | A defined attribute. | _The yes/no field that says the fact is stated (class, link), switched on (record), concluded (conclusion) or contradicted (contradiction). Blank on a link: a row is a stated fact._ |
+| In Effect Field | A defined attribute. | _For a record: the yes/no field that says this is the one in effect._ |
+| Seq Field | A defined attribute. | _The field holding when it was stated (record, other), or the candidate's number (pairs)._ |
+| Property Field | A defined attribute. | _For other facts: the field holding her property._ |
+| Source Table | A defined attribute. | _For pairs: the table whose rows are paired._ |
+| Rule | A defined attribute. | _For a conclusion or a contradiction: her rule that answers for it (the Property of that rule's switch)._ |
+| Count Field | A defined attribute. | _For a conclusion or a contradiction: the field of Reasoning that counts it._ |
+| Sort Order | A defined attribute. | _Order of the patterns._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Kind | Property | Object Class | Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Rule | Count Field | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | 1 |
+| portraits | portraits | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | 2 |
+| isA:Person | class | isA | Person | is a | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | 3 |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Page Text** | The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook. | — |
+| Name | The same as its page text ID. | _The text's key._ |
+| Text | A defined attribute. | _The words._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Text |
+|---|---|
+| title | South Park, as a model |
+| lede | The same facts as her explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it. |
+| engine-label | Computed by |
+
+_ƒ marks a computed column._
+
+</details>
+
 ## 2 Fact Types
 
 - an **individual** may reference one **portrait**
-- an **individual** may reference one **individual**
 - a **parenthood** references exactly one **individual**
 - a **marriage** references exactly one **individual**
 - a **friendship** references exactly one **individual**
+- an **enrollment** references exactly one **individual**
 - a **grandparenthood** references exactly one **parenthood**
 - a **grade level record** references exactly one **individual**
 - a **role record** references exactly one **individual**
@@ -324,7 +449,7 @@ the single source of truth; the inferred edges are necessary consequences of the
     when no direct edge states it but it follows from a chain of asserted edges.
   - The **hop distance** of a reachable pair is the length of the shortest such chain
     (1 for a directly-asserted edge).
-  - _Transitive closure of isParentOf (an owl:TransitiveProperty reading of it, which her page does not draw): every (ancestor, descendant) pair through one or more parenthoods, materialized as vw_parenthoods_closure._
+  - _Everybody a parenthood leads to, at any depth: vw_parenthoods_closure(from_id, to_id)._
 
 ## 3 Operative Rules
 
@@ -342,21 +467,30 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A parenthood **must** reference exactly one reasoning.
 - A parenthood **must** reference exactly one individual as its parent.
 - A parenthood **must** reference exactly one individual as its child.
+- A parenthood **must** record whether it is a stated as parent of and whether it is a stated as child of.
 - A marriage **must** reference exactly one reasoning.
 - A marriage **must** reference exactly one individual as its partner a.
 - A marriage **must** reference exactly one individual as its partner b.
 - A friendship **must** reference exactly one reasoning.
 - A friendship **must** reference exactly one individual as its friend a.
 - A friendship **must** reference exactly one individual as its friend b.
+- An enrollment **must** reference exactly one reasoning.
+- An enrollment **must** reference exactly one individual as its student.
+- An enrollment **must** reference exactly one individual as its school.
 - A grandparenthood **must** reference exactly one reasoning.
 - A grandparenthood **must** reference exactly one parenthood as its upper link.
 - A grandparenthood **must** reference exactly one parenthood as its lower link.
+- A grandparenthood **must** have a path number.
 - A grade level record **must** reference exactly one reasoning.
 - A grade level record **must** reference exactly one individual.
 - A grade level record **must** have a grade level and a stated seq, and record whether it is on.
 - A role record **must** reference exactly one reasoning.
 - A role record **must** reference exactly one individual.
 - A role record **must** have a role and a stated seq, and record whether it is on.
+- An other fact **must** reference exactly one reasoning.
+- An other fact **must** have a subject; a property; an object text; and a stated seq.
+- A fact pattern **must** have a kind; a table name; and a sort order.
+- A page text **must** have a text.
 
 ## 4 Definitional Rules
 
@@ -372,106 +506,152 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-2 Count of Individuals** | A reasoning's count of individuals is the number of individuals related to the reasoning. |
 | **DR-3 Count of People** | A reasoning's count of people is the number of the reasoning's individuals that are people. |
 | **DR-4 Count of Schools** | A reasoning's count of schools is the number of the reasoning's individuals that are schools. |
-| **DR-5 Count of Stated Parenthoods** | A reasoning's count of stated parenthoods is the number of parenthoods related to the reasoning. |
-| **DR-6 Count of Stated Marriages** | A reasoning's count of stated marriages is the number of marriages related to the reasoning. |
-| **DR-7 Count of Stated Friendships** | A reasoning's count of stated friendships is the number of friendships related to the reasoning. |
-| **DR-8 Count of Stated Individual Facts** | A reasoning's count of stated individual facts is the total stated fact count across the individuals related to the reasoning. |
-| **DR-9 Count of Current Grade Levels** | A reasoning's count of current grade levels is the number of the reasoning's grade level records that are current. |
-| **DR-10 Count of Current Roles** | A reasoning's count of current roles is the number of the reasoning's role records that are current. |
-| **DR-11 Count of Stated Facts** | A reasoning's count of stated facts is computed as the count of stated parenthoods plus the count of stated marriages plus the count of stated friendships plus the count of stated individual facts plus the count of current grade levels plus the count of current roles. |
-| **DR-12 Count of Child of Conclusions** | A reasoning's count of child of conclusions is the number of the reasoning's parenthoods that are child of holds. |
-| **DR-13 Count of Mirrored Marriages** | A reasoning's count of mirrored marriages is the number of the reasoning's marriages that are mirror holds. |
-| **DR-14 Count of Mirrored Friendships** | A reasoning's count of mirrored friendships is the number of the reasoning's friendships that are mirror holds. |
-| **DR-15 Count of Grandparent Conclusions** | A reasoning's count of grandparent conclusions is the number of the reasoning's grandparenthoods that hold. |
-| **DR-16 Count of Person Conclusions** | A reasoning's count of person conclusions is the number of the reasoning's individuals that are person-concluded. |
-| **DR-17 Count of School Conclusions** | A reasoning's count of school conclusions is the number of the reasoning's individuals that are school-concluded. |
-| **DR-18 Count of Conclusions** | A reasoning's count of conclusions is computed as the count of child of conclusions plus the count of mirrored marriages plus the count of mirrored friendships plus the count of grandparent conclusions plus the count of person conclusions plus the count of school conclusions. |
-| **DR-19 Count of Contradictions** | A reasoning's count of contradictions is the number of the reasoning's parenthoods that are contradictions. |
-| **DR-20 Is Consistent** | A reasoning is considered consistent if the count of contradictions is 0. |
-| **DR-21 Summary** | A reasoning's summary is computed as the count of stated facts, followed by “ stated facts, ”, followed by the count of conclusions, followed by “ conclusions, ”, followed by the count of contradictions, followed by “ contradictions”. |
-| **DR-22 Name** | A portrait's name is the same as its display name. |
-| **DR-23 Name** | An individual's name is the same as its label. |
-| **DR-24 Portrait Image** | An individual's portrait image — taken from the linked portrait. |
-| **DR-25 Symmetric is on** | An individual's symmetric is on when the linked reasoning is on. |
-| **DR-26 Domain Range is on** | An individual's domain range is on when the linked reasoning is on. |
-| **DR-27 Attends Label** | An individual's attends label — taken from the linked attends. |
-| **DR-28 Has Age** | An individual is considered to have an age if the age has a value. |
-| **DR-29 Has Attends** | An individual is considered to have an attends if the attends has a value. |
-| **DR-30 Stated Fact Count** | An individual's stated fact count is computed as the count of the following that hold: the asserted person flag is set; the asserted school flag is set; the age flag is set; and the attends flag is set. |
-| **DR-31 Count of Grade Levels on** | An individual's count of grade levels on is the number of the individual's grade level records that are on. |
-| **DR-32 Latest Grade Level Seq** | An individual's latest grade level seq is the largest stated seq across the individual's grade level records that are on. |
-| **DR-33 Has Grade Level** | An individual is considered to have a grade level if the count of grade levels on is greater than 0. |
-| **DR-34 Current Grade Level Record** | The individual's current grade level record is determined by the following priority:<br>1. the individual ID, followed by “|grade|”, followed by the latest grade level seq, if the grade level flag is set;<br>2. in all other cases, an empty string. |
-| **DR-35 Grade Level** | An individual's grade level — taken from the linked current grade level record. |
-| **DR-36 Count of Roles on** | An individual's count of roles on is the number of the individual's role records that are on. |
-| **DR-37 Latest Role Seq** | An individual's latest role seq is the largest stated seq across the individual's role records that are on. |
-| **DR-38 Has Role** | An individual is considered to have a role if the count of roles on is greater than 0. |
-| **DR-39 Current Role Record** | The individual's current role record is determined by the following priority:<br>1. the individual ID, followed by “|role|”, followed by the latest role seq, if the role flag is set;<br>2. in all other cases, an empty string. |
-| **DR-40 Role** | An individual's role — taken from the linked current role record. |
-| **DR-41 Has Person Evidence** | An individual is considered to have a person evidence if at least one of the following holds: the attends flag is set; the grade level flag is set; or the role flag is set. |
-| **DR-42 Is Person by Domain** | An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and the person evidence flag is set. |
-| **DR-43 Is Person** | An individual is considered a person if the IF of the OR of the is asserted person and the is person by domain and true. |
-| **DR-44 Is Person Concluded** | An individual is considered person-concluded if the IF of the AND of the is person by domain and the asserted person flag is not set and true. |
-| **DR-45 Attended by Count** | An individual's attended by count is the number of individuals related to the individual. |
-| **DR-46 Is School by Range** | An individual is considered a school by range if all of the following hold: the domain range is on flag is set and the attended by count is greater than 0. |
-| **DR-47 Is School** | An individual is considered a school if the IF of the OR of the is asserted school and the is school by range and true. |
-| **DR-48 Is School Concluded** | An individual is considered school-concluded if the IF of the AND of the is school by range and the asserted school flag is not set and true. |
-| **DR-49 Child Count** | An individual's child count is the number of parenthoods related to the individual. |
-| **DR-50 Parent Count** | An individual's parent count is the number of parenthoods related to the individual. |
-| **DR-51 Child of Fact Count** | An individual's child of fact count is the number of the individual's parenthoods that are child of holds. |
-| **DR-52 Grandchild Count** | An individual's grandchild count is the number of the individual's grandparenthoods that hold. |
-| **DR-53 Grandparent Count** | An individual's grandparent count is the number of the individual's grandparenthoods that hold. |
-| **DR-54 Descendant Count** | An individual's descendant count is the number of vw parenthoods closure related to the individual. |
-| **DR-55 Ancestor Count** | An individual's ancestor count is the number of vw parenthoods closure related to the individual. |
-| **DR-56 Stated Spouse Count** | An individual's stated spouse count is the number of marriages related to the individual. |
-| **DR-57 Mirrored Spouse Count** | An individual's mirrored spouse count is the number of the individual's marriages that are mirror holds. |
-| **DR-58 Spouse Count** | An individual's spouse count is computed as the stated spouse count plus the mirrored spouse count. |
-| **DR-59 Stated Friend Count** | An individual's stated friend count is the number of friendships related to the individual. |
-| **DR-60 Mirrored Friend Count** | An individual's mirrored friend count is the number of the individual's friendships that are mirror holds. |
-| **DR-61 Friend Count** | An individual's friend count is computed as the stated friend count plus the mirrored friend count. |
-| **DR-62 Name** | A parenthood's name is computed as the parent label, followed by “ is parent of ”, followed by the child label. |
-| **DR-63 Parent Label** | A parenthood's parent label — taken from the linked parent. |
-| **DR-64 Child Label** | A parenthood's child label — taken from the linked child. |
-| **DR-65 Inverse is on** | A parenthood's inverse is on when the linked reasoning is on. |
-| **DR-66 Symmetric is on** | A parenthood's symmetric is on when the linked reasoning is on. |
-| **DR-67 Disjoint is on** | A parenthood's disjoint is on when the linked reasoning is on. |
-| **DR-68 Child of Holds** | A parenthood is flagged child of holds if the IF of the inverse is on and true. |
-| **DR-69 Child of Sentence** | A parenthood's child of sentence is computed as the child label, followed by “ is child of ”, followed by the parent label. |
-| **DR-70 Spouse As Stated Count** | A parenthood's spouse as stated count is the number of marriages related to the parenthood. |
-| **DR-71 Spouse As Mirrored Count** | A parenthood's spouse as mirrored count is the number of marriages related to the parenthood. |
-| **DR-72 Is Contradiction** | A parenthood is considered a contradiction if the IF of the AND of the disjoint is on and the spouse as stated count plus the spouse as mirrored count is greater than 0 and true. |
-| **DR-73 Name** | A marriage's name is computed as the partner a label, followed by “ is spouse of ”, followed by the partner b label. |
-| **DR-74 Partner a Label** | A marriage's partner a label — taken from the linked partner a. |
-| **DR-75 Partner B Label** | A marriage's partner b label — taken from the linked partner b. |
-| **DR-76 Symmetric is on** | A marriage's symmetric is on when the linked reasoning is on. |
-| **DR-77 Mirror Holds** | A marriage is flagged mirror holds if the IF of the symmetric is on and true. |
-| **DR-78 Mirror Sentence** | A marriage's mirror sentence is computed as the partner b label, followed by “ is spouse of ”, followed by the partner a label. |
-| **DR-79 Name** | A friendship's name is computed as the friend a label, followed by “ is friend of ”, followed by the friend b label. |
-| **DR-80 Friend a Label** | A friendship's friend a label — taken from the linked friend a. |
-| **DR-81 Friend B Label** | A friendship's friend b label — taken from the linked friend b. |
-| **DR-82 Symmetric is on** | A friendship's symmetric is on when the linked reasoning is on. |
-| **DR-83 Mirror Holds** | A friendship is flagged mirror holds if the IF of the symmetric is on and true. |
-| **DR-84 Mirror Sentence** | A friendship's mirror sentence is computed as the friend b label, followed by “ is friend of ”, followed by the friend a label. |
-| **DR-85 Name** | The grandparenthood's name is determined by the following priority:<br>1. the grandparent label, followed by “ is grandparent of ”, followed by the grandchild label, if the links flag is set;<br>2. in all other cases, “(”, followed by the upper link, followed by “ does not lead to ”, followed by the lower link, followed by “)”. |
-| **DR-86 Grandparent** | A grandparenthood's grandparent — taken from the linked upper link. |
-| **DR-87 Upper Child** | A grandparenthood's upper child — taken from the linked upper link. |
-| **DR-88 Lower Parent** | A grandparenthood's lower parent — taken from the linked lower link. |
-| **DR-89 Grandchild** | A grandparenthood's grandchild — taken from the linked lower link. |
-| **DR-90 Grandparent Label** | A grandparenthood's grandparent label — taken from the linked upper link. |
-| **DR-91 Grandchild Label** | A grandparenthood's grandchild label — taken from the linked lower link. |
-| **DR-92 Links** | A grandparenthood is considered to link if the upper child is the lower parent. |
-| **DR-93 Chain is on** | A grandparenthood's chain is on when the linked reasoning is on. |
-| **DR-94 Holds** | A grandparenthood is considered to hold if the IF of the AND of the links and the chain is on and true. |
-| **DR-95 Name** | A grade level record's name is computed as the individual label, followed by “ has grade level ”, followed by the grade level. |
-| **DR-96 Individual Label** | A grade level record's individual label — taken from the linked individual. |
-| **DR-97 Individual Latest Seq** | A grade level record's individual latest seq is the latest grade level seq of the grade level record's individual. |
-| **DR-98 Is Current** | A grade level record is considered current if all of the following hold: the on flag is set and the stated seq is the individual latest seq. |
-| **DR-99 Key is Canonical** | A grade level record is flagged key is canonical if the grade level record ID is the individual, followed by “|grade|”, followed by the stated seq. |
-| **DR-100 Name** | A role record's name is computed as the individual label, followed by “ has role ”, followed by the role. |
-| **DR-101 Individual Label** | A role record's individual label — taken from the linked individual. |
-| **DR-102 Individual Latest Seq** | A role record's individual latest seq is the latest role seq of the role record's individual. |
-| **DR-103 Is Current** | A role record is considered current if all of the following hold: the on flag is set and the stated seq is the individual latest seq. |
-| **DR-104 Key is Canonical** | A role record is flagged key is canonical if the role record ID is the individual, followed by “|role|”, followed by the stated seq. |
+| **DR-5 Count of Stated Parent of** | A reasoning's count of stated parent of is the number of the reasoning's parenthoods that are stated as parent ofs. |
+| **DR-6 Count of Stated Child of** | A reasoning's count of stated child of is the number of the reasoning's parenthoods that are stated as child ofs. |
+| **DR-7 Count of Stated Marriages** | A reasoning's count of stated marriages is the number of marriages related to the reasoning. |
+| **DR-8 Count of Stated Friendships** | A reasoning's count of stated friendships is the number of friendships related to the reasoning. |
+| **DR-9 Count of Stated Enrollments** | A reasoning's count of stated enrollments is the number of enrollments related to the reasoning. |
+| **DR-10 Count of Stated Individual Facts** | A reasoning's count of stated individual facts is the total stated fact count across the individuals related to the reasoning. |
+| **DR-11 Count of Current Grade Levels** | A reasoning's count of current grade levels is the number of the reasoning's grade level records that are current. |
+| **DR-12 Count of Current Roles** | A reasoning's count of current roles is the number of the reasoning's role records that are current. |
+| **DR-13 Count of Other Facts** | A reasoning's count of other facts is the number of other facts related to the reasoning. |
+| **DR-14 Count of Stated Facts** | A reasoning's count of stated facts is computed as the count of stated parent of plus the count of stated child of plus the count of stated marriages plus the count of stated friendships plus the count of stated enrollments plus the count of stated individual facts plus the count of current grade levels plus the count of current roles plus the count of other facts. |
+| **DR-15 Count of Child of Conclusions** | A reasoning's count of child of conclusions is the number of the reasoning's parenthoods that are child of is concluded. |
+| **DR-16 Count of Parent of Conclusions** | A reasoning's count of parent of conclusions is the number of the reasoning's parenthoods that are parent of is concluded. |
+| **DR-17 Count of Mirrored Marriages** | A reasoning's count of mirrored marriages is the number of the reasoning's marriages that are mirror is concluded. |
+| **DR-18 Count of Mirrored Friendships** | A reasoning's count of mirrored friendships is the number of the reasoning's friendships that are mirror is concluded. |
+| **DR-19 Count of Grandparent Conclusions** | A reasoning's count of grandparent conclusions is the number of the reasoning's grandparenthoods that are concluded. |
+| **DR-20 Count of Person Conclusions** | A reasoning's count of person conclusions is the number of the reasoning's individuals that are person-concluded. |
+| **DR-21 Count of School Conclusions** | A reasoning's count of school conclusions is the number of the reasoning's individuals that are school-concluded. |
+| **DR-22 Count of Conclusions** | A reasoning's count of conclusions is computed as the count of child of conclusions plus the count of parent of conclusions plus the count of mirrored marriages plus the count of mirrored friendships plus the count of grandparent conclusions plus the count of person conclusions plus the count of school conclusions. |
+| **DR-23 Count of Contradictions** | A reasoning's count of contradictions is the number of the reasoning's parenthoods that are contradictions. |
+| **DR-24 Is Consistent** | A reasoning is considered consistent if the count of contradictions is 0. |
+| **DR-25 Summary** | A reasoning's summary is computed as the count of stated facts, followed by “ stated facts, ”, followed by the count of conclusions, followed by “ conclusions, ”, followed by the count of contradictions, followed by “ contradictions”. |
+| **DR-26 Name** | A portrait's name is the same as its display name. |
+| **DR-27 Name** | An individual's name is the same as its label. |
+| **DR-28 Portrait Image** | An individual's portrait image — taken from the linked portrait. |
+| **DR-29 Portrait Name** | An individual's portrait name is the display name of the individual's portrait. |
+| **DR-30 Portrait Page** | An individual's portrait page — taken from the linked portrait. |
+| **DR-31 Portrait Crop** | An individual's portrait crop — taken from the linked portrait. |
+| **DR-32 Portrait Width** | An individual's portrait width — taken from the linked portrait. |
+| **DR-33 Portrait Height** | An individual's portrait height — taken from the linked portrait. |
+| **DR-34 Symmetric is on** | An individual's symmetric is on when the linked reasoning is on. |
+| **DR-35 Domain Range is on** | An individual's domain range is on when the linked reasoning is on. |
+| **DR-36 Has Age** | An individual is considered to have an age if the age has a value. |
+| **DR-37 Stated Fact Count** | An individual's stated fact count is computed as the count of the following that hold: the asserted person flag is set; the asserted school flag is set; and the age flag is set. |
+| **DR-38 Count of Grade Level Records** | An individual's count of grade level records is the number of grade level records related to the individual. |
+| **DR-39 Latest Grade Level Seq** | An individual's latest grade level seq is the largest stated seq across the grade level records related to the individual. |
+| **DR-40 Latest Grade Level Record** | The individual's latest grade level record is determined by the following priority:<br>1. the individual ID, followed by “|hasGradeLevel|”, followed by the latest grade level seq, if the count of grade level records is greater than 0;<br>2. in all other cases, an empty string. |
+| **DR-41 Has Grade Level** | An individual's has grade level is true when the individual's latest grade level record is on. |
+| **DR-42 Current Grade Level Record** | The individual's current grade level record is determined by the following priority:<br>1. the latest grade level record, if the grade level flag is set;<br>2. in all other cases, an empty string. |
+| **DR-43 Grade Level** | An individual's grade level — taken from the linked current grade level record. |
+| **DR-44 Count of Role Records** | An individual's count of role records is the number of role records related to the individual. |
+| **DR-45 Latest Role Seq** | An individual's latest role seq is the largest stated seq across the role records related to the individual. |
+| **DR-46 Latest Role Record** | The individual's latest role record is determined by the following priority:<br>1. the individual ID, followed by “|hasRole|”, followed by the latest role seq, if the count of role records is greater than 0;<br>2. in all other cases, an empty string. |
+| **DR-47 Has Role** | An individual's has role is true when the individual's latest role record is on. |
+| **DR-48 Current Role Record** | The individual's current role record is determined by the following priority:<br>1. the latest role record, if the role flag is set;<br>2. in all other cases, an empty string. |
+| **DR-49 Role** | An individual's role — taken from the linked current role record. |
+| **DR-50 School Count** | An individual's school count is the number of enrollments related to the individual. |
+| **DR-51 Student Count** | An individual's student count is the number of enrollments related to the individual. |
+| **DR-52 Has Person Evidence** | An individual is considered to have a person evidence if at least one of the following holds: the school count is greater than 0; the grade level flag is set; or the role flag is set. |
+| **DR-53 Is Person by Domain** | An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and the person evidence flag is set. |
+| **DR-54 Is Person** | An individual is considered a person if the IF of the OR of the is asserted person and the is person by domain and true. |
+| **DR-55 Is Person Concluded** | An individual is considered person-concluded if the IF of the AND of the is person by domain and the asserted person flag is not set and true. |
+| **DR-56 Is School by Range** | An individual is considered a school by range if all of the following hold: the domain range is on flag is set and the student count is greater than 0. |
+| **DR-57 Is School** | An individual is considered a school if the IF of the OR of the is asserted school and the is school by range and true. |
+| **DR-58 Is School Concluded** | An individual is considered school-concluded if the IF of the AND of the is school by range and the asserted school flag is not set and true. |
+| **DR-59 Classes** | The individual's classes is determined by the following priority:<br>1. “Person, School”, if all of the following hold: the person flag is set and the school flag is set;<br>2. “Person”, if the person flag is set;<br>3. “School”, if the school flag is set;<br>4. in all other cases, an empty string. |
+| **DR-60 Child Count** | An individual's child count is the number of parenthoods related to the individual. |
+| **DR-61 Parent Count** | An individual's parent count is the number of parenthoods related to the individual. |
+| **DR-62 Is Parent of Fact Count** | An individual's is parent of fact count is the number of the individual's parenthoods that are parent of holds. |
+| **DR-63 Is Child of Fact Count** | An individual's is child of fact count is the number of the individual's parenthoods that are child of holds. |
+| **DR-64 Grandchild Count** | An individual's grandchild count is the number of the individual's grandparenthoods that are concluded. |
+| **DR-65 Grandparent Count** | An individual's grandparent count is the number of the individual's grandparenthoods that are concluded. |
+| **DR-66 Descendant Count** | An individual's descendant count is the number of vw parenthoods closure related to the individual. |
+| **DR-67 Ancestor Count** | An individual's ancestor count is the number of vw parenthoods closure related to the individual. |
+| **DR-68 Stated Spouse Count** | An individual's stated spouse count is the number of marriages related to the individual. |
+| **DR-69 Mirrored Spouse Count** | An individual's mirrored spouse count is the number of the individual's marriages that are mirror is concluded. |
+| **DR-70 Is Spouse of Fact Count** | An individual is considered a spouse of fact count if the stated spouse count plus the mirrored spouse count. |
+| **DR-71 Spouse Stated Only by Other Count** | An individual's spouse stated only by other count is the number of the individual's marriages that are only-statement. |
+| **DR-72 Spouse Count** | An individual's spouse count is computed as the stated spouse count plus the spouse stated only by other count. |
+| **DR-73 Stated Friend Count** | An individual's stated friend count is the number of friendships related to the individual. |
+| **DR-74 Mirrored Friend Count** | An individual's mirrored friend count is the number of the individual's friendships that are mirror is concluded. |
+| **DR-75 Is Friend of Fact Count** | An individual is considered a friend of fact count if the stated friend count plus the mirrored friend count. |
+| **DR-76 Friend Stated Only by Other Count** | An individual's friend stated only by other count is the number of the individual's friendships that are only-statement. |
+| **DR-77 Friend Count** | An individual's friend count is computed as the stated friend count plus the friend stated only by other count. |
+| **DR-78 Name** | A parenthood's name is computed as the parent label, followed by “ is parent of ”, followed by the child label. |
+| **DR-79 Parent Label** | A parenthood's parent label — taken from the linked parent. |
+| **DR-80 Child Label** | A parenthood's child label — taken from the linked child. |
+| **DR-81 Inverse is on** | A parenthood's inverse is on when the linked reasoning is on. |
+| **DR-82 Symmetric is on** | A parenthood's symmetric is on when the linked reasoning is on. |
+| **DR-83 Disjoint is on** | A parenthood's disjoint is on when the linked reasoning is on. |
+| **DR-84 Parent of Holds** | A parenthood is flagged parent of holds if the IF of the OR of the is stated as parent of and the AND of the inverse is on and the is stated as child of and true. |
+| **DR-85 Child of Holds** | A parenthood is flagged child of holds if the IF of the OR of the is stated as child of and the AND of the inverse is on and the is stated as parent of and true. |
+| **DR-86 Parent of is Concluded** | A parenthood is flagged parent of is concluded if the IF of the AND of the parent of holds and the stated as parent of flag is not set and true. |
+| **DR-87 Child of is Concluded** | A parenthood is flagged child of is concluded if the IF of the AND of the child of holds and the stated as child of flag is not set and true. |
+| **DR-88 Child of Sentence** | A parenthood's child of sentence is computed as the child label, followed by “ is child of ”, followed by the parent label. |
+| **DR-89 Parent Child Key** | A parenthood's parent child key is computed as the parent, followed by “|”, followed by the child. |
+| **DR-90 Child Parent Key** | A parenthood's child parent key is computed as the child, followed by “|”, followed by the parent. |
+| **DR-91 Spouse As Stated Count** | A parenthood's spouse as stated count is the number of marriages related to the parenthood. |
+| **DR-92 Spouse As Mirrored Count** | A parenthood's spouse as mirrored count is the number of marriages related to the parenthood. |
+| **DR-93 Parent is Spouse of Child** | A parenthood is flagged parent is spouse of child if at least one of the following holds: the spouse as stated count is greater than 0 or all of the following hold: the symmetric is on flag is set and the spouse as mirrored count is greater than 0. |
+| **DR-94 Is Contradiction** | A parenthood is considered a contradiction if the IF of the AND of the disjoint is on; the parent of holds; and the parent is spouse of child and true. |
+| **DR-95 Name** | A marriage's name is computed as the partner a label, followed by “ is spouse of ”, followed by the partner b label. |
+| **DR-96 Partner a Label** | A marriage's partner a label — taken from the linked partner a. |
+| **DR-97 Partner B Label** | A marriage's partner b label — taken from the linked partner b. |
+| **DR-98 Symmetric is on** | A marriage's symmetric is on when the linked reasoning is on. |
+| **DR-99 Pair Key** | A marriage's pair key is computed as the partner a, followed by “|”, followed by the partner b. |
+| **DR-100 Reverse Key** | A marriage's reverse key is computed as the partner b, followed by “|”, followed by the partner a. |
+| **DR-101 Reverse Stated Count** | A marriage's reverse stated count is the number of marriages related to the marriage. |
+| **DR-102 Reverse is Stated** | A marriage is flagged reverse is stated if the reverse stated count is greater than 0. |
+| **DR-103 Is Only Statement** | A marriage is considered only-statement if the reverse is stated flag is not set. |
+| **DR-104 Mirror Holds** | A marriage is flagged mirror holds if the IF of the OR of the symmetric is on and the reverse is stated and true. |
+| **DR-105 Mirror is Concluded** | A marriage is flagged mirror is concluded if the IF of the AND of the symmetric is on and the reverse is stated flag is not set and true. |
+| **DR-106 Mirror Sentence** | A marriage's mirror sentence is computed as the partner b label, followed by “ is spouse of ”, followed by the partner a label. |
+| **DR-107 Name** | A friendship's name is computed as the friend a label, followed by “ is friend of ”, followed by the friend b label. |
+| **DR-108 Friend a Label** | A friendship's friend a label — taken from the linked friend a. |
+| **DR-109 Friend B Label** | A friendship's friend b label — taken from the linked friend b. |
+| **DR-110 Symmetric is on** | A friendship's symmetric is on when the linked reasoning is on. |
+| **DR-111 Pair Key** | A friendship's pair key is computed as the friend a, followed by “|”, followed by the friend b. |
+| **DR-112 Reverse Key** | A friendship's reverse key is computed as the friend b, followed by “|”, followed by the friend a. |
+| **DR-113 Reverse Stated Count** | A friendship's reverse stated count is the number of friendships related to the friendship. |
+| **DR-114 Reverse is Stated** | A friendship is flagged reverse is stated if the reverse stated count is greater than 0. |
+| **DR-115 Is Only Statement** | A friendship is considered only-statement if the reverse is stated flag is not set. |
+| **DR-116 Mirror Holds** | A friendship is flagged mirror holds if the IF of the OR of the symmetric is on and the reverse is stated and true. |
+| **DR-117 Mirror is Concluded** | A friendship is flagged mirror is concluded if the IF of the AND of the symmetric is on and the reverse is stated flag is not set and true. |
+| **DR-118 Mirror Sentence** | A friendship's mirror sentence is computed as the friend b label, followed by “ is friend of ”, followed by the friend a label. |
+| **DR-119 Name** | An enrollment's name is computed as the student label, followed by “ attends ”, followed by the school label. |
+| **DR-120 Student Label** | An enrollment's student label — taken from the linked student. |
+| **DR-121 School Label** | An enrollment's school label — taken from the linked school. |
+| **DR-122 Name** | The grandparenthood's name is determined by the following priority:<br>1. the grandparent label, followed by “ is grandparent of ”, followed by the grandchild label, if the links flag is set;<br>2. in all other cases, “(”, followed by the upper link, followed by “ does not lead to ”, followed by the lower link, followed by “)”. |
+| **DR-123 Grandparent** | A grandparenthood's grandparent — taken from the linked upper link. |
+| **DR-124 Upper Child** | A grandparenthood's upper child — taken from the linked upper link. |
+| **DR-125 Lower Parent** | A grandparenthood's lower parent — taken from the linked lower link. |
+| **DR-126 Grandchild** | A grandparenthood's grandchild — taken from the linked lower link. |
+| **DR-127 Grandparent Label** | A grandparenthood's grandparent label — taken from the linked upper link. |
+| **DR-128 Grandchild Label** | A grandparenthood's grandchild label — taken from the linked lower link. |
+| **DR-129 Upper Holds** | A grandparenthood's upper holds is true when the grandparenthood's upper link is parent of holds. |
+| **DR-130 Lower Holds** | A grandparenthood's lower holds is true when the grandparenthood's lower link is parent of holds. |
+| **DR-131 Links** | A grandparenthood is considered to link if all of the following hold: the upper child is the lower parent and the grandparent is not the grandchild. |
+| **DR-132 Chain is on** | A grandparenthood's chain is on when the linked reasoning is on. |
+| **DR-133 Holds** | A grandparenthood is considered to hold if the IF of the AND of the links; the chain is on; the upper holds; and the lower holds and true. |
+| **DR-134 Holds Unit** | The grandparenthood's holds unit is determined by the following priority:<br>1. 1, if the holds flag is set;<br>2. in all other cases, 0. |
+| **DR-135 Pair Key** | The grandparenthood's pair key is determined by the following priority:<br>1. the grandparent, followed by “|isGrandparentOf|”, followed by the grandchild, if the links flag is set;<br>2. in all other cases, an empty string. |
+| **DR-136 First Holding Path** | A grandparenthood's first holding path is the smallest path number across the grandparenthood's grandparenthoods that hold a unit. |
+| **DR-137 Is Concluded** | A grandparenthood is considered concluded if the IF of the AND of the holds and the path number is the first holding path and true. |
+| **DR-138 Name** | A grade level record's name is computed as the individual label, followed by “ has grade level ”, followed by the grade level. |
+| **DR-139 Individual Label** | A grade level record's individual label — taken from the linked individual. |
+| **DR-140 Individual Latest Seq** | A grade level record's individual latest seq is the latest grade level seq of the grade level record's individual. |
+| **DR-141 Is Current** | A grade level record is considered current if all of the following hold: the on flag is set and the stated seq is the individual latest seq. |
+| **DR-142 Key is Canonical** | A grade level record is flagged key is canonical if the grade level record ID is the individual, followed by “|hasGradeLevel|”, followed by the stated seq. |
+| **DR-143 Name** | A role record's name is computed as the individual label, followed by “ has role ”, followed by the role. |
+| **DR-144 Individual Label** | A role record's individual label — taken from the linked individual. |
+| **DR-145 Individual Latest Seq** | A role record's individual latest seq is the latest role seq of the role record's individual. |
+| **DR-146 Is Current** | A role record is considered current if all of the following hold: the on flag is set and the stated seq is the individual latest seq. |
+| **DR-147 Key is Canonical** | A role record is flagged key is canonical if the role record ID is the individual, followed by “|hasRole|”, followed by the stated seq. |
+| **DR-148 Name** | An other fact's name is computed as the subject, followed by a space, followed by the property, followed by a space, followed by the object text. |
+| **DR-149 Name** | A fact pattern's name is the same as its fact pattern ID. |
+| **DR-150 Name** | A page text's name is the same as its page text ID. |
 
 ## 5 Traceability to Schema
 
@@ -484,86 +664,123 @@ the same logic the rulebook stores, written for a business reader._
 | **Reasoning.CountOfIndividuals** | rollup | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfPeople** | rollup | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfSchools** | rollup | `Count(Individuals via Reasoning)` |
-| **Reasoning.CountOfStatedParenthoods** | rollup | `Count(Parenthoods via Reasoning)` |
+| **Reasoning.CountOfStatedParentOf** | rollup | `Count(Parenthoods via Reasoning)` |
+| **Reasoning.CountOfStatedChildOf** | rollup | `Count(Parenthoods via Reasoning)` |
 | **Reasoning.CountOfStatedMarriages** | rollup | `Count(Marriages via Reasoning)` |
 | **Reasoning.CountOfStatedFriendships** | rollup | `Count(Friendships via Reasoning)` |
+| **Reasoning.CountOfStatedEnrollments** | rollup | `Count(Enrollments via Reasoning)` |
 | **Reasoning.CountOfStatedIndividualFacts** | rollup | `Sum(Individuals.StatedFactCount via Reasoning)` |
 | **Reasoning.CountOfCurrentGradeLevels** | rollup | `Count(GradeLevelRecords via Reasoning)` |
 | **Reasoning.CountOfCurrentRoles** | rollup | `Count(RoleRecords via Reasoning)` |
-| **Reasoning.CountOfStatedFacts** | formula | `CountOfStatedParenthoods + CountOfStatedMarriages + CountOfStatedFriendships + CountOfStatedIndividualFacts + CountOfCurrentGradeLevels + CountOfCurrentRoles` |
+| **Reasoning.CountOfOtherFacts** | rollup | `Count(OtherFacts via Reasoning)` |
+| **Reasoning.CountOfStatedFacts** | formula | `CountOfStatedParentOf + CountOfStatedChildOf + CountOfStatedMarriages + CountOfStatedFriendships + CountOfStatedEnrollments + CountOfStatedIndividualFacts + CountOfCurrentGradeLevels + CountOfCurrentRoles + CountOfOtherFacts` |
 | **Reasoning.CountOfChildOfConclusions** | rollup | `Count(Parenthoods via Reasoning)` |
+| **Reasoning.CountOfParentOfConclusions** | rollup | `Count(Parenthoods via Reasoning)` |
 | **Reasoning.CountOfMirroredMarriages** | rollup | `Count(Marriages via Reasoning)` |
 | **Reasoning.CountOfMirroredFriendships** | rollup | `Count(Friendships via Reasoning)` |
 | **Reasoning.CountOfGrandparentConclusions** | rollup | `Count(Grandparenthoods via Reasoning)` |
 | **Reasoning.CountOfPersonConclusions** | rollup | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfSchoolConclusions** | rollup | `Count(Individuals via Reasoning)` |
-| **Reasoning.CountOfConclusions** | formula | `CountOfChildOfConclusions + CountOfMirroredMarriages + CountOfMirroredFriendships + CountOfGrandparentConclusions + CountOfPersonConclusions + CountOfSchoolConclusions` |
+| **Reasoning.CountOfConclusions** | formula | `CountOfChildOfConclusions + CountOfParentOfConclusions + CountOfMirroredMarriages + CountOfMirroredFriendships + CountOfGrandparentConclusions + CountOfPersonConclusions + CountOfSchoolConclusions` |
 | **Reasoning.CountOfContradictions** | rollup | `Count(Parenthoods via Reasoning)` |
 | **Reasoning.IsConsistent** | formula | `CountOfContradictions = 0` |
 | **Reasoning.Summary** | formula | `Concat(CountOfStatedFacts, " stated facts, ", CountOfConclusions, " conclusions, ", CountOfContradictions, " contradictions")` |
 | **Portraits.Name** | formula | `DisplayName` |
 | **Individuals.Name** | formula | `Label` |
 | **Individuals.PortraitImage** | lookup | `Lookup(Portraits.Image via Portrait)` |
+| **Individuals.PortraitName** | lookup | `Lookup(Portraits.DisplayName via Portrait)` |
+| **Individuals.PortraitPage** | lookup | `Lookup(Portraits.Page via Portrait)` |
+| **Individuals.PortraitCrop** | lookup | `Lookup(Portraits.Crop via Portrait)` |
+| **Individuals.PortraitWidth** | lookup | `Lookup(Portraits.Width via Portrait)` |
+| **Individuals.PortraitHeight** | lookup | `Lookup(Portraits.Height via Portrait)` |
 | **Individuals.SymmetricIsOn** | lookup | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
 | **Individuals.DomainRangeIsOn** | lookup | `Lookup(Reasoning.DomainRangeIsOn via Reasoning)` |
-| **Individuals.AttendsLabel** | lookup | `Lookup(Individuals.Label via Attends)` |
 | **Individuals.HasAge** | formula | `Age <> ""` |
-| **Individuals.HasAttends** | formula | `Attends <> ""` |
-| **Individuals.StatedFactCount** | formula | `If(IsAssertedPerson, 1, 0) + If(IsAssertedSchool, 1, 0) + If(HasAge, 1, 0) + If(HasAttends, 1, 0)` |
-| **Individuals.CountOfGradeLevelsOn** | rollup | `Count(GradeLevelRecords via Individual)` |
+| **Individuals.StatedFactCount** | formula | `If(IsAssertedPerson, 1, 0) + If(IsAssertedSchool, 1, 0) + If(HasAge, 1, 0)` |
+| **Individuals.CountOfGradeLevelRecords** | rollup | `Count(GradeLevelRecords via Individual)` |
 | **Individuals.LatestGradeLevelSeq** | rollup | `Max(GradeLevelRecords.StatedSeq via Individual)` |
-| **Individuals.HasGradeLevel** | formula | `CountOfGradeLevelsOn > 0` |
-| **Individuals.CurrentGradeLevelRecord** | formula | `If(HasGradeLevel, Concat(IndividualId, "\|grade\|", LatestGradeLevelSeq), "")` |
+| **Individuals.LatestGradeLevelRecord** | formula | `If(CountOfGradeLevelRecords > 0, Concat(IndividualId, "\|hasGradeLevel\|", LatestGradeLevelSeq), "")` |
+| **Individuals.HasGradeLevel** | lookup | `Lookup(GradeLevelRecords.IsOn via LatestGradeLevelRecord)` |
+| **Individuals.CurrentGradeLevelRecord** | formula | `If(HasGradeLevel, LatestGradeLevelRecord, "")` |
 | **Individuals.GradeLevel** | lookup | `Lookup(GradeLevelRecords.GradeLevel via CurrentGradeLevelRecord)` |
-| **Individuals.CountOfRolesOn** | rollup | `Count(RoleRecords via Individual)` |
+| **Individuals.CountOfRoleRecords** | rollup | `Count(RoleRecords via Individual)` |
 | **Individuals.LatestRoleSeq** | rollup | `Max(RoleRecords.StatedSeq via Individual)` |
-| **Individuals.HasRole** | formula | `CountOfRolesOn > 0` |
-| **Individuals.CurrentRoleRecord** | formula | `If(HasRole, Concat(IndividualId, "\|role\|", LatestRoleSeq), "")` |
+| **Individuals.LatestRoleRecord** | formula | `If(CountOfRoleRecords > 0, Concat(IndividualId, "\|hasRole\|", LatestRoleSeq), "")` |
+| **Individuals.HasRole** | lookup | `Lookup(RoleRecords.IsOn via LatestRoleRecord)` |
+| **Individuals.CurrentRoleRecord** | formula | `If(HasRole, LatestRoleRecord, "")` |
 | **Individuals.Role** | lookup | `Lookup(RoleRecords.Role via CurrentRoleRecord)` |
-| **Individuals.HasPersonEvidence** | formula | `Or(HasAttends, HasGradeLevel, HasRole)` |
+| **Individuals.SchoolCount** | rollup | `Count(Enrollments via Student)` |
+| **Individuals.StudentCount** | rollup | `Count(Enrollments via School)` |
+| **Individuals.HasPersonEvidence** | formula | `Or(SchoolCount > 0, HasGradeLevel, HasRole)` |
 | **Individuals.IsPersonByDomain** | formula | `And(DomainRangeIsOn, HasPersonEvidence)` |
 | **Individuals.IsPerson** | formula | `If(Or(IsAssertedPerson, IsPersonByDomain), True())` |
 | **Individuals.IsPersonConcluded** | formula | `If(And(IsPersonByDomain, Not(IsAssertedPerson)), True())` |
-| **Individuals.AttendedByCount** | rollup | `Count(Individuals via Attends)` |
-| **Individuals.IsSchoolByRange** | formula | `And(DomainRangeIsOn, AttendedByCount > 0)` |
+| **Individuals.IsSchoolByRange** | formula | `And(DomainRangeIsOn, StudentCount > 0)` |
 | **Individuals.IsSchool** | formula | `If(Or(IsAssertedSchool, IsSchoolByRange), True())` |
 | **Individuals.IsSchoolConcluded** | formula | `If(And(IsSchoolByRange, Not(IsAssertedSchool)), True())` |
+| **Individuals.Classes** | formula | `If(And(IsPerson, IsSchool), "Person, School", If(IsPerson, "Person", If(IsSchool, "School", "")))` |
 | **Individuals.ChildCount** | rollup | `Count(Parenthoods via Parent)` |
 | **Individuals.ParentCount** | rollup | `Count(Parenthoods via Child)` |
-| **Individuals.ChildOfFactCount** | rollup | `Count(Parenthoods via Child)` |
+| **Individuals.IsParentOfFactCount** | rollup | `Count(Parenthoods via Parent)` |
+| **Individuals.IsChildOfFactCount** | rollup | `Count(Parenthoods via Child)` |
 | **Individuals.GrandchildCount** | rollup | `Count(Grandparenthoods via Grandparent)` |
 | **Individuals.GrandparentCount** | rollup | `Count(Grandparenthoods via Grandchild)` |
 | **Individuals.DescendantCount** | rollup | `Count(vw_parenthoods_closure via FromId)` |
 | **Individuals.AncestorCount** | rollup | `Count(vw_parenthoods_closure via ToId)` |
 | **Individuals.StatedSpouseCount** | rollup | `Count(Marriages via PartnerA)` |
 | **Individuals.MirroredSpouseCount** | rollup | `Count(Marriages via PartnerB)` |
-| **Individuals.SpouseCount** | formula | `StatedSpouseCount + MirroredSpouseCount` |
+| **Individuals.IsSpouseOfFactCount** | formula | `StatedSpouseCount + MirroredSpouseCount` |
+| **Individuals.SpouseStatedOnlyByOtherCount** | rollup | `Count(Marriages via PartnerB)` |
+| **Individuals.SpouseCount** | formula | `StatedSpouseCount + SpouseStatedOnlyByOtherCount` |
 | **Individuals.StatedFriendCount** | rollup | `Count(Friendships via FriendA)` |
 | **Individuals.MirroredFriendCount** | rollup | `Count(Friendships via FriendB)` |
-| **Individuals.FriendCount** | formula | `StatedFriendCount + MirroredFriendCount` |
+| **Individuals.IsFriendOfFactCount** | formula | `StatedFriendCount + MirroredFriendCount` |
+| **Individuals.FriendStatedOnlyByOtherCount** | rollup | `Count(Friendships via FriendB)` |
+| **Individuals.FriendCount** | formula | `StatedFriendCount + FriendStatedOnlyByOtherCount` |
 | **Parenthoods.Name** | formula | `Concat(ParentLabel, " is parent of ", ChildLabel)` |
 | **Parenthoods.ParentLabel** | lookup | `Lookup(Individuals.Label via Parent)` |
 | **Parenthoods.ChildLabel** | lookup | `Lookup(Individuals.Label via Child)` |
 | **Parenthoods.InverseIsOn** | lookup | `Lookup(Reasoning.InverseIsOn via Reasoning)` |
 | **Parenthoods.SymmetricIsOn** | lookup | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
 | **Parenthoods.DisjointIsOn** | lookup | `Lookup(Reasoning.DisjointIsOn via Reasoning)` |
-| **Parenthoods.ChildOfHolds** | formula | `If(InverseIsOn, True())` |
+| **Parenthoods.ParentOfHolds** | formula | `If(Or(IsStatedAsParentOf, And(InverseIsOn, IsStatedAsChildOf)), True())` |
+| **Parenthoods.ChildOfHolds** | formula | `If(Or(IsStatedAsChildOf, And(InverseIsOn, IsStatedAsParentOf)), True())` |
+| **Parenthoods.ParentOfIsConcluded** | formula | `If(And(ParentOfHolds, Not(IsStatedAsParentOf)), True())` |
+| **Parenthoods.ChildOfIsConcluded** | formula | `If(And(ChildOfHolds, Not(IsStatedAsChildOf)), True())` |
 | **Parenthoods.ChildOfSentence** | formula | `Concat(ChildLabel, " is child of ", ParentLabel)` |
-| **Parenthoods.SpouseAsStatedCount** | rollup | `Count(Marriages via PartnerA)` |
-| **Parenthoods.SpouseAsMirroredCount** | rollup | `Count(Marriages via PartnerA)` |
-| **Parenthoods.IsContradiction** | formula | `If(And(DisjointIsOn, SpouseAsStatedCount + SpouseAsMirroredCount > 0), True())` |
+| **Parenthoods.ParentChildKey** | formula | `Concat(Parent, "\|", Child)` |
+| **Parenthoods.ChildParentKey** | formula | `Concat(Child, "\|", Parent)` |
+| **Parenthoods.SpouseAsStatedCount** | rollup | `Count(Marriages via PairKey)` |
+| **Parenthoods.SpouseAsMirroredCount** | rollup | `Count(Marriages via PairKey)` |
+| **Parenthoods.ParentIsSpouseOfChild** | formula | `Or(SpouseAsStatedCount > 0, And(SymmetricIsOn, SpouseAsMirroredCount > 0))` |
+| **Parenthoods.IsContradiction** | formula | `If(And(DisjointIsOn, ParentOfHolds, ParentIsSpouseOfChild), True())` |
 | **Marriages.Name** | formula | `Concat(PartnerALabel, " is spouse of ", PartnerBLabel)` |
 | **Marriages.PartnerALabel** | lookup | `Lookup(Individuals.Label via PartnerA)` |
 | **Marriages.PartnerBLabel** | lookup | `Lookup(Individuals.Label via PartnerB)` |
 | **Marriages.SymmetricIsOn** | lookup | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
-| **Marriages.MirrorHolds** | formula | `If(SymmetricIsOn, True())` |
+| **Marriages.PairKey** | formula | `Concat(PartnerA, "\|", PartnerB)` |
+| **Marriages.ReverseKey** | formula | `Concat(PartnerB, "\|", PartnerA)` |
+| **Marriages.ReverseStatedCount** | rollup | `Count(Marriages via PairKey)` |
+| **Marriages.ReverseIsStated** | formula | `ReverseStatedCount > 0` |
+| **Marriages.IsOnlyStatement** | formula | `Not(ReverseIsStated)` |
+| **Marriages.MirrorHolds** | formula | `If(Or(SymmetricIsOn, ReverseIsStated), True())` |
+| **Marriages.MirrorIsConcluded** | formula | `If(And(SymmetricIsOn, Not(ReverseIsStated)), True())` |
 | **Marriages.MirrorSentence** | formula | `Concat(PartnerBLabel, " is spouse of ", PartnerALabel)` |
 | **Friendships.Name** | formula | `Concat(FriendALabel, " is friend of ", FriendBLabel)` |
 | **Friendships.FriendALabel** | lookup | `Lookup(Individuals.Label via FriendA)` |
 | **Friendships.FriendBLabel** | lookup | `Lookup(Individuals.Label via FriendB)` |
 | **Friendships.SymmetricIsOn** | lookup | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
-| **Friendships.MirrorHolds** | formula | `If(SymmetricIsOn, True())` |
+| **Friendships.PairKey** | formula | `Concat(FriendA, "\|", FriendB)` |
+| **Friendships.ReverseKey** | formula | `Concat(FriendB, "\|", FriendA)` |
+| **Friendships.ReverseStatedCount** | rollup | `Count(Friendships via PairKey)` |
+| **Friendships.ReverseIsStated** | formula | `ReverseStatedCount > 0` |
+| **Friendships.IsOnlyStatement** | formula | `Not(ReverseIsStated)` |
+| **Friendships.MirrorHolds** | formula | `If(Or(SymmetricIsOn, ReverseIsStated), True())` |
+| **Friendships.MirrorIsConcluded** | formula | `If(And(SymmetricIsOn, Not(ReverseIsStated)), True())` |
 | **Friendships.MirrorSentence** | formula | `Concat(FriendBLabel, " is friend of ", FriendALabel)` |
+| **Enrollments.Name** | formula | `Concat(StudentLabel, " attends ", SchoolLabel)` |
+| **Enrollments.StudentLabel** | lookup | `Lookup(Individuals.Label via Student)` |
+| **Enrollments.SchoolLabel** | lookup | `Lookup(Individuals.Label via School)` |
 | **Grandparenthoods.Name** | formula | `If(Links, Concat(GrandparentLabel, " is grandparent of ", GrandchildLabel), Concat("(", UpperLink, " does not lead to ", LowerLink, ")"))` |
 | **Grandparenthoods.Grandparent** | lookup | `Lookup(Parenthoods.Parent via UpperLink)` |
 | **Grandparenthoods.UpperChild** | lookup | `Lookup(Parenthoods.Child via UpperLink)` |
@@ -571,19 +788,28 @@ the same logic the rulebook stores, written for a business reader._
 | **Grandparenthoods.Grandchild** | lookup | `Lookup(Parenthoods.Child via LowerLink)` |
 | **Grandparenthoods.GrandparentLabel** | lookup | `Lookup(Parenthoods.ParentLabel via UpperLink)` |
 | **Grandparenthoods.GrandchildLabel** | lookup | `Lookup(Parenthoods.ChildLabel via LowerLink)` |
-| **Grandparenthoods.Links** | formula | `UpperChild = LowerParent` |
+| **Grandparenthoods.UpperHolds** | lookup | `Lookup(Parenthoods.ParentOfHolds via UpperLink)` |
+| **Grandparenthoods.LowerHolds** | lookup | `Lookup(Parenthoods.ParentOfHolds via LowerLink)` |
+| **Grandparenthoods.Links** | formula | `And(UpperChild = LowerParent, Grandparent <> Grandchild)` |
 | **Grandparenthoods.ChainIsOn** | lookup | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **Grandparenthoods.Holds** | formula | `If(And(Links, ChainIsOn), True())` |
+| **Grandparenthoods.Holds** | formula | `If(And(Links, ChainIsOn, UpperHolds, LowerHolds), True())` |
+| **Grandparenthoods.HoldsUnit** | formula | `If(Holds, 1, 0)` |
+| **Grandparenthoods.PairKey** | formula | `If(Links, Concat(Grandparent, "\|isGrandparentOf\|", Grandchild), "")` |
+| **Grandparenthoods.FirstHoldingPath** | rollup | `Min(Grandparenthoods.PathNumber via PairKey)` |
+| **Grandparenthoods.IsConcluded** | formula | `If(And(Holds, PathNumber = FirstHoldingPath), True())` |
 | **GradeLevelRecords.Name** | formula | `Concat(IndividualLabel, " has grade level ", GradeLevel)` |
 | **GradeLevelRecords.IndividualLabel** | lookup | `Lookup(Individuals.Label via Individual)` |
 | **GradeLevelRecords.IndividualLatestSeq** | lookup | `Lookup(Individuals.LatestGradeLevelSeq via Individual)` |
 | **GradeLevelRecords.IsCurrent** | formula | `And(IsOn, StatedSeq = IndividualLatestSeq)` |
-| **GradeLevelRecords.KeyIsCanonical** | formula | `GradeLevelRecordId = Concat(Individual, "\|grade\|", StatedSeq)` |
+| **GradeLevelRecords.KeyIsCanonical** | formula | `GradeLevelRecordId = Concat(Individual, "\|hasGradeLevel\|", StatedSeq)` |
 | **RoleRecords.Name** | formula | `Concat(IndividualLabel, " has role ", Role)` |
 | **RoleRecords.IndividualLabel** | lookup | `Lookup(Individuals.Label via Individual)` |
 | **RoleRecords.IndividualLatestSeq** | lookup | `Lookup(Individuals.LatestRoleSeq via Individual)` |
 | **RoleRecords.IsCurrent** | formula | `And(IsOn, StatedSeq = IndividualLatestSeq)` |
-| **RoleRecords.KeyIsCanonical** | formula | `RoleRecordId = Concat(Individual, "\|role\|", StatedSeq)` |
+| **RoleRecords.KeyIsCanonical** | formula | `RoleRecordId = Concat(Individual, "\|hasRole\|", StatedSeq)` |
+| **OtherFacts.Name** | formula | `Concat(Subject, " ", Property, " ", ObjectText)` |
+| **FactPatterns.Name** | formula | `FactPatternId` |
+| **PageTexts.Name** | formula | `PageTextId` |
 
 ---
 

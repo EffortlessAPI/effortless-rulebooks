@@ -13,6 +13,20 @@ window.RulebookAdmin = (function () {
     el.classList.toggle('dirty', unsaved > 0);
   }
 
+  // The three views of the town, on every page: her explainer, the ontology underneath it, the
+  // town as a model. The page it is on is marked; Back and Next step one view either way.
+  function steps(el, texts, current) {
+    const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`); return texts[key]; };
+    const href = { 1: '/?step=1', 2: '/?step=2', 3: '/sdlaf.html' };
+    const item = (n) => {
+      const inner = `<b>${esc(S(`step-${n}`))}</b><small>${esc(S(`step-${n}-hint`))}</small>`;
+      return n === current ? `<span class="here" aria-current="page">${inner}</span>` : `<a href="${href[n]}" data-step="${n}">${inner}</a>`;
+    };
+    const jump = (n, key) => `<a class="step-jump" href="${href[n]}" data-step-jump="${n}">${esc(S(key).replace('{step}', S(`step-${n}`)))}</a>`;
+    el.innerHTML = `<span class="steps-label">${esc(S('step-label'))}</span>${[1, 2, 3].map(item).join('')}` +
+      `<span class="step-jumps">${current > 1 ? jump(current - 1, 'step-back') : ''}${current < 3 ? jump(current + 1, 'step-next') : ''}</span>`;
+  }
+
   // Each control says what kind it is (data-kind: page, newtab, download, upload); the
   // stylesheet draws the kind's mark and this gives it the kind's words on hover.
   function nameKinds(T, texts, root = document) {
@@ -67,7 +81,7 @@ window.RulebookAdmin = (function () {
       } else if (page === here) {
         link = anchor ? `<a href="#${esc(anchor)}">${esc(t.link_text)}</a>` : `<span class="off">${esc(T('tool-here'))}</span>`;
       } else if (t.href) {
-        link = /^\/(admin|concepts)\.html/.test(t.href) ? `<a href="${esc(t.href)}" data-kind="page">${esc(t.link_text)}</a>`
+        link = /^\/(admin|concepts|sdlaf)\.html/.test(t.href) ? `<a href="${esc(t.href)}" data-kind="page">${esc(t.link_text)}</a>`
                                                       : `<a href="${esc(t.href)}" target="_blank" rel="noopener" data-kind="newtab">${esc(t.link_text)}</a>`;
       }
       return `<li data-tool="${esc(t.rulebook_tool_id)}"><b>${esc(t.label)}</b><span>${esc(t.adds)}</span>${link}</li>`;
@@ -139,5 +153,5 @@ window.RulebookAdmin = (function () {
     return { watch, start };
   }
 
-  return { esc, showVersion, nameKinds, editorLink, watchFiles, toolList, compareEngines, changeLines, jobs };
+  return { esc, steps, showVersion, nameKinds, editorLink, watchFiles, toolList, compareEngines, changeLines, jobs };
 })();

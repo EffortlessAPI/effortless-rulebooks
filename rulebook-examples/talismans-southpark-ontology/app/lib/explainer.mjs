@@ -156,6 +156,31 @@ export function createExplainer({ ws }) {
     return { thing, created: true };
   }
 
+  // A fact stated by its keys (a subject, a property, and a thing or a value): what the rulebook
+  // has no row for yet gets its rows, the fact joins the list and is switched on. next is
+  // nextNumbers(), read before anything changed; it is moved on, so several facts can follow.
+  function stateFact(next, subjectId, prop, objectId, value) {
+    const id = `${subjectId}|${prop.PropertyId}|${objectId ?? value}`;
+    let candidates = null;
+    if (!ws.get('Statements', id)) {
+      // No row for this fact yet: a new name, a new literal value, or a link the structural candidates do not cover.
+      const first = syncCandidates(ws, next.candidate);          // a new thing's structural candidates
+      next.candidate = first.nextSortOrder;
+      candidates = { added: first.added, removed: first.removed };
+      if (!ws.get('Statements', id)) {
+        ws.insert('Statements', { StatementId: id, Graph: ws.rows('Graphs')[0].GraphId, Subject: subjectId, Property: prop.PropertyId,
+          ObjectThing: objectId ?? null, ObjectValue: objectId == null ? value : null, IsListed: false, IsBuiltIn: false, IsDetail: false,
+          IsStated: false, ActivationSeq: 0, SortOrder: next.candidate++ });
+        const more = syncCandidates(ws, next.candidate);          // and the ways a rule can read this fact
+        next.candidate = more.nextSortOrder;
+        candidates = { added: candidates.added + more.added + 1, removed: candidates.removed + more.removed };
+      }
+    }
+    addToList(id, next);
+    setFact(id, true, next);
+    return { id, candidates };
+  }
+
   // The Add fact form. Any name and any value: what the rulebook has no row for yet gets its rows.
   async function addFact(engine, { subject, property, object }) {
     const s = String(subject ?? '').trim(), o0 = String(object ?? '').trim();
@@ -171,24 +196,10 @@ export function createExplainer({ ws }) {
     const next = await nextNumbers(engine);
     const subj = thingNamed(s);
     const obj = literal ? null : thingNamed(o);
-    const id = `${subj.thing.ThingId}|${prop.PropertyId}|${literal ? o : obj.thing.ThingId}`;
-    let candidates = null;
-    if (!ws.get('Statements', id)) {
-      // No row for this fact yet: a new name, a new literal value, or a link the structural candidates do not cover.
-      candidates = syncCandidates(ws, next.candidate);          // a new thing's structural candidates
-      if (!ws.get('Statements', id)) {
-        ws.insert('Statements', { StatementId: id, Graph: ws.rows('Graphs')[0].GraphId, Subject: subj.thing.ThingId, Property: prop.PropertyId,
-          ObjectThing: literal ? null : obj.thing.ThingId, ObjectValue: literal ? o : null, IsListed: false, IsBuiltIn: false, IsDetail: false,
-          IsStated: false, ActivationSeq: 0, SortOrder: candidates.nextSortOrder });
-        const more = syncCandidates(ws, candidates.nextSortOrder + 1);   // and the ways a rule can read this fact
-        candidates = { added: candidates.added + more.added + 1, removed: candidates.removed + more.removed };
-      }
-    }
-    addToList(id, next);
-    setFact(id, true, next);
+    const { candidates } = stateFact(next, subj.thing.ThingId, prop, literal ? null : obj.thing.ThingId, literal ? o : null);
     const message = prop.CurrentValueWording ? fill(text('form-replaced'), { subject: s, kind: prop.CurrentValueWording, value: o }) : '';
     return { added: true, message, candidates };
   }
 
-  return { page, tools, switchFact, switchRule, removeFact, runScenario, addFact, nextNumbers, text };
+  return { page, tools, switchFact, switchRule, removeFact, runScenario, addFact, stateFact, nextNumbers, text };
 }
