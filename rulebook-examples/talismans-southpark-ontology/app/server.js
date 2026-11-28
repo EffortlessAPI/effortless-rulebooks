@@ -61,17 +61,25 @@ const VERSIONS_DIR = process.env.RULEBOOK_VERSIONS_DIR || (process.env.RULEBOOK_
 const versions = createVersions({ dir: VERSIONS_DIR, original: process.env.RULEBOOK_V1_PATH
   ? () => fs.readFileSync(process.env.RULEBOOK_V1_PATH, 'utf8') : fromGit(path.join(PROJECT, 'effortless-rulebook', `${SLUG}-rulebook.json`)) });
 
-const ws = new Workspace(HUB, { nextVersion: (current) => versions.next(current), onSaved: (hub) => versions.keep(hub.text) });
-// The file as this app finds it is a version too: version 1 when it says what the repo says, a
-// version already kept when it says what that one says, else kept now (under its own number
-// when that is free, else the next).
-{
-  const here = describe(ws.hub.text, HUB);
+const ws = new Workspace(HUB, { nextVersion: (current) => { adopt(); return versions.next(current); }, onSaved: (hub) => versions.keep(hub.text) });
+const foundText = ws.hub.text;                   // the file as this app found it (adopt)
+// The file as this app found it is a version too: version 1 when it says what the repo says, a
+// version already kept when it says what that one says, else kept (under its own number when
+// that is free, else as the next one). Done before the first thing that saves, switches or lists
+// versions, not at start, so the app runs where git (how version 1 is read) does not. It never
+// writes the rulebook file: it can run in the middle of a Save.
+let adopted = false;
+function adopt() {
+  if (adopted) return;
+  adopted = true;
+  const text = foundText;
+  const here = describe(text, HUB);
   const known = versions.list();
-  const same = known.find((v) => v.hash === here.hash);
-  if (same) { if (same.number !== here.number) ws.save({ number: same.number }); }
-  else if (here.number > 1 && !known.some((v) => v.number === here.number)) versions.keep(ws.hub.text);
-  else ws.save({ number: versions.next(here.number) });
+  if (known.some((v) => v.hash === here.hash)) return;
+  if (here.number > 1 && !known.some((v) => v.number === here.number)) return versions.keep(text);
+  const doc = JSON.parse(text);
+  doc.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue = String(versions.next(here.number));
+  versions.keep(layOut(doc));
 }
 const engines = createEngines({ ws, projectDir: PROJECT, repoRoot: REPO, databaseUrl: DATABASE_URL });
 const explainer = createExplainer({ ws });
@@ -672,6 +680,7 @@ app.post('/api/admin/jobs/model-import', express.raw({ type: () => true, limit: 
 // version: the ontology rulebook, its concept form and the model. Its facts are laid over the
 // rulebook's current schema, as an Excel import's are (a table the version lacks keeps its rows).
 async function becomeVersion(n, engine) {
+  adopt();
   const other = parseHub(versions.read(n), `version ${n}`);
   const theirs = storedRows(other);
   ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, other.tables[name] ? theirs[name] : ws.rows(name)])));
@@ -682,7 +691,7 @@ async function becomeVersion(n, engine) {
   town.level().save({ number: n });
   await writeConceptFile(engine);
 }
-const versionsView = () => ({ current: ws.rulebookVersion(), hash: describe(ws.hub.text, HUB).hash, name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
+const versionsView = () => (adopt(), { current: ws.rulebookVersion(), hash: describe(ws.hub.text, HUB).hash, name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
   unsaved: ws.changes().total, versions: versions.list() });
 app.get('/api/versions', route(async (req) => { await takeFiles(engineOf(req)); return versionsView(); }));
 app.post('/api/versions/:number/switch', route((req) => write(async () => {

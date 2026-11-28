@@ -4,6 +4,7 @@
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -94,7 +95,9 @@ export function ensureTestDatabase() {
 export async function startApp({ port = 43298, engine, env = {} }) {
   ensureTestDatabase();
   const base = `http://127.0.0.1:${port}`;
-  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), DATABASE_URL: TEST_DATABASE_URL, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
+  // The app runs on a copy of the committed rulebook unless the test names one: never on the project's own file.
+  const rulebook = env.RULEBOOK_PATH ? {} : { RULEBOOK_PATH: copyOf(committedHub()) };
+  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), DATABASE_URL: TEST_DATABASE_URL, ...rulebook, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   server.stdout.on('data', (d) => { log += d; });
   server.stderr.on('data', (d) => { log += d; });
@@ -122,4 +125,26 @@ export function seeded(seed) {
   let state = seed >>> 0;
   const random = () => ((state = (state * 1664525 + 1013904223) >>> 0) / 4294967296);
   return { random, pick: (a) => a[Math.floor(random() * a.length)] };
+}
+
+// ------------------------------------------------------------------ the rulebooks as the repo commits them
+// What a test starts from: the file at git's HEAD, written once to a temporary file. Never the
+// project's own file, which holds whatever was last saved in the running app (2026-11-28: a Save
+// of the owner's test town, Kenny and Butters among them, failed nine tests that read it).
+const committedFiles = {};
+export function committed(relative) {
+  if (!committedFiles[relative]) {
+    const text = execFileSync('git', ['show', `HEAD:./${relative}`], { cwd: PROJECT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-committed-')), path.basename(relative));
+    fs.writeFileSync(file, text);
+    committedFiles[relative] = file;
+  }
+  return committedFiles[relative];
+}
+export const committedHub = () => committed('effortless-rulebook/talismans-southpark-ontology-rulebook.json');
+// A copy of a file in a folder of its own, for an app to save into (and keep its versions beside).
+function copyOf(file) {
+  const copy = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-app-')), path.basename(file));
+  fs.copyFileSync(file, copy);
+  return copy;
 }

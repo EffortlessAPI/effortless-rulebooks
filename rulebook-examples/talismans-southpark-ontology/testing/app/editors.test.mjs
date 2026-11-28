@@ -22,9 +22,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PROJECT, startApp } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committed, committedHub } from '../her-app/lib.mjs';
 
-const HUB = path.join(PROJECT, 'effortless-rulebook', 'talismans-southpark-ontology-rulebook.json');
+const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
 function copyOfHub() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-editors-'));
   const file = path.join(dir, 'talismans-southpark-ontology-rulebook.json');
@@ -317,7 +317,7 @@ test('a rulebook saved from its editor is taken in, stamped as the next version,
 // then takes an engine that is, and the app's own file is not mistaken for someone's edit.
 test('the first look at the concept rulebook file does not need the default engine', async () => {
   const hub = copyOfHub(), port = 43292;
-  fs.copyFileSync(path.join(PROJECT, 'concept-rulebook', 'talismans-southpark-ontology-concepts.json'), conceptFileOf(hub));
+  fs.copyFileSync(committed('concept-rulebook/talismans-southpark-ontology-concepts.json'), conceptFileOf(hub));
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: hub, DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_no_such_database' } });
   try {
     assert.equal(app.engines.find((e) => e.id === 'postgres').ok, false, 'Postgres, the default engine, is not there');

@@ -13,10 +13,11 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readHub, storedRows, writeHub, layOut } from '../../app/lib/hub.mjs';
+import { committedHub } from '../her-app/lib.mjs';
 
 const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const LAYOUT = path.resolve(PROJECT, '../../scripts/rulebook_layout.py');
-const HUB = path.join(PROJECT, 'effortless-rulebook', 'talismans-southpark-ontology-rulebook.json');
+const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
 const CONCEPTS = path.join(PROJECT, 'concept-rulebook', 'talismans-southpark-ontology-concepts.json');
 
 const inLayout = (text) => execFileSync('python3', [LAYOUT, '-'], { input: text, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }) === text;

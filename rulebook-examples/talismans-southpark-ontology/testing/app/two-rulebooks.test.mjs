@@ -21,14 +21,13 @@ import { createExplainer } from '../../app/lib/explainer.mjs';
 import { syncCandidates } from '../../app/lib/candidates.mjs';
 import { project, stated, state, outcome, createSdlaf, patterns } from '../../app/lib/sdlaf.mjs';
 import { spawnSync, execFileSync } from 'node:child_process';
-import { PROJECT, startApp } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committed, committedHub } from '../her-app/lib.mjs';
 
 const REPO = path.resolve(PROJECT, '../..');
 const SDLAF_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
-// SOUTHPARK_HUB points the tests at another copy of the ontology rulebook (the project's own file may hold
-// facts somebody saved while trying the app; the SDLAF file is held to the rulebook as committed).
-const HUB = process.env.SOUTHPARK_HUB || path.join(PROJECT, 'effortless-rulebook', 'talismans-southpark-ontology-rulebook.json');
-const SDLAF = path.join(SDLAF_DIR, 'effortless-rulebook', 'talismans-southpark-sdlaf-rulebook.json');
+// SOUTHPARK_HUB points the tests at another copy of the ontology rulebook; by default both are the files as the repo commits them.
+const HUB = process.env.SOUTHPARK_HUB || committedHub();
+const SDLAF = committed('talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json');
 
 // Both rulebooks as temporary copies, each with its own generated TypeScript as the engine.
 function world() {
@@ -283,7 +282,7 @@ test('a change made in any view of the app shows in the others, and Save writes 
     assert.ok(before.changes.total > 0 && before.model.changes > 0);
     const saved = await app.api('POST', '/api/admin/save');
     assert.ok(saved.rows > 0 && saved.model.rows > 0, saved.message);
-    assert.equal(saved.model.version, before.model.version + 1);
+    assert.equal(saved.model.version, saved.version, 'the model\'s file is the same version as the rulebook');
     const after = await app.api('GET', '/api/admin/changes');
     assert.deepEqual([after.changes.total, after.model.changes], [0, 0]);
     for (const tool of ['ontology-to-sdlaf.mjs', 'sdlaf-to-ontology.mjs']) {

@@ -13,9 +13,9 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { expectedCandidates, syncCandidates } from '../../app/lib/candidates.mjs';
-import { PROJECT, TEST_DATABASE_URL, ensureTestDatabase, startApp } from '../her-app/lib.mjs';
+import { PROJECT, TEST_DATABASE_URL, ensureTestDatabase, startApp, committedHub } from '../her-app/lib.mjs';
 
-const HUB = path.join(PROJECT, 'effortless-rulebook', 'talismans-southpark-ontology-rulebook.json');
+const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
 function copyOfHub() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-hub-'));
   const file = path.join(dir, 'talismans-southpark-ontology-rulebook.json');

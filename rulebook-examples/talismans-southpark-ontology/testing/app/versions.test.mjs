@@ -11,12 +11,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
-import { PROJECT, startApp } from '../her-app/lib.mjs';
+import { committedHub, startApp } from '../her-app/lib.mjs';
 
 const HUB_NAME = 'talismans-southpark-ontology-rulebook.json';
-// The rulebook as the repo commits it (the project's own file may hold facts somebody saved while trying the app).
-const committed = () => execFileSync('git', ['show', `HEAD:./${HUB_NAME}`], { cwd: path.join(PROJECT, 'effortless-rulebook'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+const committed = () => fs.readFileSync(committedHub(), 'utf8');
 
 async function app() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-versions-'));
