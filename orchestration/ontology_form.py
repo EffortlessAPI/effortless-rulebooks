@@ -77,7 +77,7 @@ import rulebook_layout  # noqa: E402  the platform's one rulebook file layout
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = (
     REPO_ROOT / "rulebook-examples" / "talismans-southpark-ontology"
-    / "effortless-rulebook" / "talismans-southpark-ontology-rulebook.json"
+    / "effortless-rulebook" / "effortless-rulebook.json"
 )
 
 # The ontology model's tables, as the template names them. Portraits and

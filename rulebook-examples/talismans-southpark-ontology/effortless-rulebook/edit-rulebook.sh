@@ -8,7 +8,7 @@
 # Host ports are assigned by Docker unless pinned with RULEBOOK_EDITOR_*_PORT
 # variables or a ports.env file beside this launcher.
 #
-# Refresh your browser after editing talismans-southpark-ontology-rulebook.json -- the container's
+# Refresh your browser after editing effortless-rulebook.json -- the container's
 # filesystem watcher detects the change, re-runs `effortless build`, and
 # restarts the API + UI automatically.
 
@@ -19,7 +19,7 @@ DOCKERFILE_PATH="docker/Dockerfile"
 EXTERNAL_SRC_MOUNTED=
 EXTERNAL_SRC_HOST_PATH=""
 ENABLE_MODULES="false"
-RULEBOOK_SELF_UPDATE_PATH="talismans-southpark-ontology-rulebook.json"
+RULEBOOK_SELF_UPDATE_PATH="effortless-rulebook.json"
 EDITOR_RUNTIME_VERSION="2026.11.27.1442"
 
 # The launcher is the OUTER half of the editor and therefore cannot rely on the

@@ -13,7 +13,7 @@ export const SDLAF_DIR = path.resolve(HERE, '..');
 export const PROJECT = path.resolve(SDLAF_DIR, '..');
 export const REPO = path.resolve(PROJECT, '../..');
 export const FILES = {
-  ontology: path.join(PROJECT, 'effortless-rulebook', 'talismans-southpark-ontology-rulebook.json'),
+  ontology: path.join(PROJECT, 'effortless-rulebook', 'effortless-rulebook.json'),
   sdlaf: path.join(SDLAF_DIR, 'effortless-rulebook', 'talismans-southpark-sdlaf-rulebook.json'),
 };
 

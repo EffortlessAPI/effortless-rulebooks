@@ -5,7 +5,7 @@ explains ontologies through South Park, and her
 [interactive explainer](https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/)
 lets you switch facts and rules on and watch conclusions appear. This project is that
 explainer rebuilt on one rulebook,
-[`effortless-rulebook/talismans-southpark-ontology-rulebook.json`](effortless-rulebook/talismans-southpark-ontology-rulebook.json),
+[`effortless-rulebook/effortless-rulebook.json`](effortless-rulebook/effortless-rulebook.json),
 and then opened up: the same page runs on three interchangeable execution engines, and the
 model behind it can be edited from the page, an admin, a generated rulebook editor, Excel,
 or the file itself.

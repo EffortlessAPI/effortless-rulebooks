@@ -66,7 +66,7 @@
     "rulebook_tool_id": "rulebook",
     "label": "The rulebook",
     "adds": "One JSON file holds the whole model. Everything on this page is built from it.",
-    "href": "/rulebook/talismans-southpark-ontology-rulebook.json",
+    "href": "/rulebook/effortless-rulebook.json",
     "link_text": "Open the file",
     "sort_order": 8,
     "name": "The rulebook"

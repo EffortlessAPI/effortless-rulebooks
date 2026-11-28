@@ -8,7 +8,7 @@ This project follows the Effortless Rulebook (ERB) methodology. Load the
 Jessica Talisman's interactive South Park Ontology Explainer
 (https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/, companion to her
 article https://jessicatalisman.substack.com/p/what-is-an-ontology), rebuilt on one
-rulebook: `effortless-rulebook/talismans-southpark-ontology-rulebook.json`. The page in
+rulebook: `effortless-rulebook/effortless-rulebook.json`. The page in
 `app/` looks and behaves like hers and can be computed by three interchangeable engines
 (Postgres views, generated TypeScript, generated OWL and SHACL rules). Around it sit the
 rulebook tools: an admin over every table, Save back to the rulebook file, Excel export

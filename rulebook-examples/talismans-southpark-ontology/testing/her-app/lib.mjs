@@ -141,7 +141,7 @@ export function committed(relative) {
   }
   return committedFiles[relative];
 }
-export const committedHub = () => committed('effortless-rulebook/talismans-southpark-ontology-rulebook.json');
+export const committedHub = () => committed('effortless-rulebook/effortless-rulebook.json');
 // A copy of a file in a folder of its own, for an app to save into (and keep its versions beside).
 function copyOf(file) {
   const copy = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-app-')), path.basename(file));

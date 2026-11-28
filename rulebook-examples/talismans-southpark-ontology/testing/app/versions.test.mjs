@@ -13,7 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { committedHub, startApp } from '../her-app/lib.mjs';
 
-const HUB_NAME = 'talismans-southpark-ontology-rulebook.json';
+const HUB_NAME = 'effortless-rulebook.json';
 const committed = () => fs.readFileSync(committedHub(), 'utf8');
 
 async function app() {

@@ -25,7 +25,7 @@ const REPO = path.resolve(PROJECT, '../..');
 const SLUG = path.basename(PROJECT);
 // The rulebook file. RULEBOOK_PATH points the app at another copy of the SAME rulebook
 // (the tests save into a temporary copy, never into the project's file).
-const HUB = process.env.RULEBOOK_PATH || path.join(PROJECT, 'effortless-rulebook', `${SLUG}-rulebook.json`);
+const HUB = process.env.RULEBOOK_PATH || path.join(PROJECT, 'effortless-rulebook', 'effortless-rulebook.json');
 const RUN_DIR = path.join(PROJECT, '.run');
 const PORT = Number(process.env.PORT || 43210);
 // The database scripts/erb_project.py loads for this project; DATABASE_URL only overrides it.
@@ -59,7 +59,7 @@ const SDLAF_EDITOR_UI_URL = `http://localhost:${process.env.SDLAF_EDITOR_UI_PORT
 const VERSIONS_DIR = process.env.RULEBOOK_VERSIONS_DIR || (process.env.RULEBOOK_PATH ? path.join(path.dirname(HUB), '.rulebook-versions') : path.join(PROJECT, '.rulebook-versions'));
 // RULEBOOK_V1_PATH names another file as version 1 (the tests' copy of the committed rulebook).
 const versions = createVersions({ dir: VERSIONS_DIR, original: process.env.RULEBOOK_V1_PATH
-  ? () => fs.readFileSync(process.env.RULEBOOK_V1_PATH, 'utf8') : fromGit(path.join(PROJECT, 'effortless-rulebook', `${SLUG}-rulebook.json`)) });
+  ? () => fs.readFileSync(process.env.RULEBOOK_V1_PATH, 'utf8') : fromGit(path.join(PROJECT, 'effortless-rulebook', 'effortless-rulebook.json')) });
 
 const ws = new Workspace(HUB, { nextVersion: (current) => { adopt(); return versions.next(current); }, onSaved: (hub) => versions.keep(hub.text) });
 const foundText = ws.hub.text;                   // the file as this app found it (adopt)

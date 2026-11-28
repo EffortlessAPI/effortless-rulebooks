@@ -10,7 +10,7 @@
   const live = params.has('live');
   // The two files, where the app serves them; &live is the concept rulebook of the live rows.
   const FORMS = {
-    ontology: { file: '/rulebook/talismans-southpark-ontology-rulebook.json', back: '/admin.html', backText: 'form-switch-ontology' },
+    ontology: { file: '/rulebook/effortless-rulebook.json', back: '/admin.html', backText: 'form-switch-ontology' },
     concept: { file: '/concept-rulebook/talismans-southpark-ontology-concepts.json', live: '/api/concepts/rulebook.json', back: '/concepts.html', backText: 'form-switch-concepts' },
   };
   let texts = {};

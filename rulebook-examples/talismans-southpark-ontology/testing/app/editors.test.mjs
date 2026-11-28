@@ -27,7 +27,7 @@ import { PROJECT, startApp, committed, committedHub } from '../her-app/lib.mjs';
 const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
 function copyOfHub() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-editors-'));
-  const file = path.join(dir, 'talismans-southpark-ontology-rulebook.json');
+  const file = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(HUB, file);
   return file;
 }
