@@ -2,26 +2,27 @@
 
 ## Configuration
 
-- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/community-event-planner/effortless-rulebook/community-event-planner-rulebook.json`
-- **Substrates Tested:** 1
-- **Computed Columns Tested:** 26
+- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/customer-crm/effortless-rulebook/customer-crm-rulebook.json`
+- **Substrates Tested:** 2
+- **Computed Columns Tested:** 39
 
 ## Summary by Substrate
 
 | Substrate | Passed | Failed | Total | Score | Duration | Status |
 |-----------|--------|--------|-------|-------|----------|--------|
-| effortless-postgres | 182 | 0 | 182 | 100.0% | 5s | PASS |
+| effortless-postgres | 391 | 0 | 391 | 100.0% | 5s | PASS |
+| xlsx | 132 | 259 | 391 | 33.8% | < 1s | FAIL |
 
 ## Overall Statistics
 
 | Metric | Value |
 |--------|-------|
-| Total Substrates | 1 |
-| Total Fields Tested | 182 |
-| Total Passed | 182 |
-| Total Failed | 0 |
-| Overall Score | 100.0% |
-| Total Duration | 5s |
+| Total Substrates | 2 |
+| Total Fields Tested | 782 |
+| Total Passed | 523 |
+| Total Failed | 259 |
+| Overall Score | 66.9% |
+| Total Duration | 6s |
 
 ---
 

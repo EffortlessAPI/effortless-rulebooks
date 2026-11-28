@@ -4,12 +4,13 @@ effortless-postgres: Starting test...
 effortless-postgres: Connecting to database and querying views...
 PostgreSQL Substrate: Starting test...
 PostgreSQL Substrate: Connected to database
-PostgreSQL Substrate: Found 6 views
-  -> assignments: 10 records
-  -> attendees: 5 records
-  -> events: 4 records
-  -> rsv_ps: 7 records
-  -> speakers: 5 records
-  -> venues: 3 records
-PostgreSQL Substrate: Processed 6 views, 34 total records
+PostgreSQL Substrate: Found 7 views
+  -> customers: 5 records
+  -> flight_control_systems: 6 records
+  -> jet_models: 5 records
+  -> order_lines: 8 records
+  -> orders: 10 records
+  -> payments: 9 records
+  -> users: 2 records
+PostgreSQL Substrate: Processed 7 views, 45 total records
 

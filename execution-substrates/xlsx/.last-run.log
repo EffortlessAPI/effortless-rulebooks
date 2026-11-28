@@ -8,8 +8,8 @@ Primary key field: customers_id
 Reading from worksheet: Customers
 Found 10 columns, matched 10 to JSON fields
 Loaded 5 rows from xlsx
-Filled 15 null fields across 5 records
-  Warning: Could not process customers: Object of type ArrayFormula is not JSON serializable
+Filled 10 null fields across 5 records
+Updated /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/customer-crm/testing/xlsx/test-answers/customers.json
 
   Processing flight_control_systems...
 Found 14 fields in test answers
@@ -26,8 +26,8 @@ Primary key field: jet_models_id
 Reading from worksheet: JetModels
 Found 9 columns, matched 9 to JSON fields
 Loaded 5 rows from xlsx
-Filled 15 null fields across 5 records
-  Warning: Could not process jet_models: Object of type ArrayFormula is not JSON serializable
+Filled 10 null fields across 5 records
+Updated /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/customer-crm/testing/xlsx/test-answers/jet_models.json
 
   Processing order_lines...
 Found 13 fields in test answers
@@ -65,5 +65,5 @@ Loaded 2 rows from xlsx
 Filled 2 null fields across 2 records
 Updated /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/customer-crm/testing/xlsx/test-answers/users.json
 
-xlsx: Processed 5 entities from rulebook.xlsx
+xlsx: Processed 7 entities from rulebook.xlsx
 

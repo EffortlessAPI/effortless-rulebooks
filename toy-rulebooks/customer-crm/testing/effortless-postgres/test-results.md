@@ -5,18 +5,18 @@
 | Metric | Value |
 |--------|-------|
 | Total Fields Tested | 391 |
-| Passed | 370 |
-| Failed | 21 |
-| Score | 94.6% |
-| Duration | < 1s |
+| Passed | 391 |
+| Failed | 0 |
+| Score | 100.0% |
+| Duration | 5s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
-| Scalar (calculated) | 122 | 138 | 88.4% |
+| Scalar (calculated) | 138 | 138 | 100.0% |
 | Lookup (INDEX/MATCH) | 181 | 181 | 100.0% |
-| Aggregation (COUNTIFS/SUMIFS) | 67 | 72 | 93.1% |
+| Aggregation (COUNTIFS/SUMIFS) | 72 | 72 | 100.0% |
 
 ## Results by Entity
 
@@ -27,40 +27,13 @@
 
 ### customers
 
-- Fields: 23/30 (76.7%)
+- Fields: 30/30 (100.0%)
 - Computed columns: name, full_name, lifetime_sales, unpaid_order_count, large_order_count, is_vip
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| ada.lovelace@analytical.engine | lifetime_sales | 50.0 | 0 |
-| alan.turing@bletchley.uk | lifetime_sales | 99.0 | 0 |
-| grace.hopper@nautical.mil | lifetime_sales | 320.5 | 0 |
-| katherine.johnson@nasa.gov | lifetime_sales | 1152.0 | 0 |
-| katherine.johnson@nasa.gov | is_vip | True | False |
-| linus.torvalds@kernel.org | lifetime_sales | 2580.0 | 0 |
-| linus.torvalds@kernel.org | is_vip | True | False |
 
 ### orders
 
-- Fields: 116/130 (89.2%)
+- Fields: 130/130 (100.0%)
 - Computed columns: name, customer_first_name, customer_last_name, customer_full_name, customer_email, amount_paid, balance, is_paid, unpaid_flag, is_recent, recent_total, fcs_subtotal, fcs_unit_count
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| ORD-1004 | is_recent | True | False |
-| ORD-1004 | recent_total | 320.5 | 0 |
-| ORD-1005 | is_recent | True | False |
-| ORD-1005 | recent_total | 99.0 | 0 |
-| ORD-1006 | is_recent | True | False |
-| ORD-1006 | recent_total | 540.0 | 0 |
-| ORD-1007 | is_recent | True | False |
-| ORD-1007 | recent_total | 612.0 | 0 |
-| ORD-1008 | is_recent | True | False |
-| ORD-1008 | recent_total | 2400.0 | 0 |
-| ORD-1009 | is_recent | True | False |
-| ORD-1009 | recent_total | 180.0 | 0 |
-| ORD-1010 | is_recent | True | False |
-| ORD-1010 | recent_total | 50.0 | 0 |
 
 ### payments
 
