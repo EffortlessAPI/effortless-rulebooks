@@ -9290,7 +9290,7 @@
       { "name": "MechanismClass", "datatype": "string", "type": "raw", "nullable": false, "Description": "Mechanism taxonomy token." },
       { "name": "Description", "datatype": "string", "type": "raw", "nullable": true, "Description": "Narrative description of confounding mechanism." },
       { "name": "PolicyDefault", "datatype": "string", "type": "raw", "nullable": true, "Description": "Default analytic policy for this confounding archetype." },
-      { "name": "StudyCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "Studies with a StratumVariable mapped to this identity.", "formula": "=COUNT(StratumVariableIdentityMaps!{{MapId}}, ConfounderIdentity, {{ConfounderIdentityId}})" }
+      { "name": "StudyCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "Studies with a StratumVariable mapped to this identity.", "formula": "=COUNTIFS(StratumVariableIdentityMaps!{{ConfounderIdentity}}, {{ConfounderIdentityId}})" }
     ],
     "data": [
       { "ConfounderIdentityId": "id-age-composition", "DisplayName": "Age Composition", "MechanismClass": "demographic-composition", "Description": "Age or cohort stratification shifts treatment exposure and baseline outcome rates independently — classic demographic confounding (CFR by age, trial subgroups, school entry age).", "PolicyDefault": "stratify-by-age" },
