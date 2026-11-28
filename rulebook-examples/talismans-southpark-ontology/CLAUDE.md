@@ -68,8 +68,9 @@ engines. The README is the user-facing account; this file is how to work on it.
   step and any reset drop a project's tables and load them from the rulebook file. The Postgres
   engine sees that a table it filled is no longer the one there (`filled` in `engines.mjs`) and
   mirrors the live rows again; until 2026-11-28 it went on answering for the file's rows, without
-  a word. So anything that needs the file's rows in the database (`test_sdlaf.py`,
-  `compare-with-her-app.mjs`, a conformance grade) still needs the app stopped.
+  a word. So anything that needs the file's rows in a project's own database
+  (`compare-with-her-app.mjs`, a conformance grade) still needs the app stopped; the tests keep
+  databases of their own.
 - Do not add another way to run a substrate, compare values, or write the rulebook.
   TypeScript is computed by the SDK's own `evaluate()`, which is the same computation
   (`erbCompute` in `erb_runtime.ts`) the conformance runner `main.ts` performs; a fix to
