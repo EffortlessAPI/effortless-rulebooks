@@ -83,6 +83,23 @@ def snake(name: str) -> str:
     return to_snake_case(name)
 
 
+def postgres_key(keys, name: str):
+    """The table or column Postgres has for a rulebook name, or None.
+
+    Matched with underscores ignored, as the effortless-postgres test matches its views: our snake case
+    and rulebook-to-postgres's differ on acronyms (RSVPs is rsv_ps here and rsvps there, FAQs, ...PCs),
+    and an exact match skipped those tables and columns in silence, so their answer keys were never
+    refreshed (community-event-planner).
+    """
+    if name in keys:
+        return name
+    want = snake(name).replace("_", "")
+    found = [k for k in keys if k.replace("_", "") == want]
+    if len(found) > 1:
+        die(f"'{name}' matches {found!r} in Postgres; expected one")
+    return found[0] if found else None
+
+
 def norm(v: Any) -> Any:
     if v is None:
         return None
@@ -210,9 +227,9 @@ def main() -> None:
         if not writable:
             continue
 
-        table_snake = snake(table_name)
-        if table_snake not in raw_data:
-            warn(f"table '{table_name}' ({table_snake}) not found in raw-data JSON")
+        table_snake = postgres_key(raw_data, table_name)
+        if table_snake is None:
+            warn(f"table '{table_name}' ({snake(table_name)}) not found in raw-data JSON")
             continue
 
         pg_rows = raw_data[table_snake]
@@ -224,7 +241,9 @@ def main() -> None:
         if not pk_field:
             die(f"table '{table_name}' has no fields")
 
-        pk_col = snake(pk_field)
+        pk_col = postgres_key(pg_rows[0], pk_field) or snake(pk_field)
+        # Every row of a view has the same columns: name each field's column once.
+        col_of = {f["name"]: postgres_key(pg_rows[0], f["name"]) for f in writable}
         pg_by_pk = {}
         for pg_row in pg_rows:
             if pk_col not in pg_row:
@@ -243,8 +262,8 @@ def main() -> None:
                 continue
 
             for f in writable:
-                col = snake(f["name"])
-                if col not in pg_row:
+                col = col_of[f["name"]]
+                if col is None or col not in pg_row:
                     continue
                 new_val = pg_row[col]
                 old_val = row.get(f["name"])
