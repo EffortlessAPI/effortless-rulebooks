@@ -4,8 +4,12 @@ effortless-postgres: Starting test...
 effortless-postgres: Connecting to database and querying views...
 PostgreSQL Substrate: Starting test...
 PostgreSQL Substrate: Connected to database
-PostgreSQL Substrate: Found 2 views
-  -> 形状: 3 records
-  -> 边: 9 records
-PostgreSQL Substrate: Processed 2 views, 12 total records
+PostgreSQL Substrate: Found 6 views
+  -> assignments: 10 records
+  -> attendees: 5 records
+  -> events: 4 records
+  -> rsv_ps: 7 records
+  -> speakers: 5 records
+  -> venues: 3 records
+PostgreSQL Substrate: Processed 6 views, 34 total records
 

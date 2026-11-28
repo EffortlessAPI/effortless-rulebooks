@@ -828,13 +828,13 @@ footer {
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-value" id="passing-count">
-                        0 / 1
+                        1 / 1
                     </div>
                     <div class="stat-label">Tests Passing</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value score-good">
-                        88.5%
+                    <div class="stat-value score-perfect">
+                        100.0%
                     </div>
                     <div class="stat-label">Overall Score</div>
                 </div>
@@ -856,7 +856,7 @@ footer {
             <div class="substrate-links">
                 <div class="substrate-link-group effortless-group">
                         <div class="substrate-link-group-label">Effortless Licensed Tools</div>
-                        <a href="#" class="substrate-link score-good" data-substrate="effortless-postgres"><span class="substrate-swatch" style="background:#336791"></span>effortless-postgres: 88%</a>
+                        <a href="#" class="substrate-link score-perfect" data-substrate="effortless-postgres"><span class="substrate-swatch" style="background:#336791"></span>effortless-postgres: 100%</a>
                     </div>
             </div>
 
@@ -879,7 +879,7 @@ footer {
                     </thead>
                     <tbody>
                         <tr class="effortless-divider"><td colspan="9"><span class="effortless-divider-badge">EFFORTLESS LICENSED TOOLS</span> <span class="effortless-divider-sub">production transpiler pipelines &mdash; expected 100% conformance</span></td></tr>
-                        <tr class=""><td class="substrate-name substrate-row-link" data-substrate="effortless-postgres"><span class="substrate-swatch" style="background:#336791"></span>effortless-postgres</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="assignments" title="70/70">&#10003;</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="attendees" title="5/5">&#10003;</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="events" title="68/68">&#10003;</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="rsv_ps" title="0/21">21</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="speakers" title="15/15">&#10003;</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="venues" title="3/3">&#10003;</td><td class="score-cell score-good">88.5%</td><td class="time-cell">0.0s</td></tr>
+                        <tr class=""><td class="substrate-name substrate-row-link" data-substrate="effortless-postgres"><span class="substrate-swatch" style="background:#336791"></span>effortless-postgres</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="assignments" title="70/70">&#10003;</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="attendees" title="5/5">&#10003;</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="events" title="68/68">&#10003;</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="rsv_ps" title="21/21">&#10003;</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="speakers" title="15/15">&#10003;</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="venues" title="3/3">&#10003;</td><td class="score-cell score-perfect">100.0%</td><td class="time-cell">0.0s</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -923,15 +923,15 @@ const REPORT_DATA = {
   },
   "summary": {
     "total_substrates": 1,
-    "passing_substrates": 0,
+    "passing_substrates": 1,
     "total_entities": 6,
     "total_computed_columns": 32,
     "total_records": 34,
-    "overall_score": 88.46153846153845,
+    "overall_score": 100.0,
     "total_runtime_seconds": 0.0,
     "total_fields_tested": 182,
-    "total_passed": 161,
-    "total_failed": 21
+    "total_passed": 182,
+    "total_failed": 0
   },
   "entities": {
     "venues": {
@@ -1911,43 +1911,64 @@ const REPORT_DATA = {
           "rsvp_id": "rsvp-1",
           "event_ref": "tech-talk-1",
           "attendee_ref": "user1@attendees.local",
-          "status": "confirmed"
+          "status": "confirmed",
+          "name": "rsvp-1",
+          "event_name": "tech-talk-1",
+          "attendee_name": "user1@attendees.local"
         },
         {
           "rsvp_id": "rsvp-2",
           "event_ref": "tech-talk-1",
           "attendee_ref": "user2@attendees.local",
-          "status": "confirmed"
+          "status": "confirmed",
+          "name": "rsvp-2",
+          "event_name": "tech-talk-1",
+          "attendee_name": "user2@attendees.local"
         },
         {
           "rsvp_id": "rsvp-3",
           "event_ref": "workshop-1",
           "attendee_ref": "user1@attendees.local",
-          "status": "confirmed"
+          "status": "confirmed",
+          "name": "rsvp-3",
+          "event_name": "workshop-1",
+          "attendee_name": "user1@attendees.local"
         },
         {
           "rsvp_id": "rsvp-4",
           "event_ref": "workshop-1",
           "attendee_ref": "user3@attendees.local",
-          "status": "waitlist"
+          "status": "waitlist",
+          "name": "rsvp-4",
+          "event_name": "workshop-1",
+          "attendee_name": "user3@attendees.local"
         },
         {
           "rsvp_id": "rsvp-5",
           "event_ref": "panel-1",
           "attendee_ref": "user4@attendees.local",
-          "status": "confirmed"
+          "status": "confirmed",
+          "name": "rsvp-5",
+          "event_name": "panel-1",
+          "attendee_name": "user4@attendees.local"
         },
         {
           "rsvp_id": "rsvp-6",
           "event_ref": "panel-1",
           "attendee_ref": "user5@attendees.local",
-          "status": "confirmed"
+          "status": "confirmed",
+          "name": "rsvp-6",
+          "event_name": "panel-1",
+          "attendee_name": "user5@attendees.local"
         },
         {
           "rsvp_id": "rsvp-7",
           "event_ref": "meetup-1",
           "attendee_ref": "user2@attendees.local",
-          "status": "declined"
+          "status": "declined",
+          "name": "rsvp-7",
+          "event_name": "meetup-1",
+          "attendee_name": "user2@attendees.local"
         }
       ]
     }
@@ -1956,8 +1977,8 @@ const REPORT_DATA = {
     "effortless-postgres": {
       "substrate": "effortless-postgres",
       "total_fields_tested": 182,
-      "fields_passed": 161,
-      "fields_failed": 21,
+      "fields_passed": 182,
+      "fields_failed": 0,
       "elapsed_seconds": 0.0,
       "entities": {
         "venues": {
@@ -1992,130 +2013,9 @@ const REPORT_DATA = {
         },
         "rsv_ps": {
           "fields_tested": 21,
-          "fields_passed": 0,
-          "fields_failed": 21,
-          "failures": [
-            {
-              "pk": "rsvp-1",
-              "field": "name",
-              "expected": "None",
-              "actual": "rsvp-1"
-            },
-            {
-              "pk": "rsvp-1",
-              "field": "event_name",
-              "expected": "None",
-              "actual": "tech-talk-1"
-            },
-            {
-              "pk": "rsvp-1",
-              "field": "attendee_name",
-              "expected": "None",
-              "actual": "user1@attendees.local"
-            },
-            {
-              "pk": "rsvp-2",
-              "field": "name",
-              "expected": "None",
-              "actual": "rsvp-2"
-            },
-            {
-              "pk": "rsvp-2",
-              "field": "event_name",
-              "expected": "None",
-              "actual": "tech-talk-1"
-            },
-            {
-              "pk": "rsvp-2",
-              "field": "attendee_name",
-              "expected": "None",
-              "actual": "user2@attendees.local"
-            },
-            {
-              "pk": "rsvp-3",
-              "field": "name",
-              "expected": "None",
-              "actual": "rsvp-3"
-            },
-            {
-              "pk": "rsvp-3",
-              "field": "event_name",
-              "expected": "None",
-              "actual": "workshop-1"
-            },
-            {
-              "pk": "rsvp-3",
-              "field": "attendee_name",
-              "expected": "None",
-              "actual": "user1@attendees.local"
-            },
-            {
-              "pk": "rsvp-4",
-              "field": "name",
-              "expected": "None",
-              "actual": "rsvp-4"
-            },
-            {
-              "pk": "rsvp-4",
-              "field": "event_name",
-              "expected": "None",
-              "actual": "workshop-1"
-            },
-            {
-              "pk": "rsvp-4",
-              "field": "attendee_name",
-              "expected": "None",
-              "actual": "user3@attendees.local"
-            },
-            {
-              "pk": "rsvp-5",
-              "field": "name",
-              "expected": "None",
-              "actual": "rsvp-5"
-            },
-            {
-              "pk": "rsvp-5",
-              "field": "event_name",
-              "expected": "None",
-              "actual": "panel-1"
-            },
-            {
-              "pk": "rsvp-5",
-              "field": "attendee_name",
-              "expected": "None",
-              "actual": "user4@attendees.local"
-            },
-            {
-              "pk": "rsvp-6",
-              "field": "name",
-              "expected": "None",
-              "actual": "rsvp-6"
-            },
-            {
-              "pk": "rsvp-6",
-              "field": "event_name",
-              "expected": "None",
-              "actual": "panel-1"
-            },
-            {
-              "pk": "rsvp-6",
-              "field": "attendee_name",
-              "expected": "None",
-              "actual": "user5@attendees.local"
-            },
-            {
-              "pk": "rsvp-7",
-              "field": "name",
-              "expected": "None",
-              "actual": "rsvp-7"
-            },
-            {
-              "pk": "rsvp-7",
-              "field": "event_name",
-              "expected": "None",
-              "actual": "meetup-1"
-            }
-          ]
+          "fields_passed": 21,
+          "fields_failed": 0,
+          "failures": []
         }
       },
       "error": null,
@@ -2124,9 +2024,18 @@ const REPORT_DATA = {
           "status": "success",
           "duration_seconds": 0.0,
           "exit_code": 0,
-          "score": 88.46153846153845
+          "score": 100.0
         },
-        "last_successful_run": null
+        "last_successful_run": {
+          "duration_seconds": 0.0,
+          "status": "success",
+          "test_results": {
+            "total_fields_tested": 182,
+            "fields_passed": 182,
+            "fields_failed": 0,
+            "score": 100.0
+          }
+        }
       },
       "test_answers": {
         "assignments": [
@@ -2442,43 +2351,64 @@ const REPORT_DATA = {
             "rsvp_id": "rsvp-1",
             "event_ref": "tech-talk-1",
             "attendee_ref": "user1@attendees.local",
-            "status": "confirmed"
+            "status": "confirmed",
+            "name": "rsvp-1",
+            "event_name": "tech-talk-1",
+            "attendee_name": "user1@attendees.local"
           },
           {
             "rsvp_id": "rsvp-2",
             "event_ref": "tech-talk-1",
             "attendee_ref": "user2@attendees.local",
-            "status": "confirmed"
+            "status": "confirmed",
+            "name": "rsvp-2",
+            "event_name": "tech-talk-1",
+            "attendee_name": "user2@attendees.local"
           },
           {
             "rsvp_id": "rsvp-3",
             "event_ref": "workshop-1",
             "attendee_ref": "user1@attendees.local",
-            "status": "confirmed"
+            "status": "confirmed",
+            "name": "rsvp-3",
+            "event_name": "workshop-1",
+            "attendee_name": "user1@attendees.local"
           },
           {
             "rsvp_id": "rsvp-4",
             "event_ref": "workshop-1",
             "attendee_ref": "user3@attendees.local",
-            "status": "waitlist"
+            "status": "waitlist",
+            "name": "rsvp-4",
+            "event_name": "workshop-1",
+            "attendee_name": "user3@attendees.local"
           },
           {
             "rsvp_id": "rsvp-5",
             "event_ref": "panel-1",
             "attendee_ref": "user4@attendees.local",
-            "status": "confirmed"
+            "status": "confirmed",
+            "name": "rsvp-5",
+            "event_name": "panel-1",
+            "attendee_name": "user4@attendees.local"
           },
           {
             "rsvp_id": "rsvp-6",
             "event_ref": "panel-1",
             "attendee_ref": "user5@attendees.local",
-            "status": "confirmed"
+            "status": "confirmed",
+            "name": "rsvp-6",
+            "event_name": "panel-1",
+            "attendee_name": "user5@attendees.local"
           },
           {
             "rsvp_id": "rsvp-7",
             "event_ref": "meetup-1",
             "attendee_ref": "user2@attendees.local",
-            "status": "declined"
+            "status": "declined",
+            "name": "rsvp-7",
+            "event_name": "meetup-1",
+            "attendee_name": "user2@attendees.local"
           }
         ]
       },
@@ -2874,43 +2804,64 @@ const REPORT_DATA = {
         "rsvp_id": "rsvp-1",
         "event_ref": "tech-talk-1",
         "attendee_ref": "user1@attendees.local",
-        "status": "confirmed"
+        "status": "confirmed",
+        "name": "rsvp-1",
+        "event_name": "tech-talk-1",
+        "attendee_name": "user1@attendees.local"
       },
       {
         "rsvp_id": "rsvp-2",
         "event_ref": "tech-talk-1",
         "attendee_ref": "user2@attendees.local",
-        "status": "confirmed"
+        "status": "confirmed",
+        "name": "rsvp-2",
+        "event_name": "tech-talk-1",
+        "attendee_name": "user2@attendees.local"
       },
       {
         "rsvp_id": "rsvp-3",
         "event_ref": "workshop-1",
         "attendee_ref": "user1@attendees.local",
-        "status": "confirmed"
+        "status": "confirmed",
+        "name": "rsvp-3",
+        "event_name": "workshop-1",
+        "attendee_name": "user1@attendees.local"
       },
       {
         "rsvp_id": "rsvp-4",
         "event_ref": "workshop-1",
         "attendee_ref": "user3@attendees.local",
-        "status": "waitlist"
+        "status": "waitlist",
+        "name": "rsvp-4",
+        "event_name": "workshop-1",
+        "attendee_name": "user3@attendees.local"
       },
       {
         "rsvp_id": "rsvp-5",
         "event_ref": "panel-1",
         "attendee_ref": "user4@attendees.local",
-        "status": "confirmed"
+        "status": "confirmed",
+        "name": "rsvp-5",
+        "event_name": "panel-1",
+        "attendee_name": "user4@attendees.local"
       },
       {
         "rsvp_id": "rsvp-6",
         "event_ref": "panel-1",
         "attendee_ref": "user5@attendees.local",
-        "status": "confirmed"
+        "status": "confirmed",
+        "name": "rsvp-6",
+        "event_name": "panel-1",
+        "attendee_name": "user5@attendees.local"
       },
       {
         "rsvp_id": "rsvp-7",
         "event_ref": "meetup-1",
         "attendee_ref": "user2@attendees.local",
-        "status": "declined"
+        "status": "declined",
+        "name": "rsvp-7",
+        "event_name": "meetup-1",
+        "attendee_name": "user2@attendees.local"
       }
     ]
   },

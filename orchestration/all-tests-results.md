@@ -2,25 +2,25 @@
 
 ## Configuration
 
-- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/guessing-game/effortless-rulebook/guessing-game-rulebook.json`
+- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/community-event-planner/effortless-rulebook/community-event-planner-rulebook.json`
 - **Substrates Tested:** 1
-- **Computed Columns Tested:** 14
+- **Computed Columns Tested:** 26
 
 ## Summary by Substrate
 
 | Substrate | Passed | Failed | Total | Score | Duration | Status |
 |-----------|--------|--------|-------|-------|----------|--------|
-| effortless-postgres | 72 | 9 | 81 | 88.9% | 5s | FAIL |
+| effortless-postgres | 182 | 0 | 182 | 100.0% | 5s | PASS |
 
 ## Overall Statistics
 
 | Metric | Value |
 |--------|-------|
 | Total Substrates | 1 |
-| Total Fields Tested | 81 |
-| Total Passed | 72 |
-| Total Failed | 9 |
-| Overall Score | 88.9% |
+| Total Fields Tested | 182 |
+| Total Passed | 182 |
+| Total Failed | 0 |
+| Overall Score | 100.0% |
 | Total Duration | 5s |
 
 ---

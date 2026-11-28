@@ -5,17 +5,17 @@
 | Metric | Value |
 |--------|-------|
 | Total Fields Tested | 182 |
-| Passed | 161 |
-| Failed | 21 |
-| Score | 88.5% |
+| Passed | 182 |
+| Failed | 0 |
+| Score | 100.0% |
 | Duration | 5s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
-| Scalar (calculated) | 86 | 93 | 92.5% |
-| Lookup (INDEX/MATCH) | 58 | 72 | 80.6% |
+| Scalar (calculated) | 93 | 93 | 100.0% |
+| Lookup (INDEX/MATCH) | 72 | 72 | 100.0% |
 | Aggregation (COUNTIFS/SUMIFS) | 17 | 17 | 100.0% |
 
 ## Results by Entity
@@ -47,29 +47,5 @@
 
 ### rsv_ps
 
-- Fields: 0/21 (0.0%)
+- Fields: 21/21 (100.0%)
 - Computed columns: name, event_name, attendee_name
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| rsvp-1 | name | None | rsvp-1 |
-| rsvp-1 | event_name | None | tech-talk-1 |
-| rsvp-1 | attendee_name | None | user1@attendees.local |
-| rsvp-2 | name | None | rsvp-2 |
-| rsvp-2 | event_name | None | tech-talk-1 |
-| rsvp-2 | attendee_name | None | user2@attendees.local |
-| rsvp-3 | name | None | rsvp-3 |
-| rsvp-3 | event_name | None | workshop-1 |
-| rsvp-3 | attendee_name | None | user1@attendees.local |
-| rsvp-4 | name | None | rsvp-4 |
-| rsvp-4 | event_name | None | workshop-1 |
-| rsvp-4 | attendee_name | None | user3@attendees.local |
-| rsvp-5 | name | None | rsvp-5 |
-| rsvp-5 | event_name | None | panel-1 |
-| rsvp-5 | attendee_name | None | user4@attendees.local |
-| rsvp-6 | name | None | rsvp-6 |
-| rsvp-6 | event_name | None | panel-1 |
-| rsvp-6 | attendee_name | None | user5@attendees.local |
-| rsvp-7 | name | None | rsvp-7 |
-| rsvp-7 | event_name | None | meetup-1 |
-| ... | ... | (1 more) | ... |

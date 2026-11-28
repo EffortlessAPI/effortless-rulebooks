@@ -8843,6 +8843,12 @@
         "Domain": "domain-guessing-game",
         "RanOn": "2026-11-28T13:40:28",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 88.88888888888889}, \"last_successful_run\": null}}"
+      },
+      {
+        "ConformanceRunId": "run-community-event-planner-20261128-134339",
+        "Domain": "domain-community-event-planner",
+        "RanOn": "2026-11-28T13:43:39",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 182, \"fields_passed\": 182, \"fields_failed\": 0, \"score\": 100.0}}}}"
       }
     ]
   },
@@ -13909,6 +13915,17 @@
         "FieldsTested": null,
         "FieldsPassed": null,
         "FieldsFailed": null,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-community-event-planner-20261128-134339:effortless-postgres",
+        "Run": "run-community-event-planner-20261128-134339",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 182,
+        "FieldsPassed": 182,
+        "FieldsFailed": 0,
         "DurationSeconds": 0.0
       }
     ]
