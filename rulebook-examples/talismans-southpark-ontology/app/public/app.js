@@ -16,7 +16,11 @@
     history.replaceState(null, '', location.pathname);
   }
   let mode = localStorage.getItem('southpark.mode') === 'tools' ? 'tools' : 'original';
-  let engineId = localStorage.getItem('erb.backend');
+  let engineId = localStorage.getItem('erb.backend');   // the engine picked in the tools
+  let originalId = null;        // the engine her explainer is computed by: the rulebook's default engine (TypeScript)
+  // Talisman's page runs in the browser, so the first view is always the rulebook's default engine;
+  // the tools compute with whichever engine was picked there.
+  const engineNow = () => (mode === 'original' ? originalId : engineId);
   let pos = {};                 // node key -> [x, y]; layout and dragging are the page's own
   let slotIndex = 0, seen = {}, selected = null, selectedEdge = null, drag = null, explainerReady = false;
 
@@ -35,7 +39,7 @@
 
   async function api(method, url, body) {
     const headers = { 'content-type': 'application/json' };
-    if (engineId) headers['X-ERB-Backend'] = engineId;
+    if (engineNow()) headers['X-ERB-Backend'] = engineNow();
     const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
     const json = await res.json();
     if (!res.ok) throw new Error(json.error || `${method} ${url} answered ${res.status}`);
@@ -272,6 +276,7 @@
   // The tools layer: which engine computes the page, how the engines compare, and what each tool adds.
   function renderTools() {
     document.body.dataset.mode = mode;
+    document.body.dataset.engine = engineNow();
     window.RulebookAdmin.steps($('steps'), P.texts, mode === 'tools' ? 2 : 1);
     const current = engines.find((e) => e.id === engineId);
     $('engines').innerHTML = engines.map((e) =>
@@ -381,7 +386,13 @@
 
   document.addEventListener('click', (e) => {
     const m = e.target.closest('[data-mode-choice]');
-    if (m) { mode = m.dataset.modeChoice; localStorage.setItem('southpark.mode', mode); render(); return; }
+    if (m) {
+      const before = engineNow();
+      mode = m.dataset.modeChoice; localStorage.setItem('southpark.mode', mode);
+      if (engineNow() !== before) act('GET', '/api/page', null, (page) => { P = page; });   // the other view computes on its own engine
+      else render();
+      return;
+    }
     const b = e.target.closest('[data-engine]');
     if (b && b.dataset.engine !== engineId) {
       engineId = b.dataset.engine;
@@ -398,6 +409,9 @@
     const mine = engines.find((e) => e.id === engineId && e.ok) || engines.find((e) => e.id === listed.defaultId && e.ok) || engines.find((e) => e.ok);
     if (!mine) throw new Error(engines.map((e) => `${e.label}: ${e.reason}`).join(' | '));
     engineId = mine.id;
+    const original = engines.find((e) => e.id === listed.defaultId);
+    if (!original || !original.ok) throw new Error(`Talisman's explainer is computed by the default engine ${listed.defaultId}, and it is not available: ${original ? original.reason : 'the rulebook has no such engine'}`);
+    originalId = original.id;
     editor = await api('GET', '/api/editor?form=ontology');
     P = await api('GET', '/api/page');
     applyLayout('default');

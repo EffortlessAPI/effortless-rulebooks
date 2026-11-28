@@ -34,7 +34,8 @@ python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db   #
 The app is three views of the same facts, each richer than the one before. A bar at the top
 of every page steps between them.
 
-1. **Her explainer.** Her page as she built it: the facts, the five rules, the conclusions.
+1. **Talisman's explainer.** Her page as she built it: the facts, the five rules, the conclusions,
+   computed by the generated TypeScript, as her page computes in the browser.
 2. **The ontology underneath.** The same page with its rulebook showing: three engines that
    compute it, every table, a rulebook editor, the documentation, Excel.
 3. **The town as a model.** The same facts held the way a business holds them
