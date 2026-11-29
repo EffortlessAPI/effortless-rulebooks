@@ -266,17 +266,39 @@ class PostgresEngine {
       const ids = Object.fromEntries(there.rows.map((r) => [r.relname, r.id]));
       if (Object.entries(this.filled).some(([base, id]) => ids[base] !== id)) this.forget();
       const names = await this.mapping();
-      const stale = Object.keys(this.ws.tables).filter((t) => names[t] && this.synced[t] !== this.ws.tableVersion[t]);
-      if (!stale.length) return;
+      const changed = Object.keys(this.ws.tables).filter((t) => names[t] && this.synced[t] !== this.ws.tableVersion[t]);
+      if (!changed.length) return;
+      // The database has foreign keys (a stage's, and Dev's now). Replacing a table drops the rows that
+      // point at it, so every table that points at a replaced one is replaced with it, and the whole is
+      // done in the keys' own order: rows of the tables pointed at are removed last and put back first.
+      // This is the cascade, made here because the rows are all this engine's: it can never fail on a key.
+      const fks = (await this.pool.query(`SELECT c.relname AS child, p.relname AS parent FROM pg_constraint k
+        JOIN pg_class c ON c.oid = k.conrelid JOIN pg_class p ON p.oid = k.confrelid
+        WHERE k.contype = 'f' AND c.relnamespace = 'public'::regnamespace AND c.oid <> p.oid`)).rows;
+      const tableOf = Object.fromEntries(Object.entries(names).filter(([, n]) => n).map(([t, n]) => [n.base, t]));
+      const inSet = new Set(changed);
+      for (let grew = true; grew;) {
+        grew = false;
+        for (const { child, parent } of fks) {
+          const c = tableOf[child], p = tableOf[parent];
+          if (c && p && inSet.has(p) && !inSet.has(c)) { inSet.add(c); grew = true; }
+        }
+      }
+      const stale = [];                                  // parents before children
+      for (const pending = new Set(inSet); pending.size;) {
+        const ready = [...pending].filter((t) => !fks.some(({ child, parent }) => tableOf[child] === t && tableOf[parent] && tableOf[parent] !== t && pending.has(tableOf[parent])));
+        const next = ready.length ? ready : [...pending].slice(0, 1);   // a cycle of keys: in the order given
+        for (const t of next) { stale.push(t); pending.delete(t); }
+      }
       const client = await this.pool.connect();
       try {
         await client.query('BEGIN');
         const versions = {};
+        for (const t of [...stale].reverse()) await client.query(`DELETE FROM ${names[t].base}`);   // not TRUNCATE: a stage's app role may delete rows but is refused TRUNCATE ("permission denied for table")
         for (const t of stale) {
           const { base, baseCols } = names[t];
           versions[t] = this.ws.tableVersion[t];
           const rows = this.ws.rows(t).map((row) => Object.fromEntries(Object.entries(baseCols).map(([f, c]) => [c, row[f] ?? null])));
-          await client.query(`DELETE FROM ${base}`);   // not TRUNCATE: a stage's app role may delete rows but is refused TRUNCATE ("permission denied for table")
           if (rows.length) await client.query(`INSERT INTO ${base} SELECT * FROM json_populate_recordset(null::${base}, $1::json)`, [JSON.stringify(rows)]);
         }
         await client.query('COMMIT');
