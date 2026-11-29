@@ -2,27 +2,30 @@
 
 ## Configuration
 
-- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/customer-crm/effortless-rulebook/customer-crm-rulebook.json`
-- **Substrates Tested:** 2
-- **Computed Columns Tested:** 39
+- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/a1-effortless-init-sample/effortless-rulebook/effortless-rulebook.json`
+- **Substrates Tested:** 5
+- **Computed Columns Tested:** 1
 
 ## Summary by Substrate
 
 | Substrate | Passed | Failed | Total | Score | Duration | Status |
 |-----------|--------|--------|-------|-------|----------|--------|
-| effortless-postgres | 391 | 0 | 391 | 100.0% | 5s | PASS |
-| xlsx | 132 | 259 | 391 | 33.8% | < 1s | FAIL |
+| python | 3 | 0 | 3 | 100.0% | < 1s | PASS |
+| owl | 3 | 0 | 3 | 100.0% | < 1s | PASS |
+| xlsx | 3 | 0 | 3 | 100.0% | 1s | PASS |
+| effortless-postgres | 3 | 0 | 3 | 100.0% | 5s | PASS |
+| effortless-entity-framework | 0 | 3 | 3 | 0.0% | 2s | ERROR: Script failed:  |
 
 ## Overall Statistics
 
 | Metric | Value |
 |--------|-------|
-| Total Substrates | 2 |
-| Total Fields Tested | 782 |
-| Total Passed | 523 |
-| Total Failed | 259 |
-| Overall Score | 66.9% |
-| Total Duration | 6s |
+| Total Substrates | 5 |
+| Total Fields Tested | 15 |
+| Total Passed | 12 |
+| Total Failed | 3 |
+| Overall Score | 80.0% |
+| Total Duration | 8s |
 
 ---
 

@@ -6,7 +6,7 @@
     "last_name": "Anderson",
     "role": "admin",
     "name": "alice@example.com",
-    "full_name": null
+    "full_name": "Anderson, Alice"
   },
   {
     "users_id": "bob@example.com",
@@ -15,6 +15,6 @@
     "last_name": "Baker",
     "role": "viewer",
     "name": "bob@example.com",
-    "full_name": null
+    "full_name": "Baker, Bob"
   }
 ]

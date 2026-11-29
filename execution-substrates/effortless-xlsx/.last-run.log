@@ -4,7 +4,6 @@ Effortless-XLSX Substrate Test Runner
 ==================================================
 
 Workbook: toy-rulebooks/acme-llc/effortless-xlsx/acme-llc.xlsx
-  (LibreOffice not installed — relying on cached formula values)
 Sheets: ['Customers', '_original_json']
 
   -> customers: 3 records

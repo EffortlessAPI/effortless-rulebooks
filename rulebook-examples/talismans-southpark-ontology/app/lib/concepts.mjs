@@ -15,17 +15,33 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFile } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { execFile, execFileSync } from 'node:child_process';
 import { rulebookWithRows } from './hub.mjs';
 import { syncCandidates } from './candidates.mjs';
 
 export function createConcepts({ ws, repoRoot }) {
-  const script = path.join(repoRoot, 'orchestration', 'ontology_form.py');
+  // The platform's mapping where the repository is checked out; this project's own copy (app/platform/) where
+  // it is not (a published site). The copy reads the South Park rulebook from the file the app runs on.
+  const own = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../platform/orchestration/ontology_form.py');
+  const platform = path.join(repoRoot, 'orchestration', 'ontology_form.py');
+  const script = !process.env.CONCEPTS_USE_OWN_COPY && fs.existsSync(platform) ? platform : own;
+  const env = { ...process.env, ...(script === own ? { ONTOLOGY_FORM_TEMPLATE: ws.hub.path } : {}) };
+
+  // Whether the mapping can run here at all: python3 has to be there. Looked at once. (CONCEPTS_UNAVAILABLE=1 says no, for the tests.)
+  let can = null;
+  function available() {
+    if (can === null) {
+      can = !process.env.CONCEPTS_UNAVAILABLE && fs.existsSync(script);
+      if (can) { try { execFileSync('python3', ['--version'], { stdio: 'ignore', timeout: 10000 }); } catch { can = false; } }
+    }
+    return can;
+  }
 
   // One run of the mapping. What it refuses it says on stderr in plain words (exit 1).
   function mapping(args) {
     return new Promise((resolve, reject) => {
-      execFile('python3', [script, ...args], { maxBuffer: 256 * 1024 * 1024 }, (error, stdout, stderr) => {
+      execFile('python3', [script, ...args], { maxBuffer: 256 * 1024 * 1024, env }, (error, stdout, stderr) => {
         if (!error) return resolve(stdout);
         // A published stage has no python3 and no orchestration/ folder: the concept form is not there.
         if (error.code === 'ENOENT' || /can't open file|No such file/.test(stderr)) return reject(new Error('the concept form needs Python and the platform\'s mapping, which this published site does not have'));
@@ -74,6 +90,7 @@ export function createConcepts({ ws, repoRoot }) {
   const view = (engine) => inTemp(async (dir) => JSON.parse(await mapping(['view', put(dir, 'ontology.json', (await ontology(engine)).doc)])));
 
   return {
+    available,
     view,
 
     // Edits made in the concept form ([{ op, ... }], the mapping's own vocabulary), applied to the live rows.

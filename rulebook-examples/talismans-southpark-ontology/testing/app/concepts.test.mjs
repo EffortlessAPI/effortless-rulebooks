@@ -148,9 +148,10 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       await assert.rejects(() => edit({ op: 'patch', table: 'ERBTables', key: 'isParentOf', values: { InverseOf: 'isUncleOf' } }), /'isUncleOf', which is not a property/);
       assert.equal((await api('GET', '/api/admin/changes')).changes.total, before);
 
-      // 9. Save writes the rulebook file; the concept form of the saved rows is the same.
+      // 9. Save keeps the next version (no file); Make v1 writes it into the rulebook file, and the concept form of the saved rows is the same.
       const saved = await api('POST', '/api/admin/save');
       assert.ok(saved.rows > 0);
+      await api('POST', `/api/versions/${saved.version}/make-first`);
       const onDisk = JSON.parse(fs.readFileSync(file, 'utf8'));
       assert.ok(onDisk.Things.data.some((t) => t.ThingId === 'Concert' && t.Kind === 'class'));
       assert.ok(onDisk.Properties.data.some((p) => p.PropertyId === 'performsAt' && p.RangeClass === 'Concert'));
@@ -239,12 +240,13 @@ test('Excel, both ways, on the concept rulebook: a cell edited in the concept wo
 });
 
 // The concept rulebook is also a file: the one its own rulebook editor
-// (./start.sh --concept-editor) opens and saves. Save writes it from the saved rows. An
-// edit made in the file (here: what that editor's Save leaves, a new column with a value, a
-// new class table, a new row, the rows' keys in another order, computed copies baked in)
-// is loaded back as the matching change of the ontology. A file that changed on disk is
-// someone's edit: Save never overwrites it.
-test('the concept rulebook file: Save writes it, an edit made in it is loaded into the ontology, and it is never overwritten unseen', async () => {
+// (./start.sh --concept-editor) opens and saves. It is the concept form of version 1: the build
+// and Make v1 write it, Save never does (Save keeps a version in the app's database). An edit made
+// in the file (here: what that editor's Save leaves, a new column with a value, a new class table, a
+// new row, the rows' keys in another order, computed copies baked in) is loaded back as the
+// matching change of the ontology. A file that changed on disk is someone's edit: it is never
+// overwritten unseen.
+test('the concept rulebook file: Make v1 writes it, an edit made in it is loaded into the ontology, and it is never overwritten unseen', async () => {
   const hub = copyOfHub();
   const conceptFile = path.join(path.dirname(hub), 'talismans-southpark-ontology-concepts.json');   // beside the copy, never the project's
   const app = await startApp({ engine: 'typescript', port: 43285, env: { RULEBOOK_PATH: hub } });
@@ -254,10 +256,13 @@ test('the concept rulebook file: Save writes it, an edit made in it is loaded in
     assert.deepEqual(view.file, { file: path.relative(PROJECT, conceptFile), exists: false, changedOnDisk: false, why: null });
     await assert.rejects(() => api('POST', '/api/concepts/load-file'), /There is no concept rulebook file yet/);
 
-    // Save writes the rulebook, and its concept form beside it.
+    // Save keeps the next version and writes no file; Make v1 writes the rulebook, and its concept form beside it.
     await api('POST', '/api/concepts/edit', [{ op: 'insert', table: 'Things', values: { ThingId: 'Butters', Label: 'Butters' } }]);
     let saved = await api('POST', '/api/admin/save');
-    assert.equal(saved.concept.written, true, saved.message);
+    assert.equal(saved.version, 2);
+    assert.equal(fs.existsSync(conceptFile), false, 'Save writes no concept file');
+    const made = await api('POST', '/api/versions/2/make-first');
+    assert.match(made.message, /concept rulebook was written/);
     let onDisk = JSON.parse(fs.readFileSync(conceptFile, 'utf8'));
     assert.ok(onDisk.Things.data.some((t) => t.ThingId === 'Butters'));
     assert.ok(!('Statements' in onDisk) && 'ERBTables' in onDisk);
@@ -283,10 +288,9 @@ test('the concept rulebook file: Save writes it, an edit made in it is loaded in
     assert.equal(view.file.changedOnDisk, true);
     assert.ok(view.changes.total > 0 && !view.changes.tables.Properties, 'it waits: the unsaved change here is still the only one');
 
-    // Save leaves a file it has not seen alone.
+    // Save leaves a file it has not seen alone (it writes none).
     saved = await api('POST', '/api/admin/save');
-    assert.equal(saved.concept.written, false);
-    assert.match(saved.message, /changed on disk and was not overwritten/);
+    assert.equal(saved.version, 2);
     assert.ok(JSON.parse(fs.readFileSync(conceptFile, 'utf8')).Concert, 'the edit is still in the file');
 
     // Loaded, it is the matching change of the ontology.
@@ -303,13 +307,14 @@ test('the concept rulebook file: Save writes it, an edit made in it is loaded in
     const page = await api('GET', '/api/page');
     assert.ok(facts(page).includes('Stan nickname Stan the Man') && facts(page).includes('Butters is friend of Kyle'));
 
-    // Saved, the file is written again, as the concept form of what was saved.
+    // Saved, and made version 1, the file is written again, as the concept form of what was saved.
     saved = await api('POST', '/api/admin/save');
-    assert.equal(saved.concept.written, true, saved.message);
+    assert.equal(saved.version, 3);
+    await api('POST', '/api/versions/3/make-first');
     view = await api('GET', '/api/concepts');
     assert.deepEqual(JSON.parse(fs.readFileSync(conceptFile, 'utf8')), view.concepts);
 
-    // And a file changed on disk can be overwritten from the rows, on request.
+    // And a file changed on disk can be overwritten from the rows (version 1, all saved), on request.
     fs.writeFileSync(conceptFile, '{"not": "this"}');
     assert.equal((await api('GET', '/api/concepts')).file.changedOnDisk, true);
     const written = await api('POST', '/api/concepts/write-file');

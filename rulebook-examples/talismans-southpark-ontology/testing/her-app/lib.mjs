@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import net from 'node:net';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -112,25 +113,65 @@ export function readOurs(o) {
 }
 
 // ------------------------------------------------------------------ this project's app
-// The test database, loaded from the current build (reloaded when the build's SQL changes).
+const psql = (db, q) => execFileSync('psql', ['-d', db, '-v', 'ON_ERROR_STOP=1', '-qAt', '-c', q], { encoding: 'utf8' }).trim();
+// The test database, loaded from the current build (reloaded when the build's SQL changes). No app
+// runs on it: it is what each app's own database is made from (freshDatabase).
 export function ensureTestDatabase() {
   const sql = ['01-drop-and-create-tables.sql', '02-create-functions.sql', '03-create-views.sql']
     .map((f) => fs.readFileSync(path.join(PROJECT, 'postgres-bootstrap', f), 'utf8')).join('\n');
   const stamp = `build:${crypto.createHash('sha256').update(sql).digest('hex').slice(0, 16)}`;
-  const psql = (db, q) => execFileSync('psql', ['-d', db, '-v', 'ON_ERROR_STOP=1', '-qAt', '-c', q], { encoding: 'utf8' }).trim();
   const exists = psql('postgres', `SELECT 1 FROM pg_database WHERE datname = '${TEST_DB}'`) === '1';
   const loaded = exists && psql('postgres', `SELECT shobj_description(oid, 'pg_database') FROM pg_database WHERE datname = '${TEST_DB}'`) === stamp;
   if (loaded) return;
   console.log(`(loading the test database ${TEST_DB} from this build)`);
-  if (exists) execFileSync('dropdb', [TEST_DB]);
+  if (exists) psql('postgres', `DROP DATABASE ${TEST_DB} WITH (FORCE)`);
   execFileSync('createdb', [TEST_DB]);
   execFileSync('bash', [path.join(PROJECT, 'postgres-bootstrap', 'reset-rulebook-db.sh'), TEST_DATABASE_URL], { cwd: PROJECT, stdio: 'ignore' });
   psql('postgres', `COMMENT ON DATABASE ${TEST_DB} IS '${stamp}'`);
 }
 
-// The app's real server on a test port, and a client that sends every request to one engine.
-export async function startApp({ port = 43298, engine, env = {} }) {
+// A database as the build loads it from the rulebook file, made again under this name (a copy of the
+// test database, which takes a quarter of a second). Each app a test starts runs on one of its own:
+// the app keeps its versions there (the RulebookVersions table), so two apps on one database would
+// number each other's Saves. Returns its address.
+export function freshDatabase(name) {
   ensureTestDatabase();
+  psql('postgres', `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
+  execFileSync('createdb', ['-T', TEST_DB, name]);
+  return `postgresql://postgres@localhost:5432/${name}`;
+}
+// The same database made again the slow way, as a build's database step does it (scripts/erb_project.py
+// reset_db): dropped, created and loaded by the build's reset script. Its tables are new tables (a copy of
+// the test database keeps the test database's table ids, which is how the Postgres engine tells a reload).
+export function loadDatabase(name) {
+  psql('postgres', `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
+  execFileSync('createdb', [name]);
+  const url = `postgresql://postgres@localhost:5432/${name}`;
+  execFileSync('bash', [path.join(PROJECT, 'postgres-bootstrap', 'reset-rulebook-db.sh'), url], { cwd: PROJECT, stdio: 'ignore' });
+  return url;
+}
+
+// The app's real server on a test port, and a client that sends every request to one engine.
+// A test's app needs its port to itself. When another process holds it (a second test run, a copy
+// of the app started by hand), the test's app cannot listen and the test would go on talking to the
+// other one: on 2026-11-29 the Excel round trip failed with "An export is already running" in a
+// fresh app that was not the test's. Said here, before anything starts.
+async function portFree(port) {
+  // Anything that takes a connection there holds it (a listener on 127.0.0.1 and one on every address alike).
+  // The app of the test before, stopped a moment ago, may still be on its way out: it gets 5 s.
+  const taken = () => new Promise((resolve) => {
+    const probe = net.connect({ port, host: '127.0.0.1' });
+    probe.once('connect', () => { probe.destroy(); resolve(true); });
+    probe.once('error', () => resolve(false));
+  });
+  for (let i = 0; i < 25 && await taken(); i++) await new Promise((r) => setTimeout(r, 200));
+  if (await taken()) throw new Error(`Port ${port} is already in use by another process (another test run, or a copy of the app): stop it, then run the test again`);
+}
+
+export async function startApp({ port = 43298, engine, env = {} }) {
+  await portFree(port);
+  // The app's own database, as the build loads it (one per port, made again each time), unless the test names one.
+  const databaseUrl = env.DATABASE_URL || freshDatabase(`${TEST_DB}_${port}`);
   const base = `http://127.0.0.1:${port}`;
   // The app runs on a copy of the committed rulebook unless the test names one: never on the project's own file.
   const rulebook = env.RULEBOOK_PATH ? {} : { RULEBOOK_PATH: copyOf(committedHub()) };
@@ -139,7 +180,7 @@ export async function startApp({ port = 43298, engine, env = {} }) {
   // (2026-11-28: version 8 of the owner's town, so a fresh test app opened with 3 rows to save).
   const besideHub = path.join(path.dirname(env.RULEBOOK_PATH || rulebook.RULEBOOK_PATH), path.basename(SDLAF_RULEBOOK));
   if (!env.SDLAF_RULEBOOK_PATH && !fs.existsSync(besideHub)) fs.copyFileSync(committed(SDLAF_RULEBOOK), besideHub);
-  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), DATABASE_URL: TEST_DATABASE_URL, ...rulebook, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), ...rulebook, ...env, DATABASE_URL: databaseUrl }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   server.stdout.on('data', (d) => { log += d; });
   server.stderr.on('data', (d) => { log += d; });
@@ -150,6 +191,8 @@ export async function startApp({ port = 43298, engine, env = {} }) {
     return j;
   };
   for (let i = 0; ; i++) {
+    // An app that has exited is not the one answering (it lost its port after the check above).
+    if (server.exitCode !== null) throw new Error(`The app exited (${server.exitCode}) before it answered:\n${log}`);
     try { await api('GET', '/api/health'); break; } catch (e) {
       if (i > 60) { server.kill(); throw new Error(`The app did not start:\n${log}`); }
       await new Promise((r) => setTimeout(r, 200));
@@ -159,7 +202,7 @@ export async function startApp({ port = 43298, engine, env = {} }) {
   const mine = engine && health.engines.find((e) => e.id === engine);
   if (engine && !mine) { server.kill(); throw new Error(`The app has no engine ${engine}; it has ${health.engines.map((e) => e.id).join(', ')}`); }
   if (mine && !mine.ok) { server.kill(); throw new Error(`Engine ${engine} is not available: ${mine.reason}`); }
-  return { api, stop: () => server.kill(), log: () => log, engines: health.engines };
+  return { api, stop: () => server.kill(), log: () => log, engines: health.engines, databaseUrl };
 }
 
 // ------------------------------------------------------------------ a seeded random generator

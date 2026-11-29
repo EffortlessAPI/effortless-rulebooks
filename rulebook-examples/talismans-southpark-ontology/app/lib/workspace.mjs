@@ -1,6 +1,8 @@
 // The live rows: the rulebook's stored rows as they are right now, with every
 // edit the page or the admin has made since the last save. Every engine computes
-// from these rows; Save writes them back to the rulebook file.
+// from these rows. What they are compared with (saved) is the version they are at:
+// version 1 is the rulebook file, a later one a Save kept in the app's database
+// (lib/versions.mjs). Only Make v1 writes the file (writeFile).
 import { readHub, storedRows, writeHub, hashOnDisk, contentOf } from './hub.mjs';
 
 // The row of __meta__ that names the rulebook file's version, and what a version is.
@@ -31,13 +33,8 @@ function coerce(field, value, table) {
 }
 
 export class Workspace {
-  // nextVersion(current, hub, rows): the number a Save that changes the file to these rows takes
-  // (one more, by default; the app's is the number of the version that says the same, if one does).
-  // onSaved(hub): told of each Save that made the file a new version (the app keeps it as one).
-  constructor(hubPath, { nextVersion = (current) => current + 1, onSaved = () => {} } = {}) {
+  constructor(hubPath) {
     this.hubPath = hubPath;
-    this.nextVersion = nextVersion;
-    this.onSaved = onSaved;
     this.version = 0;
     this.tableVersion = {};
     this.reload();
@@ -54,18 +51,20 @@ export class Workspace {
     for (const name of Object.keys(this.tables)) { this.reindex(name); this.touch(name); }
   }
 
-  // The file was saved from outside this app (its rulebook editor, or by hand) and nothing is
-  // unsaved here: the rows it holds now are the rows. Says the version this app had, and whether
-  // the file reads differently from what was loaded before (a rewrite that changed nothing does not).
-  // A file with no version, or one that does not parse, is refused and nothing here changes.
-  // undo puts back what was loaded before, for a caller whose next step fails.
-  takeFile() {
-    const loaded = this.hub, was = this.rulebookVersion(), before = contentOf(loaded);
+  // The file was saved from outside this app (its rulebook editor, git, or by hand). edited: it reads
+  // differently from the file as loaded; its rows are then the rows (the caller makes them version
+  // 1), unless keepRows (the reader chose to keep the rows here over it). A rewrite that says the same
+  // only becomes the file this app compares with, and the rows stay the version they are at.
+  // A file with no version row, or one that does not parse, is refused and nothing here changes.
+  // undo puts back what was there before, for a caller whose next step fails.
+  takeFile({ keepRows = false } = {}) {
+    const before = this.snapshot(), was = contentOf(this.hub);
     const hub = readHub(this.hubPath);
     const row = (hub.doc.__meta__?.data || []).find((r) => r.MetaKey === VERSION_KEY);
     if (!row || !isVersion(row.StringValue)) throw new Error(`${this.hubPath} has no version: its __meta__ needs a rulebook-version row holding a whole number`);
-    this.use(hub);
-    return { was, edited: contentOf(hub) !== before, undo: () => this.use(loaded) };
+    const edited = contentOf(hub) !== was;
+    if (edited && !keepRows) this.use(hub); else { this.hub = hub; this.tables = hub.tables; }
+    return { edited, undo: () => this.restore(before) };
   }
 
   reindex(name) {
@@ -200,14 +199,21 @@ export class Workspace {
     }
   }
 
-  // A write that fails half way is undone: take a snapshot before, restore it on error.
-  snapshot() { return structuredClone(this.data); }
-  restore(snapshot) {
-    this.data = snapshot;
+  // A write that fails half way is undone: take a snapshot before, restore it on error. It holds
+  // the rows, the version they are compared with and the file as loaded.
+  snapshot() { return { data: structuredClone(this.data), saved: this.saved, hub: this.hub }; }
+  restore({ data, saved, hub }) {
+    this.hub = hub;
+    this.tables = hub.tables;
+    this.saved = saved;
+    this.setRows(data);
+  }
+  setRows(data) {
+    this.data = data;
     for (const name of Object.keys(this.tables)) { this.reindex(name); this.touch(name); }
   }
 
-  // What differs from the rulebook file: rows added, removed, and fields changed.
+  // What differs from the version the rows are at: rows added, removed, and fields changed.
   changes() {
     const out = { total: 0, tables: {} };
     for (const [name, t] of Object.entries(this.tables)) {
@@ -232,8 +238,7 @@ export class Workspace {
   hubHashOnDisk() { return hashOnDisk(this.hubPath); }
   hubChangedOnDisk() { return this.hubHashOnDisk() !== this.hub.hash; }
 
-  // The rulebook file's version: the number its __meta__ carries, which a reader quotes to
-  // name the file they saw. It belongs to the file, so it is stamped by the one writer (save).
+  // The version the rows are at: the number the rows' __meta__ carries (stamped by settle).
   rulebookVersion() {
     const row = this.get('__meta__', VERSION_KEY);
     const n = row && isVersion(row.StringValue) ? Number(row.StringValue) : NaN;
@@ -241,28 +246,32 @@ export class Workspace {
     return n;
   }
 
-  // Writes the rows into the file. A save that changes it is the file's next version; a save
-  // the file refuses (it changed on disk) is none. Returns how many rows the save changed.
-  // edited: the file was just taken as someone saved it from outside, with the version number
-  // left as it was; that edit is the next version too, though no row differs from the file now.
-  // number: the version the file is to be (switching to a version that already exists).
-  // overwrite: the file changed on disk and the reader chose to keep this app's version over it.
-  save({ edited = false, number, overwrite = false } = {}) {
-    const changed = this.changes().total;
+  // The rows are the version numbered so (a Save kept them, or a version was switched to): the
+  // version row says the number, and nothing is unsaved.
+  settle(number) {
     const row = this.get('__meta__', VERSION_KEY);
-    const was = this.rulebookVersion();
-    const to = number ?? (changed > 0 || edited ? this.nextVersion(was, this.hub, this.data) : was);
-    const stamp = to !== was;
-    if (stamp) { row.StringValue = String(to); this.touch('__meta__'); }
+    if (!row) throw new Error(`${this.hubPath} has no version: its __meta__ needs a rulebook-version row holding a whole number`);
+    if (row.StringValue !== String(number)) { row.StringValue = String(number); this.touch('__meta__'); }
+    this.saved = structuredClone(this.data);
+  }
+
+  // Discard: the rows of the version they are at, as it was saved.
+  discard() { this.setRows(structuredClone(this.saved)); }
+
+  // Make v1: the rows written into the rulebook file as its version 1 (the one writer of the file).
+  // A file that changed on disk since it was loaded is someone else's edit and is refused.
+  writeFile() {
+    const row = this.get('__meta__', VERSION_KEY), was = row?.StringValue, saved = this.saved;
+    this.settle(1);
     try {
-      this.hub = writeHub(this.hub, this.data, { overwrite });
+      this.hub = writeHub(this.hub, this.data);
     } catch (e) {
-      if (stamp) { row.StringValue = String(was); this.touch('__meta__'); }
+      row.StringValue = was;
+      this.saved = saved;
+      this.touch('__meta__');
       throw e;
     }
     this.tables = this.hub.tables;
     this.saved = storedRows(this.hub);
-    if (stamp || changed) this.onSaved(this.hub);
-    return changed;
   }
 }

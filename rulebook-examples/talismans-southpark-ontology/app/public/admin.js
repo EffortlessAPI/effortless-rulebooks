@@ -1,11 +1,17 @@
 // The rulebook admin: every table of the rulebook as a grid. Stored values are
 // editable and go straight to the live rows; computed values are shown as the
-// chosen engine computes them. Save writes the rows back into the rulebook file.
+// chosen engine computes them. Save keeps the rows as the next version, in the app's database.
 (function () {
   const $ = (id) => document.getElementById(id);
   const { esc, nameKinds } = window.RulebookAdmin;   // shared with the other pages
   const MAX_ROWS = 200, MAX_OPTIONS = 80;
   let texts = {}, live = {}, tables = [], current = null, rows = [], explainerReady = false;
+  // A table's own filters: one pick per field that links to another table, and which facts are linked.
+  let facets = {}, status = 'linked', facetsFor = null, showMeta = false;
+  // The ERB* tables and __meta__ are the rulebook's bookkeeping, not the town: the list keeps them behind a switch.
+  const isMeta = (name) => name.startsWith('ERB') || name.startsWith('__');
+  // A table whose rows say whether each holds (Statements) gets the linked / stated / concluded filter.
+  const hasStatus = (table) => !!table && table.fields.some((f) => f.name === 'Holds' && !f.stored);
   // The header every page wears: the four tabs, Save, the engine, and More for the ontology form.
   const H = window.RulebookAdmin.header({
     el: $('app-header'), step: 2, form: 'ontology',
@@ -41,17 +47,43 @@
     nameKinds(T, texts);
     document.title = T('form-switch-ontology');
     $('filter').placeholder = T('admin-filter');
-    $('tables').innerHTML = tables.map((t) =>
-      `<button type="button" data-table="${esc(t.name)}" aria-pressed="${current === t.name}">${esc(t.name)} <span>${t.rowCount}</span></button>`).join('');
+    const meta = tables.filter((t) => isMeta(t.name));
+    const button = (t) => `<button type="button" data-table="${esc(t.name)}" aria-pressed="${current === t.name}">${esc(t.name)} <span>${t.rowCount}</span></button>`;
+    $('tables').innerHTML = tables.filter((t) => !isMeta(t.name) || showMeta || t.name === current).map(button).join('')
+      + (meta.length ? `<label class="inline"><input type="checkbox" id="show-meta"${showMeta ? ' checked' : ''}> <span>${esc(T('admin-show-meta', { count: meta.length }))}</span></label>` : '');
   }
+  // The pick lists and the fact filter belong to the table shown; they are drawn again only when the table changes.
+  function drawFacets(table) {
+    if (facetsFor === table.name) return;
+    facetsFor = table.name; facets = {}; status = 'linked';
+    const picks = table.fields.filter((f) => f.stored && f.type === 'relationship').map((f) => {
+      const values = [...new Set(rows.map((r) => String(r[f.name] ?? '')).filter(Boolean))].sort();
+      return values.length > 1 && values.length <= MAX_OPTIONS
+        ? `<select data-facet="${esc(f.name)}" aria-label="${esc(f.name)}"><option value="">${esc(T('admin-any', { field: f.name }))}</option>${values.map((v) => `<option>${esc(v)}</option>`).join('')}</select>` : '';
+    }).join('');
+    const kinds = ['linked', 'stated', 'concluded', 'unlinked', 'all'];
+    $('facets').innerHTML = (hasStatus(table)
+      ? `<select id="status" aria-label="${esc(T('admin-status'))}">${kinds.map((k) => `<option value="${k}">${esc(T('admin-status-' + k))}</option>`).join('')}</select>` : '') + picks;
+  }
+  // Whether a row passes the table's own filters (a value a computed field holds is blank when the fact does not hold).
+  const passes = (table, row) => {
+    for (const [field, value] of Object.entries(facets)) if (value && String(row[field] ?? '') !== value) return false;
+    if (!hasStatus(table)) return true;
+    if (status === 'linked') return !!row.Holds;
+    if (status === 'stated') return !!row.IsInEffect;
+    if (status === 'concluded') return !!row.IsConclusion;
+    if (status === 'unlinked') return !row.Holds;
+    return true;
+  };
   async function loadTable(name) {
     current = name;
-    const computed = $('show-computed').checked ? '1' : '0';
+    const computed = $('show-computed').checked || hasStatus(tables.find((t) => t.name === name)) ? '1' : '0';
     const r = await api('GET', `/api/admin/tables/${encodeURIComponent(name)}?computed=${computed}`);
     rows = r.rows;
     for (const b of document.querySelectorAll('[data-table]')) b.setAttribute('aria-pressed', String(b.dataset.table === name));
     $('table-name').textContent = name;
     $('table-description').textContent = r.table.description;
+    drawFacets(r.table);
     renderGrid(r.table);
   }
 
@@ -75,7 +107,8 @@
     const showComputed = $('show-computed').checked;
     const fields = table.fields.filter((f) => f.stored || showComputed);
     const needle = $('filter').value.trim().toLowerCase();
-    const matching = needle ? rows.filter((row) => fields.some((f) => String(row[f.name] ?? '').toLowerCase().includes(needle))) : rows;
+    const own = rows.filter((row) => passes(table, row));
+    const matching = needle ? own.filter((row) => fields.some((f) => String(row[f.name] ?? '').toLowerCase().includes(needle))) : own;
     const shown = matching.slice(0, MAX_ROWS);
     $('row-count').textContent = T('admin-rows', { shown: shown.length, total: rows.length });
     const head = '<thead><tr><th></th>' + fields.map((f) =>
@@ -132,6 +165,11 @@
       for (const input of $('new-row').querySelectorAll('[data-new]')) values[input.dataset.new] = input.type === 'checkbox' ? input.checked : input.value;
       busy(async () => afterWrite(await api('POST', `/api/admin/tables/${encodeURIComponent(current)}/rows`, values)));
     });
+  });
+  $('tables').addEventListener('change', (e) => { if (e.target.id === 'show-meta') { showMeta = e.target.checked; busy(loadTables); } });
+  $('facets').addEventListener('change', (e) => {
+    if (e.target.id === 'status') status = e.target.value; else facets[e.target.dataset.facet] = e.target.value;
+    renderGrid(tableNow());
   });
   $('filter').addEventListener('input', () => renderGrid(tableNow()));
   $('show-computed').addEventListener('change', () => busy(() => loadTable(current)));

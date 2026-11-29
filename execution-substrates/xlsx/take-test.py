@@ -4,9 +4,10 @@ Read test answers from the xlsx substrate.
 
 GUARD: This substrate must compute calculated fields using its own native
 engine: Excel formula evaluation. It must NOT import python_only_erb_simulator
-or call compute_lookups / compute_aggregations. The local engine here is
-openpyxl's AST walker — it will fail honestly on the limits of openpyxl's
-formula engine, which is the intended demonstration. The commercial
+or call compute_lookups / compute_aggregations. With LibreOffice on the machine
+(owner, 2026-11-29) the workbook's formulas are computed by it, a real
+spreadsheet; without it, by the small evaluator in this file, which fails
+honestly where it has no function (LEFT, ...). The commercial
 `effortless-xlsx` Effortless tool uses a server-side commercial library with
 no such gaps and is the real-engine answer when one is needed.
 
@@ -533,8 +534,14 @@ def evaluate_excel_formula(formula, row_data, headers, col_to_header):
 
 def convert_cell_value(value):
     """Convert Excel cell value to appropriate Python type."""
+    import datetime
     if value is None:
         return None
+    elif isinstance(value, datetime.datetime):
+        # A date LibreOffice computed comes back as a datetime; written as the rulebook writes it.
+        return value.date().isoformat() if value.time() == datetime.time() else value.isoformat()
+    elif isinstance(value, (datetime.date, datetime.time)):
+        return value.isoformat()
     elif isinstance(value, bool):
         return value
     elif isinstance(value, (int, float)):
@@ -550,6 +557,23 @@ def convert_cell_value(value):
             return None
         return value
     return value
+
+
+_RECALCULATED = {}
+
+
+def spreadsheet_values(xlsx_path):
+    """The workbook as LibreOffice computes it (orchestration/shared.py recalculated_workbook), loaded once
+    per run, or None when LibreOffice is not on this machine and the evaluator below is all there is."""
+    key = str(Path(xlsx_path).resolve())
+    if key not in _RECALCULATED:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "orchestration"))
+        from shared import recalculated_workbook
+        import tempfile
+        copy = recalculated_workbook(xlsx_path, Path(tempfile.mkdtemp(prefix="xlsx-recalc-")))
+        _RECALCULATED[key] = load_workbook(copy, data_only=True) if copy else None
+        print(f"Formulas computed by {'LibreOffice' if copy else 'the evaluator in this file (no LibreOffice)'}")
+    return _RECALCULATED[key]
 
 
 def fill_null_fields_from_xlsx(xlsx_path, answers_path):
@@ -586,6 +610,8 @@ def fill_null_fields_from_xlsx(xlsx_path, answers_path):
     if ws is None:
         print(f"Error: Could not find worksheet with column '{pk_pascal}'")
         sys.exit(1)
+    computed = spreadsheet_values(xlsx_path)
+    computed_ws = computed[ws.title] if computed is not None else None
 
     # Get headers and build column mapping
     headers = [cell.value for cell in ws[1] if cell.value]
@@ -610,6 +636,7 @@ def fill_null_fields_from_xlsx(xlsx_path, answers_path):
         if all(cell.value is None for cell in row[:len(headers)]):
             continue
 
+        row_number = row[0].row
         # Build cell_data: col_letter -> raw value or formula string
         cell_data = {}
         for col_idx, cell in enumerate(row[:len(headers)]):
@@ -629,7 +656,9 @@ def fill_null_fields_from_xlsx(xlsx_path, answers_path):
                 # openpyxl reads {=...} as an object; its formula is .text. Copied as is, it stopped
                 # json.dump half way through the answers file (customer-crm).
                 value = value.text
-            if isinstance(value, str) and value.startswith('='):
+            if isinstance(value, str) and value.startswith('=') and computed_ws is not None:
+                value = convert_cell_value(computed_ws[f"{col_letter}{row_number}"].value)
+            elif isinstance(value, str) and value.startswith('='):
                 # Recursively evaluate formula
                 value = evaluate_excel_formula_recursive(value, cell_data, col_to_header, get_cell_value)
             else:
@@ -745,23 +774,47 @@ def run_multi_entity(script_dir, xlsx_path):
 
 
 def workbook_path() -> Path:
-    """The workbook the project's own `oss-rulebook-to-xlsx` step built:
-    <ERB_DOMAIN_DIR>/xlsx/rulebook.xlsx. That `/xlsx` step is what puts this
-    substrate in the run, so its output is what gets graded. The copy next to
-    this script belongs to whichever project's injector ran here last, which
-    is how star-trek was graded against customer-fullname's workbook
-    (2026-11-26; scripts/tests/test_xlsx_substrate_reads_project_workbook.py)."""
+    """The workbook the project's own `/xlsx` step built. That step is what puts this substrate in the
+    run, so its output is what gets graded. The oss tool writes rulebook.xlsx; Effortless's
+    rulebook-to-xlsx writes the -o name, else <slug of the rulebook's Name>.xlsx (its Program.cs
+    OutputFileName), so job-search-rag's is job-search-rag.xlsx. The copy next to this script belongs to
+    whichever project's injector ran here last, which is how star-trek was graded against
+    customer-fullname's workbook (2026-11-26; scripts/tests/test_xlsx_substrate_reads_project_workbook.py)."""
     domain_dir = os.environ.get("ERB_DOMAIN_DIR")
     if not domain_dir:
         raise SystemExit(
             "ERB_DOMAIN_DIR is not set. xlsx/take-test.py must be invoked by the "
             "orchestrator with ERB_DOMAIN_DIR pointing at the project being graded.")
-    path = Path(domain_dir) / "xlsx" / "rulebook.xlsx"
+    xlsx_dir = Path(domain_dir) / "xlsx"
+    path = xlsx_dir / workbook_name(Path(domain_dir), xlsx_dir)
     if not path.is_file():
         raise SystemExit(
             f"{path} does not exist. Run 'effortless build' in {domain_dir}: its "
-            f"oss-rulebook-to-xlsx step writes that workbook.")
+            f"/xlsx step writes that workbook.")
     return path
+
+
+def workbook_name(domain_dir: Path, xlsx_dir: Path) -> str:
+    import shlex
+    try:
+        steps = json.loads((domain_dir / "effortless.json").read_text()).get("ProjectTranspilers", [])
+    except (OSError, ValueError):
+        return "rulebook.xlsx"
+    step = next((t for t in steps if t.get("RelativePath") == "/xlsx"), None)
+    if not step or "oss-rulebook-to-xlsx" in (step.get("Name", "") + step.get("CommandLine", "")):
+        return "rulebook.xlsx"
+    args = shlex.split(step.get("CommandLine", ""))
+    def arg(flag):
+        return args[args.index(flag) + 1] if flag in args and args.index(flag) + 1 < len(args) else None
+    if arg("-o"):
+        return Path(arg("-o")).name
+    try:
+        rulebook = json.loads((xlsx_dir / arg("-i")).read_text())
+        name = rulebook.get("model_name") or rulebook.get("Name")
+    except (OSError, ValueError, TypeError):
+        name = None
+    slug = re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")
+    return f"{slug}.xlsx" if slug else "output.xlsx"
 
 
 def main():

@@ -79,9 +79,10 @@ test('A conflict: the page asks which version to keep, and keeps the one chosen'
 
     // Keep this app's version.
     await page.run(`document.querySelector('#conflict [data-keep="mine"]').click()`);
-    await page.until(`document.getElementById('conflict').hidden && /saved over/.test(document.getElementById('message').textContent)`, 'this app\'s version, saved');
+    await page.until(`document.getElementById('conflict').hidden && /kept in its database/.test(document.getElementById('message').textContent)`, 'this app\'s version, kept');
     assert.equal(await page.run(`document.getElementById('message').classList.contains('bad')`), false);
-    assert.deepEqual([rule(read(), 'chain'), label(read(), 'Randy')], [true, 'Randy'], 'the file holds this app\'s version');
+    assert.deepEqual([rule(read(), 'chain'), label(read(), 'Randy')], [false, 'Randy M.'], 'the file is not written: it is the editor\'s, and version 1');
+    assert.equal((await app.api('GET', '/api/admin/changes')).version, 2, 'this app\'s version is version 2');
 
     // Again, and keep the file's version: the page shows the file's rows.
     await app.api('POST', '/api/rules/domain/switch', { on: true });
@@ -101,7 +102,7 @@ test('A conflict: the page asks which version to keep, and keeps the one chosen'
 // the runtime engine, changes/saving the changes (it does not need to go to a whole other page: we
 // should be able to invoke it from anywhere anytime there are changes), export to/from excel, rulebook
 // editor." Every page wears one header: the four tabs with Save and More, then the engine. A change
-// made on one page is counted on every page, and Save on any of them writes the file.
+// made on one page is counted on every page, and Save on any of them keeps it as the next version.
 test('One header on every page: a change made anywhere is saved from anywhere', async () => {
   const port = 43279, hub = copyOfHub();
   const read = () => JSON.parse(fs.readFileSync(hub, 'utf8'));
@@ -129,7 +130,8 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
     assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), '3 · The concept form');
     await page.run(`document.getElementById('save').click()`);
     await page.until(`!document.getElementById('unsaved').classList.contains('dirty') && /Saved/.test(document.getElementById('message').textContent)`, 'saved');
-    assert.equal(read().Rules.data.find((r) => r.RuleId === 'inverse').IsEnabled, true, 'the file has the rule on');
+    assert.equal(read().Rules.data.find((r) => r.RuleId === 'inverse').IsEnabled, false, 'the file is not written (Save keeps a version in the app\'s database)');
+    assert.equal((await app.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'inverse').is_enabled, true, 'and the rows, version 2, have the rule on');
     // Her explainer, tab 1, wears the same header: a fact switched there is saved from there.
     await page.close();
     page = await openPage(`http://127.0.0.1:${port}/`);
@@ -178,6 +180,44 @@ test('Four sides of one town: a change marks the other tabs, and her graph besid
     await page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`);
     assert.equal(await page.run(`!!document.getElementById('peek-panel')`), false, 'closed');
     assert.equal(await page.run(`document.getElementById('peek').getAttribute('aria-pressed')`), 'false');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
+test('The table list hides the meta tables, and Statements shows only linked facts until asked for more', async () => {
+  const port = 43297;
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
+  const page = await openPage(`http://127.0.0.1:${port}/admin.html`);
+  const names = `[...document.querySelectorAll('#tables [data-table]')].map((b) => b.dataset.table)`;
+  const rows = `document.querySelectorAll('#grid tbody tr').length`;
+  const pick = (selector, value) => page.run(`(() => { const el = document.querySelector('${selector}'); el.value = '${value}'; el.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  try {
+    await page.until(idle, 'the admin page, loaded');
+    await page.until(`document.getElementById('table-name').textContent === 'Statements'`, 'Statements');
+    const shown = await page.run(names);
+    assert.ok(shown.includes('Statements') && shown.includes('Things'), 'the project\'s own tables are listed');
+    assert.deepEqual(shown.filter((n) => n.startsWith('ERB') || n.startsWith('__')), [], 'no meta table is listed');
+
+    // Facts that hold (stated or concluded) are the default; the candidates that do not are hidden.
+    const total = (await app.api('GET', '/api/admin/tables/Statements')).rows.length;
+    const linked = await page.run(rows);
+    assert.ok(linked > 0 && linked < total, `only linked facts are shown (${linked} of ${total})`);
+    await pick('#status', 'all');
+    assert.equal(await page.run(rows), Math.min(total, 200), 'All shows every row');
+    await pick('#status', 'unlinked');
+    assert.equal(await page.run(rows), Math.min(total - linked, 200), 'Not linked shows the rest');
+
+    // A pick on a field narrows the list.
+    await pick('#status', 'all');
+    await pick('[data-facet="Property"]', 'isParentOf');
+    const parents = await page.run(`[...document.querySelectorAll('#grid tbody tr')].every((r) => r.textContent.includes('isParentOf')) ? ${rows} : -1`);
+    assert.ok(parents > 0 && parents < total, 'a pick on Property narrows the list');
+
+    // The meta tables are one switch away.
+    await page.run(`document.getElementById('show-meta').click()`);
+    await page.until(`${names}.some((n) => n.startsWith('ERB'))`, 'the meta tables, listed');
   } finally {
     app.stop();
     await page.close();

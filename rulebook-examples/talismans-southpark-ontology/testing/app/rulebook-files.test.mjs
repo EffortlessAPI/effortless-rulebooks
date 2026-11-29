@@ -1,6 +1,6 @@
 // Both rulebook files are written in the platform's layout: standard JSON with single-line
 // leaves, one field or one row of a table per line (scripts/rulebook_layout.py, the same text
-// the generated rulebook editor's Save writes). The app's Save writes the hub through writeHub
+// the generated rulebook editor's Save writes). The app's Make v1 writes the hub through writeHub
 // and the concept rulebook file through layOut; both are held here. The committed files are
 // held by scripts/tests/test_rulebook_layout.py.
 //
@@ -22,7 +22,7 @@ const CONCEPTS = path.join(PROJECT, 'concept-rulebook', 'talismans-southpark-ont
 
 const inLayout = (text) => execFileSync('python3', [LAYOUT, '-'], { input: text, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }) === text;
 
-test('Save writes the hub with one field or one row per line', () => {
+test('Make v1 writes the hub with one field or one row per line', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-layout-'));
   const file = path.join(dir, path.basename(HUB));
   // Start from the hub as an older writer left it (one-space indent, every value on its own line).
@@ -46,7 +46,7 @@ test('the concept rulebook is written in the same layout', () => {
   assert.ok(text.split('\n').length < JSON.stringify(doc, null, 2).split('\n').length / 5, 'rows are not spread over lines');
 });
 
-// A published stage has no python3 and no scripts/ folder; Save there laid out nothing and said
+// A published stage has no python3 and no scripts/ folder; a Save there laid out nothing and said
 // "spawnSync python3 ENOENT" (found 2026-11-29, Production). layOutInNode is what it writes now.
 test('the layout written without python3 is the script\'s, byte for byte', () => {
   for (const file of [CONCEPTS, path.join(PROJECT, 'effortless-rulebook', 'effortless-rulebook.json')]) {
@@ -59,7 +59,7 @@ test('layOut fails loudly on what is not a rulebook', () => {
   assert.throws(() => layOut([1, 2]), /rulebook_layout\.py could not lay out the rulebook/);
 });
 
-// Save runs the layout inside the server, where it holds up every other request until it ends.
+// Make v1 runs the layout inside the server, where it holds up every other request until it ends.
 // Found 2026-11-27: the document was piped to the script's stdin with no time limit, and twice
 // the script sat waiting for the end of it while the app answered nothing, for hours. The
 // document now goes over as a file, and a layout that does not end fails the Save in words.

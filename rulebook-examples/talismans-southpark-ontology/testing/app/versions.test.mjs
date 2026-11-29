@@ -1,38 +1,76 @@
-// The rulebook's versions: every Save is one, kept on this machine and named by a hash of what it
-// says; version 1 is the rulebook as the repo has it; the app switches to any version and goes
-// back to only version 1 (owner, 2026-11-28: "we should always be able to reset back to only
-// having v1. Then be able to build new specific versions, and revert to them.").
+// The rulebook's versions. Version 1 is the rulebook file, what the platform builds; every Save is
+// the next version, kept in the app's own database (the RulebookVersions table) and never in a file
+// (owner, 2026-11-29: "THE PLATFORM and THE RUNNING APP are two VERY DIFFERENT things. We need the
+// VERSION of the app (v1) to live in the rulebook. ... v2, v3, v4 are EPHEMERAL at the project
+// level. ... Saving v2 should happen inside of that ephemeral dev db ... but NOT in the project's own
+// rulebook."). A version is named by a hash of what it says; the app switches to any version and goes
+// back to only version 1; Make v1 writes a version into the three files as the new version 1.
 //
 // Run: node --test testing/app/versions.test.mjs
-// Nothing here writes the project's files or its versions: the app runs on copies of the
-// committed rulebook, every request names the TypeScript engine.
+// Nothing here writes the project's files or its database: the app runs on copies of the committed
+// files and on a database of its own (startApp), every request names the TypeScript engine.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { committedHub, startApp, downloadHerPage, herPage, readHer, ourApp, readOurs } from '../her-app/lib.mjs';
+import { execFileSync } from 'node:child_process';
+import { committed, committedHub, startApp, loadDatabase, downloadHerPage, herPage, readHer, ourApp, readOurs } from '../her-app/lib.mjs';
 
 const HUB_NAME = 'effortless-rulebook.json';
-const committed = () => fs.readFileSync(committedHub(), 'utf8');
+const MODEL_NAME = 'talismans-southpark-sdlaf-rulebook.json';
+const CONCEPT_NAME = 'talismans-southpark-ontology-concepts.json';
+const NO_MODEL_DATABASE = 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never';
+const PORT = 43299;
 
-async function app() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-versions-'));
-  const hub = path.join(dir, HUB_NAME), original = path.join(dir, 'version-1.json');
-  fs.writeFileSync(hub, committed());
-  fs.writeFileSync(original, committed());
-  const running = await startApp({ port: 43299, engine: 'typescript', env: { RULEBOOK_PATH: hub, RULEBOOK_V1_PATH: original,
-    SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
-  return { ...running, dir, hub };
+// An app on the committed three files, in a folder of its own. env: more settings (DATABASE_URL to
+// start again on the database of an app before).
+async function app({ dir, hubText, env = {} } = {}) {
+  dir ??= fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-versions-'));
+  const hub = path.join(dir, HUB_NAME);
+  if (!fs.existsSync(hub)) fs.writeFileSync(hub, hubText ?? fs.readFileSync(committedHub(), 'utf8'));
+  for (const [name, source] of [[MODEL_NAME, `talismans-southpark-sdlaf/effortless-rulebook/${MODEL_NAME}`], [CONCEPT_NAME, `concept-rulebook/${CONCEPT_NAME}`]]) {
+    if (!fs.existsSync(path.join(dir, name))) fs.copyFileSync(committed(source), path.join(dir, name));
+  }
+  const running = await startApp({ port: PORT, engine: 'typescript', env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: NO_MODEL_DATABASE, ...env } });
+  const files = [hub, path.join(dir, MODEL_NAME), path.join(dir, CONCEPT_NAME)];
+  const sql = (query) => execFileSync('psql', ['-d', running.databaseUrl, '-v', 'ON_ERROR_STOP=1', '-qAt', '-F', '|', '-c', query], { encoding: 'utf8' }).trim();
+  return { ...running, dir, hub, files, sql };
 }
+// Each file's text and time: what "not written" means.
+const look = (files) => files.map((f) => ({ file: path.basename(f), text: fs.readFileSync(f, 'utf8'), mtime: fs.statSync(f).mtimeMs }));
+const versionIn = (file) => JSON.parse(fs.readFileSync(file, 'utf8')).__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue;
 const town = async (a) => (await a.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].Summary;
 const listed = async (a) => (await a.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => f.statement_id).sort();
+// The versions the database holds (set aside or not), as "number|name|set aside".
+const kept = (a) => a.sql("SELECT number, coalesce(version_name, ''), set_aside_at IS NOT NULL FROM vw_rulebook_versions ORDER BY number, saved_at").split('\n').filter(Boolean);
+
+test('Save writes none of the three rulebook files: the version is a row of the app\'s database', async () => {
+  const a = await app();
+  try {
+    const before = look(a.files);
+    await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
+    const saved = await a.api('POST', '/api/admin/save', { name: 'Kenny moves in' });
+    assert.equal(saved.version, 2);
+    assert.deepEqual(look(a.files), before, 'the rulebook file, the model file and the concept file are as they were, text and time');
+    assert.deepEqual(kept(a), ['2|Kenny moves in|f'], 'version 2 is a row of the database');
+    assert.equal(a.sql('SELECT hash FROM vw_rulebook_versions'), (await a.api('GET', '/api/versions')).hash, 'with the hash of what it says');
+    assert.equal(a.sql('SELECT base_number FROM vw_rulebook_versions'), '1', 'saved from version 1');
+    assert.ok(JSON.parse(a.sql('SELECT rows_json FROM vw_rulebook_versions')).Statements.some((s) => s.Subject === 'Kenny'), 'and its stored rows');
+    assert.equal(fs.existsSync(path.join(a.dir, '.rulebook-versions')), false, 'nothing is kept on disk');
+    const state = await a.api('GET', '/api/admin/changes');
+    assert.deepEqual([state.version, state.unsavedTotal, state.hubChangedOnDisk, state.conflict], [2, 0, false, null], 'and nothing is left to save');
+  } finally {
+    a.stop();
+  }
+});
 
 test('saves are versions, named by a hash; any of them can be switched to, and reset leaves only version 1', async () => {
   const a = await app();
   try {
+    const files = look(a.files);
     let v = await a.api('GET', '/api/versions');
-    assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'the committed rulebook is version 1');
+    assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'the rulebook file is version 1');
     assert.match(v.hash, /^[0-9a-f]{64}$/);
     const original = { hash: v.hash, facts: await listed(a), town: await town(a) };
     assert.equal(original.town, '10 stated facts, 0 conclusions, 0 contradictions');
@@ -47,7 +85,7 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, null], [2, 'Kenny moves in'], [3, null]]);
     assert.equal(v.current, 3);
     assert.equal(new Set(v.versions.map((x) => x.hash)).size, 3, 'three different towns, three hashes');
-    assert.ok(fs.existsSync(path.join(a.dir, '.rulebook-versions', 'v2.json')) && fs.existsSync(path.join(a.dir, '.rulebook-versions', 'v3.json')));
+    assert.deepEqual(kept(a), ['2|Kenny moves in|f', '3||f']);
     const third = { hash: v.hash, facts: await listed(a), town: await town(a) };
     assert.equal(third.town, '11 stated facts, 3 conclusions, 0 contradictions');
 
@@ -55,23 +93,20 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     await a.api('POST', '/api/rules/chain/switch', { on: true });
     await assert.rejects(() => a.api('POST', '/api/versions/1/switch'), /not saved yet/);
     await a.api('POST', '/api/admin/discard');
+    assert.equal((await a.api('GET', '/api/admin/changes')).unsavedTotal, 0, 'discard goes back to version 3');
+    assert.deepEqual(await listed(a), third.facts);
 
-    // Back to version 1: her ten facts, in every view and in every file.
+    // Back to version 1: her ten facts, in every view.
     v = await a.api('POST', '/api/versions/1/switch');
     assert.deepEqual([v.current, v.hash], [1, original.hash]);
     assert.deepEqual(await listed(a), original.facts);
     assert.equal(await town(a), original.town);
-    const files = () => ({
-      hub: JSON.parse(fs.readFileSync(a.hub, 'utf8')).__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue,
-      model: JSON.parse(fs.readFileSync(path.join(a.dir, 'talismans-southpark-sdlaf-rulebook.json'), 'utf8')).__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue,
-    });
-    assert.deepEqual(files(), { hub: '1', model: '1' });
 
-    // And forward to version 3 again: the same town, the same hash.
+    // And forward to version 3 again, from the database: the same town, the same hash.
     v = await a.api('POST', '/api/versions/3/switch');
     assert.deepEqual([v.current, v.hash, await town(a)], [3, third.hash, third.town]);
     assert.deepEqual(await listed(a), third.facts);
-    assert.deepEqual(files(), { hub: '3', model: '3' });
+    assert.equal((await a.api('GET', '/api/admin/changes')).unsavedTotal, 0, 'a version switched to has nothing to save');
 
     // A town that says what version 1 says has version 1's hash, whatever its number.
     await a.api('POST', '/api/versions/1/switch');
@@ -82,11 +117,12 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.hash, v.versions.map((x) => x.number)], [1, original.hash, [1, 2, 3, 4]], 'saying what version 1 says is version 1 again');
 
-    // Reset: only version 1 is left, and the town is the repo's.
+    // Reset: only version 1 is left, in the database too, and the town is the file's.
+    await a.api('POST', '/api/versions/3/switch');
     await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Kyle' });   // unsaved: it goes too
     v = await a.api('POST', '/api/versions/reset');
     assert.deepEqual([v.current, v.unsaved, v.versions.map((x) => x.number)], [1, 0, [1]]);
-    assert.deepEqual(fs.readdirSync(path.join(a.dir, '.rulebook-versions')), []);
+    assert.deepEqual(kept(a), []);
     assert.deepEqual(await listed(a), original.facts);
     assert.equal(await town(a), original.town);
     assert.ok(!(await a.api('GET', '/api/sdlaf')).tables.Individuals.rows.some((r) => ['Kenny', 'Butters'].includes(r.IndividualId)), 'the model has only her cast');
@@ -95,16 +131,90 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     await a.api('POST', '/api/rules/symmetric/switch', { on: true });
     await a.api('POST', '/api/admin/save', { name: 'again' });
     assert.deepEqual((await a.api('GET', '/api/versions')).versions.map((x) => [x.number, x.name]), [[1, null], [2, 'again']]);
+    assert.deepEqual(look(a.files), files, 'saving, discarding, switching and resetting wrote no file');
   } finally {
     a.stop();
   }
 });
 
-// Owner, 2026-11-28: "If we have rules, and then we change them, we should get v2, and a different
-// hash. But if we reset back to the original list of facts, we should then go back to v1 with the
-// original hash. Then a different change v3. Then undo that and re-make the 2nd change and it should
-// go back to v2." A version's number is the name of its hash: a hash not seen before is the next
-// number, a hash seen before is the number it had (the widget on effortlessapi.com's How it works).
+// The versions after 1 live in the database, so they go with it: a database the build loads again
+// from the rulebook file has only version 1. An app started again on the same database (a published
+// stage) still has them.
+test('an app started again on its database keeps the versions; a database loaded again from the file has only version 1', async () => {
+  let a = await app();
+  const { dir } = a;
+  let databaseUrl = a.databaseUrl;
+  try {
+    await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
+    await a.api('POST', '/api/admin/save', { name: 'Kenny moves in' });
+    const kenny = await listed(a);
+    a.stop();
+
+    a = await app({ dir, env: { DATABASE_URL: databaseUrl } });
+    let v = await a.api('GET', '/api/versions');
+    assert.deepEqual([v.current, v.versions.map((x) => [x.number, x.name])], [1, [[1, null], [2, 'Kenny moves in']]], 'the app opens on the file, version 1, and version 2 is still there');
+    await a.api('POST', '/api/versions/2/switch');
+    assert.deepEqual(await listed(a), kenny);
+    a.stop();
+
+    databaseUrl = loadDatabase(new URL(databaseUrl).pathname.slice(1));   // as a build's database step does
+    a = await app({ dir, env: { DATABASE_URL: databaseUrl } });
+    v = await a.api('GET', '/api/versions');
+    assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'only version 1');
+    assert.ok(!(await listed(a)).some((id) => id.startsWith('Kenny')), 'and the town is the file\'s');
+  } finally {
+    a.stop();
+  }
+});
+
+// Owner, 2026-11-29: after many test Saves, "Make v1" on a version makes it the starting point Reset
+// goes back to. It is the one thing that writes the rulebook files: the platform builds the new
+// version 1. The versions kept so far are set aside in the database, not deleted.
+test('Make v1 writes the three files as version 1, sets the earlier versions aside, and reset goes back to it', async () => {
+  const a = await app();
+  try {
+    await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
+    await a.api('POST', '/api/admin/save', { name: 'Kenny moves in' });
+    await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: true } }] });
+    await a.api('POST', '/api/admin/save', {});
+    let v = await a.api('GET', '/api/versions');
+    assert.equal(v.current, 3);
+    const stable = await listed(a), stableTown = await town(a), stableHash = v.hash;
+    await assert.rejects(a.api('POST', '/api/versions/1/make-first'), /already version 1/);
+    await a.api('POST', '/api/versions/2/switch');                       // made from another version than the current
+
+    v = await a.api('POST', '/api/versions/3/make-first');
+    assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'version 3 is version 1, and the only one');
+    assert.equal(v.hash, stableHash, 'what the rules say did not change');
+    assert.deepEqual(await listed(a), stable);
+    assert.deepEqual(kept(a), ['2|Kenny moves in|t', '3||t'], 'the earlier versions are set aside, not deleted');
+
+    // The three files say it, each as version 1.
+    const [hub, model, concepts] = a.files;
+    assert.deepEqual([versionIn(hub), versionIn(model), versionIn(concepts)], ['1', '1', '1']);
+    assert.ok(JSON.parse(fs.readFileSync(hub, 'utf8')).Statements.data.some((s) => s.Subject === 'Kenny'), 'the rulebook file holds Kenny');
+    assert.equal(JSON.parse(fs.readFileSync(hub, 'utf8')).Rules.data.find((r) => r.RuleId === 'inverse').IsEnabled, true, 'and the Inverse rule on');
+    assert.ok(JSON.parse(fs.readFileSync(model, 'utf8')).Individuals.data.some((r) => r.IndividualId === 'Kenny'), 'the model file too');
+    assert.ok(JSON.parse(fs.readFileSync(concepts, 'utf8')).Things.data.some((r) => r.ThingId === 'Kenny'), 'and the concept file');
+    const state = await a.api('GET', '/api/admin/changes');
+    assert.deepEqual([state.unsavedTotal, state.hubChangedOnDisk, state.conflict, state.file.changedOnDisk, state.model.changedOnDisk], [0, false, null, false, false], 'the app wrote them: no conflict, nothing to take in');
+
+    // A change after it is version 2; reset goes back to the new version 1, not to the repo's.
+    const files = look(a.files);
+    await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Stan' });
+    await a.api('POST', '/api/admin/save', {});
+    v = await a.api('GET', '/api/versions');
+    assert.deepEqual([v.current, v.versions.map((x) => x.number)], [2, [1, 2]]);
+    v = await a.api('POST', '/api/versions/reset');
+    assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]]);
+    assert.deepEqual(await listed(a), stable);
+    assert.equal(await town(a), stableTown);
+    assert.deepEqual(look(a.files), files, 'and neither wrote a file');
+  } finally {
+    a.stop();
+  }
+});
+
 test('version 1 is her page as it opens: Marvin is Randy\'s parent, and every rule is off', async () => {
   const a = await app();
   try {
@@ -122,6 +232,11 @@ test('version 1 is her page as it opens: Marvin is Randy\'s parent, and every ru
   }
 });
 
+// Owner, 2026-11-28: "If we have rules, and then we change them, we should get v2, and a different
+// hash. But if we reset back to the original list of facts, we should then go back to v1 with the
+// original hash. Then a different change v3. Then undo that and re-make the 2nd change and it should
+// go back to v2." A version's number is the name of its hash: a hash not seen before is the next
+// number, a hash seen before is the number it had (the widget on effortlessapi.com's How it works).
 test('a version is its hash: going back to what a version says is that version again, with its number and its name', async () => {
   const a = await app();
   const save = async (name) => { await a.api('POST', '/api/admin/save', name ? { name } : {}); return a.api('GET', '/api/versions'); };
@@ -166,6 +281,7 @@ test('a version is its hash: going back to what a version says is that version a
     v = await save();
     assert.deepEqual(at(v), at(v1));
     assert.deepEqual(v.versions.map((x) => x.number), [1, 2, 3, 4], 'no version was made twice');
+    assert.deepEqual(kept(a).map((r) => r.split('|')[0]), ['2', '3', '4'], 'nor kept twice');
   } finally {
     a.stop();
   }
@@ -201,57 +317,23 @@ test('a cell changed a to b to c and back to a is version 1 again; the next chan
   }
 });
 
-test('a rulebook the app finds unlike version 1 is kept as a version when the app starts', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-versions-start-'));
-  const hub = path.join(dir, HUB_NAME), original = path.join(dir, 'version-1.json');
-  fs.writeFileSync(original, committed());
-  const doc = JSON.parse(committed());
+// Version 1 is the file as the app finds it, whatever number its __meta__ carries (on 2026-11-29 the
+// project's file said 9, from the days when Save wrote it). Found 2026-11-28: Reset as the first thing
+// done kept the file the app had found as a version, so version 1 was not the only one left.
+test('the file the app finds is version 1, whatever number it carries; reset as the first thing leaves only version 1', async () => {
+  const doc = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
   doc.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue = '7';
   doc.Rules.data.find((r) => r.RuleId === 'chain').IsEnabled = true;
-  fs.writeFileSync(hub, JSON.stringify(doc));
-  const a = await startApp({ port: 43299, engine: 'typescript', env: { RULEBOOK_PATH: hub, RULEBOOK_V1_PATH: original, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+  const a = await app({ hubText: JSON.stringify(doc) });
   try {
-    const v = await a.api('GET', '/api/versions');
-    assert.deepEqual([v.current, v.versions.map((x) => x.number)], [7, [1, 7]]);
-    await a.api('POST', '/api/versions/1/switch');
-    assert.equal((await a.api('GET', '/api/versions')).current, 1);
-    await a.api('POST', '/api/versions/7/switch');
-    assert.ok((await a.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'chain').is_enabled, 'version 7 kept what the file said');
-  } finally {
-    a.stop();
-  }
-});
-
-// Found 2026-11-28 in the owner's app: Reset as the first thing done with versions (the town page's
-// button) kept the file the app had found as a version after deleting the others, so version 1 was
-// not the only one left.
-test('reset as the first thing done leaves only version 1', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-versions-reset-'));
-  const hub = path.join(dir, HUB_NAME), original = path.join(dir, 'version-1.json');
-  fs.writeFileSync(original, committed());
-  const doc = JSON.parse(committed());
-  doc.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue = '12';
-  doc.Rules.data.find((r) => r.RuleId === 'chain').IsEnabled = true;
-  fs.writeFileSync(hub, JSON.stringify(doc));
-  const a = await startApp({ port: 43299, engine: 'typescript', env: { RULEBOOK_PATH: hub, RULEBOOK_V1_PATH: original, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
-  try {
-    const v = await a.api('POST', '/api/versions/reset');
+    let v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]]);
-    assert.deepEqual(fs.readdirSync(path.join(dir, '.rulebook-versions')).filter((f) => f.endsWith('.json')), []);
+    assert.ok((await a.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'chain').is_enabled, 'version 1 is what the file says');
+    assert.equal((await a.api('GET', '/api/admin/changes')).unsavedTotal, 0, 'and nothing is unsaved');
+    v = await a.api('POST', '/api/versions/reset');
+    assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]]);
+    assert.deepEqual(kept(a), []);
   } finally {
     a.stop();
   }
-});
-
-// A published stage has no repository (found 2026-11-29, Production: "git could not give it: fatal:
-// not a git repository"). Version 1 there is the file as released, held from the app's start.
-test('without a repository, version 1 is the file as it was when the app started', async () => {
-  const { fromGit } = await import('../../app/lib/versions.mjs');
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-no-git-'));
-  const file = path.join(dir, 'effortless-rulebook.json');
-  fs.writeFileSync(file, '{"released": true}\n');
-  const original = fromGit(file);
-  fs.writeFileSync(file, '{"released": false}\n');   // a Save in the stage
-  assert.equal(original(), '{"released": true}\n');
-  fs.rmSync(dir, { recursive: true, force: true });
 });

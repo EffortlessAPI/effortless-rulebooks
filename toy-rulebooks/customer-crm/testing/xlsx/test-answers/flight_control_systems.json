@@ -7,13 +7,13 @@
     "redundancy_channels": 4,
     "unit_price": 9.3,
     "name": "FCS-EF2K-FBW4",
-    "jet_manufacturer": false,
-    "jet_generation": false,
+    "jet_manufacturer": "Eurofighter",
+    "jet_generation": 4,
     "is_triple_redundant": true,
     "is_quad_redundant": true,
     "meets_fifth_gen_spec": false,
-    "total_units_ordered": null,
-    "total_revenue": null
+    "total_units_ordered": 5,
+    "total_revenue": 46.5
   },
   {
     "flight_control_systems_id": "FCS-F16-FBW3",
@@ -23,13 +23,13 @@
     "redundancy_channels": 3,
     "unit_price": 4.2,
     "name": "FCS-F16-FBW3",
-    "jet_manufacturer": false,
-    "jet_generation": false,
+    "jet_manufacturer": "Lockheed Martin",
+    "jet_generation": 4,
     "is_triple_redundant": true,
     "is_quad_redundant": false,
     "meets_fifth_gen_spec": false,
-    "total_units_ordered": null,
-    "total_revenue": null
+    "total_units_ordered": 7,
+    "total_revenue": 29.4
   },
   {
     "flight_control_systems_id": "FCS-F16-HYB2",
@@ -39,13 +39,13 @@
     "redundancy_channels": 2,
     "unit_price": 2.1,
     "name": "FCS-F16-HYB2",
-    "jet_manufacturer": false,
-    "jet_generation": false,
+    "jet_manufacturer": "Lockheed Martin",
+    "jet_generation": 4,
     "is_triple_redundant": false,
     "is_quad_redundant": false,
     "meets_fifth_gen_spec": false,
-    "total_units_ordered": null,
-    "total_revenue": null
+    "total_units_ordered": 2,
+    "total_revenue": 4.2
   },
   {
     "flight_control_systems_id": "FCS-F18-FBW3",
@@ -55,13 +55,13 @@
     "redundancy_channels": 3,
     "unit_price": 5.8,
     "name": "FCS-F18-FBW3",
-    "jet_manufacturer": false,
-    "jet_generation": false,
+    "jet_manufacturer": "Boeing",
+    "jet_generation": 4,
     "is_triple_redundant": true,
     "is_quad_redundant": false,
     "meets_fifth_gen_spec": false,
-    "total_units_ordered": null,
-    "total_revenue": null
+    "total_units_ordered": 8,
+    "total_revenue": 46.4
   },
   {
     "flight_control_systems_id": "FCS-F22-FBL4",
@@ -71,13 +71,13 @@
     "redundancy_channels": 4,
     "unit_price": 18.5,
     "name": "FCS-F22-FBL4",
-    "jet_manufacturer": false,
-    "jet_generation": false,
+    "jet_manufacturer": "Lockheed Martin",
+    "jet_generation": 5,
     "is_triple_redundant": true,
     "is_quad_redundant": true,
-    "meets_fifth_gen_spec": false,
-    "total_units_ordered": null,
-    "total_revenue": null
+    "meets_fifth_gen_spec": true,
+    "total_units_ordered": 2,
+    "total_revenue": 37
   },
   {
     "flight_control_systems_id": "FCS-F35-FBW4",
@@ -87,12 +87,12 @@
     "redundancy_channels": 4,
     "unit_price": 12.0,
     "name": "FCS-F35-FBW4",
-    "jet_manufacturer": false,
-    "jet_generation": false,
+    "jet_manufacturer": "Lockheed Martin",
+    "jet_generation": 5,
     "is_triple_redundant": true,
     "is_quad_redundant": true,
-    "meets_fifth_gen_spec": false,
-    "total_units_ordered": null,
-    "total_revenue": null
+    "meets_fifth_gen_spec": true,
+    "total_units_ordered": 7,
+    "total_revenue": 84
   }
 ]
