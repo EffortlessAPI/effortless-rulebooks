@@ -12,6 +12,7 @@ import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { pathToFileURL } from 'node:url';
 import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { DATABASE_TABLES } from './hub.mjs';
 
 const norm = (name) => name.toLowerCase().replace(/_/g, '');
@@ -37,9 +38,9 @@ export function display(value, datatype) {
   return normalize(value, datatype);
 }
 
-function run(cmd, args, { cwd, timeoutMs = 240000 } = {}) {
+function run(cmd, args, { cwd, env, timeoutMs = 240000 } = {}) {
   return new Promise((resolve, reject) => {
-    const child = spawn(cmd, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(cmd, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
     let out = '', err = '';
     const timer = setTimeout(() => { child.kill('SIGKILL'); reject(new Error(`${cmd} ${args[0]} did not finish within ${timeoutMs / 1000}s`)); }, timeoutMs);
     child.stdout.on('data', (d) => { out += d; });
@@ -52,7 +53,33 @@ function run(cmd, args, { cwd, timeoutMs = 240000 } = {}) {
     });
   });
 }
-const runPython = (args, options) => run('python3', args, options);
+const runPython = (args, options) => run('python3', args, { env: pythonEnv(), ...options });
+
+// Where the runner is: the platform's orchestration/live_substrates.py where the repository is
+// checked out; this project's own copy (app/platform/) where only the project's folder is (a
+// published site). The runner finds its neighbours (the OWL runner, the value comparison) from
+// its own place, so the copy carries them in the same layout.
+const OWN_PLATFORM = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../platform');
+export function liveRoot(repoRoot) {
+  return !process.env.LIVE_USE_OWN_COPY && fs.existsSync(path.join(repoRoot, 'orchestration/live_substrates.py')) ? repoRoot : OWN_PLATFORM;
+}
+
+// The OWL runner needs rdflib and pyoxigraph. Where Python does not have them (a published site
+// starts with none), they are installed once into a temporary folder and found through PYTHONPATH.
+const PYDEPS = path.join(os.tmpdir(), 'southpark-pydeps');
+let packages = null;
+const pythonEnv = () => ({ ...process.env, PYTHONPATH: [PYDEPS, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) });
+export function ensurePythonPackages() {
+  if (!packages) {
+    const check = ['-c', 'import rdflib, pyoxigraph'];
+    packages = run('python3', check, { env: pythonEnv() }).catch(() =>
+      run('python3', ['-m', 'pip', 'install', '--quiet', '--target', PYDEPS, 'rdflib', 'pyoxigraph'], { timeoutMs: 300000 })
+        .then(() => run('python3', check, { env: pythonEnv() }))
+        .catch((e) => { throw new Error(`OWL needs the Python packages rdflib and pyoxigraph, and they could not be installed here: ${e.message}`); }));
+    packages.catch(() => { packages = null; });
+  }
+  return packages;
+}
 
 function select(table, rows, fields, where) {
   let out = rows;
@@ -173,7 +200,8 @@ class LiveSubstrateEngine {
         const rows = { ...this.ws.data };
         for (const name of DATABASE_TABLES) rows[name] = rows[name] || [];
         fs.writeFileSync(rowsFile, JSON.stringify(rows));
-        await runPython([path.join(this.repoRoot, 'orchestration/live_substrates.py'), 'evaluate',
+        await ensurePythonPackages();
+        await runPython([path.join(liveRoot(this.repoRoot), 'orchestration/live_substrates.py'), 'evaluate',
           '--project-dir', this.projectDir, '--substrate', this.substrate, '--rows', rowsFile, '--out', outFile]);
         const result = JSON.parse(fs.readFileSync(outFile, 'utf8'));
         this.lastMs = result.elapsedMs;
@@ -395,7 +423,7 @@ export function createEngines({ ws, projectDir, repoRoot, databaseUrl, engineRow
       const started = Date.now();
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-compare-'));
       try {
-        const args = [path.join(repoRoot, 'orchestration/live_substrates.py'), 'compare', '--project-dir', projectDir, '--answers'];
+        const args = [path.join(liveRoot(repoRoot), 'orchestration/live_substrates.py'), 'compare', '--project-dir', projectDir, '--answers'];
         const used = [], skipped = [];
         for (const row of rowsOf()) {
           const engine = get(row.EngineId);

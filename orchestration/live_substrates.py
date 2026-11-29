@@ -331,7 +331,12 @@ def _compare_values(project_dir: Path):
     is told which one first."""
     os.environ["ERB_DOMAIN"] = project_dir.name
     os.environ["ERB_DOMAIN_DIR"] = str(project_dir)
-    spec = importlib.util.spec_from_file_location("test_orchestrator", REPO_ROOT / "orchestration" / "test-orchestrator.py")
+    # A site that carries only a project's folder has no harness (it needs Postgres at import):
+    # it carries compare_values.py, which is that function's own lines.
+    harness = REPO_ROOT / "orchestration" / "test-orchestrator.py"
+    if not harness.exists():
+        harness = REPO_ROOT / "orchestration" / "compare_values.py"
+    spec = importlib.util.spec_from_file_location("test_orchestrator", harness)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.compare_values
