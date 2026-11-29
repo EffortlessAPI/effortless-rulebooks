@@ -13,7 +13,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { expectedCandidates, syncCandidates } from '../../app/lib/candidates.mjs';
-import { PROJECT, TEST_DATABASE_URL, ensureTestDatabase, startApp, committedHub } from '../her-app/lib.mjs';
+import { PROJECT, loadDatabase, startApp, committedHub } from '../her-app/lib.mjs';
 
 const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
 function copyOfHub() {
@@ -63,14 +63,16 @@ test('the workspace refuses what the rulebook does not allow', () => {
   assert.throws(() => ws.patch('Nope', 'x', {}), /no table Nope/);
 });
 
-test('Save writes the stored rows into the file, as UTF-8, and only when nobody else changed it', () => {
+// Only Make v1 writes the rulebook file (the versions after 1 are kept in the app's database).
+test('the file is written (by Make v1) with the stored rows, as UTF-8, as version 1, and only when nobody else changed it', () => {
   const file = copyOfHub();
   const ws = new Workspace(file);
   ws.patch('Rules', 'inverse', { IsEnabled: true });
   ws.patch('PageTexts', 'title', { Text: 'South Park facts — café edition' });
-  assert.equal(ws.changes().total, 2);
-  assert.equal(ws.save(), 2);
+  ws.settle(3);
+  ws.writeFile();
   assert.equal(ws.changes().total, 0);
+  assert.equal(ws.rulebookVersion(), 1);
   const text = fs.readFileSync(file, 'utf8');
   assert.ok(text.includes('café edition') && !text.includes('\\u00e9'), 'non-ASCII text is written as is, not escaped');
   const doc = JSON.parse(text), original = JSON.parse(fs.readFileSync(HUB, 'utf8'));
@@ -78,32 +80,28 @@ test('Save writes the stored rows into the file, as UTF-8, and only when nobody 
   assert.deepEqual(Object.keys(doc.Statements.data[0]), new Workspace(file).table('Statements').stored, 'rows hold stored fields only');
   const again = new Workspace(file);
   assert.equal(again.get('Rules', 'inverse').IsEnabled, true);
+  assert.equal(again.rulebookVersion(), 1, 'the file is version 1');
   // Someone else edits the file: this app must not overwrite it.
   ws.patch('Rules', 'symmetric', { IsEnabled: true });
+  ws.settle(4);
   fs.appendFileSync(file, '\n');
   assert.equal(ws.hubChangedOnDisk(), true);
-  assert.throws(() => ws.save(), /changed on disk/);
+  assert.throws(() => ws.writeFile(), /changed on disk/);
+  assert.deepEqual([ws.rulebookVersion(), ws.changes().total], [4, 0], 'and the refused write leaves the rows the version they were');
 });
 
-test('each Save that changes the file is the rulebook\'s next version, kept in the file', () => {
+test('the rows are made a version without writing the file, and Discard goes back to it', () => {
   const file = copyOfHub();
+  const before = fs.readFileSync(file, 'utf8');
   const ws = new Workspace(file);
-  const first = ws.rulebookVersion();
-  assert.ok(Number.isInteger(first) && first >= 1, `the rulebook's __meta__ names its version: ${first}`);
-  assert.equal(ws.save(), 0);
-  assert.equal(new Workspace(file).rulebookVersion(), first, 'a save that changes nothing is the same version');
   ws.patch('Rules', 'inverse', { IsEnabled: true });
-  assert.equal(ws.rulebookVersion(), first, 'an unsaved change is not a version yet');
-  assert.equal(ws.save(), 1, 'the version row is the save\'s own stamp, not one of the changed rows it reports');
-  assert.equal(ws.rulebookVersion(), first + 1);
-  assert.equal(ws.changes().total, 0);
-  assert.equal(new Workspace(file).rulebookVersion(), first + 1, 'the file carries its version');
-  // A save the file refuses is not a version.
+  assert.equal(ws.changes().total, 1);
+  ws.settle(2);
+  assert.deepEqual([ws.rulebookVersion(), ws.changes().total], [2, 0], 'the rows are version 2, nothing unsaved');
+  assert.equal(fs.readFileSync(file, 'utf8'), before, 'and the file is not written');
   ws.patch('Rules', 'symmetric', { IsEnabled: true });
-  fs.appendFileSync(file, '\n');
-  assert.throws(() => ws.save(), /changed on disk/);
-  assert.equal(ws.rulebookVersion(), first + 1);
-  assert.equal(ws.changes().total, 1, 'and the refused save leaves only the edit unsaved');
+  ws.discard();
+  assert.deepEqual([ws.get('Rules', 'symmetric').IsEnabled, ws.get('Rules', 'inverse').IsEnabled, ws.changes().total], [false, true, 0], 'Discard goes back to version 2, not to the file');
 });
 
 test('the version is the file\'s: rows loaded from elsewhere never move it, and it cannot be removed or made a word', () => {
@@ -151,13 +149,13 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
       await api('PATCH', '/api/admin/tables/FiringKinds/rows/symmetric', { Wording: 'both-ways rule' });
       page = await api('GET', '/api/page');
       assert.ok(page.conclusions.some((c) => c.card_text.startsWith('Worked out by the both-ways rule from')));
-      // 4. Save writes it all into the (temporary) rulebook; Discard after a further edit returns to what was saved.
+      // 4. Save keeps it all as the next version (in the app's database, not the file); Discard after a further edit returns to what was saved.
       const version = (await api('GET', '/api/page')).version;
       const saved = await api('POST', '/api/admin/save');
       assert.ok(saved.rows > 100);
       assert.equal(saved.version, version + 1, 'Save answers with the version it made');
       assert.equal((await api('GET', '/api/page')).version, version + 1, 'and the page shows it');
-      assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).Properties.data.some((p) => p.PropertyId === 'isSiblingOf'), true);
+      assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).Properties.data.some((p) => p.PropertyId === 'isSiblingOf'), false, 'the rulebook file is not written');
       await api('POST', '/api/rules/inverse/switch', { on: true });
       assert.equal((await api('GET', '/api/admin/changes')).changes.total, 1);
       await api('POST', '/api/admin/discard');
@@ -288,9 +286,7 @@ test('the Postgres engine mirrors the live rows again after its database is load
     await api('POST', '/api/rules/inverse/switch', { on: true });
     const live = ['Randy is child of Marvin', 'Shelly is child of Randy', 'Stan is child of Randy'];
     assert.deepEqual(await cards(), live, 'the rule switched on in the app, not saved');
-    const name = new URL(TEST_DATABASE_URL).pathname.slice(1);
-    execFileSync('psql', ['-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-qAtc', `DROP DATABASE ${name} WITH (FORCE)`]);
-    ensureTestDatabase();   // made again and loaded from the build, as reset_db does
+    loadDatabase(new URL(app.databaseUrl).pathname.slice(1));   // made again and loaded from the build, as reset_db does
     assert.deepEqual(await cards(), live, 'the page still answers for the rows the app holds');
   } finally {
     app.stop();
@@ -302,8 +298,8 @@ test('the Postgres engine mirrors the live rows again after its database is load
 // violates foreign key constraint "fk_disjoint_checks_graph" on table "disjoint_checks"`. The mirror
 // now replaces the tables that point at a changed table with it, in the keys' own order.
 test('the Postgres engine mirrors a changed table that other tables point at, with foreign keys in the database', async () => {
-  const psql = (sql) => execFileSync('psql', ['-d', new URL(TEST_DATABASE_URL).pathname.slice(1), '-v', 'ON_ERROR_STOP=1', '-qAtc', sql]);
   const app = await startApp({ engine: 'postgres', port: 43296, env: { RULEBOOK_PATH: copyOfHub() } });
+  const psql = (sql) => execFileSync('psql', ['-d', app.databaseUrl, '-v', 'ON_ERROR_STOP=1', '-qAtc', sql]);
   try {
     const { api } = app;
     await api('GET', '/api/page');

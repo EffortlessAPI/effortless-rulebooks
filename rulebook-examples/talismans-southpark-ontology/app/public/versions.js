@@ -1,5 +1,6 @@
-// The rulebook's versions (server: /api/versions). This page decides nothing: the list, the
-// hashes and which version the rulebook is on are the server's; a button asks it to save,
+// The rulebook's versions (server: /api/versions; version 1 is the rulebook file, the later ones are
+// kept in the app's database). This page decides nothing: the list, the hashes and which version the
+// rows are on are the server's; a button asks it to save,
 // switch or reset, and the page shows what it then says.
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -26,7 +27,7 @@
     $('list').innerHTML = [...V.versions].reverse().map((v) => {
       const here = v.number === V.current;
       const twin = [...V.versions].find((o) => o.hash === v.hash && o.number < v.number);
-      const name = [v.number === 1 ? T(v.isOriginal ? 'versions-original' : 'versions-start') : '', v.name || '', twin ? T('versions-same-as', { number: twin.number }) : ''].filter(Boolean).join(' · ');
+      const name = [v.number === 1 ? T('versions-original') : '', v.name || '', twin ? T('versions-same-as', { number: twin.number }) : ''].filter(Boolean).join(' · ');
       const when = v.savedAt ? new Date(v.savedAt).toLocaleString() : '';
       const first = v.number === 1 ? '' : ` <button type="button" data-first="${v.number}">${esc(T('versions-make-first'))}</button>`;
       const action = (here ? `<span class="off">${esc(T('versions-here'))}</span>` : `<button type="button" data-switch="${v.number}">${esc(T('versions-switch'))}</button>`) + first;

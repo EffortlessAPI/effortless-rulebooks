@@ -9,6 +9,11 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const STORED_TYPES = new Set(['raw', 'relationship']);
+// Tables of the rulebook whose rows the app keeps in its database, never in this file: the versions
+// after version 1 (lib/versions.mjs). The build makes them in every database like any table; here they
+// are no part of the town: not read as rows, not hashed, not saved, not mirrored by an engine (each
+// engine computes ws.tables), and not handed to Excel or the concept form (rulebookWithRows).
+export const DATABASE_TABLES = new Set(['RulebookVersions']);
 const hashOf = (text) => crypto.createHash('sha256').update(text).digest('hex');
 
 // A rulebook as the text of its file: standard JSON with single-line leaves (one field or one
@@ -83,7 +88,7 @@ export function parseHub(text, path) {
   const doc = JSON.parse(text);
   const tables = {};
   for (const [name, table] of Object.entries(doc)) {
-    if (!table || typeof table !== 'object' || !Array.isArray(table.schema)) continue;
+    if (!table || typeof table !== 'object' || !Array.isArray(table.schema) || DATABASE_TABLES.has(name)) continue;
     const fields = table.schema.map((f) => ({
       name: f.name, type: f.type || 'raw', datatype: f.datatype || 'string', nullable: f.nullable !== false,
       relatedTo: f.RelatedTo || null, formula: f.formula || null, description: f.Description || '',
@@ -125,7 +130,7 @@ export function storedRows(hub) {
   return out;
 }
 
-// Writes stored rows back into the file. Schema, descriptions and table order are
+// Writes stored rows back into the file (only Make v1 does; see lib/versions.mjs). Schema, descriptions and table order are
 // kept as they are. Computed copies are dropped: they belong to the rows that were
 // there before, and the build's compile step bakes them again.
 // A file that changed on disk since it was loaded is someone else's edit and is refused,
@@ -150,6 +155,7 @@ export function writeHub(hub, rows, { overwrite = false } = {}) {
 // generator (Excel, OWL...) is handed to build from the live state.
 export function rulebookWithRows(hub, rows) {
   const doc = JSON.parse(hub.text);
+  for (const name of DATABASE_TABLES) delete doc[name];
   for (const [name, table] of Object.entries(hub.tables)) {
     doc[name].data = rows[name].map((row) => Object.fromEntries(table.stored.map((f) => [f, row[f] ?? null])));
   }

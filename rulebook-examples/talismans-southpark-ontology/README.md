@@ -59,10 +59,10 @@ conclusions (`node --test testing/app/two-rulebooks.test.mjs`).
 | Conformance | Every engine's answers for the current facts, compared value by value with the conformance harness's own rule for when two values are equal. | "Compare the engines" |
 | Explainer | Hover a dotted value for its rule in plain words and its witness: the values it came from, down to the stated facts. | Every computed value on the page and in the admin |
 | Documentation | Every rule in plain language, in 16 languages. | `/rulespeak/rulespeak.html` |
-| Admin | Every table of the rulebook as an editable grid: rules, properties and their wiring, wording, layouts, buttons, the cast, the engines themselves. Edits apply at once on every engine. Save writes the rulebook file. | `/admin.html` |
+| Admin | Every table of the rulebook as an editable grid: rules, properties and their wiring, wording, layouts, buttons, the cast, the engines themselves. Edits apply at once on every engine. Save keeps the rows as the next version, in the app's database. | `/admin.html` |
 | The concept form | The same ontology as ordinary tables: a table of individuals, a table per class, a table or a column per property, with each property's attributes beside it. Add a person, a class, a relationship or a column there and the page shows it. | `/concepts.html` |
 | Excel | Export the current rows as a workbook with every rule as a live formula (about 30 s). Edit it in Excel and import it again (about 2 s): the edits arrive as unsaved changes. The concept form and the model export and import their own workbooks the same way. | More, in the header |
-| Rulebook editor | The platform's generated editor for tables, fields and formulas, in its own container. A second one opens the concept rulebook and a third the model's. More links to the editor of the form the tab acts on and starts it when it is not running, and a Save made there comes back into the app as the next version. | More, in the header |
+| Rulebook editor | The platform's generated editor for tables, fields and formulas, in its own container. A second one opens the concept rulebook and a third the model's. More links to the editor of the form the tab acts on and starts it when it is not running, and a Save made there comes back into the app: the rulebook file's as version 1, the concept rulebook's as the next version. | More, in the header |
 
 The tools list itself is the rulebook's `RulebookTools` table, and the engines are its
 `Engines` table.
@@ -82,8 +82,8 @@ generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`
   beside the other tabs), the version, Save (with what is unsaved, a name for the version,
   Discard and the versions beside it) and More (the tab's Excel, rulebook editor,
   documentation, explainer, file and the versions). Row 2 is which engine computes, and
-  Compare. One Save writes every rulebook file, so a change made on any tab is saved from any
-  tab. What there is to say (a saved message, a conflict, how the engines compare) appears
+  Compare. One Save keeps every form's rows as the next version, so a change made on any tab is
+  saved from any tab. What there is to say (a saved message, a conflict, how the engines compare) appears
   under them. The header stays at the top while the page scrolls.
 - **One colour marks what Effortless added.** Save, the version, Graph and the notes inside
   her cards are violet. Nothing else on her page uses that colour: the rest follows her
@@ -96,10 +96,16 @@ generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`
 - **Two editors, one colour each.** The ontology form (blue) and the concept form (purple) are
   the two admin pages over the same rows; the model (green) is the fourth tab. The tab you are
   on, the edge of the engine row and More's own part wear the colour of the form.
-- **The rulebook's version is in the header on every page.** Each Save that changes the file
-  makes the next version; with unsaved changes the label says so, because the page is then
-  no longer that version. The number is the `rulebook-version` row of the rulebook's
-  `__meta__` table, so it travels in the file (and in the concept rulebook file).
+- **The rulebook's version is in the header on every page.** Version 1 is the rulebook file,
+  what the platform builds. Each Save that changes the rows makes the next version, kept in the
+  app's own database (the rulebook's `RulebookVersions` table) and never in a file: Dev's
+  versions go when its database is loaded again from the rulebook file (a build, Rebuild), a
+  published site's stay in its database. With unsaved changes the label says so, because the
+  page is then no longer that version. Rows that say what a version says are that version (each
+  is named by a hash of what it says). `/versions.html` switches to any version, resets to only
+  version 1, and **Make v1** makes a version the new version 1: the one thing that writes the
+  rulebook file, the concept rulebook file and the model's file, so the platform builds it. The
+  versions kept until then are set aside in the database, not deleted.
 
 ## One set of rows, three engines
 
@@ -135,7 +141,8 @@ report when her page changes.
 | [`testing/app/app.test.mjs`](testing/app/app.test.mjs) | What her page cannot do, on each engine: a new property wired to the Symmetric rule by adding a row, a new name that finds its portrait, new wording, Save, Discard, and the engines still agreeing afterwards. Also the candidate generator against the rulebook's stored rows, and Save's refusal to overwrite a file someone else changed. | 7 of 7 |
 | [`testing/app/open-world.test.mjs`](testing/app/open-world.test.mjs) | Open world on each engine: a stated fact is TRUE, a fact nothing states or concludes is blank (not known, never FALSE), a rule's conclusion is TRUE, and switching a fact off leaves it not known. | 4 of 4 |
 | [`testing/app/admin-page.test.mjs`](testing/app/admin-page.test.mjs) | The admin page itself in headless Chrome (`testing/app/browser.mjs`, the DevTools pipe, no package): Add a row opens a new line that stays while you click into its boxes, and its Add button puts the row on the server. | 1 of 1 (2026-11-27) |
-| [`testing/app/editors.test.mjs`](testing/app/editors.test.mjs) | The rulebook editors from the app's side: an editor is started from its link (and one that does not start says why), and a file an editor saved is taken in as the next version, in both files, and never over something it would lose. | 4 of 4 (2026-11-27) |
+| [`testing/app/editors.test.mjs`](testing/app/editors.test.mjs) | The rulebook editors from the app's side: an editor is started from its link (and one that does not start says why), and a file an editor saved is taken in (the rulebook file as version 1, the concept rulebook as the next version) without the app writing a file, and never over something it would lose. | 6 of 6 (2026-11-29) |
+| [`testing/app/versions.test.mjs`](testing/app/versions.test.mjs) | The versions: Save writes none of the three files and keeps the version in the app's database; Switch and Reset work from there; a database loaded again has only version 1; Make v1 writes the three files as the new version 1. | 8 of 8 (2026-11-29) |
 | [`scripts/tests/test_live_substrates.py`](../../scripts/tests/test_live_substrates.py) | The platform tool: TypeScript and OWL follow a change to the live rows, agree on every computed value, and a wrong value is named. | 4 of 4 |
 
 ```bash
@@ -184,16 +191,18 @@ the generator reads correctly; the generator's defect is finding `cr-28-01`.
 | The admin (`/admin.html`) | Any stored value of any row of any table; add and delete rows | At once, on every engine |
 | The concept form (`/concepts.html`) | The individuals, each class's members, each property's facts, and the vocabulary itself: a new class, relationship, value property or column; what a link points at (domain and range); symmetric, inverse of, chain, disjoint | At once, on every engine: each edit is written as the matching change of the rulebook's things, properties and statements |
 | Excel | The stored rows, in a workbook where every rule is a live formula | As unsaved changes in the admin, to review and save. A changed formula, field or table is reported, not applied |
-| The rulebook editor (the admin's link) | Tables, fields, formulas, rows | Its Save writes the rulebook file, and the app takes the file in within a few seconds, as the next version; the concept rulebook file follows. A changed formula, field or table also needs a rebuild |
-| The concept rulebook editor (the concept form's link) | The concept rulebook: a column added to a class, a new class or property table, rows | Its Save rewrites `concept-rulebook/talismans-southpark-ontology-concepts.json`, and the app lays that file over the ontology and saves it as the next version, in both files. No rebuild: a new column there is a new property row here |
+| The rulebook editor (the admin's link) | Tables, fields, formulas, rows | Its Save writes the rulebook file, and the app takes the file in within a few seconds, as the new version 1. A changed formula, field or table also needs a rebuild |
+| The concept rulebook editor (the concept form's link) | The concept rulebook: a column added to a class, a new class or property table, rows | Its Save rewrites `concept-rulebook/talismans-southpark-ontology-concepts.json`, and the app lays that file over the ontology and saves it as the next version, in its database. No rebuild: a new column there is a new property row here |
 | The rulebook file | Anything | Rebuild |
 
-**Save** (in the admin) writes the stored rows back into the rulebook file and nothing
-else: schema, descriptions and order stay as they are. It refuses if the file changed on
-disk since the app loaded it, and the page says so. The computed copies that the build's first step
-(`compile-rulebook`) bakes into the rows are dropped by Save and baked again by the next
-build. **Discard** reloads the rows from the file. **Rebuild** runs `effortless build` and
-reloads the database.
+**Save** (in the header) keeps the stored rows as the next version, a row of the app's
+database, and writes no file. **Make v1** (on `/versions.html`) writes a version's stored rows
+into the rulebook file and nothing else: schema, descriptions and order stay as they are. It
+refuses if the file changed on disk since the app loaded it, and the page says so. The computed
+copies that the build's first step (`compile-rulebook`) bakes into the rows are dropped by Make v1
+and baked again by the next build. **Discard** goes back to the version the rows are at.
+**Rebuild** runs `effortless build` and reloads the database, so the rows are version 1 again and
+the later versions go with the old database.
 
 Rows that are data, and so editable without touching a formula: the rule explanations and
 card wording, which properties are symmetric or typed (`Properties`), and which are inverse, chained or
@@ -222,12 +231,12 @@ seconds how things stand, and that is when a file saved from outside the app is 
 
 | What changed on disk | What the app does |
 |---|---|
-| The rulebook file, with nothing unsaved here | Reloads it, brings the candidate facts in line with its things and properties, stamps it as the next version (unless it already carries another number), and writes the concept rulebook file from it |
-| The concept rulebook file, saved from the version the rulebook is at, with nothing unsaved here | Lays it over the ontology and saves: the next version, in both files |
+| The rulebook file, with nothing unsaved here | It is version 1 now: the rows are loaded from it and the candidate facts are brought in line with its things and properties. No file is written; the versions in the database stay |
+| The concept rulebook file, saved from the version the rows are at, with nothing unsaved here | Lays it over the ontology and saves: the next version, in the database. No file is written |
 | Either file, rewritten and saying the same | Nothing |
-| The rulebook file, while there are unsaved changes here | A conflict: every page with a Save asks which version to keep. **Keep this app's version** saves the rows here over the file as the next version, after keeping what the file said as a version of its own (so `/versions.html` can switch back to it). **Keep the file's version** drops the changes made here and takes the file in as in the first row |
+| The rulebook file, while there are unsaved changes here | A conflict: every page with a Save asks which version to keep. **Keep this app's version** keeps the rows here as the next version in the database, and the file is version 1 (so `/versions.html` can switch to either). **Keep the file's version** drops the changes made here and takes the file in as in the first row. Neither writes a file |
 | The concept rulebook file, while there are unsaved changes here | Waits. The concept form loads or overwrites it |
-| A concept rulebook saved from an earlier version of the rulebook | Waits: laid over the later rulebook it would undo what was saved since. **Load the concept rulebook file** brings it in as unsaved changes to review |
+| A concept rulebook saved from an earlier version of the rulebook, or from the rulebook file before it was saved from outside | Waits: laid over the later rulebook it would undo what was saved since. **Load the concept rulebook file** brings it in as unsaved changes to review |
 | Both files at once, or a rulebook file that does not parse | Waits, and offers the same choice for the rulebook file |
 | A concept rulebook the mapping refuses, a concept rulebook that already said something else when the app started | Waits |
 
@@ -381,9 +390,10 @@ an earlier one would need repeated rounds.
 - **Schema changes are not live.** The admin edits rows. Fields, formulas and tables
   change in the rulebook editor or the file, followed by a rebuild. (A new class, property
   or column of the ONTOLOGY is not a schema change: it is rows, made in the concept form.)
-- **Earlier versions are not kept by the app.** A new version is made by this app's Save and
-  by a file the app takes in from a rulebook editor; a build leaves the number as it is. The
-  number names a version, and the file's history is where it is found again.
+- **Dev's versions after 1 last as long as its database.** They are rows of the app's database,
+  so a build or a Rebuild, which loads the database again from the rulebook file, leaves only
+  version 1; starting the app again (`./start.sh`) does not load the database, and keeps them.
+  To keep a version past that, make it version 1 (Make v1) and commit the rulebook file.
 
 ## How the Excel import came to work
 

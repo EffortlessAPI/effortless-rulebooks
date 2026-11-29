@@ -155,8 +155,8 @@ window.RulebookAdmin = (function () {
   // One header on every page. Row 1: the four tabs, then the picture of her page (beside tabs 2-4),
   // the version, Save with what is unsaved, and More (the form's Excel, its rulebook editor, its
   // documentation, explainer and file, the versions). Row 2: which engine computes, and Compare.
-  // Under them, one tray for what there is to say. Save writes every file at once, so one Save serves
-  // every tab; More is each form's own.
+  // Under them, one tray for what there is to say. Save keeps every form's rows at once, as the next
+  // version in the app's database (no file is written), so one Save serves every tab; More is each form's own.
   //
   // The header asks the server how things stand every few seconds (a rulebook editor's Save,
   // another tab's edit) and has the page load what it shows again when that changed.
