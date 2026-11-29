@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import net from 'node:net';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -129,7 +130,24 @@ export function ensureTestDatabase() {
 }
 
 // The app's real server on a test port, and a client that sends every request to one engine.
+// A test's app needs its port to itself. When another process holds it (a second test run, a copy
+// of the app started by hand), the test's app cannot listen and the test would go on talking to the
+// other one: on 2026-11-29 the Excel round trip failed with "An export is already running" in a
+// fresh app that was not the test's. Said here, before anything starts.
+async function portFree(port) {
+  // Anything that takes a connection there holds it (a listener on 127.0.0.1 and one on every address alike).
+  // The app of the test before, stopped a moment ago, may still be on its way out: it gets 5 s.
+  const taken = () => new Promise((resolve) => {
+    const probe = net.connect({ port, host: '127.0.0.1' });
+    probe.once('connect', () => { probe.destroy(); resolve(true); });
+    probe.once('error', () => resolve(false));
+  });
+  for (let i = 0; i < 25 && await taken(); i++) await new Promise((r) => setTimeout(r, 200));
+  if (await taken()) throw new Error(`Port ${port} is already in use by another process (another test run, or a copy of the app): stop it, then run the test again`);
+}
+
 export async function startApp({ port = 43298, engine, env = {} }) {
+  await portFree(port);
   ensureTestDatabase();
   const base = `http://127.0.0.1:${port}`;
   // The app runs on a copy of the committed rulebook unless the test names one: never on the project's own file.
@@ -150,6 +168,8 @@ export async function startApp({ port = 43298, engine, env = {} }) {
     return j;
   };
   for (let i = 0; ; i++) {
+    // An app that has exited is not the one answering (it lost its port after the check above).
+    if (server.exitCode !== null) throw new Error(`The app exited (${server.exitCode}) before it answered:\n${log}`);
     try { await api('GET', '/api/health'); break; } catch (e) {
       if (i > 60) { server.kill(); throw new Error(`The app did not start:\n${log}`); }
       await new Promise((r) => setTimeout(r, 200));
