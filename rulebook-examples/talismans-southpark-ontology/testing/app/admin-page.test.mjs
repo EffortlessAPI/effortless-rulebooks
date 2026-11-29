@@ -183,3 +183,41 @@ test('Four sides of one town: a change marks the other tabs, and her graph besid
     await page.close();
   }
 });
+
+test('The table list hides the meta tables, and Statements shows only linked facts until asked for more', async () => {
+  const port = 43297;
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
+  const page = await openPage(`http://127.0.0.1:${port}/admin.html`);
+  const names = `[...document.querySelectorAll('#tables [data-table]')].map((b) => b.dataset.table)`;
+  const rows = `document.querySelectorAll('#grid tbody tr').length`;
+  const pick = (selector, value) => page.run(`(() => { const el = document.querySelector('${selector}'); el.value = '${value}'; el.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  try {
+    await page.until(idle, 'the admin page, loaded');
+    await page.until(`document.getElementById('table-name').textContent === 'Statements'`, 'Statements');
+    const shown = await page.run(names);
+    assert.ok(shown.includes('Statements') && shown.includes('Things'), 'the project\'s own tables are listed');
+    assert.deepEqual(shown.filter((n) => n.startsWith('ERB') || n.startsWith('__')), [], 'no meta table is listed');
+
+    // Facts that hold (stated or concluded) are the default; the candidates that do not are hidden.
+    const total = (await app.api('GET', '/api/admin/tables/Statements')).rows.length;
+    const linked = await page.run(rows);
+    assert.ok(linked > 0 && linked < total, `only linked facts are shown (${linked} of ${total})`);
+    await pick('#status', 'all');
+    assert.equal(await page.run(rows), Math.min(total, 200), 'All shows every row');
+    await pick('#status', 'unlinked');
+    assert.equal(await page.run(rows), Math.min(total - linked, 200), 'Not linked shows the rest');
+
+    // A pick on a field narrows the list.
+    await pick('#status', 'all');
+    await pick('[data-facet="Property"]', 'isParentOf');
+    const parents = await page.run(`[...document.querySelectorAll('#grid tbody tr')].every((r) => r.textContent.includes('isParentOf')) ? ${rows} : -1`);
+    assert.ok(parents > 0 && parents < total, 'a pick on Property narrows the list');
+
+    // The meta tables are one switch away.
+    await page.run(`document.getElementById('show-meta').click()`);
+    await page.until(`${names}.some((n) => n.startsWith('ERB'))`, 'the meta tables, listed');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
