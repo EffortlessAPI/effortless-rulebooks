@@ -4,27 +4,27 @@
     "first_name": "Emily",
     "last_name": "Jones",
     "name": "Jones, Emily",
-    "initials": null
+    "initials": "EJ"
   },
   {
     "customer_id": "jane-smith",
     "first_name": "Jane",
     "last_name": "Smith",
     "name": "Smith, Jane",
-    "initials": null
+    "initials": "JS"
   },
   {
     "customer_id": "john-doe",
     "first_name": "John",
     "last_name": "Doe",
     "name": "Doe, John",
-    "initials": null
+    "initials": "JD"
   },
   {
     "customer_id": "mary-gutknecht",
     "first_name": "Mary",
     "last_name": "Gutknecht",
     "name": "Gutknecht, Mary",
-    "initials": null
+    "initials": "MG"
   }
 ]
