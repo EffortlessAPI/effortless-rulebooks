@@ -70,6 +70,31 @@ window.RulebookAdmin = (function () {
     return (s) => { shown = mark(s); };
   }
 
+  // A conflict: the rulebook file changed on disk and was not taken in by itself (the server's
+  // conflict(), in every state a page loads). The reader chooses which version to keep, this app's
+  // or the file's, and the server does it. The words are the server's, so every page says the same.
+  //   box: the page's #conflict; conflict: the state's conflict (null: none); done(): load the page again.
+  function showConflict(box, conflict, { api, done, say }) {
+    box.hidden = !conflict;
+    box.innerHTML = conflict ? `<p>${esc(conflict.message)}</p><div class="conflict-choices">` +
+      `<button type="button" data-keep="mine">${esc(conflict.keepMine)}</button>` +
+      `<button type="button" data-keep="file">${esc(conflict.keepFile)}</button></div>` : '';
+    box.onclick = async (e) => {
+      const b = e.target.closest('[data-keep]');
+      if (!b) return;
+      const buttons = [...box.querySelectorAll('button')];
+      for (const x of buttons) x.disabled = true;
+      try {
+        const r = await api('POST', '/api/admin/conflict', { keep: b.dataset.keep });
+        await done();
+        say(r.message);
+      } catch (err) {
+        say(err.message, true);
+        for (const x of buttons) x.disabled = false;
+      }
+    };
+  }
+
   // A form's tools panel: what each tool adds, and its link. 'editor' is the form's rulebook
   // editor; a tool that is the page it is listed on says so; a page of this app opens here,
   // anything else (a generated page, a file) opens beside it.
@@ -155,5 +180,5 @@ window.RulebookAdmin = (function () {
     return { watch, start };
   }
 
-  return { esc, steps, showVersion, nameKinds, editorLink, watchFiles, toolList, compareEngines, changeLines, jobs };
+  return { esc, steps, showVersion, nameKinds, editorLink, watchFiles, showConflict, toolList, compareEngines, changeLines, jobs };
 })();

@@ -218,9 +218,11 @@ seconds how things stand, and that is when a file saved from outside the app is 
 | The rulebook file, with nothing unsaved here | Reloads it, brings the candidate facts in line with its things and properties, stamps it as the next version (unless it already carries another number), and writes the concept rulebook file from it |
 | The concept rulebook file, saved from the version the rulebook is at, with nothing unsaved here | Lays it over the ontology and saves: the next version, in both files |
 | Either file, rewritten and saying the same | Nothing |
-| Either file, while there are unsaved changes here | Waits. **Discard changes** reloads the rulebook file; the concept form loads or overwrites the concept rulebook file |
+| The rulebook file, while there are unsaved changes here | A conflict: every page with a Save asks which version to keep. **Keep this app's version** saves the rows here over the file as the next version, after keeping what the file said as a version of its own (so `/versions.html` can switch back to it). **Keep the file's version** drops the changes made here and takes the file in as in the first row |
+| The concept rulebook file, while there are unsaved changes here | Waits. The concept form loads or overwrites it |
 | A concept rulebook saved from an earlier version of the rulebook | Waits: laid over the later rulebook it would undo what was saved since. **Load the concept rulebook file** brings it in as unsaved changes to review |
-| Both files at once, a file that does not parse, a concept rulebook the mapping refuses, a concept rulebook that already said something else when the app started | Waits |
+| Both files at once, or a rulebook file that does not parse | Waits, and offers the same choice for the rulebook file |
+| A concept rulebook the mapping refuses, a concept rulebook that already said something else when the app started | Waits |
 
 Whatever was taken in, and whatever is waiting and why, is said on every page (the message
 line of each form, and the engine bar of the explainer with the rulebook tools on).

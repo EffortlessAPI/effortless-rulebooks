@@ -245,7 +245,8 @@ export class Workspace {
   // edited: the file was just taken as someone saved it from outside, with the version number
   // left as it was; that edit is the next version too, though no row differs from the file now.
   // number: the version the file is to be (switching to a version that already exists).
-  save({ edited = false, number } = {}) {
+  // overwrite: the file changed on disk and the reader chose to keep this app's version over it.
+  save({ edited = false, number, overwrite = false } = {}) {
     const changed = this.changes().total;
     const row = this.get('__meta__', VERSION_KEY);
     const was = this.rulebookVersion();
@@ -253,7 +254,7 @@ export class Workspace {
     const stamp = to !== was;
     if (stamp) { row.StringValue = String(to); this.touch('__meta__'); }
     try {
-      this.hub = writeHub(this.hub, this.data);
+      this.hub = writeHub(this.hub, this.data, { overwrite });
     } catch (e) {
       if (stamp) { row.StringValue = String(was); this.touch('__meta__'); }
       throw e;

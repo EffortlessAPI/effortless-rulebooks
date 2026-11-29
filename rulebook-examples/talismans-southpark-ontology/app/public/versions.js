@@ -3,7 +3,7 @@
 // switch or reset, and the page shows what it then says.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const { esc, steps } = window.RulebookAdmin;
+  const { esc, steps, showConflict } = window.RulebookAdmin;
   let texts = {}, V = null;
   const T = (key, values) => {
     if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
@@ -22,6 +22,7 @@
     $('current').textContent = [T('versions-current', { number: V.current, hash: short(V.hash) }), V.unsaved ? T('versions-unsaved', { count: V.unsaved }) : ''].filter(Boolean).join(' ');
     $('save').disabled = !V.unsaved;
     $('discard').hidden = !V.unsaved;
+    showConflict($('conflict'), V.conflict, { api, say, done: load });
     $('list').innerHTML = [...V.versions].reverse().map((v) => {
       const here = v.number === V.current;
       const twin = [...V.versions].find((o) => o.hash === v.hash && o.number < v.number);
