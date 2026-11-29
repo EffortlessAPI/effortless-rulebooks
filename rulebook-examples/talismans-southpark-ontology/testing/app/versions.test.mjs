@@ -171,6 +171,36 @@ test('a version is its hash: going back to what a version says is that version a
   }
 });
 
+// Owner, 2026-11-29: v1 -> a to b -> v2 -> b to c -> v3 -> c to a -> v1 -> a to d -> v4. The version row
+// is never part of the hash, so putting a cell back is the version that said so, with nothing new kept.
+test('a cell changed a to b to c and back to a is version 1 again; the next change is version 4', async () => {
+  const a = await app();
+  const edit = (text) => a.api('PATCH', '/api/admin/tables/PageTexts/rows/' + encodeURIComponent(key), { Text: text });
+  const save = async () => { await a.api('POST', '/api/admin/save', {}); return a.api('GET', '/api/versions'); };
+  let key;
+  try {
+    const v1 = await a.api('GET', '/api/versions');
+    const row = (await a.api('GET', '/api/admin/tables/PageTexts')).rows[0];
+    key = row.PageTextId;
+    const original = row.Text;
+    await edit(`${original} (b)`);
+    const v2 = await save();
+    await edit(`${original} (c)`);
+    const v3 = await save();
+    assert.deepEqual([v2.current, v3.current], [2, 3]);
+    await edit(original);
+    const back = await save();
+    assert.deepEqual([back.current, back.hash], [1, v1.hash], 'c back to a is version 1, with its hash');
+    await edit(`${original} (d)`);
+    const v4 = await save();
+    assert.equal(v4.current, 4);
+    assert.deepEqual(v4.versions.map((x) => x.number), [1, 2, 3, 4], 'nothing was kept twice');
+    assert.equal(new Set(v4.versions.map((x) => x.hash)).size, 4);
+  } finally {
+    a.stop();
+  }
+});
+
 test('a rulebook the app finds unlike version 1 is kept as a version when the app starts', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-versions-start-'));
   const hub = path.join(dir, HUB_NAME), original = path.join(dir, 'version-1.json');
