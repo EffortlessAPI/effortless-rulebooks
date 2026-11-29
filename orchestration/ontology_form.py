@@ -67,6 +67,7 @@ Usage (the two tools in ``effortless-tools/`` call the same functions):
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -75,7 +76,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import rulebook_layout  # noqa: E402  the platform's one rulebook file layout
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+# ONTOLOGY_FORM_TEMPLATE names the South Park rulebook where it is not under rulebook-examples/: the project's
+# own copy of this script (app/platform/, which a published site carries) runs beside the project, not the repo.
 TEMPLATE = (
+    Path(os.environ["ONTOLOGY_FORM_TEMPLATE"]) if os.environ.get("ONTOLOGY_FORM_TEMPLATE") else
     REPO_ROOT / "rulebook-examples" / "talismans-southpark-ontology"
     / "effortless-rulebook" / "effortless-rulebook.json"
 )
