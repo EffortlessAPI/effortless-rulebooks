@@ -19,7 +19,7 @@
       { "MetaKey": "model_namespace", "ValueType": "string", "StringValue": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#", "JsonValue": null, "Name": "model_namespace" },
       { "MetaKey": "reference_note", "ValueType": "string", "StringValue": "The model follows the explainer page's own script as read on 2026-11-26: its ten facts, five rules, property wiring, provenance wording and the one-current-grade-and-role policy. Her starting state is the seed: facts on, rules off.", "JsonValue": null, "Name": "reference_note" },
       { "MetaKey": "image_credit", "ValueType": "string", "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.", "JsonValue": null, "Name": "image_credit" },
-      { "MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "16", "JsonValue": null, "Name": "rulebook-version" }
+      { "MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "17", "JsonValue": null, "Name": "rulebook-version" }
     ]
   },
   "Graphs": {
@@ -1503,7 +1503,7 @@
       { "PageTextId": "editor-heading-sdlaf", "Text": "The rulebook editor, on the model's rulebook", "Name": "editor-heading-sdlaf" },
       { "PageTextId": "form-switch-sdlaf", "Text": "The town as a model", "Name": "form-switch-sdlaf" },
       { "PageTextId": "versions-title", "Text": "Versions of the rulebook", "Name": "versions-title" },
-      { "PageTextId": "versions-intro", "Text": "Every Save is a version, kept on this machine and named by a hash of what it says: two versions that say the same have the same hash. Version 1 is the rulebook as the repo has it. Switch to any version and every view of the town shows it.", "Name": "versions-intro" },
+      { "PageTextId": "versions-intro", "Text": "Every Save is a version, kept on this machine and named by a hash of what it says: two versions that say the same have the same hash. Version 1 is the starting point: the rulebook as the repo has it, until you press Make v1 on a version you want as the new starting point. Switch to any version and every view of the town shows it.", "Name": "versions-intro" },
       { "PageTextId": "versions-current", "Text": "The rulebook is on version {number} ({hash}).", "Name": "versions-current" },
       { "PageTextId": "versions-unsaved", "Text": "{count} changes are not saved yet: save them as a new version, or discard them, before switching.", "Name": "versions-unsaved" },
       { "PageTextId": "versions-name-label", "Text": "Name for the new version (optional):", "Name": "versions-name-label" },
@@ -1517,9 +1517,9 @@
       { "PageTextId": "versions-switch", "Text": "Switch to it", "Name": "versions-switch" },
       { "PageTextId": "versions-switched", "Text": "Switched to version {number}. Every view of the town shows it now.", "Name": "versions-switched" },
       { "PageTextId": "versions-reset", "Text": "Reset to version 1", "Name": "versions-reset" },
-      { "PageTextId": "versions-reset-hint", "Text": "Goes back to version 1 and deletes every later version kept on this machine. Unsaved changes go too.", "Name": "versions-reset-hint" },
+      { "PageTextId": "versions-reset-hint", "Text": "Goes back to version 1 (the starting point) and deletes every later version kept on this machine. Unsaved changes go too.", "Name": "versions-reset-hint" },
       { "PageTextId": "versions-reset-confirm", "Text": "Go back to version 1 and delete every later version on this machine? Unsaved changes are lost too.", "Name": "versions-reset-confirm" },
-      { "PageTextId": "versions-reset-done", "Text": "Back to version 1: the town as the repo has it. Every later version on this machine is deleted.", "Name": "versions-reset-done" },
+      { "PageTextId": "versions-reset-done", "Text": "Back to version 1, the starting point. Every later version on this machine is deleted.", "Name": "versions-reset-done" },
       { "PageTextId": "conflict-unsaved", "Text": "{file} changed on disk since this app loaded it (saved from its rulebook editor, or by hand), and this app has {count} unsaved changes. Which version do you want to keep?", "Name": "conflict-unsaved" },
       { "PageTextId": "conflict-saved", "Text": "{file} changed on disk and this app did not load it by itself. Which version do you want to keep?", "Name": "conflict-saved" },
       { "PageTextId": "conflict-keep-mine", "Text": "Keep this app's version: save it over the file", "Name": "conflict-keep-mine" },
@@ -1573,7 +1573,12 @@
       { "PageTextId": "admin-status-unlinked", "Text": "Not linked (candidates)", "Name": "admin-status-unlinked" },
       { "PageTextId": "admin-status-all", "Text": "All", "Name": "admin-status-all" },
       { "PageTextId": "admin-any", "Text": "Any {field}", "Name": "admin-any" },
-      { "PageTextId": "admin-show-meta", "Text": "Show meta tables ({count})", "Name": "admin-show-meta" }
+      { "PageTextId": "admin-show-meta", "Text": "Show meta tables ({count})", "Name": "admin-show-meta" },
+      { "PageTextId": "versions-start", "Text": "your starting point (made version 1)", "Name": "versions-start" },
+      { "PageTextId": "versions-make-first", "Text": "Make v1", "Name": "versions-make-first" },
+      { "PageTextId": "versions-make-first-confirm", "Text": "Make version {number} the new version 1? Reset will go back to it. The versions kept so far are moved aside, not deleted.", "Name": "versions-make-first-confirm" },
+      { "PageTextId": "versions-make-first-done", "Text": "Version {number} is now version 1, the starting point Reset goes back to. The earlier versions are kept aside.", "Name": "versions-make-first-done" },
+      { "PageTextId": "versions-make-first-already", "Text": "This is already version 1.", "Name": "versions-make-first-already" }
     ]
   },
   "Engines": {
