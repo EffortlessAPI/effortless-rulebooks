@@ -6,9 +6,8 @@
   const $ = (id) => document.getElementById(id);
   const form = new URLSearchParams(location.search).get('form') || '';
   const PAGE = { ontology: '/admin.html', concept: '/concepts.html', sdlaf: '/sdlaf.html' };
-  const BACK = { ontology: 'form-switch-ontology', concept: 'form-switch-concepts', sdlaf: 'form-switch-sdlaf' };
   let texts = {};
-  // The header every page wears: the views, and the rulebook bar acting on this editor's form.
+  // The header every page wears: the four tabs, Save, the engine, and More for this editor's form.
   const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: PAGE[form] ? form : 'ontology' });
   const T = (key, values) => {
     if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
@@ -57,8 +56,6 @@
     if (!PAGE[form]) throw new Error(`There is no rulebook editor for the form ${JSON.stringify(form)}`);
     document.body.classList.toggle('concepts', form === 'concept');
     document.title = $('heading').textContent = T(`editor-heading-${form}`);
-    $('back').href = PAGE[form];
-    $('back').textContent = T(BACK[form]);
     window.RulebookAdmin.nameKinds(T, texts);
     await start();
   })().catch((e) => { console.error(e); $('status').textContent = e.message; $('status').classList.add('bad'); });

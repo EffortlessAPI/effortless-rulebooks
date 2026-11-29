@@ -13,9 +13,9 @@
   const NEW = { class: 'concepts-new-class', relationship: 'concepts-new-relationship', values: 'concepts-new-values' };
   const PROPERTY_PICKS = new Set(['InverseOf', 'ChainFirst', 'ChainSecond']);
   let texts = {}, view = null, current = 'Things', creating = null, armed = null;
-  // The header every page wears: the views, and the rulebook bar acting on the concept form.
+  // The header every page wears: the four tabs, Save, the engine, and More for the concept form.
   const H = window.RulebookAdmin.header({
-    el: $('app-header'), step: 2, part: 'concept', form: 'concept',
+    el: $('app-header'), step: 3, form: 'concept',
     onEngine: () => load(), reload: () => load(),
   });
   const T = (key, values) => {

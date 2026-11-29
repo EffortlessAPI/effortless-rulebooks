@@ -10,11 +10,11 @@
   const live = params.has('live');
   // The two files, where the app serves them; &live is the concept rulebook of the live rows.
   const FORMS = {
-    ontology: { file: '/rulebook/effortless-rulebook.json', back: '/admin.html', backText: 'form-switch-ontology' },
-    concept: { file: '/concept-rulebook/talismans-southpark-ontology-concepts.json', live: '/api/concepts/rulebook.json', back: '/concepts.html', backText: 'form-switch-concepts' },
-    sdlaf: { file: '/sdlaf-rulebook/talismans-southpark-sdlaf-rulebook.json', back: '/sdlaf.html', backText: 'form-switch-sdlaf' },
+    ontology: { file: '/rulebook/effortless-rulebook.json' },
+    concept: { file: '/concept-rulebook/talismans-southpark-ontology-concepts.json', live: '/api/concepts/rulebook.json' },
+    sdlaf: { file: '/sdlaf-rulebook/talismans-southpark-sdlaf-rulebook.json' },
   };
-  // The header every page wears: the views, and the rulebook bar acting on this file's form.
+  // The header every page wears: the four tabs, Save, the engine, and More for this file's form.
   const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: FORMS[form] ? form : 'ontology' });
   let texts = {};
   const T = (key, values) => {
@@ -77,8 +77,6 @@
     document.body.classList.toggle('concepts', form === 'concept');
     document.title = $('heading').textContent = T(`jsonfile-heading-${form}${live ? '-live' : ''}`);
     $('about').textContent = T(live ? 'jsonfile-about-live' : 'jsonfile-about');
-    $('back').href = f.back;
-    $('back').textContent = T(f.backText);
     $('raw').href = src;
     nameKinds(T, texts);
     show(await (await api(src)).text(), live ? src : src.replace(/^\/(rulebook|concept-rulebook|sdlaf-rulebook)\//, (_, d) => ({ rulebook: 'effortless-rulebook/', 'concept-rulebook': 'concept-rulebook/', 'sdlaf-rulebook': 'talismans-southpark-sdlaf/effortless-rulebook/' })[d]));

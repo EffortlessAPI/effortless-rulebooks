@@ -30,7 +30,7 @@ test('the town: tick a rule, state a fact from a card, and her page shows both',
     await page.until(`document.querySelectorAll('#cards .person').length === 7`, 'a card for each of the seven individuals');
     assert.equal(await page.run(`document.querySelectorAll('#graph image').length`), 7, 'and a portrait for each in the graph');
     assert.equal(await page.run(`document.querySelectorAll('#inferences li[data-light]').length`), 0, 'her page starts with every rule off: nothing is concluded');
-    assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] b').textContent`), (await app.api('GET', '/api/page')).texts['step-3']);
+    assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), (await app.api('GET', '/api/page')).texts['step-4']);
 
     // Her Inverse rule, ticked here.
     await page.run(`document.querySelector('#rules input[data-rule="InverseIsOn"]').click()`);

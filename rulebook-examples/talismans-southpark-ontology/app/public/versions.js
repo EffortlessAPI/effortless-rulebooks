@@ -4,7 +4,7 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const { esc } = window.RulebookAdmin;
-  // The header every page wears: the views, and the rulebook bar acting on the ontology form. Its
+  // The header every page wears: the four tabs, Save, the engine, and More for the ontology form. Its
   // Save (with a name for the version) and Discard are this page's too.
   const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: 'ontology', reload: () => load() });
   let texts = {}, V = null;
