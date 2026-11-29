@@ -1578,8 +1578,84 @@ export function loadOtherFactsRows(file: string): OtherFactsRow[] {
 }
 
 // =============================================================================
+// OTHERPROPERTIES TABLE
+// Her properties that no FactPatterns row gives a table or a column: a property added in her ontology or its concept form (favoriteColor, say). Each is a row here, as her Properties table has it, so this model can say whatever her ontology can; the values stated with it are OtherFacts. The rows follow her ontology (it is where a property is added, renamed or removed). Give a property a column or a table and a FactPatterns row, and it leaves this table.
+// =============================================================================
+
+/** A row in the OtherProperties table. */
+export interface OtherPropertiesRow {
+  /** The property's key in her ontology. */
+  other_property_id: string;
+  /** The property, as the page words it. */
+  name: string | null;
+  /** The world this row belongs to. */
+  reasoning: string;
+  /** How the page words the property. */
+  label: string;
+  /** datatype (its value is a value, such as a colour) or object (its value is another individual). */
+  property_kind: string;
+  /** The kind of value a datatype property takes, as her ontology says it (xsd:string). */
+  datatype: string | null;
+  /** The class of what the property is about, if her ontology says one. */
+  domain_class: string | null;
+  /** The class of the individual an object property points at, if her ontology says one. */
+  range_class: string | null;
+  /** Her ontology keeps one current value of the property per individual. */
+  has_one_current_value: boolean;
+  /** Position among her properties. */
+  sort_order: number;
+  /** Its values are individuals of the town (an object property), not values such as a colour. */
+  value_is_individual: boolean | null;
+  /** Stated facts that use the property. */
+  count_of_stated_facts: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const otherPropertiesFieldTypes: Record<string, FieldType> = {
+  other_property_id: "string",
+  name: "*string",
+  reasoning: "string",
+  label: "string",
+  property_kind: "string",
+  datatype: "*string",
+  domain_class: "*string",
+  range_class: "*string",
+  has_one_current_value: "bool",
+  sort_order: "int",
+  value_is_individual: "*bool",
+  count_of_stated_facts: "*int",
+};
+
+/** Computes the Name calculated field.
+ *  The property, as the page words it.
+ *  Formula: ={{Label}} */
+export function calcOtherPropertiesName(tc: OtherPropertiesRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes the ValueIsIndividual calculated field.
+ *  Its values are individuals of the town (an object property), not values such as a colour.
+ *  Formula: =IF({{PropertyKind}} = "object", TRUE()) */
+export function calcOtherPropertiesValueIsIndividual(tc: OtherPropertiesRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbEq(erbNullif(vStrPlain(tc.property_kind)), vS("object"))), () => vB(true), () => Null));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeOtherProperties(tc: OtherPropertiesRow): OtherPropertiesRow {
+  // Level 1
+  calcGuard(tc, otherPropertiesFieldTypes, "name", () => { tc.name = calcOtherPropertiesName(tc); });
+  calcGuard(tc, otherPropertiesFieldTypes, "value_is_individual", () => { tc.value_is_individual = calcOtherPropertiesValueIsIndividual(tc); });
+  return tc;
+}
+
+/** Reads OtherProperties rows from a JSON array file. */
+export function loadOtherPropertiesRows(file: string): OtherPropertiesRow[] {
+  return loadRows(file, { fields: otherPropertiesFieldTypes }) as unknown as OtherPropertiesRow[];
+}
+
+// =============================================================================
 // FACTPATTERNS TABLE
-// Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
+// Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
 // =============================================================================
 
 /** A row in the FactPatterns table. */
@@ -1588,7 +1664,7 @@ export interface FactPatternsRow {
   fact_pattern_id: string;
   /** The pattern's key. */
   name: string | null;
-  /** things, portraits, class, attribute, record, link, other, pairs, conclusion, contradiction, switch or total. */
+  /** things, portraits, class, attribute, record, link, other, properties, pairs, conclusion, contradiction, switch or total. */
   kind: string;
   /** Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other). */
   property: string | null;
@@ -1702,7 +1778,7 @@ export function loadPageTextsRows(file: string): PageTextsRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 68;
+export const calculatedFieldCount = 70;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -1861,13 +1937,20 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeOtherFacts(row as OtherFactsRow),
     lookups: [],
     aggregations: [] },
-  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 30, fields: factPatternsFieldTypes,
+  { name: "OtherProperties", file: "other_properties", rulebookRows: 0, fields: otherPropertiesFieldTypes,
+    columns: { other_property_id: "OtherPropertyId", name: "Name", reasoning: "Reasoning", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", domain_class: "DomainClass", range_class: "RangeClass", has_one_current_value: "HasOneCurrentValue", sort_order: "SortOrder", value_is_individual: "ValueIsIndividual", count_of_stated_facts: "CountOfStatedFacts" },
+    stored: ["other_property_id", "reasoning", "label", "property_kind", "datatype", "domain_class", "range_class", "has_one_current_value", "sort_order"],
+    compute: (row: any) => computeOtherProperties(row as OtherPropertiesRow),
+    lookups: [],
+    aggregations: [
+      { field: "count_of_stated_facts", op: "COUNTIFS", table: "other_facts", criteria: [{ range: "property", kind: "field", field: "other_property_id" }] },] },
+  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 31, fields: factPatternsFieldTypes,
     columns: { fact_pattern_id: "FactPatternId", name: "Name", kind: "Kind", property: "Property", object_class: "ObjectClass", wording: "Wording", table_name: "TableName", subject_field: "SubjectField", object_field: "ObjectField", flag_field: "FlagField", in_effect_field: "InEffectField", seq_field: "SeqField", property_field: "PropertyField", source_table: "SourceTable", rule: "Rule", count_field: "CountField", sort_order: "SortOrder" },
     stored: ["fact_pattern_id", "kind", "property", "object_class", "wording", "table_name", "subject_field", "object_field", "flag_field", "in_effect_field", "seq_field", "property_field", "source_table", "rule", "count_field", "sort_order"],
     compute: (row: any) => computeFactPatterns(row as FactPatternsRow),
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 118, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 122, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", name: "Name", text: "Text" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),

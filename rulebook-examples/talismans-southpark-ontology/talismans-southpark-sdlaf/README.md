@@ -28,6 +28,7 @@ are her facts, written by `tools/ontology-to-sdlaf.mjs` and by the app's Save.
 | `Randy isSpouseOf Sharon` | a row of `Marriages` |
 | `Stan isFriendOf Kyle` | a row of `Friendships` |
 | anything else she can state (a second age, a property nobody has modelled) | a row of `OtherFacts`, carried word for word |
+| a property added in her ontology that no pattern names (`favoriteColor`, added in the concept form) | a row of `OtherProperties`, as her `Properties` table has it; the page shows it on every card and in Everything known, with its values from `OtherFacts` |
 
 What one individual has alone is a column of its row. A parenthood, a marriage, a
 friendship and an enrollment join two individuals, and a person has many of each, so each
@@ -81,7 +82,9 @@ own Add fact form does, so the ontology gets the same rows and numbers either wa
 
 To give a new property a place (say `enjoysBaseball`): add the column or the table to this
 rulebook, add its `FactPatterns` row, add the property to the ontology rulebook's
-`Properties`, and build. Until then its facts ride in `OtherFacts`.
+`Properties`, and build. Until then the property is a row of `OtherProperties` (it follows her
+ontology: add, rename or remove it there) and its facts ride in `OtherFacts`, so the model's page
+already shows it and states it, with no build.
 
 ## Run it
 

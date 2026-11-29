@@ -384,6 +384,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <li><a href="#en-t-gradelevelrecords">Grade Level Record</a> <span class="toc-meta">5 rules · 2 links</span></li>
     <li><a href="#en-t-rolerecords">Role Record</a> <span class="toc-meta">5 rules · 2 links</span></li>
     <li><a href="#en-t-otherfacts">Other Fact</a> <span class="toc-meta">1 rules · 1 links</span></li>
+    <li><a href="#en-t-otherproperties">Other Property</a> <span class="toc-meta">3 rules · 1 links</span></li>
     <li><a href="#en-t-factpatterns">Fact Pattern</a> <span class="toc-meta">1 rules · 0 links</span></li>
     <li><a href="#en-t-pagetexts">Page Text</a> <span class="toc-meta">1 rules · 0 links</span></li>
   </ul>
@@ -11128,9 +11129,10 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property's key in her ontology.</p>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">1 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">2 direct</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-otherfacts-name">ƒ Name <span class="ref-pill-tbl">Other Fact</span></a>
+        <a class="ref-pill tone-agg" href="#en-f-otherproperties-countofstatedfacts">Σ Count of Stated Facts <span class="ref-pill-tbl">Other Property</span></a>
       </div>
     </details>
     </article>
@@ -11159,10 +11161,228 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <p class="field-note elem elem-desc">When it was stated.</p>
     </article>
 </section>
+<section class="entity" id="en-t-otherproperties" data-entity="Other Property" data-links="en-t-reasoning" data-rules="3">
+  <header class="entity-head">
+    <h2 class="entity-title">Other Property</h2>
+    <p class="entity-synopsis">Her properties that no FactPatterns row gives a table or a column: a property added in her ontology or its concept form (favoriteColor, say). Each is a row here, as her Properties table has it, so this model can say whatever her ontology can; the values stated with it are OtherFacts. The rows follow her ontology (it is where a property is added, renamed or removed). Give a property a column or a table and a FactPatterns row, and it leaves this table.</p>
+  </header>
+  <article class="field tone-calc" id="en-f-otherproperties-name" data-entity="Other Property" data-field="Name">
+    <div class="field-head">
+      <span class="field-glyph" title="Calculated">ƒ</span>
+      <span class="field-name">Name</span>
+      <span class="pill pill-type">Calculated</span>
+      <span class="pill pill-depth">1 hop from ground truth</span>
+      <span class="pill pill-muted">string</span>
+      <span class="pill pill-dr">DR-149</span>
+    </div>
+    <p class="field-note elem elem-desc">The property, as the page words it.</p>
+    <div class="narr-views">
+      <div class="view elem elem-rulespeak">
+        <span class="view-label">In Docs</span>
+        <p class="view-body">An other property's <a class="ref" href="#en-f-otherproperties-name">name</a> is the same as its <a class="ref" href="#en-f-otherproperties-label">label</a>.</p>
+      </div>
+      <div class="view elem elem-english">
+        <span class="view-label">In plain words</span>
+        <p class="view-body"><a class="ref" href="#en-f-otherproperties-label">Label</a>.</p>
+      </div>
+      <div class="view elem elem-formula">
+        <span class="view-label">As a formula</span>
+        <div class="view-body fx"><span class="fx-eq">= </span><a class="fx-chip" href="#en-f-otherproperties-label">Label</a></div>
+      </div>
+    </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">1</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <a class="input tone-raw" href="#en-f-otherproperties-label">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Label</span><span class="input-table">Other Property</span></span>
+          <span class="input-en muted">How the page words the property.</span>
+        </a>
+      </div>
+    </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">1</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-otherproperties-label">● Label <span class="ref-pill-tbl">Other Property</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-rel" id="en-f-otherproperties-reasoning" data-entity="Other Property" data-field="Reasoning">
+    <div class="field-head">
+      <span class="field-glyph" title="Relationship">⇢</span>
+      <span class="field-name">Reasoning</span>
+      <span class="pill pill-type">Relationship</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The world this row belongs to.</p>
+    <div class="gt">
+      <p class="gt-body">A pointer to <a href="#en-t-reasoning">Reasoning</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="en-f-otherproperties-label" data-entity="Other Property" data-field="Label">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Label</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">How the page words the property.</p>
+    <details class="prov prov-consumers elem elem-consumers" open>
+      <summary>Consumers <span class="count">1 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-calc" href="#en-f-otherproperties-name">ƒ Name <span class="ref-pill-tbl">Other Property</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-raw" id="en-f-otherproperties-propertykind" data-entity="Other Property" data-field="Property Kind">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Property Kind</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">datatype (its value is a value, such as a colour) or object (its value is another individual).</p>
+    <details class="prov prov-consumers elem elem-consumers" open>
+      <summary>Consumers <span class="count">1 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-calc" href="#en-f-otherproperties-valueisindividual">ƒ Value is Individual <span class="ref-pill-tbl">Other Property</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-raw" id="en-f-otherproperties-datatype" data-entity="Other Property" data-field="Datatype">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Datatype</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The kind of value a datatype property takes, as her ontology says it (xsd:string).</p>
+    </article>
+  <article class="field tone-raw" id="en-f-otherproperties-domainclass" data-entity="Other Property" data-field="Domain Class">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Domain Class</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The class of what the property is about, if her ontology says one.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-otherproperties-rangeclass" data-entity="Other Property" data-field="Range Class">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Range Class</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The class of the individual an object property points at, if her ontology says one.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-otherproperties-hasonecurrentvalue" data-entity="Other Property" data-field="Has One Current Value">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Has One Current Value</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">Her ontology keeps one current value of the property per individual.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-otherproperties-sortorder" data-entity="Other Property" data-field="Sort Order">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Sort Order</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">Position among her properties.</p>
+    </article>
+  <article class="field tone-calc" id="en-f-otherproperties-valueisindividual" data-entity="Other Property" data-field="Value is Individual">
+    <div class="field-head">
+      <span class="field-glyph" title="Calculated">ƒ</span>
+      <span class="field-name">Value is Individual</span>
+      <span class="pill pill-type">Calculated</span>
+      <span class="pill pill-depth">1 hop from ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+      <span class="pill pill-dr">DR-150</span>
+    </div>
+    <p class="field-note elem elem-desc">Its values are individuals of the town (an object property), not values such as a colour.</p>
+    <div class="narr-views">
+      <div class="view elem elem-rulespeak">
+        <span class="view-label">In Docs</span>
+        <p class="view-body">An other property is flagged value is individual if the IF of the <a class="ref" href="#en-f-otherproperties-propertykind">property kind</a> is “object” and true.</p>
+      </div>
+      <div class="view elem elem-english">
+        <span class="view-label">In plain words</span>
+        <p class="view-body">If <a class="ref" href="#en-f-otherproperties-propertykind">property kind</a> is &quot;object&quot; then true().</p>
+      </div>
+      <div class="view elem elem-formula">
+        <span class="view-label">As a formula</span>
+        <div class="view-body fx"><span class="fx-eq">= </span>IF(<a class="fx-chip" href="#en-f-otherproperties-propertykind">Property Kind</a> = &quot;object&quot;, TRUE())</div>
+      </div>
+    </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">1</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <a class="input tone-raw" href="#en-f-otherproperties-propertykind">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Property Kind</span><span class="input-table">Other Property</span></span>
+          <span class="input-en muted">datatype (its value is a value, such as a colour) or object (its value is another individual).</span>
+        </a>
+      </div>
+    </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">1</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-otherproperties-propertykind">● Property Kind <span class="ref-pill-tbl">Other Property</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-agg" id="en-f-otherproperties-countofstatedfacts" data-entity="Other Property" data-field="Count of Stated Facts">
+    <div class="field-head">
+      <span class="field-glyph" title="Aggregation">Σ</span>
+      <span class="field-name">Count of Stated Facts</span>
+      <span class="pill pill-type">Aggregation</span>
+      <span class="pill pill-depth">1 hop from ground truth</span>
+      <span class="pill pill-muted">integer</span>
+      <span class="pill pill-dr">DR-151</span>
+    </div>
+    <p class="field-note elem elem-desc">Stated facts that use the property.</p>
+    <div class="narr-views">
+      <div class="view elem elem-rulespeak">
+        <span class="view-label">In Docs</span>
+        <p class="view-body">An other property's <a class="ref" href="#en-f-otherproperties-countofstatedfacts">count of stated facts</a> is the number of <a class="ref" href="#en-t-otherfacts">other facts</a> related to the other property.</p>
+      </div>
+      <div class="view elem elem-english">
+        <span class="view-label">In plain words</span>
+        <p class="view-body">Count of <a class="ref" href="#en-t-otherfacts">other facts</a> whose <a class="ref" href="#en-f-otherfacts-property">property</a> is other property ID.</p>
+      </div>
+      <div class="view elem elem-formula">
+        <span class="view-label">As a formula</span>
+        <div class="view-body fx"><span class="fx-eq">= </span>COUNTIFS(<a class="fx-chip" href="#en-f-otherfacts-property">Property</a>, <span class="fx-chip">Other Property ID</span>)</div>
+      </div>
+    </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">2</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <a class="input tone-raw" href="#en-f-otherfacts-property">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Property</span><span class="input-table">Other Fact</span></span>
+          <span class="input-en muted">The property's key in her ontology.</span>
+        </a>
+        <span class="input input-static tone-raw">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Other Property ID</span><span class="input-table">Other Property</span></span>
+          <span class="input-en muted">The property's key in her ontology.</span>
+        </span>
+      </div>
+    </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">2</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-otherfacts-property">● Property <span class="ref-pill-tbl">Other Fact</span></a>
+        <span class="ref-pill tone-raw">● Other Property ID <span class="ref-pill-tbl">Other Property</span></span>
+      </div>
+    </details>
+    </article>
+</section>
 <section class="entity" id="en-t-factpatterns" data-entity="Fact Pattern" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Fact Pattern</h2>
-    <p class="entity-synopsis">Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.</p>
+    <p class="entity-synopsis">Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.</p>
   </header>
   <article class="field tone-calc" id="en-f-factpatterns-name" data-entity="Fact Pattern" data-field="Name">
     <div class="field-head">
@@ -11171,7 +11391,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-149</span>
+      <span class="pill pill-dr">DR-152</span>
     </div>
     <p class="field-note elem elem-desc">The pattern's key.</p>
     <div class="narr-views">
@@ -11211,7 +11431,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">string</span>
     </div>
-    <p class="field-note elem elem-desc">things, portraits, class, attribute, record, link, other, pairs, conclusion, contradiction, switch or total.</p>
+    <p class="field-note elem elem-desc">things, portraits, class, attribute, record, link, other, properties, pairs, conclusion, contradiction, switch or total.</p>
     </article>
   <article class="field tone-raw" id="en-f-factpatterns-property" data-entity="Fact Pattern" data-field="Property">
     <div class="field-head">
@@ -11434,7 +11654,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-150</span>
+      <span class="pill pill-dr">DR-153</span>
     </div>
     <p class="field-note elem elem-desc">The text's key.</p>
     <div class="narr-views">
@@ -11491,7 +11711,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         </tr>
         <tr>
           <td class="sample-derived">lede</td>
-          <td>The same facts as her explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it.</td>
+          <td>The same facts as Talisman's explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it.</td>
         </tr>
         <tr>
           <td class="sample-derived">engine-label</td>

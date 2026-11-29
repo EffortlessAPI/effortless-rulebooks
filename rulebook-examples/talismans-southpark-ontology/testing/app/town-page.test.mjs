@@ -87,3 +87,36 @@ test('the town: an engine that fails is said, and the page stays on the one that
     await page.close();
   }
 });
+
+// Owner, 2026-11-28: "I added favoriteColor as an attribute of person - but it doesn't show up on the
+// 'everything we know' popup - or on their card. It seems like both of these facts should be showing
+// up on the town model too." A property added in her ontology (here as the concept form adds a
+// column) has no column in the model, so the model carries it as a row of its own, and the values
+// stated with it as other facts: the card and Everything known show both, and a value stated on a
+// card goes to her ontology.
+test('the town: a property added in her ontology, and a value stated with it, show on the card and in Everything known', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  await app.api('POST', '/api/concepts/edit', [
+    { op: 'addColumn', table: 'Person', name: 'favoriteColor', label: 'favorite color', datatype: 'string' },
+    { op: 'patch', table: 'Person', key: 'Stan', values: { favoriteColor: 'Blue' } }]);
+  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
+  const lineOf = (who) => `[...document.querySelectorAll('.person[data-id="${who}"] .facts li')].find((li) => li.querySelector('.wording').textContent === 'favorite color')`;
+  try {
+    await page.until(`document.querySelectorAll('#cards .person').length === 7`);
+    await noError(page);
+    assert.equal(await page.run(`${lineOf('Stan')}?.querySelector('.chip').textContent.replace('×', '')`), 'Blue', 'Stan\'s card says his favorite color');
+    assert.ok(await page.run(`!!${lineOf('Kyle')}?.querySelector('input[data-other="favoriteColor"]')`), 'and Kyle\'s card has a box to state his');
+    await page.run(`document.querySelector('.person[data-id="Stan"] [data-details]').click()`);
+    assert.match(await page.run(`document.getElementById('detail').textContent`), /favorite color\s*Blue/, 'Everything known lists it');
+    await page.run(`document.getElementById('detail').close()`);
+    // State Kyle's on his card: it is her fact.
+    await page.run(`(() => { const box = ${lineOf('Kyle')}.querySelector('input'); box.value = 'Green'; box.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await page.until(`${lineOf('Kyle')}?.querySelector('.chip')?.textContent.startsWith('Green')`, 'Kyle\'s color, stated');
+    await noError(page);
+    const facts = (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);
+    assert.ok(facts.includes('Kyle|favoriteColor|Green') && facts.includes('Stan|favoriteColor|Blue'), 'her page has both');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});

@@ -122,6 +122,20 @@
   });
   const clashesOf = (id) => F.clashes.filter((c) => c.s === id || c.o === id);
 
+  // ---- her properties the model has no column for (FactPatterns kind properties: its ObjectField
+  // words one, its FlagField says its values are individuals), and what is stated with them (kind
+  // other: every stated fact the model has no home for, word for word).
+  function otherProps() {
+    return kind('properties').flatMap((p) => {
+      const t = table(p.TableName);
+      return t.rows.map((r) => ({ id: String(r[t.key]), wording: r[p.ObjectField], individuals: r[p.FlagField] === true }));
+    });
+  }
+  const otherFacts = (subject) => kind('other').flatMap((p) => {
+    const t = table(p.TableName);
+    return t.rows.filter((r) => String(r[p.SubjectField]) === subject).map((r) => ({ table: t.name, key: r[t.key], property: r[p.PropertyField], text: String(r[p.ObjectField]) }));
+  });
+
   // ---- pictures: the linked image, cropped as the individual's own row says (its lookups of its
   // picture's row). Nothing is downloaded.
   function portraitOf(row) {
@@ -441,12 +455,13 @@
     // The facts about this individual, grouped the way the page words each table (Family, Friends, School...).
     // Every card keeps the same order: the groups and their lines as the patterns list them, links first.
     const groups = new Map();
-    const line = (p) => {
-      const g = worded(`group-${p.TableName}`, words(p.TableName));
+    const lineIn = (tableName, wording) => {
+      const g = worded(`group-${tableName}`, words(tableName));
       if (!groups.has(g)) groups.set(g, new Map());
-      if (!groups.get(g).has(p.Wording)) groups.get(g).set(p.Wording, []);
-      return groups.get(g).get(p.Wording);
+      if (!groups.get(g).has(wording)) groups.get(g).set(wording, []);
+      return groups.get(g).get(wording);
     };
+    const line = (p) => lineIn(p.TableName, p.Wording);
     for (const p of [...kind('link'), ...kind('conclusion').filter((c) => isBlank(c.ObjectClass)), ...kind('record'), ...kind('attribute')]) line(p);
     const put = (p, html) => line(p).push(html);
     for (const f of F.facts) {
@@ -467,6 +482,18 @@
       }
     }
     for (const a of kind('attribute')) put(a, `<input type="text" data-attr="${esc(a.ObjectField)}" value="${esc(row[a.ObjectField] ?? '')}" aria-label="${esc(`${row.Label} ${a.Wording}`)}">`);
+    // Her properties with no column here: a value one sits with the attributes (a box to state it
+    // while nothing is stated), an individual one with the other facts. Each stated fact is a chip.
+    const mine = otherFacts(id);
+    for (const op of otherProps()) {
+      const chips = lineIn(op.individuals ? kind('other')[0].TableName : t.name, op.wording);
+      const stated = mine.filter((f) => f.property === op.id);
+      for (const f of stated) {
+        chips.push(`<span class="chip stated" title="${esc(T('stated-tag'))}">${op.individuals ? avatar(person(f.text), 'mini') + esc(nameOf(f.text)) : esc(f.text)}` +
+          `<button type="button" class="x" data-remove="${esc(f.table)}" data-key="${esc(f.key)}" aria-label="${esc(T('remove'))}">×</button></span>`);
+      }
+      if (!op.individuals && !stated.length) chips.push(`<input type="text" data-other="${esc(op.id)}" aria-label="${esc(`${row.Label} ${op.wording}`)}">`);
+    }
     const facts = [...groups].map(([name, lines]) => [name, [...lines].filter(([, chips]) => chips.length)]).filter(([, lines]) => lines.length)
       .map(([name, lines]) => `<section class="group"><h4>${esc(name)}</h4><ul class="facts">` +
         lines.map(([said, chips]) => `<li><span class="wording">${esc(said)}</span>${chips.join('')}</li>`).join('') + '</ul></section>').join('');
@@ -475,7 +502,8 @@
     const stats = t.fields.filter((f) => !f.stored && isNumber(f) && row[f.name] > 0 && /^[A-Z][a-z]+Count$/.test(f.name))
       .map((f) => `<div title="${esc(f.description)}"><dt>${esc(worded(`stat-${f.name}`, words(f.name.replace(/Count$/, ''))))}</dt><dd>${esc(row[f.name])}</dd></div>`).join('');
     const clashes = clashesOf(id).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
-    const choices = [...kind('link'), ...kind('record')].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('');
+    const choices = [...kind('link'), ...kind('record')].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('') +
+      otherProps().map((op) => `<option value="other:${esc(op.id)}">${esc(op.wording)}</option>`).join('');
     return `<article class="person card${id === selected ? ' sel' : ''}${clashes ? ' clash' : ''}" data-id="${esc(id)}" data-light="who:${esc(id)}">
       <div class="person-top">
         <button type="button" class="face" data-select="${esc(id)}" aria-pressed="${id === selected}" title="${esc(T('show-in-graph', { name: row.Label }))}" aria-label="${esc(T('show-in-graph', { name: row.Label }))}">${avatar(row)}</button>
@@ -523,6 +551,16 @@
     if (there && !isBlank(pattern.FlagField)) edits.push({ op: 'patch', table: tt.name, key: there[tt.key], values: { [pattern.FlagField]: true } });
     else if (!there) edits.push({ op: 'insert', table: tt.name, values: { [tt.key]: `${subject}|${pattern.Property}|${object}`, ...worldLink(tt),
       [pattern.SubjectField]: subject, [pattern.ObjectField]: object, ...(isBlank(pattern.FlagField) ? {} : { [pattern.FlagField]: true }) } });
+  }
+  // The edits that state a fact with one of her properties the model has no column for: an other fact.
+  function stateOther(propertyId, subject, text, edits) {
+    const op = otherProps().find((x) => x.id === propertyId);
+    const o = kind('other')[0], tt = table(o.TableName);
+    const object = op.individuals ? named(text, edits) : text;
+    if (op.individuals && object === subject) throw new Error(T('same-person'));
+    const seq = Math.max(0, ...tt.rows.map((r) => r[o.SeqField]), ...kind('record').flatMap((p) => table(p.TableName).rows.map((r) => r[p.SeqField]))) + 1;
+    edits.push({ op: 'insert', table: tt.name, values: { [tt.key]: factId(subject, propertyId, object), ...worldLink(tt),
+      [o.SubjectField]: subject, [o.PropertyField]: propertyId, [o.ObjectField]: object, [o.SeqField]: seq } });
   }
   // The edits that state one fact of a pattern about a subject, from what a reader typed.
   function stating(pattern, subject, text, edits) {
@@ -672,8 +710,14 @@
       const body = group(type);
       return body ? `<h3>${esc(T(`detail-${type}`))}</h3><dl>${body}</dl>` : '';
     }).join('');
+    // And what is stated about them that the model has no column for, word for word.
+    const props = otherProps();
+    const others = otherFacts(id).map((f) => {
+      const op = props.find((x) => x.id === f.property);
+      return `<dt>${esc(op ? op.wording : f.property)}</dt><dd>${esc(op && op.individuals ? nameOf(f.text) : f.text)}</dd><dd class="rule">${esc(T('detail-other-rule', { property: f.property }))}</dd>`;
+    }).join('');
     $('detail').innerHTML = `<div class="detail-top">${avatar(row)}<div><h2>${esc(T('details-title', { name: row.Label }))}</h2><p class="hint">${esc(T('details-hint'))}</p></div></div>` +
-      `${sections}<form method="dialog"><button>${esc(T('close'))}</button></form>`;
+      `${sections}${others ? `<h3>${esc(T('detail-other'))}</h3><dl>${others}</dl>` : ''}<form method="dialog"><button>${esc(T('close'))}</button></form>`;
     $('detail').showModal();
     $('detail').scrollTop = 0;                     // the dialog opens at its top, not at its Close button
   }
@@ -707,6 +751,11 @@
       if (Number.isNaN(value)) { say(T('not-a-number', { value: el.value, field: words(f.name) }), true); return load(); }
       return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [el.dataset.attr]: value } }]);
     }
+    if (personCard && el.dataset.other && el.value.trim()) {
+      const edits = [];
+      try { stateOther(el.dataset.other, personCard.dataset.id, el.value.trim(), edits); } catch (err) { return say(err.message, true); }
+      return edit(edits);
+    }
     const tr = el.closest('tr[data-key]');
     if (tr && el.dataset.cell) return edit([{ op: 'patch', table: el.closest('table').dataset.table, key: tr.dataset.key, values: { [el.dataset.cell]: typedValue(el) } }]);
     return null;
@@ -726,7 +775,9 @@
         const [select, input] = e.target.querySelectorAll('select, input[type="text"]');
         const text = input.value.trim();
         if (!text) return;
-        stating(V.patterns.find((p) => p.FactPatternId === select.value), e.target.closest('.person').dataset.id, text, edits);
+        const subject = e.target.closest('.person').dataset.id;
+        if (select.value.startsWith('other:')) stateOther(select.value.slice(6), subject, text, edits);
+        else stating(V.patterns.find((p) => p.FactPatternId === select.value), subject, text, edits);
       } else if (e.target.dataset.addLink !== undefined) {
         const form = e.target.elements, pattern = V.patterns.find((p) => p.FactPatternId === form.pattern.value);
         if (form.object) stateLink(pattern, form.subject.value, form.object.value, edits);
