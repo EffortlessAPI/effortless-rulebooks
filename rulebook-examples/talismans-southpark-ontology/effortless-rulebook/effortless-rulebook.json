@@ -19,7 +19,7 @@
       { "MetaKey": "model_namespace", "ValueType": "string", "StringValue": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#", "JsonValue": null, "Name": "model_namespace" },
       { "MetaKey": "reference_note", "ValueType": "string", "StringValue": "The model follows the explainer page's own script as read on 2026-11-26: its ten facts, five rules, property wiring, provenance wording and the one-current-grade-and-role policy. Her starting state is the seed: facts on, rules off.", "JsonValue": null, "Name": "reference_note" },
       { "MetaKey": "image_credit", "ValueType": "string", "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.", "JsonValue": null, "Name": "image_credit" },
-      { "MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version" }
+      { "MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "16", "JsonValue": null, "Name": "rulebook-version" }
     ]
   },
   "Graphs": {
@@ -1565,7 +1565,15 @@
       { "PageTextId": "peek-open-tab", "Text": "Open it as tab 1", "Name": "peek-open-tab" },
       { "PageTextId": "back-to", "Text": "Back to {tab}", "Name": "back-to" },
       { "PageTextId": "hood-line", "Text": "{stated} facts in effect · {conclusions} conclusions · {consistent}", "Name": "hood-line" },
-      { "PageTextId": "hood-inconsistent", "Text": "a contradiction", "Name": "hood-inconsistent" }
+      { "PageTextId": "hood-inconsistent", "Text": "a contradiction", "Name": "hood-inconsistent" },
+      { "PageTextId": "admin-status", "Text": "Which facts", "Name": "admin-status" },
+      { "PageTextId": "admin-status-linked", "Text": "Linked: in effect or concluded", "Name": "admin-status-linked" },
+      { "PageTextId": "admin-status-stated", "Text": "Stated: switched on", "Name": "admin-status-stated" },
+      { "PageTextId": "admin-status-concluded", "Text": "Concluded by a rule", "Name": "admin-status-concluded" },
+      { "PageTextId": "admin-status-unlinked", "Text": "Not linked (candidates)", "Name": "admin-status-unlinked" },
+      { "PageTextId": "admin-status-all", "Text": "All", "Name": "admin-status-all" },
+      { "PageTextId": "admin-any", "Text": "Any {field}", "Name": "admin-any" },
+      { "PageTextId": "admin-show-meta", "Text": "Show meta tables ({count})", "Name": "admin-show-meta" }
     ]
   },
   "Engines": {
