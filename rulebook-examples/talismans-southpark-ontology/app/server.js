@@ -434,7 +434,8 @@ function conceptFileState() {
 async function writeConceptFile(engine) {
   const { concepts: document } = await concepts.view(engine);
   fs.mkdirSync(path.dirname(CONCEPT_FILE), { recursive: true });
-  fs.writeFileSync(CONCEPT_FILE, layOut(document), 'utf8');
+  const text = layOut(document);
+  if (!fs.existsSync(CONCEPT_FILE) || fs.readFileSync(CONCEPT_FILE, 'utf8') !== text) fs.writeFileSync(CONCEPT_FILE, text, 'utf8');
   conceptFileSeen = hashOfFile(CONCEPT_FILE);
   conceptFileHeld = null;
 }

@@ -141,7 +141,8 @@ export function writeHub(hub, rows, { overwrite = false } = {}) {
     doc[name].data = rows[name].map((row) => Object.fromEntries(table.stored.map((f) => [f, row[f] ?? null])));
   }
   const text = layOut(doc);
-  fs.writeFileSync(hub.path, text, 'utf8');
+  // The rulebook editor watches this file and rebuilds on any write: a Save that changes nothing leaves it alone.
+  if (text !== fs.readFileSync(hub.path, 'utf8')) fs.writeFileSync(hub.path, text, 'utf8');
   return readHub(hub.path);
 }
 
