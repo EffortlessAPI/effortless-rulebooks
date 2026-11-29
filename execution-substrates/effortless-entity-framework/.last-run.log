@@ -1,12 +1,12 @@
 === Effortless-EntityFramework Substrate Test Run ===
 
 Building runner...
-/Users/eejai42/development/effortless-rulebooks/execution-substrates/effortless-entity-framework/EffortlessEntityFrameworkRunner.csproj(30,5): error : /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-special-solutions/effortless-entity-framework/DataClasses/SoAEntityBase.cs is stale: it predates the current rulebook-to-entity-framework (no SoAContext member) and the tool never overwrites it. Delete that file and re-run effortless build in the project.
+/Users/eejai42/development/effortless-rulebooks/execution-substrates/effortless-entity-framework/EffortlessEntityFrameworkRunner.csproj(30,5): error : /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/a1-effortless-init-sample/entity-framework/DataClasses/SoAEntityBase.cs is stale: it predates the current rulebook-to-entity-framework (no SoAContext member) and the tool never overwrites it. Delete that file and re-run effortless build in the project.
 
 Build FAILED.
 
-/Users/eejai42/development/effortless-rulebooks/execution-substrates/effortless-entity-framework/EffortlessEntityFrameworkRunner.csproj(30,5): error : /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-special-solutions/effortless-entity-framework/DataClasses/SoAEntityBase.cs is stale: it predates the current rulebook-to-entity-framework (no SoAContext member) and the tool never overwrites it. Delete that file and re-run effortless build in the project.
+/Users/eejai42/development/effortless-rulebooks/execution-substrates/effortless-entity-framework/EffortlessEntityFrameworkRunner.csproj(30,5): error : /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/a1-effortless-init-sample/entity-framework/DataClasses/SoAEntityBase.cs is stale: it predates the current rulebook-to-entity-framework (no SoAContext member) and the tool never overwrites it. Delete that file and re-run effortless build in the project.
     0 Warning(s)
     1 Error(s)
 
-Time Elapsed 00:00:00.15
+Time Elapsed 00:00:00.17

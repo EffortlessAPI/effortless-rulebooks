@@ -8855,6 +8855,78 @@
         "Domain": "domain-customer-crm",
         "RanOn": "2026-11-28T13:46:18",
         "RawResultsJson": "{\"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 33.75959079283887}, \"last_successful_run\": null}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 391, \"fields_passed\": 391, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-customer-fullname-20261129-120936",
+        "Domain": "domain-customer-fullname",
+        "RanOn": "2026-11-29T12:09:36",
+        "RawResultsJson": "{\"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 8, \"fields_passed\": 8, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 8, \"fields_passed\": 8, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-customer-crm-20261129-120944",
+        "Domain": "domain-customer-crm",
+        "RanOn": "2026-11-29T12:09:44",
+        "RawResultsJson": "{\"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 79.28388746803068}, \"last_successful_run\": null}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 391, \"fields_passed\": 391, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-star-trek-20261129-120954",
+        "Domain": "domain-star-trek",
+        "RanOn": "2026-11-29T12:09:54",
+        "RawResultsJson": "{\"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 3.0, \"exit_code\": 0, \"score\": 76.79878818480181}, \"last_successful_run\": null}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3961, \"fields_passed\": 3961, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-acme-llc-20261129-121110",
+        "Domain": "domain-acme-llc",
+        "RanOn": "2026-11-29T12:11:10",
+        "RawResultsJson": "{\"english\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 3.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 3.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 6, \"fields_passed\": 6, \"fields_failed\": 0, \"score\": 100.0}}}, \"python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 6, \"fields_passed\": 6, \"fields_failed\": 0, \"score\": 100.0}}}, \"golang\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 6, \"fields_passed\": 6, \"fields_failed\": 0, \"score\": 100.0}}}, \"owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 6, \"fields_passed\": 6, \"fields_failed\": 0, \"score\": 100.0}}}, \"uml\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 6, \"fields_passed\": 6, \"fields_failed\": 0, \"score\": 100.0}}}, \"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 6, \"fields_passed\": 6, \"fields_failed\": 0, \"score\": 100.0}}}, \"binary\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 6, \"fields_passed\": 6, \"fields_failed\": 0, \"score\": 100.0}}}, \"cobol\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 6, \"fields_passed\": 6, \"fields_failed\": 0, \"score\": 100.0}}}, \"csv\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 6, \"fields_passed\": 6, \"fields_failed\": 0, \"score\": 100.0}}}, \"explain-dag\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 6, \"fields_passed\": 6, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-entity-framework\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 6, \"fields_passed\": 6, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 6, \"fields_passed\": 6, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 6, \"fields_passed\": 6, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-star-trek-20261129-121413",
+        "Domain": "domain-star-trek",
+        "RanOn": "2026-11-29T12:14:13",
+        "RawResultsJson": "{\"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3961, \"fields_passed\": 3961, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3961, \"fields_passed\": 3961, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-customer-crm-20261129-121422",
+        "Domain": "domain-customer-crm",
+        "RanOn": "2026-11-29T12:14:22",
+        "RawResultsJson": "{\"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 391, \"fields_passed\": 391, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 391, \"fields_passed\": 391, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-customer-fullname-20261129-121430",
+        "Domain": "domain-customer-fullname",
+        "RanOn": "2026-11-29T12:14:30",
+        "RawResultsJson": "{\"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 8, \"fields_passed\": 8, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 8, \"fields_passed\": 8, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-causal-autoimmune-architecture-20261129-121440",
+        "Domain": "domain-causal-autoimmune-architecture",
+        "RanOn": "2026-11-29T12:14:40",
+        "RawResultsJson": "{\"owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 69.96406679348975}, \"last_successful_run\": null}, \"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 21.306277742549142}, \"last_successful_run\": null}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 4731, \"fields_passed\": 4731, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-job-search-rag-20261129-121448",
+        "Domain": "domain-job-search-rag",
+        "RanOn": "2026-11-29T12:14:48",
+        "RawResultsJson": "{\"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 11.11111111111111}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 18, \"fields_passed\": 18, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 18, \"fields_passed\": 18, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-causal-autoimmune-architecture-20261129-121618",
+        "Domain": "domain-causal-autoimmune-architecture",
+        "RanOn": "2026-11-29T12:16:18",
+        "RawResultsJson": "{\"owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 69.96406679348975}, \"last_successful_run\": null}, \"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 6.0, \"exit_code\": 0, \"score\": 95.3709575142676}, \"last_successful_run\": null}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 4731, \"fields_passed\": 4731, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-job-search-rag-20261129-121627",
+        "Domain": "domain-job-search-rag",
+        "RanOn": "2026-11-29T12:16:27",
+        "RawResultsJson": "{\"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 77.77777777777779}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 18, \"fields_passed\": 18, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 18, \"fields_passed\": 18, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-a1-effortless-init-sample-20261129-121637",
+        "Domain": "domain-a1-effortless-init-sample",
+        "RanOn": "2026-11-29T12:16:37",
+        "RawResultsJson": "{\"python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}}"
       }
     ]
   },
@@ -13955,6 +14027,435 @@
         "FieldsPassed": null,
         "FieldsFailed": null,
         "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-customer-fullname-20261129-120936:effortless-postgres",
+        "Run": "run-customer-fullname-20261129-120936",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 8,
+        "FieldsPassed": 8,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-customer-fullname-20261129-120936:xlsx",
+        "Run": "run-customer-fullname-20261129-120936",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 8,
+        "FieldsPassed": 8,
+        "FieldsFailed": 0,
+        "DurationSeconds": 2.0
+      },
+      {
+        "ConformanceResultId": "run-customer-crm-20261129-120944:effortless-postgres",
+        "Run": "run-customer-crm-20261129-120944",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 391,
+        "FieldsPassed": 391,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-customer-crm-20261129-120944:xlsx",
+        "Run": "run-customer-crm-20261129-120944",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 79.28388746803068,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 2.0
+      },
+      {
+        "ConformanceResultId": "run-star-trek-20261129-120954:effortless-postgres",
+        "Run": "run-star-trek-20261129-120954",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3961,
+        "FieldsPassed": 3961,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-star-trek-20261129-120954:xlsx",
+        "Run": "run-star-trek-20261129-120954",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 76.79878818480181,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 3.0
+      },
+      {
+        "ConformanceResultId": "run-acme-llc-20261129-121110:binary",
+        "Run": "run-acme-llc-20261129-121110",
+        "SubstrateName": "binary",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 6,
+        "FieldsPassed": 6,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-acme-llc-20261129-121110:cobol",
+        "Run": "run-acme-llc-20261129-121110",
+        "SubstrateName": "cobol",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 6,
+        "FieldsPassed": 6,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-acme-llc-20261129-121110:csv",
+        "Run": "run-acme-llc-20261129-121110",
+        "SubstrateName": "csv",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 6,
+        "FieldsPassed": 6,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-acme-llc-20261129-121110:effortless-entity-framework",
+        "Run": "run-acme-llc-20261129-121110",
+        "SubstrateName": "effortless-entity-framework",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 6,
+        "FieldsPassed": 6,
+        "FieldsFailed": 0,
+        "DurationSeconds": 2.0
+      },
+      {
+        "ConformanceResultId": "run-acme-llc-20261129-121110:effortless-postgres",
+        "Run": "run-acme-llc-20261129-121110",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 6,
+        "FieldsPassed": 6,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-acme-llc-20261129-121110:effortless-xlsx",
+        "Run": "run-acme-llc-20261129-121110",
+        "SubstrateName": "effortless-xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 6,
+        "FieldsPassed": 6,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-acme-llc-20261129-121110:english",
+        "Run": "run-acme-llc-20261129-121110",
+        "SubstrateName": "english",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 6,
+        "FieldsPassed": 6,
+        "FieldsFailed": 0,
+        "DurationSeconds": 3.0
+      },
+      {
+        "ConformanceResultId": "run-acme-llc-20261129-121110:explain-dag",
+        "Run": "run-acme-llc-20261129-121110",
+        "SubstrateName": "explain-dag",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 6,
+        "FieldsPassed": 6,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-acme-llc-20261129-121110:golang",
+        "Run": "run-acme-llc-20261129-121110",
+        "SubstrateName": "golang",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 6,
+        "FieldsPassed": 6,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-acme-llc-20261129-121110:owl",
+        "Run": "run-acme-llc-20261129-121110",
+        "SubstrateName": "owl",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 6,
+        "FieldsPassed": 6,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-acme-llc-20261129-121110:python",
+        "Run": "run-acme-llc-20261129-121110",
+        "SubstrateName": "python",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 6,
+        "FieldsPassed": 6,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-acme-llc-20261129-121110:uml",
+        "Run": "run-acme-llc-20261129-121110",
+        "SubstrateName": "uml",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 6,
+        "FieldsPassed": 6,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-acme-llc-20261129-121110:xlsx",
+        "Run": "run-acme-llc-20261129-121110",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 6,
+        "FieldsPassed": 6,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-star-trek-20261129-121413:effortless-postgres",
+        "Run": "run-star-trek-20261129-121413",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3961,
+        "FieldsPassed": 3961,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-star-trek-20261129-121413:xlsx",
+        "Run": "run-star-trek-20261129-121413",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3961,
+        "FieldsPassed": 3961,
+        "FieldsFailed": 0,
+        "DurationSeconds": 2.0
+      },
+      {
+        "ConformanceResultId": "run-customer-crm-20261129-121422:effortless-postgres",
+        "Run": "run-customer-crm-20261129-121422",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 391,
+        "FieldsPassed": 391,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-customer-crm-20261129-121422:xlsx",
+        "Run": "run-customer-crm-20261129-121422",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 391,
+        "FieldsPassed": 391,
+        "FieldsFailed": 0,
+        "DurationSeconds": 2.0
+      },
+      {
+        "ConformanceResultId": "run-customer-fullname-20261129-121430:effortless-postgres",
+        "Run": "run-customer-fullname-20261129-121430",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 8,
+        "FieldsPassed": 8,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-customer-fullname-20261129-121430:xlsx",
+        "Run": "run-customer-fullname-20261129-121430",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 8,
+        "FieldsPassed": 8,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-causal-autoimmune-architecture-20261129-121440:effortless-postgres",
+        "Run": "run-causal-autoimmune-architecture-20261129-121440",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 4731,
+        "FieldsPassed": 4731,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-causal-autoimmune-architecture-20261129-121440:owl",
+        "Run": "run-causal-autoimmune-architecture-20261129-121440",
+        "SubstrateName": "owl",
+        "Status": "success",
+        "Score": 69.96406679348975,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-causal-autoimmune-architecture-20261129-121440:xlsx",
+        "Run": "run-causal-autoimmune-architecture-20261129-121440",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 21.306277742549142,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-job-search-rag-20261129-121448:effortless-postgres",
+        "Run": "run-job-search-rag-20261129-121448",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 18,
+        "FieldsPassed": 18,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-job-search-rag-20261129-121448:xlsx",
+        "Run": "run-job-search-rag-20261129-121448",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 18,
+        "FieldsPassed": 18,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-causal-autoimmune-architecture-20261129-121618:effortless-postgres",
+        "Run": "run-causal-autoimmune-architecture-20261129-121618",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 4731,
+        "FieldsPassed": 4731,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-causal-autoimmune-architecture-20261129-121618:owl",
+        "Run": "run-causal-autoimmune-architecture-20261129-121618",
+        "SubstrateName": "owl",
+        "Status": "success",
+        "Score": 69.96406679348975,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-causal-autoimmune-architecture-20261129-121618:xlsx",
+        "Run": "run-causal-autoimmune-architecture-20261129-121618",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 95.3709575142676,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 6.0
+      },
+      {
+        "ConformanceResultId": "run-job-search-rag-20261129-121627:effortless-postgres",
+        "Run": "run-job-search-rag-20261129-121627",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 18,
+        "FieldsPassed": 18,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-job-search-rag-20261129-121627:xlsx",
+        "Run": "run-job-search-rag-20261129-121627",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 18,
+        "FieldsPassed": 18,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261129-121637:effortless-postgres",
+        "Run": "run-a1-effortless-init-sample-20261129-121637",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261129-121637:owl",
+        "Run": "run-a1-effortless-init-sample-20261129-121637",
+        "SubstrateName": "owl",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261129-121637:python",
+        "Run": "run-a1-effortless-init-sample-20261129-121637",
+        "SubstrateName": "python",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261129-121637:xlsx",
+        "Run": "run-a1-effortless-init-sample-20261129-121637",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
       }
     ]
   },

@@ -88,8 +88,8 @@ pre { background: var(--code-bg); border: 1px solid var(--border-color); border-
             <h1>English (NLG) Execution Substrate</h1>
         </div>
         <div class="header-stats">
-            <div class="stat"><span>Score:</span><span class="stat-value score-danger">0.0%</span></div>
-            <div class="stat"><span>0/6 passed</span></div>
+            <div class="stat"><span>Score:</span><span class="stat-value score-perfect">100.0%</span></div>
+            <div class="stat"><span>6/6 passed</span></div>
         </div>
         <button id="theme-toggle" title="Toggle theme"><span class="sun">☀️</span><span class="moon">🌙</span></button>
     </header>
@@ -140,11 +140,28 @@ pre { background: var(--code-bg); border: 1px solid var(--border-color); border-
 English Execution Substrate - One-Shot All-Entities LLM Run
 ======================================================================
 
-  Loaded specification.md (2777 chars)
+  Loaded specification.md (2137 chars)
   Loaded 1 entities, 3 records total
     - customers: 3 records
 
-Error: OPENAI_API_KEY not set
+============================================================
+PROMPT (first 2 lines):
+  You are taking a test. Follow the English specification below to fill in
+  every null derived field in the test data. The data spans multiple tables and many
+  ... (113 total lines, 4269 chars)
+============================================================
+Calling OpenAI (gpt-4o-mini)... please wait...
+============================================================
+RESPONSE (first 2 lines):
+  {
+    &quot;customers&quot;: [
+  ... (28 total lines, 662 chars)
+============================================================
+  -&gt; customers: 3 records written
+
+======================================================================
+English substrate: filled 6 derived fields across 1 entities
+======================================================================
 
 </pre>
             </div>
@@ -153,9 +170,9 @@ Error: OPENAI_API_KEY not set
             <div class="card">
                 <h2>Test Summary</h2>
                 <div class="results-summary">
-                    <div class="result-item"><div class="result-value score-danger">0.0%</div><div class="result-label">Score</div></div>
-                    <div class="result-item"><div class="result-value score-perfect">0</div><div class="result-label">Passed</div></div>
-                    <div class="result-item"><div class="result-value">6</div><div class="result-label">Failed</div></div>
+                    <div class="result-item"><div class="result-value score-perfect">100.0%</div><div class="result-label">Score</div></div>
+                    <div class="result-item"><div class="result-value score-perfect">6</div><div class="result-label">Passed</div></div>
+                    <div class="result-item"><div class="result-value">0</div><div class="result-label">Failed</div></div>
                     <div class="result-item"><div class="result-value">6</div><div class="result-label">Total</div></div>
                 </div>
             </div>
@@ -165,62 +182,39 @@ Error: OPENAI_API_KEY not set
                 <h2>specification.md (LLM-Generated)</h2>
                 <div class="prose-container markdown-content"><h2>ACME, LLC Rulebook Specification</h2>
 <h3>Overview</h3>
-<p>This rulebook outlines the structure and calculations for customer data management at ACME, LLC. It includes raw input fields for customer information and derived fields that compute identifiers based on the provided data. The calculated fields are designed to automatically update when the underlying raw data changes, ensuring consistency across all generated outputs.</p>
+<p>This rulebook outlines the structure and computation methods for customer data at ACME, LLC. It includes raw input fields for customer information and calculated fields that derive identifiers such as `Name` and `FullName` from the provided data. The rulebook ensures that any changes to raw data are automatically reflected in the calculated fields.</p>
 <h3>Customers Entity</h3>
 <h4>Input Fields</h4>
-<p>The following are the raw input fields for the Customers entity:</p>
+<p>The following fields are classified as raw inputs:</p>
 <p>1. <strong>EmailAddress</strong></p>
-<p>   - <strong>Type:</strong> string</p>
-<p>   - <strong>Description:</strong> The customer's email address.</p>
+<p>   - <strong>Type</strong>: string</p>
+<p>   - <strong>Description</strong>: The customer's email address.</p>
 <p>2. <strong>FirstName</strong></p>
-<p>   - <strong>Type:</strong> string</p>
-<p>   - <strong>Description:</strong> First name of the customer, used to create the full name.</p>
+<p>   - <strong>Type</strong>: string</p>
+<p>   - <strong>Description</strong>: First Name of the customer - used to make the full name.</p>
 <p>3. <strong>LastName</strong></p>
-<p>   - <strong>Type:</strong> string</p>
-<p>   - <strong>Description:</strong> Last name of the customer, used to create the full name.</p>
-<p>4. <strong>CustomerId</strong></p>
-<p>   - <strong>Type:</strong> string</p>
-<p>   - <strong>Description:</strong> Unique identifier for the customer.</p>
-<h4>Derived Fields</h4>
+<p>   - <strong>Type</strong>: string</p>
+<p>   - <strong>Description</strong>: Last Name of the customer - used to make the full name.</p>
+<h4>Calculated Fields</h4>
+<p>The following fields are derived from the raw input fields:</p>
 <p>1. <strong>Name</strong></p>
-<p>   - <strong>Type:</strong> calculated</p>
-<p>   - <strong>Description:</strong> An identifier for the customer derived from their email address.</p>
-<p>   - <strong>Computation:</strong> The `Name` is computed by replacing the "@" character in the `EmailAddress` with a hyphen ("-"). </p>
-<p>   - <strong>Original Formula:</strong> `=SUBSTITUTE({{EmailAddress}}, "@", "-")`</p>
-<p>   - <strong>Example:</strong> For a customer with `EmailAddress` of `bob@gmail.com`, the calculation results in `Name = bob-gmail.com`.</p>
+<p>   - <strong>Type</strong>: calculated</p>
+<p>   - <strong>Description</strong>: Identifier for the customer.</p>
+<p>   - <strong>Computation</strong>: The `Name` is derived from the `EmailAddress` by replacing the "@" character with a "-" character. This transformation creates a unique handle for the customer.</p>
+<p>   - <strong>Original Formula</strong>: `=SUBSTITUTE({{EmailAddress}}, "@", "-")`</p>
+<p>   - <strong>Example</strong>: For a customer with `EmailAddress` of `bob@gmail.com`, the computed `Name` would be `bob-gmail.com`.</p>
 <p>2. <strong>FullName</strong></p>
-<p>   - <strong>Type:</strong> calculated</p>
-<p>   - <strong>Description:</strong> The full name of the customer, created by combining the first and last names.</p>
-<p>   - <strong>Computation:</strong> The `FullName` is computed by concatenating the `FirstName` and `LastName` with a space in between.</p>
-<p>   - <strong>Original Formula:</strong> `={{FirstName}} & " " & {{LastName}}`</p>
-<p>   - <strong>Example:</strong> For a customer with `FirstName` of `Bobby` and `LastName` of `Smith`, the calculation results in `FullName = "Bobby Smith"`.</p>
-<h4>Data Examples</h4>
-<p>Here are examples of how the derived fields are computed based on the raw input fields:</p>
+<p>   - <strong>Type</strong>: calculated</p>
+<p>   - <strong>Description</strong>: Full name is computed from the first and last name of the customer.</p>
+<p>   - <strong>Computation</strong>: The `FullName` is created by concatenating the `FirstName` and `LastName` with a space in between.</p>
+<p>   - <strong>Original Formula</strong>: `={{FirstName}} & " " & {{LastName}}`</p>
+<p>   - <strong>Example</strong>: For a customer with `FirstName` of `Bobby` and `LastName` of `Smith`, the computed `FullName` would be `Bobby Smith`.</p>
+<h4>Summary of Computation</h4>
 <ul>
-<li>**Customer 1:**</li>
-<p>  - <strong>EmailAddress:</strong> `bob@gmail.com`</p>
-<p>  - <strong>FirstName:</strong> `Bobby`</p>
-<p>  - <strong>LastName:</strong> `Smith`</p>
-<p>  - <strong>Computed Name:</strong> `bob-gmail.com`</p>
-<p>  - <strong>Computed FullName:</strong> `Bobby Smith`</p>
+<li>**Name**: Derived from `EmailAddress` by replacing &quot;@&quot; with &quot;-&quot;.</li>
+<li>**FullName**: Constructed by concatenating `FirstName` and `LastName` with a space.</li>
 </ul>
-<ul>
-<li>**Customer 2:**</li>
-<p>  - <strong>EmailAddress:</strong> `jimmy@gmail.com`</p>
-<p>  - <strong>FirstName:</strong> `Jimmy`</p>
-<p>  - <strong>LastName:</strong> `Doe`</p>
-<p>  - <strong>Computed Name:</strong> `jimmy-gmail.com`</p>
-<p>  - <strong>Computed FullName:</strong> `Jimmy Doe`</p>
-</ul>
-<ul>
-<li>**Customer 3:**</li>
-<p>  - <strong>EmailAddress:</strong> `mary@gmail.com`</p>
-<p>  - <strong>FirstName:</strong> `Mary`</p>
-<p>  - <strong>LastName:</strong> `Jones`</p>
-<p>  - <strong>Computed Name:</strong> `mary-gmail.com`</p>
-<p>  - <strong>Computed FullName:</strong> `Mary Jones`</p>
-</ul>
-<p>This specification provides a clear understanding of how to compute the derived fields for the Customers entity in the ACME, LLC rulebook, ensuring accurate data representation and consistency across all outputs.</p></div>
+<p>By following these specifications, one can accurately compute the derived fields for each customer based on the provided raw input data.</p></div>
             </div>
         </div>
     </main>

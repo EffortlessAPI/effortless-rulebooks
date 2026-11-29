@@ -13,9 +13,9 @@
     "series_number": 1,
     "show_code": "TOS",
     "series_ratings": "series-1-tos-riley-shaw, series-1-tos-alex-mercer, series-1-tos-drew-patel",
-    "rating": null,
+    "rating": 4.33333333333333,
     "is_long_running": true,
-    "is_good": null,
+    "is_good": false,
     "rating_count": 3,
     "rating_total": 13
   },
@@ -53,8 +53,8 @@
     "series_number": 2,
     "show_code": "TNG",
     "series_ratings": "series-2-tng-avery-chen",
-    "rating": null,
-    "is_good": null,
+    "rating": 5,
+    "is_good": true,
     "is_long_running": true,
     "rating_count": 1,
     "rating_total": 5

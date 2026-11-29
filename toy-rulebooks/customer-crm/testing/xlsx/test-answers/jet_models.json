@@ -6,9 +6,9 @@
     "generation": 4,
     "name": "EF-2000",
     "is_fifth_gen": false,
-    "fcs_variant_count": null,
-    "total_units_ordered": null,
-    "total_revenue": null
+    "fcs_variant_count": 1,
+    "total_units_ordered": 5,
+    "total_revenue": 46.5
   },
   {
     "jet_models_id": "F-16C",
@@ -17,9 +17,9 @@
     "generation": 4,
     "name": "F-16C",
     "is_fifth_gen": false,
-    "fcs_variant_count": null,
-    "total_units_ordered": null,
-    "total_revenue": null
+    "fcs_variant_count": 2,
+    "total_units_ordered": 9,
+    "total_revenue": 33.6
   },
   {
     "jet_models_id": "F-18E",
@@ -28,9 +28,9 @@
     "generation": 4,
     "name": "F-18E",
     "is_fifth_gen": false,
-    "fcs_variant_count": null,
-    "total_units_ordered": null,
-    "total_revenue": null
+    "fcs_variant_count": 1,
+    "total_units_ordered": 8,
+    "total_revenue": 46.4
   },
   {
     "jet_models_id": "F-22A",
@@ -39,9 +39,9 @@
     "generation": 5,
     "name": "F-22A",
     "is_fifth_gen": true,
-    "fcs_variant_count": null,
-    "total_units_ordered": null,
-    "total_revenue": null
+    "fcs_variant_count": 1,
+    "total_units_ordered": 2,
+    "total_revenue": 37
   },
   {
     "jet_models_id": "F-35A",
@@ -50,8 +50,8 @@
     "generation": 5,
     "name": "F-35A",
     "is_fifth_gen": true,
-    "fcs_variant_count": null,
-    "total_units_ordered": null,
-    "total_revenue": null
+    "fcs_variant_count": 1,
+    "total_units_ordered": 7,
+    "total_revenue": 84
   }
 ]
