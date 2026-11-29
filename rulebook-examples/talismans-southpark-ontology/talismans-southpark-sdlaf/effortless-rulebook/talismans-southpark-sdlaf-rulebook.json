@@ -19,7 +19,7 @@
       {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.", "JsonValue": null},
       {"MetaKey": "form", "ValueType": "string", "StringValue": "sdlaf-of-an-ontology", "JsonValue": null},
       {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The data is her page's ten built-in facts as the page starts. Her page starts with every rule switched off; here the one Reasoning row switches them all on, so every conclusion shows. The ontology form of the same world is ../effortless-rulebook/.", "JsonValue": null},
-      {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null}
+      {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "2", "JsonValue": null}
     ]
   },
   "Reasoning": {
@@ -59,7 +59,7 @@
       {"name": "Summary", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The whole world in one line.", "formula": "=CONCAT({{CountOfStatedFacts}}, \" stated facts, \", {{CountOfConclusions}}, \" conclusions, \", {{CountOfContradictions}}, \" contradictions\")"}
     ],
     "data": [
-      {"ReasoningId": "south-park", "Label": "South Park", "InverseIsOn": false, "SymmetricIsOn": false, "ChainIsOn": false, "DomainRangeIsOn": false, "DisjointIsOn": false}
+      {"ReasoningId": "south-park", "Label": "South Park", "InverseIsOn": true, "SymmetricIsOn": true, "ChainIsOn": false, "DomainRangeIsOn": false, "DisjointIsOn": false}
     ]
   },
   "Portraits": {
@@ -193,7 +193,6 @@
       {"name": "AncestryClosure", "datatype": "string", "type": "closure", "nullable": true, "Description": "Everybody a parenthood leads to, at any depth: vw_parenthoods_closure(from_id, to_id).", "EdgeTable": "Parenthoods", "FromColumn": "Parent", "ToColumn": "Child"}
     ],
     "data": [
-      {"ParenthoodId": "Marvin|isParentOf|Randy", "Reasoning": "south-park", "Parent": "Marvin", "Child": "Randy", "IsStatedAsParentOf": true, "IsStatedAsChildOf": false},
       {"ParenthoodId": "Randy|isParentOf|Stan", "Reasoning": "south-park", "Parent": "Randy", "Child": "Stan", "IsStatedAsParentOf": true, "IsStatedAsChildOf": false},
       {"ParenthoodId": "Randy|isParentOf|Shelly", "Reasoning": "south-park", "Parent": "Randy", "Child": "Shelly", "IsStatedAsParentOf": true, "IsStatedAsChildOf": false}
     ]
@@ -287,12 +286,8 @@
       {"name": "IsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The grandparenthood as one conclusion: this path holds and is the first that does.", "formula": "=IF(AND({{Holds}}, {{PathNumber}} = {{FirstHoldingPath}}), TRUE())"}
     ],
     "data": [
-      {"GrandparenthoodId": "Marvin|isParentOf|Randy then Randy|isParentOf|Stan", "Reasoning": "south-park", "UpperLink": "Marvin|isParentOf|Randy", "LowerLink": "Randy|isParentOf|Stan", "PathNumber": 2},
-      {"GrandparenthoodId": "Marvin|isParentOf|Randy then Randy|isParentOf|Shelly", "Reasoning": "south-park", "UpperLink": "Marvin|isParentOf|Randy", "LowerLink": "Randy|isParentOf|Shelly", "PathNumber": 3},
-      {"GrandparenthoodId": "Randy|isParentOf|Stan then Marvin|isParentOf|Randy", "Reasoning": "south-park", "UpperLink": "Randy|isParentOf|Stan", "LowerLink": "Marvin|isParentOf|Randy", "PathNumber": 4},
-      {"GrandparenthoodId": "Randy|isParentOf|Stan then Randy|isParentOf|Shelly", "Reasoning": "south-park", "UpperLink": "Randy|isParentOf|Stan", "LowerLink": "Randy|isParentOf|Shelly", "PathNumber": 6},
-      {"GrandparenthoodId": "Randy|isParentOf|Shelly then Marvin|isParentOf|Randy", "Reasoning": "south-park", "UpperLink": "Randy|isParentOf|Shelly", "LowerLink": "Marvin|isParentOf|Randy", "PathNumber": 7},
-      {"GrandparenthoodId": "Randy|isParentOf|Shelly then Randy|isParentOf|Stan", "Reasoning": "south-park", "UpperLink": "Randy|isParentOf|Shelly", "LowerLink": "Randy|isParentOf|Stan", "PathNumber": 8}
+      {"GrandparenthoodId": "Randy|isParentOf|Stan then Randy|isParentOf|Shelly", "Reasoning": "south-park", "UpperLink": "Randy|isParentOf|Stan", "LowerLink": "Randy|isParentOf|Shelly", "PathNumber": 2},
+      {"GrandparenthoodId": "Randy|isParentOf|Shelly then Randy|isParentOf|Stan", "Reasoning": "south-park", "UpperLink": "Randy|isParentOf|Shelly", "LowerLink": "Randy|isParentOf|Stan", "PathNumber": 3}
     ]
   },
   "GradeLevelRecords": {
@@ -311,7 +306,8 @@
       {"name": "KeyIsCanonical", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The key is individual|property|sequence, which the current-record lookup relies on.", "formula": "={{GradeLevelRecordId}} = CONCAT({{Individual}}, \"|hasGradeLevel|\", {{StatedSeq}})"}
     ],
     "data": [
-      {"GradeLevelRecordId": "Stan|hasGradeLevel|8", "Reasoning": "south-park", "Individual": "Stan", "GradeLevel": 4, "StatedSeq": 8, "IsOn": true}
+      {"GradeLevelRecordId": "Stan|hasGradeLevel|14", "Reasoning": "south-park", "Individual": "Stan", "GradeLevel": 5, "StatedSeq": 14, "IsOn": true},
+      {"GradeLevelRecordId": "Stan|hasGradeLevel|15", "Reasoning": "south-park", "Individual": "Stan", "GradeLevel": 4, "StatedSeq": 15, "IsOn": true}
     ]
   },
   "RoleRecords": {
