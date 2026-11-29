@@ -12,6 +12,7 @@ import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { pathToFileURL } from 'node:url';
 import { spawn } from 'node:child_process';
+import { DATABASE_TABLES } from './hub.mjs';
 
 const norm = (name) => name.toLowerCase().replace(/_/g, '');
 
@@ -167,7 +168,11 @@ class LiveSubstrateEngine {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-live-'));
       try {
         const rowsFile = path.join(dir, 'rows.json'), outFile = path.join(dir, 'out.json');
-        fs.writeFileSync(rowsFile, JSON.stringify(this.ws.data));
+        // The runner wants every table the rulebook declares; the app's own database tables
+        // (the versions) hold no part of the town, so they go over empty.
+        const rows = { ...this.ws.data };
+        for (const name of DATABASE_TABLES) rows[name] = rows[name] || [];
+        fs.writeFileSync(rowsFile, JSON.stringify(rows));
         await runPython([path.join(this.repoRoot, 'orchestration/live_substrates.py'), 'evaluate',
           '--project-dir', this.projectDir, '--substrate', this.substrate, '--rows', rowsFile, '--out', outFile]);
         const result = JSON.parse(fs.readFileSync(outFile, 'utf8'));
