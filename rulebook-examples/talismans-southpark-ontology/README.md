@@ -29,21 +29,24 @@ python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db   #
 ./start.sh --editor                                                            # optional: the rulebook editor, http://localhost:43612 (the admin's link starts it too)
 ```
 
-## Three views of one town
+## Four sides of one town
 
-The app is three views of the same facts, each richer than the one before. A bar at the top
-of every page steps between them.
+The app is four tabs over the same facts, from her page to the model. The header at the top of
+every page switches between them.
 
 1. **Talisman's explainer.** Her page as she built it: the facts, the five rules, the conclusions,
-   computed by the generated TypeScript, as her page computes in the browser.
-2. **The ontology underneath.** The same page with its rulebook showing: three engines that
-   compute it, every table, a rulebook editor, the documentation, Excel.
-3. **The town as a model.** The same facts held the way a business holds them
+   computed from the ontology rulebook. Hover a dotted value for the rule behind it.
+2. **The ontology form.** Every table of the ontology rulebook: things, properties, statements.
+3. **The concept form.** The same ontology as ordinary tables: a table per class, a table or a
+   column per property.
+4. **The town as a model.** The same facts held the way a business holds them
    ([talismans-southpark-sdlaf/](talismans-southpark-sdlaf/README.md)): people, parenthoods,
    marriages, friendships and enrollments, with each rule a formula and a profile of
    everything that follows about each person.
 
-Change a fact in any view and the other two show it. Her ontology and the model are two
+Change a fact on any tab and the others show it; a tab that has not shown the change yet
+carries a dot. **Graph** in the header keeps her graph open beside the other tabs and draws it
+again after every change. Her ontology and the model are two
 rulebooks; what goes between them is the fact pattern (who there is, what is stated, which
 rules are on), and a test walks both through hundreds of states to hold them to the same
 conclusions (`node --test testing/app/two-rulebooks.test.mjs`).
@@ -52,14 +55,14 @@ conclusions (`node --test testing/app/two-rulebooks.test.mjs`).
 
 | Tool | What it adds | Where |
 |---|---|---|
-| Interchangeable engines | The page computed by the **Postgres views**, the **generated TypeScript**, or the **generated OWL and SHACL rules**. Same rows, same page; a switch picks the engine. | The "Computed by" bar |
+| Interchangeable engines | The page computed by the **Postgres views**, the **generated TypeScript**, or the **generated OWL and SHACL rules**. Same rows, same page; a switch picks the engine. | "Computed by", in the header |
 | Conformance | Every engine's answers for the current facts, compared value by value with the conformance harness's own rule for when two values are equal. | "Compare the engines" |
 | Explainer | Hover a dotted value for its rule in plain words and its witness: the values it came from, down to the stated facts. | Every computed value on the page and in the admin |
 | Documentation | Every rule in plain language, in 16 languages. | `/rulespeak/rulespeak.html` |
 | Admin | Every table of the rulebook as an editable grid: rules, properties and their wiring, wording, layouts, buttons, the cast, the engines themselves. Edits apply at once on every engine. Save writes the rulebook file. | `/admin.html` |
 | The concept form | The same ontology as ordinary tables: a table of individuals, a table per class, a table or a column per property, with each property's attributes beside it. Add a person, a class, a relationship or a column there and the page shows it. | `/concepts.html` |
-| Excel | Export the current rows as a workbook with every rule as a live formula (about 30 s). Edit it in Excel and import it again (about 2 s): the edits arrive as unsaved changes. The concept form and the model export and import their own workbooks the same way. | Excel in the header's bar |
-| Rulebook editor | The platform's generated editor for tables, fields and formulas, in its own container. A second one opens the concept rulebook and a third the model's. The header's bar links to the editor of the form the page acts on and starts it when it is not running, and a Save made there comes back into the app as the next version. | Rulebook editor in the header's bar |
+| Excel | Export the current rows as a workbook with every rule as a live formula (about 30 s). Edit it in Excel and import it again (about 2 s): the edits arrive as unsaved changes. The concept form and the model export and import their own workbooks the same way. | More, in the header |
+| Rulebook editor | The platform's generated editor for tables, fields and formulas, in its own container. A second one opens the concept rulebook and a third the model's. More links to the editor of the form the tab acts on and starts it when it is not running, and a Save made there comes back into the app as the next version. | More, in the header |
 
 The tools list itself is the rulebook's `RulebookTools` table, and the engines are its
 `Engines` table.
@@ -68,34 +71,32 @@ The tools list itself is the rulebook's `RulebookTools` table, and the engines a
 statements) and the concept form (the same facts as tables) each have their own explainer,
 documentation in 16 languages, Excel export and import, rulebook editor and rulebook file,
 and both compare the engines. A tool row says which form it is about (`RulebookTools.Form`):
-the header's More menu lists the tools of the form the page acts on that the bar does not
-already show (the explainer, the documentation, the file). The build makes the concept
+the header's More lists the tools of the form the tab acts on: its Excel, its rulebook editor,
+the explainer, the documentation, the file and the versions. The build makes the concept
 rulebook's documentation and explainer from the concept rulebook file, with the same two
 generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`.
 
 ### What is hers, what Effortless added, and what each control does
 
-- **One header on every page** (2026-11-28). Row 1 is the three views; on the second view its
-  three parts (the page, the ontology form, the concept form) are tabs inside its step. Row 2,
-  the rulebook bar, is the same on every page but her explainer: which engine computes the
-  page and Compare; the version and Save, with what is unsaved, a name for the version,
-  Discard and the versions beside it; then the form the page acts on, in its colour, with its
-  Excel, its rulebook editor and More. One Save writes every rulebook file, so a change made
-  on any page is saved from any page. What there is to say (a saved message, a conflict, how
-  the engines compare) appears under the bar. The header stays at the top while the page
-  scrolls. On her explainer it is the steps alone.
-- **One colour marks what Effortless added.** The rulebook bar, the counts under the page and
-  the notes inside her cards are violet; the sub-tab "The page" says so on hover. Nothing else
-  on the page uses that colour: the rest follows her explainer, in her greens and oranges.
+- **One header on every page** (2026-11-29). Row 1 is the four tabs, then Graph (her graph
+  beside the other tabs), the version, Save (with what is unsaved, a name for the version,
+  Discard and the versions beside it) and More (the tab's Excel, rulebook editor,
+  documentation, explainer, file and the versions). Row 2 is which engine computes, and
+  Compare. One Save writes every rulebook file, so a change made on any tab is saved from any
+  tab. What there is to say (a saved message, a conflict, how the engines compare) appears
+  under them. The header stays at the top while the page scrolls.
+- **One colour marks what Effortless added.** Save, the version, Graph and the notes inside
+  her cards are violet. Nothing else on her page uses that colour: the rest follows her
+  explainer, in her greens and oranges.
 - **Controls come in three shapes, by what they do.** A *switch* (one track, the chosen one
   filled) picks one of a few and stays here: the view, the engine. A *button* does something
   to the rows: filled is the main one, red undoes work, a down or up arrow means a file
   leaves or comes in. An *underlined link* goes somewhere: `→` is another page of this app,
   `↗` opens in a new tab.
 - **Two editors, one colour each.** The ontology form (blue) and the concept form (purple) are
-  the two admin pages over the same rows; the model (green) is the third view. The header's
-  tab and the form's part of the bar wear the colour of the form.
-- **The rulebook's version is in the bar on every page.** Each Save that changes the file
+  the two admin pages over the same rows; the model (green) is the fourth tab. The tab you are
+  on, the edge of the engine row and More's own part wear the colour of the form.
+- **The rulebook's version is in the header on every page.** Each Save that changes the file
   makes the next version; with unsaved changes the label says so, because the page is then
   no longer that version. The number is the `rulebook-version` row of the rulebook's
   `__meta__` table, so it travels in the file (and in the concept rulebook file).
@@ -230,8 +231,8 @@ seconds how things stand, and that is when a file saved from outside the app is 
 | Both files at once, or a rulebook file that does not parse | Waits, and offers the same choice for the rulebook file |
 | A concept rulebook the mapping refuses, a concept rulebook that already said something else when the app started | Waits |
 
-Whatever was taken in, and whatever is waiting and why, is said on every page (the message
-line of each form, and the engine bar of the explainer with the rulebook tools on).
+Whatever was taken in, and whatever is waiting and why, is said on every page, in the
+header's message line.
 `testing/app/editors.test.mjs` holds each row of the table, and the starting of an editor
 with a stand-in launcher.
 

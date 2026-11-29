@@ -31,7 +31,7 @@ engines. The README is the user-facing account; this file is how to work on it.
   (`testing/app/browser.mjs`): what a person does with the mouse, not only what the API accepts.
   A page behaviour that broke goes there.
 - `node --test testing/app/two-rulebooks.test.mjs` holds the SDLAF model to this rulebook (see
-  "Three views of one town"), and `node --test testing/app/town-page.test.mjs` drives the model's
+  "Four tabs, four sides of one town"), and `node --test testing/app/town-page.test.mjs` drives the model's
   page in headless Chrome.
 - The tests download her page each time, so they also report when her page changes. When
   her page and the rulebook disagree, the rulebook is wrong until shown otherwise: read
@@ -147,20 +147,25 @@ them there. See "Two forms of one rulebook" in the README.
   covers it on each engine, through Excel and through the file;
   `python3 ../../scripts/tests/test_ontology_form.py` covers the mapping.
 
-## Three views of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-28)
+## Four tabs, four sides of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-29)
 
-The app is three views, in this order, with the same header on every page (`header` in
-`admin-shared.js`; see "One header on every page" below):
+The app is four tabs, ordered from her page to the model, with the same header on every page
+(`header` in `admin-shared.js`; see "One header on every page" below). Owner, 2026-11-29: "We are
+looking at 4 different sides of the same coin ... we can change anything, and then switch to
+another tab, and see those changes."
 
-1. **Talisman's explainer** (`/`, original mode): her page alone. A first visit opens here. It is
-   always computed by the `Engines` row marked `IsDefault` (TypeScript: her page runs in the browser),
-   whatever engine was picked in the tools; `testing/app/explainer-page.test.mjs` holds it.
-2. **The ontology underneath** (`/` in tools mode, `/admin.html`, `/concepts.html`): the same
-   page with its rulebook showing.
-3. **The town as a model** (`/sdlaf.html`): the same facts in the SDLAF rulebook.
+1. **Talisman's explainer** (`/`): her page, computed from the ontology rulebook. It is one page
+   (there is no "original" and "tools" mode any more; `?step=1` and `?step=2` land on it). It
+   follows the engine picked in the header like every tab; the `Engines` row marked `IsDefault`
+   (TypeScript) is the one a first visit starts on. `testing/app/explainer-page.test.mjs` holds it.
+2. **The ontology form** (`/admin.html`): every table of the ontology rulebook.
+3. **The concept form** (`/concepts.html`): the same rows as concept tables.
+4. **The town as a model** (`/sdlaf.html`): the same facts in the SDLAF rulebook.
 
-Each view may show more than the one before; none may show a different town. A change made
-in any view is in the others on their next read.
+No tab may show a different town. A change made on any tab is on the others at their next read,
+and a tab that has not shown it yet carries a dot until it is visited (`southpark.seen` in
+`sessionStorage`). Her graph can stay open beside tabs 2-4 (Graph in the header: `/?embed=1` in a
+frame, drawn again whenever the rows or the engine change; `admin-page.test.mjs` holds both).
 
 `talismans-southpark-sdlaf/` is a project of its own inside this one (its own
 `effortless.json`, generated substrates, editor on 43631-43633 and database
@@ -231,9 +236,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
   to Fandom from `Portraits`, never downloaded.
 - **Never present the page as hers.** The byline and footer say it is a rebuild of her
   explainer and link to the original.
-- **The original view stays the original.** Anything new (a control, a count, a badge)
-  goes in the tools layer (`.tools-only`, or inside `mode === 'tools'`), and its wording in
-  `PageTexts`.
+- **Tab 1 keeps her layout, cards and wording.** What Effortless adds there is the header, the
+  hover on derived values, and `effortless-note` lines inside her cards (the town's three counts
+  in her conclusions card); its wording is `PageTexts`. Never add a card of our own to tab 1.
 - **What Effortless added looks like it.** A card it added is `class="card effortless"` with
   an `effortless-tag` inside; a note inside one of her cards is `effortless-note`. All of it
   is drawn in `--fx`, a colour her page never uses (`style.css`, last section). Do not name a
@@ -245,7 +250,6 @@ store and no rule engine. Its README maps each fact and rule to its field.
   of this app), `"newtab"` (opens beside it) or `"back"`; a button that moves a file carries
   `"download"` or `"upload"`. The stylesheet draws the mark and `nameKinds` gives it its
   words (`kind-*` in `PageTexts`). Never make a link look like a button, or a button like a link.
-  The original view shows no marks.
 - **The rulebook's versions** (`app/lib/versions.mjs`, `/versions.html`, 2026-11-28). Version 1 is the
   rulebook as git's HEAD has it; every Save on this machine is the next version, kept whole in
   `.rulebook-versions/v<n>.json` (git ignores it). A version is named by the SHA-256 of what it says
@@ -271,7 +275,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **A rulebook editor is a link, and the app starts it.** `GET /api/editor?form=` says whether a
   form's editor is running, `POST /api/editor/start?form=` runs this project's own
   `./start.sh --editor` or `--concept-editor` (never a second launcher), and `/editor.html`
-  is where a link goes while its editor is not running. The header's bar draws the link of the
+  is where a link goes while its editor is not running. The header's More draws the link of the
   form the page acts on, on every page; never show an editor as a note with no link.
 - **A file saved from outside the app is taken in by the server, in one place**: `takeFiles` in
   `app/server.js`, which runs when a page asks how things stand (`GET /api/admin/changes`, every
@@ -290,10 +294,12 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **One header on every page** (owner, 2026-11-28: "the header being consistent across the whole
   UI/UX", with the engine, saving the changes "from anywhere anytime there are changes", Excel and
   the rulebook editor in it). `RulebookAdmin.header` (`admin-shared.js`) draws it into each page's
-  `#app-header`: the steps (on the second view, its three parts as tabs inside its step), then the
-  rulebook bar (engine and Compare; the version and Save with its list of what is unsaved; the
-  form the page acts on, with its Excel, its rulebook editor and More), then the tray (`#message`,
-  `#conflict`, `#conformance`). `GET /api/frame?form=` gives it everything in one request: the
+  `#app-header`: row 1 is the four tabs, then Graph (tabs 2-4), the version, Save with its list of
+  what is unsaved, and More (the form's Excel both ways, its rulebook editor, documentation,
+  explainer and file, and the versions); row 2 is the engine and Compare; then the tray (`#message`,
+  `#conflict`, `#conformance`). A page that is no tab (versions, a file, starting an editor) goes
+  back to the tab it came from (`?from=`, the header's `#back`). Owner, 2026-11-29: "the 'more' tab
+  can expand a popup with all of the OTHER places to go based on which of the 4 tabs we're on". `GET /api/frame?form=` gives it everything in one request: the
   ontology's `PageTexts`, the form's engines (the model computes on its own), its tools and
   editor, and how things stand. The header is also the one poller (`/api/admin/changes` every few
   seconds) and calls the page's `reload()`; a page calls `H.refresh()` after its own writes. A page

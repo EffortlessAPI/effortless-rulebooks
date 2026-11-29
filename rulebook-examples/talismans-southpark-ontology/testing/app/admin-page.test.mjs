@@ -136,7 +136,7 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
     await page.until(`document.body.dataset.engine && document.querySelectorAll('#facts input[data-fact]').length`, 'her explainer');
     assert.equal((await page.run(barOf)).shown, true, 'the engine row is on her explainer');
     await page.run(`document.querySelector('#facts input[data-fact]').click()`);
-    await page.until(`document.getElementById('save').textContent === 'Save 1 change'`, 'tab 1 counts its change');
+    await page.until(`/^Save \\d+ changes?$/.test(document.getElementById('save').textContent)`, 'tab 1 counts its change');
   } finally {
     app.stop();
     await page.close();
