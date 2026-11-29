@@ -3,10 +3,15 @@
 // chosen engine computes them. Save writes the rows back into the rulebook file.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const { esc, changeLines, showVersion, nameKinds, toolList, compareEngines, editorLink, watchFiles, showConflict } = window.RulebookAdmin;   // shared with the other pages
+  const { esc, nameKinds } = window.RulebookAdmin;   // shared with the other pages
   const MAX_ROWS = 200, MAX_OPTIONS = 80;
-  let texts = {}, live = {}, tables = [], current = null, rows = [], engines = [], explainerReady = false, version = null, fileState = null, seen = null;
-  let engineId = localStorage.getItem('erb.backend');
+  let texts = {}, live = {}, tables = [], current = null, rows = [], explainerReady = false;
+  // The header every page wears: the views, and the rulebook bar acting on the ontology form.
+  const H = window.RulebookAdmin.header({
+    el: $('app-header'), step: 2, part: 'ontology', form: 'ontology',
+    onEngine: async () => { if ($('show-computed').checked) await loadTable(current); },
+    reload: async () => { await loadTables(); if (current) await loadTable(current); },
+  });
   const T = (key, values) => {
     if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
     return values ? texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]) : texts[key];
@@ -14,55 +19,30 @@
 
   async function api(method, url, body, raw) {
     const headers = raw ? {} : { 'content-type': 'application/json' };
-    if (engineId) headers['X-ERB-Backend'] = engineId;
+    headers['X-ERB-Backend'] = H.engine();
     const res = await fetch(url, { method, headers, body: raw || (body ? JSON.stringify(body) : undefined) });
     const json = await res.json();
     if (!res.ok) throw new Error(json.error || `${method} ${url} answered ${res.status}`);
     return json;
   }
-  const say = (message, bad) => { const m = $('message'); m.textContent = message || ''; m.classList.toggle('bad', !!bad); };
+  const say = H.say;
   const busy = async (fn) => {
     document.body.classList.add('busy');
     try { return await fn(); } catch (e) { console.error(e); say(e.message, true); } finally { document.body.classList.remove('busy'); }
   };
 
-  // ---------------------------------------------------------------- header: engines, changes
-  function renderEngines() {
-    const mine = engines.find((e) => e.id === engineId);
-    $('engines').innerHTML = engines.map((e) =>
-      `<button type="button" data-engine="${esc(e.id)}" aria-pressed="${e.id === engineId}"${e.ok ? '' : ' disabled'} title="${esc(e.ok ? e.description : T('engine-unavailable', { engine: e.label, reason: e.reason }))}">${esc(e.label)}</button>`).join('');
-    $('engine-description').textContent = mine ? mine.description : '';
-  }
-  function renderChanges(changes, hubChangedOnDisk, conflict) {
-    const u = $('unsaved');
-    u.textContent = changes.total === 1 ? T('unsaved-one') : changes.total ? T('unsaved', { count: changes.total }) : T('unsaved-none');
-    showConflict($('conflict'), conflict, { api, say, done: async () => { await loadTables(); if (current) await loadTable(current); } });
-    u.classList.toggle('dirty', changes.total > 0);
-    $('save').disabled = !changes.total;
-    $('discard').disabled = !changes.total && !hubChangedOnDisk;
-    $('changes').hidden = !changes.total;
-    $('change-list').innerHTML = changeLines(changes).join('');
-    showVersion($('version'), T, version, changes.total);
-  }
-
   // ---------------------------------------------------------------- tables and the grid
   async function loadTables() {
     const r = await api('GET', '/api/admin/tables');
     tables = r.tables;
-    version = r.version;
-    fileState = r;
-    if (seen) seen(r);
     live = await api('GET', '/api/rows');
     texts = Object.fromEntries(live.PageTexts.map((x) => [x.PageTextId, x.Text]));
-    window.RulebookAdmin.steps($('steps'), texts, 2);       // both editors of the ontology belong to the second view
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
     nameKinds(T, texts);
     document.title = T('form-switch-ontology');
     $('filter').placeholder = T('admin-filter');
     $('tables').innerHTML = tables.map((t) =>
       `<button type="button" data-table="${esc(t.name)}" aria-pressed="${current === t.name}">${esc(t.name)} <span>${t.rowCount}</span></button>`).join('');
-    renderChanges(r.changes, r.hubChangedOnDisk, r.conflict);
-    renderEngines();
   }
   async function loadTable(name) {
     current = name;
@@ -119,15 +99,15 @@
     if (result && result.candidates && (result.candidates.added || result.candidates.removed)) say(T('admin-candidates', result.candidates));
     await loadTables();
     await loadTable(current);
+    await H.refresh();   // the bar's count of what is unsaved
   }
 
   // ---------------------------------------------------------------- events
   document.addEventListener('click', (e) => {
     // Only the table list's buttons open a table: a click anywhere else (a box of the grid) must not redraw it.
-    const t = e.target.closest('#tables [data-table],[data-engine],[data-delete]');
+    const t = e.target.closest('#tables [data-table],#grid [data-delete]');
     if (!t) return;
     if (t.dataset.table) busy(() => loadTable(t.dataset.table));
-    else if (t.dataset.engine) { engineId = t.dataset.engine; localStorage.setItem('erb.backend', engineId); renderEngines(); if ($('show-computed').checked) busy(() => loadTable(current)); }
     else if (t.dataset.delete !== undefined) busy(async () => afterWrite(await api('DELETE', `/api/admin/tables/${encodeURIComponent(current)}/rows/${encodeURIComponent(t.dataset.delete)}`)));
   });
   $('grid').addEventListener('change', (e) => {
@@ -155,60 +135,9 @@
   });
   $('filter').addEventListener('input', () => renderGrid(tableNow()));
   $('show-computed').addEventListener('change', () => busy(() => loadTable(current)));
-  $('save').addEventListener('click', () => busy(async () => { const r = await api('POST', '/api/admin/save'); await loadTables(); say(r.message); }));
-  $('discard').addEventListener('click', () => busy(async () => { const r = await api('POST', '/api/admin/discard'); await loadTables(); await loadTable(current); say(r.message); }));
-  $('import').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const body = await file.arrayBuffer();
-    e.target.value = '';
-    jobs.start('import', body);
-  });
-  $('export').addEventListener('click', () => jobs.start('export'));
-  $('compare').addEventListener('click', () => compareEngines({ api, T, box: $('conformance'), show: 25 }));
-
-  // The long actions run on the server as jobs (RulebookAdmin.jobs starts and watches them).
-  const JOBS = {
-    rebuild: {
-      control: 'rebuild', text: 'rebuild', label: 'admin-rebuild', running: 'admin-rebuild-running',
-      render(job) { $('buildlog').hidden = !job.startedAt; $('buildlog').textContent = job.tail.join('\n'); },
-      started() { say(T('admin-build-running')); },
-      async done() { say(T('admin-build-done')); await loadTables(); await loadTable(current); },
-      failed: () => T('admin-build-failed'),
-    },
-    export: {
-      control: 'export', text: 'export', label: 'admin-export', running: 'admin-export-running',
-      async done(job) { say(T('admin-exported', { file: job.result.file })); location.href = '/api/admin/jobs/export/download'; },
-      failed: (job) => job.error,
-    },
-    import: {
-      control: 'import', text: 'import-text', label: 'admin-import', running: 'admin-import-running',
-      async done(job) {
-        const r = job.result;
-        await loadTables(); await loadTable(current);
-        say(r.message + (r.schemaDiffers.length ? ' ' + T('admin-import-schema', { count: r.schemaDiffers.length, examples: r.schemaDiffers.slice(0, 3).join('; ') }) : ''));
-      },
-      failed: (job) => job.error,
-    },
-  };
-  const jobs = window.RulebookAdmin.jobs({ api, say, T, $, kinds: JOBS });
-  $('rebuild').addEventListener('click', () => jobs.start('rebuild'));
-
   (async () => {
-    const listed = await api('GET', '/api/engines');
-    engines = listed.engines;
-    const mine = engines.find((e) => e.id === engineId && e.ok) || engines.find((e) => e.id === listed.defaultId && e.ok) || engines.find((e) => e.ok);
-    if (!mine) throw new Error(engines.map((e) => `${e.label}: ${e.reason}`).join(' | '));
-    engineId = mine.id;
+    await H.ready;
     await loadTables();
     await loadTable(tables.find((t) => t.name === 'Statements') ? 'Statements' : tables[0].name);
-    const ed = await api('GET', '/api/editor?form=ontology');
-    editorLink($('editor'), $('editor-note'), ed, T);
-    // The ontology form's tools, as the explainer page lists them.
-    $('tools').innerHTML = toolList((await api('GET', '/api/tools?form=ontology')).tools, { T, editor: ed });
-    nameKinds(T, texts, $('tools'));
-    // A file saved from a rulebook editor is taken in by the server: load what this page shows again, and say so.
-    seen = watchFiles({ api, state: fileState, reload: async () => { await loadTables(); await loadTable(current); }, say });
-    for (const kind of Object.keys(JOBS)) await jobs.watch(kind, false);
   })().catch((e) => { console.error(e); say(e.message, true); });
 })();

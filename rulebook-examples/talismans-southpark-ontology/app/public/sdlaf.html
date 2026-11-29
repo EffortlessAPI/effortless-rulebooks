@@ -16,31 +16,14 @@
      Every word on this page is a row of the SDLAF rulebook's PageTexts (data-text, data-label), a name
      in that rulebook, or a step name from the ontology rulebook. -->
 <body class="town">
-<nav class="steps" id="steps" data-label="aria-views"></nav>
+<!-- One header on every page (RulebookAdmin.header): the three views, and the rulebook bar acting on the model. -->
+<div id="app-header"></div>
 <header class="town-head">
   <div class="town-title">
     <h1 data-text="title"></h1>
     <p class="lede" data-text="lede"></p>
   </div>
-  <div class="town-tools">
-    <div class="tool-row">
-      <span class="engine-label" data-text="engine-label"></span>
-      <span id="engines" class="engine-choices switch"></span>
-      <span id="timing" class="engine-timing"></span>
-      <button type="button" id="compare" data-text="compare"></button>
-    </div>
-    <div class="tool-row">
-      <button type="button" id="save" class="primary"></button>
-      <button type="button" id="export" data-kind="download"></button>
-      <label class="buttonish" id="import-label" data-kind="upload"><span id="import-text"></span><input type="file" id="import" accept=".xlsx" hidden></label>
-      <button type="button" id="reset" class="danger"></button>
-      <a class="version" id="version" href="/versions.html" data-kind="page"></a>
-    </div>
-  </div>
 </header>
-<p id="message" class="form-message" role="status" aria-live="polite"></p>
-<div id="conflict" class="conflict effortless-note" role="alert" hidden></div>
-<div id="conformance" role="status" aria-live="polite"></div>
 
 <nav class="tabs switch" id="tabs" data-label="aria-tabs"></nav>
 
@@ -98,10 +81,6 @@
     <div>
       <h2 data-text="numbers-title"></h2>
       <ul id="counts" class="counts"></ul>
-    </div>
-    <div>
-      <h2 data-text="tools-title"></h2>
-      <ul id="tools" class="toollinks"></ul>
     </div>
   </section>
   <details class="image-credits">

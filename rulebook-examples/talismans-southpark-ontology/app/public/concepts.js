@@ -7,13 +7,17 @@
 // edits and the server answers with the concept rulebook as it now reads.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const { esc, changeLines, showVersion, nameKinds, toolList, compareEngines, editorLink, watchFiles, showConflict } = window.RulebookAdmin;
+  const { esc, nameKinds } = window.RulebookAdmin;
   const MAX_ROWS = 300;
   const GROUPS = ['individuals', 'class', 'relationship', 'values', 'attributes', 'support', 'meta'];
   const NEW = { class: 'concepts-new-class', relationship: 'concepts-new-relationship', values: 'concepts-new-values' };
   const PROPERTY_PICKS = new Set(['InverseOf', 'ChainFirst', 'ChainSecond']);
-  let texts = {}, engines = [], view = null, current = 'Things', creating = null, armed = null, seen = null;
-  let engineId = localStorage.getItem('erb.backend');
+  let texts = {}, view = null, current = 'Things', creating = null, armed = null;
+  // The header every page wears: the views, and the rulebook bar acting on the concept form.
+  const H = window.RulebookAdmin.header({
+    el: $('app-header'), step: 2, part: 'concept', form: 'concept',
+    onEngine: () => load(), reload: () => load(),
+  });
   const T = (key, values) => {
     if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
     return values ? texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]) : texts[key];
@@ -21,13 +25,13 @@
 
   async function api(method, url, body, raw) {
     const headers = raw ? {} : { 'content-type': 'application/json' };
-    if (engineId) headers['X-ERB-Backend'] = engineId;
+    headers['X-ERB-Backend'] = H.engine();
     const res = await fetch(url, { method, headers, body: raw || (body ? JSON.stringify(body) : undefined) });
     const json = await res.json();
     if (!res.ok) throw new Error(json.error || `${method} ${url} answered ${res.status}`);
     return json;
   }
-  const say = (message, bad) => { const m = $('message'); m.textContent = message || ''; m.classList.toggle('bad', !!bad); };
+  const say = H.say;
   const busy = async (fn) => {
     document.body.classList.add('busy');
     try { return await fn(); } catch (e) { console.error(e); say(e.message, true); } finally { document.body.classList.remove('busy'); }
@@ -54,6 +58,7 @@
       if (after) after();
       if (!table(current)) current = 'Things';
       render();
+      await H.refresh();   // the bar's count of what is unsaved
       const c = result.candidates;
       say(c && (c.added || c.removed) ? T('admin-candidates', c) : T('concepts-applied'));
     });
@@ -63,32 +68,6 @@
     ...(attributesOf(name) ? [] : [{ op: 'insert', table: 'ERBTables', values: { ERBTableId: name } }]),
     { op: 'patch', table: 'ERBTables', key: name, values },
   ]);
-
-  // ---------------------------------------------------------------- header
-  function renderEngines() {
-    const mine = engines.find((e) => e.id === engineId);
-    $('engines').innerHTML = engines.map((e) =>
-      `<button type="button" data-engine="${esc(e.id)}" aria-pressed="${e.id === engineId}"${e.ok ? '' : ' disabled'} title="${esc(e.ok ? e.description : T('engine-unavailable', { engine: e.label, reason: e.reason }))}">${esc(e.label)}</button>`).join('');
-    $('engine-description').textContent = mine ? mine.description : '';
-  }
-  function renderChanges() {
-    const { changes, hubChangedOnDisk } = view;
-    if (seen) seen(view);
-    const u = $('unsaved');
-    u.textContent = changes.total === 1 ? T('unsaved-one') : changes.total ? T('unsaved', { count: changes.total }) : T('unsaved-none');
-    u.classList.toggle('dirty', changes.total > 0);
-    showVersion($('version'), T, view.version, changes.total);
-    showConflict($('conflict'), view.conflict, { api, say, done: load });
-    $('save').disabled = !changes.total;
-    $('discard').disabled = !changes.total && !hubChangedOnDisk;
-    $('changes').hidden = !changes.total;
-    $('change-list').innerHTML = changeLines(changes).join('');
-    // The concept rulebook file: what its rulebook editor saves. Changed on disk, it waits to be loaded.
-    $('load-file').disabled = !view.file.exists;
-    $('load-file').classList.toggle('primary', view.file.changedOnDisk);
-    $('file-note').hidden = !view.file.changedOnDisk;
-    $('file-note-text').textContent = view.file.changedOnDisk ? [T('concepts-file-changed', { file: view.file.file }), view.file.why].filter(Boolean).join(' ') : '';
-  }
 
   // ---------------------------------------------------------------- the list of tables, by what each is
   function renderTables() {
@@ -228,7 +207,6 @@
   }
 
   function render() {
-    renderChanges();
     renderTables();
     $('about').innerHTML = creating ? aboutNew(creating) : aboutTable(current);
     document.querySelector('.table-card').hidden = !!creating;
@@ -240,13 +218,12 @@
 
   // ---------------------------------------------------------------- events
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-table],[data-create],[data-engine],[data-delete],[data-remove],[data-cancel]');
+    const t = e.target.closest('[data-table],[data-create],[data-delete],[data-remove],[data-cancel]');
     if (!t) return;
     if (t.dataset.remove === undefined) armed = null;
     if (t.dataset.table) { current = t.dataset.table; creating = null; render(); }
     else if (t.dataset.create) { creating = t.dataset.create; render(); }
     else if (t.dataset.cancel !== undefined) { creating = null; render(); }
-    else if (t.dataset.engine) { engineId = t.dataset.engine; localStorage.setItem('erb.backend', engineId); renderEngines(); busy(load); }
     else if (t.dataset.delete !== undefined) edit([{ op: 'remove', table: current, key: t.dataset.delete }]);
     else if (t.dataset.remove) {
       const what = t.dataset.remove;
@@ -293,35 +270,6 @@
     });
   });
   $('filter').addEventListener('input', renderGrid);
-  $('save').addEventListener('click', () => busy(async () => { const r = await api('POST', '/api/admin/save'); await load(); say(r.message); }));
-  $('discard').addEventListener('click', () => busy(async () => { const r = await api('POST', '/api/admin/discard'); await load(); say(r.message); }));
-  for (const [id, url] of [['load-file', '/api/concepts/load-file'], ['write-file', '/api/concepts/write-file']]) {
-    $(id).addEventListener('click', () => busy(async () => { const r = await api('POST', url); view = r; if (!table(current)) current = 'Things'; render(); say(r.message); }));
-  }
-
-  // The concept rulebook as a workbook, both ways: the same catalog tools as the ontology form's, on the concept rulebook.
-  const JOBS = {
-    'concept-export': {
-      control: 'export', text: 'export', label: 'concepts-export', running: 'admin-export-running',
-      async done(job) { say(T('admin-exported', { file: job.result.file })); location.href = '/api/admin/jobs/concept-export/download'; },
-      failed: (job) => job.error,
-    },
-    'concept-import': {
-      control: 'import', text: 'import-text', label: 'concepts-import', running: 'admin-import-running',
-      async done(job) { await load(); say(job.result.message); },
-      failed: (job) => job.error,
-    },
-  };
-  const jobs = window.RulebookAdmin.jobs({ api, say, T, $, kinds: JOBS });
-  $('export').addEventListener('click', () => jobs.start('concept-export'));
-  $('import').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const body = await file.arrayBuffer();
-    e.target.value = '';
-    jobs.start('concept-import', body);
-  });
-
   async function load() {
     view = await api('GET', '/api/concepts');
     if (!table(current)) current = 'Things';
@@ -329,28 +277,13 @@
   }
 
   (async () => {
+    await H.ready;
     const live = await api('GET', '/api/rows');
     texts = Object.fromEntries(live.PageTexts.map((x) => [x.PageTextId, x.Text]));
-    window.RulebookAdmin.steps($('steps'), texts, 2);       // both editors of the ontology belong to the second view
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
     nameKinds(T, texts);
     document.title = T('concepts-title');
     $('filter').placeholder = T('admin-filter');
-    const listed = await api('GET', '/api/engines');
-    engines = listed.engines;
-    const mine = engines.find((e) => e.id === engineId && e.ok) || engines.find((e) => e.id === listed.defaultId && e.ok) || engines.find((e) => e.ok);
-    if (!mine) throw new Error(engines.map((e) => `${e.label}: ${e.reason}`).join(' | '));
-    engineId = mine.id;
-    renderEngines();
     await load();
-    const ed = await api('GET', '/api/editor?form=concept');
-    editorLink($('editor'), $('editor-note'), ed, T);
-    // The concept form's tools: the same ones the ontology form has, made from the concept rulebook.
-    $('tools').innerHTML = toolList((await api('GET', '/api/tools?form=concept')).tools, { T, editor: ed });
-    nameKinds(T, texts, $('tools'));
-    // A file saved from a rulebook editor is taken in by the server: load what this page shows again, and say so.
-    seen = watchFiles({ api, state: view, reload: load, say });
-    $('compare').addEventListener('click', () => compareEngines({ api, T, box: $('conformance'), show: 25 }));
-    for (const kind of Object.keys(JOBS)) await jobs.watch(kind, false);
   })().catch((e) => { console.error(e); say(e.message, true); });
 })();

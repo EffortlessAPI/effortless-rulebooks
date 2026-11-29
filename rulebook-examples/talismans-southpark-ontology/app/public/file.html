@@ -13,11 +13,10 @@
      (one field or one row per line), coloured as JSON. ?form= ontology | concept picks the file;
      &live shows the concept rulebook of the live rows (unsaved changes included) instead of its file. -->
 <body data-mode="tools" class="admin">
+<!-- One header on every page (RulebookAdmin.header): the three views, and the rulebook bar acting on this file's form. -->
+<div id="app-header"></div>
 <div class="wrap wide">
-  <nav class="modebar">
-    <a id="back" data-kind="back"></a>
-    <span class="modebar-end"><span class="version" id="version"></span></span>
-  </nav>
+  <p class="backline"><a id="back" data-kind="back"></a></p>
   <header>
     <h1 id="heading"></h1>
     <p id="about"></p>

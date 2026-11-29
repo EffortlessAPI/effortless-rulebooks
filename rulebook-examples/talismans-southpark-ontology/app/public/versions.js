@@ -3,7 +3,10 @@
 // switch or reset, and the page shows what it then says.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const { esc, steps, showConflict } = window.RulebookAdmin;
+  const { esc } = window.RulebookAdmin;
+  // The header every page wears: the views, and the rulebook bar acting on the ontology form. Its
+  // Save (with a name for the version) and Discard are this page's too.
+  const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: 'ontology', reload: () => load() });
   let texts = {}, V = null;
   const T = (key, values) => {
     if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
@@ -15,14 +18,11 @@
     if (!res.ok) throw new Error(json.error || `${method} ${url} answered ${res.status}`);
     return json;
   }
-  const say = (message, bad) => { $('message').textContent = message || ''; $('message').classList.toggle('bad', !!bad); };
+  const say = H.say;
   const short = (hash) => hash.slice(0, 12);
 
   function render() {
     $('current').textContent = [T('versions-current', { number: V.current, hash: short(V.hash) }), V.unsaved ? T('versions-unsaved', { count: V.unsaved }) : ''].filter(Boolean).join(' ');
-    $('save').disabled = !V.unsaved;
-    $('discard').hidden = !V.unsaved;
-    showConflict($('conflict'), V.conflict, { api, say, done: load });
     $('list').innerHTML = [...V.versions].reverse().map((v) => {
       const here = v.number === V.current;
       const twin = [...V.versions].find((o) => o.hash === v.hash && o.number < v.number);
@@ -34,35 +34,23 @@
   }
   async function load() { V = await api('GET', '/api/versions'); render(); }
 
-  $('save-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    try {
-      const r = await api('POST', '/api/admin/save', { name: $('version-name').value });
-      $('version-name').value = '';
-      await load();
-      say(T('versions-saved', { number: V.current, hash: short(V.hash) }) + (r.model?.error ? ` ${r.model.error}` : ''));
-    } catch (err) { say(err.message, true); }
-  });
-  $('discard').addEventListener('click', async () => {
-    try { const r = await api('POST', '/api/admin/discard'); await load(); say(r.message); } catch (err) { say(err.message, true); }
-  });
   $('reset').addEventListener('click', async () => {
     if (!window.confirm(T('versions-reset-confirm'))) return;
-    try { const r = await api('POST', '/api/versions/reset'); V = r; render(); say(r.message); } catch (err) { say(err.message, true); }
+    try { const r = await api('POST', '/api/versions/reset'); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); }
   });
   $('list').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-switch]');
     if (!b) return;
     b.disabled = true;
-    try { const r = await api('POST', `/api/versions/${b.dataset.switch}/switch`); V = r; render(); say(r.message); } catch (err) { say(err.message, true); b.disabled = false; }
+    try { const r = await api('POST', `/api/versions/${b.dataset.switch}/switch`); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); b.disabled = false; }
   });
 
   (async () => {
+    await H.ready;
     const live = await api('GET', '/api/rows');
     texts = Object.fromEntries(live.PageTexts.map((x) => [x.PageTextId, x.Text]));
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
     document.title = T('versions-title');
-    steps($('steps'), texts, 0);
     window.RulebookAdmin.nameKinds(T, texts);
     await load();
   })().catch((e) => { console.error(e); say(e.message, true); });

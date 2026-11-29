@@ -12,21 +12,14 @@
 <!-- The rulebook's versions: every Save is one, named by a hash of what it says. Switch to any of
      them, save the town as a new one, or go back to only version 1. Every word is a PageTexts row. -->
 <body data-mode="tools" class="admin">
+<!-- One header on every page (RulebookAdmin.header): the three views, and the rulebook bar (Save, with a name for the version, is in it). -->
+<div id="app-header"></div>
 <div class="wrap">
-  <nav class="steps" id="steps" aria-label="Views"></nav>
   <section class="card effortless versions-page">
     <span class="effortless-tag" data-text="effortless-tag"></span>
     <h1 data-text="versions-title"></h1>
     <p data-text="versions-intro"></p>
     <p id="current" class="versions-current"></p>
-    <form id="save-form" class="versions-save">
-      <label for="version-name" data-text="versions-name-label"></label>
-      <input type="text" id="version-name" autocomplete="off">
-      <button type="submit" class="primary" id="save" data-text="versions-save"></button>
-      <button type="button" id="discard" data-text="versions-discard"></button>
-    </form>
-    <p id="message" class="form-message" role="status" aria-live="polite"></p>
-    <div id="conflict" class="conflict effortless-note" role="alert" hidden></div>
     <table class="versions-list">
       <thead><tr><th data-text="versions-col-number"></th><th data-text="versions-col-name"></th><th data-text="versions-col-hash"></th><th data-text="versions-col-saved"></th><th></th></tr></thead>
       <tbody id="list"></tbody>
