@@ -67,7 +67,7 @@ this project's running services, here and when it runs hosted. Use them; never h
 ## The preview is already running — do NOT start it yourself
 
 Loops runs this project's rulebook editor container for you. It bind-mounts
-`effortless-rulebook/`, watches `effortless-rulebook.json`, and rebuilds Dev's
+`effortless-rulebook/`, watches `effortless-rulebook/effortless-rulebook.json`, and rebuilds Dev's
 Postgres database, the rulebook's REST API and the editor's own UI every time
 the file changes. The editor is the tool that builds Dev's database and lets a
 person look at the rules and the data. It is not what the app calls, and it
