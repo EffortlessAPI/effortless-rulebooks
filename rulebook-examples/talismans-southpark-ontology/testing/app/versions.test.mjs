@@ -212,3 +212,16 @@ test('reset as the first thing done leaves only version 1', async () => {
     a.stop();
   }
 });
+
+// A published stage has no repository (found 2026-11-29, Production: "git could not give it: fatal:
+// not a git repository"). Version 1 there is the file as released, held from the app's start.
+test('without a repository, version 1 is the file as it was when the app started', async () => {
+  const { fromGit } = await import('../../app/lib/versions.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-no-git-'));
+  const file = path.join(dir, 'effortless-rulebook.json');
+  fs.writeFileSync(file, '{"released": true}\n');
+  const original = fromGit(file);
+  fs.writeFileSync(file, '{"released": false}\n');   // a Save in the stage
+  assert.equal(original(), '{"released": true}\n');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
