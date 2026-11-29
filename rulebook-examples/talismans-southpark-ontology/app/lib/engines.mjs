@@ -97,7 +97,10 @@ class TypeScriptSdkEngine {
     this.loading ||= (async () => {
       const built = path.join(this.folder, 'dist', 'erb_sdk.js');
       const newest = this.newestSource();
-      if (!fs.existsSync(built) || fs.statSync(built).mtimeMs < newest) {
+      // A published stage has no compiler worth waiting for: it runs the dist/ it was released with
+      // (file times mean nothing after a checkout).
+      const released = process.env.NODE_ENV === 'production' && fs.existsSync(built);
+      if (!released && (!fs.existsSync(built) || fs.statSync(built).mtimeMs < newest)) {
         // A published stage sets NODE_ENV=production, which skips devDependencies, and typescript is one.
         if (!fs.existsSync(path.join(this.folder, 'node_modules', '.bin', 'tsc'))) await run('npm', ['install', '--include=dev', '--no-audit', '--no-fund', '--silent'], { cwd: this.folder });
         await run('npm', ['run', 'build', '--silent'], { cwd: this.folder });
