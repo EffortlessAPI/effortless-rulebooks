@@ -93,11 +93,17 @@ export function createVersions({ dir, original }) {
   };
 }
 
-// Version 1 as the repo has it: the file at git's HEAD.
+// Version 1 as the repo has it: the file at git's HEAD. A published stage has no repository (the
+// release is a copy of the files), so there version 1 is the file as it was released: read when
+// the app starts, before any Save can change it, and held here.
 export function fromGit(file) {
+  const show = () => execFileSync('git', ['show', `HEAD:./${path.basename(file)}`], { cwd: path.dirname(file), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], timeout: 10000 });
+  let released = null;
+  try { show(); } catch { released = fs.readFileSync(file, 'utf8'); }
   return () => {
+    if (released !== null) return released;
     try {
-      return execFileSync('git', ['show', `HEAD:./${path.basename(file)}`], { cwd: path.dirname(file), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+      return show();
     } catch (e) {
       throw new Error(`Version 1 is ${file} as git's HEAD has it, and git could not give it: ${(e.stderr || e.message).trim().split('\n').pop()}`);
     }
