@@ -1364,7 +1364,7 @@
       {"PageTextId": "unsaved", "Text": "{count} unsaved changes", "Name": "unsaved"},
       {"PageTextId": "unsaved-one", "Text": "1 unsaved change", "Name": "unsaved-one"},
       {"PageTextId": "unsaved-none", "Text": "No unsaved changes", "Name": "unsaved-none"},
-      {"PageTextId": "admin-hub-changed", "Text": "The rulebook file changed on disk since this app loaded it (saved from the rulebook editor, or edited by hand). Discard changes reloads it.", "Name": "admin-hub-changed"},
+      {"PageTextId": "admin-hub-changed", "Text": "The rulebook file changed on disk since this app loaded it (saved from the rulebook editor, or edited by hand), and there are unsaved changes here. Choose which version to keep.", "Name": "admin-hub-changed"},
       {"PageTextId": "admin-import-schema", "Text": "The workbook also differs from the rulebook in {count} fields or formulas ({examples}); those are not applied here. Change tables, fields and formulas in the rulebook editor or the rulebook file.", "Name": "admin-import-schema"},
       {"PageTextId": "tools-heading", "Text": "What the rulebook tools add", "Name": "tools-heading"},
       {"PageTextId": "tools-text", "Text": "The explainer above behaves as the original does. Everything in this panel comes from the same rulebook: hover a dotted value for its rule and the facts it came from, switch the engine that computes the page, or edit the model itself.", "Name": "tools-text"},
@@ -1511,7 +1511,7 @@
       {"PageTextId": "file-held-base", "Text": "It was saved from rulebook v{base} and the rulebook is now v{number}, so loading it would undo what was saved since.", "Name": "file-held-base"},
       {"PageTextId": "file-held-refused", "Text": "It could not be loaded: {reason}", "Name": "file-held-refused"},
       {"PageTextId": "file-waiting-unsaved", "Text": "There are unsaved changes here, so it was not loaded by itself.", "Name": "file-waiting-unsaved"},
-      {"PageTextId": "files-both-changed", "Text": "Both rulebook files changed on disk, and there is no telling which is the newer. Discard changes reloads the rulebook file; the concept form loads or overwrites the concept rulebook file.", "Name": "files-both-changed"},
+      {"PageTextId": "files-both-changed", "Text": "Both rulebook files changed on disk, and there is no telling which is the newer. Choose which version of the rulebook file to keep; the concept form loads or overwrites the concept rulebook file.", "Name": "files-both-changed"},
       {"PageTextId": "jsonfile-heading-ontology", "Text": "The rulebook file", "Name": "jsonfile-heading-ontology"},
       {"PageTextId": "jsonfile-heading-concept", "Text": "The concept rulebook file", "Name": "jsonfile-heading-concept"},
       {"PageTextId": "jsonfile-heading-concept-live", "Text": "The concept rulebook of the rows here", "Name": "jsonfile-heading-concept-live"},
@@ -1554,7 +1554,18 @@
       {"PageTextId": "versions-reset", "Text": "Reset to version 1", "Name": "versions-reset"},
       {"PageTextId": "versions-reset-hint", "Text": "Goes back to version 1 and deletes every later version kept on this machine. Unsaved changes go too.", "Name": "versions-reset-hint"},
       {"PageTextId": "versions-reset-confirm", "Text": "Go back to version 1 and delete every later version on this machine? Unsaved changes are lost too.", "Name": "versions-reset-confirm"},
-      {"PageTextId": "versions-reset-done", "Text": "Back to version 1: the town as the repo has it. Every later version on this machine is deleted.", "Name": "versions-reset-done"}
+      {"PageTextId": "versions-reset-done", "Text": "Back to version 1: the town as the repo has it. Every later version on this machine is deleted.", "Name": "versions-reset-done"},
+      {"PageTextId": "conflict-unsaved", "Text": "{file} changed on disk since this app loaded it (saved from its rulebook editor, or by hand), and this app has {count} unsaved changes. Which version do you want to keep?", "Name": "conflict-unsaved"},
+      {"PageTextId": "conflict-saved", "Text": "{file} changed on disk and this app did not load it by itself. Which version do you want to keep?", "Name": "conflict-saved"},
+      {"PageTextId": "conflict-keep-mine", "Text": "Keep this app's version: save it over the file", "Name": "conflict-keep-mine"},
+      {"PageTextId": "conflict-keep-file-drop", "Text": "Keep the file's version: load it and drop the changes made here", "Name": "conflict-keep-file-drop"},
+      {"PageTextId": "conflict-keep-file", "Text": "Keep the file's version: load it", "Name": "conflict-keep-file"},
+      {"PageTextId": "conflict-none", "Text": "{file} is as this app loaded it: there is no conflict to choose in.", "Name": "conflict-none"},
+      {"PageTextId": "conflict-kept-mine", "Text": "Rulebook v{number}: this app's version was saved over {file}.", "Name": "conflict-kept-mine"},
+      {"PageTextId": "conflict-file-kept", "Text": "What the file said is kept as v{number} on the Versions page.", "Name": "conflict-file-kept"},
+      {"PageTextId": "conflict-file-not-kept", "Text": "What the file said is not a rulebook, so it could not be kept as a version: {reason}", "Name": "conflict-file-not-kept"},
+      {"PageTextId": "conflict-kept-file", "Text": "Kept the file's version; any changes made here were dropped.", "Name": "conflict-kept-file"},
+      {"PageTextId": "conflict-file-same", "Text": "{file} says what the rulebook already said.", "Name": "conflict-file-same"}
     ]
   },
   "Engines": {
