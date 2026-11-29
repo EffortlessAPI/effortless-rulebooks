@@ -278,6 +278,37 @@ def handle_clean_arg(generated_files: list, description: str = None):
 
 
 # =============================================================================
+# SPREADSHEETS
+# =============================================================================
+
+def recalculated_workbook(workbook_path, out_dir):
+    """A copy of the workbook with every formula's value computed by LibreOffice, or None without it.
+
+    rulebook-to-xlsx writes formulas and no values. The copy goes in out_dir; the workbook itself is
+    never written. The one place both spreadsheet tests (execution-substrates/xlsx and effortless-xlsx)
+    recalculate (scripts/tests/test_xlsx_recalculated_by_libreoffice.py).
+    """
+    import shutil
+    import subprocess
+    import tempfile
+    soffice = shutil.which("soffice") or shutil.which("libreoffice")
+    if not soffice:
+        return None
+    workbook_path, out_dir = Path(workbook_path), Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as profile:
+        # A profile of its own, so a LibreOffice the person has open does not swallow the request.
+        run = subprocess.run(
+            [soffice, f"-env:UserInstallation={Path(profile).as_uri()}", "--headless", "--calc",
+             "--convert-to", "xlsx", "--outdir", str(out_dir), str(workbook_path)],
+            capture_output=True, text=True, timeout=300)
+    copy = out_dir / (workbook_path.stem + ".xlsx")
+    if run.returncode != 0 or not copy.is_file() or copy.resolve() == workbook_path.resolve():
+        raise RuntimeError(f"LibreOffice did not recalculate {workbook_path}: {run.stderr.strip()[-300:]}")
+    return copy
+
+
+# =============================================================================
 # ENTITY DISCOVERY FUNCTIONS
 # =============================================================================
 # These functions discover entities, schemas, and computed columns from the

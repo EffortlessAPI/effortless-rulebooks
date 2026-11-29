@@ -86,7 +86,44 @@ def convert_formula_to_excel(formula, column_map, row_num):
             return match.group(0)
 
     result = re.sub(pattern, replace_field, result)
-    return result
+    return excel_literals(result)
+
+
+def excel_literals(formula):
+    """The rulebook's dialect allows a string in single quotes and BLANK(); Excel has neither and answers
+    #NAME? (star-trek, scripts/tests/test_xlsx_formulas_are_excel.py). Outside a "string": 'text' becomes
+    "text" (a quoted sheet name, 'Sheet'!A1, is kept) and BLANK() becomes ""."""
+    out, i, n = [], 0, len(formula)
+    while i < n:
+        c = formula[i]
+        if c == '"':
+            j = i + 1
+            while j < n:
+                if formula[j] == '"' and j + 1 < n and formula[j + 1] == '"':
+                    j += 2
+                elif formula[j] == '"':
+                    break
+                else:
+                    j += 1
+            out.append(formula[i:j + 1])
+            i = j + 1
+        elif c == "'":
+            j = formula.find("'", i + 1)
+            if j < 0 or formula[j + 1:j + 2] == "!":
+                out.append(formula[i:] if j < 0 else formula[i:j + 1])
+                i = n if j < 0 else j + 1
+            else:
+                out.append('"' + formula[i + 1:j].replace('"', '""') + '"')
+                i = j + 1
+        else:
+            m = re.match(r"BLANK\s*\(\s*\)", formula[i:], re.I)
+            if m and (i == 0 or not (formula[i - 1].isalnum() or formula[i - 1] == "_")):
+                out.append('""')
+                i += m.end()
+            else:
+                out.append(c)
+                i += 1
+    return "".join(out)
 
 
 def evaluate_formula(formula, row_data):
