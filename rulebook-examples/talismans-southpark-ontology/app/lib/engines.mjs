@@ -276,7 +276,7 @@ class PostgresEngine {
           const { base, baseCols } = names[t];
           versions[t] = this.ws.tableVersion[t];
           const rows = this.ws.rows(t).map((row) => Object.fromEntries(Object.entries(baseCols).map(([f, c]) => [c, row[f] ?? null])));
-          await client.query(`TRUNCATE ${base}`);
+          await client.query(`DELETE FROM ${base}`);   // not TRUNCATE: a stage's app role may delete rows but is refused TRUNCATE ("permission denied for table")
           if (rows.length) await client.query(`INSERT INTO ${base} SELECT * FROM json_populate_recordset(null::${base}, $1::json)`, [JSON.stringify(rows)]);
         }
         await client.query('COMMIT');
