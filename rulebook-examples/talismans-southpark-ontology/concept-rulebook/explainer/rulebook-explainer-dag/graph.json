@@ -95,7 +95,7 @@
       {
         "MetaKey": "rulebook-version",
         "ValueType": "number",
-        "StringValue": "3",
+        "StringValue": "1",
         "JsonValue": null,
         "Name": "rulebook-version"
       },

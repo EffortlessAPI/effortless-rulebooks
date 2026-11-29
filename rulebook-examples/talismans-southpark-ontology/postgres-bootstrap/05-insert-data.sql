@@ -2986,7 +2986,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('unsaved-none', 'No unsaved changes') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('admin-hub-changed', 'The rulebook file changed on disk since this app loaded it (saved from the rulebook editor, or edited by hand). Discard changes reloads it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('admin-hub-changed', 'The rulebook file changed on disk since this app loaded it (saved from the rulebook editor, or edited by hand), and there are unsaved changes here. Choose which version to keep.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('admin-import-schema', 'The workbook also differs from the rulebook in {count} fields or formulas ({examples}); those are not applied here. Change tables, fields and formulas in the rulebook editor or the rulebook file.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -3427,7 +3427,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('file-waiting-unsaved', 'There are unsaved changes here, so it was not loaded by itself.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('files-both-changed', 'Both rulebook files changed on disk, and there is no telling which is the newer. Discard changes reloads the rulebook file; the concept form loads or overwrites the concept rulebook file.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('files-both-changed', 'Both rulebook files changed on disk, and there is no telling which is the newer. Choose which version of the rulebook file to keep; the concept form loads or overwrites the concept rulebook file.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-heading-ontology', 'The rulebook file') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -3459,14 +3459,146 @@ VALUES ('jsonfile-raw', 'Open the plain JSON') ON CONFLICT (page_text_id) DO UPD
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-size', '{file}: {lines} lines, {kb} KB') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-label', 'Three views of one town:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-1', '1 · Talisman''s explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-1-hint', 'Jessica Talisman''s page, as she built it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-2', '2 · The ontology underneath') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-2-hint', 'The same page with its rulebook showing: three engines, its tables, an editor and the documentation.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-3', '3 · The town as a model') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-3-hint', 'The same facts as people, families and schools, with everything that follows about each.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-next', 'Next: {step}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-back', 'Back: {step}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('editor-heading-sdlaf', 'The rulebook editor, on the model''s rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('form-switch-sdlaf', 'The town as a model') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-versions', 'Versions') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-title', 'Versions of the rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-intro', 'Every Save is a version, kept on this machine and named by a hash of what it says: two versions that say the same have the same hash. Version 1 is the rulebook as the repo has it. Switch to any version and every view of the town shows it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-current', 'The rulebook is on version {number} ({hash}).') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-unsaved', '{count} changes are not saved yet: save them as a new version, or discard them, before switching.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-name-label', 'Name for the new version (optional):') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-save', 'Save as a new version') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-discard', 'Discard the changes') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-saved', 'Saved as version {number} ({hash}).') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-col-number', 'Version') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-col-name', 'Name') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-col-hash', 'Hash') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-col-saved', 'Saved') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-original', 'the original, as the repo has it') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-same-as', 'says the same as v{number}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-here', 'current') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-switch', 'Switch to it') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-switched', 'Switched to version {number}. Every view of the town shows it now.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-reset', 'Reset to version 1') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-reset-hint', 'Goes back to version 1 and deletes every later version kept on this machine. Unsaved changes go too.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-reset-confirm', 'Go back to version 1 and delete every later version on this machine? Unsaved changes are lost too.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-reset-done', 'Back to version 1: the town as the repo has it. Every later version on this machine is deleted.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('conflict-unsaved', '{file} changed on disk since this app loaded it (saved from its rulebook editor, or by hand), and this app has {count} unsaved changes. Which version do you want to keep?') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('conflict-saved', '{file} changed on disk and this app did not load it by itself. Which version do you want to keep?') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('conflict-keep-mine', 'Keep this app''s version: save it over the file') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('conflict-keep-file-drop', 'Keep the file''s version: load it and drop the changes made here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('conflict-keep-file', 'Keep the file''s version: load it') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('conflict-none', '{file} is as this app loaded it: there is no conflict to choose in.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('conflict-kept-mine', 'Rulebook v{number}: this app''s version was saved over {file}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('conflict-file-kept', 'What the file said is kept as v{number} on the Versions page.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('conflict-file-not-kept', 'What the file said is not a rulebook, so it could not be kept as a version: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('conflict-kept-file', 'Kept the file''s version; any changes made here were dropped.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('conflict-file-same', '{file} says what the rulebook already said.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
 -- ----------------------------------------------------------------------------
 INSERT INTO engines (engine_id, label, substrate, is_default, description, sort_order)
-VALUES ('postgres', 'Postgres views', 'effortless-postgres', TRUE, 'Every value is a column of a generated view; the database computes it when the page reads it.', 1) ON CONFLICT (engine_id) DO UPDATE SET label = EXCLUDED.label, substrate = EXCLUDED.substrate, is_default = EXCLUDED.is_default, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order;
+VALUES ('postgres', 'Postgres views', 'effortless-postgres', FALSE, 'Every value is a column of a generated view; the database computes it when the page reads it.', 1) ON CONFLICT (engine_id) DO UPDATE SET label = EXCLUDED.label, substrate = EXCLUDED.substrate, is_default = EXCLUDED.is_default, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO engines (engine_id, label, substrate, is_default, description, sort_order)
-VALUES ('typescript', 'TypeScript', 'effortless-typescript', FALSE, 'The generated TypeScript computes every field from the same rows, with no database.', 2) ON CONFLICT (engine_id) DO UPDATE SET label = EXCLUDED.label, substrate = EXCLUDED.substrate, is_default = EXCLUDED.is_default, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order;
+VALUES ('typescript', 'TypeScript', 'effortless-typescript', TRUE, 'The generated TypeScript computes every field from the same rows, with no database.', 2) ON CONFLICT (engine_id) DO UPDATE SET label = EXCLUDED.label, substrate = EXCLUDED.substrate, is_default = EXCLUDED.is_default, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO engines (engine_id, label, substrate, is_default, description, sort_order)
 VALUES ('owl', 'OWL and SHACL rules', 'effortless-owl', FALSE, 'The generated ontology and SHACL rules, run over the same rows by a SPARQL engine.', 3) ON CONFLICT (engine_id) DO UPDATE SET label = EXCLUDED.label, substrate = EXCLUDED.substrate, is_default = EXCLUDED.is_default, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order;
@@ -3527,4 +3659,217 @@ VALUES ('concept-editor', 'Rulebook editor', 'The generated editor for tables, f
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
 VALUES ('concept-rulebook', 'The rulebook', 'One JSON file holds the concept rulebook, one field or one row per line. The build writes it from the rulebook, and so does Save.', '/file.html?form=concept', 'Open the file', 9, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
+-- ----------------------------------------------------------------------------
+-- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.
+-- ----------------------------------------------------------------------------
+INSERT INTO erb_roles (erb_role_id, title, description, default_crud, default_row_filter, is_admin_equivalent, is_tenant_exempt, sort_order)
+VALUES ('admin', 'Administrator', 'Sees and changes everything. The project owner holds it.', 'CRUD', NULL, TRUE, TRUE, 1) ON CONFLICT (erb_role_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, default_crud = EXCLUDED.default_crud, default_row_filter = EXCLUDED.default_row_filter, is_admin_equivalent = EXCLUDED.is_admin_equivalent, is_tenant_exempt = EXCLUDED.is_tenant_exempt, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO erb_roles (erb_role_id, title, description, default_crud, default_row_filter, is_admin_equivalent, is_tenant_exempt, sort_order)
+VALUES ('customer', 'Reader', 'A visitor who explores the ontology, adds facts and switches rules to see what follows.', 'CRUD', NULL, FALSE, FALSE, 2) ON CONFLICT (erb_role_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, default_crud = EXCLUDED.default_crud, default_row_filter = EXCLUDED.default_row_filter, is_admin_equivalent = EXCLUDED.is_admin_equivalent, is_tenant_exempt = EXCLUDED.is_tenant_exempt, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO erb_roles (erb_role_id, title, description, default_crud, default_row_filter, is_admin_equivalent, is_tenant_exempt, sort_order)
+VALUES ('ontology-editor', 'Ontology editor', 'The person who keeps the cast, facts and rules up to date.', 'CRUD', NULL, FALSE, FALSE, 3) ON CONFLICT (erb_role_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, default_crud = EXCLUDED.default_crud, default_row_filter = EXCLUDED.default_row_filter, is_admin_equivalent = EXCLUDED.is_admin_equivalent, is_tenant_exempt = EXCLUDED.is_tenant_exempt, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
+-- ERBUsers: The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id.
+-- ----------------------------------------------------------------------------
+INSERT INTO erb_users (erb_user_id, email_address, display_name, erb_role, external_user_id, is_active)
+VALUES ('ej@effortlessapi.com', 'ej@effortlessapi.com', 'Ej effortless', 'admin', NULL, TRUE) ON CONFLICT (erb_user_id) DO UPDATE SET email_address = EXCLUDED.email_address, display_name = EXCLUDED.display_name, erb_role = EXCLUDED.erb_role, external_user_id = EXCLUDED.external_user_id, is_active = EXCLUDED.is_active;
+
+-- ----------------------------------------------------------------------------
+-- ERBContextVariables: The identity facts a row filter may refer to as {{name}}. Each becomes a generated helper function app.name() that reads the current transaction token or resolves from other helpers. Seeded with user_id, email and role.
+-- ----------------------------------------------------------------------------
+INSERT INTO erb_context_variables (erb_context_variable_id, datatype, source, claim_path, resolver_sql, description)
+VALUES ('user_id', 'string', 'jwt-claim', 'sub', NULL, 'The identity provider subject of the signed-in user.') ON CONFLICT (erb_context_variable_id) DO UPDATE SET datatype = EXCLUDED.datatype, source = EXCLUDED.source, claim_path = EXCLUDED.claim_path, resolver_sql = EXCLUDED.resolver_sql, description = EXCLUDED.description;
+
+INSERT INTO erb_context_variables (erb_context_variable_id, datatype, source, claim_path, resolver_sql, description)
+VALUES ('email', 'string', 'jwt-claim', 'email', NULL, 'The email address of the signed-in user.') ON CONFLICT (erb_context_variable_id) DO UPDATE SET datatype = EXCLUDED.datatype, source = EXCLUDED.source, claim_path = EXCLUDED.claim_path, resolver_sql = EXCLUDED.resolver_sql, description = EXCLUDED.description;
+
+INSERT INTO erb_context_variables (erb_context_variable_id, datatype, source, claim_path, resolver_sql, description)
+VALUES ('role', 'string', 'resolver', NULL, 'select erb_role from public.vw_erb_users where lower(email_address) = lower(app.email()) limit 1', 'The role of the signed-in user, looked up in ERBUsers by email.') ON CONFLICT (erb_context_variable_id) DO UPDATE SET datatype = EXCLUDED.datatype, source = EXCLUDED.source, claim_path = EXCLUDED.claim_path, resolver_sql = EXCLUDED.resolver_sql, description = EXCLUDED.description;
+
+-- ----------------------------------------------------------------------------
+-- ERBEpics: The large themes user stories are grouped under. Each epic belongs to one package.
+-- ----------------------------------------------------------------------------
+INSERT INTO erb_epics (erb_epic_id, title, description, price_adjustment, single_package, image_url, erb_package, sort_order)
+VALUES ('getting-started', 'The explainer page', 'What a reader can do on day one: see the cast and their links, add a fact, flip a rule and be told why something follows.', NULL, NULL, NULL, NULL, 1) ON CONFLICT (erb_epic_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, erb_package = EXCLUDED.erb_package, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO erb_epics (erb_epic_id, title, description, price_adjustment, single_package, image_url, erb_package, sort_order)
+VALUES ('making-it-your-own', 'Making it your own', 'How an editor changes the people, places, facts and rules, keeps the changes and checks the answers agree.', NULL, NULL, NULL, NULL, 2) ON CONFLICT (erb_epic_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, erb_package = EXCLUDED.erb_package, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
+-- ERBEffortClasses: Complexity bands a story is placed in. The weight multiplies acceptance criteria into units of work, so it moves the price. The most demanding band must be named G3.
+-- ----------------------------------------------------------------------------
+INSERT INTO erb_effort_classes (erb_effort_class_id, title, complexity_weight, sort_order)
+VALUES ('G1', 'Routine', 1, 1) ON CONFLICT (erb_effort_class_id) DO UPDATE SET title = EXCLUDED.title, complexity_weight = EXCLUDED.complexity_weight, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO erb_effort_classes (erb_effort_class_id, title, complexity_weight, sort_order)
+VALUES ('G2', 'Involved', 1.6, 2) ON CONFLICT (erb_effort_class_id) DO UPDATE SET title = EXCLUDED.title, complexity_weight = EXCLUDED.complexity_weight, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO erb_effort_classes (erb_effort_class_id, title, complexity_weight, sort_order)
+VALUES ('G3', 'Demanding', 2.5, 3) ON CONFLICT (erb_effort_class_id) DO UPDATE SET title = EXCLUDED.title, complexity_weight = EXCLUDED.complexity_weight, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
+-- ERBDeliveryDisciplines: How every quoted price divides across kinds of work. The client-visible shares must sum to 100.
+-- ----------------------------------------------------------------------------
+INSERT INTO erb_delivery_disciplines (erb_delivery_discipline_id, title, share_percent, description, client_visible, sort_order)
+VALUES ('build', 'Build', 70, 'Modelling and generation.', TRUE, 1) ON CONFLICT (erb_delivery_discipline_id) DO UPDATE SET title = EXCLUDED.title, share_percent = EXCLUDED.share_percent, description = EXCLUDED.description, client_visible = EXCLUDED.client_visible, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO erb_delivery_disciplines (erb_delivery_discipline_id, title, share_percent, description, client_visible, sort_order)
+VALUES ('assure', 'Assurance', 30, 'Testing and acceptance.', TRUE, 2) ON CONFLICT (erb_delivery_discipline_id) DO UPDATE SET title = EXCLUDED.title, share_percent = EXCLUDED.share_percent, description = EXCLUDED.description, client_visible = EXCLUDED.client_visible, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
+-- ERBBuildPhases: The phases work is scheduled and priced in. Exactly one phase is the current bid.
+-- ----------------------------------------------------------------------------
+INSERT INTO erb_build_phases (erb_build_phase_id, phase_number, title, description, price_adjustment, single_package, image_url, quoted_price, duration_months, phase_kind, is_current_bid)
+VALUES ('phase-1', 1, 'The first release', 'A working explainer for your ontology: readers see the town as a graph, add facts, switch rules on and off and see why each conclusion holds, and your editors keep the facts up to date in grids and Excel. Everything computes from one rulebook, so the answers on the page are always the answers of the rules.', NULL, NULL, NULL, NULL, NULL, 'fixed-price', TRUE) ON CONFLICT (erb_build_phase_id) DO UPDATE SET phase_number = EXCLUDED.phase_number, title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, quoted_price = EXCLUDED.quoted_price, duration_months = EXCLUDED.duration_months, phase_kind = EXCLUDED.phase_kind, is_current_bid = EXCLUDED.is_current_bid;
+
+-- ----------------------------------------------------------------------------
+-- ERBUserStories: The atom of scope: one selectable piece of work, placed in a phase, an epic, a feature and an effort class.
+-- ----------------------------------------------------------------------------
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-001', 'US-001', 'As a Reader, I can see the people, places and classes as a graph with their links, so that I understand who is related to whom.', 'See the town as a graph', 'The first thing a reader sees: every person and place with a portrait, and the stated facts drawn as links between them.', NULL, 'phase-1', 'getting-started', NULL, 'G2', NULL, NULL, NULL, NULL, NULL, FALSE, 'customer', 200, 1, TRUE, TRUE, TRUE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-002', 'US-002', 'As a Reader, I can state a new fact, so that I see what follows from it.', 'Add a fact and watch it ripple', 'A small form to say something new about the cast; the graph updates and anything newly concluded is marked as concluded.', NULL, 'phase-1', 'getting-started', NULL, 'G2', 'US-001', NULL, NULL, NULL, NULL, FALSE, 'customer', 200, 2, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-003', 'US-003', 'As a Reader, I can switch each rule on or off, so that I see what each rule contributes.', 'Switch the rules on and off', 'One switch per rule. Turning one off removes what only it concluded; turning it on brings it back.', NULL, 'phase-1', 'getting-started', NULL, 'G2', 'US-001', NULL, NULL, NULL, NULL, FALSE, 'customer', 200, 3, TRUE, TRUE, TRUE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-004', 'US-004', 'As a Reader, I can open a conclusion and read which rule and which facts produced it, so that I trust it.', 'See why a conclusion holds', 'Each concluded fact carries a short note: the rule that worked it out and the facts it started from.', NULL, 'phase-1', 'getting-started', NULL, 'G1', 'US-003', NULL, NULL, NULL, NULL, FALSE, 'customer', 100, 4, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-005', 'US-005', 'As a Reader, I can be warned when two facts cannot both be true, so that I notice mistakes in the facts.', 'Contradiction alert', 'If the same two people are recorded as both parent and spouse, the page says so and names them.', NULL, 'phase-1', 'getting-started', NULL, 'G2', 'US-003', NULL, NULL, NULL, NULL, FALSE, 'customer', 200, 5, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-006', 'US-006', 'As a Reader, I can press a button that sets up a ready-made situation, so that I can see a case without building it by hand.', 'One-click scenarios', 'Buttons that reset the facts, add the next fact on the list, or set the rules to a known case.', NULL, 'phase-1', 'getting-started', NULL, 'G1', 'US-002', NULL, NULL, NULL, NULL, FALSE, 'customer', 100, 6, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-007', 'US-007', 'As a Reader, I can hover a number or label to see the rule behind it, so that I see where every value comes from.', 'Hover for the rule behind a value', 'Counts and conclusions can be hovered to show their rule in plain words and the values it was worked out from.', NULL, 'phase-1', 'getting-started', NULL, 'G1', 'US-001', NULL, NULL, NULL, NULL, FALSE, 'customer', 100, 7, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-008', 'US-008', 'As an Ontology editor, I can change the cast, properties, facts and wording in editable grids, so that I keep the town up to date.', 'Edit the facts in a grid', 'Every kind of record has its own grid you can add to and edit; the page shows a change at once.', NULL, 'phase-1', 'making-it-your-own', NULL, 'G1', 'US-001', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 100, 1, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-009', 'US-009', 'As an Ontology editor, I can save my edits, so that they are still there next time.', 'Save my changes', 'One Save button writes the facts back to the rulebook file; nothing is overwritten if the file changed meanwhile.', NULL, 'phase-1', 'making-it-your-own', NULL, 'G1', 'US-008', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 100, 2, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-010', 'US-010', 'As an Ontology editor, I can export everything to Excel and import it back, so that I can work in a spreadsheet.', 'Excel in and out', 'A workbook with every rule as a live formula; edit a cell, import it, and the page reflects it.', NULL, 'phase-1', 'making-it-your-own', NULL, 'G2', 'US-008', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 200, 3, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-011', 'US-011', 'As an Ontology editor, I can add a new person, place, class or relationship, so that the town can grow.', 'Add a new person, place or class', 'Add to the cast in a table-style view; the graph, rules and candidate facts are made for it.', NULL, 'phase-1', 'making-it-your-own', NULL, 'G2', 'US-008', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 200, 4, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-012', 'US-012', 'As an Ontology editor, I can compute the page with three different engines and compare them, so that I know the rules mean the same everywhere.', 'Same answers on three engines', 'Switch between database views, generated code and generated OWL rules, and see every answer compared value by value.', NULL, 'phase-1', 'making-it-your-own', NULL, 'G3', 'US-003', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 400, 5, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+-- ----------------------------------------------------------------------------
+-- ERBAcceptanceCriteria: What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger.
+-- ----------------------------------------------------------------------------
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-001-AC1', 'US-001', 'Every person and place in the cast appears as a node with a portrait or a label.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-001-AC2', 'US-001', 'Each stated fact is drawn as a labelled link between its two nodes.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-001-AC3', 'US-001', 'The graph fits and is readable on a phone screen 360px wide.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-002-AC1', 'US-002', 'A reader can choose a subject, a property and an object and state the fact.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-002-AC2', 'US-002', 'The new fact appears in the graph without reloading the page.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-002-AC3', 'US-002', 'Anything newly concluded from it is marked as concluded, not stated.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-003-AC1', 'US-003', 'Each rule has its own switch with its explanation beside it.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-003-AC2', 'US-003', 'Turning a rule off removes the conclusions that only that rule produced.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-003-AC3', 'US-003', 'Turning it back on restores the same conclusions.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-004-AC1', 'US-004', 'Every concluded fact shows the rule that worked it out.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-004-AC2', 'US-004', 'The note names the facts the conclusion started from.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-005-AC1', 'US-005', 'Recording two people as both parent and spouse shows a contradiction alert naming them.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-005-AC2', 'US-005', 'The alert disappears when one of the two facts is removed.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-005-AC3', 'US-005', 'No alert shows while the disjointness rule is switched off.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-006-AC1', 'US-006', 'A button returns the facts and rules to their starting state.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-006-AC2', 'US-006', 'A button adds the next listed fact and the page updates.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-007-AC1', 'US-007', 'Hovering a count or conclusion shows its rule in plain words.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-007-AC2', 'US-007', 'The hover also shows the values it was worked out from.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-008-AC1', 'US-008', 'Each kind of record has a grid an editor can add a row to and change.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-008-AC2', 'US-008', 'A change made in a grid shows on the explainer page at once.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-008-AC3', 'US-008', 'Calculated columns are shown but cannot be typed over.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-009-AC1', 'US-009', 'Save writes the current facts to the rulebook file and reports success.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-009-AC2', 'US-009', 'Save refuses, and says why, if the file changed on disk since it was loaded.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-010-AC1', 'US-010', 'Export gives a workbook with every table and every rule as a live formula.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-010-AC2', 'US-010', 'Changing one cell and importing the workbook changes that value on the page.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-010-AC3', 'US-010', 'An import with an unknown name is refused with a message, and nothing changes.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-011-AC1', 'US-011', 'An editor can add a person, place, class or relationship from the table-style view.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-011-AC2', 'US-011', 'The new item appears in the graph and in the list of facts that can be stated.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-011-AC3', 'US-011', 'Rules apply to the new item as they do to the original cast.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-012-AC1', 'US-012', 'The page can be computed by each of the three engines and shows which is in use.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-012-AC2', 'US-012', 'A comparison view lists every value where two engines disagree, or says none do.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-012-AC3', 'US-012', 'The time shown beside each engine is the time it took to compute.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+-- ----------------------------------------------------------------------------
+-- ERBProposalSections: Your own prose for the proposal, keyed by section. A meta table that drives the document only.
+-- ----------------------------------------------------------------------------
+INSERT INTO erb_proposal_sections (erb_proposal_section_id, section_key, title, body, mode, sort_order, client_visible)
+VALUES ('masthead', 'masthead', 'The South Park Ontology Explainer', NULL, NULL, 1, TRUE) ON CONFLICT (erb_proposal_section_id) DO UPDATE SET section_key = EXCLUDED.section_key, title = EXCLUDED.title, body = EXCLUDED.body, mode = EXCLUDED.mode, sort_order = EXCLUDED.sort_order, client_visible = EXCLUDED.client_visible;
+
+INSERT INTO erb_proposal_sections (erb_proposal_section_id, section_key, title, body, mode, sort_order, client_visible)
+VALUES ('thesis', 'thesis', 'An ontology people can poke, and be told why', 'A page where readers add a fact, flip a rule and see exactly what follows and why, backed by editing tools for the people who keep it current. You pick from {{stories}} stories; your pick comes to {{total}}.', NULL, 2, TRUE) ON CONFLICT (erb_proposal_section_id) DO UPDATE SET section_key = EXCLUDED.section_key, title = EXCLUDED.title, body = EXCLUDED.body, mode = EXCLUDED.mode, sort_order = EXCLUDED.sort_order, client_visible = EXCLUDED.client_visible;
 

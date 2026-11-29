@@ -31,7 +31,8 @@ function coerce(field, value, table) {
 }
 
 export class Workspace {
-  // nextVersion(current): the number a Save that changes the file takes (one more, by default).
+  // nextVersion(current, hub, rows): the number a Save that changes the file to these rows takes
+  // (one more, by default; the app's is the number of the version that says the same, if one does).
   // onSaved(hub): told of each Save that made the file a new version (the app keeps it as one).
   constructor(hubPath, { nextVersion = (current) => current + 1, onSaved = () => {} } = {}) {
     this.hubPath = hubPath;
@@ -250,7 +251,7 @@ export class Workspace {
     const changed = this.changes().total;
     const row = this.get('__meta__', VERSION_KEY);
     const was = this.rulebookVersion();
-    const to = number ?? (changed > 0 || edited ? this.nextVersion(was) : was);
+    const to = number ?? (changed > 0 || edited ? this.nextVersion(was, this.hub, this.data) : was);
     const stamp = to !== was;
     if (stamp) { row.StringValue = String(to); this.touch('__meta__'); }
     try {

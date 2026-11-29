@@ -88,17 +88,31 @@ export function createExplainer({ ws }) {
     };
   }
 
-  // The numbers the next write needs, read once before anything changes.
+  // The numbers the next write needs, read once before anything changes. madeLast: the statements
+  // made last among their subject's values for their property (Statements.IsMadeLast), by the
+  // group they lead (SubjectPropertyKey).
   async function nextNumbers(engine) {
     const [g] = await engine.read('Graphs', ['NextActivationSeq', 'NextListedSortOrder', 'NextCandidateSortOrder']);
-    return { seq: g.NextActivationSeq, listed: g.NextListedSortOrder, candidate: g.NextCandidateSortOrder };
+    const groups = new Map((await engine.read('Statements', ['StatementId', 'SubjectPropertyKey', 'IsMadeLast'])).map((r) => [r.StatementId, r]));
+    return { seq: g.NextActivationSeq, listed: g.NextListedSortOrder, candidate: g.NextCandidateSortOrder, groups };
   }
   const listedRow = (id) => {
     const row = ws.need('Statements', id);
     if (!row.IsListed) throw new Error(`${id} is not in the fact list`);
     return row;
   };
-  const setFact = (id, on, next) => { listedRow(id); ws.patch('Statements', id, on ? { IsStated: true, ActivationSeq: next.seq++ } : { IsStated: false }); };
+  // Switching a fact on makes it the one made last of its subject's values for its property: a new
+  // activation number, unless it is that one already (then a fact switched off and back on is the
+  // rows it was, and the rulebook the version it was). A number given in this write ends that for
+  // the rest of its group; a statement the read before did not know (just added) ends it for all.
+  const setFact = (id, on, next) => {
+    listedRow(id);
+    if (!on) return ws.patch('Statements', id, { IsStated: false });
+    const known = next.groups.get(id);
+    if (known?.IsMadeLast && ws.get('Statements', id).ActivationSeq > 0) return ws.patch('Statements', id, { IsStated: true });
+    ws.patch('Statements', id, { IsStated: true, ActivationSeq: next.seq++ });
+    for (const [other, r] of next.groups) if (!known || r.SubjectPropertyKey === known.SubjectPropertyKey) next.groups.set(other, { ...r, IsMadeLast: other === id });
+  };
   const addToList = (id, next) => { if (!ws.need('Statements', id).IsListed) ws.patch('Statements', id, { IsListed: true, SortOrder: next.listed++ }); };
 
   async function switchFact(engine, id, on) { setFact(id, on, on ? await nextNumbers(engine) : null); }

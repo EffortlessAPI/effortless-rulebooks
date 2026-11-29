@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { committedHub, startApp } from '../her-app/lib.mjs';
+import { committedHub, startApp, downloadHerPage, herPage, readHer, ourApp, readOurs } from '../her-app/lib.mjs';
 
 const HUB_NAME = 'effortless-rulebook.json';
 const committed = () => fs.readFileSync(committedHub(), 'utf8');
@@ -80,8 +80,7 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     await a.api('POST', '/api/rules/inverse/switch', { on: false });
     await a.api('POST', '/api/admin/save', {});
     v = await a.api('GET', '/api/versions');
-    assert.equal(v.current, 5);
-    assert.equal(v.versions.find((x) => x.number === 5).hash, original.hash);
+    assert.deepEqual([v.current, v.hash, v.versions.map((x) => x.number)], [1, original.hash, [1, 2, 3, 4]], 'saying what version 1 says is version 1 again');
 
     // Reset: only version 1 is left, and the town is the repo's.
     await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Kyle' });   // unsaved: it goes too
@@ -96,6 +95,77 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     await a.api('POST', '/api/rules/symmetric/switch', { on: true });
     await a.api('POST', '/api/admin/save', { name: 'again' });
     assert.deepEqual((await a.api('GET', '/api/versions')).versions.map((x) => [x.number, x.name]), [[1, null], [2, 'again']]);
+  } finally {
+    a.stop();
+  }
+});
+
+// Owner, 2026-11-28: "If we have rules, and then we change them, we should get v2, and a different
+// hash. But if we reset back to the original list of facts, we should then go back to v1 with the
+// original hash. Then a different change v3. Then undo that and re-make the 2nd change and it should
+// go back to v2." A version's number is the name of its hash: a hash not seen before is the next
+// number, a hash seen before is the number it had (the widget on effortlessapi.com's How it works).
+test('version 1 is her page as it opens: Marvin is Randy\'s parent, and every rule is off', async () => {
+  const a = await app();
+  try {
+    const { script } = await downloadHerPage();
+    const hers = readHer(herPage(script)), ours = ourApp(a.api);
+    await ours.reset();
+    const mine = readOurs(ours);
+    assert.deepEqual(mine.facts, hers.facts);
+    assert.deepEqual(mine.rules, hers.rules);
+    assert.ok(mine.facts.includes('[x] Marvin is parent of Randy') && mine.rules.every((r) => r.startsWith('[ ]')));
+    const v = await a.api('GET', '/api/versions');
+    assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'and the app opens on it as version 1');
+  } finally {
+    a.stop();
+  }
+});
+
+test('a version is its hash: going back to what a version says is that version again, with its number and its name', async () => {
+  const a = await app();
+  const save = async (name) => { await a.api('POST', '/api/admin/save', name ? { name } : {}); return a.api('GET', '/api/versions'); };
+  const at = (v) => [v.current, v.hash];
+  const marvin = encodeURIComponent('Marvin|isParentOf|Randy');
+  try {
+    const v1 = await a.api('GET', '/api/versions');
+    assert.equal(v1.current, 1);
+
+    // Change the rules: version 2, a new hash.
+    await a.api('POST', '/api/rules/inverse/switch', { on: true });
+    const v2 = await save('Inverse on');
+    assert.equal(v2.current, 2);
+    assert.notEqual(v2.hash, v1.hash);
+
+    // Her Reset button: back to her opening facts and rules, so back to version 1 and its hash.
+    await a.api('POST', '/api/scenarios/reset-original/run');
+    assert.deepEqual(at(await save()), at(v1), 'reset is version 1 again');
+
+    // A different change: version 3. A fact switched off this time.
+    await a.api('POST', `/api/facts/${marvin}/switch`, { on: false });
+    const v3 = await save();
+    assert.equal(v3.current, 3);
+    assert.ok(![v1.hash, v2.hash].includes(v3.hash));
+
+    // Undo it: version 1 again (switching a fact back on leaves no trace in the rows).
+    await a.api('POST', `/api/facts/${marvin}/switch`, { on: true });
+    assert.deepEqual(at(await save()), at(v1), 'undoing the change is version 1 again');
+
+    // Re-make the second change: version 2 again, its hash and the name it was saved under.
+    await a.api('POST', '/api/rules/inverse/switch', { on: true });
+    let v = await save();
+    assert.deepEqual(at(v), at(v2), 'the same change is the same version');
+    assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, null], [2, 'Inverse on'], [3, null]]);
+    assert.equal(v.name, 'Inverse on');
+
+    // Both kinds of change, then her Reset: version 1.
+    await a.api('POST', `/api/facts/${marvin}/switch`, { on: false });
+    v = await save();
+    assert.equal(v.current, 4);
+    await a.api('POST', '/api/scenarios/reset-original/run');
+    v = await save();
+    assert.deepEqual(at(v), at(v1));
+    assert.deepEqual(v.versions.map((x) => x.number), [1, 2, 3, 4], 'no version was made twice');
   } finally {
     a.stop();
   }
