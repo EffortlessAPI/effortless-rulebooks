@@ -196,11 +196,19 @@ rebuild; its output is in the app's log, marked `[server]`), with `./start.sh`,
 and in every published stage, in the same container as the app. Never remove
 `server/`.
 
-- **The rulebook stays the source.** A change the app makes in Dev is written
-  to Dev's database and noted beside the rulebook, exactly like an edit made in
-  the rulebook editor; Save (in the editor, or the preview's own Save) folds it
-  into the rulebook, and every rebuild builds the database from the rulebook
-  again. In a published stage a write is the stage's own data.
+- **The rulebook is the platform's; the app's own state is the app's.** The
+  rulebook file is what the platform builds from: the app's version 1 (its
+  rules and its starting rows). It changes only by a rule edit (yours, or the
+  customer's in the editor) or by an explicit "make this the starting point"
+  (the preview's Save or the editor's Save). What the app does while people use
+  it (their saved work, drafts, versions 2 and up, settings) is rows in the
+  app's own database, through its server, in a table the rulebook declares.
+  Dev's database is rebuilt from the rulebook on every build, so there it is a
+  scratch copy; a published stage's database persists and is the real data.
+  Never make the app write its rulebook file (or any file the build reads) as
+  part of normal use, and never keep its state in a file beside it: the
+  platform rebuilds from that file whenever it changes, in the middle of
+  whatever it is doing.
 - **`server/api/` is installed, never edited** (it is not in git): in Dev the
   server takes it from the rulebook editor, and a release carries the copy it
   built. To change what a table answers, change the rulebook.
@@ -311,7 +319,10 @@ edit, or for an older app with no witness in its hover cards: read
 that. Details: `app/README.md`, "Provenance".
 
 Excel download is the editor's job, not the app's: the editor's Export tab
-serves the workbook rulebook-to-xlsx makes on every build. Do not add a
+serves the workbook rulebook-to-xlsx makes on every build. A project can
+switch that off in its rulebook (`_meta.erb.modules.excel.enabled: false`, the
+editor's Admin switch for that step); the workbook is then made on demand, the
+first time it is downloaded after the rules change. Do not add a
 download link, proxy or `.env.local` entry for it to `app/`.
 
 A file the APP itself must serve that is made from the rules (the rules as a
