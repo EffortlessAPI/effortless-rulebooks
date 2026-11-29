@@ -110,6 +110,45 @@ def norm(v: Any) -> Any:
     return str(v)
 
 
+def same_input(a: Any, b: Any) -> bool:
+    """Whether a raw value Postgres holds is the rulebook's own, through Postgres's round trip.
+
+    Blank is blank, a boolean may come back as text, a number within float noise, a datetime as the
+    same instant in another offset (cr-24), a time or date with no offset as that wall clock in the
+    database's zone ('1966-09-01' -> '1966-09-01T00:00:00-05:00'), a list (or "a, b" text) in any order.
+    """
+    if a in (None, "") or b in (None, ""):
+        return a in (None, "") and b in (None, "")
+    if isinstance(a, bool) or isinstance(b, bool):
+        return str(a).lower() == str(b).lower()
+    if isinstance(a, list) or isinstance(b, list):
+        la = a if isinstance(a, list) else [a]
+        lb = b if isinstance(b, list) else [b]
+        return sorted(map(str, la)) == sorted(map(str, lb))
+    try:
+        fa, fb = float(a), float(b)
+        return abs(fa - fb) <= 1e-9 * max(1.0, abs(fa), abs(fb))
+    except (TypeError, ValueError):
+        pass
+    sa, sb = str(a), str(b)
+    if sa == sb:
+        return True
+    from datetime import datetime
+    def when(s):
+        try:
+            return datetime.fromisoformat(s.strip().replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    da, db = when(sa), when(sb)
+    if da is not None and db is not None:
+        if da.tzinfo is None or db.tzinfo is None:
+            return da.replace(tzinfo=None) == db.replace(tzinfo=None)
+        return da == db
+    if ", " in sa or ", " in sb:
+        return sorted(x.strip() for x in sa.split(",")) == sorted(x.strip() for x in sb.split(","))
+    return False
+
+
 def load_raw_data(json_path: Path) -> Dict[str, List[Dict[str, Any]]]:
     """Load .pg-raw-data.json written by pull-from-postgres.sh."""
     if not json_path.is_file():
@@ -213,6 +252,11 @@ def main() -> None:
 
     pending_updates: List[Tuple[Dict, str, Any, Any, str, Any]] = []
     tables_touched = 0
+    # Computed mode: the database was loaded from the rulebook's raws a moment ago, so any raw cell it
+    # holds differently was written by the project's own SQL (simpsons-paradox's 05b-customize-data.sql
+    # stores run_invariant_checks()'s counts in InvariantChecks.PassCount). Values computed from those
+    # are not what the rulebook's raws give, so they are refused, not adopted as answer keys.
+    changed_inputs: Dict[str, List[Tuple[Any, Any, Any]]] = {}
 
     for table_name, table in rulebook.items():
         if not is_table(table_name, table):
@@ -268,6 +312,17 @@ def main() -> None:
                 warn(f"{table_name}[{pk_val}] not in Postgres (deleted?)")
                 continue
 
+            if WRITE_COMPUTED:
+                for f in schema:
+                    if f.get("type", "raw") not in RAW_TYPES:
+                        continue
+                    if f.get("isReversed") or f.get("InverseField"):
+                        continue  # a reverse link is the other table's keys, filled in by Postgres
+                    col = postgres_key(pg_row, f["name"])
+                    if col is not None and not same_input(row.get(f["name"]), pg_row[col]):
+                        changed_inputs.setdefault(f"{table_name}.{f['name']}", []).append(
+                            (pk_val, row.get(f["name"]), pg_row[col]))
+
             for f in writable:
                 col = col_of[f["name"]]
                 if col is None or col not in pg_row:
@@ -282,6 +337,15 @@ def main() -> None:
                     pending_updates.append((row, f["name"], new_val, old_val, table_name, pk_val))
 
         tables_touched += 1
+
+    if changed_inputs:
+        lines = []
+        for field, cells in sorted(changed_inputs.items()):
+            pk, mine, theirs = cells[0]
+            lines.append(f"  {field}: {len(cells)} row(s), e.g. {pk}: rulebook {str(mine)[:60]!r}, Postgres {str(theirs)[:60]!r}")
+        die("Postgres holds raw values the rulebook does not, so the values it computed from them are not "
+            "the rulebook's answers (a *b-customize-data.sql writing raw columns?). Nothing was adopted.\n"
+            + "\n".join(lines))
 
     if not pending_updates:
         log(f"up to date — {tables_touched} table(s) checked, nothing changed")
