@@ -115,6 +115,8 @@ export function createExplainer({ ws }) {
     else if (known.PropertyHasOneCurrentValue) for (const [other, r] of next.groups) if (r.SubjectPropertyKey === known.SubjectPropertyKey) next.groups.set(other, { ...r, IsInEffectWhenStated: other === id });
   };
 
+  const addToList = (id, next) => { if (!ws.need('Statements', id).IsListed) ws.patch('Statements', id, { IsListed: true, SortOrder: next.listed++ }); };
+
   async function switchFact(engine, id, on) { setFact(id, on, on ? await nextNumbers(engine) : null); }
 
   function switchRule(id, on) { ws.patch('Rules', id, { IsEnabled: !!on }); }
