@@ -194,7 +194,7 @@
         "Source": "https://example.org/talismans-south-park-ontology-explainer#source",
         "SubjectPropertyKey": "https://example.org/talismans-south-park-ontology-explainer#subjectPropertyKey",
         "LatestSiblingActivationSeq": "https://example.org/talismans-south-park-ontology-explainer#latestSiblingActivationSeq",
-        "IsMadeLast": "https://example.org/talismans-south-park-ontology-explainer#isMadeLast",
+        "IsInEffectWhenStated": "https://example.org/talismans-south-park-ontology-explainer#isInEffectWhenStated",
         "IsInEffect": "https://example.org/talismans-south-park-ontology-explainer#isInEffect",
         "ListedUnit": "https://example.org/talismans-south-park-ontology-explainer#listedUnit",
         "InEffectUnit": "https://example.org/talismans-south-park-ontology-explainer#inEffectUnit",
@@ -1339,6 +1339,14 @@
       },
       {
         "table": "Statements",
+        "field": "IsInEffectWhenStated",
+        "restsOn": [],
+        "inherits": [
+          "Statements.LatestSiblingActivationSeq"
+        ]
+      },
+      {
+        "table": "Statements",
         "field": "IsLiteral",
         "restsOn": [
           {
@@ -1347,14 +1355,6 @@
           }
         ],
         "inherits": []
-      },
-      {
-        "table": "Statements",
-        "field": "IsMadeLast",
-        "restsOn": [],
-        "inherits": [
-          "Statements.LatestSiblingActivationSeq"
-        ]
       },
       {
         "table": "Statements",

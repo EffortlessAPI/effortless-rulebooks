@@ -2012,22 +2012,23 @@ talismans-south-park-ontology-explainer-shapes:Statements_LatestSiblingActivatio
             }
         """ ;
     ] .
-talismans-south-park-ontology-explainer-shapes:Statements_IsMadeLast a sh:NodeShape ;
+talismans-south-park-ontology-explainer-shapes:Statements_IsInEffectWhenStated a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
     sh:order 3 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_Statements_IsMadeLast" ;
+        rdfs:label "rule_Statements_IsInEffectWhenStated" ;
         sh:construct """
             PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
             CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:isMadeLast ?_result .
+                $this talismans-south-park-ontology-explainer:isInEffectWhenStated ?_result .
             }
             WHERE {
     $this a talismans-south-park-ontology-explainer:Statements .
     OPTIONAL { $this talismans-south-park-ontology-explainer:activationSeq ?activation_seq . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:latestSiblingActivationSeq ?latest_sibling_activation_seq . }
-                BIND((COALESCE((COALESCE(?activation_seq, 0) > 0), false) && COALESCE((COALESCE(?activation_seq, 0) = COALESCE(?latest_sibling_activation_seq, 0)), false)) AS ?_result)
+    OPTIONAL { $this talismans-south-park-ontology-explainer:propertyHasOneCurrentValue ?property_has_one_current_value . }
+                BIND((COALESCE((COALESCE(?activation_seq, 0) > 0), false) && COALESCE((COALESCE((!(COALESCE(?property_has_one_current_value, false))), false) || COALESCE((COALESCE(?activation_seq, 0) = COALESCE(?latest_sibling_activation_seq, 0)), false)), false)) AS ?_result)
             }
         """ ;
     ] .

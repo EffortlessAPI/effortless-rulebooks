@@ -249,7 +249,7 @@ SELECT
   calc_statements_source(t.statement_id) AS source,                             -- Order 2. Where a listed fact came from.
   calc_statements_subject_property_key(t.statement_id) AS subject_property_key, -- Order 1. Groups the values one subject has for one property.
   calc_statements_latest_sibling_activation_seq(t.statement_id) AS latest_sibling_activation_seq,-- Order 2. The most recent activation among this subject's values for this property.
-  calc_statements_is_made_last(t.statement_id) AS is_made_last,                 -- Order 3. Switched on at some time, and the most recently switched on of this subject's values for this property. Switching it on again needs no new activation number, so a fact switched off and back on is the same statement as before (and the rulebook the same version).
+  calc_statements_is_in_effect_when_stated(t.statement_id) AS is_in_effect_when_stated,-- Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version).
   calc_statements_is_in_effect(t.statement_id) AS is_in_effect,                 -- Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line.
   calc_statements_listed_unit(t.statement_id) AS listed_unit,                   -- Order 1. 1 when the fact is in the fact list.
   calc_statements_in_effect_unit(t.statement_id) AS in_effect_unit,             -- Order 4. 1 when the fact is in effect.

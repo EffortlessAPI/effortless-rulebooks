@@ -1901,12 +1901,12 @@
         "formula": "=MAXIFS(Statements!{{ActivationSeq}}, Statements!{{SubjectPropertyKey}}, {{SubjectPropertyKey}})"
       },
       {
-        "name": "IsMadeLast",
+        "name": "IsInEffectWhenStated",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": false,
-        "Description": "Order 3. Switched on at some time, and the most recently switched on of this subject's values for this property. Switching it on again needs no new activation number, so a fact switched off and back on is the same statement as before (and the rulebook the same version).",
-        "formula": "=AND({{ActivationSeq}} > 0, {{ActivationSeq}} = {{LatestSiblingActivationSeq}})"
+        "Description": "Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version).",
+        "formula": "=AND({{ActivationSeq}} > 0, OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))"
       },
       {
         "name": "IsInEffect",
@@ -2221,7 +2221,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": true
+        "IsInEffectWhenStated": true
       },
       {
         "StatementId": "Marvin|isParentOf|Sharon",
@@ -2286,7 +2286,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isParentOf|Stan",
@@ -2351,7 +2351,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isParentOf|Shelly",
@@ -2416,7 +2416,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isParentOf|Kyle",
@@ -2481,7 +2481,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isParentOf|SouthParkElementary",
@@ -2546,7 +2546,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isParentOf|Marvin",
@@ -2611,7 +2611,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isParentOf|Sharon",
@@ -2676,7 +2676,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isParentOf|Stan",
@@ -2741,7 +2741,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": true
       },
       {
         "StatementId": "Randy|isParentOf|Shelly",
@@ -2806,7 +2806,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": true
+        "IsInEffectWhenStated": true
       },
       {
         "StatementId": "Randy|isParentOf|Kyle",
@@ -2871,7 +2871,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isParentOf|SouthParkElementary",
@@ -2936,7 +2936,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isParentOf|Marvin",
@@ -3001,7 +3001,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isParentOf|Randy",
@@ -3066,7 +3066,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isParentOf|Stan",
@@ -3131,7 +3131,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isParentOf|Shelly",
@@ -3196,7 +3196,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isParentOf|Kyle",
@@ -3261,7 +3261,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isParentOf|SouthParkElementary",
@@ -3326,7 +3326,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isParentOf|Marvin",
@@ -3391,7 +3391,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isParentOf|Randy",
@@ -3456,7 +3456,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isParentOf|Sharon",
@@ -3521,7 +3521,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isParentOf|Shelly",
@@ -3586,7 +3586,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isParentOf|Kyle",
@@ -3651,7 +3651,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isParentOf|SouthParkElementary",
@@ -3716,7 +3716,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isParentOf|Marvin",
@@ -3781,7 +3781,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isParentOf|Randy",
@@ -3846,7 +3846,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isParentOf|Sharon",
@@ -3911,7 +3911,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isParentOf|Stan",
@@ -3976,7 +3976,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isParentOf|Kyle",
@@ -4041,7 +4041,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isParentOf|SouthParkElementary",
@@ -4106,7 +4106,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isParentOf|Marvin",
@@ -4171,7 +4171,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isParentOf|Randy",
@@ -4236,7 +4236,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isParentOf|Sharon",
@@ -4301,7 +4301,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isParentOf|Stan",
@@ -4366,7 +4366,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isParentOf|Shelly",
@@ -4431,7 +4431,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isParentOf|SouthParkElementary",
@@ -4496,7 +4496,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isParentOf|Marvin",
@@ -4561,7 +4561,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isParentOf|Randy",
@@ -4626,7 +4626,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isParentOf|Sharon",
@@ -4691,7 +4691,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isParentOf|Stan",
@@ -4756,7 +4756,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isParentOf|Shelly",
@@ -4821,7 +4821,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isParentOf|Kyle",
@@ -4886,7 +4886,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isChildOf|Randy",
@@ -4951,7 +4951,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isChildOf|Sharon",
@@ -5016,7 +5016,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isChildOf|Stan",
@@ -5081,7 +5081,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isChildOf|Shelly",
@@ -5146,7 +5146,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isChildOf|Kyle",
@@ -5211,7 +5211,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isChildOf|SouthParkElementary",
@@ -5276,7 +5276,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isChildOf|Marvin",
@@ -5341,7 +5341,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isChildOf|Sharon",
@@ -5406,7 +5406,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isChildOf|Stan",
@@ -5471,7 +5471,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isChildOf|Shelly",
@@ -5536,7 +5536,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isChildOf|Kyle",
@@ -5601,7 +5601,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isChildOf|SouthParkElementary",
@@ -5666,7 +5666,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isChildOf|Marvin",
@@ -5731,7 +5731,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isChildOf|Randy",
@@ -5796,7 +5796,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isChildOf|Stan",
@@ -5861,7 +5861,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isChildOf|Shelly",
@@ -5926,7 +5926,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isChildOf|Kyle",
@@ -5991,7 +5991,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isChildOf|SouthParkElementary",
@@ -6056,7 +6056,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isChildOf|Marvin",
@@ -6121,7 +6121,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isChildOf|Randy",
@@ -6186,7 +6186,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isChildOf|Sharon",
@@ -6251,7 +6251,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isChildOf|Shelly",
@@ -6316,7 +6316,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isChildOf|Kyle",
@@ -6381,7 +6381,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isChildOf|SouthParkElementary",
@@ -6446,7 +6446,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isChildOf|Marvin",
@@ -6511,7 +6511,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isChildOf|Randy",
@@ -6576,7 +6576,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isChildOf|Sharon",
@@ -6641,7 +6641,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isChildOf|Stan",
@@ -6706,7 +6706,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isChildOf|Kyle",
@@ -6771,7 +6771,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isChildOf|SouthParkElementary",
@@ -6836,7 +6836,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isChildOf|Marvin",
@@ -6901,7 +6901,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isChildOf|Randy",
@@ -6966,7 +6966,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isChildOf|Sharon",
@@ -7031,7 +7031,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isChildOf|Stan",
@@ -7096,7 +7096,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isChildOf|Shelly",
@@ -7161,7 +7161,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isChildOf|SouthParkElementary",
@@ -7226,7 +7226,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isChildOf|Marvin",
@@ -7291,7 +7291,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isChildOf|Randy",
@@ -7356,7 +7356,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isChildOf|Sharon",
@@ -7421,7 +7421,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isChildOf|Stan",
@@ -7486,7 +7486,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isChildOf|Shelly",
@@ -7551,7 +7551,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isChildOf|Kyle",
@@ -7616,7 +7616,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isSpouseOf|Randy",
@@ -7681,7 +7681,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isSpouseOf|Sharon",
@@ -7746,7 +7746,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isSpouseOf|Stan",
@@ -7811,7 +7811,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isSpouseOf|Shelly",
@@ -7876,7 +7876,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isSpouseOf|Kyle",
@@ -7941,7 +7941,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isSpouseOf|SouthParkElementary",
@@ -8006,7 +8006,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isSpouseOf|Marvin",
@@ -8071,7 +8071,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isSpouseOf|Sharon",
@@ -8136,7 +8136,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": true
+        "IsInEffectWhenStated": true
       },
       {
         "StatementId": "Randy|isSpouseOf|Stan",
@@ -8201,7 +8201,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isSpouseOf|Shelly",
@@ -8266,7 +8266,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isSpouseOf|Kyle",
@@ -8331,7 +8331,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isSpouseOf|SouthParkElementary",
@@ -8396,7 +8396,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isSpouseOf|Marvin",
@@ -8461,7 +8461,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isSpouseOf|Randy",
@@ -8526,7 +8526,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isSpouseOf|Stan",
@@ -8591,7 +8591,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isSpouseOf|Shelly",
@@ -8656,7 +8656,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isSpouseOf|Kyle",
@@ -8721,7 +8721,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isSpouseOf|SouthParkElementary",
@@ -8786,7 +8786,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isSpouseOf|Marvin",
@@ -8851,7 +8851,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isSpouseOf|Randy",
@@ -8916,7 +8916,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isSpouseOf|Sharon",
@@ -8981,7 +8981,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isSpouseOf|Shelly",
@@ -9046,7 +9046,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isSpouseOf|Kyle",
@@ -9111,7 +9111,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isSpouseOf|SouthParkElementary",
@@ -9176,7 +9176,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isSpouseOf|Marvin",
@@ -9241,7 +9241,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isSpouseOf|Randy",
@@ -9306,7 +9306,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isSpouseOf|Sharon",
@@ -9371,7 +9371,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isSpouseOf|Stan",
@@ -9436,7 +9436,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isSpouseOf|Kyle",
@@ -9501,7 +9501,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isSpouseOf|SouthParkElementary",
@@ -9566,7 +9566,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isSpouseOf|Marvin",
@@ -9631,7 +9631,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isSpouseOf|Randy",
@@ -9696,7 +9696,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isSpouseOf|Sharon",
@@ -9761,7 +9761,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isSpouseOf|Stan",
@@ -9826,7 +9826,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isSpouseOf|Shelly",
@@ -9891,7 +9891,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isSpouseOf|SouthParkElementary",
@@ -9956,7 +9956,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isSpouseOf|Marvin",
@@ -10021,7 +10021,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isSpouseOf|Randy",
@@ -10086,7 +10086,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isSpouseOf|Sharon",
@@ -10151,7 +10151,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isSpouseOf|Stan",
@@ -10216,7 +10216,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isSpouseOf|Shelly",
@@ -10281,7 +10281,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isSpouseOf|Kyle",
@@ -10346,7 +10346,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isFriendOf|Randy",
@@ -10411,7 +10411,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isFriendOf|Sharon",
@@ -10476,7 +10476,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isFriendOf|Stan",
@@ -10541,7 +10541,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isFriendOf|Shelly",
@@ -10606,7 +10606,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isFriendOf|Kyle",
@@ -10671,7 +10671,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isFriendOf|SouthParkElementary",
@@ -10736,7 +10736,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isFriendOf|Marvin",
@@ -10801,7 +10801,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isFriendOf|Sharon",
@@ -10866,7 +10866,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isFriendOf|Stan",
@@ -10931,7 +10931,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isFriendOf|Shelly",
@@ -10996,7 +10996,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isFriendOf|Kyle",
@@ -11061,7 +11061,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isFriendOf|SouthParkElementary",
@@ -11126,7 +11126,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isFriendOf|Marvin",
@@ -11191,7 +11191,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isFriendOf|Randy",
@@ -11256,7 +11256,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isFriendOf|Stan",
@@ -11321,7 +11321,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isFriendOf|Shelly",
@@ -11386,7 +11386,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isFriendOf|Kyle",
@@ -11451,7 +11451,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isFriendOf|SouthParkElementary",
@@ -11516,7 +11516,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isFriendOf|Marvin",
@@ -11581,7 +11581,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isFriendOf|Randy",
@@ -11646,7 +11646,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isFriendOf|Sharon",
@@ -11711,7 +11711,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isFriendOf|Shelly",
@@ -11776,7 +11776,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isFriendOf|Kyle",
@@ -11841,7 +11841,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": true
+        "IsInEffectWhenStated": true
       },
       {
         "StatementId": "Stan|isFriendOf|SouthParkElementary",
@@ -11906,7 +11906,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isFriendOf|Marvin",
@@ -11971,7 +11971,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isFriendOf|Randy",
@@ -12036,7 +12036,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isFriendOf|Sharon",
@@ -12101,7 +12101,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isFriendOf|Stan",
@@ -12166,7 +12166,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isFriendOf|Kyle",
@@ -12231,7 +12231,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isFriendOf|SouthParkElementary",
@@ -12296,7 +12296,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isFriendOf|Marvin",
@@ -12361,7 +12361,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isFriendOf|Randy",
@@ -12426,7 +12426,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isFriendOf|Sharon",
@@ -12491,7 +12491,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isFriendOf|Stan",
@@ -12556,7 +12556,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isFriendOf|Shelly",
@@ -12621,7 +12621,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isFriendOf|SouthParkElementary",
@@ -12686,7 +12686,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isFriendOf|Marvin",
@@ -12751,7 +12751,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isFriendOf|Randy",
@@ -12816,7 +12816,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isFriendOf|Sharon",
@@ -12881,7 +12881,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isFriendOf|Stan",
@@ -12946,7 +12946,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isFriendOf|Shelly",
@@ -13011,7 +13011,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isFriendOf|Kyle",
@@ -13076,7 +13076,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isGrandparentOf|Randy",
@@ -13141,7 +13141,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isGrandparentOf|Sharon",
@@ -13206,7 +13206,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isGrandparentOf|Stan",
@@ -13271,7 +13271,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isGrandparentOf|Shelly",
@@ -13336,7 +13336,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isGrandparentOf|Kyle",
@@ -13401,7 +13401,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isGrandparentOf|SouthParkElementary",
@@ -13466,7 +13466,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isGrandparentOf|Marvin",
@@ -13531,7 +13531,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isGrandparentOf|Sharon",
@@ -13596,7 +13596,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isGrandparentOf|Stan",
@@ -13661,7 +13661,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isGrandparentOf|Shelly",
@@ -13726,7 +13726,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isGrandparentOf|Kyle",
@@ -13791,7 +13791,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isGrandparentOf|SouthParkElementary",
@@ -13856,7 +13856,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isGrandparentOf|Marvin",
@@ -13921,7 +13921,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isGrandparentOf|Randy",
@@ -13986,7 +13986,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isGrandparentOf|Stan",
@@ -14051,7 +14051,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isGrandparentOf|Shelly",
@@ -14116,7 +14116,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isGrandparentOf|Kyle",
@@ -14181,7 +14181,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isGrandparentOf|SouthParkElementary",
@@ -14246,7 +14246,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isGrandparentOf|Marvin",
@@ -14311,7 +14311,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isGrandparentOf|Randy",
@@ -14376,7 +14376,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isGrandparentOf|Sharon",
@@ -14441,7 +14441,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isGrandparentOf|Shelly",
@@ -14506,7 +14506,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isGrandparentOf|Kyle",
@@ -14571,7 +14571,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isGrandparentOf|SouthParkElementary",
@@ -14636,7 +14636,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isGrandparentOf|Marvin",
@@ -14701,7 +14701,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isGrandparentOf|Randy",
@@ -14766,7 +14766,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isGrandparentOf|Sharon",
@@ -14831,7 +14831,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isGrandparentOf|Stan",
@@ -14896,7 +14896,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isGrandparentOf|Kyle",
@@ -14961,7 +14961,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isGrandparentOf|SouthParkElementary",
@@ -15026,7 +15026,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isGrandparentOf|Marvin",
@@ -15091,7 +15091,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isGrandparentOf|Randy",
@@ -15156,7 +15156,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isGrandparentOf|Sharon",
@@ -15221,7 +15221,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isGrandparentOf|Stan",
@@ -15286,7 +15286,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isGrandparentOf|Shelly",
@@ -15351,7 +15351,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isGrandparentOf|SouthParkElementary",
@@ -15416,7 +15416,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isGrandparentOf|Marvin",
@@ -15481,7 +15481,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isGrandparentOf|Randy",
@@ -15546,7 +15546,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isGrandparentOf|Sharon",
@@ -15611,7 +15611,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isGrandparentOf|Stan",
@@ -15676,7 +15676,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isGrandparentOf|Shelly",
@@ -15741,7 +15741,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isGrandparentOf|Kyle",
@@ -15806,7 +15806,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|attends|Randy",
@@ -15871,7 +15871,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|attends|Sharon",
@@ -15936,7 +15936,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|attends|Stan",
@@ -16001,7 +16001,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|attends|Shelly",
@@ -16066,7 +16066,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|attends|Kyle",
@@ -16131,7 +16131,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|attends|SouthParkElementary",
@@ -16196,7 +16196,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|attends|Marvin",
@@ -16261,7 +16261,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|attends|Sharon",
@@ -16326,7 +16326,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|attends|Stan",
@@ -16391,7 +16391,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|attends|Shelly",
@@ -16456,7 +16456,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|attends|Kyle",
@@ -16521,7 +16521,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|attends|SouthParkElementary",
@@ -16586,7 +16586,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|attends|Marvin",
@@ -16651,7 +16651,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|attends|Randy",
@@ -16716,7 +16716,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|attends|Stan",
@@ -16781,7 +16781,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|attends|Shelly",
@@ -16846,7 +16846,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|attends|Kyle",
@@ -16911,7 +16911,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|attends|SouthParkElementary",
@@ -16976,7 +16976,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|attends|Marvin",
@@ -17041,7 +17041,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|attends|Randy",
@@ -17106,7 +17106,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|attends|Sharon",
@@ -17171,7 +17171,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|attends|Shelly",
@@ -17236,7 +17236,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|attends|Kyle",
@@ -17301,7 +17301,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|attends|SouthParkElementary",
@@ -17366,7 +17366,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": true
+        "IsInEffectWhenStated": true
       },
       {
         "StatementId": "Shelly|attends|Marvin",
@@ -17431,7 +17431,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|attends|Randy",
@@ -17496,7 +17496,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|attends|Sharon",
@@ -17561,7 +17561,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|attends|Stan",
@@ -17626,7 +17626,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|attends|Kyle",
@@ -17691,7 +17691,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|attends|SouthParkElementary",
@@ -17756,7 +17756,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|attends|Marvin",
@@ -17821,7 +17821,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|attends|Randy",
@@ -17886,7 +17886,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|attends|Sharon",
@@ -17951,7 +17951,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|attends|Stan",
@@ -18016,7 +18016,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|attends|Shelly",
@@ -18081,7 +18081,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|attends|SouthParkElementary",
@@ -18146,7 +18146,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|attends|Marvin",
@@ -18211,7 +18211,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|attends|Randy",
@@ -18276,7 +18276,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|attends|Sharon",
@@ -18341,7 +18341,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|attends|Stan",
@@ -18406,7 +18406,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|attends|Shelly",
@@ -18471,7 +18471,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|attends|Kyle",
@@ -18536,7 +18536,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isA|Person",
@@ -18601,7 +18601,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Marvin|isA|School",
@@ -18666,7 +18666,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isA|Person",
@@ -18731,7 +18731,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Randy|isA|School",
@@ -18796,7 +18796,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isA|Person",
@@ -18861,7 +18861,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Sharon|isA|School",
@@ -18926,7 +18926,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|isA|Person",
@@ -18991,7 +18991,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": true
+        "IsInEffectWhenStated": true
       },
       {
         "StatementId": "Stan|isA|School",
@@ -19056,7 +19056,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isA|Person",
@@ -19121,7 +19121,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Shelly|isA|School",
@@ -19186,7 +19186,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isA|Person",
@@ -19251,7 +19251,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Kyle|isA|School",
@@ -19316,7 +19316,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isA|Person",
@@ -19381,7 +19381,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "SouthParkElementary|isA|School",
@@ -19446,7 +19446,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       },
       {
         "StatementId": "Stan|hasAge|10",
@@ -19511,7 +19511,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": true
+        "IsInEffectWhenStated": true
       },
       {
         "StatementId": "Stan|hasGradeLevel|4",
@@ -19576,7 +19576,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": true
+        "IsInEffectWhenStated": true
       },
       {
         "StatementId": "Stan|hasRole|Student",
@@ -19641,7 +19641,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": true
+        "IsInEffectWhenStated": true
       },
       {
         "StatementId": "Stan|hasGradeLevel|5",
@@ -19706,7 +19706,7 @@
         "CountOfViolationsAsFirst": 0,
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
-        "IsMadeLast": false
+        "IsInEffectWhenStated": false
       }
     ]
   },
