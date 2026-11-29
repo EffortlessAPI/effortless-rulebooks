@@ -67,7 +67,7 @@ SUMMARY = "select summary, is_consistent from vw_reasoning"
 class AsHerPageStates(unittest.TestCase):
     def test_every_view_answers(self):
         views = [r[0] for r in sql("select table_name from information_schema.views where table_schema = 'public' and table_name like 'vw_%'")]
-        self.assertEqual(len(views), 14, views)   # 13 tables and the closure of parenthood
+        self.assertEqual(len(views), 15, views)   # 14 tables and the closure of parenthood
         for v in views:
             sql(f"select * from {v}")
 
