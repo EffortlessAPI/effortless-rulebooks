@@ -100,25 +100,24 @@ test('A conflict: the page asks which version to keep, and keeps the one chosen'
 // Owner, 2026-11-28: "I'm picturing the header being consistent across the whole UI/UX ... switching
 // the runtime engine, changes/saving the changes (it does not need to go to a whole other page: we
 // should be able to invoke it from anywhere anytime there are changes), export to/from excel, rulebook
-// editor." Every page wears one header: the steps, then the rulebook bar. A change made on one page
-// is counted in the bar of every page, and Save on any of them writes the file. Her explainer shows
-// the steps alone.
+// editor." Every page wears one header: the four tabs with Save and More, then the engine. A change
+// made on one page is counted on every page, and Save on any of them writes the file.
 test('One header on every page: a change made anywhere is saved from anywhere', async () => {
   const port = 43279, hub = copyOfHub();
   const read = () => JSON.parse(fs.readFileSync(hub, 'utf8'));
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: hub } });
   const barOf = `(() => ({ save: document.getElementById('save').textContent, dirty: document.getElementById('unsaved').classList.contains('dirty'),
     disabled: document.getElementById('save').disabled, shown: !!document.getElementById('bar').offsetParent,
-    form: document.getElementById('form-name').textContent, engines: document.querySelectorAll('#engines [data-engine]').length }))()`;
+    form: document.getElementById('more-heading').textContent, engines: document.querySelectorAll('#engines [data-engine]').length }))()`;
   let page = await openPage(`http://127.0.0.1:${port}/admin.html`);
   try {
     await page.until(idle, 'the admin page, loaded');
-    assert.deepEqual(await page.run(barOf), { save: 'Saved', dirty: false, disabled: true, shown: true, form: 'The ontology form', engines: 3 });
+    assert.deepEqual(await page.run(barOf), { save: 'Saved', dirty: false, disabled: true, shown: true, form: 'The ontology form: everything else', engines: 3 });
     // A change made on the model's page...
     await page.close();
     page = await openPage(`http://127.0.0.1:${port}/sdlaf.html`);
     await page.until(`document.querySelectorAll('#cards .person').length === 7`, 'the model\'s page');
-    assert.equal((await page.run(barOf)).form, 'The town as a model', 'the bar acts on the model there');
+    assert.equal((await page.run(barOf)).form, 'The town as a model: everything else', 'More acts on the model there');
     await page.run(`document.querySelector('#rules input[data-rule="InverseIsOn"]').click()`);
     await page.until(`document.getElementById('unsaved').classList.contains('dirty')`, 'the bar counts the change');
     const counted = (await page.run(barOf)).save;
@@ -127,16 +126,58 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
     await page.close();
     page = await openPage(`http://127.0.0.1:${port}/concepts.html`);
     await page.until(`document.getElementById('save').textContent === ${JSON.stringify(counted)}`, 'the same count on the concept form');
-    assert.equal(await page.run(`document.querySelector('#steps .part[aria-current="page"]').textContent`), 'The concept form');
+    assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), '3 · The concept form');
     await page.run(`document.getElementById('save').click()`);
     await page.until(`!document.getElementById('unsaved').classList.contains('dirty') && /Saved/.test(document.getElementById('message').textContent)`, 'saved');
     assert.equal(read().Rules.data.find((r) => r.RuleId === 'inverse').IsEnabled, true, 'the file has the rule on');
-    // Her explainer: the steps alone.
+    // Her explainer, tab 1, wears the same header: a fact switched there is saved from there.
     await page.close();
-    page = await openPage(`http://127.0.0.1:${port}/?step=1`);
-    await page.until(`document.body.dataset.engine`, 'her explainer');
-    assert.equal(await page.run(`!!document.getElementById('bar').offsetParent`), false, 'no bar on her explainer');
-    assert.equal(await page.run(`!!document.getElementById('steps').offsetParent`), true, 'the steps are there');
+    page = await openPage(`http://127.0.0.1:${port}/`);
+    await page.until(`document.body.dataset.engine && document.querySelectorAll('#facts input[data-fact]').length`, 'her explainer');
+    assert.equal((await page.run(barOf)).shown, true, 'the engine row is on her explainer');
+    await page.run(`document.querySelector('#facts input[data-fact]').click()`);
+    await page.until(`document.getElementById('save').textContent === 'Save 1 change'`, 'tab 1 counts its change');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
+// Owner, 2026-11-29: "We are looking at 4 different sides of the same coin ... We want to make it clear
+// that we can change anything, and then switch to another tab, and see those changes. To some extent
+// the original tab could even be a popover ... where we can popup the current visualization from any
+// of the pages." A change marks the tabs that have not shown it yet, and her graph can stay open
+// beside any other tab, drawn again whenever the rows change.
+test('Four sides of one town: a change marks the other tabs, and her graph beside a tab redraws', async () => {
+  const port = 43279;
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
+  const dots = `[...document.querySelectorAll('#steps .step')].filter((t) => t.querySelector('.changed')).map((t) => t.className.match(/t(\\d)/)[1]).join(',')`;
+  const frame = `document.getElementById('peek-frame').contentDocument`;
+  const edges = `${frame}.querySelectorAll('#graph [data-edge]').length`;
+  let page = await openPage(`http://127.0.0.1:${port}/admin.html`);
+  try {
+    await page.until(idle, 'the ontology form, loaded');
+    assert.equal(await page.run(dots), '', 'nothing has changed yet');
+    await page.run(`document.getElementById('peek').click()`);
+    await page.until(`document.getElementById('peek-redrawn')?.textContent && ${edges} > 0`, 'her graph, drawn beside the ontology form');
+    const before = await page.run(edges);
+    const drawn = await page.run(`document.getElementById('peek-redrawn').textContent`);
+
+    // Somebody switches her Inverse rule on (another tab, an editor: the rows change under this page).
+    await app.api('POST', '/api/rules/inverse/switch', { on: true });
+    await page.until(`${edges} > ${before}`, 'her graph shows what the rule concludes');
+    assert.notEqual(await page.run(`document.getElementById('peek-redrawn').textContent`), '', 'and says when it was drawn');
+    assert.ok(drawn, 'drawn before');
+    await page.until(`${JSON.stringify('1,3,4')} === ${dots}`, 'every other tab is marked: it has not shown this change');
+
+    // Over to the concept form: the graph is still open there, and the ontology form is no longer marked.
+    await page.run(`(window.before = true, document.querySelector('#steps a.t3').click())`);
+    await page.until(`!window.before && document.getElementById('peek-frame') && ${edges} > ${before}`, 'her graph, still open, on the concept form');
+    await page.until(`${JSON.stringify('1,4')} === ${dots}`, 'the two tabs seen since the change are not marked');
+    // Escape closes it, and it stays closed.
+    await page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`);
+    assert.equal(await page.run(`!!document.getElementById('peek-panel')`), false, 'closed');
+    assert.equal(await page.run(`document.getElementById('peek').getAttribute('aria-pressed')`), 'false');
   } finally {
     app.stop();
     await page.close();

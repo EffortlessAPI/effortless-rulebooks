@@ -12,15 +12,14 @@
 <link rel="stylesheet" href="/rulebook-explainer-dag/dag.css">
 </head>
 <body>
-<!-- One header on every page (RulebookAdmin.header): the three views, and in the second view the rulebook bar. -->
+<!-- One header on every page (RulebookAdmin.header): the four tabs, Save and More, the engine. -->
 <div id="app-header"></div>
 <div class="wrap">
-  <!-- Three views of one town. The first is her explainer alone; everything Effortless added to it (the second view) wears one colour (--fx) that the original explainer never uses. -->
+  <!-- The first of four tabs: her page, laid out and worded as she built it. What Effortless added inside it (the counts, a hover on a derived value) wears one colour (--fx) that her page never uses. -->
   <header>
     <p class="author-line"><span data-text="byline-prefix"></span> <a id="byline-author" target="_blank" rel="noopener noreferrer" data-kind="newtab" data-text="byline-author"></a> <span data-text="byline-suffix"></span></p>
     <h1 data-text="title"></h1>
     <p data-text="intro"></p>
-    <p class="rulebook-line tools-only effortless-note" data-text="intro-rulebook"></p>
     <nav class="publication-links">
       <a class="primary" id="link-article" target="_blank" rel="noopener noreferrer" data-kind="newtab" data-text="link-article"></a>
       <a class="effortless-link" id="link-original" target="_blank" rel="noopener noreferrer" data-kind="newtab" data-text="link-original"></a>
@@ -65,6 +64,7 @@
 
       <section class="card">
         <h2 data-text="conclusions-heading"></h2>
+        <p class="hood-line effortless-note" id="hood-line"></p>
         <div id="inferred"></div>
       </section>
 
@@ -83,13 +83,6 @@
       </section>
     </div>
   </div>
-
-  <section class="card tools tools-only effortless">
-    <span class="effortless-tag" data-text="effortless-tag"></span>
-    <h2 data-text="tools-heading"></h2>
-    <p class="hint" data-text="tools-text"></p>
-    <div class="hood-grid" id="hood-counts"></div>
-  </section>
 
   <footer>
     <p class="source-credit" data-text="footer-credit"></p>

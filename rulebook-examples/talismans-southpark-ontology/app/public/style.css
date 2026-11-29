@@ -115,19 +115,13 @@ form.add label { display: flex; flex-direction: column; gap: 3px; font-size: 0.8
 input[type="text"], select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--snow); color: var(--ink); width: 100%; min-width: 0; }
 .form-message { margin: 8px 0 0; color: var(--ink); }
 
-.hood-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 12px; }
-.hood-grid .stat { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-width: 120px; }
-.hood-grid .stat b { display: block; font-family: var(--display); font-size: 1.4rem; }
-.hood-grid .stat span { color: var(--quiet); font-size: 0.85rem; }
-.hood-links { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.hood-line { margin: 0 0 10px; font-size: 0.9rem; }
 footer { color: var(--quiet); font-size: 0.82rem; }
 footer .source-credit { margin: 8px 0 12px; }
 .image-credits summary { cursor: pointer; color: var(--pine); font-weight: 600; }
 .image-credits ul { columns: 2 190px; padding-left: 20px; margin: 8px 0; }
 
-/* ---- the rulebook-tools layer: everything here is absent from the original explainer ---- */
-[data-mode="original"] .tools-only, [data-mode="original"] .dag-cell-badge-wrap, [data-mode="original"] .er-corner, [data-mode="original"] [class*="dag-corner"] { display: none !important; }
-[data-mode="original"] .dag-cell:hover { background: none; cursor: inherit; }
+/* ---- what the rulebook brings to the pages ---- */
 .engine-label { font-family: var(--display); font-weight: 600; }
 .engine-timing { color: var(--quiet); font-size: 0.85rem; min-width: 5ch; }
 .unsaved { font-size: 0.85rem; }
@@ -242,7 +236,6 @@ header .rulebook-line.effortless-note { max-width: 66ch; }
   background: color-mix(in srgb, var(--ink) 7%, var(--panel)); }
 .switch > button { padding: 5px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font-weight: 600; }
 .switch > button[aria-pressed="true"] { background: var(--fx); color: var(--on-accent); }
-.switch > button[data-mode-choice="original"][aria-pressed="true"] { background: var(--ink); color: var(--panel); }   /* the original is not Effortless's */
 
 /* ---- 2b. a button: it does something to the rows */
 button.danger { border-color: var(--alarm); color: var(--alarm); }
@@ -256,8 +249,6 @@ a.link.off { color: var(--quiet); text-decoration: none; cursor: default; }
 [data-kind="page"]::after { content: "\00a0\2192"; }
 [data-kind="newtab"]::after { content: "\00a0\2197"; }
 [data-kind="back"]::before { content: "\2190\00a0"; }
-/* The original view keeps the original's links as they are: no marks there. */
-[data-mode="original"] [data-kind]::after, [data-mode="original"] [data-kind]::before { content: none; }
 .kinds-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0; font-size: 0.8rem; color: var(--quiet); }
 [data-kind-key]::before { font-weight: 700; color: var(--fx); }
 [data-kind-key="page"]::before { content: "\2192\00a0\00a0"; }
@@ -306,66 +297,86 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .j-punct { color: var(--j-punct); }
 
 /* ---- The header every page wears (RulebookAdmin.header in admin-shared.js) ----
-   Row 1: the three views; on the second view its three parts are tabs inside its step.
-   Row 2: the rulebook bar, the same on every page but her explainer: the engine, Save with what is
-   unsaved, then the tools of the form the page acts on, in that form's colour. Under it, the tray.
-   It stays at the top while the page scrolls (not on her explainer, which has nothing sticky). */
+   Row 1: the four tabs (four sides of one town, each in its form's colour), then the picture of her
+   page, the version, Save with what is unsaved, and More. Row 2: the engine and Compare, slim.
+   Under them, the tray. It stays at the top while the page scrolls. */
 .app-header { --fx: var(--fx-base); --fx-soft: var(--fx-base-soft); position: sticky; top: 0; z-index: 30;
   background: var(--snow); border-bottom: 1px solid var(--line); box-shadow: 0 6px 16px -14px rgb(0 0 0 / 0.5); }
-.app-header[data-step="1"] { position: static; background: none; box-shadow: none; }
-.app-header[data-step="1"] .bar, .app-header[data-step="1"] .tray { display: none; }
-.hdr-in { max-width: 1500px; margin: 0 auto; padding: 10px 16px; display: flex; flex-direction: column; gap: 8px; }
+.app-header[data-form="ontology"] { --form: var(--onto); --form-soft: var(--onto-soft); }
+.app-header[data-form="concept"] { --form: var(--concept); --form-soft: var(--concept-soft); }
+.app-header[data-form="sdlaf"] { --form: var(--sdlaf); --form-soft: var(--sdlaf-soft); }
+.hdr-in { max-width: 1500px; margin: 0 auto; padding: 8px 16px; display: flex; flex-direction: column; gap: 6px; }
 body.town .hdr-in { padding-left: 0; padding-right: 0; }
 .app-header button { padding: 5px 12px; font-size: 0.88rem; border-radius: 9px; }
 .app-header .buttonish { padding: 5px 12px; font-size: 0.88rem; border-radius: 9px; border-color: var(--fx); }
 .app-header button:not(.primary):not(.danger) { border-color: var(--fx); }
 .app-header button.primary { background: var(--fx); border-color: var(--fx); color: var(--on-accent); }
+.app-header .short { display: none; }
 
-.steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-.steps .steps-label { color: var(--quiet); font-size: 0.85rem; margin-right: 2px; }
-.steps .step { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 4px 6px 4px 14px; min-height: 38px; border: 1px solid var(--line);
-  border-radius: 999px; text-decoration: none; color: var(--ink); background: var(--panel); }
-.steps a.step { padding-right: 14px; }
-.steps a.step:hover { border-color: var(--ink); }
-.steps .step.here { border-color: var(--fx); background: var(--fx-soft); }
-.steps .step:not(:has(.parts)) { padding-right: 14px; }
+.hdr-row { display: flex; align-items: center; gap: 8px 16px; }
+.hdr-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
+
+/* The tabs: the one you are on is filled with its form's colour; a dot says its rows changed since you looked. */
+.steps { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.steps .steps-label { color: var(--quiet); font-size: 0.85rem; margin-right: 2px; white-space: nowrap; }
+.steps .step { --tab: var(--ink); position: relative; display: inline-flex; align-items: center; padding: 6px 14px; min-height: 36px; border: 1px solid var(--line);
+  border-radius: 999px; text-decoration: none; color: var(--ink); background: var(--panel); white-space: nowrap; }
+.steps .step.t2 { --tab: var(--onto); }
+.steps .step.t3 { --tab: var(--concept); }
+.steps .step.t4 { --tab: var(--sdlaf); }
+.steps a.step:hover { border-color: var(--tab); color: var(--tab); }
+.steps .step.here { border-color: var(--tab); background: var(--tab); color: var(--on-accent); }
+.steps .step.t1.here { color: var(--panel); }
+.steps a.step.related { box-shadow: inset 0 -3px 0 var(--tab); }
 .steps b { font-family: var(--display); font-weight: 600; font-size: 0.95rem; }
-.steps .parts { display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
-.steps .part { --part: var(--fx-base); padding: 3px 11px; border-radius: 999px; text-decoration: none; color: var(--ink); font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
-.steps .part.ontology { --part: var(--onto); }
-.steps .part.concept { --part: var(--concept); }
-.steps .part:hover { color: var(--part); }
-.steps .part[aria-current="page"] { background: var(--part); color: var(--on-accent); }
+.steps .changed { position: absolute; top: 3px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--fx-base); box-shadow: 0 0 0 2px var(--panel); }
 
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 6px 10px 6px 12px; border-radius: 14px; background: var(--panel);
-  border: 1px solid color-mix(in srgb, var(--fx) 35%, var(--line)); border-left: 5px solid var(--fx); }
-.bar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-.bar .engine-label { font-size: 0.9rem; }
-.bar .switch > button { padding: 4px 12px; font-size: 0.86rem; border: 0; }
-.bar-changes { margin-left: auto; }
-.bar-form { padding-left: 14px; border-left: 1px solid var(--line); }
-.bar[data-form="ontology"] .bar-form { --fx: var(--onto); --fx-soft: var(--onto-soft); }
-.bar[data-form="concept"] .bar-form { --fx: var(--concept); --fx-soft: var(--concept-soft); }
-.bar[data-form="sdlaf"] .bar-form { --fx: var(--sdlaf); --fx-soft: var(--sdlaf-soft); }
-.form-name { font-family: var(--display); font-weight: 600; font-size: 0.9rem; color: var(--fx); }
-.bar a.link { padding: 4px 2px; font-size: 0.9rem; color: var(--fx); }
+/* Row 2: which engine computes. Its edge wears the colour of the tab's form. */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 3px 8px 3px 10px; border-left: 4px solid var(--form, var(--fx)); }
+.bar .engine-label { font-size: 0.86rem; }
+.bar .switch { padding: 2px; }
+.bar .switch > button { padding: 3px 12px; font-size: 0.84rem; border: 0; }
+.bar #compare { padding: 3px 12px; }
+
+/* The picture of her page, beside any other tab. */
+.peek-button { display: inline-flex; align-items: center; gap: 6px; }
+.peek-icon { width: 14px; height: 11px; border: 2px solid currentColor; border-radius: 3px; position: relative; }
+.peek-icon::after { content: ""; position: absolute; right: 1px; top: 1px; width: 4px; height: 5px; background: currentColor; border-radius: 1px; }
+.app-header .peek-button[aria-pressed="true"] { background: var(--fx); color: var(--on-accent); }
+.peek-panel { position: fixed; z-index: 25; right: 16px; top: calc(var(--header-h, 100px) + 12px); width: 440px; height: min(640px, calc(100vh - var(--header-h, 100px) - 24px));
+  display: flex; flex-direction: column; background: var(--panel); border: 2px solid var(--fx-base); border-radius: 14px; box-shadow: 0 18px 40px rgb(0 0 0 / 0.22); overflow: hidden; }
+.peek-head { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 8px 10px 8px 14px; background: var(--fx-base-soft); font-size: 0.85rem; }
+.peek-head b { font-family: var(--display); color: var(--fx-base); }
+.peek-head a { color: var(--fx-base); font-weight: 600; margin-left: auto; }
+.peek-head .x { padding: 2px 9px; }
+.peek-redrawn { color: var(--quiet); }
+.peek-panel iframe { flex: 1; width: 100%; border: 0; background: var(--snow); }
+.peek-panel.pulse { animation: peek-pulse 0.7s ease-out; }
+@keyframes peek-pulse { from { box-shadow: 0 0 0 6px color-mix(in srgb, var(--fx-base) 45%, transparent), 0 18px 40px rgb(0 0 0 / 0.22); } }
+@media (prefers-reduced-motion: reduce) { .peek-panel.pulse { animation: none; } }
+/* Her page in the picture: the graph card alone. */
+body.embed .wrap { padding: 8px; }
+body.embed .wrap > header, body.embed .side, body.embed footer, body.embed #app-header { display: none; }
+body.embed .grid { display: block; }
+body.embed .stage { position: static; margin: 0; }
 
 /* Save, and beside it the list of what is unsaved (with a name for the version, Discard and the versions). */
 .savegroup { display: inline-flex; align-items: stretch; }
-.savegroup > #save { border-radius: 9px 0 0 9px; }
+.savegroup > #save { border-radius: 9px 0 0 9px; white-space: nowrap; }
 .savegroup > details { display: flex; }
 .savegroup > details > summary { display: flex; align-items: center; padding: 0 10px; font-size: 1rem; color: var(--fx); background: var(--panel);
   border: 1px solid var(--fx); border-left: 0; border-radius: 0 9px 9px 0; }
 .savegroup.dirty > details > summary { background: var(--fx); color: var(--on-accent); border-left: 1px solid color-mix(in srgb, var(--on-accent) 40%, var(--fx)); }
 .savegroup.conflicted > details > summary { background: var(--alarm); border-color: var(--alarm); color: var(--on-accent); }
+.app-header .version { white-space: nowrap; }
 
-/* A menu of the bar: it opens under its button, over the page. */
+/* A menu of the header: it opens under its button, over the page. */
 details.pop { position: relative; }
 details.pop > summary { list-style: none; cursor: pointer; font-weight: 600; font-size: 0.88rem; }
 details.pop > summary::-webkit-details-marker { display: none; }
-.bar-form details.pop > summary { padding: 5px 12px; border: 1px solid var(--fx); border-radius: 9px; }
-.bar-form details.pop > summary::after { content: "\00a0\25be"; }
-.bar-form details.pop[open] > summary { background: var(--fx-soft); }
+#more-menu > summary { padding: 5px 12px; border: 1px solid var(--fx); border-radius: 9px; white-space: nowrap; }
+#more-menu > summary::after { content: "\00a0\25be"; }
+#more-menu[open] > summary { background: var(--fx-soft); }
 #more-menu.news > summary { box-shadow: 0 0 0 3px var(--flare); }
 .pop-body { position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 70vh; overflow: auto;
   padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; background: var(--panel); border: 1px solid var(--line);
@@ -376,6 +387,11 @@ details.pop > summary::-webkit-details-marker { display: none; }
 .pop-body .hint { margin: 0; }
 .pop-body .tool-list { grid-template-columns: 1fr; gap: 8px; }
 .pop-body .kinds-key { margin: 0; }
+/* More: the form's own things first (Excel both ways, its rulebook editor), in the form's colour. */
+#more-menu .pop-body { border-top-color: var(--form, var(--fx)); }
+.more-quick { --fx: var(--form, var(--fx-base)); --fx-soft: var(--form-soft, var(--fx-base-soft)); display: flex; flex-direction: column; gap: 8px; padding: 10px 12px;
+  border-radius: 10px; background: var(--fx-soft); border-left: 4px solid var(--fx); }
+.more-quick a.link { color: var(--fx); padding: 4px 2px; }
 .pop-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 .pop-actions:empty { display: none; }
 .pop-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--quiet); }
@@ -383,8 +399,9 @@ details.pop > summary::-webkit-details-marker { display: none; }
 #change-list { margin: 0; padding-left: 18px; font-size: 0.85rem; max-height: 30vh; overflow: auto; }
 #change-list:empty, #model-rows:empty { display: none; }
 
-/* The tray: what there is to say, under the bar. Each part shows only when it has something. */
+/* The tray: what there is to say, under the header's rows. Each part shows only when it has something. */
 .tray { display: flex; flex-direction: column; gap: 6px; }
+.tray:not(:has(> :not(:empty):not([hidden]))) { display: none; }
 .tray > * { margin: 0; }
 .tray .form-message { padding: 6px 12px; border-radius: 10px; background: var(--fx-soft); font-size: 0.9rem; }
 .tray .form-message.bad { background: var(--alarm-soft); }
@@ -394,26 +411,33 @@ details.pop > summary::-webkit-details-marker { display: none; }
 .conformance .close { float: right; margin: -4px -6px 0 8px; }
 #buildlog { max-height: 25vh; overflow: auto; font-size: 0.78rem; padding: 8px 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
 
-@media (max-width: 900px) {
-  .bar-changes { margin-left: 0; }
-  .bar-form { padding-left: 0; border-left: 0; }
+/* As the page narrows, words give way first; the tabs, Save, More and the engines stay. */
+@media (max-width: 1279px) {
+  .steps .steps-label, .peek-button .long { display: none; }
+  .app-header .version .long { display: none; }
+  .app-header .version .short { display: inline; }
+}
+@media (max-width: 1080px) {
+  .steps .long { display: none; }
+  .steps .short { display: inline; }
+  .bar .engine-label { display: none; }
 }
 @media (max-width: 760px) {
-  .hdr-in { padding: 8px 12px; gap: 6px; }
-  .steps { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .steps .steps-label { display: none; }
-  .steps .step { flex: none; flex-wrap: nowrap; }
-  .steps b { font-size: 0.85rem; white-space: nowrap; }
-  .bar { padding: 6px 8px; gap: 6px; }
-  .bar .engine-label, .bar .engine-timing, .bar .form-name, .bar .version { display: none; }
-  /* Two lines on a phone: the engine, then Save and the form's tools; each scrolls sideways if it must. */
-  .bar-engine { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .hdr-in { padding: 6px 12px; gap: 6px; }
+  /* Two lines on a phone: the tabs, then Save, More and the rest; the engines below scroll sideways. */
+  .hdr-row { flex-wrap: wrap; }
+  .steps { flex: 1 1 100%; }
+  .steps { gap: 3px; }
+  .steps .step { flex: 1 1 auto; justify-content: center; padding: 6px 7px; min-width: 0; }
+  .steps b { font-size: 0.76rem; overflow: hidden; text-overflow: ellipsis; }
+  .steps .changed { top: 1px; right: 2px; }
+  .hdr-actions { margin-left: 0; flex: 1 1 100%; justify-content: flex-end; }
+  .bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .bar .switch { flex-wrap: nowrap; flex: none; }
-  .bar .switch > button, .bar-engine > button { white-space: nowrap; flex: none; }
-  .bar-changes, .bar-form { flex-wrap: nowrap; }
-  .bar-form { gap: 6px; }
-  .bar a.link { white-space: nowrap; }
+  .bar .switch > button, .bar > button { white-space: nowrap; flex: none; }
+  .bar .engine-timing { display: none; }
   .pop-body, .pop-body.wide, .pop-body.from-left { position: fixed; left: 12px; right: 12px; top: var(--header-h, 120px); width: auto; max-height: calc(100vh - var(--header-h, 120px) - 12px); }
+  .peek-panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 70vh; border-radius: 16px 16px 0 0; border-bottom: 0; }
 }
 
 /* The rulebook's versions (/versions.html). */

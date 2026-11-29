@@ -23,11 +23,11 @@
   const moved = {};                              // individual -> [x, y], where a reader dragged it
   const drawn = new Set();                       // people and lines already shown once: a new one fades in
 
-  // The header every page wears: the views, and the rulebook bar acting on the model (its own engines,
+  // The header every page wears: the four tabs, Save, the engine, and More for the model (its own engines,
   // its workbook, its rulebook editor). ?backend= names an engine for one visit. An engine that cannot
   // compute the town says why, and the page stays with the one that can (load throws; the bar goes back).
   const H = window.RulebookAdmin.header({
-    el: $('app-header'), step: 3, form: 'sdlaf', engine: new URLSearchParams(location.search).get('backend'),
+    el: $('app-header'), step: 4, form: 'sdlaf', engine: new URLSearchParams(location.search).get('backend'),
     onEngine: () => load(), reload: () => load(),
     quiet: () => !!drag || $('detail').open,
   });
