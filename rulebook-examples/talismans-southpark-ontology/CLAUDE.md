@@ -17,11 +17,17 @@ engines. The README is the user-facing account; this file is how to work on it.
 
 ## Her page is the reference
 
+**The tests run on demand, not after every change** (owner, 2026-11-29: "We don't need to run the app
+tests on every change. The tests can be on demand, or when needed."). Run the one test that covers what
+you changed, when you are about to commit it or when the owner asks; never the whole suite after each
+edit, and never while the owner is using the app on this machine (they start servers, a headless Chrome
+and builds, and `compare-with-her-app.mjs` writes the app's own database).
+
 - `node testing/her-app/compare-app-with-her-app.mjs --engine=all` runs her whole page
   script against a stub document and this project's real server side by side, gives both
   the same random clicks (including names and values the rulebook has never seen), and
-  fails on the first screen that differs, once per engine. Run it after any change to the
-  rulebook or `app/`.
+  fails on the first screen that differs, once per engine. Run it when a change could make
+  her page and this one differ.
 - `node testing/her-app/compare-with-her-app.mjs` runs her reasoner and the Postgres views
   through 224 fact-and-rule states.
 - `node --test testing/app/app.test.mjs` covers what her page cannot do (admin edits, Save,
@@ -198,8 +204,8 @@ store and no rule engine. Its README maps each fact and rule to its field.
   the live rows again on its next read.)
 - **`node --test testing/app/two-rulebooks.test.mjs` is what "the two say the same" means**:
   hundreds of states from both sides, the same facts in effect, conclusions, contradictions
-  and counts after every step. Run it after any change to either rulebook's formulas, to
-  `FactPatterns` or to `sdlaf.mjs`. Two things it taught: a conclusion is a fact that holds
+  and counts after every step. Run it when a change to either rulebook's formulas, to
+  `FactPatterns` or to `sdlaf.mjs` is about to be committed. Two things it taught: a conclusion is a fact that holds
   and that nobody stated (so the model tells `Holds` from `IsConcluded`), and of a property
   with one current value the statement made last is the only one that can be in effect, even
   switched off (so the record tables keep switched-off rows).
