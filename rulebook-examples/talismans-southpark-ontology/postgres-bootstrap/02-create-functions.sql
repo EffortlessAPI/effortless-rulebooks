@@ -1053,6 +1053,16 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COALESCE(MAX((activation_seq)::numeric), 0) FROM statements erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.subject, ''), '|', NULLIF(erb_r1.property, '')))::text))::text = (SELECT calc_statements_subject_property_key(p_statement_id))))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_statements_is_in_effect_when_stated
+-- Field: Statements.IsInEffectWhenStated
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_statements_is_in_effect_when_stated(p_statement_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT ((COALESCE(COALESCE(((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id))::NUMERIC, 0) > 0, FALSE) AND COALESCE((COALESCE(NOT (COALESCE(calc_statements_property_has_one_current_value(p_statement_id), FALSE)), FALSE) OR COALESCE(COALESCE((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id), 0) = COALESCE(calc_statements_latest_sibling_activation_seq(p_statement_id), 0), FALSE)), FALSE)));
+$$ LANGUAGE sql STABLE;
+
 -- calc_statements_is_in_effect
 -- Field: Statements.IsInEffect
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -2057,6 +2067,555 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM rulebook_tools WHERE rulebook_tool_id = p_rulebook_tool_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- get_erb_tables_table_name
+-- Helper function: Get TableName from ERBTables by ERBTableId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_tables_table_name(p_erb_table_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT table_name FROM erb_tables WHERE erb_table_id = p_erb_table_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_tables_description
+-- Helper function: Get Description from ERBTables by ERBTableId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_tables_description(p_erb_table_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM erb_tables WHERE erb_table_id = p_erb_table_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_tables_is_meta_table
+-- Helper function: Get IsMetaTable from ERBTables by ERBTableId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_tables_is_meta_table(p_erb_table_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_meta_table FROM erb_tables WHERE erb_table_id = p_erb_table_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_tables_is_tenant_scoped
+-- Helper function: Get IsTenantScoped from ERBTables by ERBTableId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_tables_is_tenant_scoped(p_erb_table_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_tenant_scoped FROM erb_tables WHERE erb_table_id = p_erb_table_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_tables_tenant_parent_field
+-- Helper function: Get TenantParentField from ERBTables by ERBTableId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_tables_tenant_parent_field(p_erb_table_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT tenant_parent_field FROM erb_tables WHERE erb_table_id = p_erb_table_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_tables_sort_order
+-- Helper function: Get SortOrder from ERBTables by ERBTableId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_tables_sort_order(p_erb_table_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM erb_tables WHERE erb_table_id = p_erb_table_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_roles_title
+-- Helper function: Get Title from ERBRoles by ERBRoleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_roles_title(p_erb_role_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT title FROM erb_roles WHERE erb_role_id = p_erb_role_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_roles_description
+-- Helper function: Get Description from ERBRoles by ERBRoleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_roles_description(p_erb_role_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM erb_roles WHERE erb_role_id = p_erb_role_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_roles_default_crud
+-- Helper function: Get DefaultCRUD from ERBRoles by ERBRoleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_roles_default_crud(p_erb_role_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT default_crud FROM erb_roles WHERE erb_role_id = p_erb_role_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_roles_default_row_filter
+-- Helper function: Get DefaultRowFilter from ERBRoles by ERBRoleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_roles_default_row_filter(p_erb_role_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT default_row_filter FROM erb_roles WHERE erb_role_id = p_erb_role_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_roles_is_admin_equivalent
+-- Helper function: Get IsAdminEquivalent from ERBRoles by ERBRoleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_roles_is_admin_equivalent(p_erb_role_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_admin_equivalent FROM erb_roles WHERE erb_role_id = p_erb_role_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_roles_is_tenant_exempt
+-- Helper function: Get IsTenantExempt from ERBRoles by ERBRoleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_roles_is_tenant_exempt(p_erb_role_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_tenant_exempt FROM erb_roles WHERE erb_role_id = p_erb_role_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_roles_sort_order
+-- Helper function: Get SortOrder from ERBRoles by ERBRoleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_roles_sort_order(p_erb_role_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM erb_roles WHERE erb_role_id = p_erb_role_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_fields_field_name
+-- Helper function: Get FieldName from ERBFields by ERBFieldId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_fields_field_name(p_erb_field_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT field_name FROM erb_fields WHERE erb_field_id = p_erb_field_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_fields_field_type
+-- Helper function: Get FieldType from ERBFields by ERBFieldId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_fields_field_type(p_erb_field_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT field_type FROM erb_fields WHERE erb_field_id = p_erb_field_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_fields_datatype
+-- Helper function: Get Datatype from ERBFields by ERBFieldId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_fields_datatype(p_erb_field_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT datatype FROM erb_fields WHERE erb_field_id = p_erb_field_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_fields_is_primary_key
+-- Helper function: Get IsPrimaryKey from ERBFields by ERBFieldId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_fields_is_primary_key(p_erb_field_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_primary_key FROM erb_fields WHERE erb_field_id = p_erb_field_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_fields_description
+-- Helper function: Get Description from ERBFields by ERBFieldId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_fields_description(p_erb_field_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM erb_fields WHERE erb_field_id = p_erb_field_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_build_phases_phase_number
+-- Helper function: Get PhaseNumber from ERBBuildPhases by ERBBuildPhaseId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_build_phases_phase_number(p_erb_build_phase_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT phase_number FROM erb_build_phases WHERE erb_build_phase_id = p_erb_build_phase_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_build_phases_title
+-- Helper function: Get Title from ERBBuildPhases by ERBBuildPhaseId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_build_phases_title(p_erb_build_phase_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT title FROM erb_build_phases WHERE erb_build_phase_id = p_erb_build_phase_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_build_phases_description
+-- Helper function: Get Description from ERBBuildPhases by ERBBuildPhaseId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_build_phases_description(p_erb_build_phase_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM erb_build_phases WHERE erb_build_phase_id = p_erb_build_phase_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_build_phases_price_adjustment
+-- Helper function: Get PriceAdjustment from ERBBuildPhases by ERBBuildPhaseId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_build_phases_price_adjustment(p_erb_build_phase_id TEXT)
+RETURNS NUMERIC AS $$
+  SELECT (SELECT price_adjustment FROM erb_build_phases WHERE erb_build_phase_id = p_erb_build_phase_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_build_phases_single_package
+-- Helper function: Get SinglePackage from ERBBuildPhases by ERBBuildPhaseId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_build_phases_single_package(p_erb_build_phase_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT single_package FROM erb_build_phases WHERE erb_build_phase_id = p_erb_build_phase_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_build_phases_image_url
+-- Helper function: Get ImageUrl from ERBBuildPhases by ERBBuildPhaseId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_build_phases_image_url(p_erb_build_phase_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT image_url FROM erb_build_phases WHERE erb_build_phase_id = p_erb_build_phase_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_build_phases_quoted_price
+-- Helper function: Get QuotedPrice from ERBBuildPhases by ERBBuildPhaseId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_build_phases_quoted_price(p_erb_build_phase_id TEXT)
+RETURNS NUMERIC AS $$
+  SELECT (SELECT quoted_price FROM erb_build_phases WHERE erb_build_phase_id = p_erb_build_phase_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_build_phases_duration_months
+-- Helper function: Get DurationMonths from ERBBuildPhases by ERBBuildPhaseId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_build_phases_duration_months(p_erb_build_phase_id TEXT)
+RETURNS NUMERIC AS $$
+  SELECT (SELECT duration_months FROM erb_build_phases WHERE erb_build_phase_id = p_erb_build_phase_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_build_phases_phase_kind
+-- Helper function: Get PhaseKind from ERBBuildPhases by ERBBuildPhaseId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_build_phases_phase_kind(p_erb_build_phase_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT phase_kind FROM erb_build_phases WHERE erb_build_phase_id = p_erb_build_phase_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_packages_title
+-- Helper function: Get Title from ERBPackages by ERBPackageId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_packages_title(p_erb_package_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT title FROM erb_packages WHERE erb_package_id = p_erb_package_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_packages_description
+-- Helper function: Get Description from ERBPackages by ERBPackageId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_packages_description(p_erb_package_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM erb_packages WHERE erb_package_id = p_erb_package_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_packages_sort_order
+-- Helper function: Get SortOrder from ERBPackages by ERBPackageId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_packages_sort_order(p_erb_package_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM erb_packages WHERE erb_package_id = p_erb_package_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_epics_title
+-- Helper function: Get Title from ERBEpics by ERBEpicId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_epics_title(p_erb_epic_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT title FROM erb_epics WHERE erb_epic_id = p_erb_epic_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_epics_description
+-- Helper function: Get Description from ERBEpics by ERBEpicId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_epics_description(p_erb_epic_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM erb_epics WHERE erb_epic_id = p_erb_epic_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_epics_price_adjustment
+-- Helper function: Get PriceAdjustment from ERBEpics by ERBEpicId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_epics_price_adjustment(p_erb_epic_id TEXT)
+RETURNS NUMERIC AS $$
+  SELECT (SELECT price_adjustment FROM erb_epics WHERE erb_epic_id = p_erb_epic_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_epics_single_package
+-- Helper function: Get SinglePackage from ERBEpics by ERBEpicId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_epics_single_package(p_erb_epic_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT single_package FROM erb_epics WHERE erb_epic_id = p_erb_epic_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_epics_image_url
+-- Helper function: Get ImageUrl from ERBEpics by ERBEpicId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_epics_image_url(p_erb_epic_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT image_url FROM erb_epics WHERE erb_epic_id = p_erb_epic_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_epics_sort_order
+-- Helper function: Get SortOrder from ERBEpics by ERBEpicId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_epics_sort_order(p_erb_epic_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM erb_epics WHERE erb_epic_id = p_erb_epic_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_features_title
+-- Helper function: Get Title from ERBFeatures by ERBFeatureId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_features_title(p_erb_feature_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT title FROM erb_features WHERE erb_feature_id = p_erb_feature_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_features_sort_order
+-- Helper function: Get SortOrder from ERBFeatures by ERBFeatureId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_features_sort_order(p_erb_feature_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM erb_features WHERE erb_feature_id = p_erb_feature_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_effort_classes_title
+-- Helper function: Get Title from ERBEffortClasses by ERBEffortClassId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_effort_classes_title(p_erb_effort_class_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT title FROM erb_effort_classes WHERE erb_effort_class_id = p_erb_effort_class_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_effort_classes_complexity_weight
+-- Helper function: Get ComplexityWeight from ERBEffortClasses by ERBEffortClassId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_effort_classes_complexity_weight(p_erb_effort_class_id TEXT)
+RETURNS NUMERIC AS $$
+  SELECT (SELECT complexity_weight FROM erb_effort_classes WHERE erb_effort_class_id = p_erb_effort_class_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_effort_classes_sort_order
+-- Helper function: Get SortOrder from ERBEffortClasses by ERBEffortClassId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_effort_classes_sort_order(p_erb_effort_class_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM erb_effort_classes WHERE erb_effort_class_id = p_erb_effort_class_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_story_text
+-- Helper function: Get StoryText from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_story_text(p_erb_user_story_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT story_text FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_short_title
+-- Helper function: Get ShortTitle from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_short_title(p_erb_user_story_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT short_title FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_description
+-- Helper function: Get Description from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_description(p_erb_user_story_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_image_url
+-- Helper function: Get ImageUrl from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_image_url(p_erb_user_story_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT image_url FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_needs_new_rulebook_modelling
+-- Helper function: Get NeedsNewRulebookModelling from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_needs_new_rulebook_modelling(p_erb_user_story_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT needs_new_rulebook_modelling FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_spike_coverage_percent
+-- Helper function: Get SpikeCoveragePercent from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_spike_coverage_percent(p_erb_user_story_id TEXT)
+RETURNS NUMERIC AS $$
+  SELECT (SELECT spike_coverage_percent FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_rulebook_gap_note
+-- Helper function: Get RulebookGapNote from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_rulebook_gap_note(p_erb_user_story_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT rulebook_gap_note FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_roadblock
+-- Helper function: Get Roadblock from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_roadblock(p_erb_user_story_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT roadblock FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_is_in_scope
+-- Helper function: Get IsInScope from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_is_in_scope(p_erb_user_story_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_in_scope FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_erb_role
+-- Helper function: Get ERBRole from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_erb_role(p_erb_user_story_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT erb_role FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_price
+-- Helper function: Get Price from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_price(p_erb_user_story_id TEXT)
+RETURNS NUMERIC AS $$
+  SELECT (SELECT price FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_priority
+-- Helper function: Get Priority from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_priority(p_erb_user_story_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT priority FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_is_offered
+-- Helper function: Get IsOffered from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_is_offered(p_erb_user_story_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_offered FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_is_included_by_default
+-- Helper function: Get IsIncludedByDefault from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_is_included_by_default(p_erb_user_story_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_included_by_default FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_user_stories_is_required
+-- Helper function: Get IsRequired from ERBUserStories by ERBUserStoryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_user_stories_is_required(p_erb_user_story_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_required FROM erb_user_stories WHERE erb_user_story_id = p_erb_user_story_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_acceptance_criteria_criterion
+-- Helper function: Get Criterion from ERBAcceptanceCriteria by ERBAcceptanceCriterionId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_acceptance_criteria_criterion(p_erb_acceptance_criterion_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT criterion FROM erb_acceptance_criteria WHERE erb_acceptance_criterion_id = p_erb_acceptance_criterion_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_acceptance_criteria_sort_order
+-- Helper function: Get SortOrder from ERBAcceptanceCriteria by ERBAcceptanceCriterionId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_acceptance_criteria_sort_order(p_erb_acceptance_criterion_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM erb_acceptance_criteria WHERE erb_acceptance_criterion_id = p_erb_acceptance_criterion_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_acceptance_criteria_is_accepted
+-- Helper function: Get IsAccepted from ERBAcceptanceCriteria by ERBAcceptanceCriterionId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_acceptance_criteria_is_accepted(p_erb_acceptance_criterion_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_accepted FROM erb_acceptance_criteria WHERE erb_acceptance_criterion_id = p_erb_acceptance_criterion_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_acceptance_criteria_accepted_at
+-- Helper function: Get AcceptedAt from ERBAcceptanceCriteria by ERBAcceptanceCriterionId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_acceptance_criteria_accepted_at(p_erb_acceptance_criterion_id TEXT)
+RETURNS TIMESTAMPTZ AS $$
+  SELECT (SELECT accepted_at FROM erb_acceptance_criteria WHERE erb_acceptance_criterion_id = p_erb_acceptance_criterion_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_erb_acceptance_criteria_accepted_by
+-- Helper function: Get AcceptedBy from ERBAcceptanceCriteria by ERBAcceptanceCriterionId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_erb_acceptance_criteria_accepted_by(p_erb_acceptance_criterion_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT accepted_by FROM erb_acceptance_criteria WHERE erb_acceptance_criterion_id = p_erb_acceptance_criterion_id);
+$$ LANGUAGE sql STABLE;
+
 -- ============================================================================
 -- MANY-SIDE RELATIONSHIP FUNCTIONS
 -- These functions aggregate child records for many-side relationships
@@ -2290,3 +2849,23 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON layout_slots;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON page_texts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON engines;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_tools;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_tables;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_fields;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_roles;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_users;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_role_table_permissions;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_role_field_permissions;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_context_variables;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_packages;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_epics;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_features;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_effort_classes;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_delivery_disciplines;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_build_phases;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_user_stories;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_acceptance_criteria;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_proposal_sections;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_status_snapshots;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_story_dependencies;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_proposal_lines;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_discount_tiers;

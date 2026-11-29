@@ -256,6 +256,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Source | 우선순위에 따라 결정됩니다: ‘built in’ 플래그가 설정된 경우에는 ‘built in source text’; 그 밖의 경우에는 ‘user source text’. | _Order 2. Where a listed fact came from._ |
 | Subject Property Key | 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘property’. | _Order 1. Groups the values one subject has for one property._ |
 | Latest Sibling Activation Seq | 해당 ‘statement’ 레코드에 연결된 모든 ‘statements’ 레코드의 최대 ‘activation seq’. | _Order 2. The most recent activation among this subject's values for this property._ |
+| Is in Effect When Stated | 다음 모두에 해당하는 경우(‘activation seq’ 값이 0보다 큰 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우))에 참입니다. | _Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
 | Is in Effect | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우))에 참입니다. | _Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
 | Listed Unit | 우선순위에 따라 결정됩니다: ‘listed’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | 우선순위에 따라 결정됩니다: ‘in effect’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _Order 4. 1 when the fact is in effect._ |
@@ -291,11 +292,11 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Inverse Firings ƒ | Count of Symmetric Firings ƒ | Holds Before Chain ƒ | Count of Chain Firings ƒ | Holds Before Typing ƒ | Count of Type Firings ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Pre Chain Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | 1 | 1 | 0 | false | 0 | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 1 | 0 | 0 | — | 1.0 | — | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Inverse Firings ƒ | Count of Symmetric Firings ƒ | Holds Before Chain ƒ | Count of Chain Firings ƒ | Holds Before Typing ƒ | Count of Type Firings ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Pre Chain Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 1 | 0 | 0 | — | 1.0 | — | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -532,7 +533,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | **Engine** | The execution engines the page can be computed by. Each is a build output of this rulebook. | — |
 | Label | 정의된 속성입니다. | _The engine's name in the switcher._ |
 | Substrate | 정의된 속성입니다. | _The conformance harness's name for this substrate._ |
-| Is Default | 빈 문자열에 참입니다. | _The engine a new visitor starts on._ |
+| Is Default | 빈 문자열에 참입니다. | _The engine Talisman's explainer (the first view) is computed by, as her page runs in TypeScript in the browser; also the one a new visitor starts on in the tools._ |
 | Description | 정의된 속성입니다. | _What computes the page on this engine._ |
 | Sort Order | 정의된 속성입니다. | _Position in the switcher._ |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. The engine's name._ |
@@ -542,8 +543,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | Label | Substrate | Is Default | Description | Sort Order | Name ƒ |
 |---|---|---|---|---|---|
-| Postgres views | effortless-postgres | true | Every value is a column of a generated view; the database computes it when the page reads it. | 1 | Postgres views |
-| TypeScript | effortless-typescript | false | The generated TypeScript computes every field from the same rows, with no database. | 2 | TypeScript |
+| Postgres views | effortless-postgres | false | Every value is a column of a generated view; the database computes it when the page reads it. | 1 | Postgres views |
+| TypeScript | effortless-typescript | true | The generated TypeScript computes every field from the same rows, with no database. | 2 | TypeScript |
 | OWL and SHACL rules | effortless-owl | false | The generated ontology and SHACL rules, run over the same rows by a SPARQL engine. | 3 | OWL and SHACL rules |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
@@ -574,6 +575,324 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 </details>
 
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
+| Table Name | 정의된 속성입니다. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
+| Description | 정의된 속성입니다. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
+| Is Meta Table | 빈 문자열에 참입니다. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
+| Is Tenant Scoped | 빈 문자열에 참입니다. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
+| Tenant Parent Table | 정의된 속성입니다. | _For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through._ |
+| Tenant Parent Field | 정의된 속성입니다. | _The field on this table that points at TenantParentTable, when tenancy is inherited from a parent._ |
+| Sort Order | 정의된 속성입니다. | _Display order in lists and reports._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Field** | One row per field of every table in this rulebook, mirrored by the Sync step. Field-level permissions point at these rows. | — |
+| ERB Table | 정의된 속성입니다. | _The table this field belongs to._ |
+| Field Name | 정의된 속성입니다. | _The field name as it appears in the rulebook schema._ |
+| Field Type | 정의된 속성입니다. | _How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table._ |
+| Datatype | 정의된 속성입니다. | _The rulebook datatype: string, integer, number, boolean, datetime._ |
+| Is Primary Key | 빈 문자열에 참입니다. | _True for the field that identifies a row of its table._ |
+| Description | 정의된 속성입니다. | _What this field means. Copied from the rulebook on first sync and never overwritten afterwards._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Role** | A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views. | — |
+| Title | 정의된 속성입니다. | _Human-readable name shown in the editor._ |
+| Description | 정의된 속성입니다. | _What this role is for and who typically holds it._ |
+| Default CRUD | 정의된 속성입니다. | _Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override._ |
+| Default Row Filter | 정의된 속성입니다. | _Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter._ |
+| Is Admin Equivalent | 빈 문자열에 참입니다. | _True for a role that bypasses every restriction and sees every table and row._ |
+| Is Tenant Exempt | 빈 문자열에 참입니다. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
+| Sort Order | 정의된 속성입니다. | _Display order._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Title | Description | Default CRUD | Default Row Filter | Is Admin Equivalent | Is Tenant Exempt | Sort Order |
+|---|---|---|---|---|---|---|
+| Administrator | Sees and changes everything. The project owner holds it. | CRUD | — | true | true | 1 |
+| Reader | A visitor who explores the ontology, adds facts and switches rules to see what follows. | CRUD | — | false | false | 2 |
+| Ontology editor | The person who keeps the cast, facts and rules up to date. | CRUD | — | false | false | 3 |
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB User** | The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id. | — |
+| Email Address | 정의된 속성입니다. | _The email address the user signs in with. Unique._ |
+| Display Name | 정의된 속성입니다. | _Name shown in the application._ |
+| ERB Role | 정의된 속성입니다. | _The role this user holds._ |
+| External User ID | 정의된 속성입니다. | _The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email._ |
+| Is Active | 빈 문자열에 참입니다. | _False disables the account without deleting its history._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Email Address | Display Name | External User ID | Is Active |
+|---|---|---|---|
+| ej@effortlessapi.com | Ej effortless | — | true |
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Role Table Permission** | A per-table override of one role default CRUD and row filter. A table with no row here inherits the role defaults. | — |
+| ERB Role | 정의된 속성입니다. | _The role this override belongs to._ |
+| ERB Table | 정의된 속성입니다. | _The table being overridden._ |
+| CRUD | 정의된 속성입니다. | _Permissions for this table as a subset of C, R, U and D. Empty means no access._ |
+| Row Filter | 정의된 속성입니다. | _Row restriction for this table as a predicate; may use {{variable}} placeholders. Empty falls back to the role default filter._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Role Field Permission** | A per-field override for one role, used to hide or protect individual columns such as cost, margin or personal data that the table-level grant would otherwise expose. | — |
+| ERB Role | 정의된 속성입니다. | _The role this override belongs to._ |
+| ERB Field | 정의된 속성입니다. | _The field being overridden._ |
+| CRUD | 정의된 속성입니다. | _Permissions for this field as a subset of C, R, U and D. Omitting R removes the column from the role view; omitting U removes it from the role update grant._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Context Variable** | The identity facts a row filter may refer to as {{name}}. Each becomes a generated helper function app.name() that reads the current transaction token or resolves from other helpers. Seeded with user_id, email and role. | — |
+| Datatype | 정의된 속성입니다. | _The value type: string, integer, number or boolean. Drives the cast applied in generated SQL._ |
+| Source | 정의된 속성입니다. | _jwt-claim to read a claim from the transaction token, or resolver to compute the value with ResolverSql._ |
+| Claim Path | 정의된 속성입니다. | _For jwt-claim: the claim to read, for example email or app_metadata.tenant._ |
+| Resolver SQL | 정의된 속성입니다. | _For resolver: a SQL expression returning one value; may call other helpers such as app.email()._ |
+| Description | 정의된 속성입니다. | _What this variable represents and where its value ultimately comes from._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Datatype | Source | Claim Path | Resolver SQL | Description |
+|---|---|---|---|---|
+| string | jwt-claim | sub | — | The identity provider subject of the signed-in user. |
+| string | jwt-claim | email | — | The email address of the signed-in user. |
+| string | resolver | — | select erb_role from public.vw_erb_users where lower(email_address) = lower(app.email()) limit 1 | The role of the signed-in user, looked up in ERBUsers by email. |
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Package** | The commercial packages work is sold in. Every epic and feature routes to one package. | — |
+| Title | 정의된 속성입니다. | _Package name shown in the report._ |
+| Description | 정의된 속성입니다. | _One or two sentences on what the package gives, shown under its title on the proposal._ |
+| Primary Phase | 정의된 속성입니다. | _The build phase this package is mainly delivered in._ |
+| Sort Order | 정의된 속성입니다. | _Display order._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Epic** | The large themes user stories are grouped under. Each epic belongs to one package. | — |
+| Title | 정의된 속성입니다. | _Epic name shown in the report._ |
+| Description | 정의된 속성입니다. | _One line on what the epic covers, shown under its title on the proposal._ |
+| Price Adjustment | 정의된 속성입니다. | _The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none._ |
+| Single Package | 빈 문자열에 참입니다. | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
+| Image URL | 정의된 속성입니다. | _A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| ERB Package | 정의된 속성입니다. | _The package this epic is sold as part of._ |
+| Sort Order | 정의된 속성입니다. | _Display order within the package._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Title | Description | Price Adjustment | Single Package | Image URL | Sort Order |
+|---|---|---|---|---|---|
+| The explainer page | What a reader can do on day one: see the cast and their links, add a fact, flip a rule and be told why something follows. | — | — | — | 1 |
+| Making it your own | How an editor changes the people, places, facts and rules, keeps the changes and checks the answers agree. | — | — | — | 2 |
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Feature** | A concrete capability within an epic. Stories point at a feature, and the feature routes them to a package. | — |
+| Title | 정의된 속성입니다. | _Feature name._ |
+| ERB Epic | 정의된 속성입니다. | _The epic this feature belongs to._ |
+| ERB Package | 정의된 속성입니다. | _The package this feature is delivered in; blank inherits the epic package._ |
+| Sort Order | 정의된 속성입니다. | _Display order within the epic._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Effort Class** | Complexity bands a story is placed in. The weight multiplies acceptance criteria into units of work, so it moves the price. The most demanding band must be named G3. | — |
+| Title | 정의된 속성입니다. | _Band name such as Routine or Demanding._ |
+| Complexity Weight | 정의된 속성입니다. | _Multiplier applied per acceptance criterion. Must be non-zero for any band a story uses._ |
+| Sort Order | 정의된 속성입니다. | _Display order from easiest to hardest._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Title | Complexity Weight | Sort Order |
+|---|---|---|
+| Routine | 1 | 1 |
+| Involved | 1.6 | 2 |
+| Demanding | 2.5 | 3 |
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Delivery Discipline** | How every quoted price divides across kinds of work. The client-visible shares must sum to 100. | — |
+| Title | 정의된 속성입니다. | _Discipline name._ |
+| Share Percent | 정의된 속성입니다. | _Percentage of every price attributed to this discipline._ |
+| Description | 정의된 속성입니다. | _What this discipline covers._ |
+| Client Visible | 빈 문자열에 참입니다. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
+| Sort Order | 정의된 속성입니다. | _Display order._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Title | Share Percent | Description | Client Visible | Sort Order |
+|---|---|---|---|---|
+| Build | 70 | Modelling and generation. | true | 1 |
+| Assurance | 30 | Testing and acceptance. | true | 2 |
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Build Phase** | The phases work is scheduled and priced in. Exactly one phase is the current bid. | — |
+| Phase Number | 정의된 속성입니다. | _Ordinal of this phase in the plan._ |
+| Title | 정의된 속성입니다. | _Phase name shown in the report._ |
+| Description | 정의된 속성입니다. | _One or two sentences on what the phase delivers, shown under its title on the proposal._ |
+| Price Adjustment | 정의된 속성입니다. | _The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices._ |
+| Single Package | 빈 문자열에 참입니다. | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
+| Image URL | 정의된 속성입니다. | _A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| Quoted Price | 정의된 속성입니다. | _The price quoted for this phase, in the currency of the proposal._ |
+| Duration Months | 정의된 속성입니다. | _Planned duration in months._ |
+| Phase Kind | 정의된 속성입니다. | _fixed-price, time-and-materials or priced-option. Drives the commercial grouping._ |
+| Is Current Bid | 빈 문자열에 참입니다. | _True for the single phase this document is asking for._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Phase Number | Title | Description | Price Adjustment | Single Package | Image URL | Quoted Price | Duration Months | Phase Kind | Is Current Bid |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | The first release | A working explainer for your ontology: readers see the town as a graph, add facts, switch rules on and off and see why each conclusion holds, and your editors keep the facts up to date in grids and Excel. Everything computes from one rulebook, so the answers on the page are always the answers of the rules. | — | — | — | — | — | fixed-price | true |
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB User Story** | The atom of scope: one selectable piece of work, placed in a phase, an epic, a feature and an effort class. | — |
+| Req ID | 정의된 속성입니다. | _The requirement identifier shown to the client, for example ACC-01._ |
+| Story Text | 정의된 속성입니다. | _The story in the form: as a role I can do something so that outcome._ |
+| Short Title | 정의된 속성입니다. | _What the person gets, in a few words, the line the proposal leads with (for example "My wallet"). Blank shows the story text._ |
+| Description | 정의된 속성입니다. | _What the story gives, as the proposal tells it: a sentence or a short paragraph in plain words (Markdown). The story text stays the formal statement._ |
+| Image URL | 정의된 속성입니다. | _A picture shown with the story on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| ERB Build Phase | 정의된 속성입니다. | _The phase this story is delivered in._ |
+| ERB Epic | 정의된 속성입니다. | _The epic this story sits under. Read directly, not inferred through the feature._ |
+| ERB Feature | 정의된 속성입니다. | _The feature this story implements._ |
+| ERB Effort Class | 정의된 속성입니다. | _The complexity band, chosen by what the work is._ |
+| Depends on Story | 정의된 속성입니다. | _A story that must exist before this one. Drives the scope cascade; must be acyclic._ |
+| Needs New Rulebook Modelling | 빈 문자열에 참입니다. | _True when delivering this story requires new core modelling in the rulebook._ |
+| Spike Coverage Percent | 정의된 속성입니다. | _How much of this story was prototyped before the bid, as a percentage._ |
+| Rulebook Gap Note | 정의된 속성입니다. | _The note shown when the story needs new modelling._ |
+| Roadblock | 정의된 속성입니다. | _When set, the story is waiting on someone outside the build._ |
+| Is in Scope | 빈 문자열에 참입니다. | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
+| ERB Role | 정의된 속성입니다. | _The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off._ |
+| Price | 정의된 속성입니다. | _The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price._ |
+| Priority | 정의된 속성입니다. | _Order of importance, 1 first. The proposal menu lists stories in this order within an epic._ |
+| Is Offered | 빈 문자열에 참입니다. | _False keeps the story off the proposal menu. Blank counts as offered._ |
+| Is Included by Default | 빈 문자열에 참입니다. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
+| Is Required | 빈 문자열에 참입니다. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Req ID | Story Text | Short Title | Description | Image URL | Needs New Rulebook Modelling | Spike Coverage Percent | Rulebook Gap Note | Roadblock | Is in Scope | ERB Role | Price | Priority | Is Offered | Is Included by Default | Is Required |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| US-001 | As a Reader, I can see the people, places and classes as a graph with their links, so that I understand who is related to whom. | See the town as a graph | The first thing a reader sees: every person and place with a portrait, and the stated facts drawn as links between them. | — | — | — | — | — | false | customer | 200 | 1 | true | true | true |
+| US-002 | As a Reader, I can state a new fact, so that I see what follows from it. | Add a fact and watch it ripple | A small form to say something new about the cast; the graph updates and anything newly concluded is marked as concluded. | — | — | — | — | — | false | customer | 200 | 2 | true | true | false |
+| US-003 | As a Reader, I can switch each rule on or off, so that I see what each rule contributes. | Switch the rules on and off | One switch per rule. Turning one off removes what only it concluded; turning it on brings it back. | — | — | — | — | — | false | customer | 200 | 3 | true | true | true |
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Acceptance Criterion** | What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger. | — |
+| ERB User Story | 정의된 속성입니다. | _The story this criterion belongs to._ |
+| Criterion | 정의된 속성입니다. | _The testable statement._ |
+| Sort Order | 정의된 속성입니다. | _The order criteria are read in._ |
+| Depends on Criterion | 정의된 속성입니다. | _A criterion that must pass before this one is meaningful._ |
+| Is Accepted | 빈 문자열에 참입니다. | _True once the client has accepted this criterion as met._ |
+| Accepted At | 정의된 속성입니다. | _When IsAccepted was last set true. Cleared when the acceptance is withdrawn._ |
+| Accepted by | 정의된 속성입니다. | _Who accepted it: an email address or a name. Blank when the editor does not know._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Criterion | Sort Order | Is Accepted | Accepted At | Accepted by |
+|---|---|---|---|---|
+| Every person and place in the cast appears as a node with a portrait or a label. | 1 | false | — | — |
+| Each stated fact is drawn as a labelled link between its two nodes. | 2 | false | — | — |
+| The graph fits and is readable on a phone screen 360px wide. | 3 | false | — | — |
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Proposal Section** | Your own prose for the proposal, keyed by section. A meta table that drives the document only. | — |
+| Section Key | 정의된 속성입니다. | _Which section this targets, for example what-this-is or cost-curve._ |
+| Title | 정의된 속성입니다. | _Heading override; blank keeps the shipped heading._ |
+| Body | 정의된 속성입니다. | _The prose. Supports **bold**, *italic* and {placeholder} facts._ |
+| Mode | 정의된 속성입니다. | _replace, append or prepend; default append._ |
+| Sort Order | 정의된 속성입니다. | _Order within a section key._ |
+| Client Visible | 빈 문자열에 참입니다. | _False hides this row from the client-facing document._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Section Key | Title | Body | Mode | Sort Order | Client Visible |
+|---|---|---|---|---|---|
+| masthead | The South Park Ontology Explainer | — | — | 1 | true |
+| thesis | An ontology people can poke, and be told why | A page where readers add a fact, flip a rule and see exactly what follows and why, backed by editing tools for the people who keep it current. You pick from {{stories}} stories; your pick comes to {{total}}. | — | 2 | true |
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Status Snapshot** | The delivery status at one moment, appended whenever acceptance or scope changes, so progress over time is a list of rows (a burn-up), not git archaeology. Counts cover the in-scope stories only. | — |
+| Taken At | 정의된 속성입니다. | _When this status was recorded._ |
+| ERB Build Phase | 정의된 속성입니다. | _The phase that was the current bid when the snapshot was taken._ |
+| Stories in Scope | 정의된 속성입니다. | _How many stories were in scope._ |
+| Criteria Total | 정의된 속성입니다. | _Acceptance criteria across the in-scope stories._ |
+| Criteria Accepted | 정의된 속성입니다. | _Of those, how many were accepted._ |
+| Units Total | 정의된 속성입니다. | _Units of work in scope: criteria times their story effort weight._ |
+| Units Accepted | 정의된 속성입니다. | _Units of work accepted._ |
+| Accepted Percent | 정의된 속성입니다. | _UnitsAccepted as a percentage of UnitsTotal, 0 to 100._ |
+| Note | 정의된 속성입니다. | _What changed, for example criterion acc-01-a accepted._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Story Dependency** | One row per prerequisite: the story cannot be delivered without the one it depends on. A story may need several. Together with ERBUserStories.DependsOnStory these edges must stay acyclic; picking a story brings every prerequisite, dropping one takes every dependent. | — |
+| ERB User Story | 정의된 속성입니다. | _The story that has the prerequisite._ |
+| Depends on Story | 정의된 속성입니다. | _The story it needs first._ |
+| Note | 정의된 속성입니다. | _Why the dependency exists, when it is not obvious._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Proposal Line** | Proposal lines beyond the stories: a deliverable we build, a service, a licence, maintenance, or a third party cost passed through at cost. Every amount is a stored number. The build total of a pick is its stories plus its one-time build lines; a percent line is a percent of that build total, worked out at pick time. | — |
+| Title | 정의된 속성입니다. | _The line as the customer reads it._ |
+| Description | 정의된 속성입니다. | _What it covers._ |
+| Kind | 정의된 속성입니다. | _build (a deliverable we build: counts toward the build total), service (time-based work such as lab or field-trial support), license, maintenance, pass-through (a third party cost charged at cost: never discounted, shown apart from our price) or other._ |
+| Basis | 정의된 속성입니다. | _fixed (Amount), percent (Percent of the picked build total: stories plus one-time build lines) or hourly (Hours times HourlyRate)._ |
+| Amount | 정의된 속성입니다. | _The amount of a fixed line._ |
+| Percent | 정의된 속성입니다. | _The percent of a percent line, 0 to 100._ |
+| Hours | 정의된 속성입니다. | _The hours of an hourly line._ |
+| Hourly Rate | 정의된 속성입니다. | _The rate of an hourly line._ |
+| Recurrence | 정의된 속성입니다. | _one-time, monthly or yearly._ |
+| Yearly Amount | 정의된 속성입니다. | _For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only._ |
+| Is Optional | 빈 문자열에 참입니다. | _True lets the customer leave the line out._ |
+| Is Included by Default | 빈 문자열에 참입니다. | _For an optional line: true ticks it when the proposal first opens._ |
+| Is Estimate | 빈 문자열에 참입니다. | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
+| Line Group | 정의된 속성입니다. | _The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind._ |
+| Sort Order | 정의된 속성입니다. | _Display order._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Discount Tier** | Volume discount tiers. When the discountable total of a pick (every one-time line and story that is not pass-through) reaches MinimumAmount, Percent comes off it; the highest tier reached applies. Recurring and pass-through amounts are never discounted. | — |
+| Title | 정의된 속성입니다. | _The tier as the customer reads it._ |
+| Minimum Amount | 정의된 속성입니다. | _The discountable total at which the tier starts._ |
+| Percent | 정의된 속성입니다. | _The discount, 0 to 100._ |
+| Sort Order | 정의된 속성입니다. | _Display order._ |
+
 ## 2 사실 유형
 
 - **firing kind** 레코드는 **rule** 레코드를 정확히 하나 참조합니다
@@ -597,6 +916,26 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 - **scenario fact change** 레코드는 **property** 레코드를 정확히 하나 참조합니다
 - **scenario rule setting** 레코드는 **scenario** 레코드를 정확히 하나 참조합니다
 - **scenario rule setting** 레코드는 **rule** 레코드를 정확히 하나 참조합니다
+- **ERB table** 레코드는 **ERB table** 레코드를 하나 참조할 수 있습니다
+- **ERB field** 레코드는 **ERB table** 레코드를 하나 참조할 수 있습니다
+- **ERB user** 레코드는 **ERB role** 레코드를 하나 참조할 수 있습니다
+- **ERB role table permission** 레코드는 **ERB role** 레코드를 하나 참조할 수 있습니다
+- **ERB role table permission** 레코드는 **ERB table** 레코드를 하나 참조할 수 있습니다
+- **ERB role field permission** 레코드는 **ERB role** 레코드를 하나 참조할 수 있습니다
+- **ERB role field permission** 레코드는 **ERB field** 레코드를 하나 참조할 수 있습니다
+- **ERB package** 레코드는 **ERB build phase** 레코드를 하나 참조할 수 있습니다
+- **ERB epic** 레코드는 **ERB package** 레코드를 하나 참조할 수 있습니다
+- **ERB feature** 레코드는 **ERB epic** 레코드를 하나 참조할 수 있습니다
+- **ERB feature** 레코드는 **ERB package** 레코드를 하나 참조할 수 있습니다
+- **ERB user story** 레코드는 **ERB build phase** 레코드를 하나 참조할 수 있습니다
+- **ERB user story** 레코드는 **ERB epic** 레코드를 하나 참조할 수 있습니다
+- **ERB user story** 레코드는 **ERB feature** 레코드를 하나 참조할 수 있습니다
+- **ERB user story** 레코드는 **ERB effort class** 레코드를 하나 참조할 수 있습니다
+- **ERB user story** 레코드는 **ERB user story** 레코드를 하나 참조할 수 있습니다
+- **ERB acceptance criterion** 레코드는 **ERB user story** 레코드를 하나 참조할 수 있습니다
+- **ERB acceptance criterion** 레코드는 **ERB acceptance criterion** 레코드를 하나 참조할 수 있습니다
+- **ERB status snapshot** 레코드는 **ERB build phase** 레코드를 하나 참조할 수 있습니다
+- **ERB story dependency** 레코드는 **ERB user story** 레코드를 하나 참조할 수 있습니다
 
 ## 3 운영 규칙
 
@@ -711,92 +1050,93 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-55 Source** | ‘statement’ 레코드의 ‘source’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘built in’ 플래그가 설정된 경우: ‘built in source text’<br>2. 그 밖의 경우: ‘user source text’. |
 | **DR-56 Subject Property Key** | ‘statement’ 레코드의 ‘subject property key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘property’. |
 | **DR-57 Latest Sibling Activation Seq** | ‘statement’ 레코드의 ‘latest sibling activation seq’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘statements’ 레코드의 최대 ‘activation seq’입니다. |
-| **DR-58 Is in Effect** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우)), ‘statement’ 레코드는 ‘in effect’에 해당하는 것으로 간주됩니다. |
-| **DR-59 Listed Unit** | ‘statement’ 레코드의 ‘listed unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘listed’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-60 In Effect Unit** | ‘statement’ 레코드의 ‘in effect unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘in effect’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-61 Listed Off Unit** | ‘statement’ 레코드의 ‘listed off unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘listed’ 플래그가 설정된 경우 및 ‘in effect’ 플래그가 설정되지 않은 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-62 Is Next to Add** | 다음 모두에 해당하는 경우(‘listed off unit’ 값이 1인 경우 및 ‘sort order’ 값이 ‘next fact sort order’인 경우), ‘statement’ 레코드는 ‘next to add’에 해당하는 것으로 간주됩니다. |
-| **DR-63 Count of Inverse Firings** | ‘statement’ 레코드의 ‘count of inverse firings’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘inverse fired unit’입니다. |
-| **DR-64 Count of Symmetric Firings** | ‘statement’ 레코드의 ‘count of symmetric firings’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘symmetric fired unit’입니다. |
-| **DR-65 Holds Before Chain** | ‘is in effect’, ‘count of inverse firings’ 값이 0보다 큰 경우 및 ‘count of symmetric firings’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds before chain’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-66 Count of Chain Firings** | ‘statement’ 레코드의 ‘count of chain firings’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘chain fired unit’입니다. |
-| **DR-67 Holds Before Typing** | ‘holds before chain’ 및 ‘count of chain firings’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds before typing’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-68 Count of Type Firings** | ‘statement’ 레코드의 ‘count of type firings’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘type fired unit’입니다. |
-| **DR-69 Holds** | ‘holds before typing’ 및 ‘count of type firings’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-70 Is Conclusion** | ‘holds’ 및 ‘in effect’ 플래그가 설정되지 않은 경우에 대한 AND 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘conclusion’에 해당하는 것으로 간주됩니다. |
-| **DR-71 Holds Unit** | ‘statement’ 레코드의 ‘holds unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘holds’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-72 Conclusion Unit** | ‘statement’ 레코드의 ‘conclusion unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘conclusion’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-73 Parent Unit** | ‘statement’ 레코드의 ‘parent unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isParentOf”인 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-74 Grandparent Unit** | ‘statement’ 레코드의 ‘grandparent unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isGrandparentOf”인 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-75 Place Unit** | ‘statement’ 레코드의 ‘place unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “attends”인 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-76 First Pre Chain Order Key** | ‘statement’ 레코드의 ‘first pre chain order key’ 값은 해당 ‘statement’ 레코드에 연결된 ‘firings’ 레코드 중 ‘pre chain fired unit’에 해당하는 것 전체의 최소 ‘pre chain order key’입니다. |
-| **DR-77 Snap Position** | ‘statement’ 레코드의 ‘snap position’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘in effect’ 플래그가 설정된 경우: ‘sort order’<br>2. ‘holds before chain’ 플래그가 설정된 경우: 100000 더하기 ‘first pre chain order key’<br>3. 그 밖의 경우: 0. |
-| **DR-78 First Fired Order Key** | ‘statement’ 레코드의 ‘first fired order key’ 값은 해당 ‘statement’ 레코드에 연결된 ‘firings’ 레코드 중 ‘fired unit’에 해당하는 것 전체의 최소 ‘order key’입니다. |
-| **DR-79 Count of Chosen Firings** | ‘statement’ 레코드의 ‘count of chosen firings’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘chosen unit’입니다. |
-| **DR-80 Subject Node Key** | ‘statement’ 레코드의 ‘subject node key’ 값은 같은 레코드의 ‘subject’ 값과 같습니다. |
-| **DR-81 Object Node Key** | ‘statement’ 레코드의 ‘object node key’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘object thing’ 값이 비어 있는 경우: “literal|”, 이어서 ‘object value’, 이어서 “|”, 이어서 ‘property datatype’<br>2. 그 밖의 경우: ‘object thing’. |
-| **DR-82 Subject Node Kind** | ‘statement’ 레코드의 ‘subject node kind’ 값은 연결된 ‘subject’ 레코드에서 가져옵니다. |
-| **DR-83 Object Thing Node Kind** | ‘statement’ 레코드의 ‘object thing node kind’ 값은 연결된 ‘object thing’ 레코드에서 가져옵니다. |
-| **DR-84 Object Node Kind** | ‘statement’ 레코드의 ‘object node kind’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘object thing’ 값이 비어 있는 경우: “value”<br>2. 그 밖의 경우: ‘object thing node kind’. |
-| **DR-85 Object Value Node Label** | ‘statement’ 레코드의 ‘object value node label’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
-| **DR-86 Count of Violations As First** | ‘statement’ 레코드의 ‘count of violations as first’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’입니다. |
-| **DR-87 Count of Violations As Second** | ‘statement’ 레코드의 ‘count of violations as second’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’입니다. |
-| **DR-88 Is in Contradiction** | 다음 중 하나 이상에 해당하는 경우(‘count of violations as first’ 값이 0보다 큰 경우 또는 ‘count of violations as second’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘in contradiction’에 해당하는 것으로 간주됩니다. |
-| **DR-89 Rule Enabled** | ‘firing’ 레코드의 ‘rule enabled’ 값은 연결된 ‘rule’ 레코드가 ‘enabled’에 해당하는 경우에 참입니다. |
-| **DR-90 Kind Wording** | ‘firing’ 레코드의 ‘kind wording’ 값은 연결된 ‘kind’ 레코드에서 가져옵니다. |
-| **DR-91 Kind Sort Order** | ‘firing’ 레코드의 ‘kind sort order’ 값은 연결된 ‘kind’ 레코드에서 가져옵니다. |
-| **DR-92 Target Name** | ‘firing’ 레코드의 ‘target name’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-93 Target Subject Label** | ‘firing’ 레코드의 ‘target subject label’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-94 Target Property Label** | ‘firing’ 레코드의 ‘target property label’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-95 Target Object Text** | ‘firing’ 레코드의 ‘target object text’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-96 Target is Conclusion** | ‘firing’ 레코드의 ‘target is conclusion’ 값은 연결된 ‘target’ 레코드가 ‘conclusion’에 해당하는 경우에 참입니다. |
-| **DR-97 Target Subject Node Key** | ‘firing’ 레코드의 ‘target subject node key’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-98 Target Object Node Key** | ‘firing’ 레코드의 ‘target object node key’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-99 Target First Fired Order Key** | ‘firing’ 레코드의 ‘target first fired order key’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-100 First Words** | ‘firing’ 레코드의 ‘first words’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-101 Second Words** | ‘firing’ 레코드의 ‘second words’ 값은 연결된 ‘second’ 레코드에서 가져옵니다. |
-| **DR-102 First is in Effect** | ‘firing’ 레코드의 ‘first is in effect’ 값은 연결된 ‘first’ 레코드가 ‘in effect’에 해당하는 경우에 참입니다. |
-| **DR-103 First Holds Before Chain** | ‘firing’ 레코드의 ‘first holds before chain’ 값은 연결된 ‘first’ 레코드가 ‘holds before chain’에 해당하는 경우에 참입니다. |
-| **DR-104 Second Holds Before Chain** | ‘firing’ 레코드의 ‘second holds before chain’ 값은 연결된 ‘second’ 레코드가 ‘holds before chain’에 해당하는 경우에 참입니다. |
-| **DR-105 First Holds Before Typing** | ‘firing’ 레코드의 ‘first holds before typing’ 값은 연결된 ‘first’ 레코드가 ‘holds before typing’에 해당하는 경우에 참입니다. |
-| **DR-106 First Property** | ‘firing’ 레코드의 ‘first property’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-107 First Property Domain Class** | ‘firing’ 레코드의 ‘first property domain class’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-108 First Property Range Class** | ‘firing’ 레코드의 ‘first property range class’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-109 First Sort Order** | ‘firing’ 레코드의 ‘first sort order’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-110 Second is in Effect** | ‘firing’ 레코드의 ‘second is in effect’ 값은 연결된 ‘second’ 레코드가 ‘in effect’에 해당하는 경우에 참입니다. |
-| **DR-111 First Snap Position** | ‘firing’ 레코드의 ‘first snap position’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-112 Second Snap Position** | ‘firing’ 레코드의 ‘second snap position’ 값은 연결된 ‘second’ 레코드에서 가져옵니다. |
-| **DR-113 Inverse Fired Unit** | ‘firing’ 레코드의 ‘inverse fired unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘kind’ 값이 “inverse”인 경우 및 ‘first is in effect’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-114 Symmetric Fired Unit** | ‘firing’ 레코드의 ‘symmetric fired unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘kind’ 값이 “symmetric”인 경우 및 ‘first is in effect’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-115 Chain Fired Unit** | ‘firing’ 레코드의 ‘chain fired unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘kind’ 값이 “chain”인 경우, ‘first holds before chain’ 플래그가 설정된 경우 및 ‘second holds before chain’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-116 Type Fired Unit** | ‘firing’ 레코드의 ‘type fired unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, 다음 중 하나 이상에 해당하는 경우(‘kind’ 값이 “domain”인 경우 또는 ‘kind’ 값이 “range”인 경우) 및 ‘first holds before typing’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-117 Fired Unit** | ‘firing’ 레코드의 ‘fired unit’ 값은 다음과 같이 계산됩니다: ‘inverse fired unit’ 더하기 ‘symmetric fired unit’ 더하기 ‘chain fired unit’ 더하기 ‘type fired unit’. |
-| **DR-118 Pre Chain Fired Unit** | ‘firing’ 레코드의 ‘pre chain fired unit’ 값은 다음과 같이 계산됩니다: ‘inverse fired unit’ 더하기 ‘symmetric fired unit’. |
-| **DR-119 Pre Chain Order Key** | ‘firing’ 레코드의 ‘pre chain order key’ 값은 다음과 같이 계산됩니다: ‘first sort order’ 곱하기 10 더하기 ‘kind sort order’. |
-| **DR-120 Round** | ‘firing’ 레코드의 ‘round’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘kind’ 값이 “chain”인 경우 및 다음이 사실이 아닌 경우(다음 모두에 해당하는 경우(‘first is in effect’ 플래그가 설정된 경우 및 ‘second is in effect’ 플래그가 설정된 경우))): 2<br>2. 그 밖의 경우: 1. |
-| **DR-121 Order Key** | ‘firing’ 레코드의 ‘order key’ 값은 다음과 같이 계산됩니다: ‘round’ 곱하기 1000000000000000 더하기 ‘first snap position’ 곱하기 100000000 더하기 ‘kind sort order’ 곱하기 10000000 더하기 ‘second’ 값이 비어 있는 경우에는 0, 그 밖의 경우에는 ‘second snap position’. |
-| **DR-122 Is Chosen** | 다음 모두에 해당하는 경우(‘fired unit’ 값이 1인 경우, ‘target is conclusion’ 플래그가 설정된 경우 및 ‘order key’ 값이 ‘target first fired order key’인 경우), ‘firing’ 레코드는 ‘chosen’에 해당하는 것으로 간주됩니다. |
-| **DR-123 Chosen Unit** | ‘firing’ 레코드의 ‘chosen unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘chosen’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-124 Card Text** | ‘firing’ 레코드의 ‘card text’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘chosen’ 플래그가 설정된 경우: “Worked out by the ”, 이어서 ‘kind wording’, 이어서 “ from “”, 이어서 ‘first words’, 이어서 “””, 이어서 ‘kind’ 값이 “chain”인 경우에는 “ and “”, 이어서 ‘second words’, 이어서 “””, 그 밖의 경우에는 ‘kind’ 값이 “domain”인 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ has domain ”, 이어서 ‘first property domain class’, 이어서 “””, 그 밖의 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ has range ”, 이어서 ‘first property range class’, 이어서 “””, 이어서 마침표<br>2. 그 밖의 경우: 빈 문자열. ⚠︎ 기계적 표현 <!-- rulespeak:reword --> |
-| **DR-125 Name** | ‘firing’ 레코드의 ‘name’ 값은 같은 레코드의 ‘firing ID’ 값과 같습니다. |
-| **DR-126 Rule Enabled** | ‘disjoint check’ 레코드의 ‘rule enabled’ 값은 연결된 ‘rule’ 레코드가 ‘enabled’에 해당하는 경우에 참입니다. |
-| **DR-127 First Holds** | ‘disjoint check’ 레코드의 ‘first holds’ 값은 연결된 ‘first’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
-| **DR-128 Second Holds** | ‘disjoint check’ 레코드의 ‘second holds’ 값은 연결된 ‘second’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
-| **DR-129 Subject Label** | ‘disjoint check’ 레코드의 ‘subject label’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-130 Object Label** | ‘disjoint check’ 레코드의 ‘object label’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-131 Violation Unit** | ‘disjoint check’ 레코드의 ‘violation unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds’ 플래그가 설정된 경우 및 ‘second holds’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-132 Alarm Text** | ‘disjoint check’ 레코드의 ‘alarm text’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘violation unit’ 값이 1인 경우: “Contradiction found. ”, 이어서 ‘subject label’, 이어서 “ is recorded as both parent and spouse of ”, 이어서 ‘object label’, 이어서 “. Check those facts and the selected disjoint rule.”<br>2. 그 밖의 경우: 빈 문자열. |
-| **DR-133 Name** | ‘disjoint check’ 레코드의 ‘name’ 값은 같은 레코드의 ‘disjoint check ID’ 값과 같습니다. |
-| **DR-134 Name** | ‘scenario’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-135 Graph Has Facts to Add** | ‘scenario’ 레코드의 ‘graph has facts to add’ 값은 연결된 ‘graph’ 레코드가 ‘facts to add’ 항목이 있는 경우에 참입니다. |
-| **DR-136 Is Available** | 다음 중 하나 이상에 해당하는 경우(‘fact baseline’ 값이 “next” 이외의 값인 경우 또는 ‘graph has facts to add’ 플래그가 설정된 경우), ‘scenario’ 레코드는 ‘available’에 해당하는 것으로 간주됩니다. |
-| **DR-137 Name** | ‘scenario fact change’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario fact change ID’ 값과 같습니다. |
-| **DR-138 Name** | ‘scenario rule setting’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario rule setting ID’ 값과 같습니다. |
-| **DR-139 Name** | ‘node layout’ 레코드의 ‘name’ 값은 같은 레코드의 ‘node layout ID’ 값과 같습니다. |
-| **DR-140 Name** | ‘layout slot’ 레코드의 ‘name’ 값은 같은 레코드의 ‘layout slot ID’ 값과 같습니다. |
-| **DR-141 Name** | ‘page text’ 레코드의 ‘name’ 값은 같은 레코드의 ‘page text ID’ 값과 같습니다. |
-| **DR-142 Name** | ‘engine’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-143 Name** | ‘rulebook tool’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-58 Is in Effect When Stated** | 다음 모두에 해당하는 경우(‘activation seq’ 값이 0보다 큰 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우)), ‘statement’ 레코드는 ‘in effect when stated’에 해당하는 것으로 간주됩니다. |
+| **DR-59 Is in Effect** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우)), ‘statement’ 레코드는 ‘in effect’에 해당하는 것으로 간주됩니다. |
+| **DR-60 Listed Unit** | ‘statement’ 레코드의 ‘listed unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘listed’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-61 In Effect Unit** | ‘statement’ 레코드의 ‘in effect unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘in effect’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-62 Listed Off Unit** | ‘statement’ 레코드의 ‘listed off unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘listed’ 플래그가 설정된 경우 및 ‘in effect’ 플래그가 설정되지 않은 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-63 Is Next to Add** | 다음 모두에 해당하는 경우(‘listed off unit’ 값이 1인 경우 및 ‘sort order’ 값이 ‘next fact sort order’인 경우), ‘statement’ 레코드는 ‘next to add’에 해당하는 것으로 간주됩니다. |
+| **DR-64 Count of Inverse Firings** | ‘statement’ 레코드의 ‘count of inverse firings’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘inverse fired unit’입니다. |
+| **DR-65 Count of Symmetric Firings** | ‘statement’ 레코드의 ‘count of symmetric firings’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘symmetric fired unit’입니다. |
+| **DR-66 Holds Before Chain** | ‘is in effect’, ‘count of inverse firings’ 값이 0보다 큰 경우 및 ‘count of symmetric firings’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds before chain’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-67 Count of Chain Firings** | ‘statement’ 레코드의 ‘count of chain firings’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘chain fired unit’입니다. |
+| **DR-68 Holds Before Typing** | ‘holds before chain’ 및 ‘count of chain firings’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds before typing’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-69 Count of Type Firings** | ‘statement’ 레코드의 ‘count of type firings’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘type fired unit’입니다. |
+| **DR-70 Holds** | ‘holds before typing’ 및 ‘count of type firings’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-71 Is Conclusion** | ‘holds’ 및 ‘in effect’ 플래그가 설정되지 않은 경우에 대한 AND 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘conclusion’에 해당하는 것으로 간주됩니다. |
+| **DR-72 Holds Unit** | ‘statement’ 레코드의 ‘holds unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘holds’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-73 Conclusion Unit** | ‘statement’ 레코드의 ‘conclusion unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘conclusion’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-74 Parent Unit** | ‘statement’ 레코드의 ‘parent unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isParentOf”인 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-75 Grandparent Unit** | ‘statement’ 레코드의 ‘grandparent unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isGrandparentOf”인 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-76 Place Unit** | ‘statement’ 레코드의 ‘place unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “attends”인 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-77 First Pre Chain Order Key** | ‘statement’ 레코드의 ‘first pre chain order key’ 값은 해당 ‘statement’ 레코드에 연결된 ‘firings’ 레코드 중 ‘pre chain fired unit’에 해당하는 것 전체의 최소 ‘pre chain order key’입니다. |
+| **DR-78 Snap Position** | ‘statement’ 레코드의 ‘snap position’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘in effect’ 플래그가 설정된 경우: ‘sort order’<br>2. ‘holds before chain’ 플래그가 설정된 경우: 100000 더하기 ‘first pre chain order key’<br>3. 그 밖의 경우: 0. |
+| **DR-79 First Fired Order Key** | ‘statement’ 레코드의 ‘first fired order key’ 값은 해당 ‘statement’ 레코드에 연결된 ‘firings’ 레코드 중 ‘fired unit’에 해당하는 것 전체의 최소 ‘order key’입니다. |
+| **DR-80 Count of Chosen Firings** | ‘statement’ 레코드의 ‘count of chosen firings’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘chosen unit’입니다. |
+| **DR-81 Subject Node Key** | ‘statement’ 레코드의 ‘subject node key’ 값은 같은 레코드의 ‘subject’ 값과 같습니다. |
+| **DR-82 Object Node Key** | ‘statement’ 레코드의 ‘object node key’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘object thing’ 값이 비어 있는 경우: “literal|”, 이어서 ‘object value’, 이어서 “|”, 이어서 ‘property datatype’<br>2. 그 밖의 경우: ‘object thing’. |
+| **DR-83 Subject Node Kind** | ‘statement’ 레코드의 ‘subject node kind’ 값은 연결된 ‘subject’ 레코드에서 가져옵니다. |
+| **DR-84 Object Thing Node Kind** | ‘statement’ 레코드의 ‘object thing node kind’ 값은 연결된 ‘object thing’ 레코드에서 가져옵니다. |
+| **DR-85 Object Node Kind** | ‘statement’ 레코드의 ‘object node kind’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘object thing’ 값이 비어 있는 경우: “value”<br>2. 그 밖의 경우: ‘object thing node kind’. |
+| **DR-86 Object Value Node Label** | ‘statement’ 레코드의 ‘object value node label’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
+| **DR-87 Count of Violations As First** | ‘statement’ 레코드의 ‘count of violations as first’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’입니다. |
+| **DR-88 Count of Violations As Second** | ‘statement’ 레코드의 ‘count of violations as second’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’입니다. |
+| **DR-89 Is in Contradiction** | 다음 중 하나 이상에 해당하는 경우(‘count of violations as first’ 값이 0보다 큰 경우 또는 ‘count of violations as second’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘in contradiction’에 해당하는 것으로 간주됩니다. |
+| **DR-90 Rule Enabled** | ‘firing’ 레코드의 ‘rule enabled’ 값은 연결된 ‘rule’ 레코드가 ‘enabled’에 해당하는 경우에 참입니다. |
+| **DR-91 Kind Wording** | ‘firing’ 레코드의 ‘kind wording’ 값은 연결된 ‘kind’ 레코드에서 가져옵니다. |
+| **DR-92 Kind Sort Order** | ‘firing’ 레코드의 ‘kind sort order’ 값은 연결된 ‘kind’ 레코드에서 가져옵니다. |
+| **DR-93 Target Name** | ‘firing’ 레코드의 ‘target name’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-94 Target Subject Label** | ‘firing’ 레코드의 ‘target subject label’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-95 Target Property Label** | ‘firing’ 레코드의 ‘target property label’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-96 Target Object Text** | ‘firing’ 레코드의 ‘target object text’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-97 Target is Conclusion** | ‘firing’ 레코드의 ‘target is conclusion’ 값은 연결된 ‘target’ 레코드가 ‘conclusion’에 해당하는 경우에 참입니다. |
+| **DR-98 Target Subject Node Key** | ‘firing’ 레코드의 ‘target subject node key’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-99 Target Object Node Key** | ‘firing’ 레코드의 ‘target object node key’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-100 Target First Fired Order Key** | ‘firing’ 레코드의 ‘target first fired order key’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-101 First Words** | ‘firing’ 레코드의 ‘first words’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-102 Second Words** | ‘firing’ 레코드의 ‘second words’ 값은 연결된 ‘second’ 레코드에서 가져옵니다. |
+| **DR-103 First is in Effect** | ‘firing’ 레코드의 ‘first is in effect’ 값은 연결된 ‘first’ 레코드가 ‘in effect’에 해당하는 경우에 참입니다. |
+| **DR-104 First Holds Before Chain** | ‘firing’ 레코드의 ‘first holds before chain’ 값은 연결된 ‘first’ 레코드가 ‘holds before chain’에 해당하는 경우에 참입니다. |
+| **DR-105 Second Holds Before Chain** | ‘firing’ 레코드의 ‘second holds before chain’ 값은 연결된 ‘second’ 레코드가 ‘holds before chain’에 해당하는 경우에 참입니다. |
+| **DR-106 First Holds Before Typing** | ‘firing’ 레코드의 ‘first holds before typing’ 값은 연결된 ‘first’ 레코드가 ‘holds before typing’에 해당하는 경우에 참입니다. |
+| **DR-107 First Property** | ‘firing’ 레코드의 ‘first property’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-108 First Property Domain Class** | ‘firing’ 레코드의 ‘first property domain class’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-109 First Property Range Class** | ‘firing’ 레코드의 ‘first property range class’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-110 First Sort Order** | ‘firing’ 레코드의 ‘first sort order’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-111 Second is in Effect** | ‘firing’ 레코드의 ‘second is in effect’ 값은 연결된 ‘second’ 레코드가 ‘in effect’에 해당하는 경우에 참입니다. |
+| **DR-112 First Snap Position** | ‘firing’ 레코드의 ‘first snap position’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-113 Second Snap Position** | ‘firing’ 레코드의 ‘second snap position’ 값은 연결된 ‘second’ 레코드에서 가져옵니다. |
+| **DR-114 Inverse Fired Unit** | ‘firing’ 레코드의 ‘inverse fired unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘kind’ 값이 “inverse”인 경우 및 ‘first is in effect’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-115 Symmetric Fired Unit** | ‘firing’ 레코드의 ‘symmetric fired unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘kind’ 값이 “symmetric”인 경우 및 ‘first is in effect’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-116 Chain Fired Unit** | ‘firing’ 레코드의 ‘chain fired unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘kind’ 값이 “chain”인 경우, ‘first holds before chain’ 플래그가 설정된 경우 및 ‘second holds before chain’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-117 Type Fired Unit** | ‘firing’ 레코드의 ‘type fired unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, 다음 중 하나 이상에 해당하는 경우(‘kind’ 값이 “domain”인 경우 또는 ‘kind’ 값이 “range”인 경우) 및 ‘first holds before typing’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-118 Fired Unit** | ‘firing’ 레코드의 ‘fired unit’ 값은 다음과 같이 계산됩니다: ‘inverse fired unit’ 더하기 ‘symmetric fired unit’ 더하기 ‘chain fired unit’ 더하기 ‘type fired unit’. |
+| **DR-119 Pre Chain Fired Unit** | ‘firing’ 레코드의 ‘pre chain fired unit’ 값은 다음과 같이 계산됩니다: ‘inverse fired unit’ 더하기 ‘symmetric fired unit’. |
+| **DR-120 Pre Chain Order Key** | ‘firing’ 레코드의 ‘pre chain order key’ 값은 다음과 같이 계산됩니다: ‘first sort order’ 곱하기 10 더하기 ‘kind sort order’. |
+| **DR-121 Round** | ‘firing’ 레코드의 ‘round’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘kind’ 값이 “chain”인 경우 및 다음이 사실이 아닌 경우(다음 모두에 해당하는 경우(‘first is in effect’ 플래그가 설정된 경우 및 ‘second is in effect’ 플래그가 설정된 경우))): 2<br>2. 그 밖의 경우: 1. |
+| **DR-122 Order Key** | ‘firing’ 레코드의 ‘order key’ 값은 다음과 같이 계산됩니다: ‘round’ 곱하기 1000000000000000 더하기 ‘first snap position’ 곱하기 100000000 더하기 ‘kind sort order’ 곱하기 10000000 더하기 ‘second’ 값이 비어 있는 경우에는 0, 그 밖의 경우에는 ‘second snap position’. |
+| **DR-123 Is Chosen** | 다음 모두에 해당하는 경우(‘fired unit’ 값이 1인 경우, ‘target is conclusion’ 플래그가 설정된 경우 및 ‘order key’ 값이 ‘target first fired order key’인 경우), ‘firing’ 레코드는 ‘chosen’에 해당하는 것으로 간주됩니다. |
+| **DR-124 Chosen Unit** | ‘firing’ 레코드의 ‘chosen unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘chosen’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-125 Card Text** | ‘firing’ 레코드의 ‘card text’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘chosen’ 플래그가 설정된 경우: “Worked out by the ”, 이어서 ‘kind wording’, 이어서 “ from “”, 이어서 ‘first words’, 이어서 “””, 이어서 ‘kind’ 값이 “chain”인 경우에는 “ and “”, 이어서 ‘second words’, 이어서 “””, 그 밖의 경우에는 ‘kind’ 값이 “domain”인 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ has domain ”, 이어서 ‘first property domain class’, 이어서 “””, 그 밖의 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ has range ”, 이어서 ‘first property range class’, 이어서 “””, 이어서 마침표<br>2. 그 밖의 경우: 빈 문자열. ⚠︎ 기계적 표현 <!-- rulespeak:reword --> |
+| **DR-126 Name** | ‘firing’ 레코드의 ‘name’ 값은 같은 레코드의 ‘firing ID’ 값과 같습니다. |
+| **DR-127 Rule Enabled** | ‘disjoint check’ 레코드의 ‘rule enabled’ 값은 연결된 ‘rule’ 레코드가 ‘enabled’에 해당하는 경우에 참입니다. |
+| **DR-128 First Holds** | ‘disjoint check’ 레코드의 ‘first holds’ 값은 연결된 ‘first’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
+| **DR-129 Second Holds** | ‘disjoint check’ 레코드의 ‘second holds’ 값은 연결된 ‘second’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
+| **DR-130 Subject Label** | ‘disjoint check’ 레코드의 ‘subject label’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-131 Object Label** | ‘disjoint check’ 레코드의 ‘object label’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-132 Violation Unit** | ‘disjoint check’ 레코드의 ‘violation unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds’ 플래그가 설정된 경우 및 ‘second holds’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-133 Alarm Text** | ‘disjoint check’ 레코드의 ‘alarm text’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘violation unit’ 값이 1인 경우: “Contradiction found. ”, 이어서 ‘subject label’, 이어서 “ is recorded as both parent and spouse of ”, 이어서 ‘object label’, 이어서 “. Check those facts and the selected disjoint rule.”<br>2. 그 밖의 경우: 빈 문자열. |
+| **DR-134 Name** | ‘disjoint check’ 레코드의 ‘name’ 값은 같은 레코드의 ‘disjoint check ID’ 값과 같습니다. |
+| **DR-135 Name** | ‘scenario’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-136 Graph Has Facts to Add** | ‘scenario’ 레코드의 ‘graph has facts to add’ 값은 연결된 ‘graph’ 레코드가 ‘facts to add’ 항목이 있는 경우에 참입니다. |
+| **DR-137 Is Available** | 다음 중 하나 이상에 해당하는 경우(‘fact baseline’ 값이 “next” 이외의 값인 경우 또는 ‘graph has facts to add’ 플래그가 설정된 경우), ‘scenario’ 레코드는 ‘available’에 해당하는 것으로 간주됩니다. |
+| **DR-138 Name** | ‘scenario fact change’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario fact change ID’ 값과 같습니다. |
+| **DR-139 Name** | ‘scenario rule setting’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario rule setting ID’ 값과 같습니다. |
+| **DR-140 Name** | ‘node layout’ 레코드의 ‘name’ 값은 같은 레코드의 ‘node layout ID’ 값과 같습니다. |
+| **DR-141 Name** | ‘layout slot’ 레코드의 ‘name’ 값은 같은 레코드의 ‘layout slot ID’ 값과 같습니다. |
+| **DR-142 Name** | ‘page text’ 레코드의 ‘name’ 값은 같은 레코드의 ‘page text ID’ 값과 같습니다. |
+| **DR-143 Name** | ‘engine’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-144 Name** | ‘rulebook tool’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
 
 ## 5 스키마 추적성
 
@@ -862,6 +1202,7 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Statements.Source** | 수식 | `If(IsBuiltIn, BuiltInSourceText, UserSourceText)` |
 | **Statements.SubjectPropertyKey** | 수식 | `Concat(Subject, "\|", Property)` |
 | **Statements.LatestSiblingActivationSeq** | 집계 | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
+| **Statements.IsInEffectWhenStated** | 수식 | `And(ActivationSeq > 0, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.IsInEffect** | 수식 | `And(IsStated, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.ListedUnit** | 수식 | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | 수식 | `If(IsInEffect, 1, 0)` |

@@ -257,6 +257,7 @@ _ƒ indica una columna calculada._
 | Source | Determinado por prioridad: el built in source text si el indicador «built in» está activado; en todos los demás casos, el user source text. | _Order 2. Where a listed fact came from._ |
 | Subject Property Key | Calculado como el subject, seguido de «|», seguido de el property. | _Order 1. Groups the values one subject has for one property._ |
 | Latest Sibling Activation Seq | El mayor valor de activation seq entre los statements relacionados con el statement. | _Order 2. The most recent activation among this subject's values for this property._ |
+| Is in Effect When Stated | Verdadero cuando se cumple todo lo siguiente: el activation seq es mayor que 0 y se cumple al menos una de las siguientes: el indicador «property has one current value» no está activado o el activation seq es el latest sibling activation seq. | _Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
 | Is in Effect | Verdadero cuando se cumple todo lo siguiente: el indicador «stated» está activado y se cumple al menos una de las siguientes: el indicador «property has one current value» no está activado o el activation seq es el latest sibling activation seq. | _Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
 | Listed Unit | Determinado por prioridad: 1 si el indicador «listed» está activado; en todos los demás casos, 0. | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | Determinado por prioridad: 1 si el indicador «in effect» está activado; en todos los demás casos, 0. | _Order 4. 1 when the fact is in effect._ |
@@ -292,11 +293,11 @@ _ƒ indica una columna calculada._
 <details open>
 <summary>Datos de ejemplo</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Inverse Firings ƒ | Count of Symmetric Firings ƒ | Holds Before Chain ƒ | Count of Chain Firings ƒ | Holds Before Typing ƒ | Count of Type Firings ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Pre Chain Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | 1 | 1 | 0 | false | 0 | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 1 | 0 | 0 | — | 1.0 | — | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Inverse Firings ƒ | Count of Symmetric Firings ƒ | Holds Before Chain ƒ | Count of Chain Firings ƒ | Holds Before Typing ƒ | Count of Type Firings ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Pre Chain Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 1 | 0 | 0 | — | 1.0 | — | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false |
 
 _ƒ indica una columna calculada._
 
@@ -533,7 +534,7 @@ _ƒ indica una columna calculada._
 | **Engine** | The execution engines the page can be computed by. Each is a build output of this rulebook. | — |
 | Label | Un atributo definido. | _The engine's name in the switcher._ |
 | Substrate | Un atributo definido. | _The conformance harness's name for this substrate._ |
-| Is Default | Verdadero cuando una cadena vacía. | _The engine a new visitor starts on._ |
+| Is Default | Verdadero cuando una cadena vacía. | _The engine Talisman's explainer (the first view) is computed by, as her page runs in TypeScript in the browser; also the one a new visitor starts on in the tools._ |
 | Description | Un atributo definido. | _What computes the page on this engine._ |
 | Sort Order | Un atributo definido. | _Position in the switcher._ |
 | Name | Igual a label. | _Order 1. The engine's name._ |
@@ -543,8 +544,8 @@ _ƒ indica una columna calculada._
 
 | Label | Substrate | Is Default | Description | Sort Order | Name ƒ |
 |---|---|---|---|---|---|
-| Postgres views | effortless-postgres | true | Every value is a column of a generated view; the database computes it when the page reads it. | 1 | Postgres views |
-| TypeScript | effortless-typescript | false | The generated TypeScript computes every field from the same rows, with no database. | 2 | TypeScript |
+| Postgres views | effortless-postgres | false | Every value is a column of a generated view; the database computes it when the page reads it. | 1 | Postgres views |
+| TypeScript | effortless-typescript | true | The generated TypeScript computes every field from the same rows, with no database. | 2 | TypeScript |
 | OWL and SHACL rules | effortless-owl | false | The generated ontology and SHACL rules, run over the same rows by a SPARQL engine. | 3 | OWL and SHACL rules |
 
 _ƒ indica una columna calculada._
@@ -575,6 +576,324 @@ _ƒ indica una columna calculada._
 
 </details>
 
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
+| Table Name | Un atributo definido. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
+| Description | Un atributo definido. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
+| Is Meta Table | Verdadero cuando una cadena vacía. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
+| Is Tenant Scoped | Verdadero cuando una cadena vacía. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
+| Tenant Parent Table | Un atributo definido. | _For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through._ |
+| Tenant Parent Field | Un atributo definido. | _The field on this table that points at TenantParentTable, when tenancy is inherited from a parent._ |
+| Sort Order | Un atributo definido. | _Display order in lists and reports._ |
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Field** | One row per field of every table in this rulebook, mirrored by the Sync step. Field-level permissions point at these rows. | — |
+| ERB Table | Un atributo definido. | _The table this field belongs to._ |
+| Field Name | Un atributo definido. | _The field name as it appears in the rulebook schema._ |
+| Field Type | Un atributo definido. | _How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table._ |
+| Datatype | Un atributo definido. | _The rulebook datatype: string, integer, number, boolean, datetime._ |
+| Is Primary Key | Verdadero cuando una cadena vacía. | _True for the field that identifies a row of its table._ |
+| Description | Un atributo definido. | _What this field means. Copied from the rulebook on first sync and never overwritten afterwards._ |
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Role** | A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views. | — |
+| Title | Un atributo definido. | _Human-readable name shown in the editor._ |
+| Description | Un atributo definido. | _What this role is for and who typically holds it._ |
+| Default CRUD | Un atributo definido. | _Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override._ |
+| Default Row Filter | Un atributo definido. | _Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter._ |
+| Is Admin Equivalent | Verdadero cuando una cadena vacía. | _True for a role that bypasses every restriction and sees every table and row._ |
+| Is Tenant Exempt | Verdadero cuando una cadena vacía. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
+| Sort Order | Un atributo definido. | _Display order._ |
+
+<details open>
+<summary>Datos de ejemplo</summary>
+
+| Title | Description | Default CRUD | Default Row Filter | Is Admin Equivalent | Is Tenant Exempt | Sort Order |
+|---|---|---|---|---|---|---|
+| Administrator | Sees and changes everything. The project owner holds it. | CRUD | — | true | true | 1 |
+| Reader | A visitor who explores the ontology, adds facts and switches rules to see what follows. | CRUD | — | false | false | 2 |
+| Ontology editor | The person who keeps the cast, facts and rules up to date. | CRUD | — | false | false | 3 |
+
+</details>
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB User** | The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id. | — |
+| Email Address | Un atributo definido. | _The email address the user signs in with. Unique._ |
+| Display Name | Un atributo definido. | _Name shown in the application._ |
+| ERB Role | Un atributo definido. | _The role this user holds._ |
+| External User ID | Un atributo definido. | _The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email._ |
+| Is Active | Verdadero cuando una cadena vacía. | _False disables the account without deleting its history._ |
+
+<details open>
+<summary>Datos de ejemplo</summary>
+
+| Email Address | Display Name | External User ID | Is Active |
+|---|---|---|---|
+| ej@effortlessapi.com | Ej effortless | — | true |
+
+</details>
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Role Table Permission** | A per-table override of one role default CRUD and row filter. A table with no row here inherits the role defaults. | — |
+| ERB Role | Un atributo definido. | _The role this override belongs to._ |
+| ERB Table | Un atributo definido. | _The table being overridden._ |
+| CRUD | Un atributo definido. | _Permissions for this table as a subset of C, R, U and D. Empty means no access._ |
+| Row Filter | Un atributo definido. | _Row restriction for this table as a predicate; may use {{variable}} placeholders. Empty falls back to the role default filter._ |
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Role Field Permission** | A per-field override for one role, used to hide or protect individual columns such as cost, margin or personal data that the table-level grant would otherwise expose. | — |
+| ERB Role | Un atributo definido. | _The role this override belongs to._ |
+| ERB Field | Un atributo definido. | _The field being overridden._ |
+| CRUD | Un atributo definido. | _Permissions for this field as a subset of C, R, U and D. Omitting R removes the column from the role view; omitting U removes it from the role update grant._ |
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Context Variable** | The identity facts a row filter may refer to as {{name}}. Each becomes a generated helper function app.name() that reads the current transaction token or resolves from other helpers. Seeded with user_id, email and role. | — |
+| Datatype | Un atributo definido. | _The value type: string, integer, number or boolean. Drives the cast applied in generated SQL._ |
+| Source | Un atributo definido. | _jwt-claim to read a claim from the transaction token, or resolver to compute the value with ResolverSql._ |
+| Claim Path | Un atributo definido. | _For jwt-claim: the claim to read, for example email or app_metadata.tenant._ |
+| Resolver SQL | Un atributo definido. | _For resolver: a SQL expression returning one value; may call other helpers such as app.email()._ |
+| Description | Un atributo definido. | _What this variable represents and where its value ultimately comes from._ |
+
+<details open>
+<summary>Datos de ejemplo</summary>
+
+| Datatype | Source | Claim Path | Resolver SQL | Description |
+|---|---|---|---|---|
+| string | jwt-claim | sub | — | The identity provider subject of the signed-in user. |
+| string | jwt-claim | email | — | The email address of the signed-in user. |
+| string | resolver | — | select erb_role from public.vw_erb_users where lower(email_address) = lower(app.email()) limit 1 | The role of the signed-in user, looked up in ERBUsers by email. |
+
+</details>
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Package** | The commercial packages work is sold in. Every epic and feature routes to one package. | — |
+| Title | Un atributo definido. | _Package name shown in the report._ |
+| Description | Un atributo definido. | _One or two sentences on what the package gives, shown under its title on the proposal._ |
+| Primary Phase | Un atributo definido. | _The build phase this package is mainly delivered in._ |
+| Sort Order | Un atributo definido. | _Display order._ |
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Epic** | The large themes user stories are grouped under. Each epic belongs to one package. | — |
+| Title | Un atributo definido. | _Epic name shown in the report._ |
+| Description | Un atributo definido. | _One line on what the epic covers, shown under its title on the proposal._ |
+| Price Adjustment | Un atributo definido. | _The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none._ |
+| Single Package | Verdadero cuando una cadena vacía. | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
+| Image URL | Un atributo definido. | _A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| ERB Package | Un atributo definido. | _The package this epic is sold as part of._ |
+| Sort Order | Un atributo definido. | _Display order within the package._ |
+
+<details open>
+<summary>Datos de ejemplo</summary>
+
+| Title | Description | Price Adjustment | Single Package | Image URL | Sort Order |
+|---|---|---|---|---|---|
+| The explainer page | What a reader can do on day one: see the cast and their links, add a fact, flip a rule and be told why something follows. | — | — | — | 1 |
+| Making it your own | How an editor changes the people, places, facts and rules, keeps the changes and checks the answers agree. | — | — | — | 2 |
+
+</details>
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Feature** | A concrete capability within an epic. Stories point at a feature, and the feature routes them to a package. | — |
+| Title | Un atributo definido. | _Feature name._ |
+| ERB Epic | Un atributo definido. | _The epic this feature belongs to._ |
+| ERB Package | Un atributo definido. | _The package this feature is delivered in; blank inherits the epic package._ |
+| Sort Order | Un atributo definido. | _Display order within the epic._ |
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Effort Class** | Complexity bands a story is placed in. The weight multiplies acceptance criteria into units of work, so it moves the price. The most demanding band must be named G3. | — |
+| Title | Un atributo definido. | _Band name such as Routine or Demanding._ |
+| Complexity Weight | Un atributo definido. | _Multiplier applied per acceptance criterion. Must be non-zero for any band a story uses._ |
+| Sort Order | Un atributo definido. | _Display order from easiest to hardest._ |
+
+<details open>
+<summary>Datos de ejemplo</summary>
+
+| Title | Complexity Weight | Sort Order |
+|---|---|---|
+| Routine | 1 | 1 |
+| Involved | 1.6 | 2 |
+| Demanding | 2.5 | 3 |
+
+</details>
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Delivery Discipline** | How every quoted price divides across kinds of work. The client-visible shares must sum to 100. | — |
+| Title | Un atributo definido. | _Discipline name._ |
+| Share Percent | Un atributo definido. | _Percentage of every price attributed to this discipline._ |
+| Description | Un atributo definido. | _What this discipline covers._ |
+| Client Visible | Verdadero cuando una cadena vacía. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
+| Sort Order | Un atributo definido. | _Display order._ |
+
+<details open>
+<summary>Datos de ejemplo</summary>
+
+| Title | Share Percent | Description | Client Visible | Sort Order |
+|---|---|---|---|---|
+| Build | 70 | Modelling and generation. | true | 1 |
+| Assurance | 30 | Testing and acceptance. | true | 2 |
+
+</details>
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Build Phase** | The phases work is scheduled and priced in. Exactly one phase is the current bid. | — |
+| Phase Number | Un atributo definido. | _Ordinal of this phase in the plan._ |
+| Title | Un atributo definido. | _Phase name shown in the report._ |
+| Description | Un atributo definido. | _One or two sentences on what the phase delivers, shown under its title on the proposal._ |
+| Price Adjustment | Un atributo definido. | _The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices._ |
+| Single Package | Verdadero cuando una cadena vacía. | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
+| Image URL | Un atributo definido. | _A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| Quoted Price | Un atributo definido. | _The price quoted for this phase, in the currency of the proposal._ |
+| Duration Months | Un atributo definido. | _Planned duration in months._ |
+| Phase Kind | Un atributo definido. | _fixed-price, time-and-materials or priced-option. Drives the commercial grouping._ |
+| Is Current Bid | Verdadero cuando una cadena vacía. | _True for the single phase this document is asking for._ |
+
+<details open>
+<summary>Datos de ejemplo</summary>
+
+| Phase Number | Title | Description | Price Adjustment | Single Package | Image URL | Quoted Price | Duration Months | Phase Kind | Is Current Bid |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | The first release | A working explainer for your ontology: readers see the town as a graph, add facts, switch rules on and off and see why each conclusion holds, and your editors keep the facts up to date in grids and Excel. Everything computes from one rulebook, so the answers on the page are always the answers of the rules. | — | — | — | — | — | fixed-price | true |
+
+</details>
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB User Story** | The atom of scope: one selectable piece of work, placed in a phase, an epic, a feature and an effort class. | — |
+| Req ID | Un atributo definido. | _The requirement identifier shown to the client, for example ACC-01._ |
+| Story Text | Un atributo definido. | _The story in the form: as a role I can do something so that outcome._ |
+| Short Title | Un atributo definido. | _What the person gets, in a few words, the line the proposal leads with (for example "My wallet"). Blank shows the story text._ |
+| Description | Un atributo definido. | _What the story gives, as the proposal tells it: a sentence or a short paragraph in plain words (Markdown). The story text stays the formal statement._ |
+| Image URL | Un atributo definido. | _A picture shown with the story on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| ERB Build Phase | Un atributo definido. | _The phase this story is delivered in._ |
+| ERB Epic | Un atributo definido. | _The epic this story sits under. Read directly, not inferred through the feature._ |
+| ERB Feature | Un atributo definido. | _The feature this story implements._ |
+| ERB Effort Class | Un atributo definido. | _The complexity band, chosen by what the work is._ |
+| Depends on Story | Un atributo definido. | _A story that must exist before this one. Drives the scope cascade; must be acyclic._ |
+| Needs New Rulebook Modelling | Verdadero cuando una cadena vacía. | _True when delivering this story requires new core modelling in the rulebook._ |
+| Spike Coverage Percent | Un atributo definido. | _How much of this story was prototyped before the bid, as a percentage._ |
+| Rulebook Gap Note | Un atributo definido. | _The note shown when the story needs new modelling._ |
+| Roadblock | Un atributo definido. | _When set, the story is waiting on someone outside the build._ |
+| Is in Scope | Verdadero cuando una cadena vacía. | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
+| ERB Role | Un atributo definido. | _The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off._ |
+| Price | Un atributo definido. | _The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price._ |
+| Priority | Un atributo definido. | _Order of importance, 1 first. The proposal menu lists stories in this order within an epic._ |
+| Is Offered | Verdadero cuando una cadena vacía. | _False keeps the story off the proposal menu. Blank counts as offered._ |
+| Is Included by Default | Verdadero cuando una cadena vacía. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
+| Is Required | Verdadero cuando una cadena vacía. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
+
+<details open>
+<summary>Datos de ejemplo</summary>
+
+| Req ID | Story Text | Short Title | Description | Image URL | Needs New Rulebook Modelling | Spike Coverage Percent | Rulebook Gap Note | Roadblock | Is in Scope | ERB Role | Price | Priority | Is Offered | Is Included by Default | Is Required |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| US-001 | As a Reader, I can see the people, places and classes as a graph with their links, so that I understand who is related to whom. | See the town as a graph | The first thing a reader sees: every person and place with a portrait, and the stated facts drawn as links between them. | — | — | — | — | — | false | customer | 200 | 1 | true | true | true |
+| US-002 | As a Reader, I can state a new fact, so that I see what follows from it. | Add a fact and watch it ripple | A small form to say something new about the cast; the graph updates and anything newly concluded is marked as concluded. | — | — | — | — | — | false | customer | 200 | 2 | true | true | false |
+| US-003 | As a Reader, I can switch each rule on or off, so that I see what each rule contributes. | Switch the rules on and off | One switch per rule. Turning one off removes what only it concluded; turning it on brings it back. | — | — | — | — | — | false | customer | 200 | 3 | true | true | true |
+
+</details>
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Acceptance Criterion** | What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger. | — |
+| ERB User Story | Un atributo definido. | _The story this criterion belongs to._ |
+| Criterion | Un atributo definido. | _The testable statement._ |
+| Sort Order | Un atributo definido. | _The order criteria are read in._ |
+| Depends on Criterion | Un atributo definido. | _A criterion that must pass before this one is meaningful._ |
+| Is Accepted | Verdadero cuando una cadena vacía. | _True once the client has accepted this criterion as met._ |
+| Accepted At | Un atributo definido. | _When IsAccepted was last set true. Cleared when the acceptance is withdrawn._ |
+| Accepted by | Un atributo definido. | _Who accepted it: an email address or a name. Blank when the editor does not know._ |
+
+<details open>
+<summary>Datos de ejemplo</summary>
+
+| Criterion | Sort Order | Is Accepted | Accepted At | Accepted by |
+|---|---|---|---|---|
+| Every person and place in the cast appears as a node with a portrait or a label. | 1 | false | — | — |
+| Each stated fact is drawn as a labelled link between its two nodes. | 2 | false | — | — |
+| The graph fits and is readable on a phone screen 360px wide. | 3 | false | — | — |
+
+</details>
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Proposal Section** | Your own prose for the proposal, keyed by section. A meta table that drives the document only. | — |
+| Section Key | Un atributo definido. | _Which section this targets, for example what-this-is or cost-curve._ |
+| Title | Un atributo definido. | _Heading override; blank keeps the shipped heading._ |
+| Body | Un atributo definido. | _The prose. Supports **bold**, *italic* and {placeholder} facts._ |
+| Mode | Un atributo definido. | _replace, append or prepend; default append._ |
+| Sort Order | Un atributo definido. | _Order within a section key._ |
+| Client Visible | Verdadero cuando una cadena vacía. | _False hides this row from the client-facing document._ |
+
+<details open>
+<summary>Datos de ejemplo</summary>
+
+| Section Key | Title | Body | Mode | Sort Order | Client Visible |
+|---|---|---|---|---|---|
+| masthead | The South Park Ontology Explainer | — | — | 1 | true |
+| thesis | An ontology people can poke, and be told why | A page where readers add a fact, flip a rule and see exactly what follows and why, backed by editing tools for the people who keep it current. You pick from {{stories}} stories; your pick comes to {{total}}. | — | 2 | true |
+
+</details>
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Status Snapshot** | The delivery status at one moment, appended whenever acceptance or scope changes, so progress over time is a list of rows (a burn-up), not git archaeology. Counts cover the in-scope stories only. | — |
+| Taken At | Un atributo definido. | _When this status was recorded._ |
+| ERB Build Phase | Un atributo definido. | _The phase that was the current bid when the snapshot was taken._ |
+| Stories in Scope | Un atributo definido. | _How many stories were in scope._ |
+| Criteria Total | Un atributo definido. | _Acceptance criteria across the in-scope stories._ |
+| Criteria Accepted | Un atributo definido. | _Of those, how many were accepted._ |
+| Units Total | Un atributo definido. | _Units of work in scope: criteria times their story effort weight._ |
+| Units Accepted | Un atributo definido. | _Units of work accepted._ |
+| Accepted Percent | Un atributo definido. | _UnitsAccepted as a percentage of UnitsTotal, 0 to 100._ |
+| Note | Un atributo definido. | _What changed, for example criterion acc-01-a accepted._ |
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Story Dependency** | One row per prerequisite: the story cannot be delivered without the one it depends on. A story may need several. Together with ERBUserStories.DependsOnStory these edges must stay acyclic; picking a story brings every prerequisite, dropping one takes every dependent. | — |
+| ERB User Story | Un atributo definido. | _The story that has the prerequisite._ |
+| Depends on Story | Un atributo definido. | _The story it needs first._ |
+| Note | Un atributo definido. | _Why the dependency exists, when it is not obvious._ |
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Proposal Line** | Proposal lines beyond the stories: a deliverable we build, a service, a licence, maintenance, or a third party cost passed through at cost. Every amount is a stored number. The build total of a pick is its stories plus its one-time build lines; a percent line is a percent of that build total, worked out at pick time. | — |
+| Title | Un atributo definido. | _The line as the customer reads it._ |
+| Description | Un atributo definido. | _What it covers._ |
+| Kind | Un atributo definido. | _build (a deliverable we build: counts toward the build total), service (time-based work such as lab or field-trial support), license, maintenance, pass-through (a third party cost charged at cost: never discounted, shown apart from our price) or other._ |
+| Basis | Un atributo definido. | _fixed (Amount), percent (Percent of the picked build total: stories plus one-time build lines) or hourly (Hours times HourlyRate)._ |
+| Amount | Un atributo definido. | _The amount of a fixed line._ |
+| Percent | Un atributo definido. | _The percent of a percent line, 0 to 100._ |
+| Hours | Un atributo definido. | _The hours of an hourly line._ |
+| Hourly Rate | Un atributo definido. | _The rate of an hourly line._ |
+| Recurrence | Un atributo definido. | _one-time, monthly or yearly._ |
+| Yearly Amount | Un atributo definido. | _For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only._ |
+| Is Optional | Verdadero cuando una cadena vacía. | _True lets the customer leave the line out._ |
+| Is Included by Default | Verdadero cuando una cadena vacía. | _For an optional line: true ticks it when the proposal first opens._ |
+| Is Estimate | Verdadero cuando una cadena vacía. | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
+| Line Group | Un atributo definido. | _The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind._ |
+| Sort Order | Un atributo definido. | _Display order._ |
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **ERB Discount Tier** | Volume discount tiers. When the discountable total of a pick (every one-time line and story that is not pass-through) reaches MinimumAmount, Percent comes off it; the highest tier reached applies. Recurring and pass-through amounts are never discounted. | — |
+| Title | Un atributo definido. | _The tier as the customer reads it._ |
+| Minimum Amount | Un atributo definido. | _The discountable total at which the tier starts._ |
+| Percent | Un atributo definido. | _The discount, 0 to 100._ |
+| Sort Order | Un atributo definido. | _Display order._ |
+
 ## 2 Tipos de hechos
 
 - un **firing kind** referencia exactamente un **rule**
@@ -598,6 +917,26 @@ _ƒ indica una columna calculada._
 - un **scenario fact change** referencia exactamente un **property**
 - un **scenario rule setting** referencia exactamente un **scenario**
 - un **scenario rule setting** referencia exactamente un **rule**
+- un **ERB table** puede referenciar un **ERB table**
+- un **ERB field** puede referenciar un **ERB table**
+- un **ERB user** puede referenciar un **ERB role**
+- un **ERB role table permission** puede referenciar un **ERB role**
+- un **ERB role table permission** puede referenciar un **ERB table**
+- un **ERB role field permission** puede referenciar un **ERB role**
+- un **ERB role field permission** puede referenciar un **ERB field**
+- un **ERB package** puede referenciar un **ERB build phase**
+- un **ERB epic** puede referenciar un **ERB package**
+- un **ERB feature** puede referenciar un **ERB epic**
+- un **ERB feature** puede referenciar un **ERB package**
+- un **ERB user story** puede referenciar un **ERB build phase**
+- un **ERB user story** puede referenciar un **ERB epic**
+- un **ERB user story** puede referenciar un **ERB feature**
+- un **ERB user story** puede referenciar un **ERB effort class**
+- un **ERB user story** puede referenciar un **ERB user story**
+- un **ERB acceptance criterion** puede referenciar un **ERB user story**
+- un **ERB acceptance criterion** puede referenciar un **ERB acceptance criterion**
+- un **ERB status snapshot** puede referenciar un **ERB build phase**
+- un **ERB story dependency** puede referenciar un **ERB user story**
 
 ## 3 Reglas operativas
 
@@ -713,92 +1052,93 @@ tosca — una señal para una reescritura opcional, no un defecto._
 | **DR-55 Source** | El campo «source» del statement se determina según la siguiente prioridad:<br>1. el built in source text, si el indicador «built in» está activado;<br>2. en todos los demás casos, el user source text. |
 | **DR-56 Subject Property Key** | Un statement: subject property key se calcula como el subject, seguido de «|», seguido de el property. |
 | **DR-57 Latest Sibling Activation Seq** | Un statement: latest sibling activation seq es el mayor valor de activation seq entre los statements relacionados con el statement. |
-| **DR-58 Is in Effect** | Un statement se considera in effect si se cumple todo lo siguiente: el indicador «stated» está activado y se cumple al menos una de las siguientes: el indicador «property has one current value» no está activado o el activation seq es el latest sibling activation seq. |
-| **DR-59 Listed Unit** | El campo «listed unit» del statement se determina según la siguiente prioridad:<br>1. 1, si el indicador «listed» está activado;<br>2. en todos los demás casos, 0. |
-| **DR-60 In Effect Unit** | El campo «in effect unit» del statement se determina según la siguiente prioridad:<br>1. 1, si el indicador «in effect» está activado;<br>2. en todos los demás casos, 0. |
-| **DR-61 Listed Off Unit** | El campo «listed off unit» del statement se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «listed» está activado y el indicador «in effect» no está activado;<br>2. en todos los demás casos, 0. |
-| **DR-62 Is Next to Add** | Un statement se considera un next to add si se cumple todo lo siguiente: el listed off unit es 1 y el sort order es el next fact sort order. |
-| **DR-63 Count of Inverse Firings** | Un statement: count of inverse firings es el total de inverse fired unit entre los firings relacionados con el statement. |
-| **DR-64 Count of Symmetric Firings** | Un statement: count of symmetric firings es el total de symmetric fired unit entre los firings relacionados con el statement. |
-| **DR-65 Holds Before Chain** | Un statement se considera que cumple: before chain si el IF de el OR de el is in effect; el count of inverse firings es mayor que 0; y el count of symmetric firings es mayor que 0 y verdadero. |
-| **DR-66 Count of Chain Firings** | Un statement: count of chain firings es el total de chain fired unit entre los firings relacionados con el statement. |
-| **DR-67 Holds Before Typing** | Un statement se considera que cumple: before typing si el IF de el OR de el holds before chain y el count of chain firings es mayor que 0 y verdadero. |
-| **DR-68 Count of Type Firings** | Un statement: count of type firings es el total de type fired unit entre los firings relacionados con el statement. |
-| **DR-69 Holds** | Un statement se considera que cumple: si el IF de el OR de el holds before typing y el count of type firings es mayor que 0 y verdadero. |
-| **DR-70 Is Conclusion** | Un statement se considera un conclusion si el IF de el AND de el holds y el indicador «in effect» no está activado y verdadero. |
-| **DR-71 Holds Unit** | El campo «holds unit» del statement se determina según la siguiente prioridad:<br>1. 1, si el indicador «holds» está activado;<br>2. en todos los demás casos, 0. |
-| **DR-72 Conclusion Unit** | El campo «conclusion unit» del statement se determina según la siguiente prioridad:<br>1. 1, si el indicador «conclusion» está activado;<br>2. en todos los demás casos, 0. |
-| **DR-73 Parent Unit** | El campo «parent unit» del statement se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «holds» está activado y el property es «isParentOf»;<br>2. en todos los demás casos, 0. |
-| **DR-74 Grandparent Unit** | El campo «grandparent unit» del statement se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «holds» está activado y el property es «isGrandparentOf»;<br>2. en todos los demás casos, 0. |
-| **DR-75 Place Unit** | El campo «place unit» del statement se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «holds» está activado y el property es «attends»;<br>2. en todos los demás casos, 0. |
-| **DR-76 First Pre Chain Order Key** | Un statement: first pre chain order key es el menor valor de pre chain order key entre los firings del statement que son pre chain fired unit. |
-| **DR-77 Snap Position** | El campo «snap position» del statement se determina según la siguiente prioridad:<br>1. el sort order, si el indicador «in effect» está activado;<br>2. 100000 más el first pre chain order key, si el indicador «holds before chain» está activado;<br>3. en todos los demás casos, 0. |
-| **DR-78 First Fired Order Key** | Un statement: first fired order key es el menor valor de order key entre los firings del statement que son fired unit. |
-| **DR-79 Count of Chosen Firings** | Un statement: count of chosen firings es el total de chosen unit entre los firings relacionados con el statement. |
-| **DR-80 Subject Node Key** | Un statement: subject node key es igual a subject. |
-| **DR-81 Object Node Key** | El campo «object node key» del statement se determina según la siguiente prioridad:<br>1. «literal|», seguido de el object value, seguido de «|», seguido de el property datatype, si el object thing está vacío;<br>2. en todos los demás casos, el object thing. |
-| **DR-82 Subject Node Kind** | Un statement: subject node kind — tomado del subject vinculado. |
-| **DR-83 Object Thing Node Kind** | Un statement: object thing node kind — tomado del object thing vinculado. |
-| **DR-84 Object Node Kind** | El campo «object node kind» del statement se determina según la siguiente prioridad:<br>1. «value», si el object thing está vacío;<br>2. en todos los demás casos, el object thing node kind. |
-| **DR-85 Object Value Node Label** | Un statement: object value node label — tomado del property vinculado. |
-| **DR-86 Count of Violations As First** | Un statement: count of violations as first es el total de violation unit entre los disjoint checks relacionados con el statement. |
-| **DR-87 Count of Violations As Second** | Un statement: count of violations as second es el total de violation unit entre los disjoint checks relacionados con el statement. |
-| **DR-88 Is in Contradiction** | Un statement se considera in contradiction si se cumple al menos una de las siguientes: el count of violations as first es mayor que 0 o el count of violations as second es mayor que 0. |
-| **DR-89 Rule Enabled** | Un firing: rule enabled es verdadero cuando el rule vinculado es enabled. |
-| **DR-90 Kind Wording** | Un firing: kind wording — tomado del kind vinculado. |
-| **DR-91 Kind Sort Order** | Un firing: kind sort order — tomado del kind vinculado. |
-| **DR-92 Target Name** | Un firing: target name — tomado del target vinculado. |
-| **DR-93 Target Subject Label** | Un firing: target subject label — tomado del target vinculado. |
-| **DR-94 Target Property Label** | Un firing: target property label — tomado del target vinculado. |
-| **DR-95 Target Object Text** | Un firing: target object text — tomado del target vinculado. |
-| **DR-96 Target is Conclusion** | Un firing: target is conclusion es verdadero cuando el target vinculado es un conclusion. |
-| **DR-97 Target Subject Node Key** | Un firing: target subject node key — tomado del target vinculado. |
-| **DR-98 Target Object Node Key** | Un firing: target object node key — tomado del target vinculado. |
-| **DR-99 Target First Fired Order Key** | Un firing: target first fired order key — tomado del target vinculado. |
-| **DR-100 First Words** | Un firing: first words — tomado del first vinculado. |
-| **DR-101 Second Words** | Un firing: second words — tomado del second vinculado. |
-| **DR-102 First is in Effect** | Un firing: first is in effect es verdadero cuando el first vinculado es in effect. |
-| **DR-103 First Holds Before Chain** | Un firing: first holds before chain es verdadero cuando el first vinculado es holds before chain. |
-| **DR-104 Second Holds Before Chain** | Un firing: second holds before chain es verdadero cuando el second vinculado es holds before chain. |
-| **DR-105 First Holds Before Typing** | Un firing: first holds before typing es verdadero cuando el first vinculado es holds before typing. |
-| **DR-106 First Property** | Un firing: first property — tomado del first vinculado. |
-| **DR-107 First Property Domain Class** | Un firing: first property domain class — tomado del first vinculado. |
-| **DR-108 First Property Range Class** | Un firing: first property range class — tomado del first vinculado. |
-| **DR-109 First Sort Order** | Un firing: first sort order — tomado del first vinculado. |
-| **DR-110 Second is in Effect** | Un firing: second is in effect es verdadero cuando el second vinculado es in effect. |
-| **DR-111 First Snap Position** | Un firing: first snap position — tomado del first vinculado. |
-| **DR-112 Second Snap Position** | Un firing: second snap position — tomado del second vinculado. |
-| **DR-113 Inverse Fired Unit** | El campo «inverse fired unit» del firing se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «rule enabled» está activado; el kind es «inverse»; y el indicador «first is in effect» está activado;<br>2. en todos los demás casos, 0. |
-| **DR-114 Symmetric Fired Unit** | El campo «symmetric fired unit» del firing se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «rule enabled» está activado; el kind es «symmetric»; y el indicador «first is in effect» está activado;<br>2. en todos los demás casos, 0. |
-| **DR-115 Chain Fired Unit** | El campo «chain fired unit» del firing se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «rule enabled» está activado; el kind es «chain»; el indicador «first holds before chain» está activado; y el indicador «second holds before chain» está activado;<br>2. en todos los demás casos, 0. |
-| **DR-116 Type Fired Unit** | El campo «type fired unit» del firing se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «rule enabled» está activado; se cumple al menos una de las siguientes: el kind es «domain» o el kind es «range»; y el indicador «first holds before typing» está activado;<br>2. en todos los demás casos, 0. |
-| **DR-117 Fired Unit** | Un firing: fired unit se calcula como el inverse fired unit más el symmetric fired unit más el chain fired unit más el type fired unit. |
-| **DR-118 Pre Chain Fired Unit** | Un firing: pre chain fired unit se calcula como el inverse fired unit más el symmetric fired unit. |
-| **DR-119 Pre Chain Order Key** | Un firing: pre chain order key se calcula como el first sort order por 10 más el kind sort order. |
-| **DR-120 Round** | El campo «round» del firing se determina según la siguiente prioridad:<br>1. 2, si se cumple todo lo siguiente: el kind es «chain» y no se da el caso de que se cumple todo lo siguiente: el indicador «first is in effect» está activado y el indicador «second is in effect» está activado;<br>2. en todos los demás casos, 1. |
-| **DR-121 Order Key** | Un firing: order key se calcula como el round por 1000000000000000 más el first snap position por 100000000 más el kind sort order por 10000000 más 0 si el second está vacío, en todos los demás casos el second snap position. |
-| **DR-122 Is Chosen** | Un firing se considera un chosen si se cumple todo lo siguiente: el fired unit es 1; el indicador «target is conclusion» está activado; y el order key es el target first fired order key. |
-| **DR-123 Chosen Unit** | El campo «chosen unit» del firing se determina según la siguiente prioridad:<br>1. 1, si el indicador «chosen» está activado;<br>2. en todos los demás casos, 0. |
-| **DR-124 Card Text** | El campo «card text» del firing se determina según la siguiente prioridad:<br>1. «Worked out by the », seguido de el kind wording, seguido de « from “», seguido de el first words, seguido de «”», seguido de « and “», seguido de el second words, seguido de «”» si el kind es «chain», en todos los demás casos « and “», seguido de el first property, seguido de « has domain », seguido de el first property domain class, seguido de «”» si el kind es «domain», en todos los demás casos « and “», seguido de el first property, seguido de « has range », seguido de el first property range class, seguido de «”», seguido de un punto, si el indicador «chosen» está activado;<br>2. en todos los demás casos, una cadena vacía. ⚠︎ mecánica <!-- rulespeak:reword --> |
-| **DR-125 Name** | Un firing: name es igual a firing ID. |
-| **DR-126 Rule Enabled** | Un disjoint check: rule enabled es verdadero cuando el rule vinculado es enabled. |
-| **DR-127 First Holds** | Un disjoint check: first holds es verdadero cuando el first vinculado es holds. |
-| **DR-128 Second Holds** | Un disjoint check: second holds es verdadero cuando el second vinculado es holds. |
-| **DR-129 Subject Label** | Un disjoint check: subject label — tomado del first vinculado. |
-| **DR-130 Object Label** | Un disjoint check: object label — tomado del first vinculado. |
-| **DR-131 Violation Unit** | El campo «violation unit» del disjoint check se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «rule enabled» está activado; el indicador «first holds» está activado; y el indicador «second holds» está activado;<br>2. en todos los demás casos, 0. |
-| **DR-132 Alarm Text** | El campo «alarm text» del disjoint check se determina según la siguiente prioridad:<br>1. «Contradiction found. », seguido de el subject label, seguido de « is recorded as both parent and spouse of », seguido de el object label, seguido de «. Check those facts and the selected disjoint rule.», si el violation unit es 1;<br>2. en todos los demás casos, una cadena vacía. |
-| **DR-133 Name** | Un disjoint check: name es igual a disjoint check ID. |
-| **DR-134 Name** | Un scenario: name es igual a label. |
-| **DR-135 Graph Has Facts to Add** | Un scenario: graph has facts to add es verdadero cuando el graph vinculado tiene un facts to add. |
-| **DR-136 Is Available** | Un scenario se considera available si se cumple al menos una de las siguientes: el fact baseline no es «next» o el indicador «graph has facts to add» está activado. |
-| **DR-137 Name** | Un scenario fact change: name es igual a scenario fact change ID. |
-| **DR-138 Name** | Un scenario rule setting: name es igual a scenario rule setting ID. |
-| **DR-139 Name** | Un node layout: name es igual a node layout ID. |
-| **DR-140 Name** | Un layout slot: name es igual a layout slot ID. |
-| **DR-141 Name** | Un page text: name es igual a page text ID. |
-| **DR-142 Name** | Un engine: name es igual a label. |
-| **DR-143 Name** | Un rulebook tool: name es igual a label. |
+| **DR-58 Is in Effect When Stated** | Un statement se considera in effect when stated si se cumple todo lo siguiente: el activation seq es mayor que 0 y se cumple al menos una de las siguientes: el indicador «property has one current value» no está activado o el activation seq es el latest sibling activation seq. |
+| **DR-59 Is in Effect** | Un statement se considera in effect si se cumple todo lo siguiente: el indicador «stated» está activado y se cumple al menos una de las siguientes: el indicador «property has one current value» no está activado o el activation seq es el latest sibling activation seq. |
+| **DR-60 Listed Unit** | El campo «listed unit» del statement se determina según la siguiente prioridad:<br>1. 1, si el indicador «listed» está activado;<br>2. en todos los demás casos, 0. |
+| **DR-61 In Effect Unit** | El campo «in effect unit» del statement se determina según la siguiente prioridad:<br>1. 1, si el indicador «in effect» está activado;<br>2. en todos los demás casos, 0. |
+| **DR-62 Listed Off Unit** | El campo «listed off unit» del statement se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «listed» está activado y el indicador «in effect» no está activado;<br>2. en todos los demás casos, 0. |
+| **DR-63 Is Next to Add** | Un statement se considera un next to add si se cumple todo lo siguiente: el listed off unit es 1 y el sort order es el next fact sort order. |
+| **DR-64 Count of Inverse Firings** | Un statement: count of inverse firings es el total de inverse fired unit entre los firings relacionados con el statement. |
+| **DR-65 Count of Symmetric Firings** | Un statement: count of symmetric firings es el total de symmetric fired unit entre los firings relacionados con el statement. |
+| **DR-66 Holds Before Chain** | Un statement se considera que cumple: before chain si el IF de el OR de el is in effect; el count of inverse firings es mayor que 0; y el count of symmetric firings es mayor que 0 y verdadero. |
+| **DR-67 Count of Chain Firings** | Un statement: count of chain firings es el total de chain fired unit entre los firings relacionados con el statement. |
+| **DR-68 Holds Before Typing** | Un statement se considera que cumple: before typing si el IF de el OR de el holds before chain y el count of chain firings es mayor que 0 y verdadero. |
+| **DR-69 Count of Type Firings** | Un statement: count of type firings es el total de type fired unit entre los firings relacionados con el statement. |
+| **DR-70 Holds** | Un statement se considera que cumple: si el IF de el OR de el holds before typing y el count of type firings es mayor que 0 y verdadero. |
+| **DR-71 Is Conclusion** | Un statement se considera un conclusion si el IF de el AND de el holds y el indicador «in effect» no está activado y verdadero. |
+| **DR-72 Holds Unit** | El campo «holds unit» del statement se determina según la siguiente prioridad:<br>1. 1, si el indicador «holds» está activado;<br>2. en todos los demás casos, 0. |
+| **DR-73 Conclusion Unit** | El campo «conclusion unit» del statement se determina según la siguiente prioridad:<br>1. 1, si el indicador «conclusion» está activado;<br>2. en todos los demás casos, 0. |
+| **DR-74 Parent Unit** | El campo «parent unit» del statement se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «holds» está activado y el property es «isParentOf»;<br>2. en todos los demás casos, 0. |
+| **DR-75 Grandparent Unit** | El campo «grandparent unit» del statement se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «holds» está activado y el property es «isGrandparentOf»;<br>2. en todos los demás casos, 0. |
+| **DR-76 Place Unit** | El campo «place unit» del statement se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «holds» está activado y el property es «attends»;<br>2. en todos los demás casos, 0. |
+| **DR-77 First Pre Chain Order Key** | Un statement: first pre chain order key es el menor valor de pre chain order key entre los firings del statement que son pre chain fired unit. |
+| **DR-78 Snap Position** | El campo «snap position» del statement se determina según la siguiente prioridad:<br>1. el sort order, si el indicador «in effect» está activado;<br>2. 100000 más el first pre chain order key, si el indicador «holds before chain» está activado;<br>3. en todos los demás casos, 0. |
+| **DR-79 First Fired Order Key** | Un statement: first fired order key es el menor valor de order key entre los firings del statement que son fired unit. |
+| **DR-80 Count of Chosen Firings** | Un statement: count of chosen firings es el total de chosen unit entre los firings relacionados con el statement. |
+| **DR-81 Subject Node Key** | Un statement: subject node key es igual a subject. |
+| **DR-82 Object Node Key** | El campo «object node key» del statement se determina según la siguiente prioridad:<br>1. «literal|», seguido de el object value, seguido de «|», seguido de el property datatype, si el object thing está vacío;<br>2. en todos los demás casos, el object thing. |
+| **DR-83 Subject Node Kind** | Un statement: subject node kind — tomado del subject vinculado. |
+| **DR-84 Object Thing Node Kind** | Un statement: object thing node kind — tomado del object thing vinculado. |
+| **DR-85 Object Node Kind** | El campo «object node kind» del statement se determina según la siguiente prioridad:<br>1. «value», si el object thing está vacío;<br>2. en todos los demás casos, el object thing node kind. |
+| **DR-86 Object Value Node Label** | Un statement: object value node label — tomado del property vinculado. |
+| **DR-87 Count of Violations As First** | Un statement: count of violations as first es el total de violation unit entre los disjoint checks relacionados con el statement. |
+| **DR-88 Count of Violations As Second** | Un statement: count of violations as second es el total de violation unit entre los disjoint checks relacionados con el statement. |
+| **DR-89 Is in Contradiction** | Un statement se considera in contradiction si se cumple al menos una de las siguientes: el count of violations as first es mayor que 0 o el count of violations as second es mayor que 0. |
+| **DR-90 Rule Enabled** | Un firing: rule enabled es verdadero cuando el rule vinculado es enabled. |
+| **DR-91 Kind Wording** | Un firing: kind wording — tomado del kind vinculado. |
+| **DR-92 Kind Sort Order** | Un firing: kind sort order — tomado del kind vinculado. |
+| **DR-93 Target Name** | Un firing: target name — tomado del target vinculado. |
+| **DR-94 Target Subject Label** | Un firing: target subject label — tomado del target vinculado. |
+| **DR-95 Target Property Label** | Un firing: target property label — tomado del target vinculado. |
+| **DR-96 Target Object Text** | Un firing: target object text — tomado del target vinculado. |
+| **DR-97 Target is Conclusion** | Un firing: target is conclusion es verdadero cuando el target vinculado es un conclusion. |
+| **DR-98 Target Subject Node Key** | Un firing: target subject node key — tomado del target vinculado. |
+| **DR-99 Target Object Node Key** | Un firing: target object node key — tomado del target vinculado. |
+| **DR-100 Target First Fired Order Key** | Un firing: target first fired order key — tomado del target vinculado. |
+| **DR-101 First Words** | Un firing: first words — tomado del first vinculado. |
+| **DR-102 Second Words** | Un firing: second words — tomado del second vinculado. |
+| **DR-103 First is in Effect** | Un firing: first is in effect es verdadero cuando el first vinculado es in effect. |
+| **DR-104 First Holds Before Chain** | Un firing: first holds before chain es verdadero cuando el first vinculado es holds before chain. |
+| **DR-105 Second Holds Before Chain** | Un firing: second holds before chain es verdadero cuando el second vinculado es holds before chain. |
+| **DR-106 First Holds Before Typing** | Un firing: first holds before typing es verdadero cuando el first vinculado es holds before typing. |
+| **DR-107 First Property** | Un firing: first property — tomado del first vinculado. |
+| **DR-108 First Property Domain Class** | Un firing: first property domain class — tomado del first vinculado. |
+| **DR-109 First Property Range Class** | Un firing: first property range class — tomado del first vinculado. |
+| **DR-110 First Sort Order** | Un firing: first sort order — tomado del first vinculado. |
+| **DR-111 Second is in Effect** | Un firing: second is in effect es verdadero cuando el second vinculado es in effect. |
+| **DR-112 First Snap Position** | Un firing: first snap position — tomado del first vinculado. |
+| **DR-113 Second Snap Position** | Un firing: second snap position — tomado del second vinculado. |
+| **DR-114 Inverse Fired Unit** | El campo «inverse fired unit» del firing se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «rule enabled» está activado; el kind es «inverse»; y el indicador «first is in effect» está activado;<br>2. en todos los demás casos, 0. |
+| **DR-115 Symmetric Fired Unit** | El campo «symmetric fired unit» del firing se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «rule enabled» está activado; el kind es «symmetric»; y el indicador «first is in effect» está activado;<br>2. en todos los demás casos, 0. |
+| **DR-116 Chain Fired Unit** | El campo «chain fired unit» del firing se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «rule enabled» está activado; el kind es «chain»; el indicador «first holds before chain» está activado; y el indicador «second holds before chain» está activado;<br>2. en todos los demás casos, 0. |
+| **DR-117 Type Fired Unit** | El campo «type fired unit» del firing se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «rule enabled» está activado; se cumple al menos una de las siguientes: el kind es «domain» o el kind es «range»; y el indicador «first holds before typing» está activado;<br>2. en todos los demás casos, 0. |
+| **DR-118 Fired Unit** | Un firing: fired unit se calcula como el inverse fired unit más el symmetric fired unit más el chain fired unit más el type fired unit. |
+| **DR-119 Pre Chain Fired Unit** | Un firing: pre chain fired unit se calcula como el inverse fired unit más el symmetric fired unit. |
+| **DR-120 Pre Chain Order Key** | Un firing: pre chain order key se calcula como el first sort order por 10 más el kind sort order. |
+| **DR-121 Round** | El campo «round» del firing se determina según la siguiente prioridad:<br>1. 2, si se cumple todo lo siguiente: el kind es «chain» y no se da el caso de que se cumple todo lo siguiente: el indicador «first is in effect» está activado y el indicador «second is in effect» está activado;<br>2. en todos los demás casos, 1. |
+| **DR-122 Order Key** | Un firing: order key se calcula como el round por 1000000000000000 más el first snap position por 100000000 más el kind sort order por 10000000 más 0 si el second está vacío, en todos los demás casos el second snap position. |
+| **DR-123 Is Chosen** | Un firing se considera un chosen si se cumple todo lo siguiente: el fired unit es 1; el indicador «target is conclusion» está activado; y el order key es el target first fired order key. |
+| **DR-124 Chosen Unit** | El campo «chosen unit» del firing se determina según la siguiente prioridad:<br>1. 1, si el indicador «chosen» está activado;<br>2. en todos los demás casos, 0. |
+| **DR-125 Card Text** | El campo «card text» del firing se determina según la siguiente prioridad:<br>1. «Worked out by the », seguido de el kind wording, seguido de « from “», seguido de el first words, seguido de «”», seguido de « and “», seguido de el second words, seguido de «”» si el kind es «chain», en todos los demás casos « and “», seguido de el first property, seguido de « has domain », seguido de el first property domain class, seguido de «”» si el kind es «domain», en todos los demás casos « and “», seguido de el first property, seguido de « has range », seguido de el first property range class, seguido de «”», seguido de un punto, si el indicador «chosen» está activado;<br>2. en todos los demás casos, una cadena vacía. ⚠︎ mecánica <!-- rulespeak:reword --> |
+| **DR-126 Name** | Un firing: name es igual a firing ID. |
+| **DR-127 Rule Enabled** | Un disjoint check: rule enabled es verdadero cuando el rule vinculado es enabled. |
+| **DR-128 First Holds** | Un disjoint check: first holds es verdadero cuando el first vinculado es holds. |
+| **DR-129 Second Holds** | Un disjoint check: second holds es verdadero cuando el second vinculado es holds. |
+| **DR-130 Subject Label** | Un disjoint check: subject label — tomado del first vinculado. |
+| **DR-131 Object Label** | Un disjoint check: object label — tomado del first vinculado. |
+| **DR-132 Violation Unit** | El campo «violation unit» del disjoint check se determina según la siguiente prioridad:<br>1. 1, si se cumple todo lo siguiente: el indicador «rule enabled» está activado; el indicador «first holds» está activado; y el indicador «second holds» está activado;<br>2. en todos los demás casos, 0. |
+| **DR-133 Alarm Text** | El campo «alarm text» del disjoint check se determina según la siguiente prioridad:<br>1. «Contradiction found. », seguido de el subject label, seguido de « is recorded as both parent and spouse of », seguido de el object label, seguido de «. Check those facts and the selected disjoint rule.», si el violation unit es 1;<br>2. en todos los demás casos, una cadena vacía. |
+| **DR-134 Name** | Un disjoint check: name es igual a disjoint check ID. |
+| **DR-135 Name** | Un scenario: name es igual a label. |
+| **DR-136 Graph Has Facts to Add** | Un scenario: graph has facts to add es verdadero cuando el graph vinculado tiene un facts to add. |
+| **DR-137 Is Available** | Un scenario se considera available si se cumple al menos una de las siguientes: el fact baseline no es «next» o el indicador «graph has facts to add» está activado. |
+| **DR-138 Name** | Un scenario fact change: name es igual a scenario fact change ID. |
+| **DR-139 Name** | Un scenario rule setting: name es igual a scenario rule setting ID. |
+| **DR-140 Name** | Un node layout: name es igual a node layout ID. |
+| **DR-141 Name** | Un layout slot: name es igual a layout slot ID. |
+| **DR-142 Name** | Un page text: name es igual a page text ID. |
+| **DR-143 Name** | Un engine: name es igual a label. |
+| **DR-144 Name** | Un rulebook tool: name es igual a label. |
 
 ## 5 Trazabilidad al esquema
 
@@ -864,6 +1204,7 @@ la misma lógica que almacena el libro de reglas, escrita para un lector de nego
 | **Statements.Source** | fórmula | `If(IsBuiltIn, BuiltInSourceText, UserSourceText)` |
 | **Statements.SubjectPropertyKey** | fórmula | `Concat(Subject, "\|", Property)` |
 | **Statements.LatestSiblingActivationSeq** | agregado | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
+| **Statements.IsInEffectWhenStated** | fórmula | `And(ActivationSeq > 0, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.IsInEffect** | fórmula | `And(IsStated, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.ListedUnit** | fórmula | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | fórmula | `If(IsInEffect, 1, 0)` |

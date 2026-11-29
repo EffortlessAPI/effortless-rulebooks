@@ -7,7 +7,7 @@
 // edits and the server answers with the concept rulebook as it now reads.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const { esc, changeLines, showVersion, nameKinds, toolList, compareEngines, editorLink, watchFiles } = window.RulebookAdmin;
+  const { esc, changeLines, showVersion, nameKinds, toolList, compareEngines, editorLink, watchFiles, showConflict } = window.RulebookAdmin;
   const MAX_ROWS = 300;
   const GROUPS = ['individuals', 'class', 'relationship', 'values', 'attributes', 'support', 'meta'];
   const NEW = { class: 'concepts-new-class', relationship: 'concepts-new-relationship', values: 'concepts-new-values' };
@@ -78,7 +78,7 @@
     u.textContent = changes.total === 1 ? T('unsaved-one') : changes.total ? T('unsaved', { count: changes.total }) : T('unsaved-none');
     u.classList.toggle('dirty', changes.total > 0);
     showVersion($('version'), T, view.version, changes.total);
-    if (hubChangedOnDisk) say(T('admin-hub-changed'), true);
+    showConflict($('conflict'), view.conflict, { api, say, done: load });
     $('save').disabled = !changes.total;
     $('discard').disabled = !changes.total && !hubChangedOnDisk;
     $('changes').hidden = !changes.total;

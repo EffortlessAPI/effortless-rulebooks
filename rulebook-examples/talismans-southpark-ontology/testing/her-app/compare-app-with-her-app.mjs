@@ -23,7 +23,7 @@
 //
 // Usage: node testing/her-app/compare-app-with-her-app.mjs [--engine=postgres|typescript|owl|all] [--walks=4] [--steps=40] [--seed=20261126]
 import vm from 'node:vm';
-import { downloadHerPage, herPage, readHer, startApp, seeded } from './lib.mjs';
+import { downloadHerPage, herPage, readHer, startApp, seeded, ourApp, readOurs } from './lib.mjs';
 
 const arg = (name, fallback) => (process.argv.find((a) => a.startsWith(`--${name}=`)) || '').split('=')[1] || fallback;
 const WALKS = Number(arg('walks', 4)), STEPS = Number(arg('steps', 40)), SEED = Number(arg('seed', 20261126));
@@ -34,42 +34,6 @@ const NEW_NAMES = ['Kenny', 'Butters', 'Mr Garrison'];
 const LITERALS = { 'has age': ['10', '010', 'ten', '12'], 'has grade level': ['4', '5', '05', 'banana', '6'], 'has role': ['Student', 'Hall Monitor'] };
 
 // The app's page keeps the button note and form message itself; this mirrors app/public/app.js.
-function ourApp(api) {
-  const state = { page: null, note: '', formMessage: '' };
-  const apply = (r) => { state.page = r.page; return r; };
-  return {
-    state,
-    async reset() { await api('POST', '/api/admin/discard'); state.page = await api('GET', '/api/page'); state.note = ''; state.formMessage = ''; },
-    async toggleFact(i, on) { state.note = ''; apply(await api('POST', `/api/facts/${encodeURIComponent(state.page.facts[i].statement_id)}/switch`, { on })); },
-    async toggleRule(i, on) { apply(await api('POST', `/api/rules/${encodeURIComponent(state.page.rules[i].rule_id)}/switch`, { on })); },
-    async remove(i) { state.note = ''; apply(await api('POST', `/api/facts/${encodeURIComponent(state.page.facts[i].statement_id)}/remove`)); },
-    async button(id) {
-      const r = apply(await api('POST', `/api/scenarios/${id}/run`));
-      state.note = r.note;
-      if (r.clearsFormMessage) state.formMessage = '';
-    },
-    async add(s, propertyId, o) {
-      state.note = '';
-      const r = apply(await api('POST', '/api/facts', { subject: s, property: propertyId, object: o }));
-      if (r.message !== null) state.formMessage = r.message;
-    },
-  };
-}
-function readOurs(o) {
-  const p = o.state.page;
-  return {
-    facts: p.facts.map((f) => `${f.is_in_effect ? '[x]' : '[ ]'} ${f.subject_label} ${f.property_label} ${f.object_text}${f.is_built_in ? '' : ' (removable)'}`),
-    rules: p.rules.map((r) => `${r.is_enabled ? '[x]' : '[ ]'} ${r.label}`),
-    conclusions: p.conclusions.length ? p.conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text} | ${c.card_text}`)
-      : [`(empty) ${p.graph.conclusions_message}`],
-    alarms: p.alarms.map((a) => a.alarm_text),
-    nextEnabled: p.scenarios.find((s) => s.scenario_id === 'next').is_available,
-    record: p.record,
-    note: o.state.note,
-    formMessage: o.state.formMessage,
-  };
-}
-
 const { script } = await downloadHerPage();
 const herProps = Object.entries(vm.runInNewContext(`(${script.match(/var P = (\{[\s\S]*?\});/)[1]})`));
 let totalCompared = 0, totalFailures = 0;

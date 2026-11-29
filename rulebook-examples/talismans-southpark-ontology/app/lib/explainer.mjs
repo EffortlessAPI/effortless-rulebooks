@@ -88,17 +88,33 @@ export function createExplainer({ ws }) {
     };
   }
 
-  // The numbers the next write needs, read once before anything changes.
+  // The numbers the next write needs, read once before anything changes. groups: each statement's
+  // SubjectPropertyKey, whether its property keeps one current value, and IsInEffectWhenStated.
   async function nextNumbers(engine) {
     const [g] = await engine.read('Graphs', ['NextActivationSeq', 'NextListedSortOrder', 'NextCandidateSortOrder']);
-    return { seq: g.NextActivationSeq, listed: g.NextListedSortOrder, candidate: g.NextCandidateSortOrder };
+    const groups = new Map((await engine.read('Statements', ['StatementId', 'SubjectPropertyKey', 'PropertyHasOneCurrentValue', 'IsInEffectWhenStated'])).map((r) => [r.StatementId, r]));
+    return { seq: g.NextActivationSeq, listed: g.NextListedSortOrder, candidate: g.NextCandidateSortOrder, groups };
   }
   const listedRow = (id) => {
     const row = ws.need('Statements', id);
     if (!row.IsListed) throw new Error(`${id} is not in the fact list`);
     return row;
   };
-  const setFact = (id, on, next) => { listedRow(id); ws.patch('Statements', id, on ? { IsStated: true, ActivationSeq: next.seq++ } : { IsStated: false }); };
+  // Switching a fact on puts it in effect: with the number it has when that does
+  // (Statements.IsInEffectWhenStated), so a fact switched off and back on is the rows it was, and
+  // the rulebook the version it was; else with a new activation number. A number given in this
+  // write, for a property with one current value, ends that for the rest of its group; one given
+  // to a statement the read before did not know (just added) ends it for every statement.
+  const setFact = (id, on, next) => {
+    listedRow(id);
+    if (!on) return ws.patch('Statements', id, { IsStated: false });
+    const known = next.groups.get(id);
+    if (known?.IsInEffectWhenStated && ws.get('Statements', id).ActivationSeq > 0) return ws.patch('Statements', id, { IsStated: true });
+    ws.patch('Statements', id, { IsStated: true, ActivationSeq: next.seq++ });
+    if (!known) for (const [other, r] of next.groups) next.groups.set(other, { ...r, IsInEffectWhenStated: false });
+    else if (known.PropertyHasOneCurrentValue) for (const [other, r] of next.groups) if (r.SubjectPropertyKey === known.SubjectPropertyKey) next.groups.set(other, { ...r, IsInEffectWhenStated: other === id });
+  };
+
   const addToList = (id, next) => { if (!ws.need('Statements', id).IsListed) ws.patch('Statements', id, { IsListed: true, SortOrder: next.listed++ }); };
 
   async function switchFact(engine, id, on) { setFact(id, on, on ? await nextNumbers(engine) : null); }

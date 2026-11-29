@@ -74,6 +74,43 @@ export function readHer(h) {
   };
 }
 
+// This app driven the way her page is (the same clicks), and its page read the way readHer reads hers.
+export function ourApp(api) {
+  const state = { page: null, note: '', formMessage: '' };
+  const apply = (r) => { state.page = r.page; return r; };
+  return {
+    state,
+    async reset() { await api('POST', '/api/admin/discard'); state.page = await api('GET', '/api/page'); state.note = ''; state.formMessage = ''; },
+    async toggleFact(i, on) { state.note = ''; apply(await api('POST', `/api/facts/${encodeURIComponent(state.page.facts[i].statement_id)}/switch`, { on })); },
+    async toggleRule(i, on) { apply(await api('POST', `/api/rules/${encodeURIComponent(state.page.rules[i].rule_id)}/switch`, { on })); },
+    async remove(i) { state.note = ''; apply(await api('POST', `/api/facts/${encodeURIComponent(state.page.facts[i].statement_id)}/remove`)); },
+    async button(id) {
+      const r = apply(await api('POST', `/api/scenarios/${id}/run`));
+      state.note = r.note;
+      if (r.clearsFormMessage) state.formMessage = '';
+    },
+    async add(s, propertyId, o) {
+      state.note = '';
+      const r = apply(await api('POST', '/api/facts', { subject: s, property: propertyId, object: o }));
+      if (r.message !== null) state.formMessage = r.message;
+    },
+  };
+}
+export function readOurs(o) {
+  const p = o.state.page;
+  return {
+    facts: p.facts.map((f) => `${f.is_in_effect ? '[x]' : '[ ]'} ${f.subject_label} ${f.property_label} ${f.object_text}${f.is_built_in ? '' : ' (removable)'}`),
+    rules: p.rules.map((r) => `${r.is_enabled ? '[x]' : '[ ]'} ${r.label}`),
+    conclusions: p.conclusions.length ? p.conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text} | ${c.card_text}`)
+      : [`(empty) ${p.graph.conclusions_message}`],
+    alarms: p.alarms.map((a) => a.alarm_text),
+    nextEnabled: p.scenarios.find((s) => s.scenario_id === 'next').is_available,
+    record: p.record,
+    note: o.state.note,
+    formMessage: o.state.formMessage,
+  };
+}
+
 // ------------------------------------------------------------------ this project's app
 // The test database, loaded from the current build (reloaded when the build's SQL changes).
 export function ensureTestDatabase() {

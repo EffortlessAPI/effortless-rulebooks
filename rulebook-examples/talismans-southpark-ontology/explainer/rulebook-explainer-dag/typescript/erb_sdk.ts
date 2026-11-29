@@ -809,6 +809,8 @@ export interface StatementsRow {
   subject_property_key: string | null;
   /** Order 2. The most recent activation among this subject's values for this property. */
   latest_sibling_activation_seq: number | null;
+  /** Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version). */
+  is_in_effect_when_stated: boolean | null;
   /** Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line. */
   is_in_effect: boolean | null;
   /** Order 1. 1 when the fact is in the fact list. */
@@ -906,6 +908,7 @@ const statementsFieldTypes: Record<string, FieldType> = {
   source: "*string",
   subject_property_key: "*string",
   latest_sibling_activation_seq: "*int",
+  is_in_effect_when_stated: "*bool",
   is_in_effect: "*bool",
   listed_unit: "*int",
   in_effect_unit: "*int",
@@ -979,6 +982,13 @@ export function calcStatementsSource(tc: StatementsRow): string | null {
  *  Formula: =CONCAT({{Subject}}, "|", {{Property}}) */
 export function calcStatementsSubjectPropertyKey(tc: StatementsRow): string | null {
   return toStringPtr(erbConcat(erbText(vStrPlain(tc.subject)), vS("|"), erbText(vStrPlain(tc.property))));
+}
+
+/** Computes the IsInEffectWhenStated calculated field.
+ *  Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version).
+ *  Formula: =AND({{ActivationSeq}} > 0, OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}})) */
+export function calcStatementsIsInEffectWhenStated(tc: StatementsRow): boolean | null {
+  return toBoolPtr(erbAnd(erbBool3(erbCmp(erbNullif(vIntPlain(tc.activation_seq)), ">", vI(0))), erbBool3(erbOr(erbBool3(erbNot(erbBool3(vBool(tc.property_has_one_current_value)))), erbBool3(erbEq(erbNullif(vIntPlain(tc.activation_seq)), vInt(tc.latest_sibling_activation_seq)))))));
 }
 
 /** Computes the IsInEffect calculated field.
@@ -1122,6 +1132,7 @@ export function computeStatements(tc: StatementsRow): StatementsRow {
   calcGuard(tc, statementsFieldTypes, "words", () => { tc.words = calcStatementsWords(tc); });
   calcGuard(tc, statementsFieldTypes, "source", () => { tc.source = calcStatementsSource(tc); });
   calcGuard(tc, statementsFieldTypes, "subject_property_key", () => { tc.subject_property_key = calcStatementsSubjectPropertyKey(tc); });
+  calcGuard(tc, statementsFieldTypes, "is_in_effect_when_stated", () => { tc.is_in_effect_when_stated = calcStatementsIsInEffectWhenStated(tc); });
   calcGuard(tc, statementsFieldTypes, "is_in_effect", () => { tc.is_in_effect = calcStatementsIsInEffect(tc); });
   calcGuard(tc, statementsFieldTypes, "listed_unit", () => { tc.listed_unit = calcStatementsListedUnit(tc); });
   calcGuard(tc, statementsFieldTypes, "subject_node_key", () => { tc.subject_node_key = calcStatementsSubjectNodeKey(tc); });
@@ -1842,7 +1853,7 @@ export interface EnginesRow {
   label: string;
   /** The conformance harness's name for this substrate. */
   substrate: string;
-  /** The engine a new visitor starts on. */
+  /** The engine Talisman's explainer (the first view) is computed by, as her page runs in TypeScript in the browser; also the one a new visitor starts on in the tools. */
   is_default: boolean;
   /** What computes the page on this engine. */
   description: string;
@@ -1938,8 +1949,933 @@ export function loadRulebookToolsRows(file: string): RulebookToolsRow[] {
   return loadRows(file, { fields: rulebookToolsFieldTypes }) as unknown as RulebookToolsRow[];
 }
 
+// =============================================================================
+// ERBTABLES TABLE
+// One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names.
+// =============================================================================
+
+/** A row in the ERBTables table. */
+export interface ERBTablesRow {
+  /** The rulebook table name, exactly as it appears as a top-level key. Stable identity for this row. */
+  erb_table_id: string;
+  /** The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field. */
+  table_name: string | null;
+  /** What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick. */
+  description: string | null;
+  /** True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync. */
+  is_meta_table: boolean | null;
+  /** True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role. */
+  is_tenant_scoped: boolean | null;
+  /** For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through. */
+  tenant_parent_table: string | null;
+  /** The field on this table that points at TenantParentTable, when tenancy is inherited from a parent. */
+  tenant_parent_field: string | null;
+  /** Display order in lists and reports. */
+  sort_order: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBTablesFieldTypes: Record<string, FieldType> = {
+  erb_table_id: "string",
+  table_name: "*string",
+  description: "*string",
+  is_meta_table: "*bool",
+  is_tenant_scoped: "*bool",
+  tenant_parent_table: "*string",
+  tenant_parent_field: "*string",
+  sort_order: "*int",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBTables(tc: ERBTablesRow): ERBTablesRow {
+  return tc;
+}
+
+/** Reads ERBTables rows from a JSON array file. */
+export function loadERBTablesRows(file: string): ERBTablesRow[] {
+  return loadRows(file, { fields: eRBTablesFieldTypes }) as unknown as ERBTablesRow[];
+}
+
+// =============================================================================
+// ERBFIELDS TABLE
+// One row per field of every table in this rulebook, mirrored by the Sync step. Field-level permissions point at these rows.
+// =============================================================================
+
+/** A row in the ERBFields table. */
+export interface ERBFieldsRow {
+  /** Stable key in the form Table.Field, for example Orders.CustomerEmail. */
+  erb_field_id: string;
+  /** The table this field belongs to. */
+  erb_table: string | null;
+  /** The field name as it appears in the rulebook schema. */
+  field_name: string | null;
+  /** How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table. */
+  field_type: string | null;
+  /** The rulebook datatype: string, integer, number, boolean, datetime. */
+  datatype: string | null;
+  /** True for the field that identifies a row of its table. */
+  is_primary_key: boolean | null;
+  /** What this field means. Copied from the rulebook on first sync and never overwritten afterwards. */
+  description: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBFieldsFieldTypes: Record<string, FieldType> = {
+  erb_field_id: "string",
+  erb_table: "*string",
+  field_name: "*string",
+  field_type: "*string",
+  datatype: "*string",
+  is_primary_key: "*bool",
+  description: "*string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBFields(tc: ERBFieldsRow): ERBFieldsRow {
+  return tc;
+}
+
+/** Reads ERBFields rows from a JSON array file. */
+export function loadERBFieldsRows(file: string): ERBFieldsRow[] {
+  return loadRows(file, { fields: eRBFieldsFieldTypes }) as unknown as ERBFieldsRow[];
+}
+
+// =============================================================================
+// ERBROLES TABLE
+// A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.
+// =============================================================================
+
+/** A row in the ERBRoles table. */
+export interface ERBRolesRow {
+  /** Stable key such as admin or customer. Becomes the database role name with dashes replaced by underscores. */
+  erb_role_id: string;
+  /** Human-readable name shown in the editor. */
+  title: string | null;
+  /** What this role is for and who typically holds it. */
+  description: string | null;
+  /** Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override. */
+  default_crud: string | null;
+  /** Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter. */
+  default_row_filter: string | null;
+  /** True for a role that bypasses every restriction and sees every table and row. */
+  is_admin_equivalent: boolean | null;
+  /** True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it. */
+  is_tenant_exempt: boolean | null;
+  /** Display order. */
+  sort_order: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBRolesFieldTypes: Record<string, FieldType> = {
+  erb_role_id: "string",
+  title: "*string",
+  description: "*string",
+  default_crud: "*string",
+  default_row_filter: "*string",
+  is_admin_equivalent: "*bool",
+  is_tenant_exempt: "*bool",
+  sort_order: "*int",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBRoles(tc: ERBRolesRow): ERBRolesRow {
+  return tc;
+}
+
+/** Reads ERBRoles rows from a JSON array file. */
+export function loadERBRolesRows(file: string): ERBRolesRow[] {
+  return loadRows(file, { fields: eRBRolesFieldTypes }) as unknown as ERBRolesRow[];
+}
+
+// =============================================================================
+// ERBUSERS TABLE
+// The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id.
+// =============================================================================
+
+/** A row in the ERBUsers table. */
+export interface ERBUsersRow {
+  /** Stable key for this user, for example the lower-cased email address. */
+  erb_user_id: string;
+  /** The email address the user signs in with. Unique. */
+  email_address: string | null;
+  /** Name shown in the application. */
+  display_name: string | null;
+  /** The role this user holds. */
+  erb_role: string | null;
+  /** The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email. */
+  external_user_id: string | null;
+  /** False disables the account without deleting its history. */
+  is_active: boolean | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBUsersFieldTypes: Record<string, FieldType> = {
+  erb_user_id: "string",
+  email_address: "*string",
+  display_name: "*string",
+  erb_role: "*string",
+  external_user_id: "*string",
+  is_active: "*bool",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBUsers(tc: ERBUsersRow): ERBUsersRow {
+  return tc;
+}
+
+/** Reads ERBUsers rows from a JSON array file. */
+export function loadERBUsersRows(file: string): ERBUsersRow[] {
+  return loadRows(file, { fields: eRBUsersFieldTypes }) as unknown as ERBUsersRow[];
+}
+
+// =============================================================================
+// ERBROLETABLEPERMISSIONS TABLE
+// A per-table override of one role default CRUD and row filter. A table with no row here inherits the role defaults.
+// =============================================================================
+
+/** A row in the ERBRoleTablePermissions table. */
+export interface ERBRoleTablePermissionsRow {
+  /** Stable key in the form role.table, for example customer.Orders. */
+  erb_role_table_permission_id: string;
+  /** The role this override belongs to. */
+  erb_role: string | null;
+  /** The table being overridden. */
+  erb_table: string | null;
+  /** Permissions for this table as a subset of C, R, U and D. Empty means no access. */
+  crud: string | null;
+  /** Row restriction for this table as a predicate; may use {{variable}} placeholders. Empty falls back to the role default filter. */
+  row_filter: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBRoleTablePermissionsFieldTypes: Record<string, FieldType> = {
+  erb_role_table_permission_id: "string",
+  erb_role: "*string",
+  erb_table: "*string",
+  crud: "*string",
+  row_filter: "*string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBRoleTablePermissions(tc: ERBRoleTablePermissionsRow): ERBRoleTablePermissionsRow {
+  return tc;
+}
+
+/** Reads ERBRoleTablePermissions rows from a JSON array file. */
+export function loadERBRoleTablePermissionsRows(file: string): ERBRoleTablePermissionsRow[] {
+  return loadRows(file, { fields: eRBRoleTablePermissionsFieldTypes }) as unknown as ERBRoleTablePermissionsRow[];
+}
+
+// =============================================================================
+// ERBROLEFIELDPERMISSIONS TABLE
+// A per-field override for one role, used to hide or protect individual columns such as cost, margin or personal data that the table-level grant would otherwise expose.
+// =============================================================================
+
+/** A row in the ERBRoleFieldPermissions table. */
+export interface ERBRoleFieldPermissionsRow {
+  /** Stable key in the form role.table.field, for example customer.Orders.Margin. */
+  erb_role_field_permission_id: string;
+  /** The role this override belongs to. */
+  erb_role: string | null;
+  /** The field being overridden. */
+  erb_field: string | null;
+  /** Permissions for this field as a subset of C, R, U and D. Omitting R removes the column from the role view; omitting U removes it from the role update grant. */
+  crud: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBRoleFieldPermissionsFieldTypes: Record<string, FieldType> = {
+  erb_role_field_permission_id: "string",
+  erb_role: "*string",
+  erb_field: "*string",
+  crud: "*string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBRoleFieldPermissions(tc: ERBRoleFieldPermissionsRow): ERBRoleFieldPermissionsRow {
+  return tc;
+}
+
+/** Reads ERBRoleFieldPermissions rows from a JSON array file. */
+export function loadERBRoleFieldPermissionsRows(file: string): ERBRoleFieldPermissionsRow[] {
+  return loadRows(file, { fields: eRBRoleFieldPermissionsFieldTypes }) as unknown as ERBRoleFieldPermissionsRow[];
+}
+
+// =============================================================================
+// ERBCONTEXTVARIABLES TABLE
+// The identity facts a row filter may refer to as {{name}}. Each becomes a generated helper function app.name() that reads the current transaction token or resolves from other helpers. Seeded with user_id, email and role.
+// =============================================================================
+
+/** A row in the ERBContextVariables table. */
+export interface ERBContextVariablesRow {
+  /** The variable name used as {{name}} in filters and as app.name() in the database, for example email. */
+  erb_context_variable_id: string;
+  /** The value type: string, integer, number or boolean. Drives the cast applied in generated SQL. */
+  datatype: string | null;
+  /** jwt-claim to read a claim from the transaction token, or resolver to compute the value with ResolverSql. */
+  source: string | null;
+  /** For jwt-claim: the claim to read, for example email or app_metadata.tenant. */
+  claim_path: string | null;
+  /** For resolver: a SQL expression returning one value; may call other helpers such as app.email(). */
+  resolver_sql: string | null;
+  /** What this variable represents and where its value ultimately comes from. */
+  description: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBContextVariablesFieldTypes: Record<string, FieldType> = {
+  erb_context_variable_id: "string",
+  datatype: "*string",
+  source: "*string",
+  claim_path: "*string",
+  resolver_sql: "*string",
+  description: "*string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBContextVariables(tc: ERBContextVariablesRow): ERBContextVariablesRow {
+  return tc;
+}
+
+/** Reads ERBContextVariables rows from a JSON array file. */
+export function loadERBContextVariablesRows(file: string): ERBContextVariablesRow[] {
+  return loadRows(file, { fields: eRBContextVariablesFieldTypes }) as unknown as ERBContextVariablesRow[];
+}
+
+// =============================================================================
+// ERBPACKAGES TABLE
+// The commercial packages work is sold in. Every epic and feature routes to one package.
+// =============================================================================
+
+/** A row in the ERBPackages table. */
+export interface ERBPackagesRow {
+  /** Stable key such as core. */
+  erb_package_id: string;
+  /** Package name shown in the report. */
+  title: string | null;
+  /** One or two sentences on what the package gives, shown under its title on the proposal. */
+  description: string | null;
+  /** The build phase this package is mainly delivered in. */
+  primary_phase: string | null;
+  /** Display order. */
+  sort_order: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBPackagesFieldTypes: Record<string, FieldType> = {
+  erb_package_id: "string",
+  title: "*string",
+  description: "*string",
+  primary_phase: "*string",
+  sort_order: "*int",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBPackages(tc: ERBPackagesRow): ERBPackagesRow {
+  return tc;
+}
+
+/** Reads ERBPackages rows from a JSON array file. */
+export function loadERBPackagesRows(file: string): ERBPackagesRow[] {
+  return loadRows(file, { fields: eRBPackagesFieldTypes }) as unknown as ERBPackagesRow[];
+}
+
+// =============================================================================
+// ERBEPICS TABLE
+// The large themes user stories are grouped under. Each epic belongs to one package.
+// =============================================================================
+
+/** A row in the ERBEpics table. */
+export interface ERBEpicsRow {
+  /** Stable key such as accounts. */
+  erb_epic_id: string;
+  /** Epic name shown in the report. */
+  title: string | null;
+  /** One line on what the epic covers, shown under its title on the proposal. */
+  description: string | null;
+  /** The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none. */
+  price_adjustment: number | null;
+  /** True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment. */
+  single_package: boolean | null;
+  /** A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page. */
+  image_url: string | null;
+  /** The package this epic is sold as part of. */
+  erb_package: string | null;
+  /** Display order within the package. */
+  sort_order: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBEpicsFieldTypes: Record<string, FieldType> = {
+  erb_epic_id: "string",
+  title: "*string",
+  description: "*string",
+  price_adjustment: "*float64",
+  single_package: "*bool",
+  image_url: "*string",
+  erb_package: "*string",
+  sort_order: "*int",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBEpics(tc: ERBEpicsRow): ERBEpicsRow {
+  return tc;
+}
+
+/** Reads ERBEpics rows from a JSON array file. */
+export function loadERBEpicsRows(file: string): ERBEpicsRow[] {
+  return loadRows(file, { fields: eRBEpicsFieldTypes }) as unknown as ERBEpicsRow[];
+}
+
+// =============================================================================
+// ERBFEATURES TABLE
+// A concrete capability within an epic. Stories point at a feature, and the feature routes them to a package.
+// =============================================================================
+
+/** A row in the ERBFeatures table. */
+export interface ERBFeaturesRow {
+  /** Stable key such as signin. */
+  erb_feature_id: string;
+  /** Feature name. */
+  title: string | null;
+  /** The epic this feature belongs to. */
+  erb_epic: string | null;
+  /** The package this feature is delivered in; blank inherits the epic package. */
+  erb_package: string | null;
+  /** Display order within the epic. */
+  sort_order: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBFeaturesFieldTypes: Record<string, FieldType> = {
+  erb_feature_id: "string",
+  title: "*string",
+  erb_epic: "*string",
+  erb_package: "*string",
+  sort_order: "*int",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBFeatures(tc: ERBFeaturesRow): ERBFeaturesRow {
+  return tc;
+}
+
+/** Reads ERBFeatures rows from a JSON array file. */
+export function loadERBFeaturesRows(file: string): ERBFeaturesRow[] {
+  return loadRows(file, { fields: eRBFeaturesFieldTypes }) as unknown as ERBFeaturesRow[];
+}
+
+// =============================================================================
+// ERBEFFORTCLASSES TABLE
+// Complexity bands a story is placed in. The weight multiplies acceptance criteria into units of work, so it moves the price. The most demanding band must be named G3.
+// =============================================================================
+
+/** A row in the ERBEffortClasses table. */
+export interface ERBEffortClassesRow {
+  /** Stable key such as G1, G2 or G3. */
+  erb_effort_class_id: string;
+  /** Band name such as Routine or Demanding. */
+  title: string | null;
+  /** Multiplier applied per acceptance criterion. Must be non-zero for any band a story uses. */
+  complexity_weight: number | null;
+  /** Display order from easiest to hardest. */
+  sort_order: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBEffortClassesFieldTypes: Record<string, FieldType> = {
+  erb_effort_class_id: "string",
+  title: "*string",
+  complexity_weight: "*float64",
+  sort_order: "*int",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBEffortClasses(tc: ERBEffortClassesRow): ERBEffortClassesRow {
+  return tc;
+}
+
+/** Reads ERBEffortClasses rows from a JSON array file. */
+export function loadERBEffortClassesRows(file: string): ERBEffortClassesRow[] {
+  return loadRows(file, { fields: eRBEffortClassesFieldTypes }) as unknown as ERBEffortClassesRow[];
+}
+
+// =============================================================================
+// ERBDELIVERYDISCIPLINES TABLE
+// How every quoted price divides across kinds of work. The client-visible shares must sum to 100.
+// =============================================================================
+
+/** A row in the ERBDeliveryDisciplines table. */
+export interface ERBDeliveryDisciplinesRow {
+  /** Stable key such as build or assure. */
+  erb_delivery_discipline_id: string;
+  /** Discipline name. */
+  title: string | null;
+  /** Percentage of every price attributed to this discipline. */
+  share_percent: number | null;
+  /** What this discipline covers. */
+  description: string | null;
+  /** False hides the discipline from the client-facing report and from the sum-to-100 check. */
+  client_visible: boolean | null;
+  /** Display order. */
+  sort_order: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBDeliveryDisciplinesFieldTypes: Record<string, FieldType> = {
+  erb_delivery_discipline_id: "string",
+  title: "*string",
+  share_percent: "*float64",
+  description: "*string",
+  client_visible: "*bool",
+  sort_order: "*int",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBDeliveryDisciplines(tc: ERBDeliveryDisciplinesRow): ERBDeliveryDisciplinesRow {
+  return tc;
+}
+
+/** Reads ERBDeliveryDisciplines rows from a JSON array file. */
+export function loadERBDeliveryDisciplinesRows(file: string): ERBDeliveryDisciplinesRow[] {
+  return loadRows(file, { fields: eRBDeliveryDisciplinesFieldTypes }) as unknown as ERBDeliveryDisciplinesRow[];
+}
+
+// =============================================================================
+// ERBBUILDPHASES TABLE
+// The phases work is scheduled and priced in. Exactly one phase is the current bid.
+// =============================================================================
+
+/** A row in the ERBBuildPhases table. */
+export interface ERBBuildPhasesRow {
+  /** Stable key such as phase-1. */
+  erb_build_phase_id: string;
+  /** Ordinal of this phase in the plan. */
+  phase_number: number | null;
+  /** Phase name shown in the report. */
+  title: string | null;
+  /** One or two sentences on what the phase delivers, shown under its title on the proposal. */
+  description: string | null;
+  /** The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices. */
+  price_adjustment: number | null;
+  /** True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping. */
+  single_package: boolean | null;
+  /** A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page. */
+  image_url: string | null;
+  /** The price quoted for this phase, in the currency of the proposal. */
+  quoted_price: number | null;
+  /** Planned duration in months. */
+  duration_months: number | null;
+  /** fixed-price, time-and-materials or priced-option. Drives the commercial grouping. */
+  phase_kind: string | null;
+  /** True for the single phase this document is asking for. */
+  is_current_bid: boolean | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBBuildPhasesFieldTypes: Record<string, FieldType> = {
+  erb_build_phase_id: "string",
+  phase_number: "*int",
+  title: "*string",
+  description: "*string",
+  price_adjustment: "*float64",
+  single_package: "*bool",
+  image_url: "*string",
+  quoted_price: "*float64",
+  duration_months: "*float64",
+  phase_kind: "*string",
+  is_current_bid: "*bool",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBBuildPhases(tc: ERBBuildPhasesRow): ERBBuildPhasesRow {
+  return tc;
+}
+
+/** Reads ERBBuildPhases rows from a JSON array file. */
+export function loadERBBuildPhasesRows(file: string): ERBBuildPhasesRow[] {
+  return loadRows(file, { fields: eRBBuildPhasesFieldTypes }) as unknown as ERBBuildPhasesRow[];
+}
+
+// =============================================================================
+// ERBUSERSTORIES TABLE
+// The atom of scope: one selectable piece of work, placed in a phase, an epic, a feature and an effort class.
+// =============================================================================
+
+/** A row in the ERBUserStories table. */
+export interface ERBUserStoriesRow {
+  /** Stable key such as acc-01. */
+  erb_user_story_id: string;
+  /** The requirement identifier shown to the client, for example ACC-01. */
+  req_id: string | null;
+  /** The story in the form: as a role I can do something so that outcome. */
+  story_text: string | null;
+  /** What the person gets, in a few words, the line the proposal leads with (for example "My wallet"). Blank shows the story text. */
+  short_title: string | null;
+  /** What the story gives, as the proposal tells it: a sentence or a short paragraph in plain words (Markdown). The story text stays the formal statement. */
+  description: string | null;
+  /** A picture shown with the story on the proposal: a web address, or image:<id> for one uploaded on the proposal page. */
+  image_url: string | null;
+  /** The phase this story is delivered in. */
+  erb_build_phase: string | null;
+  /** The epic this story sits under. Read directly, not inferred through the feature. */
+  erb_epic: string | null;
+  /** The feature this story implements. */
+  erb_feature: string | null;
+  /** The complexity band, chosen by what the work is. */
+  erb_effort_class: string | null;
+  /** A story that must exist before this one. Drives the scope cascade; must be acyclic. */
+  depends_on_story: string | null;
+  /** True when delivering this story requires new core modelling in the rulebook. */
+  needs_new_rulebook_modelling: boolean | null;
+  /** How much of this story was prototyped before the bid, as a percentage. */
+  spike_coverage_percent: number | null;
+  /** The note shown when the story needs new modelling. */
+  rulebook_gap_note: string | null;
+  /** When set, the story is waiting on someone outside the build. */
+  roadblock: string | null;
+  /** False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it. */
+  is_in_scope: boolean | null;
+  /** The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off. */
+  erb_role: string | null;
+  /** The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price. */
+  price: number | null;
+  /** Order of importance, 1 first. The proposal menu lists stories in this order within an epic. */
+  priority: number | null;
+  /** False keeps the story off the proposal menu. Blank counts as offered. */
+  is_offered: boolean | null;
+  /** True ticks the story when a prospect first opens the proposal (its prerequisites come with it). */
+  is_included_by_default: boolean | null;
+  /** True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional. */
+  is_required: boolean | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBUserStoriesFieldTypes: Record<string, FieldType> = {
+  erb_user_story_id: "string",
+  req_id: "*string",
+  story_text: "*string",
+  short_title: "*string",
+  description: "*string",
+  image_url: "*string",
+  erb_build_phase: "*string",
+  erb_epic: "*string",
+  erb_feature: "*string",
+  erb_effort_class: "*string",
+  depends_on_story: "*string",
+  needs_new_rulebook_modelling: "*bool",
+  spike_coverage_percent: "*float64",
+  rulebook_gap_note: "*string",
+  roadblock: "*string",
+  is_in_scope: "*bool",
+  erb_role: "*string",
+  price: "*float64",
+  priority: "*int",
+  is_offered: "*bool",
+  is_included_by_default: "*bool",
+  is_required: "*bool",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBUserStories(tc: ERBUserStoriesRow): ERBUserStoriesRow {
+  return tc;
+}
+
+/** Reads ERBUserStories rows from a JSON array file. */
+export function loadERBUserStoriesRows(file: string): ERBUserStoriesRow[] {
+  return loadRows(file, { fields: eRBUserStoriesFieldTypes }) as unknown as ERBUserStoriesRow[];
+}
+
+// =============================================================================
+// ERBACCEPTANCECRITERIA TABLE
+// What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger.
+// =============================================================================
+
+/** A row in the ERBAcceptanceCriteria table. */
+export interface ERBAcceptanceCriteriaRow {
+  /** Stable key such as acc-01-a. */
+  erb_acceptance_criterion_id: string;
+  /** The story this criterion belongs to. */
+  erb_user_story: string | null;
+  /** The testable statement. */
+  criterion: string | null;
+  /** The order criteria are read in. */
+  sort_order: number | null;
+  /** A criterion that must pass before this one is meaningful. */
+  depends_on_criterion: string | null;
+  /** True once the client has accepted this criterion as met. */
+  is_accepted: boolean | null;
+  /** When IsAccepted was last set true. Cleared when the acceptance is withdrawn. */
+  accepted_at: string | null;
+  /** Who accepted it: an email address or a name. Blank when the editor does not know. */
+  accepted_by: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBAcceptanceCriteriaFieldTypes: Record<string, FieldType> = {
+  erb_acceptance_criterion_id: "string",
+  erb_user_story: "*string",
+  criterion: "*string",
+  sort_order: "*int",
+  depends_on_criterion: "*string",
+  is_accepted: "*bool",
+  accepted_at: "*string",
+  accepted_by: "*string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBAcceptanceCriteria(tc: ERBAcceptanceCriteriaRow): ERBAcceptanceCriteriaRow {
+  return tc;
+}
+
+/** Reads ERBAcceptanceCriteria rows from a JSON array file. */
+export function loadERBAcceptanceCriteriaRows(file: string): ERBAcceptanceCriteriaRow[] {
+  return loadRows(file, { fields: eRBAcceptanceCriteriaFieldTypes }) as unknown as ERBAcceptanceCriteriaRow[];
+}
+
+// =============================================================================
+// ERBPROPOSALSECTIONS TABLE
+// Your own prose for the proposal, keyed by section. A meta table that drives the document only.
+// =============================================================================
+
+/** A row in the ERBProposalSections table. */
+export interface ERBProposalSectionsRow {
+  /** Stable key for this block of prose. */
+  erb_proposal_section_id: string;
+  /** Which section this targets, for example what-this-is or cost-curve. */
+  section_key: string | null;
+  /** Heading override; blank keeps the shipped heading. */
+  title: string | null;
+  /** The prose. Supports **bold**, *italic* and {placeholder} facts. */
+  body: string | null;
+  /** replace, append or prepend; default append. */
+  mode: string | null;
+  /** Order within a section key. */
+  sort_order: number | null;
+  /** False hides this row from the client-facing document. */
+  client_visible: boolean | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBProposalSectionsFieldTypes: Record<string, FieldType> = {
+  erb_proposal_section_id: "string",
+  section_key: "*string",
+  title: "*string",
+  body: "*string",
+  mode: "*string",
+  sort_order: "*int",
+  client_visible: "*bool",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBProposalSections(tc: ERBProposalSectionsRow): ERBProposalSectionsRow {
+  return tc;
+}
+
+/** Reads ERBProposalSections rows from a JSON array file. */
+export function loadERBProposalSectionsRows(file: string): ERBProposalSectionsRow[] {
+  return loadRows(file, { fields: eRBProposalSectionsFieldTypes }) as unknown as ERBProposalSectionsRow[];
+}
+
+// =============================================================================
+// ERBSTATUSSNAPSHOTS TABLE
+// The delivery status at one moment, appended whenever acceptance or scope changes, so progress over time is a list of rows (a burn-up), not git archaeology. Counts cover the in-scope stories only.
+// =============================================================================
+
+/** A row in the ERBStatusSnapshots table. */
+export interface ERBStatusSnapshotsRow {
+  /** Stable key such as snap-20261012T153000Z. */
+  erb_status_snapshot_id: string;
+  /** When this status was recorded. */
+  taken_at: string | null;
+  /** The phase that was the current bid when the snapshot was taken. */
+  erb_build_phase: string | null;
+  /** How many stories were in scope. */
+  stories_in_scope: number | null;
+  /** Acceptance criteria across the in-scope stories. */
+  criteria_total: number | null;
+  /** Of those, how many were accepted. */
+  criteria_accepted: number | null;
+  /** Units of work in scope: criteria times their story effort weight. */
+  units_total: number | null;
+  /** Units of work accepted. */
+  units_accepted: number | null;
+  /** UnitsAccepted as a percentage of UnitsTotal, 0 to 100. */
+  accepted_percent: number | null;
+  /** What changed, for example criterion acc-01-a accepted. */
+  note: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBStatusSnapshotsFieldTypes: Record<string, FieldType> = {
+  erb_status_snapshot_id: "string",
+  taken_at: "*string",
+  erb_build_phase: "*string",
+  stories_in_scope: "*int",
+  criteria_total: "*int",
+  criteria_accepted: "*int",
+  units_total: "*float64",
+  units_accepted: "*float64",
+  accepted_percent: "*float64",
+  note: "*string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBStatusSnapshots(tc: ERBStatusSnapshotsRow): ERBStatusSnapshotsRow {
+  return tc;
+}
+
+/** Reads ERBStatusSnapshots rows from a JSON array file. */
+export function loadERBStatusSnapshotsRows(file: string): ERBStatusSnapshotsRow[] {
+  return loadRows(file, { fields: eRBStatusSnapshotsFieldTypes }) as unknown as ERBStatusSnapshotsRow[];
+}
+
+// =============================================================================
+// ERBSTORYDEPENDENCIES TABLE
+// One row per prerequisite: the story cannot be delivered without the one it depends on. A story may need several. Together with ERBUserStories.DependsOnStory these edges must stay acyclic; picking a story brings every prerequisite, dropping one takes every dependent.
+// =============================================================================
+
+/** A row in the ERBStoryDependencies table. */
+export interface ERBStoryDependenciesRow {
+  /** Stable key such as acc-02-needs-acc-01. */
+  erb_story_dependency_id: string;
+  /** The story that has the prerequisite. */
+  erb_user_story: string | null;
+  /** The story it needs first. */
+  depends_on_story: string | null;
+  /** Why the dependency exists, when it is not obvious. */
+  note: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBStoryDependenciesFieldTypes: Record<string, FieldType> = {
+  erb_story_dependency_id: "string",
+  erb_user_story: "*string",
+  depends_on_story: "*string",
+  note: "*string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBStoryDependencies(tc: ERBStoryDependenciesRow): ERBStoryDependenciesRow {
+  return tc;
+}
+
+/** Reads ERBStoryDependencies rows from a JSON array file. */
+export function loadERBStoryDependenciesRows(file: string): ERBStoryDependenciesRow[] {
+  return loadRows(file, { fields: eRBStoryDependenciesFieldTypes }) as unknown as ERBStoryDependenciesRow[];
+}
+
+// =============================================================================
+// ERBPROPOSALLINES TABLE
+// Proposal lines beyond the stories: a deliverable we build, a service, a licence, maintenance, or a third party cost passed through at cost. Every amount is a stored number. The build total of a pick is its stories plus its one-time build lines; a percent line is a percent of that build total, worked out at pick time.
+// =============================================================================
+
+/** A row in the ERBProposalLines table. */
+export interface ERBProposalLinesRow {
+  /** Stable key such as maintenance. */
+  erb_proposal_line_id: string;
+  /** The line as the customer reads it. */
+  title: string | null;
+  /** What it covers. */
+  description: string | null;
+  /** build (a deliverable we build: counts toward the build total), service (time-based work such as lab or field-trial support), license, maintenance, pass-through (a third party cost charged at cost: never discounted, shown apart from our price) or other. */
+  kind: string | null;
+  /** fixed (Amount), percent (Percent of the picked build total: stories plus one-time build lines) or hourly (Hours times HourlyRate). */
+  basis: string | null;
+  /** The amount of a fixed line. */
+  amount: number | null;
+  /** The percent of a percent line, 0 to 100. */
+  percent: number | null;
+  /** The hours of an hourly line. */
+  hours: number | null;
+  /** The rate of an hourly line. */
+  hourly_rate: number | null;
+  /** one-time, monthly or yearly. */
+  recurrence: string | null;
+  /** For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only. */
+  yearly_amount: number | null;
+  /** True lets the customer leave the line out. */
+  is_optional: boolean | null;
+  /** For an optional line: true ticks it when the proposal first opens. */
+  is_included_by_default: boolean | null;
+  /** True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it. */
+  is_estimate: boolean | null;
+  /** The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind. */
+  line_group: string | null;
+  /** Display order. */
+  sort_order: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBProposalLinesFieldTypes: Record<string, FieldType> = {
+  erb_proposal_line_id: "string",
+  title: "*string",
+  description: "*string",
+  kind: "*string",
+  basis: "*string",
+  amount: "*float64",
+  percent: "*float64",
+  hours: "*float64",
+  hourly_rate: "*float64",
+  recurrence: "*string",
+  yearly_amount: "*float64",
+  is_optional: "*bool",
+  is_included_by_default: "*bool",
+  is_estimate: "*bool",
+  line_group: "*string",
+  sort_order: "*int",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBProposalLines(tc: ERBProposalLinesRow): ERBProposalLinesRow {
+  return tc;
+}
+
+/** Reads ERBProposalLines rows from a JSON array file. */
+export function loadERBProposalLinesRows(file: string): ERBProposalLinesRow[] {
+  return loadRows(file, { fields: eRBProposalLinesFieldTypes }) as unknown as ERBProposalLinesRow[];
+}
+
+// =============================================================================
+// ERBDISCOUNTTIERS TABLE
+// Volume discount tiers. When the discountable total of a pick (every one-time line and story that is not pass-through) reaches MinimumAmount, Percent comes off it; the highest tier reached applies. Recurring and pass-through amounts are never discounted.
+// =============================================================================
+
+/** A row in the ERBDiscountTiers table. */
+export interface ERBDiscountTiersRow {
+  /** Stable key such as tier-250k. */
+  erb_discount_tier_id: string;
+  /** The tier as the customer reads it. */
+  title: string | null;
+  /** The discountable total at which the tier starts. */
+  minimum_amount: number | null;
+  /** The discount, 0 to 100. */
+  percent: number | null;
+  /** Display order. */
+  sort_order: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBDiscountTiersFieldTypes: Record<string, FieldType> = {
+  erb_discount_tier_id: "string",
+  title: "*string",
+  minimum_amount: "*float64",
+  percent: "*float64",
+  sort_order: "*int",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBDiscountTiers(tc: ERBDiscountTiersRow): ERBDiscountTiersRow {
+  return tc;
+}
+
+/** Reads ERBDiscountTiers rows from a JSON array file. */
+export function loadERBDiscountTiersRows(file: string): ERBDiscountTiersRow[] {
+  return loadRows(file, { fields: eRBDiscountTiersFieldTypes }) as unknown as ERBDiscountTiersRow[];
+}
+
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 68;
+export const calculatedFieldCount = 69;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -2019,7 +2955,7 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Statements", file: "statements", rulebookRows: 270, fields: statementsFieldTypes,
-    columns: { statement_id: "StatementId", graph: "Graph", subject: "Subject", property: "Property", object_thing: "ObjectThing", object_value: "ObjectValue", is_listed: "IsListed", is_built_in: "IsBuiltIn", is_detail: "IsDetail", is_stated: "IsStated", activation_seq: "ActivationSeq", sort_order: "SortOrder", subject_label: "SubjectLabel", property_label: "PropertyLabel", object_label: "ObjectLabel", property_datatype: "PropertyDatatype", property_has_one_current_value: "PropertyHasOneCurrentValue", property_domain_class: "PropertyDomainClass", property_range_class: "PropertyRangeClass", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", next_fact_sort_order: "NextFactSortOrder", is_literal: "IsLiteral", object_text: "ObjectText", name: "Name", words: "Words", source: "Source", subject_property_key: "SubjectPropertyKey", latest_sibling_activation_seq: "LatestSiblingActivationSeq", is_in_effect: "IsInEffect", listed_unit: "ListedUnit", in_effect_unit: "InEffectUnit", listed_off_unit: "ListedOffUnit", is_next_to_add: "IsNextToAdd", count_of_inverse_firings: "CountOfInverseFirings", count_of_symmetric_firings: "CountOfSymmetricFirings", holds_before_chain: "HoldsBeforeChain", count_of_chain_firings: "CountOfChainFirings", holds_before_typing: "HoldsBeforeTyping", count_of_type_firings: "CountOfTypeFirings", holds: "Holds", is_conclusion: "IsConclusion", holds_unit: "HoldsUnit", conclusion_unit: "ConclusionUnit", parent_unit: "ParentUnit", grandparent_unit: "GrandparentUnit", place_unit: "PlaceUnit", first_pre_chain_order_key: "FirstPreChainOrderKey", snap_position: "SnapPosition", first_fired_order_key: "FirstFiredOrderKey", count_of_chosen_firings: "CountOfChosenFirings", subject_node_key: "SubjectNodeKey", object_node_key: "ObjectNodeKey", subject_node_kind: "SubjectNodeKind", object_thing_node_kind: "ObjectThingNodeKind", object_node_kind: "ObjectNodeKind", object_value_node_label: "ObjectValueNodeLabel", count_of_violations_as_first: "CountOfViolationsAsFirst", count_of_violations_as_second: "CountOfViolationsAsSecond", is_in_contradiction: "IsInContradiction" },
+    columns: { statement_id: "StatementId", graph: "Graph", subject: "Subject", property: "Property", object_thing: "ObjectThing", object_value: "ObjectValue", is_listed: "IsListed", is_built_in: "IsBuiltIn", is_detail: "IsDetail", is_stated: "IsStated", activation_seq: "ActivationSeq", sort_order: "SortOrder", subject_label: "SubjectLabel", property_label: "PropertyLabel", object_label: "ObjectLabel", property_datatype: "PropertyDatatype", property_has_one_current_value: "PropertyHasOneCurrentValue", property_domain_class: "PropertyDomainClass", property_range_class: "PropertyRangeClass", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", next_fact_sort_order: "NextFactSortOrder", is_literal: "IsLiteral", object_text: "ObjectText", name: "Name", words: "Words", source: "Source", subject_property_key: "SubjectPropertyKey", latest_sibling_activation_seq: "LatestSiblingActivationSeq", is_in_effect_when_stated: "IsInEffectWhenStated", is_in_effect: "IsInEffect", listed_unit: "ListedUnit", in_effect_unit: "InEffectUnit", listed_off_unit: "ListedOffUnit", is_next_to_add: "IsNextToAdd", count_of_inverse_firings: "CountOfInverseFirings", count_of_symmetric_firings: "CountOfSymmetricFirings", holds_before_chain: "HoldsBeforeChain", count_of_chain_firings: "CountOfChainFirings", holds_before_typing: "HoldsBeforeTyping", count_of_type_firings: "CountOfTypeFirings", holds: "Holds", is_conclusion: "IsConclusion", holds_unit: "HoldsUnit", conclusion_unit: "ConclusionUnit", parent_unit: "ParentUnit", grandparent_unit: "GrandparentUnit", place_unit: "PlaceUnit", first_pre_chain_order_key: "FirstPreChainOrderKey", snap_position: "SnapPosition", first_fired_order_key: "FirstFiredOrderKey", count_of_chosen_firings: "CountOfChosenFirings", subject_node_key: "SubjectNodeKey", object_node_key: "ObjectNodeKey", subject_node_kind: "SubjectNodeKind", object_thing_node_kind: "ObjectThingNodeKind", object_node_kind: "ObjectNodeKind", object_value_node_label: "ObjectValueNodeLabel", count_of_violations_as_first: "CountOfViolationsAsFirst", count_of_violations_as_second: "CountOfViolationsAsSecond", is_in_contradiction: "IsInContradiction" },
     stored: ["statement_id", "graph", "subject", "property", "object_thing", "object_value", "is_listed", "is_built_in", "is_detail", "is_stated", "activation_seq", "sort_order"],
     compute: (row: any) => computeStatements(row as StatementsRow),
     lookups: [
@@ -2121,7 +3057,7 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeLayoutSlots(row as LayoutSlotsRow),
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 220, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 264, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -2137,6 +3073,126 @@ export const erbTables: TableSpec[] = [
     columns: { rulebook_tool_id: "RulebookToolId", label: "Label", adds: "Adds", href: "Href", link_text: "LinkText", sort_order: "SortOrder", form: "Form", name: "Name" },
     stored: ["rulebook_tool_id", "label", "adds", "href", "link_text", "sort_order", "form"],
     compute: (row: any) => computeRulebookTools(row as RulebookToolsRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBTables", file: "erb_tables", rulebookRows: 0, fields: eRBTablesFieldTypes,
+    columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder" },
+    stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order"],
+    compute: (row: any) => computeERBTables(row as ERBTablesRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 0, fields: eRBFieldsFieldTypes,
+    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description" },
+    stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description"],
+    compute: (row: any) => computeERBFields(row as ERBFieldsRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBRoles", file: "erb_roles", rulebookRows: 3, fields: eRBRolesFieldTypes,
+    columns: { erb_role_id: "ERBRoleId", title: "Title", description: "Description", default_crud: "DefaultCRUD", default_row_filter: "DefaultRowFilter", is_admin_equivalent: "IsAdminEquivalent", is_tenant_exempt: "IsTenantExempt", sort_order: "SortOrder" },
+    stored: ["erb_role_id", "title", "description", "default_crud", "default_row_filter", "is_admin_equivalent", "is_tenant_exempt", "sort_order"],
+    compute: (row: any) => computeERBRoles(row as ERBRolesRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBUsers", file: "erb_users", rulebookRows: 1, fields: eRBUsersFieldTypes,
+    columns: { erb_user_id: "ERBUserId", email_address: "EmailAddress", display_name: "DisplayName", erb_role: "ERBRole", external_user_id: "ExternalUserId", is_active: "IsActive" },
+    stored: ["erb_user_id", "email_address", "display_name", "erb_role", "external_user_id", "is_active"],
+    compute: (row: any) => computeERBUsers(row as ERBUsersRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBRoleTablePermissions", file: "erb_role_table_permissions", rulebookRows: 0, fields: eRBRoleTablePermissionsFieldTypes,
+    columns: { erb_role_table_permission_id: "ERBRoleTablePermissionId", erb_role: "ERBRole", erb_table: "ERBTable", crud: "CRUD", row_filter: "RowFilter" },
+    stored: ["erb_role_table_permission_id", "erb_role", "erb_table", "crud", "row_filter"],
+    compute: (row: any) => computeERBRoleTablePermissions(row as ERBRoleTablePermissionsRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBRoleFieldPermissions", file: "erb_role_field_permissions", rulebookRows: 0, fields: eRBRoleFieldPermissionsFieldTypes,
+    columns: { erb_role_field_permission_id: "ERBRoleFieldPermissionId", erb_role: "ERBRole", erb_field: "ERBField", crud: "CRUD" },
+    stored: ["erb_role_field_permission_id", "erb_role", "erb_field", "crud"],
+    compute: (row: any) => computeERBRoleFieldPermissions(row as ERBRoleFieldPermissionsRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBContextVariables", file: "erb_context_variables", rulebookRows: 3, fields: eRBContextVariablesFieldTypes,
+    columns: { erb_context_variable_id: "ERBContextVariableId", datatype: "Datatype", source: "Source", claim_path: "ClaimPath", resolver_sql: "ResolverSql", description: "Description" },
+    stored: ["erb_context_variable_id", "datatype", "source", "claim_path", "resolver_sql", "description"],
+    compute: (row: any) => computeERBContextVariables(row as ERBContextVariablesRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBPackages", file: "erb_packages", rulebookRows: 0, fields: eRBPackagesFieldTypes,
+    columns: { erb_package_id: "ERBPackageId", title: "Title", description: "Description", primary_phase: "PrimaryPhase", sort_order: "SortOrder" },
+    stored: ["erb_package_id", "title", "description", "primary_phase", "sort_order"],
+    compute: (row: any) => computeERBPackages(row as ERBPackagesRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBEpics", file: "erb_epics", rulebookRows: 2, fields: eRBEpicsFieldTypes,
+    columns: { erb_epic_id: "ERBEpicId", title: "Title", description: "Description", price_adjustment: "PriceAdjustment", single_package: "SinglePackage", image_url: "ImageUrl", erb_package: "ERBPackage", sort_order: "SortOrder" },
+    stored: ["erb_epic_id", "title", "description", "price_adjustment", "single_package", "image_url", "erb_package", "sort_order"],
+    compute: (row: any) => computeERBEpics(row as ERBEpicsRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBFeatures", file: "erb_features", rulebookRows: 0, fields: eRBFeaturesFieldTypes,
+    columns: { erb_feature_id: "ERBFeatureId", title: "Title", erb_epic: "ERBEpic", erb_package: "ERBPackage", sort_order: "SortOrder" },
+    stored: ["erb_feature_id", "title", "erb_epic", "erb_package", "sort_order"],
+    compute: (row: any) => computeERBFeatures(row as ERBFeaturesRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBEffortClasses", file: "erb_effort_classes", rulebookRows: 3, fields: eRBEffortClassesFieldTypes,
+    columns: { erb_effort_class_id: "ERBEffortClassId", title: "Title", complexity_weight: "ComplexityWeight", sort_order: "SortOrder" },
+    stored: ["erb_effort_class_id", "title", "complexity_weight", "sort_order"],
+    compute: (row: any) => computeERBEffortClasses(row as ERBEffortClassesRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBDeliveryDisciplines", file: "erb_delivery_disciplines", rulebookRows: 2, fields: eRBDeliveryDisciplinesFieldTypes,
+    columns: { erb_delivery_discipline_id: "ERBDeliveryDisciplineId", title: "Title", share_percent: "SharePercent", description: "Description", client_visible: "ClientVisible", sort_order: "SortOrder" },
+    stored: ["erb_delivery_discipline_id", "title", "share_percent", "description", "client_visible", "sort_order"],
+    compute: (row: any) => computeERBDeliveryDisciplines(row as ERBDeliveryDisciplinesRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBBuildPhases", file: "erb_build_phases", rulebookRows: 1, fields: eRBBuildPhasesFieldTypes,
+    columns: { erb_build_phase_id: "ERBBuildPhaseId", phase_number: "PhaseNumber", title: "Title", description: "Description", price_adjustment: "PriceAdjustment", single_package: "SinglePackage", image_url: "ImageUrl", quoted_price: "QuotedPrice", duration_months: "DurationMonths", phase_kind: "PhaseKind", is_current_bid: "IsCurrentBid" },
+    stored: ["erb_build_phase_id", "phase_number", "title", "description", "price_adjustment", "single_package", "image_url", "quoted_price", "duration_months", "phase_kind", "is_current_bid"],
+    compute: (row: any) => computeERBBuildPhases(row as ERBBuildPhasesRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBUserStories", file: "erb_user_stories", rulebookRows: 12, fields: eRBUserStoriesFieldTypes,
+    columns: { erb_user_story_id: "ERBUserStoryId", req_id: "ReqId", story_text: "StoryText", short_title: "ShortTitle", description: "Description", image_url: "ImageUrl", erb_build_phase: "ERBBuildPhase", erb_epic: "ERBEpic", erb_feature: "ERBFeature", erb_effort_class: "ERBEffortClass", depends_on_story: "DependsOnStory", needs_new_rulebook_modelling: "NeedsNewRulebookModelling", spike_coverage_percent: "SpikeCoveragePercent", rulebook_gap_note: "RulebookGapNote", roadblock: "Roadblock", is_in_scope: "IsInScope", erb_role: "ERBRole", price: "Price", priority: "Priority", is_offered: "IsOffered", is_included_by_default: "IsIncludedByDefault", is_required: "IsRequired" },
+    stored: ["erb_user_story_id", "req_id", "story_text", "short_title", "description", "image_url", "erb_build_phase", "erb_epic", "erb_feature", "erb_effort_class", "depends_on_story", "needs_new_rulebook_modelling", "spike_coverage_percent", "rulebook_gap_note", "roadblock", "is_in_scope", "erb_role", "price", "priority", "is_offered", "is_included_by_default", "is_required"],
+    compute: (row: any) => computeERBUserStories(row as ERBUserStoriesRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBAcceptanceCriteria", file: "erb_acceptance_criteria", rulebookRows: 32, fields: eRBAcceptanceCriteriaFieldTypes,
+    columns: { erb_acceptance_criterion_id: "ERBAcceptanceCriterionId", erb_user_story: "ERBUserStory", criterion: "Criterion", sort_order: "SortOrder", depends_on_criterion: "DependsOnCriterion", is_accepted: "IsAccepted", accepted_at: "AcceptedAt", accepted_by: "AcceptedBy" },
+    stored: ["erb_acceptance_criterion_id", "erb_user_story", "criterion", "sort_order", "depends_on_criterion", "is_accepted", "accepted_at", "accepted_by"],
+    compute: (row: any) => computeERBAcceptanceCriteria(row as ERBAcceptanceCriteriaRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBProposalSections", file: "erb_proposal_sections", rulebookRows: 2, fields: eRBProposalSectionsFieldTypes,
+    columns: { erb_proposal_section_id: "ERBProposalSectionId", section_key: "SectionKey", title: "Title", body: "Body", mode: "Mode", sort_order: "SortOrder", client_visible: "ClientVisible" },
+    stored: ["erb_proposal_section_id", "section_key", "title", "body", "mode", "sort_order", "client_visible"],
+    compute: (row: any) => computeERBProposalSections(row as ERBProposalSectionsRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBStatusSnapshots", file: "erb_status_snapshots", rulebookRows: 0, fields: eRBStatusSnapshotsFieldTypes,
+    columns: { erb_status_snapshot_id: "ERBStatusSnapshotId", taken_at: "TakenAt", erb_build_phase: "ERBBuildPhase", stories_in_scope: "StoriesInScope", criteria_total: "CriteriaTotal", criteria_accepted: "CriteriaAccepted", units_total: "UnitsTotal", units_accepted: "UnitsAccepted", accepted_percent: "AcceptedPercent", note: "Note" },
+    stored: ["erb_status_snapshot_id", "taken_at", "erb_build_phase", "stories_in_scope", "criteria_total", "criteria_accepted", "units_total", "units_accepted", "accepted_percent", "note"],
+    compute: (row: any) => computeERBStatusSnapshots(row as ERBStatusSnapshotsRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBStoryDependencies", file: "erb_story_dependencies", rulebookRows: 0, fields: eRBStoryDependenciesFieldTypes,
+    columns: { erb_story_dependency_id: "ERBStoryDependencyId", erb_user_story: "ERBUserStory", depends_on_story: "DependsOnStory", note: "Note" },
+    stored: ["erb_story_dependency_id", "erb_user_story", "depends_on_story", "note"],
+    compute: (row: any) => computeERBStoryDependencies(row as ERBStoryDependenciesRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBProposalLines", file: "erb_proposal_lines", rulebookRows: 0, fields: eRBProposalLinesFieldTypes,
+    columns: { erb_proposal_line_id: "ERBProposalLineId", title: "Title", description: "Description", kind: "Kind", basis: "Basis", amount: "Amount", percent: "Percent", hours: "Hours", hourly_rate: "HourlyRate", recurrence: "Recurrence", yearly_amount: "YearlyAmount", is_optional: "IsOptional", is_included_by_default: "IsIncludedByDefault", is_estimate: "IsEstimate", line_group: "LineGroup", sort_order: "SortOrder" },
+    stored: ["erb_proposal_line_id", "title", "description", "kind", "basis", "amount", "percent", "hours", "hourly_rate", "recurrence", "yearly_amount", "is_optional", "is_included_by_default", "is_estimate", "line_group", "sort_order"],
+    compute: (row: any) => computeERBProposalLines(row as ERBProposalLinesRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBDiscountTiers", file: "erb_discount_tiers", rulebookRows: 0, fields: eRBDiscountTiersFieldTypes,
+    columns: { erb_discount_tier_id: "ERBDiscountTierId", title: "Title", minimum_amount: "MinimumAmount", percent: "Percent", sort_order: "SortOrder" },
+    stored: ["erb_discount_tier_id", "title", "minimum_amount", "percent", "sort_order"],
+    compute: (row: any) => computeERBDiscountTiers(row as ERBDiscountTiersRow),
     lookups: [],
     aggregations: [] },
 ];

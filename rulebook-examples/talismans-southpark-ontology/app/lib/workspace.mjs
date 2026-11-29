@@ -31,7 +31,8 @@ function coerce(field, value, table) {
 }
 
 export class Workspace {
-  // nextVersion(current): the number a Save that changes the file takes (one more, by default).
+  // nextVersion(current, hub, rows): the number a Save that changes the file to these rows takes
+  // (one more, by default; the app's is the number of the version that says the same, if one does).
   // onSaved(hub): told of each Save that made the file a new version (the app keeps it as one).
   constructor(hubPath, { nextVersion = (current) => current + 1, onSaved = () => {} } = {}) {
     this.hubPath = hubPath;
@@ -245,15 +246,16 @@ export class Workspace {
   // edited: the file was just taken as someone saved it from outside, with the version number
   // left as it was; that edit is the next version too, though no row differs from the file now.
   // number: the version the file is to be (switching to a version that already exists).
-  save({ edited = false, number } = {}) {
+  // overwrite: the file changed on disk and the reader chose to keep this app's version over it.
+  save({ edited = false, number, overwrite = false } = {}) {
     const changed = this.changes().total;
     const row = this.get('__meta__', VERSION_KEY);
     const was = this.rulebookVersion();
-    const to = number ?? (changed > 0 || edited ? this.nextVersion(was) : was);
+    const to = number ?? (changed > 0 || edited ? this.nextVersion(was, this.hub, this.data) : was);
     const stamp = to !== was;
     if (stamp) { row.StringValue = String(to); this.touch('__meta__'); }
     try {
-      this.hub = writeHub(this.hub, this.data);
+      this.hub = writeHub(this.hub, this.data, { overwrite });
     } catch (e) {
       if (stamp) { row.StringValue = String(was); this.touch('__meta__'); }
       throw e;

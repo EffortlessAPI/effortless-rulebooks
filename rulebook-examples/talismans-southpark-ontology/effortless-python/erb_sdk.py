@@ -524,6 +524,14 @@ def calc_statements_subject_property_key(subject, property):
     """
     return (_erb.erb_text(subject) + '|' + _erb.erb_text(property))
 
+def calc_statements_is_in_effect_when_stated(activation_seq, property_has_one_current_value, latest_sibling_activation_seq):
+    """
+    Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version).
+    
+    Formula: =AND({{ActivationSeq}} > 0, OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))
+    """
+    return _erb.erb_and(_erb.erb_bool3(_erb.erb_cmp(_erb.erb_nullif(activation_seq), '>', 0)), _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(_erb.erb_not(_erb.erb_bool3(property_has_one_current_value))), _erb.erb_bool3(_erb.erb_eq(_erb.erb_nullif(activation_seq), latest_sibling_activation_seq)))))
+
 def calc_statements_is_in_effect(is_stated, property_has_one_current_value, activation_seq, latest_sibling_activation_seq):
     """
     Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line.
@@ -729,6 +737,11 @@ def compute_statements_fields(record: dict) -> dict:
     except Exception as _field_exc:
         result['subject_property_key'] = None
         result.setdefault('_erb_errors', {})['subject_property_key'] = str(_field_exc)
+    try:
+        result['is_in_effect_when_stated'] = calc_statements_is_in_effect_when_stated(result.get('activation_seq'), result.get('property_has_one_current_value'), result.get('latest_sibling_activation_seq'))
+    except Exception as _field_exc:
+        result['is_in_effect_when_stated'] = None
+        result.setdefault('_erb_errors', {})['is_in_effect_when_stated'] = str(_field_exc)
     try:
         result['is_in_effect'] = calc_statements_is_in_effect(result.get('is_stated'), result.get('property_has_one_current_value'), result.get('activation_seq'), result.get('latest_sibling_activation_seq'))
     except Exception as _field_exc:
@@ -1438,6 +1451,326 @@ def compute_rulebook_tools_fields(record: dict) -> dict:
 
     return result
 
+# =============================================================================
+# ERBTABLES
+# One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names.
+# =============================================================================
+
+
+def compute_erb_tables_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBTables.
+    
+    One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBFIELDS
+# One row per field of every table in this rulebook, mirrored by the Sync step. Field-level permissions point at these rows.
+# =============================================================================
+
+
+def compute_erb_fields_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBFields.
+    
+    One row per field of every table in this rulebook, mirrored by the Sync step. Field-level permissions point at these rows.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBROLES
+# A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.
+# =============================================================================
+
+
+def compute_erb_roles_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBRoles.
+    
+    A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBUSERS
+# The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id.
+# =============================================================================
+
+
+def compute_erb_users_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBUsers.
+    
+    The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBROLETABLEPERMISSIONS
+# A per-table override of one role default CRUD and row filter. A table with no row here inherits the role defaults.
+# =============================================================================
+
+
+def compute_erb_role_table_permissions_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBRoleTablePermissions.
+    
+    A per-table override of one role default CRUD and row filter. A table with no row here inherits the role defaults.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBROLEFIELDPERMISSIONS
+# A per-field override for one role, used to hide or protect individual columns such as cost, margin or personal data that the table-level grant would otherwise expose.
+# =============================================================================
+
+
+def compute_erb_role_field_permissions_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBRoleFieldPermissions.
+    
+    A per-field override for one role, used to hide or protect individual columns such as cost, margin or personal data that the table-level grant would otherwise expose.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBCONTEXTVARIABLES
+# The identity facts a row filter may refer to as {{name}}. Each becomes a generated helper function app.name() that reads the current transaction token or resolves from other helpers. Seeded with user_id, email and role.
+# =============================================================================
+
+
+def compute_erb_context_variables_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBContextVariables.
+    
+    The identity facts a row filter may refer to as {{name}}. Each becomes a generated helper function app.name() that reads the current transaction token or resolves from other helpers. Seeded with user_id, email and role.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBPACKAGES
+# The commercial packages work is sold in. Every epic and feature routes to one package.
+# =============================================================================
+
+
+def compute_erb_packages_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBPackages.
+    
+    The commercial packages work is sold in. Every epic and feature routes to one package.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBEPICS
+# The large themes user stories are grouped under. Each epic belongs to one package.
+# =============================================================================
+
+
+def compute_erb_epics_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBEpics.
+    
+    The large themes user stories are grouped under. Each epic belongs to one package.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBFEATURES
+# A concrete capability within an epic. Stories point at a feature, and the feature routes them to a package.
+# =============================================================================
+
+
+def compute_erb_features_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBFeatures.
+    
+    A concrete capability within an epic. Stories point at a feature, and the feature routes them to a package.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBEFFORTCLASSES
+# Complexity bands a story is placed in. The weight multiplies acceptance criteria into units of work, so it moves the price. The most demanding band must be named G3.
+# =============================================================================
+
+
+def compute_erb_effort_classes_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBEffortClasses.
+    
+    Complexity bands a story is placed in. The weight multiplies acceptance criteria into units of work, so it moves the price. The most demanding band must be named G3.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBDELIVERYDISCIPLINES
+# How every quoted price divides across kinds of work. The client-visible shares must sum to 100.
+# =============================================================================
+
+
+def compute_erb_delivery_disciplines_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBDeliveryDisciplines.
+    
+    How every quoted price divides across kinds of work. The client-visible shares must sum to 100.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBBUILDPHASES
+# The phases work is scheduled and priced in. Exactly one phase is the current bid.
+# =============================================================================
+
+
+def compute_erb_build_phases_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBBuildPhases.
+    
+    The phases work is scheduled and priced in. Exactly one phase is the current bid.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBUSERSTORIES
+# The atom of scope: one selectable piece of work, placed in a phase, an epic, a feature and an effort class.
+# =============================================================================
+
+
+def compute_erb_user_stories_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBUserStories.
+    
+    The atom of scope: one selectable piece of work, placed in a phase, an epic, a feature and an effort class.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBACCEPTANCECRITERIA
+# What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger.
+# =============================================================================
+
+
+def compute_erb_acceptance_criteria_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBAcceptanceCriteria.
+    
+    What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBPROPOSALSECTIONS
+# Your own prose for the proposal, keyed by section. A meta table that drives the document only.
+# =============================================================================
+
+
+def compute_erb_proposal_sections_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBProposalSections.
+    
+    Your own prose for the proposal, keyed by section. A meta table that drives the document only.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBSTATUSSNAPSHOTS
+# The delivery status at one moment, appended whenever acceptance or scope changes, so progress over time is a list of rows (a burn-up), not git archaeology. Counts cover the in-scope stories only.
+# =============================================================================
+
+
+def compute_erb_status_snapshots_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBStatusSnapshots.
+    
+    The delivery status at one moment, appended whenever acceptance or scope changes, so progress over time is a list of rows (a burn-up), not git archaeology. Counts cover the in-scope stories only.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBSTORYDEPENDENCIES
+# One row per prerequisite: the story cannot be delivered without the one it depends on. A story may need several. Together with ERBUserStories.DependsOnStory these edges must stay acyclic; picking a story brings every prerequisite, dropping one takes every dependent.
+# =============================================================================
+
+
+def compute_erb_story_dependencies_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBStoryDependencies.
+    
+    One row per prerequisite: the story cannot be delivered without the one it depends on. A story may need several. Together with ERBUserStories.DependsOnStory these edges must stay acyclic; picking a story brings every prerequisite, dropping one takes every dependent.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBPROPOSALLINES
+# Proposal lines beyond the stories: a deliverable we build, a service, a licence, maintenance, or a third party cost passed through at cost. Every amount is a stored number. The build total of a pick is its stories plus its one-time build lines; a percent line is a percent of that build total, worked out at pick time.
+# =============================================================================
+
+
+def compute_erb_proposal_lines_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBProposalLines.
+    
+    Proposal lines beyond the stories: a deliverable we build, a service, a licence, maintenance, or a third party cost passed through at cost. Every amount is a stored number. The build total of a pick is its stories plus its one-time build lines; a percent line is a percent of that build total, worked out at pick time.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# ERBDISCOUNTTIERS
+# Volume discount tiers. When the discountable total of a pick (every one-time line and story that is not pass-through) reaches MinimumAmount, Percent comes off it; the highest tier reached applies. Recurring and pass-through amounts are never discounted.
+# =============================================================================
+
+
+def compute_erb_discount_tiers_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBDiscountTiers.
+    
+    Volume discount tiers. When the discountable total of a pick (every one-time line and story that is not pass-through) reaches MinimumAmount, Percent comes off it; the highest tier reached applies. Recurring and pass-through amounts are never discounted.
+    """
+    result = dict(record)
+
+    return result
+
 
 # =============================================================================
 # DISPATCHER
@@ -1495,6 +1828,46 @@ _ERB_COMPUTE_BY_NAME = {
     'engines': compute_engines_fields,
     'RulebookTools': compute_rulebook_tools_fields,
     'rulebook_tools': compute_rulebook_tools_fields,
+    'ERBTables': compute_erb_tables_fields,
+    'erb_tables': compute_erb_tables_fields,
+    'ERBFields': compute_erb_fields_fields,
+    'erb_fields': compute_erb_fields_fields,
+    'ERBRoles': compute_erb_roles_fields,
+    'erb_roles': compute_erb_roles_fields,
+    'ERBUsers': compute_erb_users_fields,
+    'erb_users': compute_erb_users_fields,
+    'ERBRoleTablePermissions': compute_erb_role_table_permissions_fields,
+    'erb_role_table_permissions': compute_erb_role_table_permissions_fields,
+    'ERBRoleFieldPermissions': compute_erb_role_field_permissions_fields,
+    'erb_role_field_permissions': compute_erb_role_field_permissions_fields,
+    'ERBContextVariables': compute_erb_context_variables_fields,
+    'erb_context_variables': compute_erb_context_variables_fields,
+    'ERBPackages': compute_erb_packages_fields,
+    'erb_packages': compute_erb_packages_fields,
+    'ERBEpics': compute_erb_epics_fields,
+    'erb_epics': compute_erb_epics_fields,
+    'ERBFeatures': compute_erb_features_fields,
+    'erb_features': compute_erb_features_fields,
+    'ERBEffortClasses': compute_erb_effort_classes_fields,
+    'erb_effort_classes': compute_erb_effort_classes_fields,
+    'ERBDeliveryDisciplines': compute_erb_delivery_disciplines_fields,
+    'erb_delivery_disciplines': compute_erb_delivery_disciplines_fields,
+    'ERBBuildPhases': compute_erb_build_phases_fields,
+    'erb_build_phases': compute_erb_build_phases_fields,
+    'ERBUserStories': compute_erb_user_stories_fields,
+    'erb_user_stories': compute_erb_user_stories_fields,
+    'ERBAcceptanceCriteria': compute_erb_acceptance_criteria_fields,
+    'erb_acceptance_criteria': compute_erb_acceptance_criteria_fields,
+    'ERBProposalSections': compute_erb_proposal_sections_fields,
+    'erb_proposal_sections': compute_erb_proposal_sections_fields,
+    'ERBStatusSnapshots': compute_erb_status_snapshots_fields,
+    'erb_status_snapshots': compute_erb_status_snapshots_fields,
+    'ERBStoryDependencies': compute_erb_story_dependencies_fields,
+    'erb_story_dependencies': compute_erb_story_dependencies_fields,
+    'ERBProposalLines': compute_erb_proposal_lines_fields,
+    'erb_proposal_lines': compute_erb_proposal_lines_fields,
+    'ERBDiscountTiers': compute_erb_discount_tiers_fields,
+    'erb_discount_tiers': compute_erb_discount_tiers_fields,
 }
 
 
@@ -1504,7 +1877,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 68
+CALCULATED_FIELD_COUNT = 69
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -1519,7 +1892,7 @@ ERB_TABLES = [
      'compute': compute_graphs_fields,
      'fields': ['graph_id', 'label', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'no_conclusions_text', 'name', 'count_of_stated_facts', 'count_of_conclusions', 'count_of_violations', 'is_consistent', 'conclusions_message', 'count_of_facts_to_add', 'has_facts_to_add', 'next_fact_sort_order', 'max_activation_seq', 'next_activation_seq', 'max_listed_sort_order', 'next_listed_sort_order', 'max_sort_order', 'next_candidate_sort_order'],
      'datatypes': {'name': 'string', 'count_of_stated_facts': 'integer', 'count_of_conclusions': 'integer', 'count_of_violations': 'integer', 'is_consistent': 'boolean', 'conclusions_message': 'string', 'count_of_facts_to_add': 'integer', 'has_facts_to_add': 'boolean', 'next_fact_sort_order': 'integer', 'max_activation_seq': 'integer', 'next_activation_seq': 'integer', 'max_listed_sort_order': 'integer', 'next_listed_sort_order': 'integer', 'max_sort_order': 'integer', 'next_candidate_sort_order': 'integer'},
-     'calculated': {'name', 'is_consistent', 'next_candidate_sort_order', 'next_listed_sort_order', 'has_facts_to_add', 'conclusions_message', 'next_activation_seq'},
+     'calculated': {'next_candidate_sort_order', 'is_consistent', 'name', 'has_facts_to_add', 'next_listed_sort_order', 'next_activation_seq', 'conclusions_message'},
      'lookups': [],
      'aggregations': [
         {'field': 'count_of_stated_facts', 'op': 'SUM', 'table': 'statements', 'target': 'in_effect_unit', 'criteria': [('graph', 'raw_field', 'graph_id')], 'suffix': None},
@@ -1550,7 +1923,7 @@ ERB_TABLES = [
      'compute': compute_things_fields,
      'fields': ['thing_id', 'label', 'kind', 'sort_order', 'portrait', 'portrait_name', 'portrait_page', 'portrait_image', 'portrait_crop', 'portrait_width', 'portrait_height', 'name', 'node_key', 'count_of_children', 'count_of_grandchildren', 'count_as_place', 'count_as_subject', 'count_as_object', 'is_in_graph', 'node_kind'],
      'datatypes': {'portrait_name': 'string', 'portrait_page': 'string', 'portrait_image': 'string', 'portrait_crop': 'string', 'portrait_width': 'integer', 'portrait_height': 'integer', 'name': 'string', 'node_key': 'string', 'count_of_children': 'integer', 'count_of_grandchildren': 'integer', 'count_as_place': 'integer', 'count_as_subject': 'integer', 'count_as_object': 'integer', 'is_in_graph': 'boolean', 'node_kind': 'string'},
-     'calculated': {'is_in_graph', 'node_key', 'node_kind', 'name'},
+     'calculated': {'node_kind', 'is_in_graph', 'name', 'node_key'},
      'lookups': [
         {'field': 'portrait_name', 'target': 'portraits', 'return': 'display_name', 'key': 'portrait', 'match': 'portrait_id'},
         {'field': 'portrait_page', 'target': 'portraits', 'return': 'page', 'key': 'portrait', 'match': 'portrait_id'},
@@ -1594,9 +1967,9 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Statements', 'file': 'statements', 'rulebook_rows': 270,
      'compute': compute_statements_fields,
-     'fields': ['statement_id', 'graph', 'subject', 'property', 'object_thing', 'object_value', 'is_listed', 'is_built_in', 'is_detail', 'is_stated', 'activation_seq', 'sort_order', 'subject_label', 'property_label', 'object_label', 'property_datatype', 'property_has_one_current_value', 'property_domain_class', 'property_range_class', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'next_fact_sort_order', 'is_literal', 'object_text', 'name', 'words', 'source', 'subject_property_key', 'latest_sibling_activation_seq', 'is_in_effect', 'listed_unit', 'in_effect_unit', 'listed_off_unit', 'is_next_to_add', 'count_of_inverse_firings', 'count_of_symmetric_firings', 'holds_before_chain', 'count_of_chain_firings', 'holds_before_typing', 'count_of_type_firings', 'holds', 'is_conclusion', 'holds_unit', 'conclusion_unit', 'parent_unit', 'grandparent_unit', 'place_unit', 'first_pre_chain_order_key', 'snap_position', 'first_fired_order_key', 'count_of_chosen_firings', 'subject_node_key', 'object_node_key', 'subject_node_kind', 'object_thing_node_kind', 'object_node_kind', 'object_value_node_label', 'count_of_violations_as_first', 'count_of_violations_as_second', 'is_in_contradiction'],
-     'datatypes': {'subject_label': 'string', 'property_label': 'string', 'object_label': 'string', 'property_datatype': 'string', 'property_has_one_current_value': 'boolean', 'property_domain_class': 'string', 'property_range_class': 'string', 'literal_quote': 'string', 'literal_type_marker': 'string', 'built_in_source_text': 'string', 'user_source_text': 'string', 'next_fact_sort_order': 'integer', 'is_literal': 'boolean', 'object_text': 'string', 'name': 'string', 'words': 'string', 'source': 'string', 'subject_property_key': 'string', 'latest_sibling_activation_seq': 'integer', 'is_in_effect': 'boolean', 'listed_unit': 'integer', 'in_effect_unit': 'integer', 'listed_off_unit': 'integer', 'is_next_to_add': 'boolean', 'count_of_inverse_firings': 'integer', 'count_of_symmetric_firings': 'integer', 'holds_before_chain': 'boolean', 'count_of_chain_firings': 'integer', 'holds_before_typing': 'boolean', 'count_of_type_firings': 'integer', 'holds': 'boolean', 'is_conclusion': 'boolean', 'holds_unit': 'integer', 'conclusion_unit': 'integer', 'parent_unit': 'integer', 'grandparent_unit': 'integer', 'place_unit': 'integer', 'first_pre_chain_order_key': 'number', 'snap_position': 'number', 'first_fired_order_key': 'number', 'count_of_chosen_firings': 'integer', 'subject_node_key': 'string', 'object_node_key': 'string', 'subject_node_kind': 'string', 'object_thing_node_kind': 'string', 'object_node_kind': 'string', 'object_value_node_label': 'string', 'count_of_violations_as_first': 'integer', 'count_of_violations_as_second': 'integer', 'is_in_contradiction': 'boolean'},
-     'calculated': {'holds_before_chain', 'subject_property_key', 'listed_unit', 'grandparent_unit', 'snap_position', 'object_node_kind', 'words', 'in_effect_unit', 'is_in_effect', 'is_conclusion', 'is_in_contradiction', 'object_node_key', 'holds', 'holds_before_typing', 'subject_node_key', 'source', 'holds_unit', 'parent_unit', 'name', 'object_text', 'conclusion_unit', 'is_literal', 'listed_off_unit', 'place_unit', 'is_next_to_add'},
+     'fields': ['statement_id', 'graph', 'subject', 'property', 'object_thing', 'object_value', 'is_listed', 'is_built_in', 'is_detail', 'is_stated', 'activation_seq', 'sort_order', 'subject_label', 'property_label', 'object_label', 'property_datatype', 'property_has_one_current_value', 'property_domain_class', 'property_range_class', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'next_fact_sort_order', 'is_literal', 'object_text', 'name', 'words', 'source', 'subject_property_key', 'latest_sibling_activation_seq', 'is_in_effect_when_stated', 'is_in_effect', 'listed_unit', 'in_effect_unit', 'listed_off_unit', 'is_next_to_add', 'count_of_inverse_firings', 'count_of_symmetric_firings', 'holds_before_chain', 'count_of_chain_firings', 'holds_before_typing', 'count_of_type_firings', 'holds', 'is_conclusion', 'holds_unit', 'conclusion_unit', 'parent_unit', 'grandparent_unit', 'place_unit', 'first_pre_chain_order_key', 'snap_position', 'first_fired_order_key', 'count_of_chosen_firings', 'subject_node_key', 'object_node_key', 'subject_node_kind', 'object_thing_node_kind', 'object_node_kind', 'object_value_node_label', 'count_of_violations_as_first', 'count_of_violations_as_second', 'is_in_contradiction'],
+     'datatypes': {'subject_label': 'string', 'property_label': 'string', 'object_label': 'string', 'property_datatype': 'string', 'property_has_one_current_value': 'boolean', 'property_domain_class': 'string', 'property_range_class': 'string', 'literal_quote': 'string', 'literal_type_marker': 'string', 'built_in_source_text': 'string', 'user_source_text': 'string', 'next_fact_sort_order': 'integer', 'is_literal': 'boolean', 'object_text': 'string', 'name': 'string', 'words': 'string', 'source': 'string', 'subject_property_key': 'string', 'latest_sibling_activation_seq': 'integer', 'is_in_effect_when_stated': 'boolean', 'is_in_effect': 'boolean', 'listed_unit': 'integer', 'in_effect_unit': 'integer', 'listed_off_unit': 'integer', 'is_next_to_add': 'boolean', 'count_of_inverse_firings': 'integer', 'count_of_symmetric_firings': 'integer', 'holds_before_chain': 'boolean', 'count_of_chain_firings': 'integer', 'holds_before_typing': 'boolean', 'count_of_type_firings': 'integer', 'holds': 'boolean', 'is_conclusion': 'boolean', 'holds_unit': 'integer', 'conclusion_unit': 'integer', 'parent_unit': 'integer', 'grandparent_unit': 'integer', 'place_unit': 'integer', 'first_pre_chain_order_key': 'number', 'snap_position': 'number', 'first_fired_order_key': 'number', 'count_of_chosen_firings': 'integer', 'subject_node_key': 'string', 'object_node_key': 'string', 'subject_node_kind': 'string', 'object_thing_node_kind': 'string', 'object_node_kind': 'string', 'object_value_node_label': 'string', 'count_of_violations_as_first': 'integer', 'count_of_violations_as_second': 'integer', 'is_in_contradiction': 'boolean'},
+     'calculated': {'words', 'conclusion_unit', 'parent_unit', 'is_in_contradiction', 'listed_off_unit', 'source', 'subject_property_key', 'grandparent_unit', 'listed_unit', 'object_node_key', 'is_conclusion', 'is_next_to_add', 'in_effect_unit', 'is_in_effect_when_stated', 'holds_before_typing', 'is_in_effect', 'holds_before_chain', 'subject_node_key', 'holds_unit', 'place_unit', 'is_literal', 'object_node_kind', 'object_text', 'snap_position', 'name', 'holds'},
      'lookups': [
         {'field': 'subject_label', 'target': 'things', 'return': 'label', 'key': 'subject', 'match': 'thing_id'},
         {'field': 'property_label', 'target': 'properties', 'return': 'label', 'key': 'property', 'match': 'property_id'},
@@ -1628,7 +2001,7 @@ ERB_TABLES = [
      'compute': compute_firings_fields,
      'fields': ['firing_id', 'kind', 'rule', 'target', 'first', 'second', 'rule_enabled', 'kind_wording', 'kind_sort_order', 'target_name', 'target_subject_label', 'target_property_label', 'target_object_text', 'target_is_conclusion', 'target_subject_node_key', 'target_object_node_key', 'target_first_fired_order_key', 'first_words', 'second_words', 'first_is_in_effect', 'first_holds_before_chain', 'second_holds_before_chain', 'first_holds_before_typing', 'first_property', 'first_property_domain_class', 'first_property_range_class', 'first_sort_order', 'second_is_in_effect', 'first_snap_position', 'second_snap_position', 'inverse_fired_unit', 'symmetric_fired_unit', 'chain_fired_unit', 'type_fired_unit', 'fired_unit', 'pre_chain_fired_unit', 'pre_chain_order_key', 'round', 'order_key', 'is_chosen', 'chosen_unit', 'card_text', 'name'],
      'datatypes': {'rule_enabled': 'boolean', 'kind_wording': 'string', 'kind_sort_order': 'integer', 'target_name': 'string', 'target_subject_label': 'string', 'target_property_label': 'string', 'target_object_text': 'string', 'target_is_conclusion': 'boolean', 'target_subject_node_key': 'string', 'target_object_node_key': 'string', 'target_first_fired_order_key': 'number', 'first_words': 'string', 'second_words': 'string', 'first_is_in_effect': 'boolean', 'first_holds_before_chain': 'boolean', 'second_holds_before_chain': 'boolean', 'first_holds_before_typing': 'boolean', 'first_property': 'string', 'first_property_domain_class': 'string', 'first_property_range_class': 'string', 'first_sort_order': 'integer', 'second_is_in_effect': 'boolean', 'first_snap_position': 'number', 'second_snap_position': 'number', 'inverse_fired_unit': 'integer', 'symmetric_fired_unit': 'integer', 'chain_fired_unit': 'integer', 'type_fired_unit': 'integer', 'fired_unit': 'integer', 'pre_chain_fired_unit': 'integer', 'pre_chain_order_key': 'number', 'round': 'integer', 'order_key': 'number', 'is_chosen': 'boolean', 'chosen_unit': 'integer', 'card_text': 'string', 'name': 'string'},
-     'calculated': {'pre_chain_order_key', 'inverse_fired_unit', 'name', 'symmetric_fired_unit', 'is_chosen', 'round', 'pre_chain_fired_unit', 'order_key', 'chosen_unit', 'type_fired_unit', 'fired_unit', 'card_text', 'chain_fired_unit'},
+     'calculated': {'pre_chain_fired_unit', 'round', 'fired_unit', 'chain_fired_unit', 'card_text', 'order_key', 'name', 'symmetric_fired_unit', 'inverse_fired_unit', 'pre_chain_order_key', 'chosen_unit', 'type_fired_unit', 'is_chosen'},
      'lookups': [
         {'field': 'rule_enabled', 'target': 'rules', 'return': 'is_enabled', 'key': 'rule', 'match': 'rule_id'},
         {'field': 'kind_wording', 'target': 'firing_kinds', 'return': 'wording', 'key': 'kind', 'match': 'firing_kind_id'},
@@ -1659,7 +2032,7 @@ ERB_TABLES = [
      'compute': compute_disjoint_checks_fields,
      'fields': ['disjoint_check_id', 'graph', 'rule', 'first', 'second', 'rule_enabled', 'first_holds', 'second_holds', 'subject_label', 'object_label', 'violation_unit', 'alarm_text', 'name'],
      'datatypes': {'rule_enabled': 'boolean', 'first_holds': 'boolean', 'second_holds': 'boolean', 'subject_label': 'string', 'object_label': 'string', 'violation_unit': 'integer', 'alarm_text': 'string', 'name': 'string'},
-     'calculated': {'alarm_text', 'violation_unit', 'name'},
+     'calculated': {'violation_unit', 'alarm_text', 'name'},
      'lookups': [
         {'field': 'rule_enabled', 'target': 'rules', 'return': 'is_enabled', 'key': 'rule', 'match': 'rule_id'},
         {'field': 'first_holds', 'target': 'statements', 'return': 'holds', 'key': 'first', 'match': 'statement_id'},
@@ -1703,7 +2076,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 220,
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 264,
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},
@@ -1722,6 +2095,146 @@ ERB_TABLES = [
      'fields': ['rulebook_tool_id', 'label', 'adds', 'href', 'link_text', 'sort_order', 'form', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBTables', 'file': 'erb_tables', 'rulebook_rows': 0,
+     'compute': compute_erb_tables_fields,
+     'fields': ['erb_table_id', 'table_name', 'description', 'is_meta_table', 'is_tenant_scoped', 'tenant_parent_table', 'tenant_parent_field', 'sort_order'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBFields', 'file': 'erb_fields', 'rulebook_rows': 0,
+     'compute': compute_erb_fields_fields,
+     'fields': ['erb_field_id', 'erb_table', 'field_name', 'field_type', 'datatype', 'is_primary_key', 'description'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBRoles', 'file': 'erb_roles', 'rulebook_rows': 3,
+     'compute': compute_erb_roles_fields,
+     'fields': ['erb_role_id', 'title', 'description', 'default_crud', 'default_row_filter', 'is_admin_equivalent', 'is_tenant_exempt', 'sort_order'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBUsers', 'file': 'erb_users', 'rulebook_rows': 1,
+     'compute': compute_erb_users_fields,
+     'fields': ['erb_user_id', 'email_address', 'display_name', 'erb_role', 'external_user_id', 'is_active'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBRoleTablePermissions', 'file': 'erb_role_table_permissions', 'rulebook_rows': 0,
+     'compute': compute_erb_role_table_permissions_fields,
+     'fields': ['erb_role_table_permission_id', 'erb_role', 'erb_table', 'crud', 'row_filter'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBRoleFieldPermissions', 'file': 'erb_role_field_permissions', 'rulebook_rows': 0,
+     'compute': compute_erb_role_field_permissions_fields,
+     'fields': ['erb_role_field_permission_id', 'erb_role', 'erb_field', 'crud'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBContextVariables', 'file': 'erb_context_variables', 'rulebook_rows': 3,
+     'compute': compute_erb_context_variables_fields,
+     'fields': ['erb_context_variable_id', 'datatype', 'source', 'claim_path', 'resolver_sql', 'description'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBPackages', 'file': 'erb_packages', 'rulebook_rows': 0,
+     'compute': compute_erb_packages_fields,
+     'fields': ['erb_package_id', 'title', 'description', 'primary_phase', 'sort_order'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBEpics', 'file': 'erb_epics', 'rulebook_rows': 2,
+     'compute': compute_erb_epics_fields,
+     'fields': ['erb_epic_id', 'title', 'description', 'price_adjustment', 'single_package', 'image_url', 'erb_package', 'sort_order'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBFeatures', 'file': 'erb_features', 'rulebook_rows': 0,
+     'compute': compute_erb_features_fields,
+     'fields': ['erb_feature_id', 'title', 'erb_epic', 'erb_package', 'sort_order'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBEffortClasses', 'file': 'erb_effort_classes', 'rulebook_rows': 3,
+     'compute': compute_erb_effort_classes_fields,
+     'fields': ['erb_effort_class_id', 'title', 'complexity_weight', 'sort_order'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBDeliveryDisciplines', 'file': 'erb_delivery_disciplines', 'rulebook_rows': 2,
+     'compute': compute_erb_delivery_disciplines_fields,
+     'fields': ['erb_delivery_discipline_id', 'title', 'share_percent', 'description', 'client_visible', 'sort_order'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBBuildPhases', 'file': 'erb_build_phases', 'rulebook_rows': 1,
+     'compute': compute_erb_build_phases_fields,
+     'fields': ['erb_build_phase_id', 'phase_number', 'title', 'description', 'price_adjustment', 'single_package', 'image_url', 'quoted_price', 'duration_months', 'phase_kind', 'is_current_bid'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBUserStories', 'file': 'erb_user_stories', 'rulebook_rows': 12,
+     'compute': compute_erb_user_stories_fields,
+     'fields': ['erb_user_story_id', 'req_id', 'story_text', 'short_title', 'description', 'image_url', 'erb_build_phase', 'erb_epic', 'erb_feature', 'erb_effort_class', 'depends_on_story', 'needs_new_rulebook_modelling', 'spike_coverage_percent', 'rulebook_gap_note', 'roadblock', 'is_in_scope', 'erb_role', 'price', 'priority', 'is_offered', 'is_included_by_default', 'is_required'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBAcceptanceCriteria', 'file': 'erb_acceptance_criteria', 'rulebook_rows': 32,
+     'compute': compute_erb_acceptance_criteria_fields,
+     'fields': ['erb_acceptance_criterion_id', 'erb_user_story', 'criterion', 'sort_order', 'depends_on_criterion', 'is_accepted', 'accepted_at', 'accepted_by'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBProposalSections', 'file': 'erb_proposal_sections', 'rulebook_rows': 2,
+     'compute': compute_erb_proposal_sections_fields,
+     'fields': ['erb_proposal_section_id', 'section_key', 'title', 'body', 'mode', 'sort_order', 'client_visible'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBStatusSnapshots', 'file': 'erb_status_snapshots', 'rulebook_rows': 0,
+     'compute': compute_erb_status_snapshots_fields,
+     'fields': ['erb_status_snapshot_id', 'taken_at', 'erb_build_phase', 'stories_in_scope', 'criteria_total', 'criteria_accepted', 'units_total', 'units_accepted', 'accepted_percent', 'note'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBStoryDependencies', 'file': 'erb_story_dependencies', 'rulebook_rows': 0,
+     'compute': compute_erb_story_dependencies_fields,
+     'fields': ['erb_story_dependency_id', 'erb_user_story', 'depends_on_story', 'note'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBProposalLines', 'file': 'erb_proposal_lines', 'rulebook_rows': 0,
+     'compute': compute_erb_proposal_lines_fields,
+     'fields': ['erb_proposal_line_id', 'title', 'description', 'kind', 'basis', 'amount', 'percent', 'hours', 'hourly_rate', 'recurrence', 'yearly_amount', 'is_optional', 'is_included_by_default', 'is_estimate', 'line_group', 'sort_order'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBDiscountTiers', 'file': 'erb_discount_tiers', 'rulebook_rows': 0,
+     'compute': compute_erb_discount_tiers_fields,
+     'fields': ['erb_discount_tier_id', 'title', 'minimum_amount', 'percent', 'sort_order'],
+     'datatypes': {},
+     'calculated': set(),
      'lookups': [],
      'aggregations': []},
 ]
