@@ -105,3 +105,4 @@ rulebook-examples/procedural-knowledge-ontology/orchestration-report.html
 # file over 50 MB out of the repository.
 rulebook-examples/simpsons-paradox/data/loop-88-candidates/rdatasets-nflverse-passing/pbp_2023.csv
 rulebook-examples/simpsons-paradox/data/loop-88-candidates/rdatasets-owid-covid-data/data.csv
+rulebook-examples/talismans-southpark-ontology/app/.env.local

@@ -1,0 +1,16 @@
+{
+  "runtime": "node",
+  "dir": "app",
+  "install": null,
+  "dev": null,
+  "services": [
+    {
+      "name": "customer-fullname",
+      "dir": "toy-rulebooks/customer-fullname",
+      "install": "npm ci --no-audit --no-fund",
+      "dev": "npm start",
+      "port": 42441
+    }
+  ],
+  "env": {}
+}

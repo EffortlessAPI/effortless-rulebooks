@@ -1,0 +1,9 @@
+{
+  "runtime": "node",
+  "dir": "app",
+  "install": null,
+  "dev": "node server.js",
+  "notes": [
+    "The app is app/server.js (Express), started the way start.sh starts it. Its rulebook editors link to the ports pinned in start.sh (43612, 43622, 43632), not to the preview's editor."
+  ]
+}
