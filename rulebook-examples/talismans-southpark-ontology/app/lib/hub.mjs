@@ -23,6 +23,9 @@ const hashOf = (text) => crypto.createHash('sha256').update(text).digest('hex');
 const LAYOUT = process.env.RULEBOOK_LAYOUT_SCRIPT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../scripts/rulebook_layout.py');
 const LAYOUT_LIMIT_MS = Number(process.env.RULEBOOK_LAYOUT_LIMIT_MS || 30000);
 export function layOut(doc) {
+  // A published stage has neither python3 nor the monorepo's scripts/ folder: the same layout is
+  // written here (layOutInNode), and a test holds it byte for byte to the script's.
+  if (!fs.existsSync(LAYOUT)) return layOutInNode(doc);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rulebook-layout-'));
   const file = path.join(dir, 'rulebook.json');
   try {
@@ -30,11 +33,39 @@ export function layOut(doc) {
     execFileSync('python3', [LAYOUT, file], { stdio: ['ignore', 'ignore', 'pipe'], encoding: 'utf8', timeout: LAYOUT_LIMIT_MS });
     return fs.readFileSync(file, 'utf8');
   } catch (e) {
+    if (e.code === 'ENOENT') return layOutInNode(doc);
     const why = e.code === 'ETIMEDOUT' ? `it did not finish within ${LAYOUT_LIMIT_MS / 1000} s` : (e.stderr || e.message).trim().split('\n').slice(-2).join(' ');
     throw new Error(`scripts/rulebook_layout.py could not lay out the rulebook: ${why}`);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+}
+
+// scripts/rulebook_layout.py's format_document, for where python3 is not there. The document has
+// already been through JSON.stringify on its way to the script, so no number loses its text here.
+const META_KEYS = new Set(['$schema', 'Name', 'Description', '_meta']);
+const oneLine = (v) => (Array.isArray(v) ? `[${v.map(oneLine).join(', ')}]`
+  : v && typeof v === 'object' ? `{${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${oneLine(x)}`).join(', ')}}`
+  : JSON.stringify(v));
+function indented(v, depth = 0) {
+  const pad = '  '.repeat(depth), inner = '  '.repeat(depth + 1);
+  if (Array.isArray(v) && v.length) return `[\n${v.map((x) => inner + indented(x, depth + 1)).join(',\n')}\n${pad}]`;
+  if (v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length) {
+    return `{\n${Object.entries(v).map(([k, x]) => `${inner}${JSON.stringify(k)}: ${indented(x, depth + 1)}`).join(',\n')}\n${pad}}`;
+  }
+  return oneLine(v);
+}
+export function layOutInNode(doc) {
+  const entries = Object.entries(doc).map(([key, value]) => {
+    const isTable = !META_KEYS.has(key) && value && typeof value === 'object' && Array.isArray(value.schema);
+    if (!isTable) return `  ${JSON.stringify(key)}: ${indented(value, 1)}`;
+    const parts = Object.entries(value).map(([part, inner]) => (
+      (part === 'schema' || part === 'data') && Array.isArray(inner) && inner.length
+        ? `    ${JSON.stringify(part)}: [\n${inner.map((row) => `      ${oneLine(row)}`).join(',\n')}\n    ]`
+        : `    ${JSON.stringify(part)}: ${oneLine(inner)}`));
+    return `  ${JSON.stringify(key)}: {\n${parts.join(',\n')}\n  }`;
+  });
+  return `{\n${entries.join(',\n')}\n}\n`;
 }
 
 // The table's key: its first non-nullable field, else its first field (the
