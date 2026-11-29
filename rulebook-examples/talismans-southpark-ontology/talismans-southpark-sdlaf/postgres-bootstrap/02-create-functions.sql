@@ -1877,6 +1877,36 @@ RETURNS TEXT AS $$
   SELECT (CONCAT((SELECT NULLIF(subject, '') FROM other_facts WHERE other_fact_id = p_other_fact_id), ' ', (SELECT NULLIF(property, '') FROM other_facts WHERE other_fact_id = p_other_fact_id), ' ', (SELECT NULLIF(object_text, '') FROM other_facts WHERE other_fact_id = p_other_fact_id)))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_other_properties_name
+-- Field: OtherProperties.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_other_properties_name(p_other_property_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM other_properties WHERE other_property_id = p_other_property_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_other_properties_value_is_individual
+-- Field: OtherProperties.ValueIsIndividual
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_other_properties_value_is_individual(p_other_property_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN COALESCE((SELECT NULLIF(property_kind, '') FROM other_properties WHERE other_property_id = p_other_property_id), '') = 'object' THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_other_properties_count_of_stated_facts
+-- Field: OtherProperties.CountOfStatedFacts
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_other_properties_count_of_stated_facts(p_other_property_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM other_facts WHERE property = (SELECT NULLIF(other_property_id, '') FROM other_properties WHERE other_property_id = p_other_property_id)))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_fact_patterns_name
 -- Field: FactPatterns.Name
 -- Type: calculated | DataType: string | Returns: TEXT

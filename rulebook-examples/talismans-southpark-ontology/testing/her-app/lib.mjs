@@ -134,6 +134,11 @@ export async function startApp({ port = 43298, engine, env = {} }) {
   const base = `http://127.0.0.1:${port}`;
   // The app runs on a copy of the committed rulebook unless the test names one: never on the project's own file.
   const rulebook = env.RULEBOOK_PATH ? {} : { RULEBOOK_PATH: copyOf(committedHub()) };
+  // And on the committed model beside it. The server copies the project's own model file beside a hub
+  // named by RULEBOOK_PATH when none is there, and that file holds whatever the running app last saved
+  // (2026-11-28: version 8 of the owner's town, so a fresh test app opened with 3 rows to save).
+  const besideHub = path.join(path.dirname(env.RULEBOOK_PATH || rulebook.RULEBOOK_PATH), path.basename(SDLAF_RULEBOOK));
+  if (!env.SDLAF_RULEBOOK_PATH && !fs.existsSync(besideHub)) fs.copyFileSync(committed(SDLAF_RULEBOOK), besideHub);
   const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), DATABASE_URL: TEST_DATABASE_URL, ...rulebook, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   server.stdout.on('data', (d) => { log += d; });
@@ -179,6 +184,7 @@ export function committed(relative) {
   return committedFiles[relative];
 }
 export const committedHub = () => committed('effortless-rulebook/effortless-rulebook.json');
+const SDLAF_RULEBOOK = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
 // A copy of a file in a folder of its own, for an app to save into (and keep its versions beside).
 function copyOf(file) {
   const copy = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-app-')), path.basename(file));

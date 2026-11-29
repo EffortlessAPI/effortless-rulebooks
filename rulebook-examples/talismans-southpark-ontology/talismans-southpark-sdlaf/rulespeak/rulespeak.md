@@ -375,9 +375,24 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
+| **Other Property** | Her properties that no FactPatterns row gives a table or a column: a property added in her ontology or its concept form (favoriteColor, say). Each is a row here, as her Properties table has it, so this model can say whatever her ontology can; the values stated with it are OtherFacts. The rows follow her ontology (it is where a property is added, renamed or removed). Give a property a column or a table and a FactPatterns row, and it leaves this table. | — |
+| Name | The same as its label. | _The property, as the page words it._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Label | A defined attribute. | _How the page words the property._ |
+| Property Kind | A defined attribute. | _datatype (its value is a value, such as a colour) or object (its value is another individual)._ |
+| Datatype | A defined attribute. | _The kind of value a datatype property takes, as her ontology says it (xsd:string)._ |
+| Domain Class | A defined attribute. | _The class of what the property is about, if her ontology says one._ |
+| Range Class | A defined attribute. | _The class of the individual an object property points at, if her ontology says one._ |
+| Has One Current Value | True when an empty string. | _Her ontology keeps one current value of the property per individual._ |
+| Sort Order | A defined attribute. | _Position among her properties._ |
+| Value is Individual | True when the IF of the property kind is “object” and true. | _Its values are individuals of the town (an object property), not values such as a colour._ |
+| Count of Stated Facts | The number of other facts related to the other property. | _Stated facts that use the property._ |
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
 | Name | The same as its fact pattern ID. | _The pattern's key._ |
-| Kind | A defined attribute. | _things, portraits, class, attribute, record, link, other, pairs, conclusion, contradiction, switch or total._ |
+| Kind | A defined attribute. | _things, portraits, class, attribute, record, link, other, properties, pairs, conclusion, contradiction, switch or total._ |
 | Property | A defined attribute. | _Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)._ |
 | Object Class | A defined attribute. | _For isA: the class._ |
 | Wording | A defined attribute. | _The fact in words, between subject and object._ |
@@ -418,7 +433,7 @@ _ƒ marks a computed column._
 | Name ƒ | Text |
 |---|---|
 | title | South Park, as a model |
-| lede | The same facts as her explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it. |
+| lede | The same facts as Talisman's explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it. |
 | engine-label | Computed by |
 
 _ƒ marks a computed column._
@@ -489,6 +504,8 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A role record **must** have a role and a stated seq, and record whether it is on.
 - An other fact **must** reference exactly one reasoning.
 - An other fact **must** have a subject; a property; an object text; and a stated seq.
+- An other property **must** reference exactly one reasoning.
+- An other property **must** have a label; a property kind; and a sort order, and record whether it has a one current value.
 - A fact pattern **must** have a kind; a table name; and a sort order.
 - A page text **must** have a text.
 
@@ -650,8 +667,11 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-146 Is Current** | A role record is considered current if all of the following hold: the on flag is set and the stated seq is the individual latest seq. |
 | **DR-147 Key is Canonical** | A role record is flagged key is canonical if the role record ID is the individual, followed by “|hasRole|”, followed by the stated seq. |
 | **DR-148 Name** | An other fact's name is computed as the subject, followed by a space, followed by the property, followed by a space, followed by the object text. |
-| **DR-149 Name** | A fact pattern's name is the same as its fact pattern ID. |
-| **DR-150 Name** | A page text's name is the same as its page text ID. |
+| **DR-149 Name** | An other property's name is the same as its label. |
+| **DR-150 Value is Individual** | An other property is flagged value is individual if the IF of the property kind is “object” and true. |
+| **DR-151 Count of Stated Facts** | An other property's count of stated facts is the number of other facts related to the other property. |
+| **DR-152 Name** | A fact pattern's name is the same as its fact pattern ID. |
+| **DR-153 Name** | A page text's name is the same as its page text ID. |
 
 ## 5 Traceability to Schema
 
@@ -808,6 +828,9 @@ the same logic the rulebook stores, written for a business reader._
 | **RoleRecords.IsCurrent** | formula | `And(IsOn, StatedSeq = IndividualLatestSeq)` |
 | **RoleRecords.KeyIsCanonical** | formula | `RoleRecordId = Concat(Individual, "\|hasRole\|", StatedSeq)` |
 | **OtherFacts.Name** | formula | `Concat(Subject, " ", Property, " ", ObjectText)` |
+| **OtherProperties.Name** | formula | `Label` |
+| **OtherProperties.ValueIsIndividual** | formula | `If(PropertyKind = "object", True())` |
+| **OtherProperties.CountOfStatedFacts** | rollup | `Count(OtherFacts via Property)` |
 | **FactPatterns.Name** | formula | `FactPatternId` |
 | **PageTexts.Name** | formula | `PageTextId` |
 

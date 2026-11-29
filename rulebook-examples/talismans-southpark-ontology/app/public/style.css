@@ -4,7 +4,7 @@
   --pine: #1f6b4f; --flare: #d2541c; --flare-soft: #fbe6da; --alarm: #a8201a; --alarm-soft: #fbe3e1;
   /* What Effortless added wears --fx, a colour the original explainer never uses. Each form of the
      rulebook has its own (--onto, --concept); an editor page sets --fx to the form it edits. */
-  --fx: #5746d8; --fx-soft: #eeecfc; --onto: #1c6fb8; --onto-soft: #e4f0fa; --concept: #9a3bb5; --concept-soft: #f6e9f9; --on-accent: #ffffff;
+  --fx: #5746d8; --fx-soft: #eeecfc; --fx-base: #5746d8; --fx-base-soft: #eeecfc; --sdlaf: #0d7d6c; --sdlaf-soft: #e2f4f0; --onto: #1c6fb8; --onto-soft: #e4f0fa; --concept: #9a3bb5; --concept-soft: #f6e9f9; --on-accent: #ffffff;
   --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --body: "Figtree", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
@@ -13,7 +13,7 @@
   :root {
     --snow: #0f1823; --panel: #18232f; --ink: #e8eef4; --quiet: #9fb0c2; --line: #34465a;
     --pine: #5fc49b; --flare: #ff8a4c; --flare-soft: #3a2418; --alarm: #ff8f88; --alarm-soft: #3b1c1b;
-    --fx: #aea3ff; --fx-soft: #25214a; --onto: #7bbcf2; --onto-soft: #14293b; --concept: #dc97ec; --concept-soft: #33193a; --on-accent: #10141c;
+    --fx: #aea3ff; --fx-soft: #25214a; --fx-base: #aea3ff; --fx-base-soft: #25214a; --sdlaf: #6fd3c0; --sdlaf-soft: #12332d; --onto: #7bbcf2; --onto-soft: #14293b; --concept: #dc97ec; --concept-soft: #33193a; --on-accent: #10141c;
     color-scheme: dark;
   }
 }
@@ -32,7 +32,7 @@ header .author-line { margin: 0 0 10px; font-size: 0.875rem; }
 .publication-links a.primary { background: var(--pine); border-color: var(--pine); color: var(--panel); }
 .publication-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
-@media (min-width: 880px) { .grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } .stage { position: sticky; top: 16px; } }
+@media (min-width: 880px) { .grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } .stage { position: sticky; top: calc(var(--header-h, 0px) + 16px); } }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
 .side { display: flex; flex-direction: column; gap: 18px; }
 h2 { font-family: var(--display); font-weight: 600; font-size: 1.1rem; margin: 0 0 4px; }
@@ -128,12 +128,8 @@ footer .source-credit { margin: 8px 0 12px; }
 /* ---- the rulebook-tools layer: everything here is absent from the original explainer ---- */
 [data-mode="original"] .tools-only, [data-mode="original"] .dag-cell-badge-wrap, [data-mode="original"] .er-corner, [data-mode="original"] [class*="dag-corner"] { display: none !important; }
 [data-mode="original"] .dag-cell:hover { background: none; cursor: inherit; }
-.enginebar { padding: 12px 14px; }
-.engine-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .engine-label { font-family: var(--display); font-weight: 600; }
 .engine-timing { color: var(--quiet); font-size: 0.85rem; min-width: 5ch; }
-.enginebar .hint { margin: 8px 0 0; }
-.enginebar .unsaved { margin-left: auto; }
 .unsaved { font-size: 0.85rem; }
 .unsaved.dirty { color: var(--flare); font-weight: 600; }
 .conformance { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.92rem; border: 1px solid var(--pine); }
@@ -158,7 +154,7 @@ body.busy .stage { opacity: 0.75; transition: opacity 0.2s 0.4s; }
 #changes summary { cursor: pointer; color: var(--pine); font-weight: 600; }
 #changes ul { margin: 6px 0 0; padding-left: 18px; max-height: 240px; overflow: auto; }
 #buildlog { margin: 10px 0 0; padding: 10px; background: var(--snow); border-radius: 10px; font-size: 0.78rem; max-height: 220px; overflow: auto; white-space: pre-wrap; }
-.admin-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+.admin-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) { .admin-grid { grid-template-columns: 230px minmax(0, 1fr); align-items: start; } }
 .table-list { display: flex; flex-direction: column; gap: 4px; padding: 10px; }
 .table-list button { display: flex; justify-content: space-between; gap: 8px; text-align: left; padding: 6px 10px; border-color: transparent; font-weight: 500; }
@@ -218,9 +214,6 @@ form.mini.tall input[type="text"] { width: 100%; }
    3. The two editors wear the colour of the form of the rulebook they edit. */
 
 /* ---- 1. the mark of what Effortless added */
-.modebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px; border-radius: 12px; font-size: 0.9rem;
-  color: var(--ink); background: var(--fx-soft); border: 1px solid color-mix(in srgb, var(--fx) 40%, transparent); }
-.modebar-end { margin-left: auto; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .effortless-legend { display: inline-flex; align-items: center; gap: 7px; font-size: 0.82rem; color: var(--fx); font-weight: 600; }
 .effortless-legend::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--fx); }
 .card.effortless { position: relative; border-color: color-mix(in srgb, var(--fx) 45%, var(--line)); border-left: 5px solid var(--fx);
@@ -229,13 +222,13 @@ form.mini.tall input[type="text"] { width: 100%; }
   font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
 .effortless-note { border-left: 4px solid var(--fx); padding-left: 10px; }
 header .rulebook-line.effortless-note { max-width: 66ch; }
-.effortless a, .modebar a, .effortless-note a { color: var(--fx); }
-.effortless button, .modebar button { border-color: var(--fx); }
+.effortless a, .effortless-note a { color: var(--fx); }
+.effortless button { border-color: var(--fx); }
 .effortless input[type="checkbox"] { accent-color: var(--fx); }
 .publication-links a.effortless-link { border-color: var(--fx); color: var(--fx); }
 .conformance { border-color: var(--fx); }
 .version { padding: 2px 10px; border-radius: 999px; border: 1.5px solid var(--fx); background: var(--panel); color: var(--fx);
-  font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: default; }
+  font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration: none; }
 .version.dirty { border-style: dashed; }
 .tool-list li { background: var(--panel); }
 /* The two editors wear their colours wherever a panel names them (the ids are RulebookTools rows). */
@@ -263,7 +256,6 @@ a.link.off { color: var(--quiet); text-decoration: none; cursor: default; }
 [data-kind="page"]::after { content: "\00a0\2192"; }
 [data-kind="newtab"]::after { content: "\00a0\2197"; }
 [data-kind="back"]::before { content: "\2190\00a0"; }
-.modebar [data-kind="back"] { font-weight: 600; }
 /* The original view keeps the original's links as they are: no marks there. */
 [data-mode="original"] [data-kind]::after, [data-mode="original"] [data-kind]::before { content: none; }
 .kinds-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0; font-size: 0.8rem; color: var(--quiet); }
@@ -273,12 +265,6 @@ a.link.off { color: var(--quiet); text-decoration: none; cursor: default; }
 [data-kind-key="download"]::before { content: "\2193\00a0\00a0"; }
 [data-kind-key="upload"]::before { content: "\2191\00a0\00a0"; }
 
-/* ---- the editors' tools, one group each */
-.action-groups { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
-.action-group { flex: 1 1 260px; display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 6px 10px; padding: 8px 12px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
-.action-group .hint { flex-basis: 100%; margin: 0; }
-.group-label { flex-basis: 100%; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); }
-
 /* ---- starting a rulebook editor (editor.html), and news of a file saved from one */
 .editor-start h1 { margin: 0 0 8px; font-family: var(--display); font-size: 1.5rem; }
 .editor-start #status.bad { color: var(--alarm); font-weight: 500; }
@@ -286,11 +272,7 @@ a.link.off { color: var(--quiet); text-decoration: none; cursor: default; }
 #file-news:empty { display: none; }
 #file-news { border-left: 4px solid var(--fx); padding-left: 10px; }
 
-/* ---- 3. the two forms of the rulebook: the explainer's links to them, and each editor's own colour */
-.admin-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--quiet); }
-.formlink { font-weight: 700; }
-.modebar a.formlink.onto { color: var(--onto); }
-.modebar a.formlink.concept { color: var(--concept); }
+/* ---- 3. the two forms of the rulebook: each editor's own colour */
 body.admin { --fx: var(--onto); --fx-soft: var(--onto-soft); }
 body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .admin a { color: var(--fx); }
@@ -299,26 +281,8 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .admin .table-list button[aria-pressed="true"] span { color: var(--on-accent); }
 .admin .table-list button.new-concept { color: var(--fx); }
 .admin .table-list button.new-concept[aria-pressed="true"] { color: var(--on-accent); }
-.admin #changes summary { color: var(--fx); }
-.admin header { padding: 14px 18px; border-radius: 14px; border-left: 6px solid var(--fx); background: var(--fx-soft); }
-.admin header p { color: var(--ink); max-width: 90ch; }
-.admin .card.actions, .admin .card.enginebar { border-color: color-mix(in srgb, var(--fx) 40%, var(--line)); }
-.formswitch { display: grid; gap: 10px; grid-template-columns: 1fr; align-items: stretch; }
-@media (min-width: 760px) { .formswitch { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); } }
-.formswitch-label { align-self: center; color: var(--quiet); font-size: 0.95rem; }
-.formtab { --tab: var(--onto); --tab-soft: var(--onto-soft); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; align-items: center;
-  padding: 10px 14px; border: 2px solid var(--tab); border-radius: 14px; background: var(--panel); text-decoration: none; }
-.formtab.concept { --tab: var(--concept); --tab-soft: var(--concept-soft); }
-.admin a.formtab { color: var(--ink); }
-.formtab svg { grid-row: 1 / span 2; width: 36px; height: 36px; color: var(--tab); }
-.formtab b, .formtab small { grid-column: 2; }
-.formtab[data-kind="page"]::after { grid-column: 3; grid-row: 1 / span 2; font-size: 1.4rem; font-weight: 700; color: var(--tab); }
-.formtab b { font-family: var(--display); font-size: 1.1rem; line-height: 1.2; }
-.formtab small { color: var(--quiet); font-size: 0.82rem; }
-.formtab:not([aria-current]):hover { background: var(--tab-soft); }
-.admin a.formtab[aria-current="page"] { background: var(--tab); color: var(--on-accent); cursor: default; }
-.formtab[aria-current="page"] svg, .formtab[aria-current="page"] small { color: var(--on-accent); }
-
+.page-intro { margin: 0; padding: 10px 16px; border-radius: 12px; border-left: 5px solid var(--fx); background: var(--fx-soft); color: var(--ink); max-width: 110ch; }
+.backline { margin: 0; font-weight: 600; }
 /* A rulebook file (file.html): the file's own lines, numbered and coloured as JSON. Colours are
    readable on --panel in both schemes; keys wear the form's colour (--fx). */
 .jsonfile { --j-str: #1f6b4f; --j-num: #b4530f; --j-lit: #a8201a; --j-punct: var(--quiet); }
@@ -341,21 +305,120 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .j-bool, .j-null { color: var(--j-lit); font-weight: 600; }
 .j-punct { color: var(--j-punct); }
 
-/* The three views of the town (her explainer, the ontology underneath, the town as a model): the same bar on every page. */
-.steps { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.steps .steps-label { align-self: center; color: var(--quiet); font-size: 0.9rem; margin-right: 4px; }
-.steps a, .steps .here { display: flex; flex-direction: column; justify-content: center; padding: 6px 14px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); background: var(--panel); min-width: 0; }
-.steps .here { border-color: var(--fx); background: var(--fx-soft); }
-.steps b { font-family: var(--display); font-weight: 600; }
-.steps small { color: var(--quiet); font-size: 0.78rem; max-width: 34ch; }
-.steps .step-jumps { margin-left: auto; display: flex; gap: 8px; }
-.steps a.step-jump { border-color: var(--ink); font-weight: 600; }
+/* ---- The header every page wears (RulebookAdmin.header in admin-shared.js) ----
+   Row 1: the three views; on the second view its three parts are tabs inside its step.
+   Row 2: the rulebook bar, the same on every page but her explainer: the engine, Save with what is
+   unsaved, then the tools of the form the page acts on, in that form's colour. Under it, the tray.
+   It stays at the top while the page scrolls (not on her explainer, which has nothing sticky). */
+.app-header { --fx: var(--fx-base); --fx-soft: var(--fx-base-soft); position: sticky; top: 0; z-index: 30;
+  background: var(--snow); border-bottom: 1px solid var(--line); box-shadow: 0 6px 16px -14px rgb(0 0 0 / 0.5); }
+.app-header[data-step="1"] { position: static; background: none; box-shadow: none; }
+.app-header[data-step="1"] .bar, .app-header[data-step="1"] .tray { display: none; }
+.hdr-in { max-width: 1500px; margin: 0 auto; padding: 10px 16px; display: flex; flex-direction: column; gap: 8px; }
+body.town .hdr-in { padding-left: 0; padding-right: 0; }
+.app-header button { padding: 5px 12px; font-size: 0.88rem; border-radius: 9px; }
+.app-header .buttonish { padding: 5px 12px; font-size: 0.88rem; border-radius: 9px; border-color: var(--fx); }
+.app-header button:not(.primary):not(.danger) { border-color: var(--fx); }
+.app-header button.primary { background: var(--fx); border-color: var(--fx); color: var(--on-accent); }
+
+.steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.steps .steps-label { color: var(--quiet); font-size: 0.85rem; margin-right: 2px; }
+.steps .step { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 4px 6px 4px 14px; min-height: 38px; border: 1px solid var(--line);
+  border-radius: 999px; text-decoration: none; color: var(--ink); background: var(--panel); }
+.steps a.step { padding-right: 14px; }
+.steps a.step:hover { border-color: var(--ink); }
+.steps .step.here { border-color: var(--fx); background: var(--fx-soft); }
+.steps .step:not(:has(.parts)) { padding-right: 14px; }
+.steps b { font-family: var(--display); font-weight: 600; font-size: 0.95rem; }
+.steps .parts { display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+.steps .part { --part: var(--fx-base); padding: 3px 11px; border-radius: 999px; text-decoration: none; color: var(--ink); font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+.steps .part.ontology { --part: var(--onto); }
+.steps .part.concept { --part: var(--concept); }
+.steps .part:hover { color: var(--part); }
+.steps .part[aria-current="page"] { background: var(--part); color: var(--on-accent); }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 6px 10px 6px 12px; border-radius: 14px; background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--fx) 35%, var(--line)); border-left: 5px solid var(--fx); }
+.bar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.bar .engine-label { font-size: 0.9rem; }
+.bar .switch > button { padding: 4px 12px; font-size: 0.86rem; border: 0; }
+.bar-changes { margin-left: auto; }
+.bar-form { padding-left: 14px; border-left: 1px solid var(--line); }
+.bar[data-form="ontology"] .bar-form { --fx: var(--onto); --fx-soft: var(--onto-soft); }
+.bar[data-form="concept"] .bar-form { --fx: var(--concept); --fx-soft: var(--concept-soft); }
+.bar[data-form="sdlaf"] .bar-form { --fx: var(--sdlaf); --fx-soft: var(--sdlaf-soft); }
+.form-name { font-family: var(--display); font-weight: 600; font-size: 0.9rem; color: var(--fx); }
+.bar a.link { padding: 4px 2px; font-size: 0.9rem; color: var(--fx); }
+
+/* Save, and beside it the list of what is unsaved (with a name for the version, Discard and the versions). */
+.savegroup { display: inline-flex; align-items: stretch; }
+.savegroup > #save { border-radius: 9px 0 0 9px; }
+.savegroup > details { display: flex; }
+.savegroup > details > summary { display: flex; align-items: center; padding: 0 10px; font-size: 1rem; color: var(--fx); background: var(--panel);
+  border: 1px solid var(--fx); border-left: 0; border-radius: 0 9px 9px 0; }
+.savegroup.dirty > details > summary { background: var(--fx); color: var(--on-accent); border-left: 1px solid color-mix(in srgb, var(--on-accent) 40%, var(--fx)); }
+.savegroup.conflicted > details > summary { background: var(--alarm); border-color: var(--alarm); color: var(--on-accent); }
+
+/* A menu of the bar: it opens under its button, over the page. */
+details.pop { position: relative; }
+details.pop > summary { list-style: none; cursor: pointer; font-weight: 600; font-size: 0.88rem; }
+details.pop > summary::-webkit-details-marker { display: none; }
+.bar-form details.pop > summary { padding: 5px 12px; border: 1px solid var(--fx); border-radius: 9px; }
+.bar-form details.pop > summary::after { content: "\00a0\25be"; }
+.bar-form details.pop[open] > summary { background: var(--fx-soft); }
+#more-menu.news > summary { box-shadow: 0 0 0 3px var(--flare); }
+.pop-body { position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 70vh; overflow: auto;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; background: var(--panel); border: 1px solid var(--line);
+  border-top: 3px solid var(--fx); border-radius: 12px; box-shadow: 0 14px 34px rgb(0 0 0 / 0.18); }
+.pop-body.wide { width: min(620px, calc(100vw - 32px)); }
+.pop-body.from-left { right: auto; left: 0; }
+.pop-body h3 { margin: 0; font-family: var(--display); font-size: 1rem; }
+.pop-body .hint { margin: 0; }
+.pop-body .tool-list { grid-template-columns: 1fr; gap: 8px; }
+.pop-body .kinds-key { margin: 0; }
+.pop-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.pop-actions:empty { display: none; }
+.pop-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--quiet); }
+.pop-field input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--snow); color: var(--ink); }
+#change-list { margin: 0; padding-left: 18px; font-size: 0.85rem; max-height: 30vh; overflow: auto; }
+#change-list:empty, #model-rows:empty { display: none; }
+
+/* The tray: what there is to say, under the bar. Each part shows only when it has something. */
+.tray { display: flex; flex-direction: column; gap: 6px; }
+.tray > * { margin: 0; }
+.tray .form-message { padding: 6px 12px; border-radius: 10px; background: var(--fx-soft); font-size: 0.9rem; }
+.tray .form-message.bad { background: var(--alarm-soft); }
+.tray #message:empty, .tray #conformance:empty { display: none; }
+.tray .conflict { padding: 10px 12px; border-radius: 10px; background: var(--alarm-soft); }
+.tray .conformance { margin: 0; max-height: 35vh; overflow: auto; background: var(--panel); }
+.conformance .close { float: right; margin: -4px -6px 0 8px; }
+#buildlog { max-height: 25vh; overflow: auto; font-size: 0.78rem; padding: 8px 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .bar-changes { margin-left: 0; }
+  .bar-form { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 760px) {
+  .hdr-in { padding: 8px 12px; gap: 6px; }
+  .steps { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .steps .steps-label { display: none; }
+  .steps .step { flex: none; flex-wrap: nowrap; }
+  .steps b { font-size: 0.85rem; white-space: nowrap; }
+  .bar { padding: 6px 8px; gap: 6px; }
+  .bar .engine-label, .bar .engine-timing, .bar .form-name, .bar .version { display: none; }
+  /* Two lines on a phone: the engine, then Save and the form's tools; each scrolls sideways if it must. */
+  .bar-engine { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .bar .switch { flex-wrap: nowrap; flex: none; }
+  .bar .switch > button, .bar-engine > button { white-space: nowrap; flex: none; }
+  .bar-changes, .bar-form { flex-wrap: nowrap; }
+  .bar-form { gap: 6px; }
+  .bar a.link { white-space: nowrap; }
+  .pop-body, .pop-body.wide, .pop-body.from-left { position: fixed; left: 12px; right: 12px; top: var(--header-h, 120px); width: auto; max-height: calc(100vh - var(--header-h, 120px) - 12px); }
+}
 
 /* The rulebook's versions (/versions.html). */
 .versions-page h1 { font-family: var(--display); font-size: 1.5rem; margin: 6px 0; }
 .versions-current { font-weight: 600; }
-.versions-save { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
-.versions-save input[type="text"] { width: 22em; }
 .versions-list { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 0.92rem; }
 .versions-list th, .versions-list td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .versions-list tr.here td { background: var(--fx-soft); }

@@ -249,6 +249,11 @@ test('a rulebook saved from its editor is taken in, stamped as the next version,
     //    The concept rulebook follows.
     assert.equal(read(conceptFile).Things.data.find((t) => t.ThingId === 'Marvin').Label, 'Grandpa Marvin');
     assert.deepEqual([state.file.changedOnDisk, versionIn(read(conceptFile))], [false, String(start + 1)]);
+    //    And so does the model's rulebook (found 2026-11-28, when every page's header began counting
+    //    the model's rows: a file taken in left the model's file behind, so Save lit up at once).
+    const modelFile = path.join(path.dirname(hub), 'talismans-southpark-sdlaf-rulebook.json');
+    assert.deepEqual([state.model.changes, state.unsavedTotal, versionIn(read(modelFile))], [0, 0, String(start + 1)], 'nothing is left to save');
+    assert.ok(fs.readFileSync(modelFile, 'utf8').includes('Grandpa Marvin'), 'the model\'s file has the new label');
 
     // 2. Saved again saying the same: no new version, nothing said.
     const news = state.news.id;

@@ -20,7 +20,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.", "JsonValue": null},
       {"MetaKey": "form", "ValueType": "string", "StringValue": "sdlaf-of-an-ontology", "JsonValue": null},
       {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The data is her page's ten built-in facts as the page starts. Her page starts with every rule switched off; here the one Reasoning row switches them all on, so every conclusion shows. The ontology form of the same world is ../effortless-rulebook/.", "JsonValue": null},
-      {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "2", "JsonValue": null}
+      {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null}
     ]
   },
   "Reasoning": {
@@ -347,12 +347,30 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ],
     "data": []
   },
+  "OtherProperties": {
+    "Description": "Her properties that no FactPatterns row gives a table or a column: a property added in her ontology or its concept form (favoriteColor, say). Each is a row here, as her Properties table has it, so this model can say whatever her ontology can; the values stated with it are OtherFacts. The rows follow her ontology (it is where a property is added, renamed or removed). Give a property a column or a table and a FactPatterns row, and it leaves this table.",
+    "schema": [
+      {"name": "OtherPropertyId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The property's key in her ontology."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The property, as the page words it.", "formula": "={{Label}}"},
+      {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The world this row belongs to.", "RelatedTo": "Reasoning"},
+      {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "How the page words the property."},
+      {"name": "PropertyKind", "datatype": "string", "type": "raw", "nullable": false, "Description": "datatype (its value is a value, such as a colour) or object (its value is another individual)."},
+      {"name": "Datatype", "datatype": "string", "type": "raw", "nullable": true, "Description": "The kind of value a datatype property takes, as her ontology says it (xsd:string)."},
+      {"name": "DomainClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class of what the property is about, if her ontology says one."},
+      {"name": "RangeClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class of the individual an object property points at, if her ontology says one."},
+      {"name": "HasOneCurrentValue", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her ontology keeps one current value of the property per individual."},
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position among her properties."},
+      {"name": "ValueIsIndividual", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Its values are individuals of the town (an object property), not values such as a colour.", "formula": "=IF({{PropertyKind}} = \"object\", TRUE())"},
+      {"name": "CountOfStatedFacts", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Stated facts that use the property.", "formula": "=COUNTIFS(OtherFacts!{{Property}}, OtherProperties!{{OtherPropertyId}})"}
+    ],
+    "data": []
+  },
   "FactPatterns": {
-    "Description": "Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.",
+    "Description": "Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.",
     "schema": [
       {"name": "FactPatternId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the pattern."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The pattern's key.", "formula": "={{FactPatternId}}"},
-      {"name": "Kind", "datatype": "string", "type": "raw", "nullable": false, "Description": "things, portraits, class, attribute, record, link, other, pairs, conclusion, contradiction, switch or total."},
+      {"name": "Kind", "datatype": "string", "type": "raw", "nullable": false, "Description": "things, portraits, class, attribute, record, link, other, properties, pairs, conclusion, contradiction, switch or total."},
       {"name": "Property", "datatype": "string", "type": "raw", "nullable": true, "Description": "Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)."},
       {"name": "ObjectClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "For isA: the class."},
       {"name": "Wording", "datatype": "string", "type": "raw", "nullable": true, "Description": "The fact in words, between subject and object."},
@@ -398,7 +416,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"FactPatternId": "rule:disjoint", "Kind": "switch", "Property": "disjoint", "ObjectClass": null, "Wording": "Disjoint", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "DisjointIsOn", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 27},
       {"FactPatternId": "total:stated", "Kind": "total", "Property": "stated", "ObjectClass": null, "Wording": "Stated facts", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfStatedFacts", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 28},
       {"FactPatternId": "total:concluded", "Kind": "total", "Property": "concluded", "ObjectClass": null, "Wording": "Conclusions", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfConclusions", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 29},
-      {"FactPatternId": "total:contradiction", "Kind": "total", "Property": "contradiction", "ObjectClass": null, "Wording": "Contradictions", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfContradictions", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 30}
+      {"FactPatternId": "total:contradiction", "Kind": "total", "Property": "contradiction", "ObjectClass": null, "Wording": "Contradictions", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfContradictions", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 30},
+      {"FactPatternId": "properties", "Kind": "properties", "Property": null, "ObjectClass": null, "Wording": null, "TableName": "OtherProperties", "SubjectField": null, "ObjectField": "Label", "FlagField": "ValueIsIndividual", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 31}
     ]
   },
   "PageTexts": {
@@ -410,7 +429,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ],
     "data": [
       {"PageTextId": "title", "Text": "South Park, as a model"},
-      {"PageTextId": "lede", "Text": "The same facts as her explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it."},
+      {"PageTextId": "lede", "Text": "The same facts as Talisman's explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it."},
       {"PageTextId": "engine-label", "Text": "Computed by"},
       {"PageTextId": "engine-ms", "Text": "{ms} ms"},
       {"PageTextId": "compare", "Text": "Compare the engines"},
@@ -420,9 +439,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "save-clean", "Text": "Saved"},
       {"PageTextId": "save-dirty", "Text": "Save {count} changes"},
       {"PageTextId": "saved-model", "Text": "{rows} rows of the model were saved to {file}."},
-      {"PageTextId": "version-label", "Text": "Rulebook version {ontology} · model version {model}"},
+      {"PageTextId": "version-label", "Text": "Version {number} · {hash}"},
       {"PageTextId": "world-title", "Text": "The town"},
-      {"PageTextId": "rules-title", "Text": "Her five rules"},
+      {"PageTextId": "rules-title", "Text": "Talisman's five rules"},
       {"PageTextId": "rules-hint", "Text": "Switch one on and see what it concludes."},
       {"PageTextId": "inferences-title", "Text": "What follows"},
       {"PageTextId": "inferences-hint", "Text": "Facts nobody stated, concluded by the rules that are on."},
@@ -479,7 +498,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "export-done", "Text": "The workbook is in your downloads: every table of the model, formulas included."},
       {"PageTextId": "import-button", "Text": "Import from Excel"},
       {"PageTextId": "import-running", "Text": "Importing ({seconds} s)…"},
-      {"PageTextId": "imported-model", "Text": "The workbook was read. {rows} rows of her ontology changed to match it."},
+      {"PageTextId": "imported-model", "Text": "The workbook was read. {rows} rows of Talisman's ontology changed to match it."},
       {"PageTextId": "import-stale", "Text": "The facts changed while the workbook was being read, so it was not loaded. Import it again."},
       {"PageTextId": "import-schema", "Text": "The workbook also changes the model itself ({count} fields or formulas). Those are not loaded here: change them in the rulebook."},
       {"PageTextId": "aria-views", "Text": "Views of the town"},
@@ -526,7 +545,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "no-rows", "Text": "No rows yet."},
       {"PageTextId": "model-index", "Text": "Jump to a table:"},
       {"PageTextId": "credits-summary", "Text": "Picture credits"},
-      {"PageTextId": "credits-note", "Text": "The portraits are Fandom images. The model's Portraits table links to them. Nothing is copied."}
+      {"PageTextId": "credits-note", "Text": "The portraits are Fandom images. The model's Portraits table links to them. Nothing is copied."},
+      {"PageTextId": "reset-button", "Text": "Reset to version 1"},
+      {"PageTextId": "reset-confirm", "Text": "Go back to version 1, the town as the repo has it, and delete every later version on this machine? Unsaved changes are lost too."},
+      {"PageTextId": "detail-other", "Text": "Stated, with no column of its own"},
+      {"PageTextId": "detail-other-rule", "Text": "Her property {property}: an other fact here until it gets a column or a table of its own."}
     ]
   }
 }, languages: [
@@ -4244,6 +4267,56 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "OtherProperties.Name": {
+        "table": "OtherProperties",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "An other property's name is the same as its label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "OtherProperties",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null
+      },
+      "OtherProperties.ValueIsIndividual": {
+        "table": "OtherProperties",
+        "field": "ValueIsIndividual",
+        "kind": "formula",
+        "rule": "An other property is flagged value is individual if the IF of the property kind is “object” and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "OtherProperties",
+            "field": "PropertyKind",
+            "label": "property kind"
+          }
+        ],
+        "structure": null
+      },
+      "OtherProperties.CountOfStatedFacts": {
+        "table": "OtherProperties",
+        "field": "CountOfStatedFacts",
+        "kind": "rollup",
+        "rule": "An other property's count of stated facts is the number of other facts related to the other property.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "OtherFacts",
+            "field": "Property",
+            "label": "property"
+          },
+          {
+            "table": "OtherProperties",
+            "field": "OtherPropertyId",
+            "label": "other property ID"
+          }
+        ],
+        "structure": null
+      },
       "FactPatterns.Name": {
         "table": "FactPatterns",
         "field": "Name",
@@ -4328,6 +4401,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "An other fact **must** reference exactly one reasoning.",
         "An other fact **must** have a subject; a property; an object text; and a stated seq."
       ],
+      "OtherProperties": [
+        "An other property **must** reference exactly one reasoning.",
+        "An other property **must** have a label; a property kind; and a sort order, and record whether it has a one current value."
+      ],
       "FactPatterns": [
         "A fact pattern **must** have a kind; a table name; and a sort order."
       ],
@@ -4354,8 +4431,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "GradeLevelRecords": "grade level record",
       "RoleRecords": "role record",
       "OtherFacts": "other fact",
+      "OtherProperties": "other property",
       "FactPatterns": "fact pattern",
       "PageTexts": "page text"
     }
   }
-}, stamp: "b7398ac521d2c010" };
+}, stamp: "f0451e1becd6592f" };

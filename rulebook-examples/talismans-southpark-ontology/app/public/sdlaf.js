@@ -16,15 +16,21 @@
   let V = null;                                  // the view the server last gave
   let F = null;                                  // its facts, read off the rows through the patterns (readFacts)
   let G = null;                                  // the graph as last drawn: where everybody stands
-  let engineId = new URLSearchParams(location.search).get('backend') || localStorage.getItem('erb.backend');   // ?backend= names an engine for one visit
   let tab = localStorage.getItem('southpark.town-tab') || 'people';
-  let seen = '';                                 // what /api/admin/changes last said, to notice other pages' edits
   let selected = null;                           // the individual picked in the graph or on a card
   let lightKey = '';                             // what the pointer is on: 'rule:<id>', 'fact:<id>' or 'who:<id>'
   let drag = null;
   const moved = {};                              // individual -> [x, y], where a reader dragged it
   const drawn = new Set();                       // people and lines already shown once: a new one fades in
 
+  // The header every page wears: the views, and the rulebook bar acting on the model (its own engines,
+  // its workbook, its rulebook editor). ?backend= names an engine for one visit. An engine that cannot
+  // compute the town says why, and the page stays with the one that can (load throws; the bar goes back).
+  const H = window.RulebookAdmin.header({
+    el: $('app-header'), step: 3, form: 'sdlaf', engine: new URLSearchParams(location.search).get('backend'),
+    onEngine: () => load(), reload: () => load(),
+    quiet: () => !!drag || $('detail').open,
+  });
   const T = (key, values = {}) => {
     if (V.texts[key] == null) throw new Error(`The SDLAF rulebook has no page text "${key}"`);
     return V.texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
@@ -35,13 +41,13 @@
   // raw: a file's bytes, sent as they are (the Excel import).
   async function api(method, url, body, raw) {
     const headers = raw ? {} : { 'content-type': 'application/json' };
-    if (engineId) headers['X-ERB-Backend'] = engineId;
+    headers['X-ERB-Backend'] = H.engine();
     const res = await fetch(url, { method, headers, body: raw || (body ? JSON.stringify(body) : undefined) });
     const json = await res.json();
     if (!res.ok) throw new Error(json.error || `${method} ${url} answered ${res.status}`);
     return json;
   }
-  const say = (message, bad) => { $('message').textContent = message || ''; $('message').classList.toggle('bad', !!bad); };
+  const say = H.say;
 
   // ---- the model, as the patterns describe it
   const kind = (k) => V.patterns.filter((p) => p.Kind === k);
@@ -65,6 +71,7 @@
       const r = await api('POST', '/api/sdlaf/edit', { edits });
       V = r.view;
       render();
+      await H.refresh();   // the bar's count of what is unsaved
     } catch (e) { console.error(e); say(e.message, true); await load(); }
   }
   async function load() {
@@ -114,6 +121,20 @@
     return { c, state, rules: state === 'concluded' ? F.rulesOf.get(conclusion.FactPatternId) : [] };
   });
   const clashesOf = (id) => F.clashes.filter((c) => c.s === id || c.o === id);
+
+  // ---- her properties the model has no column for (FactPatterns kind properties: its ObjectField
+  // words one, its FlagField says its values are individuals), and what is stated with them (kind
+  // other: every stated fact the model has no home for, word for word).
+  function otherProps() {
+    return kind('properties').flatMap((p) => {
+      const t = table(p.TableName);
+      return t.rows.map((r) => ({ id: String(r[t.key]), wording: r[p.ObjectField], individuals: r[p.FlagField] === true }));
+    });
+  }
+  const otherFacts = (subject) => kind('other').flatMap((p) => {
+    const t = table(p.TableName);
+    return t.rows.filter((r) => String(r[p.SubjectField]) === subject).map((r) => ({ table: t.name, key: r[t.key], property: r[p.PropertyField], text: String(r[p.ObjectField]) }));
+  });
 
   // ---- pictures: the linked image, cropped as the individual's own row says (its lookups of its
   // picture's row). Nothing is downloaded.
@@ -419,9 +440,6 @@
     $('counts').innerHTML = fields.filter((f) => f.type === 'aggregation' && w[f.name] > 0 && !shown.has(f.name))
       .map((f) => `<li title="${esc(f.description)}"><b>${esc(w[f.name])}</b> ${esc(countName(f).toLowerCase())}</li>`).join('');
 
-    $('tools').innerHTML = [['tool-editor', '/editor.html?form=sdlaf'], ['tool-docs', '/sdlaf-model/rulespeak/rulespeak.html'],
-      ['tool-explainer', '/sdlaf-model/explainer/rulebook-explainer-dag/pages/index.html'], ['tool-file', `/sdlaf-rulebook/${V.file.split('/').pop()}`]]
-      .map(([key, href]) => `<li><a href="${esc(href)}" target="_blank" rel="noopener" data-kind="newtab">${esc(T(key))}</a></li>`).join('');
     const credited = new Map(things().rows.map(portraitOf).filter((p) => p && p.Page).map((p) => [p.Page, p]));
     $('credits').innerHTML = [...credited.values()].map((p) => `<li><a href="${esc(p.Page)}" target="_blank" rel="noopener noreferrer" data-kind="newtab">${esc(p.DisplayName)}</a></li>`).join('');
   }
@@ -437,12 +455,13 @@
     // The facts about this individual, grouped the way the page words each table (Family, Friends, School...).
     // Every card keeps the same order: the groups and their lines as the patterns list them, links first.
     const groups = new Map();
-    const line = (p) => {
-      const g = worded(`group-${p.TableName}`, words(p.TableName));
+    const lineIn = (tableName, wording) => {
+      const g = worded(`group-${tableName}`, words(tableName));
       if (!groups.has(g)) groups.set(g, new Map());
-      if (!groups.get(g).has(p.Wording)) groups.get(g).set(p.Wording, []);
-      return groups.get(g).get(p.Wording);
+      if (!groups.get(g).has(wording)) groups.get(g).set(wording, []);
+      return groups.get(g).get(wording);
     };
+    const line = (p) => lineIn(p.TableName, p.Wording);
     for (const p of [...kind('link'), ...kind('conclusion').filter((c) => isBlank(c.ObjectClass)), ...kind('record'), ...kind('attribute')]) line(p);
     const put = (p, html) => line(p).push(html);
     for (const f of F.facts) {
@@ -463,6 +482,18 @@
       }
     }
     for (const a of kind('attribute')) put(a, `<input type="text" data-attr="${esc(a.ObjectField)}" value="${esc(row[a.ObjectField] ?? '')}" aria-label="${esc(`${row.Label} ${a.Wording}`)}">`);
+    // Her properties with no column here: a value one sits with the attributes (a box to state it
+    // while nothing is stated), an individual one with the other facts. Each stated fact is a chip.
+    const mine = otherFacts(id);
+    for (const op of otherProps()) {
+      const chips = lineIn(op.individuals ? kind('other')[0].TableName : t.name, op.wording);
+      const stated = mine.filter((f) => f.property === op.id);
+      for (const f of stated) {
+        chips.push(`<span class="chip stated" title="${esc(T('stated-tag'))}">${op.individuals ? avatar(person(f.text), 'mini') + esc(nameOf(f.text)) : esc(f.text)}` +
+          `<button type="button" class="x" data-remove="${esc(f.table)}" data-key="${esc(f.key)}" aria-label="${esc(T('remove'))}">×</button></span>`);
+      }
+      if (!op.individuals && !stated.length) chips.push(`<input type="text" data-other="${esc(op.id)}" aria-label="${esc(`${row.Label} ${op.wording}`)}">`);
+    }
     const facts = [...groups].map(([name, lines]) => [name, [...lines].filter(([, chips]) => chips.length)]).filter(([, lines]) => lines.length)
       .map(([name, lines]) => `<section class="group"><h4>${esc(name)}</h4><ul class="facts">` +
         lines.map(([said, chips]) => `<li><span class="wording">${esc(said)}</span>${chips.join('')}</li>`).join('') + '</ul></section>').join('');
@@ -471,7 +502,8 @@
     const stats = t.fields.filter((f) => !f.stored && isNumber(f) && row[f.name] > 0 && /^[A-Z][a-z]+Count$/.test(f.name))
       .map((f) => `<div title="${esc(f.description)}"><dt>${esc(worded(`stat-${f.name}`, words(f.name.replace(/Count$/, ''))))}</dt><dd>${esc(row[f.name])}</dd></div>`).join('');
     const clashes = clashesOf(id).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
-    const choices = [...kind('link'), ...kind('record')].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('');
+    const choices = [...kind('link'), ...kind('record')].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('') +
+      otherProps().map((op) => `<option value="other:${esc(op.id)}">${esc(op.wording)}</option>`).join('');
     return `<article class="person card${id === selected ? ' sel' : ''}${clashes ? ' clash' : ''}" data-id="${esc(id)}" data-light="who:${esc(id)}">
       <div class="person-top">
         <button type="button" class="face" data-select="${esc(id)}" aria-pressed="${id === selected}" title="${esc(T('show-in-graph', { name: row.Label }))}" aria-label="${esc(T('show-in-graph', { name: row.Label }))}">${avatar(row)}</button>
@@ -519,6 +551,16 @@
     if (there && !isBlank(pattern.FlagField)) edits.push({ op: 'patch', table: tt.name, key: there[tt.key], values: { [pattern.FlagField]: true } });
     else if (!there) edits.push({ op: 'insert', table: tt.name, values: { [tt.key]: `${subject}|${pattern.Property}|${object}`, ...worldLink(tt),
       [pattern.SubjectField]: subject, [pattern.ObjectField]: object, ...(isBlank(pattern.FlagField) ? {} : { [pattern.FlagField]: true }) } });
+  }
+  // The edits that state a fact with one of her properties the model has no column for: an other fact.
+  function stateOther(propertyId, subject, text, edits) {
+    const op = otherProps().find((x) => x.id === propertyId);
+    const o = kind('other')[0], tt = table(o.TableName);
+    const object = op.individuals ? named(text, edits) : text;
+    if (op.individuals && object === subject) throw new Error(T('same-person'));
+    const seq = Math.max(0, ...tt.rows.map((r) => r[o.SeqField]), ...kind('record').flatMap((p) => table(p.TableName).rows.map((r) => r[p.SeqField]))) + 1;
+    edits.push({ op: 'insert', table: tt.name, values: { [tt.key]: factId(subject, propertyId, object), ...worldLink(tt),
+      [o.SubjectField]: subject, [o.PropertyField]: propertyId, [o.ObjectField]: object, [o.SeqField]: seq } });
   }
   // The edits that state one fact of a pattern about a subject, from what a reader typed.
   function stating(pattern, subject, text, edits) {
@@ -668,8 +710,14 @@
       const body = group(type);
       return body ? `<h3>${esc(T(`detail-${type}`))}</h3><dl>${body}</dl>` : '';
     }).join('');
+    // And what is stated about them that the model has no column for, word for word.
+    const props = otherProps();
+    const others = otherFacts(id).map((f) => {
+      const op = props.find((x) => x.id === f.property);
+      return `<dt>${esc(op ? op.wording : f.property)}</dt><dd>${esc(op && op.individuals ? nameOf(f.text) : f.text)}</dd><dd class="rule">${esc(T('detail-other-rule', { property: f.property }))}</dd>`;
+    }).join('');
     $('detail').innerHTML = `<div class="detail-top">${avatar(row)}<div><h2>${esc(T('details-title', { name: row.Label }))}</h2><p class="hint">${esc(T('details-hint'))}</p></div></div>` +
-      `${sections}<form method="dialog"><button>${esc(T('close'))}</button></form>`;
+      `${sections}${others ? `<h3>${esc(T('detail-other'))}</h3><dl>${others}</dl>` : ''}<form method="dialog"><button>${esc(T('close'))}</button></form>`;
     $('detail').showModal();
     $('detail').scrollTop = 0;                     // the dialog opens at its top, not at its Close button
   }
@@ -680,15 +728,7 @@
     for (const el of document.querySelectorAll('[data-label]')) el.setAttribute('aria-label', T(el.dataset.label));
     document.title = T('title');
     document.body.dataset.tab = tab;
-    window.RulebookAdmin.steps($('steps'), V.steps, 3);
-    $('engines').innerHTML = V.engines.map((e) => `<button type="button" data-engine="${esc(e.id)}" aria-pressed="${e.id === V.engine}" ${e.ok ? '' : 'disabled'} title="${esc(e.ok ? e.description : e.reason)}">${esc(e.label)}</button>`).join('');
-    $('timing').textContent = T('engine-ms', { ms: V.ms });
-    const unsaved = V.unsaved.ontology + V.unsaved.model;
-    $('save').textContent = unsaved ? T('save-dirty', { count: unsaved }) : T('save-clean');
-    $('save').disabled = !unsaved;
-    window.RulebookAdmin.showConflict($('conflict'), V.conflict, { api, say, done: load });
-    $('version').textContent = T('version-label', { number: V.version, hash: V.hash.slice(0, 12) });
-    $('reset').textContent = T('reset-button');
+    H.timing(V.ms);
     $('tabs').innerHTML = ['people', 'relationships', 'model'].map((k) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${esc(T(`tab-${k}`))}</button>`).join('');
     for (const k of ['people', 'relationships', 'model']) $(`tab-${k}`).hidden = k !== tab;
     renderWorld();
@@ -711,6 +751,11 @@
       if (Number.isNaN(value)) { say(T('not-a-number', { value: el.value, field: words(f.name) }), true); return load(); }
       return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [el.dataset.attr]: value } }]);
     }
+    if (personCard && el.dataset.other && el.value.trim()) {
+      const edits = [];
+      try { stateOther(el.dataset.other, personCard.dataset.id, el.value.trim(), edits); } catch (err) { return say(err.message, true); }
+      return edit(edits);
+    }
     const tr = el.closest('tr[data-key]');
     if (tr && el.dataset.cell) return edit([{ op: 'patch', table: el.closest('table').dataset.table, key: tr.dataset.key, values: { [el.dataset.cell]: typedValue(el) } }]);
     return null;
@@ -730,7 +775,9 @@
         const [select, input] = e.target.querySelectorAll('select, input[type="text"]');
         const text = input.value.trim();
         if (!text) return;
-        stating(V.patterns.find((p) => p.FactPatternId === select.value), e.target.closest('.person').dataset.id, text, edits);
+        const subject = e.target.closest('.person').dataset.id;
+        if (select.value.startsWith('other:')) stateOther(select.value.slice(6), subject, text, edits);
+        else stating(V.patterns.find((p) => p.FactPatternId === select.value), subject, text, edits);
       } else if (e.target.dataset.addLink !== undefined) {
         const form = e.target.elements, pattern = V.patterns.find((p) => p.FactPatternId === form.pattern.value);
         if (form.object) stateLink(pattern, form.subject.value, form.object.value, edits);
@@ -740,18 +787,9 @@
     } catch (err) { say(err.message, true); }
   });
   document.addEventListener('click', async (e) => {
-    const b = e.target.closest('button, [data-engine]');
-    if (!b) return;
+    const b = e.target.closest('button');
+    if (!b || b.closest('#app-header')) return;   // the header's own controls are the header's
     const d = b.dataset, personCard = b.closest('.person');
-    if (d.engine && d.engine !== V.engine) {
-      // An engine that cannot compute the town says why, and the page stays with the one that can.
-      const was = engineId;
-      engineId = d.engine;
-      $('conformance').textContent = ''; $('conformance').className = '';
-      say('');
-      try { await load(); localStorage.setItem('erb.backend', engineId); } catch (err) { console.error(err); engineId = was; say(err.message, true); }
-      return null;
-    }
     if (d.tab) { tab = d.tab; localStorage.setItem('southpark.town-tab', tab); return render(); }
     if (d.select) return select(d.select, 'card');
     if (personCard && d.flag && d.on !== undefined && !d.recordSwitch) return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [d.flag]: d.on === '1' } }]);
@@ -773,57 +811,7 @@
       for (const el of b.closest('tr').querySelectorAll('[data-new-cell]')) values[el.dataset.newCell] = typedValue(el);
       return edit([{ op: 'insert', table: d.insert, values }]);
     }
-    if (b.id === 'reset') {
-      if (!window.confirm(T('reset-confirm'))) return null;
-      try { const r = await api('POST', '/api/versions/reset'); await load(); say(r.message); } catch (err) { say(err.message, true); }
-      return null;
-    }
-    if (b.id === 'save') {
-      try { const r = await api('POST', '/api/admin/save'); await load(); say(r.message); } catch (err) { say(err.message, true); }
-      return null;
-    }
-    if (b.id === 'compare') {
-      const box = $('conformance');
-      box.className = 'conformance'; box.textContent = T('compare-running');
-      try {
-        const r = await api('POST', '/api/sdlaf/conformance');
-        const agree = r.differingCount === 0 && r.missingRowCount === 0;
-        box.className = 'conformance' + (agree ? '' : ' differ');
-        box.innerHTML = esc(agree ? T('compare-agree', { engines: r.engines.length, cells: r.cells }) : T('compare-differ', { count: r.differingCount + r.missingRowCount, cells: r.cells })) +
-          `<div class="muted">${esc(r.engines.map((x) => `${x.label} ${T('engine-ms', { ms: x.ms })}`).join(' · '))}</div>` +
-          (r.skipped.length ? `<div class="muted">${r.skipped.map((s) => esc(`${s.label}: ${s.reason}`)).join('<br>')}</div>` : '') +
-          (agree ? '' : '<ul>' + r.differing.slice(0, 12).map((x) => `<li>${esc(x.table)}.${esc(x.field)} · ${esc(x.key)}: ${Object.entries(x.values).map(([k, v]) => `${esc(k)} = ${esc(JSON.stringify(v))}`).join(', ')}</li>`).join('') + '</ul>');
-      } catch (err) { box.className = 'conformance differ'; box.textContent = err.message; }
-    }
     return null;
-  });
-
-  // The model in Excel, both ways: a job on the server that the page starts and then watches
-  // (RulebookAdmin.jobs, as on the ontology's page). An imported workbook is stated back as her facts.
-  const JOBS = {
-    'model-export': {
-      control: 'export', text: 'export', label: 'export-button', running: 'export-running',
-      async done() { say(T('export-done')); location.href = '/api/admin/jobs/model-export/download'; },
-      failed: (job) => job.error,
-    },
-    'model-import': {
-      control: 'import', text: 'import-text', label: 'import-button', running: 'import-running',
-      async done(job) {
-        const r = job.result;
-        await load();
-        say(r.message + (r.schemaDiffers.length ? ' ' + T('import-schema', { count: r.schemaDiffers.length }) : ''));
-      },
-      failed: (job) => job.error,
-    },
-  };
-  const jobs = window.RulebookAdmin.jobs({ api, say, T, $, kinds: JOBS });
-  $('export').addEventListener('click', () => jobs.start('model-export'));
-  $('import').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const body = await file.arrayBuffer();
-    e.target.value = '';
-    jobs.start('model-import', body);
   });
 
   // ---- the graph under the pointer: tap somebody to pick them, drag to move them (as on her page)
@@ -880,22 +868,9 @@
   let wasWide = null;
   window.addEventListener('resize', () => { if (V && isWide() !== wasWide) { wasWide = isWide(); drawGraph(); } });
 
-  // Another view of the town changed the facts (her page, the ontology's tables, a rulebook editor's Save): show them here.
-  setInterval(async () => {
-    try {
-      const now = await api('GET', '/api/admin/changes');
-      const mark = [now.revision, now.version, now.model.version, now.news?.id ?? 0].join('|');
-      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') && document.activeElement.type !== 'checkbox';
-      if (mark === seen || typing || drag || $('detail').open) return;
-      const first = seen === '';
-      seen = mark;
-      if (!first) await load();
-    } catch (e) { console.error(e); }
-  }, 3000);
-
   (async () => {
+    await H.ready;
     await load();
     wasWide = isWide();
-    for (const k of Object.keys(JOBS)) await jobs.watch(k, false);
   })().catch((e) => { console.error(e); document.getElementById('message').textContent = e.message; });
 })();

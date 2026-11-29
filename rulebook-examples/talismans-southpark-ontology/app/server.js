@@ -154,7 +154,12 @@ const tableInfo = (t) => ({ name: t.name, description: t.description, key: t.key
 // either file was saved from outside and is waiting, the file's version, and the last thing a
 // file saved from outside did here (news), which an open page shows when it sees a new one.
 // revision: a number that moves with every change of the rows, saved or not, so a page of another view knows to load again.
-const fileState = () => ({ changes: ws.changes(), hubChangedOnDisk: ws.hubChangedOnDisk(), version: ws.rulebookVersion(), file: conceptFileState(), model: modelFileState(), conflict: conflict(), revision: ws.version, news });
+// How things stand, as every page's header shows it. unsavedTotal is what Save would write: the
+// ontology's changed rows and the model's that follow them (one Save writes both files).
+const fileState = () => {
+  const changes = ws.changes(), model = modelFileState();
+  return { changes, unsavedTotal: changes.total + model.changes, hubChangedOnDisk: ws.hubChangedOnDisk(), version: ws.rulebookVersion(), file: conceptFileState(), model, conflict: conflict(), revision: ws.version, news };
+};
 // The SDLAF rulebook's file against the model's rows (which follow the ontology's): how many rows differ, and its version.
 const modelFileName = path.relative(PROJECT, SDLAF_FILE);
 const modelFileState = () => ({ file: modelFileName, changes: town.level().changes().total, version: model.rulebookVersion(), changedOnDisk: model.hubChangedOnDisk() });
@@ -189,6 +194,17 @@ app.delete('/api/admin/tables/:table/rows/:key', adminWrite((req, table) => { ws
 
 // How things stand. The pages ask every few seconds, which is also when a file saved from outside is taken in.
 app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); return fileState(); }));
+// The header every page wears (RulebookAdmin.header in admin-shared.js), in one request: its words
+// (the ontology rulebook's PageTexts, on every page), the engines of the form the page acts on (the
+// model computes on its own), that form's tools and rulebook editor, and how things stand.
+app.get('/api/frame', route(async (req) => {
+  const form = String(req.query.form ?? '');
+  const editor = editorOf(req);
+  await takeFiles(engineOf(req));
+  return { texts: Object.fromEntries(ws.rows('PageTexts').map((r) => [r.PageTextId, r.Text])),
+    engines: await (form === 'sdlaf' ? modelEngines : engines).list(), defaultId: engines.defaultId(),
+    tools: explainer.tools(form), editor: await editorState(editor), ...fileState() };
+}));
 // A Save makes the next version; req.body.name names it (a version saved with no name has none).
 function nameVersion(name) {
   const text = String(name ?? '').trim();
@@ -519,7 +535,15 @@ async function takeHub(engine) {
   }
   if (!edited) return null;                                              // rewritten, saying the same
   const file = await saveConceptFile(engine);
-  return [fill(explainer.text('file-taken-hub'), { file: hubName, number: ws.rulebookVersion() }), file.message].join(' ');
+  // The model's rows follow the ontology's, so its file follows too, as on a Save: a file taken in is
+  // the next version in every file, and nothing is left to save. A model file that cannot be written
+  // (saved into from outside) is said, not thrown, as on a Save.
+  let model = '';
+  try {
+    const rows = town.level().save({ number: ws.rulebookVersion() });
+    if (rows) model = fill(modelText('saved-model'), { rows, file: modelFileName });
+  } catch (e) { model = e.message; }
+  return [fill(explainer.text('file-taken-hub'), { file: hubName, number: ws.rulebookVersion() }), file.message, model].filter(Boolean).join(' ');
 }
 
 // ------------------------------------------------------------------ a conflict: the reader chooses which version to keep
@@ -682,7 +706,6 @@ async function townView(req) {
   const id = req.get('X-ERB-Backend') || req.query.backend || engines.defaultId();
   return {
     texts: Object.fromEntries(s.rows('PageTexts').map((r) => [r.PageTextId, r.Text])),
-    steps: Object.fromEntries(ws.rows('PageTexts').filter((r) => r.PageTextId.startsWith('step')).map((r) => [r.PageTextId, r.Text])),
     tables, patterns: patterns(s).rows, conclusions: [...said.conclusions].sort(), contradictions: [...said.contradictions].sort(),
     engine: id, engines: await modelEngines.list(), ms,
     unsaved: { ontology: ws.changes().total, model: s.changes().total }, conflict: conflict(), version: ws.rulebookVersion(), modelVersion: s.rulebookVersion(), hash: describe(ws.hub.text, HUB).hash, file: modelFileName,

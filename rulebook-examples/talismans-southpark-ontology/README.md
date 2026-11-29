@@ -58,8 +58,8 @@ conclusions (`node --test testing/app/two-rulebooks.test.mjs`).
 | Documentation | Every rule in plain language, in 16 languages. | `/rulespeak/rulespeak.html` |
 | Admin | Every table of the rulebook as an editable grid: rules, properties and their wiring, wording, layouts, buttons, the cast, the engines themselves. Edits apply at once on every engine. Save writes the rulebook file. | `/admin.html` |
 | The concept form | The same ontology as ordinary tables: a table of individuals, a table per class, a table or a column per property, with each property's attributes beside it. Add a person, a class, a relationship or a column there and the page shows it. | `/concepts.html` |
-| Excel | Export the current rows as a workbook with every rule as a live formula (about 30 s). Edit it in Excel and import it again (about 2 s): the edits arrive as unsaved changes. The concept form exports and imports its own workbook the same way. | The admin's Export and Import |
-| Rulebook editor | The platform's generated editor for tables, fields and formulas, in its own container. A second one opens the concept rulebook. Each form's page links to its editor and starts it when it is not running, and a Save made there comes back into the app as the next version. | The link on `/admin.html` and on `/concepts.html` |
+| Excel | Export the current rows as a workbook with every rule as a live formula (about 30 s). Edit it in Excel and import it again (about 2 s): the edits arrive as unsaved changes. The concept form and the model export and import their own workbooks the same way. | Excel in the header's bar |
+| Rulebook editor | The platform's generated editor for tables, fields and formulas, in its own container. A second one opens the concept rulebook and a third the model's. The header's bar links to the editor of the form the page acts on and starts it when it is not running, and a Save made there comes back into the app as the next version. | Rulebook editor in the header's bar |
 
 The tools list itself is the rulebook's `RulebookTools` table, and the engines are its
 `Engines` table.
@@ -68,28 +68,34 @@ The tools list itself is the rulebook's `RulebookTools` table, and the engines a
 statements) and the concept form (the same facts as tables) each have their own explainer,
 documentation in 16 languages, Excel export and import, rulebook editor and rulebook file,
 and both compare the engines. A tool row says which form it is about (`RulebookTools.Form`):
-the explainer page and the ontology form's editor list the ontology form's tools at the
-bottom, the concept form's editor lists the concept form's. The build makes the concept
+the header's More menu lists the tools of the form the page acts on that the bar does not
+already show (the explainer, the documentation, the file). The build makes the concept
 rulebook's documentation and explainer from the concept rulebook file, with the same two
 generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`.
 
 ### What is hers, what Effortless added, and what each control does
 
-- **One colour marks what Effortless added.** The bar on top, the "Computed by" card, the
-  tools panel and the notes inside her cards are violet and carry an "Effortless" tag; the
-  bar says so in words. Nothing else on the page uses that colour: the rest follows her
-  explainer, in her greens and oranges. In "The original explainer" view only the bar and
-  the link to her page remain.
+- **One header on every page** (2026-11-28). Row 1 is the three views; on the second view its
+  three parts (the page, the ontology form, the concept form) are tabs inside its step. Row 2,
+  the rulebook bar, is the same on every page but her explainer: which engine computes the
+  page and Compare; the version and Save, with what is unsaved, a name for the version,
+  Discard and the versions beside it; then the form the page acts on, in its colour, with its
+  Excel, its rulebook editor and More. One Save writes every rulebook file, so a change made
+  on any page is saved from any page. What there is to say (a saved message, a conflict, how
+  the engines compare) appears under the bar. The header stays at the top while the page
+  scrolls. On her explainer it is the steps alone.
+- **One colour marks what Effortless added.** The rulebook bar, the counts under the page and
+  the notes inside her cards are violet; the sub-tab "The page" says so on hover. Nothing else
+  on the page uses that colour: the rest follows her explainer, in her greens and oranges.
 - **Controls come in three shapes, by what they do.** A *switch* (one track, the chosen one
   filled) picks one of a few and stays here: the view, the engine. A *button* does something
   to the rows: filled is the main one, red undoes work, a down or up arrow means a file
   leaves or comes in. An *underlined link* goes somewhere: `→` is another page of this app,
   `↗` opens in a new tab.
-- **Two editors, one colour each.** The ontology form (blue, a graph) and the concept form
-  (purple, a grid) are the two admin pages over the same rows. Each wears its colour, a tab
-  on top says which one you are editing, and their tools sit in the same four groups: these
-  rows, Excel, the rulebook file, the rulebook editor.
-- **The rulebook's version is top right on every page.** Each Save that changes the file
+- **Two editors, one colour each.** The ontology form (blue) and the concept form (purple) are
+  the two admin pages over the same rows; the model (green) is the third view. The header's
+  tab and the form's part of the bar wear the colour of the form.
+- **The rulebook's version is in the bar on every page.** Each Save that changes the file
   makes the next version; with unsaved changes the label says so, because the page is then
   no longer that version. The number is the `rulebook-version` row of the rulebook's
   `__meta__` table, so it travels in the file (and in the concept rulebook file).

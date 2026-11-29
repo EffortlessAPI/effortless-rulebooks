@@ -1,32 +1,36 @@
-// What the pages share (the explainer in app.js, the ontology form in admin.js, the concept
-// form in concepts.js): escaping, the rulebook's version, what each kind of control does, the
-// link to a form's rulebook editor, noticing a file saved from outside, a form's tools panel,
-// Compare the engines, the list of unsaved changes, and watching a server job.
+// What the pages share (her explainer and the page in app.js, the ontology form in admin.js, the
+// concept form in concepts.js, the model in sdlaf.js, versions, a file, starting an editor): the one
+// header every page wears, escaping, what each kind of control does, the list of unsaved changes,
+// Compare the engines, and watching a server job.
 window.RulebookAdmin = (function () {
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fillIn = (text, values) => (values ? text.replace(/\{(\w+)\}/g, (_, k) => values[k]) : text);
 
-  // The rulebook file's version, top right on every page. With unsaved changes the page is
-  // no longer that version, and the label says so.
+  // The rulebook file's version. With unsaved changes the page is no longer that version, and the label says so.
   function showVersion(el, T, version, unsaved) {
     el.textContent = T(unsaved ? 'version-label-unsaved' : 'version-label', { number: version });
     el.title = T('version-hint', { number: version });
     el.classList.toggle('dirty', unsaved > 0);
   }
 
-  // The three views of the town, on every page: her explainer, the ontology underneath it, the
-  // town as a model. The page it is on is marked; Back and Next step one view either way.
-  function steps(el, texts, current) {
+  // The three views of the town: her explainer, the ontology underneath it, the town as a model.
+  // The second view is one section in three parts (her page with the rulebook showing, the ontology
+  // form, the concept form); on its pages they are tabs inside its step. current 0: a page that is
+  // none of the three views (versions, a file, starting an editor).
+  const PARTS = [['page', '/?step=2', 'sub-page', 'sub-page-hint'], ['ontology', '/admin.html', 'form-switch-ontology', 'form-ontology-what'],
+    ['concept', '/concepts.html', 'form-switch-concepts', 'form-concepts-what']];
+  function steps(el, texts, current, part = null) {
     const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`); return texts[key]; };
     const href = { 1: '/?step=1', 2: '/?step=2', 3: '/sdlaf.html' };
-    const item = (n) => {
-      const inner = `<b>${esc(S(`step-${n}`))}</b><small>${esc(S(`step-${n}-hint`))}</small>`;
-      return n === current ? `<span class="here" aria-current="page">${inner}</span>` : `<a href="${href[n]}" data-step="${n}">${inner}</a>`;
-    };
-    const jump = (n, key) => `<a class="step-jump" href="${href[n]}" data-step-jump="${n}">${esc(S(key).replace('{step}', S(`step-${n}`)))}</a>`;
-    // Every page also links to the rulebook's versions (current 0: a page that is none of the three views).
-    const versions = location.pathname === '/versions.html' ? '' : `<a class="step-jump" href="/versions.html" data-kind="page">${esc(S('step-versions'))}</a>`;
-    el.innerHTML = `<span class="steps-label">${esc(S('step-label'))}</span>${[1, 2, 3].map(item).join('')}` +
-      `<span class="step-jumps">${current > 1 ? jump(current - 1, 'step-back') : ''}${current >= 1 && current < 3 ? jump(current + 1, 'step-next') : ''}${versions}</span>`;
+    const parts = () => `<span class="parts">${PARTS.map(([id, to, label, hint]) =>
+      `<a class="part ${id}" href="${to}" title="${esc(S(hint))}"${id === part ? ' aria-current="page"' : ''}>${esc(S(label))}</a>`).join('')}</span>`;
+    const item = (n) => (n === current
+      ? `<span class="step here" aria-current="page" title="${esc(S(`step-${n}-hint`))}"><b>${esc(S(`step-${n}`))}</b>${n === 2 ? parts() : ''}</span>`
+      : `<a class="step" href="${href[n]}" data-step="${n}" title="${esc(S(`step-${n}-hint`))}"><b>${esc(S(`step-${n}`))}</b></a>`);
+    el.innerHTML = `<span class="steps-label">${esc(S('step-label'))}</span>${[1, 2, 3].map(item).join('')}`;
+    // On a phone the row scrolls sideways: the place you are is the part in view.
+    const here = el.querySelector('.part[aria-current]') || el.querySelector('.step.here');
+    if (here && el.scrollWidth > el.clientWidth) el.scrollLeft = here.getBoundingClientRect().left - el.getBoundingClientRect().left - 12;
   }
 
   // Each control says what kind it is (data-kind: page, newtab, download, upload); the
@@ -37,43 +41,14 @@ window.RulebookAdmin = (function () {
 
   // A form's rulebook editor (the generated editor, in a container of its own) is always a
   // link: straight to the editor when it is running, otherwise to the page of this app that
-  // starts it and goes there when it answers. The note says so while it is not running.
+  // starts it and goes there when it answers.
   const editorHref = (editor) => (editor.state === 'running' ? editor.url : `/editor.html?form=${encodeURIComponent(editor.form)}`);
   const editorNote = (editor, T) => (editor.state === 'running' ? '' : T('editor-starts'));
-  function editorLink(link, note, editor, T) {
-    link.href = editorHref(editor);
-    note.textContent = editorNote(editor, T);
-  }
-
-  // A file saved from outside this app (a rulebook editor's Save) is taken in by the server when
-  // a page asks how things stand. Every page asks every few seconds; when the answer is no longer
-  // the one it is showing, it loads what it shows again and says the server's news.
-  //   state: what the page loaded ({ version, hubChangedOnDisk, file, news }); reload(): load it again.
-  // Returns seen(state), which the page calls with what it loads itself (after its own Save, say),
-  // so that it is not loaded a second time. A cell being typed in is not pulled from under the reader.
-  function watchFiles({ api, state, reload, say }) {
-    const mark = (s) => [s.news?.id ?? 0, s.version, s.hubChangedOnDisk, s.file.changedOnDisk, s.file.why].join('|');
-    let shown = mark(state), told = state.news?.id ?? 0;
-    // News made while this page was loading (the load itself took the file in) is said now.
-    if (state.news && state.news.at >= performance.timeOrigin) say(state.news.message, state.news.bad);
-    const typing = () => { const el = document.activeElement; return !!el && !!el.closest('#grid') && /^(INPUT|TEXTAREA)$/.test(el.tagName) && el.type !== 'checkbox'; };
-    setInterval(async () => {
-      try {
-        const now = await api('GET', '/api/admin/changes');
-        if (mark(now) === shown || typing()) return;
-        shown = mark(now);
-        await reload();
-        if (now.news && now.news.id !== told) say(now.news.message, now.news.bad);
-        told = now.news?.id ?? 0;
-      } catch (e) { console.error(e); }
-    }, 3000);
-    return (s) => { shown = mark(s); };
-  }
 
   // A conflict: the rulebook file changed on disk and was not taken in by itself (the server's
   // conflict(), in every state a page loads). The reader chooses which version to keep, this app's
   // or the file's, and the server does it. The words are the server's, so every page says the same.
-  //   box: the page's #conflict; conflict: the state's conflict (null: none); done(): load the page again.
+  //   box: the header's #conflict; conflict: the state's conflict (null: none); done(): load the page again.
   function showConflict(box, conflict, { api, done, say }) {
     box.hidden = !conflict;
     box.innerHTML = conflict ? `<p>${esc(conflict.message)}</p><div class="conflict-choices">` +
@@ -95,37 +70,34 @@ window.RulebookAdmin = (function () {
     };
   }
 
-  // A form's tools panel: what each tool adds, and its link. 'editor' is the form's rulebook
-  // editor; a tool that is the page it is listed on says so; a page of this app opens here,
-  // anything else (a generated page, a file) opens beside it.
+  // A form's tools: what each tool adds, and its link. 'editor' is the form's rulebook
+  // editor; a page of this app opens here, anything else (a generated page, a file) opens beside it.
   function toolList(tools, { T, editor }) {
-    const here = location.pathname === '/' ? '/index.html' : location.pathname;
     return tools.map((t) => {
-      const [page, anchor] = (t.href || '').split('#');
       let link = '';
       if (t.href === 'editor') {
         link = `<a href="${esc(editorHref(editor))}" target="_blank" rel="noopener" data-kind="newtab">${esc(t.link_text)}</a><span class="off">${esc(editorNote(editor, T))}</span>`;
-      } else if (page === here) {
-        link = anchor ? `<a href="#${esc(anchor)}">${esc(t.link_text)}</a>` : `<span class="off">${esc(T('tool-here'))}</span>`;
       } else if (t.href) {
-        link = /^\/(admin|concepts|sdlaf)\.html/.test(t.href) ? `<a href="${esc(t.href)}" data-kind="page">${esc(t.link_text)}</a>`
-                                                      : `<a href="${esc(t.href)}" target="_blank" rel="noopener" data-kind="newtab">${esc(t.link_text)}</a>`;
+        link = /^\/(admin|concepts|sdlaf|file)\.html/.test(t.href) ? `<a href="${esc(t.href)}" data-kind="page">${esc(t.link_text)}</a>`
+                                                           : `<a href="${esc(t.href)}" target="_blank" rel="noopener" data-kind="newtab">${esc(t.link_text)}</a>`;
       }
       return `<li data-tool="${esc(t.rulebook_tool_id)}"><b>${esc(t.label)}</b><span>${esc(t.adds)}</span>${link}</li>`;
     }).join('');
   }
 
-  // Compare the engines on the current facts, and say in the page's conformance box how they agree.
-  async function compareEngines({ api, T, box, show = 12 }) {
+  // Compare the engines on the current facts, and say in the conformance box how they agree.
+  // url: the form's own comparison (the model compares its own engines).
+  async function compareEngines({ api, T, box, show = 12, url = '/api/conformance' }) {
     box.className = 'conformance';
     box.textContent = T('conformance-running');
     try {
-      const r = await api('POST', '/api/conformance');
+      const r = await api('POST', url);
       const agree = r.differingCount === 0 && r.missingRowCount === 0;
       box.className = 'conformance' + (agree ? '' : ' differ');
-      box.innerHTML = esc(agree ? T('conformance-agree', { engines: r.engines.length, cells: r.cells })
-                                : T('conformance-differ', { count: r.differingCount + r.missingRowCount, cells: r.cells })) +
-        `<div class="muted">${esc(r.engines.map((e) => `${e.label} ${e.ms} ms`).join(' \u00b7 '))}</div>` +
+      box.innerHTML = `<button type="button" class="x close" data-close-conformance aria-label="${esc(T('bar-close'))}">×</button>` +
+        esc(agree ? T('conformance-agree', { engines: r.engines.length, cells: r.cells })
+                  : T('conformance-differ', { count: r.differingCount + r.missingRowCount, cells: r.cells })) +
+        `<div class="muted">${esc(r.engines.map((e) => `${e.label} ${e.ms} ms`).join(' · '))}</div>` +
         (r.skipped.length ? `<div class="muted">${r.skipped.map((s) => esc(T('engine-unavailable', { engine: s.label, reason: s.reason }))).join('<br>')}</div>` : '') +
         (agree ? '' : '<ul>' + r.differing.slice(0, show).map((d) =>
           `<li>${esc(d.table)}.${esc(d.field)} of ${esc(d.key)}: ${Object.entries(d.values).map(([k, v]) => `${esc(k)} = ${esc(JSON.stringify(v))}`).join(', ')}</li>`).join('') + '</ul>');
@@ -180,5 +152,313 @@ window.RulebookAdmin = (function () {
     return { watch, start };
   }
 
-  return { esc, steps, showVersion, nameKinds, editorLink, watchFiles, showConflict, toolList, compareEngines, changeLines, jobs };
+  // ---------------------------------------------------------------- the header every page wears
+  // One header on every page. Row 1 is the three views (on the second view, its three parts).
+  // Row 2, the rulebook bar, is on every page but her explainer, and always the same: which engine
+  // computes (and Compare), the version and Save with what is unsaved, then the tools of the form
+  // this page acts on (Excel, its rulebook editor, More). Under them, one tray for what there is
+  // to say. Save writes every file at once, so one Save serves every page; Excel and the editor
+  // are each form's own, and the bar says which form it acts on.
+  //
+  // The header asks the server how things stand every few seconds (a rulebook editor's Save,
+  // another tab's edit) and has the page load what it shows again when that changed.
+  //   el: the page's #app-header. step: 0-3. part: 'page' | 'ontology' | 'concept' (step 2).
+  //   form: 'ontology' | 'concept' | 'sdlaf': whose engines, Excel, editor and tools.
+  //   engine: an engine named for this visit. onEngine(id): the page computes on it; if it throws,
+  //   the header goes back to the engine before. reload(): the page loads what it shows again.
+  //   quiet(): true while the page must not be reloaded under the reader (a drag, an open dialog).
+  // Returns { ready, engine(), defaultId(), T, say, refresh(), timing(ms) }; ready resolves once
+  // the words, the engines and the state have come.
+  const FORM_JOBS = { ontology: ['export', 'import'], concept: ['concept-export', 'concept-import'], sdlaf: ['model-export', 'model-import'] };
+  const FORM_NAME = { ontology: 'form-switch-ontology', concept: 'form-switch-concepts', sdlaf: 'form-switch-sdlaf' };
+  function header({ el, step, part = null, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false }) {
+    const $ = (id) => document.getElementById(id);
+    let texts = {}, engines = [], defaultId = null, engineId = asked || localStorage.getItem('erb.backend'), state = null, shown = '', told = 0, saving = false;
+    const T = (key, values) => {
+      if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
+      return fillIn(texts[key], values);
+    };
+    async function api(method, url, body, raw) {
+      const headers = raw ? {} : { 'content-type': 'application/json' };
+      if (engineId) headers['X-ERB-Backend'] = engineId;
+      const res = await fetch(url, { method, headers, body: raw || (body ? JSON.stringify(body) : undefined) });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `${method} ${url} answered ${res.status}`);
+      return json;
+    }
+
+    // The frame, at once, so the page's own script finds every id; the words follow with the state.
+    el.className = 'app-header';
+    el.dataset.step = String(step);
+    el.setAttribute('role', 'banner');
+    el.innerHTML = `<div class="hdr-in">
+      <nav class="steps" id="steps" aria-label="Views"></nav>
+      <div class="bar" id="bar" data-form="${esc(form)}">
+        <div class="bar-group bar-engine">
+          <span class="engine-label" data-h="engine-label"></span>
+          <span id="engines" class="engine-choices switch"></span>
+          <span id="engine-timing" class="engine-timing"></span>
+          <button type="button" id="compare" class="small" data-h="bar-compare"></button>
+        </div>
+        <div class="bar-group bar-changes">
+          <a class="version" id="version" href="/versions.html" data-kind="page"></a>
+          <span id="unsaved" class="savegroup">
+            <button type="button" class="primary" id="save"></button>
+            <details class="pop" id="changes"><summary id="changes-open"><span class="caret" aria-hidden="true">▾</span></summary>
+              <div class="pop-body">
+                <h3 data-h="admin-changes-heading"></h3>
+                <p id="nothing-unsaved" class="hint" data-h="bar-nothing-unsaved"></p>
+                <ul id="change-list"></ul>
+                <p id="model-rows" class="hint"></p>
+                <label class="pop-field"><span data-h="versions-name-label"></span><input type="text" id="version-name" autocomplete="off"></label>
+                <div class="pop-actions"><button type="button" class="danger" id="discard" data-h="admin-discard"></button>
+                  <a href="/versions.html" data-kind="page" data-h="bar-versions-link"></a></div>
+              </div>
+            </details>
+          </span>
+        </div>
+        <div class="bar-group bar-form">
+          <span class="form-name" id="form-name"></span>
+          <details class="pop" id="excel-menu"><summary data-h="bar-excel"></summary>
+            <div class="pop-body">
+              <h3 id="excel-heading"></h3>
+              <div class="pop-actions">
+                <button type="button" id="export" data-kind="download"></button>
+                <label class="buttonish" id="import-label" data-kind="upload"><span id="import-text"></span><input type="file" id="import" accept=".xlsx" hidden></label>
+              </div>
+            </div>
+          </details>
+          <a class="link" id="editor" target="_blank" rel="noopener" data-kind="newtab" data-h="bar-editor"></a>
+          <details class="pop" id="more-menu"><summary data-h="bar-more"></summary>
+            <div class="pop-body wide">
+              <h3 data-h="bar-more-heading"></h3>
+              <ul class="tool-list" id="tools"></ul>
+              <div class="pop-actions" id="form-actions">${
+                form === 'ontology' ? '<button type="button" id="rebuild" data-h="admin-rebuild"></button>'
+                : form === 'concept' ? '<button type="button" id="load-file" data-h="concepts-load-file"></button>' : ''}</div>
+              <p class="kinds-key" aria-hidden="true"><span data-kind-key="page" data-h="kind-page"></span><span data-kind-key="newtab" data-h="kind-newtab"></span><span data-kind-key="download" data-h="kind-download"></span><span data-kind-key="upload" data-h="kind-upload"></span></p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="tray" id="tray">
+        <div id="message" class="form-message" role="status" aria-live="polite"></div>
+        <div id="conflict" class="conflict effortless-note" role="alert" hidden></div>
+        <div id="conformance" role="status" aria-live="polite"></div>
+        <p id="file-note" class="file-note" hidden><span id="file-note-text"></span> <button type="button" id="write-file" data-h="concepts-write-file"></button></p>
+        <pre id="buildlog" hidden></pre>
+      </div>
+    </div>`;
+    // The page's own content starts below the header while it stays in view.
+    new ResizeObserver(() => document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`)).observe(el);
+
+    // What there is to say: an error stays until the next action; anything else goes after a while.
+    let fade = null;
+    function say(message, bad) {
+      const m = $('message');
+      m.textContent = message || '';
+      m.classList.toggle('bad', !!bad);
+      clearTimeout(fade);
+      if (message && !bad) fade = setTimeout(() => { if (m.textContent === message) m.textContent = ''; }, 12000);
+    }
+
+    function renderEngines() {
+      $('engines').innerHTML = engines.map((e) =>
+        `<button type="button" data-engine="${esc(e.id)}" aria-pressed="${e.id === engineId}"${e.ok ? '' : ' disabled'} title="${esc(e.ok ? e.description : T('engine-unavailable', { engine: e.label, reason: e.reason }))}">${esc(e.label)}</button>`).join('');
+    }
+
+    // How things stand: the count to save, the version, a conflict, the concept file.
+    const mark = (s) => [s.news?.id ?? 0, s.revision, s.version, s.model.version, s.hubChangedOnDisk, s.file.changedOnDisk, s.file.why].join('|');
+    function show(s) {
+      state = s;
+      shown = mark(s);
+      const total = s.unsavedTotal;
+      const save = $('save');
+      save.textContent = saving ? T('bar-saving') : s.conflict ? T('bar-conflict') : total === 1 ? T('bar-save-one') : total ? T('bar-save-count', { count: total }) : T('bar-saved');
+      save.disabled = saving || !total || !!s.conflict;
+      $('unsaved').classList.toggle('dirty', total > 0);
+      $('unsaved').classList.toggle('conflicted', !!s.conflict);
+      $('discard').disabled = saving || (!total && !s.hubChangedOnDisk);
+      $('nothing-unsaved').hidden = total > 0;
+      $('change-list').innerHTML = changeLines(s.changes).join('');
+      $('model-rows').textContent = s.model.changes ? T('bar-model-rows', { count: s.model.changes }) : '';
+      // The version, short (the dashed edge says it has unsaved changes; hovering says so in words).
+      $('version').textContent = T('version-label', { number: s.version });
+      $('version').title = T(total ? 'version-label-unsaved' : 'version-hint', { number: s.version });
+      $('version').classList.toggle('dirty', total > 0);
+      showConflict($('conflict'), s.conflict, { api, say, done: again });
+      if (form === 'concept') {
+        $('load-file').disabled = !s.file.exists;
+        $('load-file').classList.toggle('primary', s.file.changedOnDisk);
+        $('more-menu').classList.toggle('news', s.file.changedOnDisk);
+        $('file-note').hidden = !s.file.changedOnDisk;
+        $('file-note-text').textContent = s.file.changedOnDisk ? [T('concepts-file-changed', { file: s.file.file }), s.file.why].filter(Boolean).join(' ') : '';
+      }
+    }
+    async function refresh() { show(await api('GET', '/api/admin/changes')); }
+    // The page and the bar, loaded again.
+    async function again() { await reload(); await refresh(); }
+    const act = async (fn) => {
+      try { await fn(); } catch (e) { console.error(e); say(e.message, true); }
+    };
+
+    // ---- the controls
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-engine]');
+      if (b && b.dataset.engine !== engineId) choose(b.dataset.engine);
+      if (e.target.closest('[data-close-conformance]')) { $('conformance').className = ''; $('conformance').textContent = ''; }
+    });
+    async function choose(id) {
+      const was = engineId;
+      engineId = id;
+      renderEngines();
+      $('conformance').className = ''; $('conformance').textContent = '';
+      say('');
+      try { await onEngine(id); localStorage.setItem('erb.backend', id); }
+      catch (e) { console.error(e); engineId = was; renderEngines(); say(e.message, true); }
+    }
+    $('compare').addEventListener('click', () => compareEngines({ api, T, box: $('conformance'), show: 25, url: form === 'sdlaf' ? '/api/sdlaf/conformance' : '/api/conformance' }));
+    $('save').addEventListener('click', () => act(async () => {
+      saving = true; show(state);
+      try {
+        const r = await api('POST', '/api/admin/save', { name: $('version-name').value });
+        $('version-name').value = '';
+        $('changes').open = false;
+        saving = false;
+        await again();
+        say(r.message + (r.model?.error ? ` ${r.model.error}` : ''));
+      } finally { saving = false; if (state) show(state); }
+    }));
+    $('discard').addEventListener('click', () => act(async () => {
+      const r = await api('POST', '/api/admin/discard');
+      $('changes').open = false;
+      await again();
+      say(r.message);
+    }));
+    // One menu open at a time; a click outside or Escape closes it.
+    document.addEventListener('click', (e) => {
+      for (const d of el.querySelectorAll('details.pop[open]')) if (!d.contains(e.target)) d.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') for (const d of el.querySelectorAll('details.pop[open]')) d.open = false;
+    });
+    // A menu opens under its button, toward the middle of the page, so it never runs off the screen.
+    for (const d of el.querySelectorAll('details.pop')) {
+      d.addEventListener('toggle', () => {
+        if (!d.open) return;
+        for (const o of el.querySelectorAll('details.pop[open]')) if (o !== d) o.open = false;
+        const body = d.querySelector('.pop-body');
+        body.classList.toggle('from-left', d.getBoundingClientRect().left + d.offsetWidth / 2 < window.innerWidth / 2);
+      });
+    }
+
+    // Excel, both ways, for this form; and the form's own actions (rebuild, take the concept file in).
+    const [exportKind, importKind] = FORM_JOBS[form];
+    const JOBS = {
+      [exportKind]: {
+        control: 'export', text: 'export', label: 'admin-export', running: 'admin-export-running',
+        async done(job) { say(T('admin-exported', { file: job.result.file })); location.href = `/api/admin/jobs/${exportKind}/download`; },
+        failed: (job) => job.error,
+      },
+      [importKind]: {
+        control: 'import', text: 'import-text', label: 'admin-import', running: 'admin-import-running',
+        async done(job) {
+          const r = job.result;
+          await again();
+          say(r.message + (r.schemaDiffers?.length ? ' ' + T('admin-import-schema', { count: r.schemaDiffers.length, examples: r.schemaDiffers.slice(0, 3).join('; ') }) : ''));
+        },
+        failed: (job) => job.error,
+      },
+    };
+    if (form === 'ontology') {
+      JOBS.rebuild = {
+        control: 'rebuild', text: 'rebuild', label: 'admin-rebuild', running: 'admin-rebuild-running',
+        render(job) { $('buildlog').hidden = !job.running; $('buildlog').textContent = (job.tail || []).join('\n'); },
+        started() { say(T('admin-build-running')); },
+        async done() { await again(); say(T('admin-build-done')); },
+        failed: () => T('admin-build-failed'),
+      };
+    }
+    const jobsHere = jobs({ api, say, T, $, kinds: JOBS });
+    $('export').addEventListener('click', () => { $('excel-menu').open = false; jobsHere.start(exportKind); });
+    $('import').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const body = await file.arrayBuffer();
+      e.target.value = '';
+      $('excel-menu').open = false;
+      jobsHere.start(importKind, body);
+    });
+    if (form === 'ontology') $('rebuild').addEventListener('click', () => { $('more-menu').open = false; jobsHere.start('rebuild'); });
+    for (const [id, url] of [['load-file', '/api/concepts/load-file'], ['write-file', '/api/concepts/write-file']]) {
+      if ($(id)) $(id).addEventListener('click', () => act(async () => { $('more-menu').open = false; const r = await api('POST', url); await again(); say(r.message); }));
+    }
+
+    // ---- the words, the engines and how things stand
+    const ready = (async () => {
+      const f = await fetch(`/api/frame?form=${encodeURIComponent(form)}`).then(async (res) => {
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error || `/api/frame answered ${res.status}`);
+        return json;
+      });
+      texts = f.texts;
+      engines = f.engines;
+      defaultId = f.defaultId;
+      const mine = engines.find((e) => e.id === engineId && e.ok) || engines.find((e) => e.id === defaultId && e.ok) || engines.find((e) => e.ok);
+      if (!mine) throw new Error(engines.map((e) => `${e.label}: ${e.reason}`).join(' | '));
+      engineId = mine.id;
+      steps($('steps'), texts, step, part);
+      for (const x of el.querySelectorAll('[data-h]')) x.textContent = T(x.dataset.h);
+      $('changes-open').setAttribute('aria-label', T('bar-changes-label'));
+      $('changes-open').title = T('bar-changes-label');
+      $('compare').title = T('conformance-button');
+      $('form-name').textContent = T(FORM_NAME[form]);
+      $('excel-heading').textContent = T('bar-excel-heading', { form: T(FORM_NAME[form]) });
+      $('export').textContent = T('admin-export');
+      $('import-text').textContent = T('admin-import');
+      $('editor').href = editorHref(f.editor);
+      $('editor').title = editorNote(f.editor, T);
+      // More: the form's tools that are not already in the header (its editor, Excel, the step's own pages).
+      const more = f.tools.filter((t) => t.href && t.href !== 'editor' && !/^\/(admin|concepts|sdlaf)\.html/.test(t.href) && !t.href.startsWith('/?'));
+      $('tools').innerHTML = toolList(more, { T, editor: f.editor });
+      nameKinds(T, texts, el);
+      renderEngines();
+      show(f);
+      // News made while this page was loading (the load itself took a file in) is said now.
+      told = f.news?.id ?? 0;
+      if (f.news && f.news.at >= performance.timeOrigin && step !== 1) say(f.news.message, f.news.bad);
+      for (const kind of Object.keys(JOBS)) await jobsHere.watch(kind, false);
+      return { texts, engine: engineId, defaultId };
+    })();
+    ready.catch((e) => { console.error(e); say(e.message, true); });
+
+    // Another tab, a rulebook editor's Save or a job changed how things stand: the page loads what
+    // it shows again. Never under the reader: not while they type, drag, or have a dialog open.
+    const typing = () => {
+      const a = document.activeElement;
+      return !!a && !el.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox';
+    };
+    setInterval(async () => {
+      if (!state) return;
+      try {
+        const now = await api('GET', '/api/admin/changes');
+        if (mark(now) === shown) return;
+        if (typing() || quiet()) return;
+        await reload();
+        show(now);
+        if (now.news && now.news.id !== told && step !== 1) say(now.news.message, now.news.bad);
+        told = now.news?.id ?? 0;
+      } catch (e) { console.error(e); }
+    }, 3000);
+
+    return {
+      ready,
+      engine: () => engineId,
+      defaultId: () => defaultId,
+      T, say, refresh,
+      timing: (ms) => { $('engine-timing').textContent = ms == null ? '' : T('engine-timing', { ms }); },
+    };
+  }
+
+  return { esc, steps, header, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
 })();

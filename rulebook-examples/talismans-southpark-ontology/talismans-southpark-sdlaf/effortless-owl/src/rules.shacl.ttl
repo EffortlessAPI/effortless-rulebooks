@@ -2132,6 +2132,72 @@ south-park-ontology-in-sdlaf-shapes:OtherFacts_Name a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for OtherProperties ===
+south-park-ontology-in-sdlaf-shapes:OtherProperties_Name a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:OtherProperties ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_OtherProperties_Name" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:name ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:OtherProperties .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:label ?label . }
+                BIND(?label AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:OtherProperties_ValueIsIndividual a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:OtherProperties ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_OtherProperties_ValueIsIndividual" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:valueIsIndividual ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:OtherProperties .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:propertyKind ?property_kind . OPTIONAL { ?property_kind erb:key ?property_kind__key . } }
+                BIND(IF(COALESCE((COALESCE(?property_kind__key, COALESCE(IF(isIRI(?property_kind), REPLACE(STR(?property_kind), "^.*[#/]", ""), STR(?property_kind)), "")) = "object"), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:OtherProperties_CountOfStatedFacts a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:OtherProperties ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_OtherProperties_CountOfStatedFacts" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:countOfStatedFacts ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:OtherProperties .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:OtherProperties .
+                    ?child a south-park-ontology-in-sdlaf:OtherFacts .
+                    ?child south-park-ontology-in-sdlaf:property ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this south-park-ontology-in-sdlaf:otherPropertyId ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for PageTexts ===
 south-park-ontology-in-sdlaf-shapes:PageTexts_Name a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:PageTexts ;
@@ -3296,4 +3362,4 @@ south-park-ontology-in-sdlaf-shapes:RoleRecordsCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:RoleRecords ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:individual ; sh:maxCount 1 ] .
 
-# Generated 150 SHACL rules
+# Generated 153 SHACL rules

@@ -142,7 +142,7 @@ INSERT INTO role_records (role_record_id, reasoning, individual, role, stated_se
 VALUES ('Stan|hasRole|9', 'south-park', 'Stan', 'Student', 9, TRUE) ON CONFLICT (role_record_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, individual = EXCLUDED.individual, role = EXCLUDED.role, stated_seq = EXCLUDED.stated_seq, is_on = EXCLUDED.is_on;
 
 -- ----------------------------------------------------------------------------
--- FactPatterns: Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
+-- FactPatterns: Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
 -- ----------------------------------------------------------------------------
 INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
 VALUES ('individuals', 'things', NULL, NULL, NULL, 'Individuals', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
@@ -234,6 +234,9 @@ VALUES ('total:concluded', 'total', 'concluded', NULL, 'Conclusions', 'Reasoning
 INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
 VALUES ('total:contradiction', 'total', 'contradiction', NULL, 'Contradictions', 'Reasoning', NULL, 'CountOfContradictions', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 30) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
 
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, rule, count_field, sort_order)
+VALUES ('properties', 'properties', NULL, NULL, NULL, 'OtherProperties', NULL, 'Label', 'ValueIsIndividual', NULL, NULL, NULL, NULL, NULL, NULL, 31) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, sort_order = EXCLUDED.sort_order;
+
 -- ----------------------------------------------------------------------------
 -- PageTexts: The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
 -- ----------------------------------------------------------------------------
@@ -241,7 +244,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('title', 'South Park, as a model') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('lede', 'The same facts as her explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology''s tables change with it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('lede', 'The same facts as Talisman''s explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology''s tables change with it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('engine-label', 'Computed by') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -271,13 +274,13 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('saved-model', '{rows} rows of the model were saved to {file}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('version-label', 'Rulebook version {ontology} · model version {model}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('version-label', 'Version {number} · {hash}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('world-title', 'The town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('rules-title', 'Her five rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('rules-title', 'Talisman''s five rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('rules-hint', 'Switch one on and see what it concludes.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -448,7 +451,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('import-running', 'Importing ({seconds} s)…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('imported-model', 'The workbook was read. {rows} rows of her ontology changed to match it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('imported-model', 'The workbook was read. {rows} rows of Talisman''s ontology changed to match it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('import-stale', 'The facts changed while the workbook was being read, so it was not loaded. Import it again.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -590,4 +593,16 @@ VALUES ('credits-summary', 'Picture credits') ON CONFLICT (page_text_id) DO UPDA
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('credits-note', 'The portraits are Fandom images. The model''s Portraits table links to them. Nothing is copied.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('reset-button', 'Reset to version 1') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('reset-confirm', 'Go back to version 1, the town as the repo has it, and delete every later version on this machine? Unsaved changes are lost too.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('detail-other', 'Stated, with no column of its own') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('detail-other-rule', 'Her property {property}: an other fact here until it gets a column or a table of its own.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 

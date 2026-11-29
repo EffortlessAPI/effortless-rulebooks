@@ -4,7 +4,7 @@
 // Nothing is parsed or rewritten: the colours come from the file's own text.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const { esc, showVersion, nameKinds } = window.RulebookAdmin;
+  const { esc, nameKinds } = window.RulebookAdmin;
   const params = new URLSearchParams(location.search);
   const form = params.get('form') || '';
   const live = params.has('live');
@@ -12,7 +12,10 @@
   const FORMS = {
     ontology: { file: '/rulebook/effortless-rulebook.json', back: '/admin.html', backText: 'form-switch-ontology' },
     concept: { file: '/concept-rulebook/talismans-southpark-ontology-concepts.json', live: '/api/concepts/rulebook.json', back: '/concepts.html', backText: 'form-switch-concepts' },
+    sdlaf: { file: '/sdlaf-rulebook/talismans-southpark-sdlaf-rulebook.json', back: '/sdlaf.html', backText: 'form-switch-sdlaf' },
   };
+  // The header every page wears: the views, and the rulebook bar acting on this file's form.
+  const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: FORMS[form] ? form : 'ontology' });
   let texts = {};
   const T = (key, values) => {
     if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
@@ -63,6 +66,7 @@
   $('wrap').addEventListener('change', (e) => $('code').classList.toggle('nowrap', !e.target.checked));
 
   (async () => {
+    await H.ready;
     const rows = await (await api('/api/rows')).json();
     texts = Object.fromEntries(rows.PageTexts.map((x) => [x.PageTextId, x.Text]));
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
@@ -76,9 +80,7 @@
     $('back').href = f.back;
     $('back').textContent = T(f.backText);
     $('raw').href = src;
-    const state = await (await api('/api/admin/changes')).json();
-    showVersion($('version'), T, state.version, state.changes.total);
     nameKinds(T, texts);
-    show(await (await api(src)).text(), live ? src : src.replace(/^\/(rulebook|concept-rulebook)\//, (_, d) => (d === 'rulebook' ? 'effortless-rulebook/' : 'concept-rulebook/')));
+    show(await (await api(src)).text(), live ? src : src.replace(/^\/(rulebook|concept-rulebook|sdlaf-rulebook)\//, (_, d) => ({ rulebook: 'effortless-rulebook/', 'concept-rulebook': 'concept-rulebook/', 'sdlaf-rulebook': 'talismans-southpark-sdlaf/effortless-rulebook/' })[d]));
   })().catch((e) => { console.error(e); $('status').textContent = e.message; $('status').classList.add('bad'); });
 })();
