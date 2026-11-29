@@ -233,6 +233,7 @@ seconds how things stand, and that is when a file saved from outside the app is 
 |---|---|
 | The rulebook file, with nothing unsaved here | It is version 1 now: the rows are loaded from it and the candidate facts are brought in line with its things and properties. No file is written; the versions in the database stay |
 | The concept rulebook file, saved from the version the rows are at, with nothing unsaved here | Lays it over the ontology and saves: the next version, in the database. No file is written |
+| The model's rulebook file (`talismans-southpark-sdlaf/...`), saved from the model's editor from the version the rows are at, with nothing unsaved here | Its stored rows are laid over the ontology, as an Excel import's are (stated back as her facts), and saved: the next version, in the database. No file is written. Saved from another version, or while there are unsaved changes: waits, and says so |
 | Either file, rewritten and saying the same | Nothing |
 | The rulebook file, while there are unsaved changes here | A conflict: every page with a Save asks which version to keep. **Keep this app's version** keeps the rows here as the next version in the database, and the file is version 1 (so `/versions.html` can switch to either). **Keep the file's version** drops the changes made here and takes the file in as in the first row. Neither writes a file |
 | The concept rulebook file, while there are unsaved changes here | Waits. The concept form loads or overwrites it |

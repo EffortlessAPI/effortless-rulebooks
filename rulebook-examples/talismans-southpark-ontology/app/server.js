@@ -106,8 +106,8 @@ const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => valu
 let writing = Promise.resolve();
 function write(fn) {
   const run = writing.catch(() => {}).then(async () => {
-    const snapshot = ws.snapshot(), modelSnapshot = model.snapshot(), was = first, conceptWas = conceptFileVersion;
-    try { return await fn(); } catch (e) { ws.restore(snapshot); model.restore(modelSnapshot); first = was; conceptFileVersion = conceptWas; town.forget(); throw e; }
+    const snapshot = ws.snapshot(), modelSnapshot = model.snapshot(), was = first, conceptWas = conceptFileVersion, modelWas = modelFileVersion;
+    try { return await fn(); } catch (e) { ws.restore(snapshot); model.restore(modelSnapshot); first = was; conceptFileVersion = conceptWas; modelFileVersion = modelWas; town.forget(); throw e; }
   });
   writing = run;
   return run;
@@ -430,6 +430,9 @@ let conceptFileHeld = null;
 // was the concept form of is no longer version 1 (a rulebook file saved from outside was taken in). A
 // file saved from another version than the rows are at waits for the reader.
 let conceptFileVersion = 1;
+// The version the model's rulebook file is the form of (null: of something earlier, which saving it from outside cannot be placed on).
+let modelFileVersion = 1;
+let modelFileHeld = null;             // the hash of a model file that waits for the reader, with why
 // Where the mapping cannot run (a published site), the concept file is a build output nobody can load or
 // rewrite from here, so it is not watched: no notice, and Make v1 leaves it alone.
 function conceptFileState() {
@@ -552,6 +555,7 @@ async function takeHub(engine) {
   }
   remember();
   conceptFileVersion = null;                                             // the concept form of the file before it
+  modelFileVersion = null;                                               // and the model's
   town.forget();
   town.level();
   model.settle(1);
@@ -603,30 +607,47 @@ async function takeFiles(engine) {
   await writing.catch(() => {});
   const waiting = () => {
     const hubHash = ws.hubHashOnDisk(), hash = hashOfFile(CONCEPT_FILE);
-    return { hubHash, hash, hub: hubHash !== ws.hub.hash, concept: concepts.available() && hash !== null && hash !== conceptFileSeen };
+    const modelHash = model.hubHashOnDisk();
+    return { hubHash, hash, modelHash, hub: hubHash !== ws.hub.hash, concept: concepts.available() && hash !== null && hash !== conceptFileSeen, model: modelHash !== model.hub.hash };
   };
   // What waits for the reader is said once.
   const wait = (w, form, message) => {
-    const key = [w.hub && w.hubHash, w.concept && w.hash, message].join('|');
+    const key = [w.hub && w.hubHash, w.concept && w.hash, w.model && w.modelHash, message].join('|');
     if (told !== key) { told = key; tell(form, message, true); }
   };
   const first = waiting();
-  if (!first.hub && !first.concept) return;
+  if (!first.hub && !first.concept && !first.model) return;
   if (conceptFileSeen === undefined) return;                                   // no engine could take the first look yet
-  if (first.hub ? first.hubHash === hubRefused : conceptFileHeld?.hash === first.hash) return;   // already the reader's, and said
+  if (first.hub ? first.hubHash === hubRefused : first.concept ? conceptFileHeld?.hash === first.hash : modelFileHeld === first.modelHash) return;   // already the reader's, and said
   let taking = null;
   try {
     await write(async () => {
       const w = waiting();
-      if (!w.hub && !w.concept) return;
+      if (!w.hub && !w.concept && !w.model) return;
       if (w.hub && w.hubHash === hubRefused) return;
-      if ((w.hub && stillBeingWritten(HUB)) || (w.concept && stillBeingWritten(CONCEPT_FILE))) return;
+      if ((w.hub && stillBeingWritten(HUB)) || (w.concept && stillBeingWritten(CONCEPT_FILE)) || (w.model && !w.hub && !w.concept && stillBeingWritten(SDLAF_FILE))) return;
       if (w.hub && w.concept) return wait(w, 'ontology', explainer.text('files-both-changed'));
       if (w.hub && ws.changes().total) return wait(w, 'ontology', explainer.text('admin-hub-changed'));
       if (w.hub) {
         taking = { form: 'ontology', hubHash: w.hubHash };
         const message = await takeHub(engine);
         if (message) tell('ontology', message);
+        return;
+      }
+      // The model's rulebook file: its stored rows are laid over the ontology like an Excel import's, and kept as the next version.
+      if (!w.concept) {
+        if (modelFileHeld === w.modelHash) return;
+        const file = modelFileName;
+        const holdModel = (why) => { modelFileHeld = w.modelHash; return wait(w, 'model', why); };
+        if (ws.changes().total) return wait(w, 'model', fill(explainer.text('file-model-waiting-unsaved'), { file }));
+        if (modelFileVersion !== ws.rulebookVersion()) return holdModel(fill(explainer.text('file-model-held-base'), { file, number: ws.rulebookVersion() }));
+        taking = { form: 'model', modelHash: w.modelHash };
+        const { wrote } = await town.lay(engine, storedRows(readHub(SDLAF_FILE)));
+        model.takeFile({ keepRows: true });                              // the file is what this app compares with now
+        const rows = ws.changes().total;
+        if (rows) await saveAll({ body: {} });                           // the next version, in the database
+        modelFileVersion = ws.rulebookVersion();
+        if (rows) tell('model', fill(explainer.text('file-taken-model'), { file, rows, number: ws.rulebookVersion() }));
         return;
       }
       // The concept rulebook file.
@@ -652,7 +673,8 @@ async function takeFiles(engine) {
     // Nothing was taken (the write was undone). The file stays as it is and waits for the reader.
     if (!taking) throw e;
     console.error(`${taking.form} file saved from outside: ${e.message}`);
-    if (taking.form === 'concept') tell('concept', changedText(hold(taking.hash, fill(explainer.text('file-held-refused'), { reason: e.message }))), true);
+    if (taking.form === 'model') { modelFileHeld = taking.modelHash; tell('model', fill(explainer.text('file-model-refused'), { file: modelFileName, reason: e.message }), true); }
+    else if (taking.form === 'concept') tell('concept', changedText(hold(taking.hash, fill(explainer.text('file-held-refused'), { reason: e.message }))), true);
     else { hubRefused = taking.hubHash; tell('ontology', fill(explainer.text('file-refused-hub'), { file: hubName, reason: e.message }), true); }
   }
 }
@@ -824,6 +846,7 @@ app.post('/api/versions/:number/make-first', route((req) => write(async () => {
   town.forget();
   town.level();
   model.writeFile();
+  modelFileVersion = 1;
   const concept = await saveConceptFile(engine);
   await versions.setAside();
   return { ...(await versionsView()), message: [fill(explainer.text('versions-make-first-done'), { number: n }), concept.message].filter(Boolean).join(' ') };

@@ -25,6 +25,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { PROJECT, startApp, committed, committedHub } from '../her-app/lib.mjs';
 
+const SDLAF_FILE = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
 const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
 function copyOfHub() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-editors-'));
@@ -450,6 +451,51 @@ test('a rulebook saved from outside over unsaved changes: the reader chooses whi
     assert.equal(fs.readFileSync(hub, 'utf8'), asSaved, 'and the file is not written');
     assert.match(r.message, /Kept the file's version/);
     assert.deepEqual((await api('GET', '/api/versions')).versions.map((v) => v.number), [1, 2], 'version 2 is still there');
+  } finally {
+    app.stop();
+  }
+});
+
+// ------------------------------------------------------------------ the model's rulebook file, saved from its editor
+// The model's rulebook editor saves the model's file. Its stored rows are laid over the ontology like an
+// Excel import's (stated back as her facts) and kept as the next version; never over unsaved changes.
+test('the model rulebook saved from its editor is taken in as the next version, and never over unsaved changes', async () => {
+  const hub = copyOfHub(), modelFile = path.join(path.dirname(hub), path.basename(SDLAF_FILE));
+  fs.copyFileSync(committed(SDLAF_FILE), modelFile);
+  const app = await startApp({ engine: 'typescript', port: 43289, env: { RULEBOOK_PATH: hub } });
+  try {
+    const { api } = app;
+    const rule = (page, id) => page.rules.find((r) => r.rule_id === id).is_enabled;
+    const savedWith = (values) => {
+      const document = read(modelFile);
+      Object.assign(document.Reasoning.data.find((r) => r.ReasoningId === 'south-park'), values);
+      asAnEditorSaves(modelFile, document);
+    };
+    let state = await api('GET', '/api/admin/changes');
+    assert.deepEqual([state.version, state.model.changedOnDisk, state.news], [1, false, null]);
+    assert.equal(rule(await api('GET', '/api/page'), 'chain'), false);
+
+    // 1. Saved from the editor: a rule switched on. Taken in at the next look, as version 2.
+    savedWith({ ChainIsOn: true });
+    state = await api('GET', '/api/admin/changes');
+    assert.deepEqual([state.version, state.changes.total, state.model.changedOnDisk, state.news.bad], [2, 0, false, false]);
+    assert.match(state.news.message, /^Rulebook v2: .*sdlaf-rulebook\.json was saved from outside this app .* rows were taken into the ontology\.$/);
+    assert.equal(rule(await api('GET', '/api/page'), 'chain'), true, 'the explainer shows it');
+    assert.equal((await api('GET', '/api/sdlaf')).tables.Reasoning.rows.find((r) => r.ReasoningId === 'south-park').ChainIsOn, true);
+
+    // 2. Saved again, saying the same: nothing.
+    const news = state.news.id;
+    savedWith({ ChainIsOn: true });
+    state = await api('GET', '/api/admin/changes');
+    assert.deepEqual([state.version, state.news.id], [2, news]);
+
+    // 3. Saved while a change is unsaved here: it waits, and says so.
+    await api('POST', '/api/rules/domain/switch', { on: true });
+    savedWith({ SymmetricIsOn: true });
+    state = await api('GET', '/api/admin/changes');
+    assert.deepEqual([state.version, state.news.bad], [2, true]);
+    assert.match(state.news.message, /unsaved changes here/);
+    assert.equal(rule(await api('GET', '/api/page'), 'symmetric'), false);
   } finally {
     app.stop();
   }
