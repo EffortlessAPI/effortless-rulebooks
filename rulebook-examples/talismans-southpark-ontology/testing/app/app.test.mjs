@@ -297,6 +297,29 @@ test('the Postgres engine mirrors the live rows again after its database is load
   }
 });
 
+// A stage's database has foreign keys (Dev's does now), and the mirror replaces a table by deleting its
+// rows. Found 2026-11-29 on Production: editing a graph said `update or delete on table "graphs"
+// violates foreign key constraint "fk_disjoint_checks_graph" on table "disjoint_checks"`. The mirror
+// now replaces the tables that point at a changed table with it, in the keys' own order.
+test('the Postgres engine mirrors a changed table that other tables point at, with foreign keys in the database', async () => {
+  const psql = (sql) => execFileSync('psql', ['-d', new URL(TEST_DATABASE_URL).pathname.slice(1), '-v', 'ON_ERROR_STOP=1', '-qAtc', sql]);
+  const app = await startApp({ engine: 'postgres', port: 43296, env: { RULEBOOK_PATH: copyOfHub() } });
+  try {
+    const { api } = app;
+    await api('GET', '/api/page');
+    psql('ALTER TABLE disjoint_checks ADD CONSTRAINT fk_disjoint_checks_graph FOREIGN KEY (graph) REFERENCES graphs(graph_id)');
+    const graph = (await api('GET', '/api/admin/tables/Graphs')).rows[0];
+    await api('PATCH', `/api/admin/tables/Graphs/rows/${encodeURIComponent(graph.GraphId)}`, { Label: `${graph.Label} (edited)` });
+    const page = await api('GET', '/api/page');
+    assert.ok(page, 'the page answers');
+    assert.equal(psql('SELECT label FROM graphs LIMIT 1').toString().trim(), `${graph.Label} (edited)`, 'the edited graph reached the database');
+    assert.ok(Number(psql('SELECT count(*) FROM disjoint_checks').toString()) > 0, 'the rows that point at it are put back');
+  } finally {
+    try { psql('ALTER TABLE disjoint_checks DROP CONSTRAINT IF EXISTS fk_disjoint_checks_graph'); } catch { /* the database was made again */ }
+    app.stop();
+  }
+});
+
 // Excel, both ways, through the catalog's own tools: the app's export with one cell edited
 // comes back as exactly that one change. The workbook holds about 31,000 formula cells, each
 // saved with its result; the import reads those and computes nothing, so it answers in
