@@ -1045,6 +1045,12 @@ talismans-south-park-ontology-explainer:isInEffect a owl:DatatypeProperty ;
     rdfs:label "IsInEffect" ;
     rdfs:comment "Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line." .
 
+talismans-south-park-ontology-explainer:isInEffectWhenStated a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Statements ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsInEffectWhenStated" ;
+    rdfs:comment "Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version)." .
+
 talismans-south-park-ontology-explainer:isInGraph a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:boolean ;
@@ -1072,12 +1078,6 @@ talismans-south-park-ontology-explainer:isLiteral a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsLiteral" ;
     rdfs:comment "Order 1. True when the object is a value rather than a thing." .
-
-talismans-south-park-ontology-explainer:isMadeLast a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Statements ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "IsMadeLast" ;
-    rdfs:comment "Order 3. Switched on at some time, and the most recently switched on of this subject's values for this property. Switching it on again needs no new activation number, so a fact switched off and back on is the same statement as before (and the rulebook the same version)." .
 
 talismans-south-park-ontology-explainer:isMetaTable a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBTables ;

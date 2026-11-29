@@ -809,8 +809,8 @@ export interface StatementsRow {
   subject_property_key: string | null;
   /** Order 2. The most recent activation among this subject's values for this property. */
   latest_sibling_activation_seq: number | null;
-  /** Order 3. Switched on at some time, and the most recently switched on of this subject's values for this property. Switching it on again needs no new activation number, so a fact switched off and back on is the same statement as before (and the rulebook the same version). */
-  is_made_last: boolean | null;
+  /** Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version). */
+  is_in_effect_when_stated: boolean | null;
   /** Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line. */
   is_in_effect: boolean | null;
   /** Order 1. 1 when the fact is in the fact list. */
@@ -908,7 +908,7 @@ const statementsFieldTypes: Record<string, FieldType> = {
   source: "*string",
   subject_property_key: "*string",
   latest_sibling_activation_seq: "*int",
-  is_made_last: "*bool",
+  is_in_effect_when_stated: "*bool",
   is_in_effect: "*bool",
   listed_unit: "*int",
   in_effect_unit: "*int",
@@ -984,11 +984,11 @@ export function calcStatementsSubjectPropertyKey(tc: StatementsRow): string | nu
   return toStringPtr(erbConcat(erbText(vStrPlain(tc.subject)), vS("|"), erbText(vStrPlain(tc.property))));
 }
 
-/** Computes the IsMadeLast calculated field.
- *  Order 3. Switched on at some time, and the most recently switched on of this subject's values for this property. Switching it on again needs no new activation number, so a fact switched off and back on is the same statement as before (and the rulebook the same version).
- *  Formula: =AND({{ActivationSeq}} > 0, {{ActivationSeq}} = {{LatestSiblingActivationSeq}}) */
-export function calcStatementsIsMadeLast(tc: StatementsRow): boolean | null {
-  return toBoolPtr(erbAnd(erbBool3(erbCmp(erbNullif(vIntPlain(tc.activation_seq)), ">", vI(0))), erbBool3(erbEq(erbNullif(vIntPlain(tc.activation_seq)), vInt(tc.latest_sibling_activation_seq)))));
+/** Computes the IsInEffectWhenStated calculated field.
+ *  Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version).
+ *  Formula: =AND({{ActivationSeq}} > 0, OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}})) */
+export function calcStatementsIsInEffectWhenStated(tc: StatementsRow): boolean | null {
+  return toBoolPtr(erbAnd(erbBool3(erbCmp(erbNullif(vIntPlain(tc.activation_seq)), ">", vI(0))), erbBool3(erbOr(erbBool3(erbNot(erbBool3(vBool(tc.property_has_one_current_value)))), erbBool3(erbEq(erbNullif(vIntPlain(tc.activation_seq)), vInt(tc.latest_sibling_activation_seq)))))));
 }
 
 /** Computes the IsInEffect calculated field.
@@ -1132,7 +1132,7 @@ export function computeStatements(tc: StatementsRow): StatementsRow {
   calcGuard(tc, statementsFieldTypes, "words", () => { tc.words = calcStatementsWords(tc); });
   calcGuard(tc, statementsFieldTypes, "source", () => { tc.source = calcStatementsSource(tc); });
   calcGuard(tc, statementsFieldTypes, "subject_property_key", () => { tc.subject_property_key = calcStatementsSubjectPropertyKey(tc); });
-  calcGuard(tc, statementsFieldTypes, "is_made_last", () => { tc.is_made_last = calcStatementsIsMadeLast(tc); });
+  calcGuard(tc, statementsFieldTypes, "is_in_effect_when_stated", () => { tc.is_in_effect_when_stated = calcStatementsIsInEffectWhenStated(tc); });
   calcGuard(tc, statementsFieldTypes, "is_in_effect", () => { tc.is_in_effect = calcStatementsIsInEffect(tc); });
   calcGuard(tc, statementsFieldTypes, "listed_unit", () => { tc.listed_unit = calcStatementsListedUnit(tc); });
   calcGuard(tc, statementsFieldTypes, "subject_node_key", () => { tc.subject_node_key = calcStatementsSubjectNodeKey(tc); });
@@ -2955,7 +2955,7 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Statements", file: "statements", rulebookRows: 270, fields: statementsFieldTypes,
-    columns: { statement_id: "StatementId", graph: "Graph", subject: "Subject", property: "Property", object_thing: "ObjectThing", object_value: "ObjectValue", is_listed: "IsListed", is_built_in: "IsBuiltIn", is_detail: "IsDetail", is_stated: "IsStated", activation_seq: "ActivationSeq", sort_order: "SortOrder", subject_label: "SubjectLabel", property_label: "PropertyLabel", object_label: "ObjectLabel", property_datatype: "PropertyDatatype", property_has_one_current_value: "PropertyHasOneCurrentValue", property_domain_class: "PropertyDomainClass", property_range_class: "PropertyRangeClass", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", next_fact_sort_order: "NextFactSortOrder", is_literal: "IsLiteral", object_text: "ObjectText", name: "Name", words: "Words", source: "Source", subject_property_key: "SubjectPropertyKey", latest_sibling_activation_seq: "LatestSiblingActivationSeq", is_made_last: "IsMadeLast", is_in_effect: "IsInEffect", listed_unit: "ListedUnit", in_effect_unit: "InEffectUnit", listed_off_unit: "ListedOffUnit", is_next_to_add: "IsNextToAdd", count_of_inverse_firings: "CountOfInverseFirings", count_of_symmetric_firings: "CountOfSymmetricFirings", holds_before_chain: "HoldsBeforeChain", count_of_chain_firings: "CountOfChainFirings", holds_before_typing: "HoldsBeforeTyping", count_of_type_firings: "CountOfTypeFirings", holds: "Holds", is_conclusion: "IsConclusion", holds_unit: "HoldsUnit", conclusion_unit: "ConclusionUnit", parent_unit: "ParentUnit", grandparent_unit: "GrandparentUnit", place_unit: "PlaceUnit", first_pre_chain_order_key: "FirstPreChainOrderKey", snap_position: "SnapPosition", first_fired_order_key: "FirstFiredOrderKey", count_of_chosen_firings: "CountOfChosenFirings", subject_node_key: "SubjectNodeKey", object_node_key: "ObjectNodeKey", subject_node_kind: "SubjectNodeKind", object_thing_node_kind: "ObjectThingNodeKind", object_node_kind: "ObjectNodeKind", object_value_node_label: "ObjectValueNodeLabel", count_of_violations_as_first: "CountOfViolationsAsFirst", count_of_violations_as_second: "CountOfViolationsAsSecond", is_in_contradiction: "IsInContradiction" },
+    columns: { statement_id: "StatementId", graph: "Graph", subject: "Subject", property: "Property", object_thing: "ObjectThing", object_value: "ObjectValue", is_listed: "IsListed", is_built_in: "IsBuiltIn", is_detail: "IsDetail", is_stated: "IsStated", activation_seq: "ActivationSeq", sort_order: "SortOrder", subject_label: "SubjectLabel", property_label: "PropertyLabel", object_label: "ObjectLabel", property_datatype: "PropertyDatatype", property_has_one_current_value: "PropertyHasOneCurrentValue", property_domain_class: "PropertyDomainClass", property_range_class: "PropertyRangeClass", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", next_fact_sort_order: "NextFactSortOrder", is_literal: "IsLiteral", object_text: "ObjectText", name: "Name", words: "Words", source: "Source", subject_property_key: "SubjectPropertyKey", latest_sibling_activation_seq: "LatestSiblingActivationSeq", is_in_effect_when_stated: "IsInEffectWhenStated", is_in_effect: "IsInEffect", listed_unit: "ListedUnit", in_effect_unit: "InEffectUnit", listed_off_unit: "ListedOffUnit", is_next_to_add: "IsNextToAdd", count_of_inverse_firings: "CountOfInverseFirings", count_of_symmetric_firings: "CountOfSymmetricFirings", holds_before_chain: "HoldsBeforeChain", count_of_chain_firings: "CountOfChainFirings", holds_before_typing: "HoldsBeforeTyping", count_of_type_firings: "CountOfTypeFirings", holds: "Holds", is_conclusion: "IsConclusion", holds_unit: "HoldsUnit", conclusion_unit: "ConclusionUnit", parent_unit: "ParentUnit", grandparent_unit: "GrandparentUnit", place_unit: "PlaceUnit", first_pre_chain_order_key: "FirstPreChainOrderKey", snap_position: "SnapPosition", first_fired_order_key: "FirstFiredOrderKey", count_of_chosen_firings: "CountOfChosenFirings", subject_node_key: "SubjectNodeKey", object_node_key: "ObjectNodeKey", subject_node_kind: "SubjectNodeKind", object_thing_node_kind: "ObjectThingNodeKind", object_node_kind: "ObjectNodeKind", object_value_node_label: "ObjectValueNodeLabel", count_of_violations_as_first: "CountOfViolationsAsFirst", count_of_violations_as_second: "CountOfViolationsAsSecond", is_in_contradiction: "IsInContradiction" },
     stored: ["statement_id", "graph", "subject", "property", "object_thing", "object_value", "is_listed", "is_built_in", "is_detail", "is_stated", "activation_seq", "sort_order"],
     compute: (row: any) => computeStatements(row as StatementsRow),
     lookups: [

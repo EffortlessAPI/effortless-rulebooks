@@ -1053,14 +1053,14 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COALESCE(MAX((activation_seq)::numeric), 0) FROM statements erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.subject, ''), '|', NULLIF(erb_r1.property, '')))::text))::text = (SELECT calc_statements_subject_property_key(p_statement_id))))::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_is_made_last
--- Field: Statements.IsMadeLast
+-- calc_statements_is_in_effect_when_stated
+-- Field: Statements.IsInEffectWhenStated
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_statements_is_made_last(p_statement_id TEXT)
+CREATE OR REPLACE FUNCTION calc_statements_is_in_effect_when_stated(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(COALESCE(((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id))::NUMERIC, 0) > 0, FALSE) AND COALESCE(COALESCE((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id), 0) = COALESCE(calc_statements_latest_sibling_activation_seq(p_statement_id), 0), FALSE)));
+  SELECT ((COALESCE(COALESCE(((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id))::NUMERIC, 0) > 0, FALSE) AND COALESCE((COALESCE(NOT (COALESCE(calc_statements_property_has_one_current_value(p_statement_id), FALSE)), FALSE) OR COALESCE(COALESCE((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id), 0) = COALESCE(calc_statements_latest_sibling_activation_seq(p_statement_id), 0), FALSE)), FALSE)));
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_is_in_effect
