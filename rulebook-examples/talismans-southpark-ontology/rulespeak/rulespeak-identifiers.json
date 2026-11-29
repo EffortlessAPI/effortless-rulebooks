@@ -59,7 +59,7 @@
     "Statements.Source": 55,
     "Statements.SubjectPropertyKey": 56,
     "Statements.LatestSiblingActivationSeq": 57,
-    "Statements.IsMadeLast": 58,
+    "Statements.IsInEffectWhenStated": 58,
     "Statements.IsInEffect": 59,
     "Statements.ListedUnit": 60,
     "Statements.InEffectUnit": 61,
