@@ -1,126 +1,106 @@
-// The versions of the rulebook, kept on this machine.
+// The versions of the rulebook.
 //
-// Version 1 is the rulebook as the repo has it (git's HEAD of the file), so it is the same on
-// every machine, unless the owner made another version the first (makeFirst): that one is kept as
-// `v1.json` and is then the version Reset goes back to. Every later version is a Save on this machine, kept
-// whole as `v<number>.json` in a folder git ignores. Nothing else describes a version: its
-// number and its name are rows of its own __meta__ (rulebook-version, version-name), its time
-// is the file's, and its hash is computed from what it says.
+// Version 1 is the rulebook file, what the platform builds: the file as the app finds it, as a
+// repository commits it or a release carries it. Every later version is a Save in the app, kept in
+// the app's own database (the rulebook's RulebookVersions table, one row per version) and never in a
+// file (owner, 2026-11-29: "THE PLATFORM and THE RUNNING APP are two VERY DIFFERENT things ... v2, v3,
+// v4 are EPHEMERAL at the project level ... the published versions should persist because they exist
+// in the database itself"). A database the build loads again from the rulebook file has only version
+// 1; a published stage's database keeps its own. Only Make v1 writes a version into the files.
 //
-// A version's hash is the SHA-256 of what the rulebook says: every table's fields and stored
-// rows (hub.contentOf), without the rows that only name the version. Two versions that say the
-// same thing have the same hash, however they were written.
+// A version's hash is the SHA-256 of what the rulebook says: every table's fields and stored rows
+// (hub.contentOf), without the rows that only name the version. Two versions that say the same
+// thing have the same hash, however they were written. And a version's number is the name of its
+// hash (owner, 2026-11-28): a hash not seen before is the next number, and rows that say again what
+// a version says ARE that version, with its number and its name.
 //
-// And a version's number is the name of its hash (owner, 2026-11-28, after the widget on
-// effortlessapi.com's How it works): a hash not seen before is the next number, and a rulebook
-// that says again what a version says IS that version, with its number and its name. So a
-// version's file is written once and never changes.
-import fs from 'node:fs';
-import path from 'node:path';
+// The rows are read from the table's view and written to its base table, both found in the database
+// by name (as the Postgres engine finds every table), with plain SQL.
 import crypto from 'node:crypto';
-import { execFileSync } from 'node:child_process';
-import { parseHub, contentOf, storedRows } from './hub.mjs';
+import pg from 'pg';
+import { contentOf, storedRows } from './hub.mjs';
 
 export const VERSION_KEY = 'rulebook-version';
 export const NAME_KEY = 'version-name';
-const FILE = /^v([1-9]\d*)\.json$/;
+const TABLE = 'RulebookVersions';
+const FIELDS = ['RulebookVersionId', 'Number', 'VersionName', 'Hash', 'SavedAt', 'BaseNumber', 'SetAsideAt', 'RowsJson'];
+const norm = (name) => name.toLowerCase().replace(/_/g, '');
 
 // The hash of what a rulebook says. hub: the parsed file (its tables); rows: the stored rows by
-// table, the file's own or rows not written yet (a Save asks what it is about to write).
+// table, the file's own or rows not written yet (a Save asks what it is about to keep).
 export function contentHash(hub, rows = storedRows(hub)) {
   const named = (r) => r.MetaKey === VERSION_KEY || r.MetaKey === NAME_KEY;
   const said = rows.__meta__ ? { ...rows, __meta__: rows.__meta__.filter((r) => !named(r)) } : rows;
   return crypto.createHash('sha256').update(contentOf(hub, said)).digest('hex');
 }
 
-// What a rulebook's text says, as a hash, and what its __meta__ names it.
-export function describe(text, where) {
-  const hub = parseHub(text, where);
-  const meta = hub.doc.__meta__?.data || [];
-  const value = (key) => meta.find((r) => r.MetaKey === key)?.StringValue ?? null;
-  const number = Number(value(VERSION_KEY));
-  if (!Number.isInteger(number) || number < 1) throw new Error(`${where} has no version: its __meta__ needs a rulebook-version row holding a whole number`);
-  return { number, name: value(NAME_KEY), hash: contentHash(hub) };
-}
+// The versions after 1, in the database at databaseUrl.
+export function createVersions({ databaseUrl }) {
+  const pool = new pg.Pool({ connectionString: databaseUrl, max: 2, connectionTimeoutMillis: 8000 });
+  pool.on('error', () => {});   // a dropped idle connection is reported by the next query
+  let names = null;             // { base, view, col: { field: column } }
 
-// dir: where versions 2 and later are kept. original(): the text of version 1.
-export function createVersions({ dir, original }) {
-  const fileOf = (n) => path.join(dir, `v${n}.json`);
-  const stored = () => (fs.existsSync(dir) ? fs.readdirSync(dir).map((f) => FILE.exec(f)).filter(Boolean).map((m) => Number(m[1])).filter((n) => n > 1) : []);
-
-  function read(n) {
-    if (n === 1) return fs.existsSync(fileOf(1)) ? fs.readFileSync(fileOf(1), 'utf8') : original();
-    if (!fs.existsSync(fileOf(n))) throw new Error(`There is no version ${n} on this machine; there are ${list().map((v) => v.number).join(', ')}`);
-    return fs.readFileSync(fileOf(n), 'utf8');
+  // The table's base table, view and columns, read from the database. A database built from a
+  // rulebook without the table (before 2026-11-29) is said, in words that say what to do.
+  async function mapping() {
+    if (names) return names;
+    let result;
+    try {
+      result = await pool.query("SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public'");
+    } catch (e) {
+      throw new Error(`The versions after version 1 are kept in this app's database, and ${databaseUrl} cannot be reached: ${e.message}`);
+    }
+    const byRelation = {};
+    for (const { table_name, column_name } of result.rows) (byRelation[table_name] ||= []).push(column_name);
+    const base = Object.keys(byRelation).find((r) => !r.startsWith('vw_') && norm(r) === norm(TABLE));
+    const view = Object.keys(byRelation).find((r) => r.startsWith('vw_') && norm(r.slice(3)) === norm(TABLE));
+    if (!base || !view) throw new Error(`The database at ${databaseUrl} has no ${TABLE} table, where this app keeps the versions after version 1: the rulebook file has had that table since 2026-11-29, so build the project from it (effortless build) and start the app again`);
+    const col = Object.fromEntries(FIELDS.map((f) => {
+      const c = byRelation[base].find((x) => norm(x) === norm(f));
+      if (!c || !byRelation[view].includes(c)) throw new Error(`${base} has no column for ${TABLE}.${f}: the database is from another build; load it again`);
+      return [f, c];
+    }));
+    names = { base, view, col };
+    return names;
   }
 
-  function list() {
-    const first = describe(read(1), 'version 1');
-    const out = [{ number: 1, name: first.name, hash: first.hash, savedAt: fs.existsSync(fileOf(1)) ? fs.statSync(fileOf(1)).mtime.toISOString() : null, isOriginal: !fs.existsSync(fileOf(1)) }];
-    for (const n of stored().sort((a, b) => a - b)) {
-      const v = describe(fs.readFileSync(fileOf(n), 'utf8'), fileOf(n));
-      if (v.number !== n) throw new Error(`${fileOf(n)} says it is version ${v.number}`);
-      out.push({ number: n, name: v.name, hash: v.hash, savedAt: fs.statSync(fileOf(n)).mtime.toISOString(), isOriginal: false });
-    }
-    return out;
+  // The versions that are versions (not set aside by Make v1), by number.
+  async function list() {
+    const { view, col } = await mapping();
+    const r = await pool.query(`SELECT ${col.RulebookVersionId} AS id, ${col.Number} AS number, ${col.VersionName} AS name, ${col.Hash} AS hash, ${col.SavedAt} AS saved_at, ${col.BaseNumber} AS base
+      FROM ${view} WHERE ${col.SetAsideAt} IS NULL ORDER BY ${col.Number}`);
+    return r.rows.map((row) => ({ id: row.id, number: Number(row.number), name: row.name || null, hash: row.hash,
+      savedAt: row.saved_at ? new Date(row.saved_at).toISOString() : null, baseNumber: row.base === null ? null : Number(row.base) }));
   }
 
   return {
     list,
-    read,
-    // The version that says what this hash says, if there is one.
-    find: (hash) => list().find((v) => v.hash === hash) ?? null,
-    // The number a Save of rows with this hash takes: the version's that says the same, else one
-    // more than any version there is, or than the file's own.
-    numberFor(hash, current) { return this.find(hash)?.number ?? Math.max(1, current, ...stored()) + 1; },
-    next: (current) => Math.max(1, current, ...stored()) + 1,
-    // A Save: the file as written, kept under the number it carries. A version kept already is
-    // not written again (it says the same; its name is the one it was first saved under).
-    keep(text) {
-      const v = describe(text, 'the saved rulebook');
-      if (v.number === 1) return;                     // version 1 is the repo's
-      if (fs.existsSync(fileOf(v.number))) {
-        const kept = describe(fs.readFileSync(fileOf(v.number), 'utf8'), fileOf(v.number));
-        if (kept.hash === v.hash) return;
-        throw new Error(`${fileOf(v.number)} is version ${v.number} and says something else than the rulebook just saved as version ${v.number}`);
-      }
-      fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(fileOf(v.number), text, 'utf8');
+    // A version's stored rows, by table.
+    async read(number) {
+      const { view, col } = await mapping();
+      const r = await pool.query(`SELECT ${col.RowsJson} AS rows FROM ${view} WHERE ${col.Number} = $1 AND ${col.SetAsideAt} IS NULL`, [number]);
+      if (r.rows.length !== 1) throw new Error(`There is no version ${number} in this app's database; there are ${[1, ...(await list()).map((v) => v.number)].join(', ')}`);
+      return JSON.parse(r.rows[0].rows);
     },
-    // Makes a rulebook (text: already numbered 1) the first version. The versions kept until now,
-    // the earlier first one included, are moved to a folder of their own, so nothing is lost and
-    // they can be put back by moving the files.
-    makeFirst(text) {
-      if (describe(text, 'the new version 1').number !== 1) throw new Error('The new version 1 must carry the number 1');
-      fs.mkdirSync(dir, { recursive: true });
-      const old = [...stored(), ...(fs.existsSync(fileOf(1)) ? [1] : [])];
-      if (old.length) {
-        const archive = path.join(dir, `archive-${new Date().toISOString().replace(/[:.]/g, '-')}`);
-        fs.mkdirSync(archive, { recursive: true });
-        for (const n of old) fs.renameSync(fileOf(n), path.join(archive, `v${n}.json`));
-      }
-      fs.writeFileSync(fileOf(1), text, 'utf8');
+    // The number a new version takes: one more than any version there is, or than the one the rows are at.
+    async next(current) { return Math.max(1, current, ...(await list()).map((v) => v.number)) + 1; },
+    // A Save: the rows as a version of their own. A number already kept is refused.
+    async record({ number, name, hash, baseNumber, rows }) {
+      if (!Number.isInteger(number) || number < 2) throw new Error(`A version kept in the database is 2 or more, not ${number}: version 1 is the rulebook file`);
+      const { base, col } = await mapping();
+      if ((await list()).some((v) => v.number === number)) throw new Error(`Version ${number} is already kept in this app's database`);
+      await pool.query(`INSERT INTO ${base} (${['RulebookVersionId', 'Number', 'VersionName', 'Hash', 'SavedAt', 'BaseNumber', 'RowsJson'].map((f) => col[f]).join(', ')})
+        VALUES ($1, $2, $3, $4, now(), $5, $6)`, [crypto.randomUUID(), number, name || null, hash, baseNumber, JSON.stringify(rows)]);
     },
-    // Back to only version 1: every version kept on this machine is deleted.
-    forgetAll() {
-      for (const n of stored()) fs.rmSync(fileOf(n));
+    // Back to only version 1: every version is deleted (those set aside by Make v1 stay set aside).
+    async forgetAll() {
+      const { base, col } = await mapping();
+      await pool.query(`DELETE FROM ${base} WHERE ${col.SetAsideAt} IS NULL`);
     },
-  };
-}
-
-// Version 1 as the repo has it: the file at git's HEAD. A published stage has no repository (the
-// release is a copy of the files), so there version 1 is the file as it was released: read when
-// the app starts, before any Save can change it, and held here.
-export function fromGit(file) {
-  const show = () => execFileSync('git', ['show', `HEAD:./${path.basename(file)}`], { cwd: path.dirname(file), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], timeout: 10000 });
-  let released = null;
-  try { show(); } catch { released = fs.readFileSync(file, 'utf8'); }
-  return () => {
-    if (released !== null) return released;
-    try {
-      return show();
-    } catch (e) {
-      throw new Error(`Version 1 is ${file} as git's HEAD has it, and git could not give it: ${(e.stderr || e.message).trim().split('\n').pop()}`);
-    }
+    // Make v1: the versions kept until now are set aside, not deleted.
+    async setAside() {
+      const { base, col } = await mapping();
+      await pool.query(`UPDATE ${base} SET ${col.SetAsideAt} = now() WHERE ${col.SetAsideAt} IS NULL`);
+    },
   };
 }

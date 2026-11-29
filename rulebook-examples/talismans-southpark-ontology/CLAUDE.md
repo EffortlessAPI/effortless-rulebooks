@@ -11,7 +11,7 @@ article https://jessicatalisman.substack.com/p/what-is-an-ontology), rebuilt on 
 rulebook: `effortless-rulebook/effortless-rulebook.json`. The page in
 `app/` looks and behaves like hers and can be computed by three interchangeable engines
 (Postgres views, generated TypeScript, generated OWL and SHACL rules). Around it sit the
-rulebook tools: an admin over every table, Save back to the rulebook file, Excel export
+rulebook tools: an admin over every table, Save as versions (version 1 is the rulebook file), Excel export
 and import, the generated rulebook editor, the explainer, and live conformance between the
 engines. The README is the user-facing account; this file is how to work on it.
 
@@ -42,9 +42,12 @@ and builds, and `compare-with-her-app.mjs` writes the app's own database).
 - The tests download her page each time, so they also report when her page changes. When
   her page and the rulebook disagree, the rulebook is wrong until shown otherwise: read
   her page's script (one inline script) before changing a rule.
-- The app tests use their own database (`erb_talismans_southpark_ontology_test`) and a
-  temporary copy of the rulebook (`RULEBOOK_PATH`). `compare-with-her-app.mjs` writes the
-  project's own database directly: stop the app before running it.
+- The app tests use databases of their own and a temporary copy of the rulebook
+  (`RULEBOOK_PATH`). `erb_talismans_southpark_ontology_test` is loaded from the build, and each
+  app a test starts runs on a copy of it named for its port (`freshDatabase` in
+  `testing/her-app/lib.mjs`): the app keeps its versions in its database, so two apps on one
+  would number each other's Saves. `loadDatabase` makes one again the way a build does.
+  `compare-with-her-app.mjs` writes the project's own database directly: stop the app before running it.
 
 ## The app holds no rules, on any engine
 
@@ -133,8 +136,10 @@ them there. See "Two forms of one rulebook" in the README.
   columns. Rows about other tables and fields are the mirror; the mapping reads only the rows
   of classes, properties and property columns.
 - **The concept rulebook is also a file**, `concept-rulebook/talismans-southpark-ontology-concepts.json`:
-  a build output (the `concept-rulebook` step runs `scripts/extract-concept-rulebook.py`) that
-  Save also writes. Never edit it by hand as if it were the hub: an edit there counts only
+  a build output (the `concept-rulebook` step runs `scripts/extract-concept-rulebook.py`): the
+  concept form of version 1, which Make v1 also writes (Save never does). An editor's Save of it
+  that the app takes in is the next version, in the database; `conceptFileVersion` in `server.js`
+  is the version the file is the form of. Never edit it by hand as if it were the hub: an edit there counts only
   when the app takes the file in (by itself after its rulebook editor's Save, see Rules; or
   `POST /api/concepts/load-file`). A test fails when the
   committed file no longer matches the hub; run the step again.
@@ -192,9 +197,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
   model's rows is stated back at once (`town.edit`), and what her ontology refuses changes
   neither. The SDLAF file keeps what is its own: its schema, its formulas, `FactPatterns`,
   its page's words (`PageTexts`) and any column no pattern names.
-- **Save writes both files** (and the concept file). `node tools/ontology-to-sdlaf.mjs --check`
-  in the SDLAF folder says whether the two are level; a test fails when the committed files
-  are not.
+- **Make v1 writes both files** (and the concept file); Save writes none (see "The rulebook's
+  versions"). `node tools/ontology-to-sdlaf.mjs --check` in the SDLAF folder says whether the two
+  are level; a test fails when the committed files are not.
 - **The model computes for itself.** The same three engines run it, from its own generated
   code and database (`modelEngines`); the page reads computed values only from them. Its
   Postgres engine mirrors the live rows into `erb_talismans_southpark_sdlaf`, so nothing else
@@ -256,18 +261,29 @@ store and no rule engine. Its README maps each fact and rule to its field.
   of this app), `"newtab"` (opens beside it) or `"back"`; a button that moves a file carries
   `"download"` or `"upload"`. The stylesheet draws the mark and `nameKinds` gives it its
   words (`kind-*` in `PageTexts`). Never make a link look like a button, or a button like a link.
-- **The rulebook's versions** (`app/lib/versions.mjs`, `/versions.html`, 2026-11-28). Version 1 is the
-  rulebook as git's HEAD has it; every Save on this machine is the next version, kept whole in
-  `.rulebook-versions/v<n>.json` (git ignores it). A version is named by the SHA-256 of what it says
-  (`describe`: every table's fields and stored rows, without the `rulebook-version` and
-  `version-name` rows of `__meta__`), so two versions that say the same share a hash. Switching
-  lays a version's facts over the current schema and writes every file (the hub, the concept
-  file, the model) as that version; Reset deletes every kept version and goes back to version 1.
-  `Workspace.save()` is still the one place that stamps the number; it asks the store for it.
-  The committed rulebook files carry version 1: keep it so.
+- **The rulebook's versions: version 1 is the file, the rest are rows of the app's database**
+  (`app/lib/versions.mjs`, `/versions.html`; owner, 2026-11-29: "THE PLATFORM and THE RUNNING APP
+  are two VERY DIFFERENT things ... v2, v3, v4 are EPHEMERAL at the project level"). Version 1 is
+  the rulebook file as the app finds it (git's, or a release's), whatever number its `__meta__`
+  carries; the platform builds it, and Effortless Loops watches it. Every Save is the next version,
+  one row of the rulebook's `RulebookVersions` table in the app's own database (`DATABASE_URL`):
+  read from `vw_rulebook_versions`, written to the base table, plain SQL. A database the build loads
+  again has only version 1, so Dev's later versions go with it; a published stage's database keeps
+  its own; an app started again on the same database still has them. A version is named by the
+  SHA-256 of what it says (`contentHash`: every table's fields and stored rows, without the
+  `rulebook-version` and `version-name` rows of `__meta__`), so rows that say what a version says
+  are that version. "Unsaved" means: differs from the version the rows are at (`Workspace.saved`,
+  made by `settle`). **Only Make v1 writes the rulebook file, the concept file and the model file**
+  (`Workspace.writeFile`), and sets the versions kept so far aside (`SetAsideAt`), not deleted:
+  that is the moment the platform should rebuild. Save, Switch, Reset, Discard, a conflict and a
+  file taken in write no file. A rulebook file saved from outside is the new version 1; the versions
+  in the database stay. `RulebookVersions` is in `DATABASE_TABLES` (`app/lib/hub.mjs`): no part of
+  the town (not rows, not hashed, not mirrored by an engine, not in Excel or the concept form).
+  `.rulebook-versions/` on disk was the store until 2026-11-29 and is no longer read. The committed
+  rulebook files carry version 1: keep it so.
 - **Tests start from the committed rulebooks** (`committed`, `committedHub` and `startApp` in
   `testing/her-app/lib.mjs`), never from the project's own files, which hold whatever was last saved.
-- **Save writes stored rows only** (`app/lib/hub.mjs`): never schema, never computed
+- **Make v1 writes stored rows only** (`writeHub` in `app/lib/hub.mjs`): never schema, never computed
   values, and never over a file that changed on disk since it was loaded.
 - **Loading the database**: the build's `init-db` step fails on most builds (cr-20-02,
   the reset script loses its executable bit). Use
@@ -292,9 +308,10 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **A conflict is the reader's to settle** (2026-11-28). When the rulebook file changed on disk
   and was not taken in by itself, the state every page loads carries `conflict` (`conflict()` in
   `server.js`), and `showConflict` (`admin-shared.js`) puts the two choices in the header's
-  `#conflict`: `POST /api/admin/conflict` with `keep: 'mine'` (the file is first kept as a
-  version, then the rows here are saved over it) or `keep: 'file'` (the unsaved changes are
-  dropped and the file is taken by `takeHub`, the same code as when nothing is unsaved). Its
+  `#conflict`: `POST /api/admin/conflict` with `keep: 'mine'` (the file is version 1 now, and the
+  rows here are kept as the next version in the database) or `keep: 'file'` (the unsaved changes
+  are dropped and the file is taken by `takeHub`, the same code as when nothing is unsaved).
+  Neither writes a file. Its
   words are `conflict-*` in `PageTexts`. A test in `editors.test.mjs` and one in
   `admin-page.test.mjs` hold it.
 - **One header on every page** (owner, 2026-11-28: "the header being consistent across the whole
@@ -313,9 +330,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
   engine switch, a Save, an Excel button or an editor link of its own. Its words are `bar-*` and
   `sub-*` in `PageTexts`; `node --test testing/app/admin-page.test.mjs` holds "a change made
   anywhere is saved from anywhere". The count to save (`unsavedTotal`) is the ontology's rows
-  plus the model's that follow them, so a file taken in (`takeHub`) writes the model's file too.
+  plus the model's that follow them; a Save and a file taken in (`takeHub`) settle both.
 - **Nothing in the server waits on another process without a time limit.** `layOut`
-  (`app/lib/hub.mjs`) runs `scripts/rulebook_layout.py` synchronously inside Save; on
+  (`app/lib/hub.mjs`) runs `scripts/rulebook_layout.py` synchronously inside Make v1 (it ran inside every Save then); on
   2026-11-27 it piped the document to the script's stdin, the pipe stalled twice while the
   machine was short of memory, and the app answered nothing for hours. The document goes over
   as a file now and the call ends after 30 s with an error. Any new call of this kind gets

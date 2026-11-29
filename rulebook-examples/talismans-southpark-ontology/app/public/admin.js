@@ -1,6 +1,6 @@
 // The rulebook admin: every table of the rulebook as a grid. Stored values are
 // editable and go straight to the live rows; computed values are shown as the
-// chosen engine computes them. Save writes the rows back into the rulebook file.
+// chosen engine computes them. Save keeps the rows as the next version, in the app's database.
 (function () {
   const $ = (id) => document.getElementById(id);
   const { esc, nameKinds } = window.RulebookAdmin;   // shared with the other pages

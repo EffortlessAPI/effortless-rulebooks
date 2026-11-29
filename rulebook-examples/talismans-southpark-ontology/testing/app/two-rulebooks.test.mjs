@@ -229,7 +229,7 @@ test('the SDLAF rulebook file holds her facts as the ontology rulebook file stat
 // ---------------------------------------------------------------------------
 // The running app: three views of one town
 // ---------------------------------------------------------------------------
-test('a change made in any view of the app shows in the others, and Save writes both rulebooks', async () => {
+test('a change made in any view of the app shows in the others, Save keeps it as one version, and Make v1 writes both rulebooks', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-views-'));
   const hubFile = path.join(dir, path.basename(HUB)), modelFile = path.join(dir, path.basename(SDLAF));
   fs.copyFileSync(HUB, hubFile);
@@ -277,14 +277,15 @@ test('a change made in any view of the app shows in the others, and Save writes 
       { op: 'insert', table: 'OtherFacts', values: { OtherFactId: 'x', Reasoning: 'south-park', Subject: 'Kenny', Property: 'ownsDog', ObjectText: 'Sparky', StatedSeq: 99 } }] }), /no property ownsDog/);
     assert.equal((await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((r) => r.IndividualId === 'Kenny').Age, 9);
 
-    // Save: one town, two files, and the two files say the same.
+    // Save: one town, one version of both (in the app's database); Make v1 writes it into the two files, and they say the same.
     const before = (await app.api('GET', '/api/admin/changes'));
     assert.ok(before.changes.total > 0 && before.model.changes > 0);
     const saved = await app.api('POST', '/api/admin/save');
     assert.ok(saved.rows > 0 && saved.model.rows > 0, saved.message);
-    assert.equal(saved.model.version, saved.version, 'the model\'s file is the same version as the rulebook');
+    assert.equal(saved.model.version, saved.version, 'the model is the same version as the rulebook');
     const after = await app.api('GET', '/api/admin/changes');
     assert.deepEqual([after.changes.total, after.model.changes], [0, 0]);
+    await app.api('POST', `/api/versions/${saved.version}/make-first`);
     for (const tool of ['ontology-to-sdlaf.mjs', 'sdlaf-to-ontology.mjs']) {
       const run = spawnSync(process.execPath, [path.join(SDLAF_DIR, 'tools', tool), '--ontology', hubFile, '--sdlaf', modelFile, '--check'], { encoding: 'utf8' });
       assert.equal(run.status, 0, `${tool} --check: ${run.stdout}${run.stderr}`);
