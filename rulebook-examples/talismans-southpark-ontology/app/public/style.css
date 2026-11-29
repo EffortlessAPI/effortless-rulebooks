@@ -157,6 +157,7 @@ body.busy .stage { opacity: 0.75; transition: opacity 0.2s 0.4s; }
 .table-list button[aria-pressed="true"] span { color: var(--panel); }
 .table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
 .table-tools #filter { width: 240px; }
+#facets { display: contents; }
 label.inline { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; }
 .scroll { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: 10px; }
 #grid { border-collapse: collapse; font-size: 0.85rem; width: max-content; min-width: 100%; }
