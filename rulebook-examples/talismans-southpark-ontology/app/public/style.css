@@ -361,3 +361,7 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .versions-list tr.here td { background: var(--fx-soft); }
 .versions-list code { font-size: 0.85rem; }
 button.danger { border-color: #b3261e; color: #b3261e; }
+/* A conflict: the rulebook file changed on disk while this app holds another version; the reader chooses which to keep. */
+.conflict { margin: 10px 0; color: var(--ink); }
+.conflict p { margin: 0 0 8px; max-width: 72ch; }
+.conflict-choices { display: flex; flex-wrap: wrap; gap: 8px; }

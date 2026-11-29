@@ -94,12 +94,14 @@ export function storedRows(hub) {
 // Writes stored rows back into the file. Schema, descriptions and table order are
 // kept as they are. Computed copies are dropped: they belong to the rows that were
 // there before, and the build's compile step bakes them again.
-export function writeHub(hub, rows) {
-  const onDisk = fs.readFileSync(hub.path, 'utf8');
-  if (hashOf(onDisk) !== hub.hash) {
-    throw new Error(`${hub.path} changed on disk since this app loaded it. Reload from the rulebook (losing the unsaved changes here) or save elsewhere; this app will not overwrite someone else's edit.`);
+// A file that changed on disk since it was loaded is someone else's edit and is refused,
+// unless the reader chose to keep this app's version over it (overwrite): the file is then
+// written as this app loaded it, with these rows.
+export function writeHub(hub, rows, { overwrite = false } = {}) {
+  if (!overwrite && hashOnDisk(hub.path) !== hub.hash) {
+    throw new Error(`${hub.path} changed on disk since this app loaded it. Choose which version to keep: this app's (saved over the file) or the file's (the unsaved changes here are dropped); this app will not overwrite someone else's edit unasked.`);
   }
-  const doc = JSON.parse(onDisk);
+  const doc = JSON.parse(hub.text);
   for (const [name, table] of Object.entries(hub.tables)) {
     if (!rows[name]) throw new Error(`No rows given for table ${name}; refusing to blank it in the rulebook`);
     doc[name].data = rows[name].map((row) => Object.fromEntries(table.stored.map((f) => [f, row[f] ?? null])));

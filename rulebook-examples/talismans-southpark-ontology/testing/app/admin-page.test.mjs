@@ -58,3 +58,41 @@ test('Add a row: open the new line, click into it, fill it in, add it', async ()
     await page.close();
   }
 });
+
+// The rulebook file saved from outside while there are unsaved changes here: the page offers the
+// choice of which version to keep, and each button does what it says.
+test('A conflict: the page asks which version to keep, and keeps the one chosen', async () => {
+  const port = 43294, hub = copyOfHub();
+  const read = () => JSON.parse(fs.readFileSync(hub, 'utf8'));
+  const editorSaves = (change) => { const d = read(); change(d); fs.writeFileSync(hub, JSON.stringify(d, null, 2)); };
+  const label = (d, id) => d.Things.data.find((t) => t.ThingId === id).Label;
+  const rule = (d, id) => d.Rules.data.find((r) => r.RuleId === id).IsEnabled;
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: hub } });
+  await app.api('POST', '/api/rules/chain/switch', { on: true });
+  editorSaves((d) => { d.Things.data.find((t) => t.ThingId === 'Randy').Label = 'Randy M.'; });
+  const page = await openPage(`http://127.0.0.1:${port}/admin.html`);
+  const shown = "!document.getElementById('conflict').hidden && document.querySelectorAll('#conflict [data-keep]').length === 2";
+  try {
+    await page.until(idle, 'the admin page, loaded');
+    await page.until(shown, 'the choice of which version to keep');
+    assert.match(await page.run(`document.getElementById('conflict').textContent`), /changed on disk.*Which version do you want to keep\?/);
+
+    // Keep this app's version.
+    await page.run(`document.querySelector('#conflict [data-keep="mine"]').click()`);
+    await page.until(`document.getElementById('conflict').hidden && /saved over/.test(document.getElementById('message').textContent)`, 'this app\'s version, saved');
+    assert.equal(await page.run(`document.getElementById('message').classList.contains('bad')`), false);
+    assert.deepEqual([rule(read(), 'chain'), label(read(), 'Randy')], [true, 'Randy'], 'the file holds this app\'s version');
+
+    // Again, and keep the file's version: the page shows the file's rows.
+    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    editorSaves((d) => { d.Things.data.find((t) => t.ThingId === 'Sharon').Label = 'Sharon M.'; });
+    await page.until(shown, 'the choice, once the page has looked again');
+    await page.run(`document.querySelector('#conflict [data-keep="file"]').click()`);
+    await page.until(`document.getElementById('conflict').hidden && /Kept the file's version/.test(document.getElementById('message').textContent)`, 'the file\'s version, loaded');
+    assert.equal(await page.run(`document.getElementById('unsaved').classList.contains('dirty')`), false, 'nothing is left unsaved');
+    assert.deepEqual([rule(read(), 'domain'), label(read(), 'Sharon')], [false, 'Sharon M.'], 'the file is the editor\'s');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});

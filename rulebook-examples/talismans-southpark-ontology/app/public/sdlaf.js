@@ -686,6 +686,7 @@
     const unsaved = V.unsaved.ontology + V.unsaved.model;
     $('save').textContent = unsaved ? T('save-dirty', { count: unsaved }) : T('save-clean');
     $('save').disabled = !unsaved;
+    window.RulebookAdmin.showConflict($('conflict'), V.conflict, { api, say, done: load });
     $('version').textContent = T('version-label', { number: V.version, hash: V.hash.slice(0, 12) });
     $('reset').textContent = T('reset-button');
     $('tabs').innerHTML = ['people', 'relationships', 'model'].map((k) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${esc(T(`tab-${k}`))}</button>`).join('');

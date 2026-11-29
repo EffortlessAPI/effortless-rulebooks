@@ -279,6 +279,14 @@ store and no rule engine. Its README maps each fact and rule to its field.
   waits are the table in the README's "The rulebook editors"; `testing/app/editors.test.mjs`
   holds each row. Do not add a file watcher or a second poller, and never take a file over
   unsaved changes or over a later version: what would be lost is not ours to choose.
+- **A conflict is the reader's to settle** (2026-11-28). When the rulebook file changed on disk
+  and was not taken in by itself, the state every page loads carries `conflict` (`conflict()` in
+  `server.js`), and `showConflict` (`admin-shared.js`) puts the two choices in each page's
+  `#conflict`: `POST /api/admin/conflict` with `keep: 'mine'` (the file is first kept as a
+  version, then the rows here are saved over it) or `keep: 'file'` (the unsaved changes are
+  dropped and the file is taken by `takeHub`, the same code as when nothing is unsaved). Its
+  words are `conflict-*` in `PageTexts`. A test in `editors.test.mjs` and one in
+  `admin-page.test.mjs` hold it.
 - **Nothing in the server waits on another process without a time limit.** `layOut`
   (`app/lib/hub.mjs`) runs `scripts/rulebook_layout.py` synchronously inside Save; on
   2026-11-27 it piped the document to the script's stdin, the pipe stalled twice while the

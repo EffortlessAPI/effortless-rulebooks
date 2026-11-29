@@ -330,3 +330,70 @@ test('the first look at the concept rulebook file does not need the default engi
     app.stop();
   }
 });
+
+// ------------------------------------------------------------------ both changed: the reader chooses which to keep
+// A rulebook saved from outside while there are unsaved changes here is not taken by itself:
+// it is a conflict, and the reader chooses. Keep this app's version: the unsaved changes are
+// saved over the file as the next version, and what the file said is kept as a version of its
+// own (nothing is lost). Keep the file's version: the unsaved changes are dropped and the file
+// is taken in exactly as it is when nothing is unsaved (stamped, the concept rulebook follows).
+test('a rulebook saved from outside over unsaved changes: the reader chooses which version to keep', async () => {
+  const hub = copyOfHub(), conceptFile = conceptFileOf(hub), versionsDir = path.join(path.dirname(hub), '.rulebook-versions');
+  const app = await startApp({ engine: 'typescript', port: 43293, env: { RULEBOOK_PATH: hub } });
+  const rule = (document, id) => document.Rules.data.find((r) => r.RuleId === id).IsEnabled;
+  const label = (document, id) => document.Things.data.find((t) => t.ThingId === id).Label;
+  try {
+    const { api } = app;
+    await api('POST', '/api/admin/save');
+    let state = await api('GET', '/api/admin/changes');
+    const start = state.version;
+    assert.equal(state.conflict, null, 'no conflict while the file is as this app loaded it');
+    await assert.rejects(api('POST', '/api/admin/conflict', { keep: 'mine' }), /no conflict/i);
+
+    // 1. Unsaved here (the chain rule on) and the editor saves a label: a conflict, and both choices are offered.
+    await api('POST', '/api/rules/chain/switch', { on: true });
+    let document = read(hub);
+    document.Things.data.find((t) => t.ThingId === 'Randy').Label = 'Randy M.';
+    asAnEditorSaves(hub, document);
+    state = await api('GET', '/api/admin/changes');
+    assert.equal(state.hubChangedOnDisk, true);
+    assert.ok(state.conflict, 'the state names the conflict');
+    assert.equal(state.conflict.unsaved, state.changes.total);
+    assert.match(state.conflict.message, /changed on disk/);
+    assert.ok(state.conflict.keepMine && state.conflict.keepFile, 'with the words of both choices');
+    await assert.rejects(api('POST', '/api/admin/conflict', { keep: 'both' }), /keep is mine or file/);
+
+    //    Keep this app's version: saved over the file as the next version but one; the file's own is kept as a version.
+    let r = await api('POST', '/api/admin/conflict', { keep: 'mine' });
+    state = await api('GET', '/api/admin/changes');
+    assert.deepEqual([state.hubChangedOnDisk, state.conflict, state.changes.total], [false, null, 0]);
+    assert.equal(state.version, start + 2, 'the file\'s version is the next one, this app\'s the one after it');
+    assert.equal(versionIn(read(hub)), String(start + 2));
+    assert.equal(rule(read(hub), 'chain'), true, 'the file holds the change made here');
+    assert.equal(label(read(hub), 'Randy'), 'Randy', 'and not the editor\'s');
+    const theirs = JSON.parse(fs.readFileSync(path.join(versionsDir, `v${start + 1}.json`), 'utf8'));
+    assert.equal(label(theirs, 'Randy'), 'Randy M.', 'what the editor saved is kept as a version');
+    assert.match(r.message, new RegExp(`v${start + 2}.*v${start + 1}`));
+    assert.equal(versionIn(read(conceptFile)), String(start + 2), 'the concept rulebook follows');
+
+    // 2. Again, and this time keep the file's version: the unsaved change is dropped, the file is taken and stamped.
+    await api('POST', '/api/rules/domain/switch', { on: true });
+    document = read(hub);
+    document.Things.data.find((t) => t.ThingId === 'Sharon').Label = 'Sharon M.';
+    asAnEditorSaves(hub, document);
+    state = await api('GET', '/api/admin/changes');
+    assert.ok(state.conflict);
+    r = await api('POST', '/api/admin/conflict', { keep: 'file' });
+    state = await api('GET', '/api/admin/changes');
+    assert.deepEqual([state.hubChangedOnDisk, state.conflict, state.changes.total], [false, null, 0]);
+    assert.equal(state.version, start + 3);
+    assert.equal(versionIn(read(hub)), String(start + 3), 'the file is stamped as the next version');
+    assert.equal(label(read(hub), 'Sharon'), 'Sharon M.', 'the editor\'s edit is the rulebook');
+    assert.equal(rule(read(hub), 'domain'), false, 'the change made here is dropped');
+    assert.ok((await api('GET', '/api/page')).things.some((t) => t.label === 'Sharon M.'), 'the page shows it');
+    assert.equal(label(read(conceptFile), 'Sharon'), 'Sharon M.', 'the concept rulebook follows');
+    assert.match(r.message, new RegExp(`v${start + 3}`));
+  } finally {
+    app.stop();
+  }
+});

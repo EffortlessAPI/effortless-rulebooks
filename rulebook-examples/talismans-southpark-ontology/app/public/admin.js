@@ -3,7 +3,7 @@
 // chosen engine computes them. Save writes the rows back into the rulebook file.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const { esc, changeLines, showVersion, nameKinds, toolList, compareEngines, editorLink, watchFiles } = window.RulebookAdmin;   // shared with the other pages
+  const { esc, changeLines, showVersion, nameKinds, toolList, compareEngines, editorLink, watchFiles, showConflict } = window.RulebookAdmin;   // shared with the other pages
   const MAX_ROWS = 200, MAX_OPTIONS = 80;
   let texts = {}, live = {}, tables = [], current = null, rows = [], engines = [], explainerReady = false, version = null, fileState = null, seen = null;
   let engineId = localStorage.getItem('erb.backend');
@@ -33,10 +33,10 @@
       `<button type="button" data-engine="${esc(e.id)}" aria-pressed="${e.id === engineId}"${e.ok ? '' : ' disabled'} title="${esc(e.ok ? e.description : T('engine-unavailable', { engine: e.label, reason: e.reason }))}">${esc(e.label)}</button>`).join('');
     $('engine-description').textContent = mine ? mine.description : '';
   }
-  function renderChanges(changes, hubChangedOnDisk) {
+  function renderChanges(changes, hubChangedOnDisk, conflict) {
     const u = $('unsaved');
     u.textContent = changes.total === 1 ? T('unsaved-one') : changes.total ? T('unsaved', { count: changes.total }) : T('unsaved-none');
-    if (hubChangedOnDisk) say(T('admin-hub-changed'), true);
+    showConflict($('conflict'), conflict, { api, say, done: async () => { await loadTables(); if (current) await loadTable(current); } });
     u.classList.toggle('dirty', changes.total > 0);
     $('save').disabled = !changes.total;
     $('discard').disabled = !changes.total && !hubChangedOnDisk;
@@ -61,7 +61,7 @@
     $('filter').placeholder = T('admin-filter');
     $('tables').innerHTML = tables.map((t) =>
       `<button type="button" data-table="${esc(t.name)}" aria-pressed="${current === t.name}">${esc(t.name)} <span>${t.rowCount}</span></button>`).join('');
-    renderChanges(r.changes, r.hubChangedOnDisk);
+    renderChanges(r.changes, r.hubChangedOnDisk, r.conflict);
     renderEngines();
   }
   async function loadTable(name) {
