@@ -24,6 +24,18 @@ this automatically). Two traps this introduced, both silent:
 while the build still reported green — the shim therefore writes
 `effortless-overwrite-modes.json` (`{"**/*": "Always"}`) on every run.
 
+# main is a straight line; Loops' branch comes into it as ONE commit (2026-11-29)
+
+Loops and effortlessapi.com work on a branch of their own per project, `effortless-loops-<slug>`, and take main into it
+before they write. Never merge that branch into main with a merge commit (`git merge`, GitHub's "Create a merge
+commit"): it carries every rulebook version and every "Publish: the folder's main into ..." merge with it, and on
+2026-11-29 three such merges (two by sessions, one PR) turned main's history into a tangle that had to be rewritten
+(the old tips are kept as `backup/*-before-history-cleanup-2026-11-29`). Bring it in as one commit:
+`git merge --squash origin/effortless-loops-<slug> && git commit`, or merge its pull request from the project's page on
+effortlessapi.com, which squashes and then starts the branch again from main. Before squashing, look at what the branch
+would change: its rulebook is the engine's copy (a different layout, computed values baked in), and a project's
+rulebook here stays the one in main unless the change is meant.
+
 # THE REPO IS THE PLATFORM, AND THE PLATFORM IS A PROJECT
 
 There is no privileged child folder among the demos: every governed subdirectory of `rulebook-examples/` and `toy-rulebooks/` is an ordinary Effortless project, all with **the same shape**, so any effortless-rulebook-project viewer/editor can open any of them. The repo root is also an Effortless project (`effortless.json` + `effortless-rulebook/effortless-rulebook.json`) — and unlike those demos, the root additionally IS the platform: the CLI orchestrator (`./start.sh`, `orchestration/orchestrate.sh`), the local transpiler bus (`effortless serve -port 4242` over `effortless-tools/`), the execution-substrate conformance harness, the generated rulebook editor, and the React explorer (`./start.sh --portal`) all live here.
