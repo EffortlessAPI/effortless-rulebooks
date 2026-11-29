@@ -6,9 +6,9 @@
   const { esc, nameKinds } = window.RulebookAdmin;   // shared with the other pages
   const MAX_ROWS = 200, MAX_OPTIONS = 80;
   let texts = {}, live = {}, tables = [], current = null, rows = [], explainerReady = false;
-  // The header every page wears: the views, and the rulebook bar acting on the ontology form.
+  // The header every page wears: the four tabs, Save, the engine, and More for the ontology form.
   const H = window.RulebookAdmin.header({
-    el: $('app-header'), step: 2, part: 'ontology', form: 'ontology',
+    el: $('app-header'), step: 2, form: 'ontology',
     onEngine: async () => { if ($('show-computed').checked) await loadTable(current); },
     reload: async () => { await loadTables(); if (current) await loadTable(current); },
   });

@@ -5,26 +5,23 @@
   const svg = document.getElementById('graph');
   const $ = (id) => document.getElementById(id);
   let P = null;                 // the page as the chosen engine computes it
-  // 'original' shows what the original explainer shows; 'tools' adds what the rulebook tools bring.
-  // Which view of the town this page is showing: her explainer alone (original), or with the rulebook
-  // underneath it (tools). A first visit opens on hers; ?step=1 or 2 (the steps bar's links) says which.
-  const asked = new URLSearchParams(location.search).get('step');
-  if (asked === '1' || asked === '2') {
-    localStorage.setItem('southpark.mode', asked === '2' ? 'tools' : 'original');
-    history.replaceState(null, '', location.pathname);
-  }
-  let mode = localStorage.getItem('southpark.mode') === 'tools' ? 'tools' : 'original';
-  // The header every page wears. In the first view it is the steps alone; in the second it has the
-  // rulebook bar (the engine, Save, Excel, the rulebook editor), acting on the ontology form.
-  const H = window.RulebookAdmin.header({
-    el: $('app-header'), step: mode === 'tools' ? 2 : 1, part: 'page', form: 'ontology',
+  // The first of the four tabs: her page, computed from the ontology rulebook by the engine picked in
+  // the header (a first visit starts on the rulebook's default engine). Links of before (?step=1,
+  // ?step=2: her page alone, and her page with its rulebook showing) land here: they are one page now.
+  const params = new URLSearchParams(location.search);
+  if (params.has('step')) history.replaceState(null, '', location.pathname);
+  // ?embed=1: the picture alone (the graph, its key and what a click on it shows), in the frame the
+  // header opens beside the other tabs. It has no header; the header outside says when to draw again.
+  const embed = params.get('embed') === '1';
+  let embedEngine = params.get('engine');
+  document.body.classList.toggle('embed', embed);
+  const H = embed ? null : window.RulebookAdmin.header({
+    el: $('app-header'), step: 1, form: 'ontology',
     onEngine: async () => { P = await api('GET', '/api/page'); render(); },   // the same rows, computed by the other engine
     reload: async () => { P = await api('GET', '/api/page'); render(); },
     quiet: () => !!drag,
   });
-  // Talisman's page runs in the browser, so the first view is always the rulebook's default engine;
-  // the tools compute with whichever engine was picked in the bar.
-  const engineNow = () => (mode === 'original' ? H.defaultId() : H.engine());
+  const engineNow = () => (embed ? embedEngine : H.engine());
   let pos = {};                 // node key -> [x, y]; layout and dragging are the page's own
   let slotIndex = 0, seen = {}, selected = null, selectedEdge = null, drag = null, explainerReady = false;
 
@@ -36,7 +33,7 @@
   };
   // Wraps a derived value for the explainer: hover it for its rule and the values it came from.
   const dag = (spec, row, inner, tag = 'span', cls = '') => {
-    if (mode === 'original') return `<${tag}${cls ? ` class="${cls}"` : ''}>${inner}</${tag}>`;
+    if (embed) return `<${tag}${cls ? ` class="${cls}"` : ''}>${inner}</${tag}>`;
     const classes = [cls, tag === 'span' ? '' : 'dag-cell-block'].filter(Boolean).join(' ');
     return `<${tag} ${classes ? `class="${classes}" ` : ''}data-er-dag="${spec}" data-er-row="${esc(row)}">${inner}</${tag}>`;
   };
@@ -56,7 +53,7 @@
       if (res.page) P = res.page;
       if (after) after(res);
       render();
-      if (mode === 'tools') await H.refresh();   // the bar's count of what is unsaved
+      if (H) await H.refresh();   // the header's count of what is unsaved
     } catch (e) {
       console.error(e);
       $('form-message').textContent = e.message;
@@ -241,11 +238,12 @@
     $('image-credits').innerHTML = P.things.filter((t) => t.portrait_page).map((t) =>
       `<li><a href="${esc(t.portrait_page)}" target="_blank" rel="noopener noreferrer">${esc(t.portrait_name)}</a> ` +
       `<a class="credit-file" href="${esc(t.portrait_image)}" target="_blank" rel="noopener noreferrer">(image)</a></li>`).join('');
-    $('hood-counts').innerHTML = [
-      ['Graphs.CountOfStatedFacts', P.graph.count_of_stated_facts, T('hood-stated')],
-      ['Graphs.CountOfConclusions', P.graph.count_of_conclusions, T('hood-conclusions')],
-      ['Graphs.IsConsistent', P.graph.is_consistent ? T('hood-yes') : T('hood-no'), T('hood-consistent')],
-    ].map(([spec, v, label]) => `<div class="stat">${dag(spec, P.graph.graph_id, esc(v), 'b')}<span>${esc(label)}</span></div>`).join('');
+    // The town in three numbers, each a field of the rulebook: hover one for its rule.
+    $('hood-line').innerHTML = T('hood-line', {
+      stated: dag('Graphs.CountOfStatedFacts', P.graph.graph_id, esc(P.graph.count_of_stated_facts)),
+      conclusions: dag('Graphs.CountOfConclusions', P.graph.graph_id, esc(P.graph.count_of_conclusions)),
+      consistent: dag('Graphs.IsConsistent', P.graph.graph_id, esc(P.graph.is_consistent ? T('hood-consistent') : T('hood-inconsistent'))),
+    });
     renderFocus(info);
   }
 
@@ -261,7 +259,7 @@
       mine = P.edges.filter((e) => e.subject_node_key === selected || e.object_node_key === selected);
       head = mine.length === 1 ? T('focus-appears-one', { name: `<strong>${esc(d.name)}</strong>` })
                                : T('focus-appears', { name: `<strong>${esc(d.name)}</strong>`, count: mine.length });
-      if (mode === 'tools' && d.thing && d.thing.kind === 'individual') {
+      if (!embed && d.thing && d.thing.kind === 'individual') {
         head += `<p class="counts effortless-note">${dag('Things.CountOfChildren', d.thing.thing_id, esc(d.thing.count_of_children))} ${esc(T('focus-children'))} · ` +
           `${dag('Things.CountOfGrandchildren', d.thing.thing_id, esc(d.thing.count_of_grandchildren))} ${esc(T('focus-grandchildren'))}</p>`;
       }
@@ -278,11 +276,10 @@
     if (!window.EffortlessExplainer) return;
     try { window.EffortlessExplainer.setRows(await api('GET', '/api/rows')); } catch (e) { console.error(e); }
   }
-  // The tools layer: which engine computes the page, and how long it took.
+  // Which engine computes the page, and how long it took.
   function renderTools() {
-    document.body.dataset.mode = mode;
     document.body.dataset.engine = engineNow();
-    H.timing(P.pageMs);
+    if (H) H.timing(P.pageMs);
   }
 
   function render(listsToo = true) {
@@ -290,8 +287,8 @@
     if (!listsToo) return;
     renderPanels(info);
     renderTools();
-    // The explainer (hover a value for its rule and witness) is one of the tools: it stays out of the original view.
-    if (mode === 'tools' && window.EffortlessExplainer) {
+    // The explainer: hover a value for its rule and witness (not in the picture beside another tab).
+    if (!embed && window.EffortlessExplainer) {
       if (!explainerReady) {
         window.EffortlessExplainer.init({ mode: 'modal', corner: 'bottom-right', xlsx: T('workbook-url') });
         explainerReady = true;
@@ -376,10 +373,25 @@
     node.querySelector('.picture-fallback').style.display = '';
   }, true);
 
+  // In the frame beside another tab: the header outside says the rows changed (or the engine did);
+  // draw them again, where the people were put, and say so.
+  if (embed) {
+    window.addEventListener('message', async (e) => {
+      if (e.origin !== location.origin || e.data?.type !== 'erb-peek' || drag) return;
+      if (e.data.engine) embedEngine = e.data.engine;
+      try {
+        P = await api('GET', '/api/page');
+        render();
+        parent.postMessage({ type: 'erb-peek-drawn' }, location.origin);
+      } catch (err) { console.error(err); $('focus').textContent = err.message; }
+    });
+  }
+
   (async () => {
-    await H.ready;
+    if (H) await H.ready;
     P = await api('GET', '/api/page');
     applyLayout('default');
     render();
+    if (embed) parent.postMessage({ type: 'erb-peek-drawn' }, location.origin);
   })().catch((e) => { console.error(e); document.body.insertAdjacentHTML('afterbegin', `<p class="alarm">${esc(e.message)}</p>`); });
 })();

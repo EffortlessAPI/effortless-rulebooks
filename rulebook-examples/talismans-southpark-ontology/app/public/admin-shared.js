@@ -13,24 +13,23 @@ window.RulebookAdmin = (function () {
     el.classList.toggle('dirty', unsaved > 0);
   }
 
-  // The three views of the town: her explainer, the ontology underneath it, the town as a model.
-  // The second view is one section in three parts (her page with the rulebook showing, the ontology
-  // form, the concept form); on its pages they are tabs inside its step. current 0: a page that is
-  // none of the three views (versions, a file, starting an editor).
-  const PARTS = [['page', '/?step=2', 'sub-page', 'sub-page-hint'], ['ontology', '/admin.html', 'form-switch-ontology', 'form-ontology-what'],
-    ['concept', '/concepts.html', 'form-switch-concepts', 'form-concepts-what']];
-  function steps(el, texts, current, part = null) {
+  // The four tabs: four sides of one town, from her page to the model. Each acts on one form of the
+  // rulebook (her page is computed from the ontology). current 0: a page that is no tab (versions, a
+  // file, starting an editor); related is then the tab it belongs to, drawn with a thin line.
+  // changed: the tabs whose rows changed since this reader last looked at them (a dot).
+  const TABS = { 1: { href: '/', form: 'ontology' }, 2: { href: '/admin.html', form: 'ontology' }, 3: { href: '/concepts.html', form: 'concept' }, 4: { href: '/sdlaf.html', form: 'sdlaf' } };
+  const FORM_TAB = { ontology: 2, concept: 3, sdlaf: 4 };
+  function steps(el, texts, current, related = 0, changed = new Set()) {
     const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`); return texts[key]; };
-    const href = { 1: '/?step=1', 2: '/?step=2', 3: '/sdlaf.html' };
-    const parts = () => `<span class="parts">${PARTS.map(([id, to, label, hint]) =>
-      `<a class="part ${id}" href="${to}" title="${esc(S(hint))}"${id === part ? ' aria-current="page"' : ''}>${esc(S(label))}</a>`).join('')}</span>`;
-    const item = (n) => (n === current
-      ? `<span class="step here" aria-current="page" title="${esc(S(`step-${n}-hint`))}"><b>${esc(S(`step-${n}`))}</b>${n === 2 ? parts() : ''}</span>`
-      : `<a class="step" href="${href[n]}" data-step="${n}" title="${esc(S(`step-${n}-hint`))}"><b>${esc(S(`step-${n}`))}</b></a>`);
-    el.innerHTML = `<span class="steps-label">${esc(S('step-label'))}</span>${[1, 2, 3].map(item).join('')}`;
-    // On a phone the row scrolls sideways: the place you are is the part in view.
-    const here = el.querySelector('.part[aria-current]') || el.querySelector('.step.here');
-    if (here && el.scrollWidth > el.clientWidth) el.scrollLeft = here.getBoundingClientRect().left - el.getBoundingClientRect().left - 12;
+    const item = (n) => {
+      const dot = changed.has(n) ? `<i class="changed" title="${esc(S('step-changed'))}" aria-label="${esc(S('step-changed'))}"></i>` : '';
+      const words = `<b><span class="long">${esc(S(`step-${n}`))}</span><span class="short">${esc(S(`step-${n}-short`))}</span></b>${dot}`;
+      return n === current
+        ? `<span class="step here t${n}" aria-current="page" title="${esc(S(`step-${n}-hint`))}">${words}</span>`
+        : `<a class="step t${n}${n === related ? ' related' : ''}" href="${TABS[n].href}" data-step="${n}" title="${esc(S(`step-${n}-hint`))}">${words}</a>`;
+    };
+    el.setAttribute('aria-label', S('step-label'));
+    el.innerHTML = `<span class="steps-label">${esc(S('step-label'))}</span>${[1, 2, 3, 4].map(item).join('')}`;
   }
 
   // Each control says what kind it is (data-kind: page, newtab, download, upload); the
@@ -153,16 +152,15 @@ window.RulebookAdmin = (function () {
   }
 
   // ---------------------------------------------------------------- the header every page wears
-  // One header on every page. Row 1 is the three views (on the second view, its three parts).
-  // Row 2, the rulebook bar, is on every page but her explainer, and always the same: which engine
-  // computes (and Compare), the version and Save with what is unsaved, then the tools of the form
-  // this page acts on (Excel, its rulebook editor, More). Under them, one tray for what there is
-  // to say. Save writes every file at once, so one Save serves every page; Excel and the editor
-  // are each form's own, and the bar says which form it acts on.
+  // One header on every page. Row 1: the four tabs, then the picture of her page (beside tabs 2-4),
+  // the version, Save with what is unsaved, and More (the form's Excel, its rulebook editor, its
+  // documentation, explainer and file, the versions). Row 2: which engine computes, and Compare.
+  // Under them, one tray for what there is to say. Save writes every file at once, so one Save serves
+  // every tab; More is each form's own.
   //
   // The header asks the server how things stand every few seconds (a rulebook editor's Save,
   // another tab's edit) and has the page load what it shows again when that changed.
-  //   el: the page's #app-header. step: 0-3. part: 'page' | 'ontology' | 'concept' (step 2).
+  //   el: the page's #app-header. step: 1-4, or 0 for a page that is no tab.
   //   form: 'ontology' | 'concept' | 'sdlaf': whose engines, Excel, editor and tools.
   //   engine: an engine named for this visit. onEngine(id): the page computes on it; if it throws,
   //   the header goes back to the engine before. reload(): the page loads what it shows again.
@@ -171,9 +169,18 @@ window.RulebookAdmin = (function () {
   // the words, the engines and the state have come.
   const FORM_JOBS = { ontology: ['export', 'import'], concept: ['concept-export', 'concept-import'], sdlaf: ['model-export', 'model-import'] };
   const FORM_NAME = { ontology: 'form-switch-ontology', concept: 'form-switch-concepts', sdlaf: 'form-switch-sdlaf' };
-  function header({ el, step, part = null, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false }) {
+  // What this reader last saw on each tab (the rows' revision and the file's version), for the
+  // session: a tab whose rows changed since is marked.
+  const SEEN = 'southpark.seen';
+  const readSeen = () => { try { return JSON.parse(sessionStorage.getItem(SEEN) || '{}'); } catch { return {}; } };
+  const writeSeen = (seen) => { try { sessionStorage.setItem(SEEN, JSON.stringify(seen)); } catch { /* a private window: no dots */ } };
+  const PEEK = 'southpark.peek';
+  function header({ el, step, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false }) {
     const $ = (id) => document.getElementById(id);
     let texts = {}, engines = [], defaultId = null, engineId = asked || localStorage.getItem('erb.backend'), state = null, shown = '', told = 0, saving = false;
+    const from = Number(new URLSearchParams(location.search).get('from'));
+    const related = step ? 0 : (TABS[from] ? from : FORM_TAB[form]);
+    const withFrom = (href) => (/^\/(file|editor|versions)\.html/.test(href) ? `${href}${href.includes('?') ? '&' : '?'}from=${step || related}` : href);
     const T = (key, values) => {
       if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
       return fillIn(texts[key], values);
@@ -190,18 +197,14 @@ window.RulebookAdmin = (function () {
     // The frame, at once, so the page's own script finds every id; the words follow with the state.
     el.className = 'app-header';
     el.dataset.step = String(step);
+    el.dataset.form = form;
     el.setAttribute('role', 'banner');
     el.innerHTML = `<div class="hdr-in">
-      <nav class="steps" id="steps" aria-label="Views"></nav>
-      <div class="bar" id="bar" data-form="${esc(form)}">
-        <div class="bar-group bar-engine">
-          <span class="engine-label" data-h="engine-label"></span>
-          <span id="engines" class="engine-choices switch"></span>
-          <span id="engine-timing" class="engine-timing"></span>
-          <button type="button" id="compare" class="small" data-h="bar-compare"></button>
-        </div>
-        <div class="bar-group bar-changes">
-          <a class="version" id="version" href="/versions.html" data-kind="page"></a>
+      <div class="hdr-row">
+        <nav class="steps" id="steps"></nav>
+        <div class="hdr-actions">
+          ${step > 1 ? '<button type="button" id="peek" class="peek-button" aria-pressed="false" aria-controls="peek-panel"><span class="peek-icon" aria-hidden="true"></span><span class="long" data-h="peek-button"></span></button>' : ''}
+          <a class="version" id="version" href="${withFrom('/versions.html')}" data-kind="page"></a>
           <span id="unsaved" class="savegroup">
             <button type="button" class="primary" id="save"></button>
             <details class="pop" id="changes"><summary id="changes-open"><span class="caret" aria-hidden="true">▾</span></summary>
@@ -212,34 +215,35 @@ window.RulebookAdmin = (function () {
                 <p id="model-rows" class="hint"></p>
                 <label class="pop-field"><span data-h="versions-name-label"></span><input type="text" id="version-name" autocomplete="off"></label>
                 <div class="pop-actions"><button type="button" class="danger" id="discard" data-h="admin-discard"></button>
-                  <a href="/versions.html" data-kind="page" data-h="bar-versions-link"></a></div>
+                  <a href="${withFrom('/versions.html')}" data-kind="page" data-h="bar-versions-link"></a></div>
               </div>
             </details>
           </span>
-        </div>
-        <div class="bar-group bar-form">
-          <span class="form-name" id="form-name"></span>
-          <details class="pop" id="excel-menu"><summary data-h="bar-excel"></summary>
-            <div class="pop-body">
-              <h3 id="excel-heading"></h3>
-              <div class="pop-actions">
-                <button type="button" id="export" data-kind="download"></button>
-                <label class="buttonish" id="import-label" data-kind="upload"><span id="import-text"></span><input type="file" id="import" accept=".xlsx" hidden></label>
-              </div>
-            </div>
-          </details>
-          <a class="link" id="editor" target="_blank" rel="noopener" data-kind="newtab" data-h="bar-editor"></a>
           <details class="pop" id="more-menu"><summary data-h="bar-more"></summary>
             <div class="pop-body wide">
-              <h3 data-h="bar-more-heading"></h3>
+              <h3 id="more-heading"></h3>
+              <section class="more-quick" id="excel-menu">
+                <div class="pop-actions">
+                  <button type="button" id="export" data-kind="download"></button>
+                  <label class="buttonish" id="import-label" data-kind="upload"><span id="import-text"></span><input type="file" id="import" accept=".xlsx" hidden></label>
+                  <a class="link" id="editor" target="_blank" rel="noopener" data-kind="newtab" data-h="bar-editor"></a>
+                </div>
+              </section>
               <ul class="tool-list" id="tools"></ul>
               <div class="pop-actions" id="form-actions">${
                 form === 'ontology' ? '<button type="button" id="rebuild" data-h="admin-rebuild"></button>'
-                : form === 'concept' ? '<button type="button" id="load-file" data-h="concepts-load-file"></button>' : ''}</div>
+                : form === 'concept' ? '<button type="button" id="load-file" data-h="concepts-load-file"></button>' : ''}
+                <a href="${withFrom('/versions.html')}" data-kind="page" data-h="bar-versions-link"></a></div>
               <p class="kinds-key" aria-hidden="true"><span data-kind-key="page" data-h="kind-page"></span><span data-kind-key="newtab" data-h="kind-newtab"></span><span data-kind-key="download" data-h="kind-download"></span><span data-kind-key="upload" data-h="kind-upload"></span></p>
             </div>
           </details>
         </div>
+      </div>
+      <div class="bar" id="bar">
+        <span class="engine-label" data-h="engine-label"></span>
+        <span id="engines" class="engine-choices switch"></span>
+        <span id="engine-timing" class="engine-timing"></span>
+        <button type="button" id="compare" class="small" data-h="bar-compare"></button>
       </div>
       <div class="tray" id="tray">
         <div id="message" class="form-message" role="status" aria-live="polite"></div>
@@ -267,9 +271,54 @@ window.RulebookAdmin = (function () {
         `<button type="button" data-engine="${esc(e.id)}" aria-pressed="${e.id === engineId}"${e.ok ? '' : ' disabled'} title="${esc(e.ok ? e.description : T('engine-unavailable', { engine: e.label, reason: e.reason }))}">${esc(e.label)}</button>`).join('');
     }
 
+    // ---- the picture: her page, beside any other tab, redrawn whenever the rows change
+    let peek = null;
+    function peekOpen(open) {
+      if (!$('peek')) return;
+      $('peek').setAttribute('aria-pressed', String(open));
+      try { localStorage.setItem(PEEK, open ? '1' : ''); } catch { /* not kept */ }
+      if (!open) { if (peek) { peek.remove(); peek = null; } return; }
+      if (peek) return;
+      peek = document.createElement('aside');
+      peek.id = 'peek-panel';
+      peek.className = 'peek-panel';
+      peek.setAttribute('aria-label', T('peek-button'));
+      peek.innerHTML = `<div class="peek-head"><b id="peek-title"></b><span id="peek-redrawn" class="peek-redrawn"></span>
+          <a href="/" data-kind="page" data-h="peek-open-tab"></a><button type="button" class="x" id="peek-close" aria-label="${esc(T('bar-close'))}">×</button></div>
+        <iframe id="peek-frame" title="${esc(T('peek-button'))}" src="/?embed=1&engine=${encodeURIComponent(peekEngine())}"></iframe>`;
+      for (const x of peek.querySelectorAll('[data-h]')) x.textContent = T(x.dataset.h);
+      nameKinds(T, texts, peek);
+      document.body.append(peek);
+      peek.querySelector('#peek-close').addEventListener('click', () => peekOpen(false));
+      peekTitle();
+    }
+    // Her page is computed from the ontology; on the model's tab the engine of the same name.
+    const peekEngine = () => engineId;
+    function peekTitle() {
+      if (!peek) return;
+      const e = engines.find((x) => x.id === peekEngine());
+      peek.querySelector('#peek-title').textContent = T('peek-title', { engine: e ? e.label : peekEngine() });
+    }
+    // Her page in the frame draws the rows again (no reload, so where you put the people stays).
+    function peekRedraw() {
+      if (!peek) return;
+      const frame = peek.querySelector('#peek-frame');
+      frame.contentWindow?.postMessage({ type: 'erb-peek', engine: peekEngine() }, location.origin);
+      peekTitle();
+    }
+    window.addEventListener('message', (e) => {
+      if (e.origin !== location.origin || !peek || e.data?.type !== 'erb-peek-drawn') return;
+      peek.querySelector('#peek-redrawn').textContent = T('peek-redrawn', { time: new Date().toLocaleTimeString() });
+      peek.classList.remove('pulse');
+      void peek.offsetWidth;
+      peek.classList.add('pulse');
+    });
+
     // How things stand: the count to save, the version, a conflict, the concept file.
     const mark = (s) => [s.news?.id ?? 0, s.revision, s.version, s.model.version, s.hubChangedOnDisk, s.file.changedOnDisk, s.file.why].join('|');
+    const rowsMark = (s) => `${s.revision}|${s.version}`;
     function show(s) {
+      const before = state && rowsMark(state);
       state = s;
       shown = mark(s);
       const total = s.unsavedTotal;
@@ -283,7 +332,7 @@ window.RulebookAdmin = (function () {
       $('change-list').innerHTML = changeLines(s.changes).join('');
       $('model-rows').textContent = s.model.changes ? T('bar-model-rows', { count: s.model.changes }) : '';
       // The version, short (the dashed edge says it has unsaved changes; hovering says so in words).
-      $('version').textContent = T('version-label', { number: s.version });
+      $('version').innerHTML = `<span class="long">${esc(T('version-label', { number: s.version }))}</span><span class="short">${esc(T('version-label-short', { number: s.version }))}</span>`;
       $('version').title = T(total ? 'version-label-unsaved' : 'version-hint', { number: s.version });
       $('version').classList.toggle('dirty', total > 0);
       showConflict($('conflict'), s.conflict, { api, say, done: again });
@@ -294,6 +343,12 @@ window.RulebookAdmin = (function () {
         $('file-note').hidden = !s.file.changedOnDisk;
         $('file-note-text').textContent = s.file.changedOnDisk ? [T('concepts-file-changed', { file: s.file.file }), s.file.why].filter(Boolean).join(' ') : '';
       }
+      // Each tab remembers the rows it last showed; a tab that has not seen these rows is marked.
+      const now = rowsMark(s), seen = readSeen();
+      for (const n of [1, 2, 3, 4]) if (!(n in seen) || n === step) seen[n] = now;
+      writeSeen(seen);
+      steps($('steps'), texts, step, related, new Set([1, 2, 3, 4].filter((n) => seen[n] !== now)));
+      if (before && before !== now) peekRedraw();
     }
     async function refresh() { show(await api('GET', '/api/admin/changes')); }
     // The page and the bar, loaded again.
@@ -307,6 +362,7 @@ window.RulebookAdmin = (function () {
       const b = e.target.closest('[data-engine]');
       if (b && b.dataset.engine !== engineId) choose(b.dataset.engine);
       if (e.target.closest('[data-close-conformance]')) { $('conformance').className = ''; $('conformance').textContent = ''; }
+      if (e.target.closest('#peek')) peekOpen(!peek);
     });
     async function choose(id) {
       const was = engineId;
@@ -314,7 +370,7 @@ window.RulebookAdmin = (function () {
       renderEngines();
       $('conformance').className = ''; $('conformance').textContent = '';
       say('');
-      try { await onEngine(id); localStorage.setItem('erb.backend', id); }
+      try { await onEngine(id); localStorage.setItem('erb.backend', id); peekRedraw(); }
       catch (e) { console.error(e); engineId = was; renderEngines(); say(e.message, true); }
     }
     $('compare').addEventListener('click', () => compareEngines({ api, T, box: $('conformance'), show: 25, url: form === 'sdlaf' ? '/api/sdlaf/conformance' : '/api/conformance' }));
@@ -335,12 +391,15 @@ window.RulebookAdmin = (function () {
       await again();
       say(r.message);
     }));
-    // One menu open at a time; a click outside or Escape closes it.
+    // One menu open at a time; a click outside or Escape closes it (and the picture).
     document.addEventListener('click', (e) => {
       for (const d of el.querySelectorAll('details.pop[open]')) if (!d.contains(e.target)) d.open = false;
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') for (const d of el.querySelectorAll('details.pop[open]')) d.open = false;
+      if (e.key !== 'Escape') return;
+      const open = el.querySelectorAll('details.pop[open]');
+      for (const d of open) d.open = false;
+      if (!open.length && peek) peekOpen(false);
     });
     // A menu opens under its button, toward the middle of the page, so it never runs off the screen.
     for (const d of el.querySelectorAll('details.pop')) {
@@ -380,13 +439,13 @@ window.RulebookAdmin = (function () {
       };
     }
     const jobsHere = jobs({ api, say, T, $, kinds: JOBS });
-    $('export').addEventListener('click', () => { $('excel-menu').open = false; jobsHere.start(exportKind); });
+    $('export').addEventListener('click', () => { $('more-menu').open = false; jobsHere.start(exportKind); });
     $('import').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const body = await file.arrayBuffer();
       e.target.value = '';
-      $('excel-menu').open = false;
+      $('more-menu').open = false;
       jobsHere.start(importKind, body);
     });
     if (form === 'ontology') $('rebuild').addEventListener('click', () => { $('more-menu').open = false; jobsHere.start('rebuild'); });
@@ -407,26 +466,35 @@ window.RulebookAdmin = (function () {
       const mine = engines.find((e) => e.id === engineId && e.ok) || engines.find((e) => e.id === defaultId && e.ok) || engines.find((e) => e.ok);
       if (!mine) throw new Error(engines.map((e) => `${e.label}: ${e.reason}`).join(' | '));
       engineId = mine.id;
-      steps($('steps'), texts, step, part);
       for (const x of el.querySelectorAll('[data-h]')) x.textContent = T(x.dataset.h);
       $('changes-open').setAttribute('aria-label', T('bar-changes-label'));
       $('changes-open').title = T('bar-changes-label');
+      $('save').title = T('bar-save-hint');
       $('compare').title = T('conformance-button');
-      $('form-name').textContent = T(FORM_NAME[form]);
-      $('excel-heading').textContent = T('bar-excel-heading', { form: T(FORM_NAME[form]) });
+      if ($('peek')) $('peek').title = T('peek-hint');
+      $('more-heading').textContent = step === 1 ? T('bar-more-heading-explainer') : T('bar-more-heading', { form: T(FORM_NAME[form]) });
+      $('excel-menu').title = T('bar-excel-heading', { form: T(FORM_NAME[form]) });
       $('export').textContent = T('admin-export');
       $('import-text').textContent = T('admin-import');
-      $('editor').href = editorHref(f.editor);
+      $('editor').href = withFrom(editorHref(f.editor));
       $('editor').title = editorNote(f.editor, T);
-      // More: the form's tools that are not already in the header (its editor, Excel, the step's own pages).
-      const more = f.tools.filter((t) => t.href && t.href !== 'editor' && !/^\/(admin|concepts|sdlaf)\.html/.test(t.href) && !t.href.startsWith('/?'));
+      // More: the form's tools that are not already in the header (its editor, Excel, the tabs).
+      const more = f.tools.filter((t) => t.href && t.href !== 'editor' && !/^\/(admin|concepts|sdlaf)\.html/.test(t.href) && !t.href.startsWith('/?'))
+        .map((t) => ({ ...t, href: withFrom(t.href) }));
       $('tools').innerHTML = toolList(more, { T, editor: f.editor });
+      // A page that is no tab goes back to the tab it belongs to.
+      if (!step && $('back')) {
+        $('back').href = TABS[related].href;
+        $('back').textContent = T('back-to', { tab: T(`step-${related}`) });
+      }
       nameKinds(T, texts, el);
+      if (!step && $('back')) nameKinds(T, texts, $('back').parentElement);
       renderEngines();
       show(f);
+      if (step > 1 && localStorage.getItem(PEEK)) peekOpen(true);
       // News made while this page was loading (the load itself took a file in) is said now.
       told = f.news?.id ?? 0;
-      if (f.news && f.news.at >= performance.timeOrigin && step !== 1) say(f.news.message, f.news.bad);
+      if (f.news && f.news.at >= performance.timeOrigin) say(f.news.message, f.news.bad);
       for (const kind of Object.keys(JOBS)) await jobsHere.watch(kind, false);
       return { texts, engine: engineId, defaultId };
     })();
@@ -446,7 +514,7 @@ window.RulebookAdmin = (function () {
         if (typing() || quiet()) return;
         await reload();
         show(now);
-        if (now.news && now.news.id !== told && step !== 1) say(now.news.message, now.news.bad);
+        if (now.news && now.news.id !== told) say(now.news.message, now.news.bad);
         told = now.news?.id ?? 0;
       } catch (e) { console.error(e); }
     }, 3000);
