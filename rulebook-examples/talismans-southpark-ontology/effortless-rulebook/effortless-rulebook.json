@@ -1483,6 +1483,8 @@
       {"PageTextId": "editor-starting", "Text": "Starting it ({seconds} s). This page goes to the editor as soon as it answers; the first start takes a few minutes.", "Name": "editor-starting"},
       {"PageTextId": "editor-failed", "Text": "The rulebook editor did not start. What its launcher said:", "Name": "editor-failed"},
       {"PageTextId": "editor-retry", "Text": "Try again", "Name": "editor-retry"},
+      {"PageTextId": "editor-unavailable", "Text": "Not available on this site: the editor runs in Docker, which only the project's own preview has."},
+      {"PageTextId": "editor-unavailable-page", "Text": "The rulebook editor runs in its own Docker container, and a published site has none. It is part of the project's preview in Effortless. Here, the ontology and concept forms edit every table, and Excel (under More) takes a whole workbook out and back in."},
       {"PageTextId": "file-taken-concept", "Text": "Rulebook v{number}: {file} was saved from outside this app (its rulebook editor, or by hand) and has been taken into the ontology.", "Name": "file-taken-concept"},
       {"PageTextId": "file-taken-hub", "Text": "{file} was saved from outside this app (its rulebook editor, or by hand) and is version 1 now: the rows are loaded from it.", "Name": "file-taken-hub"},
       {"PageTextId": "file-refused-hub", "Text": "{file} changed on disk and could not be loaded: {reason}", "Name": "file-refused-hub"},

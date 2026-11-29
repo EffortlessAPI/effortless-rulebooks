@@ -857,10 +857,14 @@ async function answers(url) {
     clearTimeout(timer);
   }
 }
-// running | starting (its launcher is at work: how long, and its last lines) | failed (the launcher gave up: why) | stopped
+// The editors are Docker containers, started by this project's start.sh: a machine with no docker
+// (a published site) cannot start one, and says so instead of failing on every try.
+const hasDocker = () => (process.env.PATH || '').split(path.delimiter).some((dir) => dir && fs.existsSync(path.join(dir, 'docker')));
+// running | starting (its launcher is at work: how long, and its last lines) | failed (the launcher gave up: why) | unavailable (no docker here) | stopped
 async function editorState(editor) {
   const { form, url } = editor;
   if (await answers(url)) return { form, url, state: 'running' };
+  if (!editor.launcher && !hasDocker()) return { form, url, state: 'unavailable' };
   if (editor.launcher) return { form, url, state: 'starting', seconds: Math.round((Date.now() - editor.startedAt) / 1000), tail: editor.tail.slice(-4) };
   if (editor.failed) return { form, url, state: 'failed', reason: editor.failed };
   return { form, url, state: 'stopped' };
@@ -915,7 +919,7 @@ for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => p
 app.get('/api/editor', route((req) => editorState(editorOf(req))));
 app.post('/api/editor/start', route(async (req) => {
   const editor = editorOf(req);
-  if (!(await answers(editor.url))) startEditor(editor);
+  if (!(await answers(editor.url)) && hasDocker()) startEditor(editor);
   return editorState(editor);
 }));
 
