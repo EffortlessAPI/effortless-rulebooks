@@ -112,6 +112,30 @@ FROM (
 ) native;
 
 -- ----------------------------------------------------------------------------
+-- vw_stratum_variables — ConfounderIdentity lookup (loop-81 transpiler
+-- quota gap: LOOKUP against StratumVariableIdentityMaps, a table added in
+-- the same loop). Genuinely not expressible natively; kept.
+-- ----------------------------------------------------------------------------
+-- DROP first, like every other view this file replaces: the override below emits
+-- fewer columns than 03-create-views.sql's native view, and Postgres refuses to
+-- drop columns via CREATE OR REPLACE ("cannot drop columns from view").
+DROP VIEW IF EXISTS vw_stratum_variables CASCADE;
+CREATE VIEW vw_stratum_variables WITH (security_invoker = ON) AS
+SELECT
+  t.stratum_variable_id,
+  calc_stratum_variables_name(t.stratum_variable_id) AS name,
+  t.study,
+  t.variable_name,
+  t.causal_role,
+  t.affects_treatment_assignment,
+  t.affects_outcome,
+  calc_stratum_variables_is_confounder(t.stratum_variable_id) AS is_confounder,
+  t.mechanism_note,
+  t.conditioning_risk,
+  calc_stratum_variables_confounder_identity(t.stratum_variable_id) AS confounder_identity
+FROM stratum_variables t;
+
+-- ----------------------------------------------------------------------------
 -- vw_studies — expose PublicationYear/Domain/IsSynthetic/IsControlStudy/
 -- ControlDomain (native, already complete) plus the TreatmentRankings/
 -- ResearchTraditions/Researchers/StratumVariables LOOKUP fields the
@@ -159,30 +183,6 @@ LEFT JOIN research_traditions   rt  ON rt.tradition_id   = s.tradition_id
 LEFT JOIN researchers           res ON res.researcher_id = s.primary_researcher_id
 LEFT JOIN vw_treatment_rankings tr  ON tr.study          = s.study_id
 LEFT JOIN vw_stratum_variables  sv  ON sv.study          = s.study_id;
-
--- ----------------------------------------------------------------------------
--- vw_stratum_variables — ConfounderIdentity lookup (loop-81 transpiler
--- quota gap: LOOKUP against StratumVariableIdentityMaps, a table added in
--- the same loop). Genuinely not expressible natively; kept.
--- ----------------------------------------------------------------------------
--- DROP first, like every other view this file replaces: the override below emits
--- fewer columns than 03-create-views.sql's native view, and Postgres refuses to
--- drop columns via CREATE OR REPLACE ("cannot drop columns from view").
-DROP VIEW IF EXISTS vw_stratum_variables CASCADE;
-CREATE VIEW vw_stratum_variables WITH (security_invoker = ON) AS
-SELECT
-  t.stratum_variable_id,
-  calc_stratum_variables_name(t.stratum_variable_id) AS name,
-  t.study,
-  t.variable_name,
-  t.causal_role,
-  t.affects_treatment_assignment,
-  t.affects_outcome,
-  calc_stratum_variables_is_confounder(t.stratum_variable_id) AS is_confounder,
-  t.mechanism_note,
-  t.conditioning_risk,
-  calc_stratum_variables_confounder_identity(t.stratum_variable_id) AS confounder_identity
-FROM stratum_variables t;
 
 -- ----------------------------------------------------------------------------
 -- vw_model_summary — DROP+CREATE replaces the whole view to append the
