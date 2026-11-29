@@ -74,19 +74,26 @@ def find_workbook() -> Path:
     return candidates[0]
 
 
-def force_recalc_with_libreoffice(workbook_path: Path) -> None:
-    """If LibreOffice (soffice) is installed, open + save the workbook to
-    force formula recalculation. No-op otherwise."""
-    soffice = shutil.which("soffice") or shutil.which("libreoffice")
-    if not soffice:
+def recalculated(workbook_path: Path) -> Path:
+    """The workbook itself while the Effortless tool's cached values are all there; otherwise a copy
+    LibreOffice recalculated (orchestration/shared.py, the one place both spreadsheet tests do it), or the
+    workbook when LibreOffice is not installed. The recalculation used to be written over the project's
+    own workbook, and to run even when every value was cached."""
+    values = openpyxl.load_workbook(workbook_path, data_only=True)
+    formulas = openpyxl.load_workbook(workbook_path)
+    if all(values[ws.title][c.coordinate].value is not None
+           for ws in formulas.worksheets for row in ws.iter_rows() for c in row
+           if isinstance(c.value, str) and c.value.startswith("=")):
+        return workbook_path
+    sys.path.insert(0, str(PROJECT_ROOT / "orchestration"))
+    from shared import recalculated_workbook
+    import tempfile
+    copy = recalculated_workbook(workbook_path, Path(tempfile.mkdtemp(prefix="effortless-xlsx-recalc-")))
+    if copy is None:
         print("  (LibreOffice not installed — relying on cached formula values)")
-        return
-    print(f"  Forcing formula recalc via {soffice}...")
-    subprocess.run(
-        [soffice, "--headless", "--calc", "--convert-to", "xlsx",
-         "--outdir", str(workbook_path.parent), str(workbook_path)],
-        check=False, capture_output=True,
-    )
+        return workbook_path
+    print("  Formula values recalculated by LibreOffice")
+    return copy
 
 
 def sheet_to_records(ws) -> list:
@@ -147,9 +154,7 @@ def main():
         display_path = workbook_path
     print(f"Workbook: {display_path}")
 
-    force_recalc_with_libreoffice(workbook_path)
-
-    wb = openpyxl.load_workbook(workbook_path, data_only=True)
+    wb = openpyxl.load_workbook(recalculated(workbook_path), data_only=True)
     sheet_names = wb.sheetnames
     print(f"Sheets: {sheet_names}")
     print()

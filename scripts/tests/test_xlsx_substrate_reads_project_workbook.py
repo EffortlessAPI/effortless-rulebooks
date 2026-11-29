@@ -14,6 +14,7 @@ effortless-xlsx already resolves its workbook from ERB_DOMAIN_DIR; xlsx now does
     python3 scripts/tests/test_xlsx_substrate_reads_project_workbook.py        (or pytest)
 """
 import importlib.util
+import json
 import os
 import shutil
 import tempfile
@@ -48,6 +49,27 @@ class WhichWorkbook(unittest.TestCase):
         (self.project / "xlsx").mkdir()
         (self.project / "xlsx" / "rulebook.xlsx").write_bytes(b"")
         os.environ["ERB_DOMAIN_DIR"] = str(self.project)
+        self.assertEqual(load().workbook_path(), self.project / "xlsx" / "rulebook.xlsx")
+
+    def write_project(self, command_line, name):
+        (self.project / "xlsx").mkdir()
+        (self.project / "effortless-rulebook").mkdir()
+        (self.project / "effortless-rulebook" / "rb.json").write_text(json.dumps({"Name": name}))
+        (self.project / "effortless.json").write_text(json.dumps({"ProjectTranspilers": [
+            {"Name": "rulebooktoxlsx", "RelativePath": "/xlsx", "CommandLine": command_line}]}))
+        os.environ["ERB_DOMAIN_DIR"] = str(self.project)
+
+    def test_the_effortless_tool_names_it_after_the_rulebook(self):
+        # rulebook-to-xlsx (not the oss one) writes <slug of the rulebook's Name>.xlsx unless told -o:
+        # job-search-rag's is job-search-rag.xlsx, and the test looked for rulebook.xlsx and graded nothing.
+        self.write_project("rulebook-to-xlsx -i ../effortless-rulebook/rb.json", "Job Search RAG")
+        (self.project / "xlsx" / "job-search-rag.xlsx").write_bytes(b"")
+        (self.project / "xlsx" / "output.xlsx").write_bytes(b"")
+        self.assertEqual(load().workbook_path(), self.project / "xlsx" / "job-search-rag.xlsx")
+
+    def test_the_effortless_tool_told_where_to_write_it(self):
+        self.write_project("rulebook-to-xlsx -i ../effortless-rulebook/rb.json -o rulebook.xlsx", "CRM")
+        (self.project / "xlsx" / "rulebook.xlsx").write_bytes(b"")
         self.assertEqual(load().workbook_path(), self.project / "xlsx" / "rulebook.xlsx")
 
     def test_a_project_that_never_built_it_fails_loudly(self):

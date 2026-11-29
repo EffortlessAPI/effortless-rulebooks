@@ -5,7 +5,7 @@ This is a **licensed Effortless** substrate. The work of compiling the rulebook 
 ## How it works
 
 1. `inject-substrate.sh` runs `effortless -buildLocal` in `licensed-effortless-tools/xlsx/`. That invokes the `rulebook-to-xlsx` transpiler, which writes an `.xlsx` workbook into that folder. Every calculated field in the rulebook becomes a real Excel formula referencing other cells in the same row.
-2. `take-test.py` opens the workbook with `openpyxl(data_only=True)`. If LibreOffice (`soffice`) is installed, it first opens-and-saves the workbook headlessly to force formula recalc so cached values are present.
+2. `take-test.py` opens the workbook with `openpyxl(data_only=True)`. If a formula has no cached value and LibreOffice (`soffice`) is installed, it reads a copy LibreOffice recalculated (`recalculated_workbook` in `orchestration/shared.py`); the workbook itself is never written.
 3. For each entity in `testing/blank-tests/`, it locates the matching worksheet and writes the rows out to `test-answers/{entity}.json`, ordered to match the blank-test order so the grader can diff cleanly.
 
 ## Why this is expected to always score 100%
