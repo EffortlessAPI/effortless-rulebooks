@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readHub, storedRows, writeHub, layOut } from '../../app/lib/hub.mjs';
+import { readHub, storedRows, writeHub, layOut, layOutInNode } from '../../app/lib/hub.mjs';
 import { committedHub } from '../her-app/lib.mjs';
 
 const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -44,6 +44,15 @@ test('the concept rulebook is written in the same layout', () => {
   assert.ok(inLayout(text));
   assert.deepEqual(JSON.parse(text), doc);
   assert.ok(text.split('\n').length < JSON.stringify(doc, null, 2).split('\n').length / 5, 'rows are not spread over lines');
+});
+
+// A published stage has no python3 and no scripts/ folder; Save there laid out nothing and said
+// "spawnSync python3 ENOENT" (found 2026-11-29, Production). layOutInNode is what it writes now.
+test('the layout written without python3 is the script\'s, byte for byte', () => {
+  for (const file of [CONCEPTS, path.join(PROJECT, 'effortless-rulebook', 'effortless-rulebook.json')]) {
+    const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.equal(layOutInNode(doc), layOut(doc), path.basename(file));
+  }
 });
 
 test('layOut fails loudly on what is not a rulebook', () => {
