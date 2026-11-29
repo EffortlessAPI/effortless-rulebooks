@@ -118,4 +118,91 @@ ALTER TABLE scenario_rule_settings DROP CONSTRAINT IF EXISTS fk_scenario_rule_se
 ALTER TABLE scenario_rule_settings ADD CONSTRAINT fk_scenario_rule_settings_rule
   FOREIGN KEY (rule) REFERENCES rules (rule_id);
 
--- 28 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- ERBTables
+ALTER TABLE erb_tables DROP CONSTRAINT IF EXISTS fk_erb_tables_tenant_parent_table;
+ALTER TABLE erb_tables ADD CONSTRAINT fk_erb_tables_tenant_parent_table
+  FOREIGN KEY (tenant_parent_table) REFERENCES erb_tables (erb_table_id);
+
+-- ERBFields
+ALTER TABLE erb_fields DROP CONSTRAINT IF EXISTS fk_erb_fields_erb_table;
+ALTER TABLE erb_fields ADD CONSTRAINT fk_erb_fields_erb_table
+  FOREIGN KEY (erb_table) REFERENCES erb_tables (erb_table_id);
+
+-- ERBUsers
+ALTER TABLE erb_users DROP CONSTRAINT IF EXISTS fk_erb_users_erb_role;
+ALTER TABLE erb_users ADD CONSTRAINT fk_erb_users_erb_role
+  FOREIGN KEY (erb_role) REFERENCES erb_roles (erb_role_id);
+
+-- ERBRoleTablePermissions
+ALTER TABLE erb_role_table_permissions DROP CONSTRAINT IF EXISTS fk_erb_role_table_permissions_erb_role;
+ALTER TABLE erb_role_table_permissions ADD CONSTRAINT fk_erb_role_table_permissions_erb_role
+  FOREIGN KEY (erb_role) REFERENCES erb_roles (erb_role_id);
+ALTER TABLE erb_role_table_permissions DROP CONSTRAINT IF EXISTS fk_erb_role_table_permissions_erb_table;
+ALTER TABLE erb_role_table_permissions ADD CONSTRAINT fk_erb_role_table_permissions_erb_table
+  FOREIGN KEY (erb_table) REFERENCES erb_tables (erb_table_id);
+
+-- ERBRoleFieldPermissions
+ALTER TABLE erb_role_field_permissions DROP CONSTRAINT IF EXISTS fk_erb_role_field_permissions_erb_role;
+ALTER TABLE erb_role_field_permissions ADD CONSTRAINT fk_erb_role_field_permissions_erb_role
+  FOREIGN KEY (erb_role) REFERENCES erb_roles (erb_role_id);
+ALTER TABLE erb_role_field_permissions DROP CONSTRAINT IF EXISTS fk_erb_role_field_permissions_erb_field;
+ALTER TABLE erb_role_field_permissions ADD CONSTRAINT fk_erb_role_field_permissions_erb_field
+  FOREIGN KEY (erb_field) REFERENCES erb_fields (erb_field_id);
+
+-- ERBPackages
+ALTER TABLE erb_packages DROP CONSTRAINT IF EXISTS fk_erb_packages_primary_phase;
+ALTER TABLE erb_packages ADD CONSTRAINT fk_erb_packages_primary_phase
+  FOREIGN KEY (primary_phase) REFERENCES erb_build_phases (erb_build_phase_id);
+
+-- ERBEpics
+ALTER TABLE erb_epics DROP CONSTRAINT IF EXISTS fk_erb_epics_erb_package;
+ALTER TABLE erb_epics ADD CONSTRAINT fk_erb_epics_erb_package
+  FOREIGN KEY (erb_package) REFERENCES erb_packages (erb_package_id);
+
+-- ERBFeatures
+ALTER TABLE erb_features DROP CONSTRAINT IF EXISTS fk_erb_features_erb_epic;
+ALTER TABLE erb_features ADD CONSTRAINT fk_erb_features_erb_epic
+  FOREIGN KEY (erb_epic) REFERENCES erb_epics (erb_epic_id);
+ALTER TABLE erb_features DROP CONSTRAINT IF EXISTS fk_erb_features_erb_package;
+ALTER TABLE erb_features ADD CONSTRAINT fk_erb_features_erb_package
+  FOREIGN KEY (erb_package) REFERENCES erb_packages (erb_package_id);
+
+-- ERBUserStories
+ALTER TABLE erb_user_stories DROP CONSTRAINT IF EXISTS fk_erb_user_stories_erb_build_phase;
+ALTER TABLE erb_user_stories ADD CONSTRAINT fk_erb_user_stories_erb_build_phase
+  FOREIGN KEY (erb_build_phase) REFERENCES erb_build_phases (erb_build_phase_id);
+ALTER TABLE erb_user_stories DROP CONSTRAINT IF EXISTS fk_erb_user_stories_erb_epic;
+ALTER TABLE erb_user_stories ADD CONSTRAINT fk_erb_user_stories_erb_epic
+  FOREIGN KEY (erb_epic) REFERENCES erb_epics (erb_epic_id);
+ALTER TABLE erb_user_stories DROP CONSTRAINT IF EXISTS fk_erb_user_stories_erb_feature;
+ALTER TABLE erb_user_stories ADD CONSTRAINT fk_erb_user_stories_erb_feature
+  FOREIGN KEY (erb_feature) REFERENCES erb_features (erb_feature_id);
+ALTER TABLE erb_user_stories DROP CONSTRAINT IF EXISTS fk_erb_user_stories_erb_effort_class;
+ALTER TABLE erb_user_stories ADD CONSTRAINT fk_erb_user_stories_erb_effort_class
+  FOREIGN KEY (erb_effort_class) REFERENCES erb_effort_classes (erb_effort_class_id);
+ALTER TABLE erb_user_stories DROP CONSTRAINT IF EXISTS fk_erb_user_stories_depends_on_story;
+ALTER TABLE erb_user_stories ADD CONSTRAINT fk_erb_user_stories_depends_on_story
+  FOREIGN KEY (depends_on_story) REFERENCES erb_user_stories (erb_user_story_id);
+
+-- ERBAcceptanceCriteria
+ALTER TABLE erb_acceptance_criteria DROP CONSTRAINT IF EXISTS fk_erb_acceptance_criteria_erb_user_story;
+ALTER TABLE erb_acceptance_criteria ADD CONSTRAINT fk_erb_acceptance_criteria_erb_user_story
+  FOREIGN KEY (erb_user_story) REFERENCES erb_user_stories (erb_user_story_id);
+ALTER TABLE erb_acceptance_criteria DROP CONSTRAINT IF EXISTS fk_erb_acceptance_criteria_depends_on_criterion;
+ALTER TABLE erb_acceptance_criteria ADD CONSTRAINT fk_erb_acceptance_criteria_depends_on_criterion
+  FOREIGN KEY (depends_on_criterion) REFERENCES erb_acceptance_criteria (erb_acceptance_criterion_id);
+
+-- ERBStatusSnapshots
+ALTER TABLE erb_status_snapshots DROP CONSTRAINT IF EXISTS fk_erb_status_snapshots_erb_build_phase;
+ALTER TABLE erb_status_snapshots ADD CONSTRAINT fk_erb_status_snapshots_erb_build_phase
+  FOREIGN KEY (erb_build_phase) REFERENCES erb_build_phases (erb_build_phase_id);
+
+-- ERBStoryDependencies
+ALTER TABLE erb_story_dependencies DROP CONSTRAINT IF EXISTS fk_erb_story_dependencies_erb_user_story;
+ALTER TABLE erb_story_dependencies ADD CONSTRAINT fk_erb_story_dependencies_erb_user_story
+  FOREIGN KEY (erb_user_story) REFERENCES erb_user_stories (erb_user_story_id);
+ALTER TABLE erb_story_dependencies DROP CONSTRAINT IF EXISTS fk_erb_story_dependencies_depends_on_story;
+ALTER TABLE erb_story_dependencies ADD CONSTRAINT fk_erb_story_dependencies_depends_on_story
+  FOREIGN KEY (depends_on_story) REFERENCES erb_user_stories (erb_user_story_id);
+
+-- 49 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

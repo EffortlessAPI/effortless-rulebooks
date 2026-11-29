@@ -340,6 +340,650 @@ talismans-south-park-ontology-explainer:SouthParkElementary-isParentOf-Kyle-isSp
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isParentOf-Kyle ;
     talismans-south-park-ontology-explainer:second talismans-south-park-ontology-explainer:SouthParkElementary-isSpouseOf-Kyle .
 
+# === Individuals: ERBAcceptanceCriteria ===
+
+talismans-south-park-ontology-explainer:US-001-AC1 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-001-AC1" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-001-AC1" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-001 ;
+    talismans-south-park-ontology-explainer:criterion "Every person and place in the cast appears as a node with a portrait or a label." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-001-AC2 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-001-AC2" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-001-AC2" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-001 ;
+    talismans-south-park-ontology-explainer:criterion "Each stated fact is drawn as a labelled link between its two nodes." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-001-AC3 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-001-AC3" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-001-AC3" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-001 ;
+    talismans-south-park-ontology-explainer:criterion "The graph fits and is readable on a phone screen 360px wide." ;
+    talismans-south-park-ontology-explainer:sortOrder 3 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-002-AC1 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-002-AC1" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-002-AC1" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-002 ;
+    talismans-south-park-ontology-explainer:criterion "A reader can choose a subject, a property and an object and state the fact." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-002-AC2 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-002-AC2" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-002-AC2" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-002 ;
+    talismans-south-park-ontology-explainer:criterion "The new fact appears in the graph without reloading the page." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-002-AC3 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-002-AC3" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-002-AC3" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-002 ;
+    talismans-south-park-ontology-explainer:criterion "Anything newly concluded from it is marked as concluded, not stated." ;
+    talismans-south-park-ontology-explainer:sortOrder 3 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-003-AC1 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-003-AC1" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-003-AC1" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-003 ;
+    talismans-south-park-ontology-explainer:criterion "Each rule has its own switch with its explanation beside it." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-003-AC2 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-003-AC2" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-003-AC2" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-003 ;
+    talismans-south-park-ontology-explainer:criterion "Turning a rule off removes the conclusions that only that rule produced." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-003-AC3 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-003-AC3" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-003-AC3" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-003 ;
+    talismans-south-park-ontology-explainer:criterion "Turning it back on restores the same conclusions." ;
+    talismans-south-park-ontology-explainer:sortOrder 3 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-004-AC1 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-004-AC1" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-004-AC1" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-004 ;
+    talismans-south-park-ontology-explainer:criterion "Every concluded fact shows the rule that worked it out." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-004-AC2 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-004-AC2" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-004-AC2" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-004 ;
+    talismans-south-park-ontology-explainer:criterion "The note names the facts the conclusion started from." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-005-AC1 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-005-AC1" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-005-AC1" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-005 ;
+    talismans-south-park-ontology-explainer:criterion "Recording two people as both parent and spouse shows a contradiction alert naming them." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-005-AC2 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-005-AC2" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-005-AC2" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-005 ;
+    talismans-south-park-ontology-explainer:criterion "The alert disappears when one of the two facts is removed." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-005-AC3 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-005-AC3" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-005-AC3" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-005 ;
+    talismans-south-park-ontology-explainer:criterion "No alert shows while the disjointness rule is switched off." ;
+    talismans-south-park-ontology-explainer:sortOrder 3 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-006-AC1 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-006-AC1" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-006-AC1" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-006 ;
+    talismans-south-park-ontology-explainer:criterion "A button returns the facts and rules to their starting state." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-006-AC2 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-006-AC2" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-006-AC2" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-006 ;
+    talismans-south-park-ontology-explainer:criterion "A button adds the next listed fact and the page updates." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-007-AC1 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-007-AC1" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-007-AC1" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-007 ;
+    talismans-south-park-ontology-explainer:criterion "Hovering a count or conclusion shows its rule in plain words." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-007-AC2 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-007-AC2" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-007-AC2" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-007 ;
+    talismans-south-park-ontology-explainer:criterion "The hover also shows the values it was worked out from." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-008-AC1 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-008-AC1" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-008-AC1" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-008 ;
+    talismans-south-park-ontology-explainer:criterion "Each kind of record has a grid an editor can add a row to and change." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-008-AC2 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-008-AC2" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-008-AC2" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-008 ;
+    talismans-south-park-ontology-explainer:criterion "A change made in a grid shows on the explainer page at once." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-008-AC3 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-008-AC3" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-008-AC3" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-008 ;
+    talismans-south-park-ontology-explainer:criterion "Calculated columns are shown but cannot be typed over." ;
+    talismans-south-park-ontology-explainer:sortOrder 3 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-009-AC1 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-009-AC1" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-009-AC1" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-009 ;
+    talismans-south-park-ontology-explainer:criterion "Save writes the current facts to the rulebook file and reports success." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-009-AC2 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-009-AC2" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-009-AC2" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-009 ;
+    talismans-south-park-ontology-explainer:criterion "Save refuses, and says why, if the file changed on disk since it was loaded." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-010-AC1 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-010-AC1" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-010-AC1" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-010 ;
+    talismans-south-park-ontology-explainer:criterion "Export gives a workbook with every table and every rule as a live formula." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-010-AC2 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-010-AC2" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-010-AC2" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-010 ;
+    talismans-south-park-ontology-explainer:criterion "Changing one cell and importing the workbook changes that value on the page." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-010-AC3 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-010-AC3" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-010-AC3" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-010 ;
+    talismans-south-park-ontology-explainer:criterion "An import with an unknown name is refused with a message, and nothing changes." ;
+    talismans-south-park-ontology-explainer:sortOrder 3 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-011-AC1 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-011-AC1" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-011-AC1" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-011 ;
+    talismans-south-park-ontology-explainer:criterion "An editor can add a person, place, class or relationship from the table-style view." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-011-AC2 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-011-AC2" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-011-AC2" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-011 ;
+    talismans-south-park-ontology-explainer:criterion "The new item appears in the graph and in the list of facts that can be stated." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-011-AC3 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-011-AC3" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-011-AC3" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-011 ;
+    talismans-south-park-ontology-explainer:criterion "Rules apply to the new item as they do to the original cast." ;
+    talismans-south-park-ontology-explainer:sortOrder 3 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-012-AC1 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-012-AC1" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-012-AC1" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-012 ;
+    talismans-south-park-ontology-explainer:criterion "The page can be computed by each of the three engines and shows which is in use." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-012-AC2 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-012-AC2" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-012-AC2" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-012 ;
+    talismans-south-park-ontology-explainer:criterion "A comparison view lists every value where two engines disagree, or says none do." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+talismans-south-park-ontology-explainer:US-012-AC3 a talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    erb:key "US-012-AC3" ;
+    talismans-south-park-ontology-explainer:eRBAcceptanceCriterionId "US-012-AC3" ;
+    talismans-south-park-ontology-explainer:eRBUserStory talismans-south-park-ontology-explainer:US-012 ;
+    talismans-south-park-ontology-explainer:criterion "The time shown beside each engine is the time it took to compute." ;
+    talismans-south-park-ontology-explainer:sortOrder 3 ;
+    talismans-south-park-ontology-explainer:isAccepted false .
+
+# === Individuals: ERBBuildPhases ===
+
+talismans-south-park-ontology-explainer:phase-1 a talismans-south-park-ontology-explainer:ERBBuildPhases ;
+    erb:key "phase-1" ;
+    talismans-south-park-ontology-explainer:eRBBuildPhaseId "phase-1" ;
+    talismans-south-park-ontology-explainer:phaseNumber 1 ;
+    talismans-south-park-ontology-explainer:title "The first release" ;
+    talismans-south-park-ontology-explainer:description "A working explainer for your ontology: readers see the town as a graph, add facts, switch rules on and off and see why each conclusion holds, and your editors keep the facts up to date in grids and Excel. Everything computes from one rulebook, so the answers on the page are always the answers of the rules." ;
+    talismans-south-park-ontology-explainer:phaseKind "fixed-price" ;
+    talismans-south-park-ontology-explainer:isCurrentBid true .
+
+# === Individuals: ERBContextVariables ===
+
+talismans-south-park-ontology-explainer:user_id a talismans-south-park-ontology-explainer:ERBContextVariables ;
+    erb:key "user_id" ;
+    talismans-south-park-ontology-explainer:eRBContextVariableId "user_id" ;
+    talismans-south-park-ontology-explainer:datatype "string" ;
+    talismans-south-park-ontology-explainer:source "jwt-claim" ;
+    talismans-south-park-ontology-explainer:claimPath "sub" ;
+    talismans-south-park-ontology-explainer:description "The identity provider subject of the signed-in user." .
+
+talismans-south-park-ontology-explainer:email a talismans-south-park-ontology-explainer:ERBContextVariables ;
+    erb:key "email" ;
+    talismans-south-park-ontology-explainer:eRBContextVariableId "email" ;
+    talismans-south-park-ontology-explainer:datatype "string" ;
+    talismans-south-park-ontology-explainer:source "jwt-claim" ;
+    talismans-south-park-ontology-explainer:claimPath "email" ;
+    talismans-south-park-ontology-explainer:description "The email address of the signed-in user." .
+
+talismans-south-park-ontology-explainer:role a talismans-south-park-ontology-explainer:ERBContextVariables ;
+    erb:key "role" ;
+    talismans-south-park-ontology-explainer:eRBContextVariableId "role" ;
+    talismans-south-park-ontology-explainer:datatype "string" ;
+    talismans-south-park-ontology-explainer:source "resolver" ;
+    talismans-south-park-ontology-explainer:resolverSql "select erb_role from public.vw_erb_users where lower(email_address) = lower(app.email()) limit 1" ;
+    talismans-south-park-ontology-explainer:description "The role of the signed-in user, looked up in ERBUsers by email." .
+
+# === Individuals: ERBDeliveryDisciplines ===
+
+talismans-south-park-ontology-explainer:build a talismans-south-park-ontology-explainer:ERBDeliveryDisciplines ;
+    erb:key "build" ;
+    talismans-south-park-ontology-explainer:eRBDeliveryDisciplineId "build" ;
+    talismans-south-park-ontology-explainer:title "Build" ;
+    talismans-south-park-ontology-explainer:sharePercent 70 ;
+    talismans-south-park-ontology-explainer:description "Modelling and generation." ;
+    talismans-south-park-ontology-explainer:clientVisible true ;
+    talismans-south-park-ontology-explainer:sortOrder 1 .
+
+talismans-south-park-ontology-explainer:assure a talismans-south-park-ontology-explainer:ERBDeliveryDisciplines ;
+    erb:key "assure" ;
+    talismans-south-park-ontology-explainer:eRBDeliveryDisciplineId "assure" ;
+    talismans-south-park-ontology-explainer:title "Assurance" ;
+    talismans-south-park-ontology-explainer:sharePercent 30 ;
+    talismans-south-park-ontology-explainer:description "Testing and acceptance." ;
+    talismans-south-park-ontology-explainer:clientVisible true ;
+    talismans-south-park-ontology-explainer:sortOrder 2 .
+
+# === Individuals: ERBEffortClasses ===
+
+talismans-south-park-ontology-explainer:G1 a talismans-south-park-ontology-explainer:ERBEffortClasses ;
+    erb:key "G1" ;
+    talismans-south-park-ontology-explainer:eRBEffortClassId "G1" ;
+    talismans-south-park-ontology-explainer:title "Routine" ;
+    talismans-south-park-ontology-explainer:complexityWeight 1 ;
+    talismans-south-park-ontology-explainer:sortOrder 1 .
+
+talismans-south-park-ontology-explainer:G2 a talismans-south-park-ontology-explainer:ERBEffortClasses ;
+    erb:key "G2" ;
+    talismans-south-park-ontology-explainer:eRBEffortClassId "G2" ;
+    talismans-south-park-ontology-explainer:title "Involved" ;
+    talismans-south-park-ontology-explainer:complexityWeight 1.6 ;
+    talismans-south-park-ontology-explainer:sortOrder 2 .
+
+talismans-south-park-ontology-explainer:G3 a talismans-south-park-ontology-explainer:ERBEffortClasses ;
+    erb:key "G3" ;
+    talismans-south-park-ontology-explainer:eRBEffortClassId "G3" ;
+    talismans-south-park-ontology-explainer:title "Demanding" ;
+    talismans-south-park-ontology-explainer:complexityWeight 2.5 ;
+    talismans-south-park-ontology-explainer:sortOrder 3 .
+
+# === Individuals: ERBEpics ===
+
+talismans-south-park-ontology-explainer:getting-started a talismans-south-park-ontology-explainer:ERBEpics ;
+    erb:key "getting-started" ;
+    talismans-south-park-ontology-explainer:eRBEpicId "getting-started" ;
+    talismans-south-park-ontology-explainer:title "The explainer page" ;
+    talismans-south-park-ontology-explainer:description "What a reader can do on day one: see the cast and their links, add a fact, flip a rule and be told why something follows." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 .
+
+talismans-south-park-ontology-explainer:making-it-your-own a talismans-south-park-ontology-explainer:ERBEpics ;
+    erb:key "making-it-your-own" ;
+    talismans-south-park-ontology-explainer:eRBEpicId "making-it-your-own" ;
+    talismans-south-park-ontology-explainer:title "Making it your own" ;
+    talismans-south-park-ontology-explainer:description "How an editor changes the people, places, facts and rules, keeps the changes and checks the answers agree." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 .
+
+# === Individuals: ERBProposalSections ===
+
+talismans-south-park-ontology-explainer:masthead a talismans-south-park-ontology-explainer:ERBProposalSections ;
+    erb:key "masthead" ;
+    talismans-south-park-ontology-explainer:eRBProposalSectionId "masthead" ;
+    talismans-south-park-ontology-explainer:sectionKey "masthead" ;
+    talismans-south-park-ontology-explainer:title "The South Park Ontology Explainer" ;
+    talismans-south-park-ontology-explainer:sortOrder 1 ;
+    talismans-south-park-ontology-explainer:clientVisible true .
+
+talismans-south-park-ontology-explainer:thesis a talismans-south-park-ontology-explainer:ERBProposalSections ;
+    erb:key "thesis" ;
+    talismans-south-park-ontology-explainer:eRBProposalSectionId "thesis" ;
+    talismans-south-park-ontology-explainer:sectionKey "thesis" ;
+    talismans-south-park-ontology-explainer:title "An ontology people can poke, and be told why" ;
+    talismans-south-park-ontology-explainer:body "A page where readers add a fact, flip a rule and see exactly what follows and why, backed by editing tools for the people who keep it current. You pick from {{stories}} stories; your pick comes to {{total}}." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:clientVisible true .
+
+# === Individuals: ERBRoles ===
+
+talismans-south-park-ontology-explainer:ERBRoles-admin a talismans-south-park-ontology-explainer:ERBRoles ;
+    erb:key "admin" ;
+    talismans-south-park-ontology-explainer:eRBRoleId "admin" ;
+    talismans-south-park-ontology-explainer:title "Administrator" ;
+    talismans-south-park-ontology-explainer:description "Sees and changes everything. The project owner holds it." ;
+    talismans-south-park-ontology-explainer:defaultCRUD "CRUD" ;
+    talismans-south-park-ontology-explainer:isAdminEquivalent true ;
+    talismans-south-park-ontology-explainer:isTenantExempt true ;
+    talismans-south-park-ontology-explainer:sortOrder 1 .
+
+talismans-south-park-ontology-explainer:customer a talismans-south-park-ontology-explainer:ERBRoles ;
+    erb:key "customer" ;
+    talismans-south-park-ontology-explainer:eRBRoleId "customer" ;
+    talismans-south-park-ontology-explainer:title "Reader" ;
+    talismans-south-park-ontology-explainer:description "A visitor who explores the ontology, adds facts and switches rules to see what follows." ;
+    talismans-south-park-ontology-explainer:defaultCRUD "CRUD" ;
+    talismans-south-park-ontology-explainer:isAdminEquivalent false ;
+    talismans-south-park-ontology-explainer:isTenantExempt false ;
+    talismans-south-park-ontology-explainer:sortOrder 2 .
+
+talismans-south-park-ontology-explainer:ontology-editor a talismans-south-park-ontology-explainer:ERBRoles ;
+    erb:key "ontology-editor" ;
+    talismans-south-park-ontology-explainer:eRBRoleId "ontology-editor" ;
+    talismans-south-park-ontology-explainer:title "Ontology editor" ;
+    talismans-south-park-ontology-explainer:description "The person who keeps the cast, facts and rules up to date." ;
+    talismans-south-park-ontology-explainer:defaultCRUD "CRUD" ;
+    talismans-south-park-ontology-explainer:isAdminEquivalent false ;
+    talismans-south-park-ontology-explainer:isTenantExempt false ;
+    talismans-south-park-ontology-explainer:sortOrder 3 .
+
+# === Individuals: ERBUserStories ===
+
+talismans-south-park-ontology-explainer:US-001 a talismans-south-park-ontology-explainer:ERBUserStories ;
+    erb:key "US-001" ;
+    talismans-south-park-ontology-explainer:eRBUserStoryId "US-001" ;
+    talismans-south-park-ontology-explainer:reqId "US-001" ;
+    talismans-south-park-ontology-explainer:storyText "As a Reader, I can see the people, places and classes as a graph with their links, so that I understand who is related to whom." ;
+    talismans-south-park-ontology-explainer:shortTitle "See the town as a graph" ;
+    talismans-south-park-ontology-explainer:description "The first thing a reader sees: every person and place with a portrait, and the stated facts drawn as links between them." ;
+    talismans-south-park-ontology-explainer:eRBBuildPhase talismans-south-park-ontology-explainer:phase-1 ;
+    talismans-south-park-ontology-explainer:eRBEpic talismans-south-park-ontology-explainer:getting-started ;
+    talismans-south-park-ontology-explainer:eRBEffortClass talismans-south-park-ontology-explainer:G2 ;
+    talismans-south-park-ontology-explainer:isInScope false ;
+    talismans-south-park-ontology-explainer:eRBRole_ERBUserStories "customer" ;
+    talismans-south-park-ontology-explainer:price 200 ;
+    talismans-south-park-ontology-explainer:priority 1 ;
+    talismans-south-park-ontology-explainer:isOffered true ;
+    talismans-south-park-ontology-explainer:isIncludedByDefault true ;
+    talismans-south-park-ontology-explainer:isRequired true .
+
+talismans-south-park-ontology-explainer:US-002 a talismans-south-park-ontology-explainer:ERBUserStories ;
+    erb:key "US-002" ;
+    talismans-south-park-ontology-explainer:eRBUserStoryId "US-002" ;
+    talismans-south-park-ontology-explainer:reqId "US-002" ;
+    talismans-south-park-ontology-explainer:storyText "As a Reader, I can state a new fact, so that I see what follows from it." ;
+    talismans-south-park-ontology-explainer:shortTitle "Add a fact and watch it ripple" ;
+    talismans-south-park-ontology-explainer:description "A small form to say something new about the cast; the graph updates and anything newly concluded is marked as concluded." ;
+    talismans-south-park-ontology-explainer:eRBBuildPhase talismans-south-park-ontology-explainer:phase-1 ;
+    talismans-south-park-ontology-explainer:eRBEpic talismans-south-park-ontology-explainer:getting-started ;
+    talismans-south-park-ontology-explainer:eRBEffortClass talismans-south-park-ontology-explainer:G2 ;
+    talismans-south-park-ontology-explainer:dependsOnStory talismans-south-park-ontology-explainer:US-001 ;
+    talismans-south-park-ontology-explainer:isInScope false ;
+    talismans-south-park-ontology-explainer:eRBRole_ERBUserStories "customer" ;
+    talismans-south-park-ontology-explainer:price 200 ;
+    talismans-south-park-ontology-explainer:priority 2 ;
+    talismans-south-park-ontology-explainer:isOffered true ;
+    talismans-south-park-ontology-explainer:isIncludedByDefault true ;
+    talismans-south-park-ontology-explainer:isRequired false .
+
+talismans-south-park-ontology-explainer:US-003 a talismans-south-park-ontology-explainer:ERBUserStories ;
+    erb:key "US-003" ;
+    talismans-south-park-ontology-explainer:eRBUserStoryId "US-003" ;
+    talismans-south-park-ontology-explainer:reqId "US-003" ;
+    talismans-south-park-ontology-explainer:storyText "As a Reader, I can switch each rule on or off, so that I see what each rule contributes." ;
+    talismans-south-park-ontology-explainer:shortTitle "Switch the rules on and off" ;
+    talismans-south-park-ontology-explainer:description "One switch per rule. Turning one off removes what only it concluded; turning it on brings it back." ;
+    talismans-south-park-ontology-explainer:eRBBuildPhase talismans-south-park-ontology-explainer:phase-1 ;
+    talismans-south-park-ontology-explainer:eRBEpic talismans-south-park-ontology-explainer:getting-started ;
+    talismans-south-park-ontology-explainer:eRBEffortClass talismans-south-park-ontology-explainer:G2 ;
+    talismans-south-park-ontology-explainer:dependsOnStory talismans-south-park-ontology-explainer:US-001 ;
+    talismans-south-park-ontology-explainer:isInScope false ;
+    talismans-south-park-ontology-explainer:eRBRole_ERBUserStories "customer" ;
+    talismans-south-park-ontology-explainer:price 200 ;
+    talismans-south-park-ontology-explainer:priority 3 ;
+    talismans-south-park-ontology-explainer:isOffered true ;
+    talismans-south-park-ontology-explainer:isIncludedByDefault true ;
+    talismans-south-park-ontology-explainer:isRequired true .
+
+talismans-south-park-ontology-explainer:US-004 a talismans-south-park-ontology-explainer:ERBUserStories ;
+    erb:key "US-004" ;
+    talismans-south-park-ontology-explainer:eRBUserStoryId "US-004" ;
+    talismans-south-park-ontology-explainer:reqId "US-004" ;
+    talismans-south-park-ontology-explainer:storyText "As a Reader, I can open a conclusion and read which rule and which facts produced it, so that I trust it." ;
+    talismans-south-park-ontology-explainer:shortTitle "See why a conclusion holds" ;
+    talismans-south-park-ontology-explainer:description "Each concluded fact carries a short note: the rule that worked it out and the facts it started from." ;
+    talismans-south-park-ontology-explainer:eRBBuildPhase talismans-south-park-ontology-explainer:phase-1 ;
+    talismans-south-park-ontology-explainer:eRBEpic talismans-south-park-ontology-explainer:getting-started ;
+    talismans-south-park-ontology-explainer:eRBEffortClass talismans-south-park-ontology-explainer:G1 ;
+    talismans-south-park-ontology-explainer:dependsOnStory talismans-south-park-ontology-explainer:US-003 ;
+    talismans-south-park-ontology-explainer:isInScope false ;
+    talismans-south-park-ontology-explainer:eRBRole_ERBUserStories "customer" ;
+    talismans-south-park-ontology-explainer:price 100 ;
+    talismans-south-park-ontology-explainer:priority 4 ;
+    talismans-south-park-ontology-explainer:isOffered true ;
+    talismans-south-park-ontology-explainer:isIncludedByDefault true ;
+    talismans-south-park-ontology-explainer:isRequired false .
+
+talismans-south-park-ontology-explainer:US-005 a talismans-south-park-ontology-explainer:ERBUserStories ;
+    erb:key "US-005" ;
+    talismans-south-park-ontology-explainer:eRBUserStoryId "US-005" ;
+    talismans-south-park-ontology-explainer:reqId "US-005" ;
+    talismans-south-park-ontology-explainer:storyText "As a Reader, I can be warned when two facts cannot both be true, so that I notice mistakes in the facts." ;
+    talismans-south-park-ontology-explainer:shortTitle "Contradiction alert" ;
+    talismans-south-park-ontology-explainer:description "If the same two people are recorded as both parent and spouse, the page says so and names them." ;
+    talismans-south-park-ontology-explainer:eRBBuildPhase talismans-south-park-ontology-explainer:phase-1 ;
+    talismans-south-park-ontology-explainer:eRBEpic talismans-south-park-ontology-explainer:getting-started ;
+    talismans-south-park-ontology-explainer:eRBEffortClass talismans-south-park-ontology-explainer:G2 ;
+    talismans-south-park-ontology-explainer:dependsOnStory talismans-south-park-ontology-explainer:US-003 ;
+    talismans-south-park-ontology-explainer:isInScope false ;
+    talismans-south-park-ontology-explainer:eRBRole_ERBUserStories "customer" ;
+    talismans-south-park-ontology-explainer:price 200 ;
+    talismans-south-park-ontology-explainer:priority 5 ;
+    talismans-south-park-ontology-explainer:isOffered true ;
+    talismans-south-park-ontology-explainer:isIncludedByDefault true ;
+    talismans-south-park-ontology-explainer:isRequired false .
+
+talismans-south-park-ontology-explainer:US-006 a talismans-south-park-ontology-explainer:ERBUserStories ;
+    erb:key "US-006" ;
+    talismans-south-park-ontology-explainer:eRBUserStoryId "US-006" ;
+    talismans-south-park-ontology-explainer:reqId "US-006" ;
+    talismans-south-park-ontology-explainer:storyText "As a Reader, I can press a button that sets up a ready-made situation, so that I can see a case without building it by hand." ;
+    talismans-south-park-ontology-explainer:shortTitle "One-click scenarios" ;
+    talismans-south-park-ontology-explainer:description "Buttons that reset the facts, add the next fact on the list, or set the rules to a known case." ;
+    talismans-south-park-ontology-explainer:eRBBuildPhase talismans-south-park-ontology-explainer:phase-1 ;
+    talismans-south-park-ontology-explainer:eRBEpic talismans-south-park-ontology-explainer:getting-started ;
+    talismans-south-park-ontology-explainer:eRBEffortClass talismans-south-park-ontology-explainer:G1 ;
+    talismans-south-park-ontology-explainer:dependsOnStory talismans-south-park-ontology-explainer:US-002 ;
+    talismans-south-park-ontology-explainer:isInScope false ;
+    talismans-south-park-ontology-explainer:eRBRole_ERBUserStories "customer" ;
+    talismans-south-park-ontology-explainer:price 100 ;
+    talismans-south-park-ontology-explainer:priority 6 ;
+    talismans-south-park-ontology-explainer:isOffered true ;
+    talismans-south-park-ontology-explainer:isIncludedByDefault false ;
+    talismans-south-park-ontology-explainer:isRequired false .
+
+talismans-south-park-ontology-explainer:US-007 a talismans-south-park-ontology-explainer:ERBUserStories ;
+    erb:key "US-007" ;
+    talismans-south-park-ontology-explainer:eRBUserStoryId "US-007" ;
+    talismans-south-park-ontology-explainer:reqId "US-007" ;
+    talismans-south-park-ontology-explainer:storyText "As a Reader, I can hover a number or label to see the rule behind it, so that I see where every value comes from." ;
+    talismans-south-park-ontology-explainer:shortTitle "Hover for the rule behind a value" ;
+    talismans-south-park-ontology-explainer:description "Counts and conclusions can be hovered to show their rule in plain words and the values it was worked out from." ;
+    talismans-south-park-ontology-explainer:eRBBuildPhase talismans-south-park-ontology-explainer:phase-1 ;
+    talismans-south-park-ontology-explainer:eRBEpic talismans-south-park-ontology-explainer:getting-started ;
+    talismans-south-park-ontology-explainer:eRBEffortClass talismans-south-park-ontology-explainer:G1 ;
+    talismans-south-park-ontology-explainer:dependsOnStory talismans-south-park-ontology-explainer:US-001 ;
+    talismans-south-park-ontology-explainer:isInScope false ;
+    talismans-south-park-ontology-explainer:eRBRole_ERBUserStories "customer" ;
+    talismans-south-park-ontology-explainer:price 100 ;
+    talismans-south-park-ontology-explainer:priority 7 ;
+    talismans-south-park-ontology-explainer:isOffered true ;
+    talismans-south-park-ontology-explainer:isIncludedByDefault false ;
+    talismans-south-park-ontology-explainer:isRequired false .
+
+talismans-south-park-ontology-explainer:US-008 a talismans-south-park-ontology-explainer:ERBUserStories ;
+    erb:key "US-008" ;
+    talismans-south-park-ontology-explainer:eRBUserStoryId "US-008" ;
+    talismans-south-park-ontology-explainer:reqId "US-008" ;
+    talismans-south-park-ontology-explainer:storyText "As an Ontology editor, I can change the cast, properties, facts and wording in editable grids, so that I keep the town up to date." ;
+    talismans-south-park-ontology-explainer:shortTitle "Edit the facts in a grid" ;
+    talismans-south-park-ontology-explainer:description "Every kind of record has its own grid you can add to and edit; the page shows a change at once." ;
+    talismans-south-park-ontology-explainer:eRBBuildPhase talismans-south-park-ontology-explainer:phase-1 ;
+    talismans-south-park-ontology-explainer:eRBEpic talismans-south-park-ontology-explainer:making-it-your-own ;
+    talismans-south-park-ontology-explainer:eRBEffortClass talismans-south-park-ontology-explainer:G1 ;
+    talismans-south-park-ontology-explainer:dependsOnStory talismans-south-park-ontology-explainer:US-001 ;
+    talismans-south-park-ontology-explainer:isInScope false ;
+    talismans-south-park-ontology-explainer:eRBRole_ERBUserStories "ontology-editor" ;
+    talismans-south-park-ontology-explainer:price 100 ;
+    talismans-south-park-ontology-explainer:priority 1 ;
+    talismans-south-park-ontology-explainer:isOffered true ;
+    talismans-south-park-ontology-explainer:isIncludedByDefault true ;
+    talismans-south-park-ontology-explainer:isRequired false .
+
+talismans-south-park-ontology-explainer:US-009 a talismans-south-park-ontology-explainer:ERBUserStories ;
+    erb:key "US-009" ;
+    talismans-south-park-ontology-explainer:eRBUserStoryId "US-009" ;
+    talismans-south-park-ontology-explainer:reqId "US-009" ;
+    talismans-south-park-ontology-explainer:storyText "As an Ontology editor, I can save my edits, so that they are still there next time." ;
+    talismans-south-park-ontology-explainer:shortTitle "Save my changes" ;
+    talismans-south-park-ontology-explainer:description "One Save button writes the facts back to the rulebook file; nothing is overwritten if the file changed meanwhile." ;
+    talismans-south-park-ontology-explainer:eRBBuildPhase talismans-south-park-ontology-explainer:phase-1 ;
+    talismans-south-park-ontology-explainer:eRBEpic talismans-south-park-ontology-explainer:making-it-your-own ;
+    talismans-south-park-ontology-explainer:eRBEffortClass talismans-south-park-ontology-explainer:G1 ;
+    talismans-south-park-ontology-explainer:dependsOnStory talismans-south-park-ontology-explainer:US-008 ;
+    talismans-south-park-ontology-explainer:isInScope false ;
+    talismans-south-park-ontology-explainer:eRBRole_ERBUserStories "ontology-editor" ;
+    talismans-south-park-ontology-explainer:price 100 ;
+    talismans-south-park-ontology-explainer:priority 2 ;
+    talismans-south-park-ontology-explainer:isOffered true ;
+    talismans-south-park-ontology-explainer:isIncludedByDefault true ;
+    talismans-south-park-ontology-explainer:isRequired false .
+
+talismans-south-park-ontology-explainer:US-010 a talismans-south-park-ontology-explainer:ERBUserStories ;
+    erb:key "US-010" ;
+    talismans-south-park-ontology-explainer:eRBUserStoryId "US-010" ;
+    talismans-south-park-ontology-explainer:reqId "US-010" ;
+    talismans-south-park-ontology-explainer:storyText "As an Ontology editor, I can export everything to Excel and import it back, so that I can work in a spreadsheet." ;
+    talismans-south-park-ontology-explainer:shortTitle "Excel in and out" ;
+    talismans-south-park-ontology-explainer:description "A workbook with every rule as a live formula; edit a cell, import it, and the page reflects it." ;
+    talismans-south-park-ontology-explainer:eRBBuildPhase talismans-south-park-ontology-explainer:phase-1 ;
+    talismans-south-park-ontology-explainer:eRBEpic talismans-south-park-ontology-explainer:making-it-your-own ;
+    talismans-south-park-ontology-explainer:eRBEffortClass talismans-south-park-ontology-explainer:G2 ;
+    talismans-south-park-ontology-explainer:dependsOnStory talismans-south-park-ontology-explainer:US-008 ;
+    talismans-south-park-ontology-explainer:isInScope false ;
+    talismans-south-park-ontology-explainer:eRBRole_ERBUserStories "ontology-editor" ;
+    talismans-south-park-ontology-explainer:price 200 ;
+    talismans-south-park-ontology-explainer:priority 3 ;
+    talismans-south-park-ontology-explainer:isOffered true ;
+    talismans-south-park-ontology-explainer:isIncludedByDefault false ;
+    talismans-south-park-ontology-explainer:isRequired false .
+
+talismans-south-park-ontology-explainer:US-011 a talismans-south-park-ontology-explainer:ERBUserStories ;
+    erb:key "US-011" ;
+    talismans-south-park-ontology-explainer:eRBUserStoryId "US-011" ;
+    talismans-south-park-ontology-explainer:reqId "US-011" ;
+    talismans-south-park-ontology-explainer:storyText "As an Ontology editor, I can add a new person, place, class or relationship, so that the town can grow." ;
+    talismans-south-park-ontology-explainer:shortTitle "Add a new person, place or class" ;
+    talismans-south-park-ontology-explainer:description "Add to the cast in a table-style view; the graph, rules and candidate facts are made for it." ;
+    talismans-south-park-ontology-explainer:eRBBuildPhase talismans-south-park-ontology-explainer:phase-1 ;
+    talismans-south-park-ontology-explainer:eRBEpic talismans-south-park-ontology-explainer:making-it-your-own ;
+    talismans-south-park-ontology-explainer:eRBEffortClass talismans-south-park-ontology-explainer:G2 ;
+    talismans-south-park-ontology-explainer:dependsOnStory talismans-south-park-ontology-explainer:US-008 ;
+    talismans-south-park-ontology-explainer:isInScope false ;
+    talismans-south-park-ontology-explainer:eRBRole_ERBUserStories "ontology-editor" ;
+    talismans-south-park-ontology-explainer:price 200 ;
+    talismans-south-park-ontology-explainer:priority 4 ;
+    talismans-south-park-ontology-explainer:isOffered true ;
+    talismans-south-park-ontology-explainer:isIncludedByDefault false ;
+    talismans-south-park-ontology-explainer:isRequired false .
+
+talismans-south-park-ontology-explainer:US-012 a talismans-south-park-ontology-explainer:ERBUserStories ;
+    erb:key "US-012" ;
+    talismans-south-park-ontology-explainer:eRBUserStoryId "US-012" ;
+    talismans-south-park-ontology-explainer:reqId "US-012" ;
+    talismans-south-park-ontology-explainer:storyText "As an Ontology editor, I can compute the page with three different engines and compare them, so that I know the rules mean the same everywhere." ;
+    talismans-south-park-ontology-explainer:shortTitle "Same answers on three engines" ;
+    talismans-south-park-ontology-explainer:description "Switch between database views, generated code and generated OWL rules, and see every answer compared value by value." ;
+    talismans-south-park-ontology-explainer:eRBBuildPhase talismans-south-park-ontology-explainer:phase-1 ;
+    talismans-south-park-ontology-explainer:eRBEpic talismans-south-park-ontology-explainer:making-it-your-own ;
+    talismans-south-park-ontology-explainer:eRBEffortClass talismans-south-park-ontology-explainer:G3 ;
+    talismans-south-park-ontology-explainer:dependsOnStory talismans-south-park-ontology-explainer:US-003 ;
+    talismans-south-park-ontology-explainer:isInScope false ;
+    talismans-south-park-ontology-explainer:eRBRole_ERBUserStories "ontology-editor" ;
+    talismans-south-park-ontology-explainer:price 400 ;
+    talismans-south-park-ontology-explainer:priority 5 ;
+    talismans-south-park-ontology-explainer:isOffered true ;
+    talismans-south-park-ontology-explainer:isIncludedByDefault false ;
+    talismans-south-park-ontology-explainer:isRequired false .
+
+# === Individuals: ERBUsers ===
+
+talismans-south-park-ontology-explainer:ej-effortlessapi.com a talismans-south-park-ontology-explainer:ERBUsers ;
+    erb:key "ej@effortlessapi.com" ;
+    talismans-south-park-ontology-explainer:eRBUserId "ej@effortlessapi.com" ;
+    talismans-south-park-ontology-explainer:emailAddress "ej@effortlessapi.com" ;
+    talismans-south-park-ontology-explainer:displayName "Ej effortless" ;
+    talismans-south-park-ontology-explainer:eRBRole talismans-south-park-ontology-explainer:ERBRoles-admin ;
+    talismans-south-park-ontology-explainer:isActive true .
+
 # === Individuals: Engines ===
 
 talismans-south-park-ontology-explainer:postgres a talismans-south-park-ontology-explainer:Engines ;
@@ -347,7 +991,7 @@ talismans-south-park-ontology-explainer:postgres a talismans-south-park-ontology
     talismans-south-park-ontology-explainer:engineId "postgres" ;
     talismans-south-park-ontology-explainer:label "Postgres views" ;
     talismans-south-park-ontology-explainer:substrate "effortless-postgres" ;
-    talismans-south-park-ontology-explainer:isDefault true ;
+    talismans-south-park-ontology-explainer:isDefault false ;
     talismans-south-park-ontology-explainer:description "Every value is a column of a generated view; the database computes it when the page reads it." ;
     talismans-south-park-ontology-explainer:sortOrder 1 .
 
@@ -356,7 +1000,7 @@ talismans-south-park-ontology-explainer:typescript a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:engineId "typescript" ;
     talismans-south-park-ontology-explainer:label "TypeScript" ;
     talismans-south-park-ontology-explainer:substrate "effortless-typescript" ;
-    talismans-south-park-ontology-explainer:isDefault false ;
+    talismans-south-park-ontology-explainer:isDefault true ;
     talismans-south-park-ontology-explainer:description "The generated TypeScript computes every field from the same rows, with no database." ;
     talismans-south-park-ontology-explainer:sortOrder 2 .
 
@@ -4940,7 +5584,7 @@ talismans-south-park-ontology-explainer:unsaved-none a talismans-south-park-onto
 talismans-south-park-ontology-explainer:admin-hub-changed a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "admin-hub-changed" ;
     talismans-south-park-ontology-explainer:pageTextId "admin-hub-changed" ;
-    talismans-south-park-ontology-explainer:text "The rulebook file changed on disk since this app loaded it (saved from the rulebook editor, or edited by hand). Discard changes reloads it." .
+    talismans-south-park-ontology-explainer:text "The rulebook file changed on disk since this app loaded it (saved from the rulebook editor, or edited by hand), and there are unsaved changes here. Choose which version to keep." .
 
 talismans-south-park-ontology-explainer:admin-import-schema a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "admin-import-schema" ;
@@ -5675,7 +6319,7 @@ talismans-south-park-ontology-explainer:file-waiting-unsaved a talismans-south-p
 talismans-south-park-ontology-explainer:files-both-changed a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "files-both-changed" ;
     talismans-south-park-ontology-explainer:pageTextId "files-both-changed" ;
-    talismans-south-park-ontology-explainer:text "Both rulebook files changed on disk, and there is no telling which is the newer. Discard changes reloads the rulebook file; the concept form loads or overwrites the concept rulebook file." .
+    talismans-south-park-ontology-explainer:text "Both rulebook files changed on disk, and there is no telling which is the newer. Choose which version of the rulebook file to keep; the concept form loads or overwrites the concept rulebook file." .
 
 talismans-south-park-ontology-explainer:jsonfile-heading-ontology a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "jsonfile-heading-ontology" ;
@@ -5726,6 +6370,226 @@ talismans-south-park-ontology-explainer:jsonfile-size a talismans-south-park-ont
     erb:key "jsonfile-size" ;
     talismans-south-park-ontology-explainer:pageTextId "jsonfile-size" ;
     talismans-south-park-ontology-explainer:text "{file}: {lines} lines, {kb} KB" .
+
+talismans-south-park-ontology-explainer:step-label a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-label" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-label" ;
+    talismans-south-park-ontology-explainer:text "Three views of one town:" .
+
+talismans-south-park-ontology-explainer:step-1 a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-1" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-1" ;
+    talismans-south-park-ontology-explainer:text "1 · Talisman's explainer" .
+
+talismans-south-park-ontology-explainer:step-1-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-1-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-1-hint" ;
+    talismans-south-park-ontology-explainer:text "Jessica Talisman's page, as she built it." .
+
+talismans-south-park-ontology-explainer:step-2 a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-2" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-2" ;
+    talismans-south-park-ontology-explainer:text "2 · The ontology underneath" .
+
+talismans-south-park-ontology-explainer:step-2-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-2-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-2-hint" ;
+    talismans-south-park-ontology-explainer:text "The same page with its rulebook showing: three engines, its tables, an editor and the documentation." .
+
+talismans-south-park-ontology-explainer:step-3 a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-3" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-3" ;
+    talismans-south-park-ontology-explainer:text "3 · The town as a model" .
+
+talismans-south-park-ontology-explainer:step-3-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-3-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-3-hint" ;
+    talismans-south-park-ontology-explainer:text "The same facts as people, families and schools, with everything that follows about each." .
+
+talismans-south-park-ontology-explainer:step-next a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-next" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-next" ;
+    talismans-south-park-ontology-explainer:text "Next: {step}" .
+
+talismans-south-park-ontology-explainer:step-back a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-back" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-back" ;
+    talismans-south-park-ontology-explainer:text "Back: {step}" .
+
+talismans-south-park-ontology-explainer:editor-heading-sdlaf a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "editor-heading-sdlaf" ;
+    talismans-south-park-ontology-explainer:pageTextId "editor-heading-sdlaf" ;
+    talismans-south-park-ontology-explainer:text "The rulebook editor, on the model's rulebook" .
+
+talismans-south-park-ontology-explainer:form-switch-sdlaf a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "form-switch-sdlaf" ;
+    talismans-south-park-ontology-explainer:pageTextId "form-switch-sdlaf" ;
+    talismans-south-park-ontology-explainer:text "The town as a model" .
+
+talismans-south-park-ontology-explainer:step-versions a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-versions" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-versions" ;
+    talismans-south-park-ontology-explainer:text "Versions" .
+
+talismans-south-park-ontology-explainer:versions-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-title" ;
+    talismans-south-park-ontology-explainer:text "Versions of the rulebook" .
+
+talismans-south-park-ontology-explainer:versions-intro a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-intro" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-intro" ;
+    talismans-south-park-ontology-explainer:text "Every Save is a version, kept on this machine and named by a hash of what it says: two versions that say the same have the same hash. Version 1 is the rulebook as the repo has it. Switch to any version and every view of the town shows it." .
+
+talismans-south-park-ontology-explainer:versions-current a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-current" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-current" ;
+    talismans-south-park-ontology-explainer:text "The rulebook is on version {number} ({hash})." .
+
+talismans-south-park-ontology-explainer:versions-unsaved a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-unsaved" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-unsaved" ;
+    talismans-south-park-ontology-explainer:text "{count} changes are not saved yet: save them as a new version, or discard them, before switching." .
+
+talismans-south-park-ontology-explainer:versions-name-label a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-name-label" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-name-label" ;
+    talismans-south-park-ontology-explainer:text "Name for the new version (optional):" .
+
+talismans-south-park-ontology-explainer:versions-save a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-save" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-save" ;
+    talismans-south-park-ontology-explainer:text "Save as a new version" .
+
+talismans-south-park-ontology-explainer:versions-discard a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-discard" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-discard" ;
+    talismans-south-park-ontology-explainer:text "Discard the changes" .
+
+talismans-south-park-ontology-explainer:versions-saved a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-saved" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-saved" ;
+    talismans-south-park-ontology-explainer:text "Saved as version {number} ({hash})." .
+
+talismans-south-park-ontology-explainer:versions-col-number a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-col-number" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-col-number" ;
+    talismans-south-park-ontology-explainer:text "Version" .
+
+talismans-south-park-ontology-explainer:versions-col-name a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-col-name" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-col-name" ;
+    talismans-south-park-ontology-explainer:text "Name" .
+
+talismans-south-park-ontology-explainer:versions-col-hash a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-col-hash" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-col-hash" ;
+    talismans-south-park-ontology-explainer:text "Hash" .
+
+talismans-south-park-ontology-explainer:versions-col-saved a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-col-saved" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-col-saved" ;
+    talismans-south-park-ontology-explainer:text "Saved" .
+
+talismans-south-park-ontology-explainer:versions-original a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-original" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-original" ;
+    talismans-south-park-ontology-explainer:text "the original, as the repo has it" .
+
+talismans-south-park-ontology-explainer:versions-same-as a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-same-as" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-same-as" ;
+    talismans-south-park-ontology-explainer:text "says the same as v{number}" .
+
+talismans-south-park-ontology-explainer:versions-here a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-here" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-here" ;
+    talismans-south-park-ontology-explainer:text "current" .
+
+talismans-south-park-ontology-explainer:versions-switch a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-switch" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-switch" ;
+    talismans-south-park-ontology-explainer:text "Switch to it" .
+
+talismans-south-park-ontology-explainer:versions-switched a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-switched" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-switched" ;
+    talismans-south-park-ontology-explainer:text "Switched to version {number}. Every view of the town shows it now." .
+
+talismans-south-park-ontology-explainer:versions-reset a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-reset" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-reset" ;
+    talismans-south-park-ontology-explainer:text "Reset to version 1" .
+
+talismans-south-park-ontology-explainer:versions-reset-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-reset-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-reset-hint" ;
+    talismans-south-park-ontology-explainer:text "Goes back to version 1 and deletes every later version kept on this machine. Unsaved changes go too." .
+
+talismans-south-park-ontology-explainer:versions-reset-confirm a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-reset-confirm" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-reset-confirm" ;
+    talismans-south-park-ontology-explainer:text "Go back to version 1 and delete every later version on this machine? Unsaved changes are lost too." .
+
+talismans-south-park-ontology-explainer:versions-reset-done a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-reset-done" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-reset-done" ;
+    talismans-south-park-ontology-explainer:text "Back to version 1: the town as the repo has it. Every later version on this machine is deleted." .
+
+talismans-south-park-ontology-explainer:conflict-unsaved a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "conflict-unsaved" ;
+    talismans-south-park-ontology-explainer:pageTextId "conflict-unsaved" ;
+    talismans-south-park-ontology-explainer:text "{file} changed on disk since this app loaded it (saved from its rulebook editor, or by hand), and this app has {count} unsaved changes. Which version do you want to keep?" .
+
+talismans-south-park-ontology-explainer:conflict-saved a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "conflict-saved" ;
+    talismans-south-park-ontology-explainer:pageTextId "conflict-saved" ;
+    talismans-south-park-ontology-explainer:text "{file} changed on disk and this app did not load it by itself. Which version do you want to keep?" .
+
+talismans-south-park-ontology-explainer:conflict-keep-mine a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "conflict-keep-mine" ;
+    talismans-south-park-ontology-explainer:pageTextId "conflict-keep-mine" ;
+    talismans-south-park-ontology-explainer:text "Keep this app's version: save it over the file" .
+
+talismans-south-park-ontology-explainer:conflict-keep-file-drop a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "conflict-keep-file-drop" ;
+    talismans-south-park-ontology-explainer:pageTextId "conflict-keep-file-drop" ;
+    talismans-south-park-ontology-explainer:text "Keep the file's version: load it and drop the changes made here" .
+
+talismans-south-park-ontology-explainer:conflict-keep-file a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "conflict-keep-file" ;
+    talismans-south-park-ontology-explainer:pageTextId "conflict-keep-file" ;
+    talismans-south-park-ontology-explainer:text "Keep the file's version: load it" .
+
+talismans-south-park-ontology-explainer:conflict-none a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "conflict-none" ;
+    talismans-south-park-ontology-explainer:pageTextId "conflict-none" ;
+    talismans-south-park-ontology-explainer:text "{file} is as this app loaded it: there is no conflict to choose in." .
+
+talismans-south-park-ontology-explainer:conflict-kept-mine a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "conflict-kept-mine" ;
+    talismans-south-park-ontology-explainer:pageTextId "conflict-kept-mine" ;
+    talismans-south-park-ontology-explainer:text "Rulebook v{number}: this app's version was saved over {file}." .
+
+talismans-south-park-ontology-explainer:conflict-file-kept a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "conflict-file-kept" ;
+    talismans-south-park-ontology-explainer:pageTextId "conflict-file-kept" ;
+    talismans-south-park-ontology-explainer:text "What the file said is kept as v{number} on the Versions page." .
+
+talismans-south-park-ontology-explainer:conflict-file-not-kept a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "conflict-file-not-kept" ;
+    talismans-south-park-ontology-explainer:pageTextId "conflict-file-not-kept" ;
+    talismans-south-park-ontology-explainer:text "What the file said is not a rulebook, so it could not be kept as a version: {reason}" .
+
+talismans-south-park-ontology-explainer:conflict-kept-file a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "conflict-kept-file" ;
+    talismans-south-park-ontology-explainer:pageTextId "conflict-kept-file" ;
+    talismans-south-park-ontology-explainer:text "Kept the file's version; any changes made here were dropped." .
+
+talismans-south-park-ontology-explainer:conflict-file-same a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "conflict-file-same" ;
+    talismans-south-park-ontology-explainer:pageTextId "conflict-file-same" ;
+    talismans-south-park-ontology-explainer:text "{file} says what the rulebook already said." .
 
 # === Individuals: PortraitAliases ===
 
@@ -6232,7 +7096,7 @@ talismans-south-park-ontology-explainer:docs a talismans-south-park-ontology-exp
     talismans-south-park-ontology-explainer:sortOrder 4 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
-talismans-south-park-ontology-explainer:admin a talismans-south-park-ontology-explainer:RulebookTools ;
+talismans-south-park-ontology-explainer:RulebookTools-admin a talismans-south-park-ontology-explainer:RulebookTools ;
     erb:key "admin" ;
     talismans-south-park-ontology-explainer:rulebookToolId "admin" ;
     talismans-south-park-ontology-explainer:label "The ontology form" ;

@@ -256,6 +256,7 @@ _ƒ تدل على عمود محسوب._
 | Source | يتحدد وفق الأولوية: حقل «built in source text» إذا تحقق أنّ علامة «built in» مفعّلة؛ وفي سائر الحالات حقل «user source text». | _Order 2. Where a listed fact came from._ |
 | Subject Property Key | يُحسب على النحو الآتي: حقل «subject»، ثم «|»، ثم حقل «property». | _Order 1. Groups the values one subject has for one property._ |
 | Latest Sibling Activation Seq | أكبر قيم حقل «activation seq» عبر سجلات «statements» المرتبطة بسجل «statement». | _Order 2. The most recent activation among this subject's values for this property._ |
+| Is Made Last | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «activation seq» أكبر من 0 وحقل «activation seq» يساوي حقل «latest sibling activation seq». | _Order 3. Switched on at some time, and the most recently switched on of this subject's values for this property. Switching it on again needs no new activation number, so a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
 | Is in Effect | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «property has one current value» غير مفعّلة أو حقل «activation seq» يساوي حقل «latest sibling activation seq». | _Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
 | Listed Unit | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «listed» مفعّلة؛ وفي سائر الحالات 0. | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «in effect» مفعّلة؛ وفي سائر الحالات 0. | _Order 4. 1 when the fact is in effect._ |
@@ -291,11 +292,11 @@ _ƒ تدل على عمود محسوب._
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Inverse Firings ƒ | Count of Symmetric Firings ƒ | Holds Before Chain ƒ | Count of Chain Firings ƒ | Holds Before Typing ƒ | Count of Type Firings ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Pre Chain Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | 1 | 1 | 0 | false | 0 | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 1 | 0 | 0 | — | 1.0 | — | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is Made Last ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Inverse Firings ƒ | Count of Symmetric Firings ƒ | Holds Before Chain ƒ | Count of Chain Firings ƒ | Holds Before Typing ƒ | Count of Type Firings ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Pre Chain Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 1 | 0 | 0 | — | 1.0 | — | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false |
 
 _ƒ تدل على عمود محسوب._
 
@@ -532,7 +533,7 @@ _ƒ تدل على عمود محسوب._
 | **Engine** | The execution engines the page can be computed by. Each is a build output of this rulebook. | — |
 | Label | سمة معرّفة. | _The engine's name in the switcher._ |
 | Substrate | سمة معرّفة. | _The conformance harness's name for this substrate._ |
-| Is Default | صحيح إذا تحقق أنّ نص فارغ. | _The engine a new visitor starts on._ |
+| Is Default | صحيح إذا تحقق أنّ نص فارغ. | _The engine Talisman's explainer (the first view) is computed by, as her page runs in TypeScript in the browser; also the one a new visitor starts on in the tools._ |
 | Description | سمة معرّفة. | _What computes the page on this engine._ |
 | Sort Order | سمة معرّفة. | _Position in the switcher._ |
 | Name | يطابق حقل «label» في السجل نفسه. | _Order 1. The engine's name._ |
@@ -542,8 +543,8 @@ _ƒ تدل على عمود محسوب._
 
 | Label | Substrate | Is Default | Description | Sort Order | Name ƒ |
 |---|---|---|---|---|---|
-| Postgres views | effortless-postgres | true | Every value is a column of a generated view; the database computes it when the page reads it. | 1 | Postgres views |
-| TypeScript | effortless-typescript | false | The generated TypeScript computes every field from the same rows, with no database. | 2 | TypeScript |
+| Postgres views | effortless-postgres | false | Every value is a column of a generated view; the database computes it when the page reads it. | 1 | Postgres views |
+| TypeScript | effortless-typescript | true | The generated TypeScript computes every field from the same rows, with no database. | 2 | TypeScript |
 | OWL and SHACL rules | effortless-owl | false | The generated ontology and SHACL rules, run over the same rows by a SPARQL engine. | 3 | OWL and SHACL rules |
 
 _ƒ تدل على عمود محسوب._
@@ -574,6 +575,324 @@ _ƒ تدل على عمود محسوب._
 
 </details>
 
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
+| Table Name | سمة معرّفة. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
+| Description | سمة معرّفة. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
+| Is Meta Table | صحيح إذا تحقق أنّ نص فارغ. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
+| Is Tenant Scoped | صحيح إذا تحقق أنّ نص فارغ. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
+| Tenant Parent Table | سمة معرّفة. | _For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through._ |
+| Tenant Parent Field | سمة معرّفة. | _The field on this table that points at TenantParentTable, when tenancy is inherited from a parent._ |
+| Sort Order | سمة معرّفة. | _Display order in lists and reports._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Field** | One row per field of every table in this rulebook, mirrored by the Sync step. Field-level permissions point at these rows. | — |
+| ERB Table | سمة معرّفة. | _The table this field belongs to._ |
+| Field Name | سمة معرّفة. | _The field name as it appears in the rulebook schema._ |
+| Field Type | سمة معرّفة. | _How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table._ |
+| Datatype | سمة معرّفة. | _The rulebook datatype: string, integer, number, boolean, datetime._ |
+| Is Primary Key | صحيح إذا تحقق أنّ نص فارغ. | _True for the field that identifies a row of its table._ |
+| Description | سمة معرّفة. | _What this field means. Copied from the rulebook on first sync and never overwritten afterwards._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Role** | A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views. | — |
+| Title | سمة معرّفة. | _Human-readable name shown in the editor._ |
+| Description | سمة معرّفة. | _What this role is for and who typically holds it._ |
+| Default CRUD | سمة معرّفة. | _Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override._ |
+| Default Row Filter | سمة معرّفة. | _Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter._ |
+| Is Admin Equivalent | صحيح إذا تحقق أنّ نص فارغ. | _True for a role that bypasses every restriction and sees every table and row._ |
+| Is Tenant Exempt | صحيح إذا تحقق أنّ نص فارغ. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
+| Sort Order | سمة معرّفة. | _Display order._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Title | Description | Default CRUD | Default Row Filter | Is Admin Equivalent | Is Tenant Exempt | Sort Order |
+|---|---|---|---|---|---|---|
+| Administrator | Sees and changes everything. The project owner holds it. | CRUD | — | true | true | 1 |
+| Reader | A visitor who explores the ontology, adds facts and switches rules to see what follows. | CRUD | — | false | false | 2 |
+| Ontology editor | The person who keeps the cast, facts and rules up to date. | CRUD | — | false | false | 3 |
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB User** | The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id. | — |
+| Email Address | سمة معرّفة. | _The email address the user signs in with. Unique._ |
+| Display Name | سمة معرّفة. | _Name shown in the application._ |
+| ERB Role | سمة معرّفة. | _The role this user holds._ |
+| External User ID | سمة معرّفة. | _The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email._ |
+| Is Active | صحيح إذا تحقق أنّ نص فارغ. | _False disables the account without deleting its history._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Email Address | Display Name | External User ID | Is Active |
+|---|---|---|---|
+| ej@effortlessapi.com | Ej effortless | — | true |
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Role Table Permission** | A per-table override of one role default CRUD and row filter. A table with no row here inherits the role defaults. | — |
+| ERB Role | سمة معرّفة. | _The role this override belongs to._ |
+| ERB Table | سمة معرّفة. | _The table being overridden._ |
+| CRUD | سمة معرّفة. | _Permissions for this table as a subset of C, R, U and D. Empty means no access._ |
+| Row Filter | سمة معرّفة. | _Row restriction for this table as a predicate; may use {{variable}} placeholders. Empty falls back to the role default filter._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Role Field Permission** | A per-field override for one role, used to hide or protect individual columns such as cost, margin or personal data that the table-level grant would otherwise expose. | — |
+| ERB Role | سمة معرّفة. | _The role this override belongs to._ |
+| ERB Field | سمة معرّفة. | _The field being overridden._ |
+| CRUD | سمة معرّفة. | _Permissions for this field as a subset of C, R, U and D. Omitting R removes the column from the role view; omitting U removes it from the role update grant._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Context Variable** | The identity facts a row filter may refer to as {{name}}. Each becomes a generated helper function app.name() that reads the current transaction token or resolves from other helpers. Seeded with user_id, email and role. | — |
+| Datatype | سمة معرّفة. | _The value type: string, integer, number or boolean. Drives the cast applied in generated SQL._ |
+| Source | سمة معرّفة. | _jwt-claim to read a claim from the transaction token, or resolver to compute the value with ResolverSql._ |
+| Claim Path | سمة معرّفة. | _For jwt-claim: the claim to read, for example email or app_metadata.tenant._ |
+| Resolver SQL | سمة معرّفة. | _For resolver: a SQL expression returning one value; may call other helpers such as app.email()._ |
+| Description | سمة معرّفة. | _What this variable represents and where its value ultimately comes from._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Datatype | Source | Claim Path | Resolver SQL | Description |
+|---|---|---|---|---|
+| string | jwt-claim | sub | — | The identity provider subject of the signed-in user. |
+| string | jwt-claim | email | — | The email address of the signed-in user. |
+| string | resolver | — | select erb_role from public.vw_erb_users where lower(email_address) = lower(app.email()) limit 1 | The role of the signed-in user, looked up in ERBUsers by email. |
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Package** | The commercial packages work is sold in. Every epic and feature routes to one package. | — |
+| Title | سمة معرّفة. | _Package name shown in the report._ |
+| Description | سمة معرّفة. | _One or two sentences on what the package gives, shown under its title on the proposal._ |
+| Primary Phase | سمة معرّفة. | _The build phase this package is mainly delivered in._ |
+| Sort Order | سمة معرّفة. | _Display order._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Epic** | The large themes user stories are grouped under. Each epic belongs to one package. | — |
+| Title | سمة معرّفة. | _Epic name shown in the report._ |
+| Description | سمة معرّفة. | _One line on what the epic covers, shown under its title on the proposal._ |
+| Price Adjustment | سمة معرّفة. | _The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none._ |
+| Single Package | صحيح إذا تحقق أنّ نص فارغ. | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
+| Image URL | سمة معرّفة. | _A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| ERB Package | سمة معرّفة. | _The package this epic is sold as part of._ |
+| Sort Order | سمة معرّفة. | _Display order within the package._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Title | Description | Price Adjustment | Single Package | Image URL | Sort Order |
+|---|---|---|---|---|---|
+| The explainer page | What a reader can do on day one: see the cast and their links, add a fact, flip a rule and be told why something follows. | — | — | — | 1 |
+| Making it your own | How an editor changes the people, places, facts and rules, keeps the changes and checks the answers agree. | — | — | — | 2 |
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Feature** | A concrete capability within an epic. Stories point at a feature, and the feature routes them to a package. | — |
+| Title | سمة معرّفة. | _Feature name._ |
+| ERB Epic | سمة معرّفة. | _The epic this feature belongs to._ |
+| ERB Package | سمة معرّفة. | _The package this feature is delivered in; blank inherits the epic package._ |
+| Sort Order | سمة معرّفة. | _Display order within the epic._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Effort Class** | Complexity bands a story is placed in. The weight multiplies acceptance criteria into units of work, so it moves the price. The most demanding band must be named G3. | — |
+| Title | سمة معرّفة. | _Band name such as Routine or Demanding._ |
+| Complexity Weight | سمة معرّفة. | _Multiplier applied per acceptance criterion. Must be non-zero for any band a story uses._ |
+| Sort Order | سمة معرّفة. | _Display order from easiest to hardest._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Title | Complexity Weight | Sort Order |
+|---|---|---|
+| Routine | 1 | 1 |
+| Involved | 1.6 | 2 |
+| Demanding | 2.5 | 3 |
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Delivery Discipline** | How every quoted price divides across kinds of work. The client-visible shares must sum to 100. | — |
+| Title | سمة معرّفة. | _Discipline name._ |
+| Share Percent | سمة معرّفة. | _Percentage of every price attributed to this discipline._ |
+| Description | سمة معرّفة. | _What this discipline covers._ |
+| Client Visible | صحيح إذا تحقق أنّ نص فارغ. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
+| Sort Order | سمة معرّفة. | _Display order._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Title | Share Percent | Description | Client Visible | Sort Order |
+|---|---|---|---|---|
+| Build | 70 | Modelling and generation. | true | 1 |
+| Assurance | 30 | Testing and acceptance. | true | 2 |
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Build Phase** | The phases work is scheduled and priced in. Exactly one phase is the current bid. | — |
+| Phase Number | سمة معرّفة. | _Ordinal of this phase in the plan._ |
+| Title | سمة معرّفة. | _Phase name shown in the report._ |
+| Description | سمة معرّفة. | _One or two sentences on what the phase delivers, shown under its title on the proposal._ |
+| Price Adjustment | سمة معرّفة. | _The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices._ |
+| Single Package | صحيح إذا تحقق أنّ نص فارغ. | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
+| Image URL | سمة معرّفة. | _A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| Quoted Price | سمة معرّفة. | _The price quoted for this phase, in the currency of the proposal._ |
+| Duration Months | سمة معرّفة. | _Planned duration in months._ |
+| Phase Kind | سمة معرّفة. | _fixed-price, time-and-materials or priced-option. Drives the commercial grouping._ |
+| Is Current Bid | صحيح إذا تحقق أنّ نص فارغ. | _True for the single phase this document is asking for._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Phase Number | Title | Description | Price Adjustment | Single Package | Image URL | Quoted Price | Duration Months | Phase Kind | Is Current Bid |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | The first release | A working explainer for your ontology: readers see the town as a graph, add facts, switch rules on and off and see why each conclusion holds, and your editors keep the facts up to date in grids and Excel. Everything computes from one rulebook, so the answers on the page are always the answers of the rules. | — | — | — | — | — | fixed-price | true |
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB User Story** | The atom of scope: one selectable piece of work, placed in a phase, an epic, a feature and an effort class. | — |
+| Req ID | سمة معرّفة. | _The requirement identifier shown to the client, for example ACC-01._ |
+| Story Text | سمة معرّفة. | _The story in the form: as a role I can do something so that outcome._ |
+| Short Title | سمة معرّفة. | _What the person gets, in a few words, the line the proposal leads with (for example "My wallet"). Blank shows the story text._ |
+| Description | سمة معرّفة. | _What the story gives, as the proposal tells it: a sentence or a short paragraph in plain words (Markdown). The story text stays the formal statement._ |
+| Image URL | سمة معرّفة. | _A picture shown with the story on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| ERB Build Phase | سمة معرّفة. | _The phase this story is delivered in._ |
+| ERB Epic | سمة معرّفة. | _The epic this story sits under. Read directly, not inferred through the feature._ |
+| ERB Feature | سمة معرّفة. | _The feature this story implements._ |
+| ERB Effort Class | سمة معرّفة. | _The complexity band, chosen by what the work is._ |
+| Depends on Story | سمة معرّفة. | _A story that must exist before this one. Drives the scope cascade; must be acyclic._ |
+| Needs New Rulebook Modelling | صحيح إذا تحقق أنّ نص فارغ. | _True when delivering this story requires new core modelling in the rulebook._ |
+| Spike Coverage Percent | سمة معرّفة. | _How much of this story was prototyped before the bid, as a percentage._ |
+| Rulebook Gap Note | سمة معرّفة. | _The note shown when the story needs new modelling._ |
+| Roadblock | سمة معرّفة. | _When set, the story is waiting on someone outside the build._ |
+| Is in Scope | صحيح إذا تحقق أنّ نص فارغ. | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
+| ERB Role | سمة معرّفة. | _The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off._ |
+| Price | سمة معرّفة. | _The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price._ |
+| Priority | سمة معرّفة. | _Order of importance, 1 first. The proposal menu lists stories in this order within an epic._ |
+| Is Offered | صحيح إذا تحقق أنّ نص فارغ. | _False keeps the story off the proposal menu. Blank counts as offered._ |
+| Is Included by Default | صحيح إذا تحقق أنّ نص فارغ. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
+| Is Required | صحيح إذا تحقق أنّ نص فارغ. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Req ID | Story Text | Short Title | Description | Image URL | Needs New Rulebook Modelling | Spike Coverage Percent | Rulebook Gap Note | Roadblock | Is in Scope | ERB Role | Price | Priority | Is Offered | Is Included by Default | Is Required |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| US-001 | As a Reader, I can see the people, places and classes as a graph with their links, so that I understand who is related to whom. | See the town as a graph | The first thing a reader sees: every person and place with a portrait, and the stated facts drawn as links between them. | — | — | — | — | — | false | customer | 200 | 1 | true | true | true |
+| US-002 | As a Reader, I can state a new fact, so that I see what follows from it. | Add a fact and watch it ripple | A small form to say something new about the cast; the graph updates and anything newly concluded is marked as concluded. | — | — | — | — | — | false | customer | 200 | 2 | true | true | false |
+| US-003 | As a Reader, I can switch each rule on or off, so that I see what each rule contributes. | Switch the rules on and off | One switch per rule. Turning one off removes what only it concluded; turning it on brings it back. | — | — | — | — | — | false | customer | 200 | 3 | true | true | true |
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Acceptance Criterion** | What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger. | — |
+| ERB User Story | سمة معرّفة. | _The story this criterion belongs to._ |
+| Criterion | سمة معرّفة. | _The testable statement._ |
+| Sort Order | سمة معرّفة. | _The order criteria are read in._ |
+| Depends on Criterion | سمة معرّفة. | _A criterion that must pass before this one is meaningful._ |
+| Is Accepted | صحيح إذا تحقق أنّ نص فارغ. | _True once the client has accepted this criterion as met._ |
+| Accepted At | سمة معرّفة. | _When IsAccepted was last set true. Cleared when the acceptance is withdrawn._ |
+| Accepted by | سمة معرّفة. | _Who accepted it: an email address or a name. Blank when the editor does not know._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Criterion | Sort Order | Is Accepted | Accepted At | Accepted by |
+|---|---|---|---|---|
+| Every person and place in the cast appears as a node with a portrait or a label. | 1 | false | — | — |
+| Each stated fact is drawn as a labelled link between its two nodes. | 2 | false | — | — |
+| The graph fits and is readable on a phone screen 360px wide. | 3 | false | — | — |
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Proposal Section** | Your own prose for the proposal, keyed by section. A meta table that drives the document only. | — |
+| Section Key | سمة معرّفة. | _Which section this targets, for example what-this-is or cost-curve._ |
+| Title | سمة معرّفة. | _Heading override; blank keeps the shipped heading._ |
+| Body | سمة معرّفة. | _The prose. Supports **bold**, *italic* and {placeholder} facts._ |
+| Mode | سمة معرّفة. | _replace, append or prepend; default append._ |
+| Sort Order | سمة معرّفة. | _Order within a section key._ |
+| Client Visible | صحيح إذا تحقق أنّ نص فارغ. | _False hides this row from the client-facing document._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Section Key | Title | Body | Mode | Sort Order | Client Visible |
+|---|---|---|---|---|---|
+| masthead | The South Park Ontology Explainer | — | — | 1 | true |
+| thesis | An ontology people can poke, and be told why | A page where readers add a fact, flip a rule and see exactly what follows and why, backed by editing tools for the people who keep it current. You pick from {{stories}} stories; your pick comes to {{total}}. | — | 2 | true |
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Status Snapshot** | The delivery status at one moment, appended whenever acceptance or scope changes, so progress over time is a list of rows (a burn-up), not git archaeology. Counts cover the in-scope stories only. | — |
+| Taken At | سمة معرّفة. | _When this status was recorded._ |
+| ERB Build Phase | سمة معرّفة. | _The phase that was the current bid when the snapshot was taken._ |
+| Stories in Scope | سمة معرّفة. | _How many stories were in scope._ |
+| Criteria Total | سمة معرّفة. | _Acceptance criteria across the in-scope stories._ |
+| Criteria Accepted | سمة معرّفة. | _Of those, how many were accepted._ |
+| Units Total | سمة معرّفة. | _Units of work in scope: criteria times their story effort weight._ |
+| Units Accepted | سمة معرّفة. | _Units of work accepted._ |
+| Accepted Percent | سمة معرّفة. | _UnitsAccepted as a percentage of UnitsTotal, 0 to 100._ |
+| Note | سمة معرّفة. | _What changed, for example criterion acc-01-a accepted._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Story Dependency** | One row per prerequisite: the story cannot be delivered without the one it depends on. A story may need several. Together with ERBUserStories.DependsOnStory these edges must stay acyclic; picking a story brings every prerequisite, dropping one takes every dependent. | — |
+| ERB User Story | سمة معرّفة. | _The story that has the prerequisite._ |
+| Depends on Story | سمة معرّفة. | _The story it needs first._ |
+| Note | سمة معرّفة. | _Why the dependency exists, when it is not obvious._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Proposal Line** | Proposal lines beyond the stories: a deliverable we build, a service, a licence, maintenance, or a third party cost passed through at cost. Every amount is a stored number. The build total of a pick is its stories plus its one-time build lines; a percent line is a percent of that build total, worked out at pick time. | — |
+| Title | سمة معرّفة. | _The line as the customer reads it._ |
+| Description | سمة معرّفة. | _What it covers._ |
+| Kind | سمة معرّفة. | _build (a deliverable we build: counts toward the build total), service (time-based work such as lab or field-trial support), license, maintenance, pass-through (a third party cost charged at cost: never discounted, shown apart from our price) or other._ |
+| Basis | سمة معرّفة. | _fixed (Amount), percent (Percent of the picked build total: stories plus one-time build lines) or hourly (Hours times HourlyRate)._ |
+| Amount | سمة معرّفة. | _The amount of a fixed line._ |
+| Percent | سمة معرّفة. | _The percent of a percent line, 0 to 100._ |
+| Hours | سمة معرّفة. | _The hours of an hourly line._ |
+| Hourly Rate | سمة معرّفة. | _The rate of an hourly line._ |
+| Recurrence | سمة معرّفة. | _one-time, monthly or yearly._ |
+| Yearly Amount | سمة معرّفة. | _For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only._ |
+| Is Optional | صحيح إذا تحقق أنّ نص فارغ. | _True lets the customer leave the line out._ |
+| Is Included by Default | صحيح إذا تحقق أنّ نص فارغ. | _For an optional line: true ticks it when the proposal first opens._ |
+| Is Estimate | صحيح إذا تحقق أنّ نص فارغ. | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
+| Line Group | سمة معرّفة. | _The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind._ |
+| Sort Order | سمة معرّفة. | _Display order._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Discount Tier** | Volume discount tiers. When the discountable total of a pick (every one-time line and story that is not pass-through) reaches MinimumAmount, Percent comes off it; the highest tier reached applies. Recurring and pass-through amounts are never discounted. | — |
+| Title | سمة معرّفة. | _The tier as the customer reads it._ |
+| Minimum Amount | سمة معرّفة. | _The discountable total at which the tier starts._ |
+| Percent | سمة معرّفة. | _The discount, 0 to 100._ |
+| Sort Order | سمة معرّفة. | _Display order._ |
+
 ## 2 أنواع الحقائق
 
 - كل سجل «**firing kind**» يشير إلى سجل «**rule**» واحد فقط
@@ -597,6 +916,26 @@ _ƒ تدل على عمود محسوب._
 - كل سجل «**scenario fact change**» يشير إلى سجل «**property**» واحد فقط
 - كل سجل «**scenario rule setting**» يشير إلى سجل «**scenario**» واحد فقط
 - كل سجل «**scenario rule setting**» يشير إلى سجل «**rule**» واحد فقط
+- كل سجل «**ERB table**» يجوز أن يشير إلى سجل «**ERB table**» واحد
+- كل سجل «**ERB field**» يجوز أن يشير إلى سجل «**ERB table**» واحد
+- كل سجل «**ERB user**» يجوز أن يشير إلى سجل «**ERB role**» واحد
+- كل سجل «**ERB role table permission**» يجوز أن يشير إلى سجل «**ERB role**» واحد
+- كل سجل «**ERB role table permission**» يجوز أن يشير إلى سجل «**ERB table**» واحد
+- كل سجل «**ERB role field permission**» يجوز أن يشير إلى سجل «**ERB role**» واحد
+- كل سجل «**ERB role field permission**» يجوز أن يشير إلى سجل «**ERB field**» واحد
+- كل سجل «**ERB package**» يجوز أن يشير إلى سجل «**ERB build phase**» واحد
+- كل سجل «**ERB epic**» يجوز أن يشير إلى سجل «**ERB package**» واحد
+- كل سجل «**ERB feature**» يجوز أن يشير إلى سجل «**ERB epic**» واحد
+- كل سجل «**ERB feature**» يجوز أن يشير إلى سجل «**ERB package**» واحد
+- كل سجل «**ERB user story**» يجوز أن يشير إلى سجل «**ERB build phase**» واحد
+- كل سجل «**ERB user story**» يجوز أن يشير إلى سجل «**ERB epic**» واحد
+- كل سجل «**ERB user story**» يجوز أن يشير إلى سجل «**ERB feature**» واحد
+- كل سجل «**ERB user story**» يجوز أن يشير إلى سجل «**ERB effort class**» واحد
+- كل سجل «**ERB user story**» يجوز أن يشير إلى سجل «**ERB user story**» واحد
+- كل سجل «**ERB acceptance criterion**» يجوز أن يشير إلى سجل «**ERB user story**» واحد
+- كل سجل «**ERB acceptance criterion**» يجوز أن يشير إلى سجل «**ERB acceptance criterion**» واحد
+- كل سجل «**ERB status snapshot**» يجوز أن يشير إلى سجل «**ERB build phase**» واحد
+- كل سجل «**ERB story dependency**» يجوز أن يشير إلى سجل «**ERB user story**» واحد
 
 ## 3 القواعد التشغيلية
 
@@ -711,92 +1050,93 @@ _جميع العبارات تعبّر عن حقيقة في مجال العمل؛
 | **DR-55 Source** | حقل «source» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «built in source text»، إذا تحقق أنّ علامة «built in» مفعّلة؛<br>2. حقل «user source text»، في سائر الحالات. |
 | **DR-56 Subject Property Key** | حقل «subject property key» في سجل «statement» يُحسب على النحو الآتي: حقل «subject»، ثم «|»، ثم حقل «property». |
 | **DR-57 Latest Sibling Activation Seq** | حقل «latest sibling activation seq» في سجل «statement» هو أكبر قيم حقل «activation seq» عبر سجلات «statements» المرتبطة بسجل «statement». |
-| **DR-58 Is in Effect** | يُصنّف سجل «statement» على أنه «in effect» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «property has one current value» غير مفعّلة أو حقل «activation seq» يساوي حقل «latest sibling activation seq». |
-| **DR-59 Listed Unit** | حقل «listed unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «listed» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-60 In Effect Unit** | حقل «in effect unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «in effect» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-61 Listed Off Unit** | حقل «listed off unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «listed» مفعّلة وعلامة «in effect» غير مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-62 Is Next to Add** | يُصنّف سجل «statement» على أنه «next to add» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «listed off unit» يساوي 1 وحقل «sort order» يساوي حقل «next fact sort order». |
-| **DR-63 Count of Inverse Firings** | حقل «count of inverse firings» في سجل «statement» هو مجموع قيم حقل «inverse fired unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
-| **DR-64 Count of Symmetric Firings** | حقل «count of symmetric firings» في سجل «statement» هو مجموع قيم حقل «symmetric fired unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
-| **DR-65 Holds Before Chain** | يُعدّ سجل «statement» محققًا لشرط «holds before chain» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect»، وحقل «count of inverse firings» أكبر من 0، وحقل «count of symmetric firings» أكبر من 0؛ وصحيح. |
-| **DR-66 Count of Chain Firings** | حقل «count of chain firings» في سجل «statement» هو مجموع قيم حقل «chain fired unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
-| **DR-67 Holds Before Typing** | يُعدّ سجل «statement» محققًا لشرط «holds before typing» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «holds before chain» وحقل «count of chain firings» أكبر من 0 وصحيح. |
-| **DR-68 Count of Type Firings** | حقل «count of type firings» في سجل «statement» هو مجموع قيم حقل «type fired unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
-| **DR-69 Holds** | يُعدّ سجل «statement» محققًا لشرط «holds» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «holds before typing» وحقل «count of type firings» أكبر من 0 وصحيح. |
-| **DR-70 Is Conclusion** | يُصنّف سجل «statement» على أنه «conclusion» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «AND» مطبّقةً على حقل «holds» وعلامة «in effect» غير مفعّلة وصحيح. |
-| **DR-71 Holds Unit** | حقل «holds unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «holds» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-72 Conclusion Unit** | حقل «conclusion unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «conclusion» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-73 Parent Unit** | حقل «parent unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «isParentOf»؛<br>2. 0، في سائر الحالات. |
-| **DR-74 Grandparent Unit** | حقل «grandparent unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «isGrandparentOf»؛<br>2. 0، في سائر الحالات. |
-| **DR-75 Place Unit** | حقل «place unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «attends»؛<br>2. 0، في سائر الحالات. |
-| **DR-76 First Pre Chain Order Key** | حقل «first pre chain order key» في سجل «statement» هو أصغر قيم حقل «pre chain order key» عبر سجلات «firings» المرتبطة بسجل «statement» التي تحمل علامة «pre chain fired unit». |
-| **DR-77 Snap Position** | حقل «snap position» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «sort order»، إذا تحقق أنّ علامة «in effect» مفعّلة؛<br>2. 100000 زائد حقل «first pre chain order key»، إذا تحقق أنّ علامة «holds before chain» مفعّلة؛<br>3. 0، في سائر الحالات. |
-| **DR-78 First Fired Order Key** | حقل «first fired order key» في سجل «statement» هو أصغر قيم حقل «order key» عبر سجلات «firings» المرتبطة بسجل «statement» التي تحمل علامة «fired unit». |
-| **DR-79 Count of Chosen Firings** | حقل «count of chosen firings» في سجل «statement» هو مجموع قيم حقل «chosen unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
-| **DR-80 Subject Node Key** | حقل «subject node key» في سجل «statement» يطابق حقل «subject» في السجل نفسه. |
-| **DR-81 Object Node Key** | حقل «object node key» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «literal|»، ثم حقل «object value»، ثم «|»، ثم حقل «property datatype»، إذا تحقق أنّ حقل «object thing» فارغ؛<br>2. حقل «object thing»، في سائر الحالات. |
-| **DR-82 Subject Node Kind** | حقل «subject node kind» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «subject». |
-| **DR-83 Object Thing Node Kind** | حقل «object thing node kind» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «object thing». |
-| **DR-84 Object Node Kind** | حقل «object node kind» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «value»، إذا تحقق أنّ حقل «object thing» فارغ؛<br>2. حقل «object thing node kind»، في سائر الحالات. |
-| **DR-85 Object Value Node Label** | حقل «object value node label» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «property». |
-| **DR-86 Count of Violations As First** | حقل «count of violations as first» في سجل «statement» هو مجموع قيم حقل «violation unit» عبر سجلات «disjoint checks» المرتبطة بسجل «statement». |
-| **DR-87 Count of Violations As Second** | حقل «count of violations as second» في سجل «statement» هو مجموع قيم حقل «violation unit» عبر سجلات «disjoint checks» المرتبطة بسجل «statement». |
-| **DR-88 Is in Contradiction** | يُصنّف سجل «statement» على أنه «in contradiction» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «count of violations as first» أكبر من 0 أو حقل «count of violations as second» أكبر من 0. |
-| **DR-89 Rule Enabled** | حقل «rule enabled» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «rule» مصنّفًا على أنه «enabled». |
-| **DR-90 Kind Wording** | حقل «kind wording» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «kind». |
-| **DR-91 Kind Sort Order** | حقل «kind sort order» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «kind». |
-| **DR-92 Target Name** | حقل «target name» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-93 Target Subject Label** | حقل «target subject label» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-94 Target Property Label** | حقل «target property label» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-95 Target Object Text** | حقل «target object text» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-96 Target is Conclusion** | حقل «target is conclusion» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «target» مصنّفًا على أنه «conclusion». |
-| **DR-97 Target Subject Node Key** | حقل «target subject node key» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-98 Target Object Node Key** | حقل «target object node key» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-99 Target First Fired Order Key** | حقل «target first fired order key» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
-| **DR-100 First Words** | حقل «first words» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-101 Second Words** | حقل «second words» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «second». |
-| **DR-102 First is in Effect** | حقل «first is in effect» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» مصنّفًا على أنه «in effect». |
-| **DR-103 First Holds Before Chain** | حقل «first holds before chain» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds before chain». |
-| **DR-104 Second Holds Before Chain** | حقل «second holds before chain» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» موسومًا بعلامة «holds before chain». |
-| **DR-105 First Holds Before Typing** | حقل «first holds before typing» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds before typing». |
-| **DR-106 First Property** | حقل «first property» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-107 First Property Domain Class** | حقل «first property domain class» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-108 First Property Range Class** | حقل «first property range class» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-109 First Sort Order** | حقل «first sort order» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-110 Second is in Effect** | حقل «second is in effect» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» مصنّفًا على أنه «in effect». |
-| **DR-111 First Snap Position** | حقل «first snap position» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-112 Second Snap Position** | حقل «second snap position» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «second». |
-| **DR-113 Inverse Fired Unit** | حقل «inverse fired unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة، وحقل «kind» يساوي «inverse»، وعلامة «first is in effect» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-114 Symmetric Fired Unit** | حقل «symmetric fired unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة، وحقل «kind» يساوي «symmetric»، وعلامة «first is in effect» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-115 Chain Fired Unit** | حقل «chain fired unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة، وحقل «kind» يساوي «chain»، وعلامة «first holds before chain» مفعّلة، وعلامة «second holds before chain» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-116 Type Fired Unit** | حقل «type fired unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «kind» يساوي «domain» أو حقل «kind» يساوي «range»؛ وعلامة «first holds before typing» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-117 Fired Unit** | حقل «fired unit» في سجل «firing» يُحسب على النحو الآتي: حقل «inverse fired unit» زائد حقل «symmetric fired unit» زائد حقل «chain fired unit» زائد حقل «type fired unit». |
-| **DR-118 Pre Chain Fired Unit** | حقل «pre chain fired unit» في سجل «firing» يُحسب على النحو الآتي: حقل «inverse fired unit» زائد حقل «symmetric fired unit». |
-| **DR-119 Pre Chain Order Key** | حقل «pre chain order key» في سجل «firing» يُحسب على النحو الآتي: حقل «first sort order» مضروبًا في 10 زائد حقل «kind sort order». |
-| **DR-120 Round** | حقل «round» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 2، إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «kind» يساوي «chain»؛ والشرط الآتي غير متحقق: جميع الشروط الآتية متحققة: علامة «first is in effect» مفعّلة وعلامة «second is in effect» مفعّلة؛<br>2. 1، في سائر الحالات. |
-| **DR-121 Order Key** | حقل «order key» في سجل «firing» يُحسب على النحو الآتي: حقل «round» مضروبًا في 1000000000000000 زائد حقل «first snap position» مضروبًا في 100000000 زائد حقل «kind sort order» مضروبًا في 10000000 زائد 0 إذا تحقق أنّ حقل «second» فارغ، وفي سائر الحالات حقل «second snap position». |
-| **DR-122 Is Chosen** | يُصنّف سجل «firing» على أنه «chosen» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «fired unit» يساوي 1، وعلامة «target is conclusion» مفعّلة، وحقل «order key» يساوي حقل «target first fired order key». |
-| **DR-123 Chosen Unit** | حقل «chosen unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «chosen» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-124 Card Text** | حقل «card text» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «Worked out by the »، ثم حقل «kind wording»، ثم « from “»، ثم حقل «first words»، ثم «”»، ثم « and “»، ثم حقل «second words»، ثم «”» إذا تحقق أنّ حقل «kind» يساوي «chain»، وفي سائر الحالات « and “»، ثم حقل «first property»، ثم « has domain »، ثم حقل «first property domain class»، ثم «”» إذا تحقق أنّ حقل «kind» يساوي «domain»، وفي سائر الحالات « and “»، ثم حقل «first property»، ثم « has range »، ثم حقل «first property range class»، ثم «”»، ثم نقطة، إذا تحقق أنّ علامة «chosen» مفعّلة؛<br>2. نص فارغ، في سائر الحالات. ⚠︎ آلي <!-- rulespeak:reword --> |
-| **DR-125 Name** | حقل «name» في سجل «firing» يطابق حقل «firing ID» في السجل نفسه. |
-| **DR-126 Rule Enabled** | حقل «rule enabled» في سجل «disjoint check» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «rule» مصنّفًا على أنه «enabled». |
-| **DR-127 First Holds** | حقل «first holds» في سجل «disjoint check» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds». |
-| **DR-128 Second Holds** | حقل «second holds» في سجل «disjoint check» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» موسومًا بعلامة «holds». |
-| **DR-129 Subject Label** | حقل «subject label» في سجل «disjoint check» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-130 Object Label** | حقل «object label» في سجل «disjoint check» مأخوذ من السجل المرتبط به عبر حقل «first». |
-| **DR-131 Violation Unit** | حقل «violation unit» في سجل «disjoint check» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة، وعلامة «first holds» مفعّلة، وعلامة «second holds» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-132 Alarm Text** | حقل «alarm text» في سجل «disjoint check» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «Contradiction found. »، ثم حقل «subject label»، ثم « is recorded as both parent and spouse of »، ثم حقل «object label»، ثم «. Check those facts and the selected disjoint rule.»، إذا تحقق أنّ حقل «violation unit» يساوي 1؛<br>2. نص فارغ، في سائر الحالات. |
-| **DR-133 Name** | حقل «name» في سجل «disjoint check» يطابق حقل «disjoint check ID» في السجل نفسه. |
-| **DR-134 Name** | حقل «name» في سجل «scenario» يطابق حقل «label» في السجل نفسه. |
-| **DR-135 Graph Has Facts to Add** | حقل «graph has facts to add» في سجل «scenario» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «graph» حائزًا على «facts to add». |
-| **DR-136 Is Available** | يُصنّف سجل «scenario» على أنه «available» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «fact baseline» لا يساوي «next» أو علامة «graph has facts to add» مفعّلة. |
-| **DR-137 Name** | حقل «name» في سجل «scenario fact change» يطابق حقل «scenario fact change ID» في السجل نفسه. |
-| **DR-138 Name** | حقل «name» في سجل «scenario rule setting» يطابق حقل «scenario rule setting ID» في السجل نفسه. |
-| **DR-139 Name** | حقل «name» في سجل «node layout» يطابق حقل «node layout ID» في السجل نفسه. |
-| **DR-140 Name** | حقل «name» في سجل «layout slot» يطابق حقل «layout slot ID» في السجل نفسه. |
-| **DR-141 Name** | حقل «name» في سجل «page text» يطابق حقل «page text ID» في السجل نفسه. |
-| **DR-142 Name** | حقل «name» في سجل «engine» يطابق حقل «label» في السجل نفسه. |
-| **DR-143 Name** | حقل «name» في سجل «rulebook tool» يطابق حقل «label» في السجل نفسه. |
+| **DR-58 Is Made Last** | يُصنّف سجل «statement» على أنه «made last» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «activation seq» أكبر من 0 وحقل «activation seq» يساوي حقل «latest sibling activation seq». |
+| **DR-59 Is in Effect** | يُصنّف سجل «statement» على أنه «in effect» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: علامة «property has one current value» غير مفعّلة أو حقل «activation seq» يساوي حقل «latest sibling activation seq». |
+| **DR-60 Listed Unit** | حقل «listed unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «listed» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-61 In Effect Unit** | حقل «in effect unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «in effect» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-62 Listed Off Unit** | حقل «listed off unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «listed» مفعّلة وعلامة «in effect» غير مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-63 Is Next to Add** | يُصنّف سجل «statement» على أنه «next to add» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «listed off unit» يساوي 1 وحقل «sort order» يساوي حقل «next fact sort order». |
+| **DR-64 Count of Inverse Firings** | حقل «count of inverse firings» في سجل «statement» هو مجموع قيم حقل «inverse fired unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
+| **DR-65 Count of Symmetric Firings** | حقل «count of symmetric firings» في سجل «statement» هو مجموع قيم حقل «symmetric fired unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
+| **DR-66 Holds Before Chain** | يُعدّ سجل «statement» محققًا لشرط «holds before chain» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect»، وحقل «count of inverse firings» أكبر من 0، وحقل «count of symmetric firings» أكبر من 0؛ وصحيح. |
+| **DR-67 Count of Chain Firings** | حقل «count of chain firings» في سجل «statement» هو مجموع قيم حقل «chain fired unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
+| **DR-68 Holds Before Typing** | يُعدّ سجل «statement» محققًا لشرط «holds before typing» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «holds before chain» وحقل «count of chain firings» أكبر من 0 وصحيح. |
+| **DR-69 Count of Type Firings** | حقل «count of type firings» في سجل «statement» هو مجموع قيم حقل «type fired unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
+| **DR-70 Holds** | يُعدّ سجل «statement» محققًا لشرط «holds» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «holds before typing» وحقل «count of type firings» أكبر من 0 وصحيح. |
+| **DR-71 Is Conclusion** | يُصنّف سجل «statement» على أنه «conclusion» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «AND» مطبّقةً على حقل «holds» وعلامة «in effect» غير مفعّلة وصحيح. |
+| **DR-72 Holds Unit** | حقل «holds unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «holds» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-73 Conclusion Unit** | حقل «conclusion unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «conclusion» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-74 Parent Unit** | حقل «parent unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «isParentOf»؛<br>2. 0، في سائر الحالات. |
+| **DR-75 Grandparent Unit** | حقل «grandparent unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «isGrandparentOf»؛<br>2. 0، في سائر الحالات. |
+| **DR-76 Place Unit** | حقل «place unit» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «property» يساوي «attends»؛<br>2. 0، في سائر الحالات. |
+| **DR-77 First Pre Chain Order Key** | حقل «first pre chain order key» في سجل «statement» هو أصغر قيم حقل «pre chain order key» عبر سجلات «firings» المرتبطة بسجل «statement» التي تحمل علامة «pre chain fired unit». |
+| **DR-78 Snap Position** | حقل «snap position» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «sort order»، إذا تحقق أنّ علامة «in effect» مفعّلة؛<br>2. 100000 زائد حقل «first pre chain order key»، إذا تحقق أنّ علامة «holds before chain» مفعّلة؛<br>3. 0، في سائر الحالات. |
+| **DR-79 First Fired Order Key** | حقل «first fired order key» في سجل «statement» هو أصغر قيم حقل «order key» عبر سجلات «firings» المرتبطة بسجل «statement» التي تحمل علامة «fired unit». |
+| **DR-80 Count of Chosen Firings** | حقل «count of chosen firings» في سجل «statement» هو مجموع قيم حقل «chosen unit» عبر سجلات «firings» المرتبطة بسجل «statement». |
+| **DR-81 Subject Node Key** | حقل «subject node key» في سجل «statement» يطابق حقل «subject» في السجل نفسه. |
+| **DR-82 Object Node Key** | حقل «object node key» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «literal|»، ثم حقل «object value»، ثم «|»، ثم حقل «property datatype»، إذا تحقق أنّ حقل «object thing» فارغ؛<br>2. حقل «object thing»، في سائر الحالات. |
+| **DR-83 Subject Node Kind** | حقل «subject node kind» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «subject». |
+| **DR-84 Object Thing Node Kind** | حقل «object thing node kind» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «object thing». |
+| **DR-85 Object Node Kind** | حقل «object node kind» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «value»، إذا تحقق أنّ حقل «object thing» فارغ؛<br>2. حقل «object thing node kind»، في سائر الحالات. |
+| **DR-86 Object Value Node Label** | حقل «object value node label» في سجل «statement» مأخوذ من السجل المرتبط به عبر حقل «property». |
+| **DR-87 Count of Violations As First** | حقل «count of violations as first» في سجل «statement» هو مجموع قيم حقل «violation unit» عبر سجلات «disjoint checks» المرتبطة بسجل «statement». |
+| **DR-88 Count of Violations As Second** | حقل «count of violations as second» في سجل «statement» هو مجموع قيم حقل «violation unit» عبر سجلات «disjoint checks» المرتبطة بسجل «statement». |
+| **DR-89 Is in Contradiction** | يُصنّف سجل «statement» على أنه «in contradiction» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «count of violations as first» أكبر من 0 أو حقل «count of violations as second» أكبر من 0. |
+| **DR-90 Rule Enabled** | حقل «rule enabled» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «rule» مصنّفًا على أنه «enabled». |
+| **DR-91 Kind Wording** | حقل «kind wording» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «kind». |
+| **DR-92 Kind Sort Order** | حقل «kind sort order» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «kind». |
+| **DR-93 Target Name** | حقل «target name» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-94 Target Subject Label** | حقل «target subject label» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-95 Target Property Label** | حقل «target property label» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-96 Target Object Text** | حقل «target object text» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-97 Target is Conclusion** | حقل «target is conclusion» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «target» مصنّفًا على أنه «conclusion». |
+| **DR-98 Target Subject Node Key** | حقل «target subject node key» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-99 Target Object Node Key** | حقل «target object node key» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-100 Target First Fired Order Key** | حقل «target first fired order key» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «target». |
+| **DR-101 First Words** | حقل «first words» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-102 Second Words** | حقل «second words» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «second». |
+| **DR-103 First is in Effect** | حقل «first is in effect» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» مصنّفًا على أنه «in effect». |
+| **DR-104 First Holds Before Chain** | حقل «first holds before chain» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds before chain». |
+| **DR-105 Second Holds Before Chain** | حقل «second holds before chain» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» موسومًا بعلامة «holds before chain». |
+| **DR-106 First Holds Before Typing** | حقل «first holds before typing» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds before typing». |
+| **DR-107 First Property** | حقل «first property» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-108 First Property Domain Class** | حقل «first property domain class» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-109 First Property Range Class** | حقل «first property range class» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-110 First Sort Order** | حقل «first sort order» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-111 Second is in Effect** | حقل «second is in effect» في سجل «firing» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» مصنّفًا على أنه «in effect». |
+| **DR-112 First Snap Position** | حقل «first snap position» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-113 Second Snap Position** | حقل «second snap position» في سجل «firing» مأخوذ من السجل المرتبط به عبر حقل «second». |
+| **DR-114 Inverse Fired Unit** | حقل «inverse fired unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة، وحقل «kind» يساوي «inverse»، وعلامة «first is in effect» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-115 Symmetric Fired Unit** | حقل «symmetric fired unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة، وحقل «kind» يساوي «symmetric»، وعلامة «first is in effect» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-116 Chain Fired Unit** | حقل «chain fired unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة، وحقل «kind» يساوي «chain»، وعلامة «first holds before chain» مفعّلة، وعلامة «second holds before chain» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-117 Type Fired Unit** | حقل «type fired unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «kind» يساوي «domain» أو حقل «kind» يساوي «range»؛ وعلامة «first holds before typing» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-118 Fired Unit** | حقل «fired unit» في سجل «firing» يُحسب على النحو الآتي: حقل «inverse fired unit» زائد حقل «symmetric fired unit» زائد حقل «chain fired unit» زائد حقل «type fired unit». |
+| **DR-119 Pre Chain Fired Unit** | حقل «pre chain fired unit» في سجل «firing» يُحسب على النحو الآتي: حقل «inverse fired unit» زائد حقل «symmetric fired unit». |
+| **DR-120 Pre Chain Order Key** | حقل «pre chain order key» في سجل «firing» يُحسب على النحو الآتي: حقل «first sort order» مضروبًا في 10 زائد حقل «kind sort order». |
+| **DR-121 Round** | حقل «round» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 2، إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «kind» يساوي «chain»؛ والشرط الآتي غير متحقق: جميع الشروط الآتية متحققة: علامة «first is in effect» مفعّلة وعلامة «second is in effect» مفعّلة؛<br>2. 1، في سائر الحالات. |
+| **DR-122 Order Key** | حقل «order key» في سجل «firing» يُحسب على النحو الآتي: حقل «round» مضروبًا في 1000000000000000 زائد حقل «first snap position» مضروبًا في 100000000 زائد حقل «kind sort order» مضروبًا في 10000000 زائد 0 إذا تحقق أنّ حقل «second» فارغ، وفي سائر الحالات حقل «second snap position». |
+| **DR-123 Is Chosen** | يُصنّف سجل «firing» على أنه «chosen» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «fired unit» يساوي 1، وعلامة «target is conclusion» مفعّلة، وحقل «order key» يساوي حقل «target first fired order key». |
+| **DR-124 Chosen Unit** | حقل «chosen unit» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «chosen» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-125 Card Text** | حقل «card text» في سجل «firing» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «Worked out by the »، ثم حقل «kind wording»، ثم « from “»، ثم حقل «first words»، ثم «”»، ثم « and “»، ثم حقل «second words»، ثم «”» إذا تحقق أنّ حقل «kind» يساوي «chain»، وفي سائر الحالات « and “»، ثم حقل «first property»، ثم « has domain »، ثم حقل «first property domain class»، ثم «”» إذا تحقق أنّ حقل «kind» يساوي «domain»، وفي سائر الحالات « and “»، ثم حقل «first property»، ثم « has range »، ثم حقل «first property range class»، ثم «”»، ثم نقطة، إذا تحقق أنّ علامة «chosen» مفعّلة؛<br>2. نص فارغ، في سائر الحالات. ⚠︎ آلي <!-- rulespeak:reword --> |
+| **DR-126 Name** | حقل «name» في سجل «firing» يطابق حقل «firing ID» في السجل نفسه. |
+| **DR-127 Rule Enabled** | حقل «rule enabled» في سجل «disjoint check» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «rule» مصنّفًا على أنه «enabled». |
+| **DR-128 First Holds** | حقل «first holds» في سجل «disjoint check» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «first» موسومًا بعلامة «holds». |
+| **DR-129 Second Holds** | حقل «second holds» في سجل «disjoint check» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «second» موسومًا بعلامة «holds». |
+| **DR-130 Subject Label** | حقل «subject label» في سجل «disjoint check» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-131 Object Label** | حقل «object label» في سجل «disjoint check» مأخوذ من السجل المرتبط به عبر حقل «first». |
+| **DR-132 Violation Unit** | حقل «violation unit» في سجل «disjoint check» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «rule enabled» مفعّلة، وعلامة «first holds» مفعّلة، وعلامة «second holds» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-133 Alarm Text** | حقل «alarm text» في سجل «disjoint check» يتحدد وفق ترتيب الأولوية الآتي:<br>1. «Contradiction found. »، ثم حقل «subject label»، ثم « is recorded as both parent and spouse of »، ثم حقل «object label»، ثم «. Check those facts and the selected disjoint rule.»، إذا تحقق أنّ حقل «violation unit» يساوي 1؛<br>2. نص فارغ، في سائر الحالات. |
+| **DR-134 Name** | حقل «name» في سجل «disjoint check» يطابق حقل «disjoint check ID» في السجل نفسه. |
+| **DR-135 Name** | حقل «name» في سجل «scenario» يطابق حقل «label» في السجل نفسه. |
+| **DR-136 Graph Has Facts to Add** | حقل «graph has facts to add» في سجل «scenario» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «graph» حائزًا على «facts to add». |
+| **DR-137 Is Available** | يُصنّف سجل «scenario» على أنه «available» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «fact baseline» لا يساوي «next» أو علامة «graph has facts to add» مفعّلة. |
+| **DR-138 Name** | حقل «name» في سجل «scenario fact change» يطابق حقل «scenario fact change ID» في السجل نفسه. |
+| **DR-139 Name** | حقل «name» في سجل «scenario rule setting» يطابق حقل «scenario rule setting ID» في السجل نفسه. |
+| **DR-140 Name** | حقل «name» في سجل «node layout» يطابق حقل «node layout ID» في السجل نفسه. |
+| **DR-141 Name** | حقل «name» في سجل «layout slot» يطابق حقل «layout slot ID» في السجل نفسه. |
+| **DR-142 Name** | حقل «name» في سجل «page text» يطابق حقل «page text ID» في السجل نفسه. |
+| **DR-143 Name** | حقل «name» في سجل «engine» يطابق حقل «label» في السجل نفسه. |
+| **DR-144 Name** | حقل «name» في سجل «rulebook tool» يطابق حقل «label» في السجل نفسه. |
 
 ## 5 التتبّع إلى المخطط
 
@@ -862,6 +1202,7 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **Statements.Source** | صيغة | `If(IsBuiltIn, BuiltInSourceText, UserSourceText)` |
 | **Statements.SubjectPropertyKey** | صيغة | `Concat(Subject, "\|", Property)` |
 | **Statements.LatestSiblingActivationSeq** | تجميع | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
+| **Statements.IsMadeLast** | صيغة | `And(ActivationSeq > 0, ActivationSeq = LatestSiblingActivationSeq)` |
 | **Statements.IsInEffect** | صيغة | `And(IsStated, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.ListedUnit** | صيغة | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | صيغة | `If(IsInEffect, 1, 0)` |

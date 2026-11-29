@@ -75,10 +75,13 @@ export const hashOnDisk = (path) => hashOf(fs.readFileSync(path, 'utf8'));
 // What the file says, apart from how it is written: every table's fields and its stored rows.
 // Computed copies baked into the rows, the indent, and a blank spelled "" or null do not count,
 // so a save that only rewrote the file reads the same as before.
-export function contentOf(hub) {
-  const rows = storedRows(hub);
-  for (const name of Object.keys(rows)) for (const row of rows[name]) for (const f of Object.keys(row)) if (row[f] === '') row[f] = null;
-  return JSON.stringify([Object.values(hub.tables).map((t) => [t.name, t.description, t.fields]), rows]);
+// rows: other rows to read in the file's place (rows not written yet, by table), else the file's.
+export function contentOf(hub, rows = storedRows(hub)) {
+  const out = {};
+  for (const [name, table] of Object.entries(hub.tables)) {
+    out[name] = (rows[name] || []).map((row) => Object.fromEntries(table.stored.map((f) => [f, row[f] === '' ? null : row[f] ?? null])));
+  }
+  return JSON.stringify([Object.values(hub.tables).map((t) => [t.name, t.description, t.fields]), out]);
 }
 
 // The rows the file stores: stored fields only. Computed values the build baked

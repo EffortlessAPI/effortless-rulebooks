@@ -9,26 +9,37 @@
 // A version's hash is the SHA-256 of what the rulebook says: every table's fields and stored
 // rows (hub.contentOf), without the rows that only name the version. Two versions that say the
 // same thing have the same hash, however they were written.
+//
+// And a version's number is the name of its hash (owner, 2026-11-28, after the widget on
+// effortlessapi.com's How it works): a hash not seen before is the next number, and a rulebook
+// that says again what a version says IS that version, with its number and its name. So a
+// version's file is written once and never changes.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { parseHub, contentOf } from './hub.mjs';
+import { parseHub, contentOf, storedRows } from './hub.mjs';
 
 export const VERSION_KEY = 'rulebook-version';
 export const NAME_KEY = 'version-name';
 const FILE = /^v([1-9]\d*)\.json$/;
 
+// The hash of what a rulebook says. hub: the parsed file (its tables); rows: the stored rows by
+// table, the file's own or rows not written yet (a Save asks what it is about to write).
+export function contentHash(hub, rows = storedRows(hub)) {
+  const named = (r) => r.MetaKey === VERSION_KEY || r.MetaKey === NAME_KEY;
+  const said = rows.__meta__ ? { ...rows, __meta__: rows.__meta__.filter((r) => !named(r)) } : rows;
+  return crypto.createHash('sha256').update(contentOf(hub, said)).digest('hex');
+}
+
 // What a rulebook's text says, as a hash, and what its __meta__ names it.
 export function describe(text, where) {
-  const doc = JSON.parse(text);
-  const meta = doc.__meta__?.data || [];
+  const hub = parseHub(text, where);
+  const meta = hub.doc.__meta__?.data || [];
   const value = (key) => meta.find((r) => r.MetaKey === key)?.StringValue ?? null;
   const number = Number(value(VERSION_KEY));
   if (!Number.isInteger(number) || number < 1) throw new Error(`${where} has no version: its __meta__ needs a rulebook-version row holding a whole number`);
-  if (doc.__meta__) doc.__meta__.data = meta.filter((r) => r.MetaKey !== VERSION_KEY && r.MetaKey !== NAME_KEY);
-  const hash = crypto.createHash('sha256').update(contentOf(parseHub(JSON.stringify(doc), where))).digest('hex');
-  return { number, name: value(NAME_KEY), hash };
+  return { number, name: value(NAME_KEY), hash: contentHash(hub) };
 }
 
 // dir: where versions 2 and later are kept. original(): the text of version 1.
@@ -56,14 +67,24 @@ export function createVersions({ dir, original }) {
   return {
     list,
     read,
-    // The number the next Save takes: one more than any version there is, or than the file's own.
+    // The version that says what this hash says, if there is one.
+    find: (hash) => list().find((v) => v.hash === hash) ?? null,
+    // The number a Save of rows with this hash takes: the version's that says the same, else one
+    // more than any version there is, or than the file's own.
+    numberFor(hash, current) { return this.find(hash)?.number ?? Math.max(1, current, ...stored()) + 1; },
     next: (current) => Math.max(1, current, ...stored()) + 1,
-    // A Save: the file as written, kept under the number it carries.
+    // A Save: the file as written, kept under the number it carries. A version kept already is
+    // not written again (it says the same; its name is the one it was first saved under).
     keep(text) {
-      const { number } = describe(text, 'the saved rulebook');
-      if (number === 1) return;                       // version 1 is the repo's
+      const v = describe(text, 'the saved rulebook');
+      if (v.number === 1) return;                     // version 1 is the repo's
+      if (fs.existsSync(fileOf(v.number))) {
+        const kept = describe(fs.readFileSync(fileOf(v.number), 'utf8'), fileOf(v.number));
+        if (kept.hash === v.hash) return;
+        throw new Error(`${fileOf(v.number)} is version ${v.number} and says something else than the rulebook just saved as version ${v.number}`);
+      }
       fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(fileOf(number), text, 'utf8');
+      fs.writeFileSync(fileOf(v.number), text, 'utf8');
     },
     // Back to only version 1: every version kept on this machine is deleted.
     forgetAll() {

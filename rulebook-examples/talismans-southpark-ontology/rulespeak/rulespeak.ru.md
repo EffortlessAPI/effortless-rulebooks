@@ -257,6 +257,7 @@ _ƒ обозначает вычисляемый столбец._
 | Source | Определяется по приоритету: built in source text, если признак «built in» установлен; во всех остальных случаях — user source text. | _Order 2. Where a listed fact came from._ |
 | Subject Property Key | Вычисляется как subject, затем «|», затем property. | _Order 1. Groups the values one subject has for one property._ |
 | Latest Sibling Activation Seq | Наибольшее значение «activation seq» по записям «statements», связанным с statement. | _Order 2. The most recent activation among this subject's values for this property._ |
+| Is Made Last | Истинно, когда выполняется всё следующее: activation seq больше 0 и activation seq равно latest sibling activation seq. | _Order 3. Switched on at some time, and the most recently switched on of this subject's values for this property. Switching it on again needs no new activation number, so a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
 | Is in Effect | Истинно, когда выполняется всё следующее: признак «stated» установлен и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. | _Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
 | Listed Unit | Определяется по приоритету: 1, если признак «listed» установлен; во всех остальных случаях — 0. | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | Определяется по приоритету: 1, если признак «in effect» установлен; во всех остальных случаях — 0. | _Order 4. 1 when the fact is in effect._ |
@@ -292,11 +293,11 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Inverse Firings ƒ | Count of Symmetric Firings ƒ | Holds Before Chain ƒ | Count of Chain Firings ƒ | Holds Before Typing ƒ | Count of Type Firings ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Pre Chain Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | 1 | 1 | 0 | false | 0 | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 1 | 0 | 0 | — | 1.0 | — | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is Made Last ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Inverse Firings ƒ | Count of Symmetric Firings ƒ | Holds Before Chain ƒ | Count of Chain Firings ƒ | Holds Before Typing ƒ | Count of Type Firings ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Pre Chain Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 1 | 0 | 0 | — | 1.0 | — | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -533,7 +534,7 @@ _ƒ обозначает вычисляемый столбец._
 | **Engine** | The execution engines the page can be computed by. Each is a build output of this rulebook. | — |
 | Label | Определённый атрибут. | _The engine's name in the switcher._ |
 | Substrate | Определённый атрибут. | _The conformance harness's name for this substrate._ |
-| Is Default | Истинно, когда пустая строка. | _The engine a new visitor starts on._ |
+| Is Default | Истинно, когда пустая строка. | _The engine Talisman's explainer (the first view) is computed by, as her page runs in TypeScript in the browser; also the one a new visitor starts on in the tools._ |
 | Description | Определённый атрибут. | _What computes the page on this engine._ |
 | Sort Order | Определённый атрибут. | _Position in the switcher._ |
 | Name | Совпадает с label. | _Order 1. The engine's name._ |
@@ -543,8 +544,8 @@ _ƒ обозначает вычисляемый столбец._
 
 | Label | Substrate | Is Default | Description | Sort Order | Name ƒ |
 |---|---|---|---|---|---|
-| Postgres views | effortless-postgres | true | Every value is a column of a generated view; the database computes it when the page reads it. | 1 | Postgres views |
-| TypeScript | effortless-typescript | false | The generated TypeScript computes every field from the same rows, with no database. | 2 | TypeScript |
+| Postgres views | effortless-postgres | false | Every value is a column of a generated view; the database computes it when the page reads it. | 1 | Postgres views |
+| TypeScript | effortless-typescript | true | The generated TypeScript computes every field from the same rows, with no database. | 2 | TypeScript |
 | OWL and SHACL rules | effortless-owl | false | The generated ontology and SHACL rules, run over the same rows by a SPARQL engine. | 3 | OWL and SHACL rules |
 
 _ƒ обозначает вычисляемый столбец._
@@ -575,6 +576,324 @@ _ƒ обозначает вычисляемый столбец._
 
 </details>
 
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
+| Table Name | Определённый атрибут. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
+| Description | Определённый атрибут. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
+| Is Meta Table | Истинно, когда пустая строка. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
+| Is Tenant Scoped | Истинно, когда пустая строка. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
+| Tenant Parent Table | Определённый атрибут. | _For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through._ |
+| Tenant Parent Field | Определённый атрибут. | _The field on this table that points at TenantParentTable, when tenancy is inherited from a parent._ |
+| Sort Order | Определённый атрибут. | _Display order in lists and reports._ |
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Field** | One row per field of every table in this rulebook, mirrored by the Sync step. Field-level permissions point at these rows. | — |
+| ERB Table | Определённый атрибут. | _The table this field belongs to._ |
+| Field Name | Определённый атрибут. | _The field name as it appears in the rulebook schema._ |
+| Field Type | Определённый атрибут. | _How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table._ |
+| Datatype | Определённый атрибут. | _The rulebook datatype: string, integer, number, boolean, datetime._ |
+| Is Primary Key | Истинно, когда пустая строка. | _True for the field that identifies a row of its table._ |
+| Description | Определённый атрибут. | _What this field means. Copied from the rulebook on first sync and never overwritten afterwards._ |
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Role** | A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views. | — |
+| Title | Определённый атрибут. | _Human-readable name shown in the editor._ |
+| Description | Определённый атрибут. | _What this role is for and who typically holds it._ |
+| Default CRUD | Определённый атрибут. | _Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override._ |
+| Default Row Filter | Определённый атрибут. | _Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter._ |
+| Is Admin Equivalent | Истинно, когда пустая строка. | _True for a role that bypasses every restriction and sees every table and row._ |
+| Is Tenant Exempt | Истинно, когда пустая строка. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
+| Sort Order | Определённый атрибут. | _Display order._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Title | Description | Default CRUD | Default Row Filter | Is Admin Equivalent | Is Tenant Exempt | Sort Order |
+|---|---|---|---|---|---|---|
+| Administrator | Sees and changes everything. The project owner holds it. | CRUD | — | true | true | 1 |
+| Reader | A visitor who explores the ontology, adds facts and switches rules to see what follows. | CRUD | — | false | false | 2 |
+| Ontology editor | The person who keeps the cast, facts and rules up to date. | CRUD | — | false | false | 3 |
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB User** | The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id. | — |
+| Email Address | Определённый атрибут. | _The email address the user signs in with. Unique._ |
+| Display Name | Определённый атрибут. | _Name shown in the application._ |
+| ERB Role | Определённый атрибут. | _The role this user holds._ |
+| External User ID | Определённый атрибут. | _The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email._ |
+| Is Active | Истинно, когда пустая строка. | _False disables the account without deleting its history._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Email Address | Display Name | External User ID | Is Active |
+|---|---|---|---|
+| ej@effortlessapi.com | Ej effortless | — | true |
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Role Table Permission** | A per-table override of one role default CRUD and row filter. A table with no row here inherits the role defaults. | — |
+| ERB Role | Определённый атрибут. | _The role this override belongs to._ |
+| ERB Table | Определённый атрибут. | _The table being overridden._ |
+| CRUD | Определённый атрибут. | _Permissions for this table as a subset of C, R, U and D. Empty means no access._ |
+| Row Filter | Определённый атрибут. | _Row restriction for this table as a predicate; may use {{variable}} placeholders. Empty falls back to the role default filter._ |
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Role Field Permission** | A per-field override for one role, used to hide or protect individual columns such as cost, margin or personal data that the table-level grant would otherwise expose. | — |
+| ERB Role | Определённый атрибут. | _The role this override belongs to._ |
+| ERB Field | Определённый атрибут. | _The field being overridden._ |
+| CRUD | Определённый атрибут. | _Permissions for this field as a subset of C, R, U and D. Omitting R removes the column from the role view; omitting U removes it from the role update grant._ |
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Context Variable** | The identity facts a row filter may refer to as {{name}}. Each becomes a generated helper function app.name() that reads the current transaction token or resolves from other helpers. Seeded with user_id, email and role. | — |
+| Datatype | Определённый атрибут. | _The value type: string, integer, number or boolean. Drives the cast applied in generated SQL._ |
+| Source | Определённый атрибут. | _jwt-claim to read a claim from the transaction token, or resolver to compute the value with ResolverSql._ |
+| Claim Path | Определённый атрибут. | _For jwt-claim: the claim to read, for example email or app_metadata.tenant._ |
+| Resolver SQL | Определённый атрибут. | _For resolver: a SQL expression returning one value; may call other helpers such as app.email()._ |
+| Description | Определённый атрибут. | _What this variable represents and where its value ultimately comes from._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Datatype | Source | Claim Path | Resolver SQL | Description |
+|---|---|---|---|---|
+| string | jwt-claim | sub | — | The identity provider subject of the signed-in user. |
+| string | jwt-claim | email | — | The email address of the signed-in user. |
+| string | resolver | — | select erb_role from public.vw_erb_users where lower(email_address) = lower(app.email()) limit 1 | The role of the signed-in user, looked up in ERBUsers by email. |
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Package** | The commercial packages work is sold in. Every epic and feature routes to one package. | — |
+| Title | Определённый атрибут. | _Package name shown in the report._ |
+| Description | Определённый атрибут. | _One or two sentences on what the package gives, shown under its title on the proposal._ |
+| Primary Phase | Определённый атрибут. | _The build phase this package is mainly delivered in._ |
+| Sort Order | Определённый атрибут. | _Display order._ |
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Epic** | The large themes user stories are grouped under. Each epic belongs to one package. | — |
+| Title | Определённый атрибут. | _Epic name shown in the report._ |
+| Description | Определённый атрибут. | _One line on what the epic covers, shown under its title on the proposal._ |
+| Price Adjustment | Определённый атрибут. | _The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none._ |
+| Single Package | Истинно, когда пустая строка. | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
+| Image URL | Определённый атрибут. | _A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| ERB Package | Определённый атрибут. | _The package this epic is sold as part of._ |
+| Sort Order | Определённый атрибут. | _Display order within the package._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Title | Description | Price Adjustment | Single Package | Image URL | Sort Order |
+|---|---|---|---|---|---|
+| The explainer page | What a reader can do on day one: see the cast and their links, add a fact, flip a rule and be told why something follows. | — | — | — | 1 |
+| Making it your own | How an editor changes the people, places, facts and rules, keeps the changes and checks the answers agree. | — | — | — | 2 |
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Feature** | A concrete capability within an epic. Stories point at a feature, and the feature routes them to a package. | — |
+| Title | Определённый атрибут. | _Feature name._ |
+| ERB Epic | Определённый атрибут. | _The epic this feature belongs to._ |
+| ERB Package | Определённый атрибут. | _The package this feature is delivered in; blank inherits the epic package._ |
+| Sort Order | Определённый атрибут. | _Display order within the epic._ |
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Effort Class** | Complexity bands a story is placed in. The weight multiplies acceptance criteria into units of work, so it moves the price. The most demanding band must be named G3. | — |
+| Title | Определённый атрибут. | _Band name such as Routine or Demanding._ |
+| Complexity Weight | Определённый атрибут. | _Multiplier applied per acceptance criterion. Must be non-zero for any band a story uses._ |
+| Sort Order | Определённый атрибут. | _Display order from easiest to hardest._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Title | Complexity Weight | Sort Order |
+|---|---|---|
+| Routine | 1 | 1 |
+| Involved | 1.6 | 2 |
+| Demanding | 2.5 | 3 |
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Delivery Discipline** | How every quoted price divides across kinds of work. The client-visible shares must sum to 100. | — |
+| Title | Определённый атрибут. | _Discipline name._ |
+| Share Percent | Определённый атрибут. | _Percentage of every price attributed to this discipline._ |
+| Description | Определённый атрибут. | _What this discipline covers._ |
+| Client Visible | Истинно, когда пустая строка. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
+| Sort Order | Определённый атрибут. | _Display order._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Title | Share Percent | Description | Client Visible | Sort Order |
+|---|---|---|---|---|
+| Build | 70 | Modelling and generation. | true | 1 |
+| Assurance | 30 | Testing and acceptance. | true | 2 |
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Build Phase** | The phases work is scheduled and priced in. Exactly one phase is the current bid. | — |
+| Phase Number | Определённый атрибут. | _Ordinal of this phase in the plan._ |
+| Title | Определённый атрибут. | _Phase name shown in the report._ |
+| Description | Определённый атрибут. | _One or two sentences on what the phase delivers, shown under its title on the proposal._ |
+| Price Adjustment | Определённый атрибут. | _The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices._ |
+| Single Package | Истинно, когда пустая строка. | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
+| Image URL | Определённый атрибут. | _A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| Quoted Price | Определённый атрибут. | _The price quoted for this phase, in the currency of the proposal._ |
+| Duration Months | Определённый атрибут. | _Planned duration in months._ |
+| Phase Kind | Определённый атрибут. | _fixed-price, time-and-materials or priced-option. Drives the commercial grouping._ |
+| Is Current Bid | Истинно, когда пустая строка. | _True for the single phase this document is asking for._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Phase Number | Title | Description | Price Adjustment | Single Package | Image URL | Quoted Price | Duration Months | Phase Kind | Is Current Bid |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | The first release | A working explainer for your ontology: readers see the town as a graph, add facts, switch rules on and off and see why each conclusion holds, and your editors keep the facts up to date in grids and Excel. Everything computes from one rulebook, so the answers on the page are always the answers of the rules. | — | — | — | — | — | fixed-price | true |
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB User Story** | The atom of scope: one selectable piece of work, placed in a phase, an epic, a feature and an effort class. | — |
+| Req ID | Определённый атрибут. | _The requirement identifier shown to the client, for example ACC-01._ |
+| Story Text | Определённый атрибут. | _The story in the form: as a role I can do something so that outcome._ |
+| Short Title | Определённый атрибут. | _What the person gets, in a few words, the line the proposal leads with (for example "My wallet"). Blank shows the story text._ |
+| Description | Определённый атрибут. | _What the story gives, as the proposal tells it: a sentence or a short paragraph in plain words (Markdown). The story text stays the formal statement._ |
+| Image URL | Определённый атрибут. | _A picture shown with the story on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| ERB Build Phase | Определённый атрибут. | _The phase this story is delivered in._ |
+| ERB Epic | Определённый атрибут. | _The epic this story sits under. Read directly, not inferred through the feature._ |
+| ERB Feature | Определённый атрибут. | _The feature this story implements._ |
+| ERB Effort Class | Определённый атрибут. | _The complexity band, chosen by what the work is._ |
+| Depends on Story | Определённый атрибут. | _A story that must exist before this one. Drives the scope cascade; must be acyclic._ |
+| Needs New Rulebook Modelling | Истинно, когда пустая строка. | _True when delivering this story requires new core modelling in the rulebook._ |
+| Spike Coverage Percent | Определённый атрибут. | _How much of this story was prototyped before the bid, as a percentage._ |
+| Rulebook Gap Note | Определённый атрибут. | _The note shown when the story needs new modelling._ |
+| Roadblock | Определённый атрибут. | _When set, the story is waiting on someone outside the build._ |
+| Is in Scope | Истинно, когда пустая строка. | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
+| ERB Role | Определённый атрибут. | _The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off._ |
+| Price | Определённый атрибут. | _The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price._ |
+| Priority | Определённый атрибут. | _Order of importance, 1 first. The proposal menu lists stories in this order within an epic._ |
+| Is Offered | Истинно, когда пустая строка. | _False keeps the story off the proposal menu. Blank counts as offered._ |
+| Is Included by Default | Истинно, когда пустая строка. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
+| Is Required | Истинно, когда пустая строка. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Req ID | Story Text | Short Title | Description | Image URL | Needs New Rulebook Modelling | Spike Coverage Percent | Rulebook Gap Note | Roadblock | Is in Scope | ERB Role | Price | Priority | Is Offered | Is Included by Default | Is Required |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| US-001 | As a Reader, I can see the people, places and classes as a graph with their links, so that I understand who is related to whom. | See the town as a graph | The first thing a reader sees: every person and place with a portrait, and the stated facts drawn as links between them. | — | — | — | — | — | false | customer | 200 | 1 | true | true | true |
+| US-002 | As a Reader, I can state a new fact, so that I see what follows from it. | Add a fact and watch it ripple | A small form to say something new about the cast; the graph updates and anything newly concluded is marked as concluded. | — | — | — | — | — | false | customer | 200 | 2 | true | true | false |
+| US-003 | As a Reader, I can switch each rule on or off, so that I see what each rule contributes. | Switch the rules on and off | One switch per rule. Turning one off removes what only it concluded; turning it on brings it back. | — | — | — | — | — | false | customer | 200 | 3 | true | true | true |
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Acceptance Criterion** | What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger. | — |
+| ERB User Story | Определённый атрибут. | _The story this criterion belongs to._ |
+| Criterion | Определённый атрибут. | _The testable statement._ |
+| Sort Order | Определённый атрибут. | _The order criteria are read in._ |
+| Depends on Criterion | Определённый атрибут. | _A criterion that must pass before this one is meaningful._ |
+| Is Accepted | Истинно, когда пустая строка. | _True once the client has accepted this criterion as met._ |
+| Accepted At | Определённый атрибут. | _When IsAccepted was last set true. Cleared when the acceptance is withdrawn._ |
+| Accepted by | Определённый атрибут. | _Who accepted it: an email address or a name. Blank when the editor does not know._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Criterion | Sort Order | Is Accepted | Accepted At | Accepted by |
+|---|---|---|---|---|
+| Every person and place in the cast appears as a node with a portrait or a label. | 1 | false | — | — |
+| Each stated fact is drawn as a labelled link between its two nodes. | 2 | false | — | — |
+| The graph fits and is readable on a phone screen 360px wide. | 3 | false | — | — |
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Proposal Section** | Your own prose for the proposal, keyed by section. A meta table that drives the document only. | — |
+| Section Key | Определённый атрибут. | _Which section this targets, for example what-this-is or cost-curve._ |
+| Title | Определённый атрибут. | _Heading override; blank keeps the shipped heading._ |
+| Body | Определённый атрибут. | _The prose. Supports **bold**, *italic* and {placeholder} facts._ |
+| Mode | Определённый атрибут. | _replace, append or prepend; default append._ |
+| Sort Order | Определённый атрибут. | _Order within a section key._ |
+| Client Visible | Истинно, когда пустая строка. | _False hides this row from the client-facing document._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Section Key | Title | Body | Mode | Sort Order | Client Visible |
+|---|---|---|---|---|---|
+| masthead | The South Park Ontology Explainer | — | — | 1 | true |
+| thesis | An ontology people can poke, and be told why | A page where readers add a fact, flip a rule and see exactly what follows and why, backed by editing tools for the people who keep it current. You pick from {{stories}} stories; your pick comes to {{total}}. | — | 2 | true |
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Status Snapshot** | The delivery status at one moment, appended whenever acceptance or scope changes, so progress over time is a list of rows (a burn-up), not git archaeology. Counts cover the in-scope stories only. | — |
+| Taken At | Определённый атрибут. | _When this status was recorded._ |
+| ERB Build Phase | Определённый атрибут. | _The phase that was the current bid when the snapshot was taken._ |
+| Stories in Scope | Определённый атрибут. | _How many stories were in scope._ |
+| Criteria Total | Определённый атрибут. | _Acceptance criteria across the in-scope stories._ |
+| Criteria Accepted | Определённый атрибут. | _Of those, how many were accepted._ |
+| Units Total | Определённый атрибут. | _Units of work in scope: criteria times their story effort weight._ |
+| Units Accepted | Определённый атрибут. | _Units of work accepted._ |
+| Accepted Percent | Определённый атрибут. | _UnitsAccepted as a percentage of UnitsTotal, 0 to 100._ |
+| Note | Определённый атрибут. | _What changed, for example criterion acc-01-a accepted._ |
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Story Dependency** | One row per prerequisite: the story cannot be delivered without the one it depends on. A story may need several. Together with ERBUserStories.DependsOnStory these edges must stay acyclic; picking a story brings every prerequisite, dropping one takes every dependent. | — |
+| ERB User Story | Определённый атрибут. | _The story that has the prerequisite._ |
+| Depends on Story | Определённый атрибут. | _The story it needs first._ |
+| Note | Определённый атрибут. | _Why the dependency exists, when it is not obvious._ |
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Proposal Line** | Proposal lines beyond the stories: a deliverable we build, a service, a licence, maintenance, or a third party cost passed through at cost. Every amount is a stored number. The build total of a pick is its stories plus its one-time build lines; a percent line is a percent of that build total, worked out at pick time. | — |
+| Title | Определённый атрибут. | _The line as the customer reads it._ |
+| Description | Определённый атрибут. | _What it covers._ |
+| Kind | Определённый атрибут. | _build (a deliverable we build: counts toward the build total), service (time-based work such as lab or field-trial support), license, maintenance, pass-through (a third party cost charged at cost: never discounted, shown apart from our price) or other._ |
+| Basis | Определённый атрибут. | _fixed (Amount), percent (Percent of the picked build total: stories plus one-time build lines) or hourly (Hours times HourlyRate)._ |
+| Amount | Определённый атрибут. | _The amount of a fixed line._ |
+| Percent | Определённый атрибут. | _The percent of a percent line, 0 to 100._ |
+| Hours | Определённый атрибут. | _The hours of an hourly line._ |
+| Hourly Rate | Определённый атрибут. | _The rate of an hourly line._ |
+| Recurrence | Определённый атрибут. | _one-time, monthly or yearly._ |
+| Yearly Amount | Определённый атрибут. | _For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only._ |
+| Is Optional | Истинно, когда пустая строка. | _True lets the customer leave the line out._ |
+| Is Included by Default | Истинно, когда пустая строка. | _For an optional line: true ticks it when the proposal first opens._ |
+| Is Estimate | Истинно, когда пустая строка. | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
+| Line Group | Определённый атрибут. | _The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind._ |
+| Sort Order | Определённый атрибут. | _Display order._ |
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Discount Tier** | Volume discount tiers. When the discountable total of a pick (every one-time line and story that is not pass-through) reaches MinimumAmount, Percent comes off it; the highest tier reached applies. Recurring and pass-through amounts are never discounted. | — |
+| Title | Определённый атрибут. | _The tier as the customer reads it._ |
+| Minimum Amount | Определённый атрибут. | _The discountable total at which the tier starts._ |
+| Percent | Определённый атрибут. | _The discount, 0 to 100._ |
+| Sort Order | Определённый атрибут. | _Display order._ |
+
 ## 2 Типы фактов
 
 - **firing kind** ссылается ровно на один **rule**
@@ -598,6 +917,26 @@ _ƒ обозначает вычисляемый столбец._
 - **scenario fact change** ссылается ровно на один **property**
 - **scenario rule setting** ссылается ровно на один **scenario**
 - **scenario rule setting** ссылается ровно на один **rule**
+- **ERB table** может ссылаться на один **ERB table**
+- **ERB field** может ссылаться на один **ERB table**
+- **ERB user** может ссылаться на один **ERB role**
+- **ERB role table permission** может ссылаться на один **ERB role**
+- **ERB role table permission** может ссылаться на один **ERB table**
+- **ERB role field permission** может ссылаться на один **ERB role**
+- **ERB role field permission** может ссылаться на один **ERB field**
+- **ERB package** может ссылаться на один **ERB build phase**
+- **ERB epic** может ссылаться на один **ERB package**
+- **ERB feature** может ссылаться на один **ERB epic**
+- **ERB feature** может ссылаться на один **ERB package**
+- **ERB user story** может ссылаться на один **ERB build phase**
+- **ERB user story** может ссылаться на один **ERB epic**
+- **ERB user story** может ссылаться на один **ERB feature**
+- **ERB user story** может ссылаться на один **ERB effort class**
+- **ERB user story** может ссылаться на один **ERB user story**
+- **ERB acceptance criterion** может ссылаться на один **ERB user story**
+- **ERB acceptance criterion** может ссылаться на один **ERB acceptance criterion**
+- **ERB status snapshot** может ссылаться на один **ERB build phase**
+- **ERB story dependency** может ссылаться на один **ERB user story**
 
 ## 3 Оперативные правила
 
@@ -713,92 +1052,93 @@ _Все утверждения выражают истины предметно�
 | **DR-55 Source** | Поле «source» (Statement) определяется по следующему приоритету:<br>1. built in source text, если признак «built in» установлен;<br>2. во всех остальных случаях — user source text. |
 | **DR-56 Subject Property Key** | Statement: «subject property key» вычисляется как subject, затем «|», затем property. |
 | **DR-57 Latest Sibling Activation Seq** | Statement: «latest sibling activation seq» — это наибольшее значение «activation seq» по записям «statements», связанным с statement. |
-| **DR-58 Is in Effect** | Statement считается «in effect», если выполняется всё следующее: признак «stated» установлен и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. |
-| **DR-59 Listed Unit** | Поле «listed unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «listed» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-60 In Effect Unit** | Поле «in effect unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «in effect» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-61 Listed Off Unit** | Поле «listed off unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «listed» установлен и признак «in effect» не установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-62 Is Next to Add** | Statement считается «next to add», если выполняется всё следующее: listed off unit равно 1 и sort order равно next fact sort order. |
-| **DR-63 Count of Inverse Firings** | Statement: «count of inverse firings» — это сумма «inverse fired unit» по записям «firings», связанным с statement. |
-| **DR-64 Count of Symmetric Firings** | Statement: «count of symmetric firings» — это сумма «symmetric fired unit» по записям «firings», связанным с statement. |
-| **DR-65 Holds Before Chain** | Statement считается удовлетворяющим условию «before chain», если IF от OR от is in effect; count of inverse firings больше 0; и count of symmetric firings больше 0 и истина. |
-| **DR-66 Count of Chain Firings** | Statement: «count of chain firings» — это сумма «chain fired unit» по записям «firings», связанным с statement. |
-| **DR-67 Holds Before Typing** | Statement считается удовлетворяющим условию «before typing», если IF от OR от holds before chain и count of chain firings больше 0 и истина. |
-| **DR-68 Count of Type Firings** | Statement: «count of type firings» — это сумма «type fired unit» по записям «firings», связанным с statement. |
-| **DR-69 Holds** | Statement считается удовлетворяющим условию «», если IF от OR от holds before typing и count of type firings больше 0 и истина. |
-| **DR-70 Is Conclusion** | Statement считается «conclusion», если IF от AND от holds и признак «in effect» не установлен и истина. |
-| **DR-71 Holds Unit** | Поле «holds unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «holds» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-72 Conclusion Unit** | Поле «conclusion unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «conclusion» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-73 Parent Unit** | Поле «parent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isParentOf»;<br>2. во всех остальных случаях — 0. |
-| **DR-74 Grandparent Unit** | Поле «grandparent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isGrandparentOf»;<br>2. во всех остальных случаях — 0. |
-| **DR-75 Place Unit** | Поле «place unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «attends»;<br>2. во всех остальных случаях — 0. |
-| **DR-76 First Pre Chain Order Key** | Statement: «first pre chain order key» — это наименьшее значение «pre chain order key» по записям «firings» (statement), которые являются «pre chain fired unit». |
-| **DR-77 Snap Position** | Поле «snap position» (Statement) определяется по следующему приоритету:<br>1. sort order, если признак «in effect» установлен;<br>2. 100000 плюс first pre chain order key, если признак «holds before chain» установлен;<br>3. во всех остальных случаях — 0. |
-| **DR-78 First Fired Order Key** | Statement: «first fired order key» — это наименьшее значение «order key» по записям «firings» (statement), которые являются «fired unit». |
-| **DR-79 Count of Chosen Firings** | Statement: «count of chosen firings» — это сумма «chosen unit» по записям «firings», связанным с statement. |
-| **DR-80 Subject Node Key** | Statement: «subject node key» совпадает с subject. |
-| **DR-81 Object Node Key** | Поле «object node key» (Statement) определяется по следующему приоритету:<br>1. «literal|», затем object value, затем «|», затем property datatype, если object thing пусто;<br>2. во всех остальных случаях — object thing. |
-| **DR-82 Subject Node Kind** | Statement: «subject node kind» — берётся из связанного «subject». |
-| **DR-83 Object Thing Node Kind** | Statement: «object thing node kind» — берётся из связанного «object thing». |
-| **DR-84 Object Node Kind** | Поле «object node kind» (Statement) определяется по следующему приоритету:<br>1. «value», если object thing пусто;<br>2. во всех остальных случаях — object thing node kind. |
-| **DR-85 Object Value Node Label** | Statement: «object value node label» — берётся из связанного «property». |
-| **DR-86 Count of Violations As First** | Statement: «count of violations as first» — это сумма «violation unit» по записям «disjoint checks», связанным с statement. |
-| **DR-87 Count of Violations As Second** | Statement: «count of violations as second» — это сумма «violation unit» по записям «disjoint checks», связанным с statement. |
-| **DR-88 Is in Contradiction** | Statement считается «in contradiction», если выполняется хотя бы одно из следующего: count of violations as first больше 0 или count of violations as second больше 0. |
-| **DR-89 Rule Enabled** | Firing: «rule enabled» истинно, когда связанный «rule» является «enabled». |
-| **DR-90 Kind Wording** | Firing: «kind wording» — берётся из связанного «kind». |
-| **DR-91 Kind Sort Order** | Firing: «kind sort order» — берётся из связанного «kind». |
-| **DR-92 Target Name** | Firing: «target name» — берётся из связанного «target». |
-| **DR-93 Target Subject Label** | Firing: «target subject label» — берётся из связанного «target». |
-| **DR-94 Target Property Label** | Firing: «target property label» — берётся из связанного «target». |
-| **DR-95 Target Object Text** | Firing: «target object text» — берётся из связанного «target». |
-| **DR-96 Target is Conclusion** | Firing: «target is conclusion» истинно, когда связанный «target» является «conclusion». |
-| **DR-97 Target Subject Node Key** | Firing: «target subject node key» — берётся из связанного «target». |
-| **DR-98 Target Object Node Key** | Firing: «target object node key» — берётся из связанного «target». |
-| **DR-99 Target First Fired Order Key** | Firing: «target first fired order key» — берётся из связанного «target». |
-| **DR-100 First Words** | Firing: «first words» — берётся из связанного «first». |
-| **DR-101 Second Words** | Firing: «second words» — берётся из связанного «second». |
-| **DR-102 First is in Effect** | Firing: «first is in effect» истинно, когда связанный «first» является «in effect». |
-| **DR-103 First Holds Before Chain** | Firing: «first holds before chain» истинно, когда связанный «first» является «holds before chain». |
-| **DR-104 Second Holds Before Chain** | Firing: «second holds before chain» истинно, когда связанный «second» является «holds before chain». |
-| **DR-105 First Holds Before Typing** | Firing: «first holds before typing» истинно, когда связанный «first» является «holds before typing». |
-| **DR-106 First Property** | Firing: «first property» — берётся из связанного «first». |
-| **DR-107 First Property Domain Class** | Firing: «first property domain class» — берётся из связанного «first». |
-| **DR-108 First Property Range Class** | Firing: «first property range class» — берётся из связанного «first». |
-| **DR-109 First Sort Order** | Firing: «first sort order» — берётся из связанного «first». |
-| **DR-110 Second is in Effect** | Firing: «second is in effect» истинно, когда связанный «second» является «in effect». |
-| **DR-111 First Snap Position** | Firing: «first snap position» — берётся из связанного «first». |
-| **DR-112 Second Snap Position** | Firing: «second snap position» — берётся из связанного «second». |
-| **DR-113 Inverse Fired Unit** | Поле «inverse fired unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; kind равно «inverse»; и признак «first is in effect» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-114 Symmetric Fired Unit** | Поле «symmetric fired unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; kind равно «symmetric»; и признак «first is in effect» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-115 Chain Fired Unit** | Поле «chain fired unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; kind равно «chain»; признак «first holds before chain» установлен; и признак «second holds before chain» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-116 Type Fired Unit** | Поле «type fired unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; выполняется хотя бы одно из следующего: kind равно «domain» или kind равно «range»; и признак «first holds before typing» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-117 Fired Unit** | Firing: «fired unit» вычисляется как inverse fired unit плюс symmetric fired unit плюс chain fired unit плюс type fired unit. |
-| **DR-118 Pre Chain Fired Unit** | Firing: «pre chain fired unit» вычисляется как inverse fired unit плюс symmetric fired unit. |
-| **DR-119 Pre Chain Order Key** | Firing: «pre chain order key» вычисляется как first sort order умножить на 10 плюс kind sort order. |
-| **DR-120 Round** | Поле «round» (Firing) определяется по следующему приоритету:<br>1. 2, если выполняется всё следующее: kind равно «chain» и неверно, что выполняется всё следующее: признак «first is in effect» установлен и признак «second is in effect» установлен;<br>2. во всех остальных случаях — 1. |
-| **DR-121 Order Key** | Firing: «order key» вычисляется как round умножить на 1000000000000000 плюс first snap position умножить на 100000000 плюс kind sort order умножить на 10000000 плюс 0, если second пусто, во всех остальных случаях — second snap position. |
-| **DR-122 Is Chosen** | Firing считается «chosen», если выполняется всё следующее: fired unit равно 1; признак «target is conclusion» установлен; и order key равно target first fired order key. |
-| **DR-123 Chosen Unit** | Поле «chosen unit» (Firing) определяется по следующему приоритету:<br>1. 1, если признак «chosen» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-124 Card Text** | Поле «card text» (Firing) определяется по следующему приоритету:<br>1. «Worked out by the », затем kind wording, затем « from “», затем first words, затем «”», затем « and “», затем second words, затем «”», если kind равно «chain», во всех остальных случаях — « and “», затем first property, затем « has domain », затем first property domain class, затем «”», если kind равно «domain», во всех остальных случаях — « and “», затем first property, затем « has range », затем first property range class, затем «”», затем точка, если признак «chosen» установлен;<br>2. во всех остальных случаях — пустая строка. ⚠︎ механически <!-- rulespeak:reword --> |
-| **DR-125 Name** | Firing: «name» совпадает с firing ID. |
-| **DR-126 Rule Enabled** | Disjoint check: «rule enabled» истинно, когда связанный «rule» является «enabled». |
-| **DR-127 First Holds** | Disjoint check: «first holds» истинно, когда связанный «first» является «holds». |
-| **DR-128 Second Holds** | Disjoint check: «second holds» истинно, когда связанный «second» является «holds». |
-| **DR-129 Subject Label** | Disjoint check: «subject label» — берётся из связанного «first». |
-| **DR-130 Object Label** | Disjoint check: «object label» — берётся из связанного «first». |
-| **DR-131 Violation Unit** | Поле «violation unit» (Disjoint check) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first holds» установлен; и признак «second holds» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-132 Alarm Text** | Поле «alarm text» (Disjoint check) определяется по следующему приоритету:<br>1. «Contradiction found. », затем subject label, затем « is recorded as both parent and spouse of », затем object label, затем «. Check those facts and the selected disjoint rule.», если violation unit равно 1;<br>2. во всех остальных случаях — пустая строка. |
-| **DR-133 Name** | Disjoint check: «name» совпадает с disjoint check ID. |
-| **DR-134 Name** | Scenario: «name» совпадает с label. |
-| **DR-135 Graph Has Facts to Add** | Scenario: «graph has facts to add» истинно, когда связанный «graph» имеет «facts to add». |
-| **DR-136 Is Available** | Scenario считается «available», если выполняется хотя бы одно из следующего: fact baseline не равно «next» или признак «graph has facts to add» установлен. |
-| **DR-137 Name** | Scenario fact change: «name» совпадает с scenario fact change ID. |
-| **DR-138 Name** | Scenario rule setting: «name» совпадает с scenario rule setting ID. |
-| **DR-139 Name** | Node layout: «name» совпадает с node layout ID. |
-| **DR-140 Name** | Layout slot: «name» совпадает с layout slot ID. |
-| **DR-141 Name** | Page text: «name» совпадает с page text ID. |
-| **DR-142 Name** | Engine: «name» совпадает с label. |
-| **DR-143 Name** | Rulebook tool: «name» совпадает с label. |
+| **DR-58 Is Made Last** | Statement считается «made last», если выполняется всё следующее: activation seq больше 0 и activation seq равно latest sibling activation seq. |
+| **DR-59 Is in Effect** | Statement считается «in effect», если выполняется всё следующее: признак «stated» установлен и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. |
+| **DR-60 Listed Unit** | Поле «listed unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «listed» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-61 In Effect Unit** | Поле «in effect unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «in effect» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-62 Listed Off Unit** | Поле «listed off unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «listed» установлен и признак «in effect» не установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-63 Is Next to Add** | Statement считается «next to add», если выполняется всё следующее: listed off unit равно 1 и sort order равно next fact sort order. |
+| **DR-64 Count of Inverse Firings** | Statement: «count of inverse firings» — это сумма «inverse fired unit» по записям «firings», связанным с statement. |
+| **DR-65 Count of Symmetric Firings** | Statement: «count of symmetric firings» — это сумма «symmetric fired unit» по записям «firings», связанным с statement. |
+| **DR-66 Holds Before Chain** | Statement считается удовлетворяющим условию «before chain», если IF от OR от is in effect; count of inverse firings больше 0; и count of symmetric firings больше 0 и истина. |
+| **DR-67 Count of Chain Firings** | Statement: «count of chain firings» — это сумма «chain fired unit» по записям «firings», связанным с statement. |
+| **DR-68 Holds Before Typing** | Statement считается удовлетворяющим условию «before typing», если IF от OR от holds before chain и count of chain firings больше 0 и истина. |
+| **DR-69 Count of Type Firings** | Statement: «count of type firings» — это сумма «type fired unit» по записям «firings», связанным с statement. |
+| **DR-70 Holds** | Statement считается удовлетворяющим условию «», если IF от OR от holds before typing и count of type firings больше 0 и истина. |
+| **DR-71 Is Conclusion** | Statement считается «conclusion», если IF от AND от holds и признак «in effect» не установлен и истина. |
+| **DR-72 Holds Unit** | Поле «holds unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «holds» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-73 Conclusion Unit** | Поле «conclusion unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «conclusion» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-74 Parent Unit** | Поле «parent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isParentOf»;<br>2. во всех остальных случаях — 0. |
+| **DR-75 Grandparent Unit** | Поле «grandparent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isGrandparentOf»;<br>2. во всех остальных случаях — 0. |
+| **DR-76 Place Unit** | Поле «place unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «attends»;<br>2. во всех остальных случаях — 0. |
+| **DR-77 First Pre Chain Order Key** | Statement: «first pre chain order key» — это наименьшее значение «pre chain order key» по записям «firings» (statement), которые являются «pre chain fired unit». |
+| **DR-78 Snap Position** | Поле «snap position» (Statement) определяется по следующему приоритету:<br>1. sort order, если признак «in effect» установлен;<br>2. 100000 плюс first pre chain order key, если признак «holds before chain» установлен;<br>3. во всех остальных случаях — 0. |
+| **DR-79 First Fired Order Key** | Statement: «first fired order key» — это наименьшее значение «order key» по записям «firings» (statement), которые являются «fired unit». |
+| **DR-80 Count of Chosen Firings** | Statement: «count of chosen firings» — это сумма «chosen unit» по записям «firings», связанным с statement. |
+| **DR-81 Subject Node Key** | Statement: «subject node key» совпадает с subject. |
+| **DR-82 Object Node Key** | Поле «object node key» (Statement) определяется по следующему приоритету:<br>1. «literal|», затем object value, затем «|», затем property datatype, если object thing пусто;<br>2. во всех остальных случаях — object thing. |
+| **DR-83 Subject Node Kind** | Statement: «subject node kind» — берётся из связанного «subject». |
+| **DR-84 Object Thing Node Kind** | Statement: «object thing node kind» — берётся из связанного «object thing». |
+| **DR-85 Object Node Kind** | Поле «object node kind» (Statement) определяется по следующему приоритету:<br>1. «value», если object thing пусто;<br>2. во всех остальных случаях — object thing node kind. |
+| **DR-86 Object Value Node Label** | Statement: «object value node label» — берётся из связанного «property». |
+| **DR-87 Count of Violations As First** | Statement: «count of violations as first» — это сумма «violation unit» по записям «disjoint checks», связанным с statement. |
+| **DR-88 Count of Violations As Second** | Statement: «count of violations as second» — это сумма «violation unit» по записям «disjoint checks», связанным с statement. |
+| **DR-89 Is in Contradiction** | Statement считается «in contradiction», если выполняется хотя бы одно из следующего: count of violations as first больше 0 или count of violations as second больше 0. |
+| **DR-90 Rule Enabled** | Firing: «rule enabled» истинно, когда связанный «rule» является «enabled». |
+| **DR-91 Kind Wording** | Firing: «kind wording» — берётся из связанного «kind». |
+| **DR-92 Kind Sort Order** | Firing: «kind sort order» — берётся из связанного «kind». |
+| **DR-93 Target Name** | Firing: «target name» — берётся из связанного «target». |
+| **DR-94 Target Subject Label** | Firing: «target subject label» — берётся из связанного «target». |
+| **DR-95 Target Property Label** | Firing: «target property label» — берётся из связанного «target». |
+| **DR-96 Target Object Text** | Firing: «target object text» — берётся из связанного «target». |
+| **DR-97 Target is Conclusion** | Firing: «target is conclusion» истинно, когда связанный «target» является «conclusion». |
+| **DR-98 Target Subject Node Key** | Firing: «target subject node key» — берётся из связанного «target». |
+| **DR-99 Target Object Node Key** | Firing: «target object node key» — берётся из связанного «target». |
+| **DR-100 Target First Fired Order Key** | Firing: «target first fired order key» — берётся из связанного «target». |
+| **DR-101 First Words** | Firing: «first words» — берётся из связанного «first». |
+| **DR-102 Second Words** | Firing: «second words» — берётся из связанного «second». |
+| **DR-103 First is in Effect** | Firing: «first is in effect» истинно, когда связанный «first» является «in effect». |
+| **DR-104 First Holds Before Chain** | Firing: «first holds before chain» истинно, когда связанный «first» является «holds before chain». |
+| **DR-105 Second Holds Before Chain** | Firing: «second holds before chain» истинно, когда связанный «second» является «holds before chain». |
+| **DR-106 First Holds Before Typing** | Firing: «first holds before typing» истинно, когда связанный «first» является «holds before typing». |
+| **DR-107 First Property** | Firing: «first property» — берётся из связанного «first». |
+| **DR-108 First Property Domain Class** | Firing: «first property domain class» — берётся из связанного «first». |
+| **DR-109 First Property Range Class** | Firing: «first property range class» — берётся из связанного «first». |
+| **DR-110 First Sort Order** | Firing: «first sort order» — берётся из связанного «first». |
+| **DR-111 Second is in Effect** | Firing: «second is in effect» истинно, когда связанный «second» является «in effect». |
+| **DR-112 First Snap Position** | Firing: «first snap position» — берётся из связанного «first». |
+| **DR-113 Second Snap Position** | Firing: «second snap position» — берётся из связанного «second». |
+| **DR-114 Inverse Fired Unit** | Поле «inverse fired unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; kind равно «inverse»; и признак «first is in effect» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-115 Symmetric Fired Unit** | Поле «symmetric fired unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; kind равно «symmetric»; и признак «first is in effect» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-116 Chain Fired Unit** | Поле «chain fired unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; kind равно «chain»; признак «first holds before chain» установлен; и признак «second holds before chain» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-117 Type Fired Unit** | Поле «type fired unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; выполняется хотя бы одно из следующего: kind равно «domain» или kind равно «range»; и признак «first holds before typing» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-118 Fired Unit** | Firing: «fired unit» вычисляется как inverse fired unit плюс symmetric fired unit плюс chain fired unit плюс type fired unit. |
+| **DR-119 Pre Chain Fired Unit** | Firing: «pre chain fired unit» вычисляется как inverse fired unit плюс symmetric fired unit. |
+| **DR-120 Pre Chain Order Key** | Firing: «pre chain order key» вычисляется как first sort order умножить на 10 плюс kind sort order. |
+| **DR-121 Round** | Поле «round» (Firing) определяется по следующему приоритету:<br>1. 2, если выполняется всё следующее: kind равно «chain» и неверно, что выполняется всё следующее: признак «first is in effect» установлен и признак «second is in effect» установлен;<br>2. во всех остальных случаях — 1. |
+| **DR-122 Order Key** | Firing: «order key» вычисляется как round умножить на 1000000000000000 плюс first snap position умножить на 100000000 плюс kind sort order умножить на 10000000 плюс 0, если second пусто, во всех остальных случаях — second snap position. |
+| **DR-123 Is Chosen** | Firing считается «chosen», если выполняется всё следующее: fired unit равно 1; признак «target is conclusion» установлен; и order key равно target first fired order key. |
+| **DR-124 Chosen Unit** | Поле «chosen unit» (Firing) определяется по следующему приоритету:<br>1. 1, если признак «chosen» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-125 Card Text** | Поле «card text» (Firing) определяется по следующему приоритету:<br>1. «Worked out by the », затем kind wording, затем « from “», затем first words, затем «”», затем « and “», затем second words, затем «”», если kind равно «chain», во всех остальных случаях — « and “», затем first property, затем « has domain », затем first property domain class, затем «”», если kind равно «domain», во всех остальных случаях — « and “», затем first property, затем « has range », затем first property range class, затем «”», затем точка, если признак «chosen» установлен;<br>2. во всех остальных случаях — пустая строка. ⚠︎ механически <!-- rulespeak:reword --> |
+| **DR-126 Name** | Firing: «name» совпадает с firing ID. |
+| **DR-127 Rule Enabled** | Disjoint check: «rule enabled» истинно, когда связанный «rule» является «enabled». |
+| **DR-128 First Holds** | Disjoint check: «first holds» истинно, когда связанный «first» является «holds». |
+| **DR-129 Second Holds** | Disjoint check: «second holds» истинно, когда связанный «second» является «holds». |
+| **DR-130 Subject Label** | Disjoint check: «subject label» — берётся из связанного «first». |
+| **DR-131 Object Label** | Disjoint check: «object label» — берётся из связанного «first». |
+| **DR-132 Violation Unit** | Поле «violation unit» (Disjoint check) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first holds» установлен; и признак «second holds» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-133 Alarm Text** | Поле «alarm text» (Disjoint check) определяется по следующему приоритету:<br>1. «Contradiction found. », затем subject label, затем « is recorded as both parent and spouse of », затем object label, затем «. Check those facts and the selected disjoint rule.», если violation unit равно 1;<br>2. во всех остальных случаях — пустая строка. |
+| **DR-134 Name** | Disjoint check: «name» совпадает с disjoint check ID. |
+| **DR-135 Name** | Scenario: «name» совпадает с label. |
+| **DR-136 Graph Has Facts to Add** | Scenario: «graph has facts to add» истинно, когда связанный «graph» имеет «facts to add». |
+| **DR-137 Is Available** | Scenario считается «available», если выполняется хотя бы одно из следующего: fact baseline не равно «next» или признак «graph has facts to add» установлен. |
+| **DR-138 Name** | Scenario fact change: «name» совпадает с scenario fact change ID. |
+| **DR-139 Name** | Scenario rule setting: «name» совпадает с scenario rule setting ID. |
+| **DR-140 Name** | Node layout: «name» совпадает с node layout ID. |
+| **DR-141 Name** | Layout slot: «name» совпадает с layout slot ID. |
+| **DR-142 Name** | Page text: «name» совпадает с page text ID. |
+| **DR-143 Name** | Engine: «name» совпадает с label. |
+| **DR-144 Name** | Rulebook tool: «name» совпадает с label. |
 
 ## 5 Прослеживаемость к схеме
 
@@ -864,6 +1204,7 @@ _Колонка выражения — определение правила в 
 | **Statements.Source** | формула | `If(IsBuiltIn, BuiltInSourceText, UserSourceText)` |
 | **Statements.SubjectPropertyKey** | формула | `Concat(Subject, "\|", Property)` |
 | **Statements.LatestSiblingActivationSeq** | свёртка | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
+| **Statements.IsMadeLast** | формула | `And(ActivationSeq > 0, ActivationSeq = LatestSiblingActivationSeq)` |
 | **Statements.IsInEffect** | формула | `And(IsStated, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.ListedUnit** | формула | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | формула | `If(IsInEffect, 1, 0)` |

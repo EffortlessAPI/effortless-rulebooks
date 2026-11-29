@@ -86,7 +86,7 @@
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.11.28.1525",
-      "LastUrl": "https://effortless-rulebook-to-owl-v2026-11-27-1353-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastUrl": "https://effortless-rulebook-to-owl-v2026-11-28-1525-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "OWL ontology, individuals and SHACL rules: the app's OWL engine and the conformance harness run them."
     },
     {

@@ -2012,6 +2012,25 @@ talismans-south-park-ontology-explainer-shapes:Statements_LatestSiblingActivatio
             }
         """ ;
     ] .
+talismans-south-park-ontology-explainer-shapes:Statements_IsMadeLast a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:Statements ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Statements_IsMadeLast" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:isMadeLast ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:Statements .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:activationSeq ?activation_seq . }
+    OPTIONAL { $this talismans-south-park-ontology-explainer:latestSiblingActivationSeq ?latest_sibling_activation_seq . }
+                BIND((COALESCE((COALESCE(?activation_seq, 0) > 0), false) && COALESCE((COALESCE(?activation_seq, 0) = COALESCE(?latest_sibling_activation_seq, 0)), false)) AS ?_result)
+            }
+        """ ;
+    ] .
 talismans-south-park-ontology-explainer-shapes:Statements_IsInEffect a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
     sh:order 3 ;
@@ -3049,6 +3068,63 @@ talismans-south-park-ontology-explainer-shapes:DisjointChecksCardinality a sh:No
     sh:property [ sh:path talismans-south-park-ontology-explainer:rule ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:second ; sh:maxCount 1 ] .
 
+talismans-south-park-ontology-explainer-shapes:ERBAcceptanceCriteriaCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ERBAcceptanceCriteria ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:dependsOnCriterion ; sh:maxCount 1 ] ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBUserStory ; sh:maxCount 1 ] .
+
+talismans-south-park-ontology-explainer-shapes:ERBEpicsCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ERBEpics ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBPackage ; sh:maxCount 1 ] .
+
+talismans-south-park-ontology-explainer-shapes:ERBFeaturesCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ERBFeatures ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBEpic ; sh:maxCount 1 ] ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBPackage ; sh:maxCount 1 ] .
+
+talismans-south-park-ontology-explainer-shapes:ERBFieldsCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ERBFields ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBTable ; sh:maxCount 1 ] .
+
+talismans-south-park-ontology-explainer-shapes:ERBPackagesCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ERBPackages ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:primaryPhase ; sh:maxCount 1 ] .
+
+talismans-south-park-ontology-explainer-shapes:ERBRoleFieldPermissionsCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ERBRoleFieldPermissions ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBField ; sh:maxCount 1 ] ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBRole ; sh:maxCount 1 ] .
+
+talismans-south-park-ontology-explainer-shapes:ERBRoleTablePermissionsCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ERBRoleTablePermissions ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBRole ; sh:maxCount 1 ] ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBTable ; sh:maxCount 1 ] .
+
+talismans-south-park-ontology-explainer-shapes:ERBStatusSnapshotsCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ERBStatusSnapshots ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBBuildPhase ; sh:maxCount 1 ] .
+
+talismans-south-park-ontology-explainer-shapes:ERBStoryDependenciesCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ERBStoryDependencies ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:dependsOnStory ; sh:maxCount 1 ] ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBUserStory ; sh:maxCount 1 ] .
+
+talismans-south-park-ontology-explainer-shapes:ERBTablesCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ERBTables ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:tenantParentTable ; sh:maxCount 1 ] .
+
+talismans-south-park-ontology-explainer-shapes:ERBUserStoriesCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ERBUserStories ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:dependsOnStory ; sh:maxCount 1 ] ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBBuildPhase ; sh:maxCount 1 ] ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBEffortClass ; sh:maxCount 1 ] ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBEpic ; sh:maxCount 1 ] ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBFeature ; sh:maxCount 1 ] .
+
+talismans-south-park-ontology-explainer-shapes:ERBUsersCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ERBUsers ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:eRBRole ; sh:maxCount 1 ] .
+
 talismans-south-park-ontology-explainer-shapes:FiringKindsCardinality a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:FiringKinds ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:rule ; sh:maxCount 1 ] .
@@ -3103,4 +3179,4 @@ talismans-south-park-ontology-explainer-shapes:ThingsCardinality a sh:NodeShape 
     sh:targetClass talismans-south-park-ontology-explainer:Things ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:portrait ; sh:maxCount 1 ] .
 
-# Generated 143 SHACL rules
+# Generated 144 SHACL rules

@@ -16,7 +16,7 @@ import { createExplainer } from './lib/explainer.mjs';
 import { syncCandidates } from './lib/candidates.mjs';
 import { createConcepts } from './lib/concepts.mjs';
 import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
-import { createVersions, fromGit, describe, NAME_KEY } from './lib/versions.mjs';
+import { createVersions, fromGit, describe, contentHash, NAME_KEY } from './lib/versions.mjs';
 import { rulebookWithRows, readHub, parseHub, storedRows, layOut } from './lib/hub.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -61,7 +61,7 @@ const VERSIONS_DIR = process.env.RULEBOOK_VERSIONS_DIR || (process.env.RULEBOOK_
 const versions = createVersions({ dir: VERSIONS_DIR, original: process.env.RULEBOOK_V1_PATH
   ? () => fs.readFileSync(process.env.RULEBOOK_V1_PATH, 'utf8') : fromGit(path.join(PROJECT, 'effortless-rulebook', 'effortless-rulebook.json')) });
 
-const ws = new Workspace(HUB, { nextVersion: (current) => { adopt(); return versions.next(current); }, onSaved: (hub) => versions.keep(hub.text) });
+const ws = new Workspace(HUB, { nextVersion: (current, hub, rows) => { adopt(); return versions.numberFor(contentHash(hub, rows), current); }, onSaved: (hub) => versions.keep(hub.text) });
 const foundText = ws.hub.text;                   // the file as this app found it (adopt)
 // The file as this app found it is a version too: version 1 when it says what the repo says, a
 // version already kept when it says what that one says, else kept (under its own number when
@@ -199,7 +199,8 @@ function nameVersion(name) {
 app.post('/api/admin/save', route((req) => write(() => saveAll(req))));
 // overwrite: the rulebook file changed on disk and the reader chose this app's version (see "a conflict").
 async function saveAll(req, { overwrite = false } = {}) {
-  if (ws.changes().total) nameVersion(req.body?.name);
+  // Rows that say what a version says are that version, under the name it was first saved with.
+  if (ws.changes().total) { adopt(); const same = versions.find(contentHash(ws.hub, ws.data)); nameVersion(same ? same.name : req.body?.name); }
   const rows = ws.save(overwrite ? { overwrite, edited: true } : {});
   const message = rows ? fill(explainer.text('admin-saved'), { rows, file: path.relative(PROJECT, HUB) }) : explainer.text('admin-nothing-to-save');
   // The saved rows have a concept form too: its file follows the save (see "the concept rulebook as a file").

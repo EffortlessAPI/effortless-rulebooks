@@ -194,6 +194,7 @@
         "Source": "https://example.org/talismans-south-park-ontology-explainer#source",
         "SubjectPropertyKey": "https://example.org/talismans-south-park-ontology-explainer#subjectPropertyKey",
         "LatestSiblingActivationSeq": "https://example.org/talismans-south-park-ontology-explainer#latestSiblingActivationSeq",
+        "IsMadeLast": "https://example.org/talismans-south-park-ontology-explainer#isMadeLast",
         "IsInEffect": "https://example.org/talismans-south-park-ontology-explainer#isInEffect",
         "ListedUnit": "https://example.org/talismans-south-park-ontology-explainer#listedUnit",
         "InEffectUnit": "https://example.org/talismans-south-park-ontology-explainer#inEffectUnit",
@@ -399,12 +400,287 @@
         "Form": "https://example.org/talismans-south-park-ontology-explainer#form",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
+    },
+    "ERBTables": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBTables",
+      "keyField": "ERBTableId",
+      "fields": {
+        "ERBTableId": "https://example.org/talismans-south-park-ontology-explainer#eRBTableId",
+        "TableName": "https://example.org/talismans-south-park-ontology-explainer#tableName",
+        "Description": "https://example.org/talismans-south-park-ontology-explainer#description",
+        "IsMetaTable": "https://example.org/talismans-south-park-ontology-explainer#isMetaTable",
+        "IsTenantScoped": "https://example.org/talismans-south-park-ontology-explainer#isTenantScoped",
+        "TenantParentTable": "https://example.org/talismans-south-park-ontology-explainer#tenantParentTable",
+        "TenantParentField": "https://example.org/talismans-south-park-ontology-explainer#tenantParentField",
+        "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder"
+      }
+    },
+    "ERBFields": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBFields",
+      "keyField": "ERBFieldId",
+      "fields": {
+        "ERBFieldId": "https://example.org/talismans-south-park-ontology-explainer#eRBFieldId",
+        "ERBTable": "https://example.org/talismans-south-park-ontology-explainer#eRBTable",
+        "FieldName": "https://example.org/talismans-south-park-ontology-explainer#fieldName",
+        "FieldType": "https://example.org/talismans-south-park-ontology-explainer#fieldType",
+        "Datatype": "https://example.org/talismans-south-park-ontology-explainer#datatype",
+        "IsPrimaryKey": "https://example.org/talismans-south-park-ontology-explainer#isPrimaryKey",
+        "Description": "https://example.org/talismans-south-park-ontology-explainer#description"
+      }
+    },
+    "ERBRoles": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBRoles",
+      "keyField": "ERBRoleId",
+      "fields": {
+        "ERBRoleId": "https://example.org/talismans-south-park-ontology-explainer#eRBRoleId",
+        "Title": "https://example.org/talismans-south-park-ontology-explainer#title",
+        "Description": "https://example.org/talismans-south-park-ontology-explainer#description",
+        "DefaultCRUD": "https://example.org/talismans-south-park-ontology-explainer#defaultCRUD",
+        "DefaultRowFilter": "https://example.org/talismans-south-park-ontology-explainer#defaultRowFilter",
+        "IsAdminEquivalent": "https://example.org/talismans-south-park-ontology-explainer#isAdminEquivalent",
+        "IsTenantExempt": "https://example.org/talismans-south-park-ontology-explainer#isTenantExempt",
+        "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder"
+      }
+    },
+    "ERBUsers": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBUsers",
+      "keyField": "ERBUserId",
+      "fields": {
+        "ERBUserId": "https://example.org/talismans-south-park-ontology-explainer#eRBUserId",
+        "EmailAddress": "https://example.org/talismans-south-park-ontology-explainer#emailAddress",
+        "DisplayName": "https://example.org/talismans-south-park-ontology-explainer#displayName",
+        "ERBRole": "https://example.org/talismans-south-park-ontology-explainer#eRBRole",
+        "ExternalUserId": "https://example.org/talismans-south-park-ontology-explainer#externalUserId",
+        "IsActive": "https://example.org/talismans-south-park-ontology-explainer#isActive"
+      }
+    },
+    "ERBRoleTablePermissions": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBRoleTablePermissions",
+      "keyField": "ERBRoleTablePermissionId",
+      "fields": {
+        "ERBRoleTablePermissionId": "https://example.org/talismans-south-park-ontology-explainer#eRBRoleTablePermissionId",
+        "ERBRole": "https://example.org/talismans-south-park-ontology-explainer#eRBRole",
+        "ERBTable": "https://example.org/talismans-south-park-ontology-explainer#eRBTable",
+        "CRUD": "https://example.org/talismans-south-park-ontology-explainer#cRUD",
+        "RowFilter": "https://example.org/talismans-south-park-ontology-explainer#rowFilter"
+      }
+    },
+    "ERBRoleFieldPermissions": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBRoleFieldPermissions",
+      "keyField": "ERBRoleFieldPermissionId",
+      "fields": {
+        "ERBRoleFieldPermissionId": "https://example.org/talismans-south-park-ontology-explainer#eRBRoleFieldPermissionId",
+        "ERBRole": "https://example.org/talismans-south-park-ontology-explainer#eRBRole",
+        "ERBField": "https://example.org/talismans-south-park-ontology-explainer#eRBField",
+        "CRUD": "https://example.org/talismans-south-park-ontology-explainer#cRUD"
+      }
+    },
+    "ERBContextVariables": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBContextVariables",
+      "keyField": "ERBContextVariableId",
+      "fields": {
+        "ERBContextVariableId": "https://example.org/talismans-south-park-ontology-explainer#eRBContextVariableId",
+        "Datatype": "https://example.org/talismans-south-park-ontology-explainer#datatype",
+        "Source": "https://example.org/talismans-south-park-ontology-explainer#source",
+        "ClaimPath": "https://example.org/talismans-south-park-ontology-explainer#claimPath",
+        "ResolverSql": "https://example.org/talismans-south-park-ontology-explainer#resolverSql",
+        "Description": "https://example.org/talismans-south-park-ontology-explainer#description"
+      }
+    },
+    "ERBPackages": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBPackages",
+      "keyField": "ERBPackageId",
+      "fields": {
+        "ERBPackageId": "https://example.org/talismans-south-park-ontology-explainer#eRBPackageId",
+        "Title": "https://example.org/talismans-south-park-ontology-explainer#title",
+        "Description": "https://example.org/talismans-south-park-ontology-explainer#description",
+        "PrimaryPhase": "https://example.org/talismans-south-park-ontology-explainer#primaryPhase",
+        "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder"
+      }
+    },
+    "ERBEpics": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBEpics",
+      "keyField": "ERBEpicId",
+      "fields": {
+        "ERBEpicId": "https://example.org/talismans-south-park-ontology-explainer#eRBEpicId",
+        "Title": "https://example.org/talismans-south-park-ontology-explainer#title",
+        "Description": "https://example.org/talismans-south-park-ontology-explainer#description",
+        "PriceAdjustment": "https://example.org/talismans-south-park-ontology-explainer#priceAdjustment",
+        "SinglePackage": "https://example.org/talismans-south-park-ontology-explainer#singlePackage",
+        "ImageUrl": "https://example.org/talismans-south-park-ontology-explainer#imageUrl",
+        "ERBPackage": "https://example.org/talismans-south-park-ontology-explainer#eRBPackage",
+        "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder"
+      }
+    },
+    "ERBFeatures": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBFeatures",
+      "keyField": "ERBFeatureId",
+      "fields": {
+        "ERBFeatureId": "https://example.org/talismans-south-park-ontology-explainer#eRBFeatureId",
+        "Title": "https://example.org/talismans-south-park-ontology-explainer#title",
+        "ERBEpic": "https://example.org/talismans-south-park-ontology-explainer#eRBEpic",
+        "ERBPackage": "https://example.org/talismans-south-park-ontology-explainer#eRBPackage",
+        "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder"
+      }
+    },
+    "ERBEffortClasses": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBEffortClasses",
+      "keyField": "ERBEffortClassId",
+      "fields": {
+        "ERBEffortClassId": "https://example.org/talismans-south-park-ontology-explainer#eRBEffortClassId",
+        "Title": "https://example.org/talismans-south-park-ontology-explainer#title",
+        "ComplexityWeight": "https://example.org/talismans-south-park-ontology-explainer#complexityWeight",
+        "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder"
+      }
+    },
+    "ERBDeliveryDisciplines": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBDeliveryDisciplines",
+      "keyField": "ERBDeliveryDisciplineId",
+      "fields": {
+        "ERBDeliveryDisciplineId": "https://example.org/talismans-south-park-ontology-explainer#eRBDeliveryDisciplineId",
+        "Title": "https://example.org/talismans-south-park-ontology-explainer#title",
+        "SharePercent": "https://example.org/talismans-south-park-ontology-explainer#sharePercent",
+        "Description": "https://example.org/talismans-south-park-ontology-explainer#description",
+        "ClientVisible": "https://example.org/talismans-south-park-ontology-explainer#clientVisible",
+        "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder"
+      }
+    },
+    "ERBBuildPhases": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBBuildPhases",
+      "keyField": "ERBBuildPhaseId",
+      "fields": {
+        "ERBBuildPhaseId": "https://example.org/talismans-south-park-ontology-explainer#eRBBuildPhaseId",
+        "PhaseNumber": "https://example.org/talismans-south-park-ontology-explainer#phaseNumber",
+        "Title": "https://example.org/talismans-south-park-ontology-explainer#title",
+        "Description": "https://example.org/talismans-south-park-ontology-explainer#description",
+        "PriceAdjustment": "https://example.org/talismans-south-park-ontology-explainer#priceAdjustment",
+        "SinglePackage": "https://example.org/talismans-south-park-ontology-explainer#singlePackage",
+        "ImageUrl": "https://example.org/talismans-south-park-ontology-explainer#imageUrl",
+        "QuotedPrice": "https://example.org/talismans-south-park-ontology-explainer#quotedPrice",
+        "DurationMonths": "https://example.org/talismans-south-park-ontology-explainer#durationMonths",
+        "PhaseKind": "https://example.org/talismans-south-park-ontology-explainer#phaseKind",
+        "IsCurrentBid": "https://example.org/talismans-south-park-ontology-explainer#isCurrentBid"
+      }
+    },
+    "ERBUserStories": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBUserStories",
+      "keyField": "ERBUserStoryId",
+      "fields": {
+        "ERBUserStoryId": "https://example.org/talismans-south-park-ontology-explainer#eRBUserStoryId",
+        "ReqId": "https://example.org/talismans-south-park-ontology-explainer#reqId",
+        "StoryText": "https://example.org/talismans-south-park-ontology-explainer#storyText",
+        "ShortTitle": "https://example.org/talismans-south-park-ontology-explainer#shortTitle",
+        "Description": "https://example.org/talismans-south-park-ontology-explainer#description",
+        "ImageUrl": "https://example.org/talismans-south-park-ontology-explainer#imageUrl",
+        "ERBBuildPhase": "https://example.org/talismans-south-park-ontology-explainer#eRBBuildPhase",
+        "ERBEpic": "https://example.org/talismans-south-park-ontology-explainer#eRBEpic",
+        "ERBFeature": "https://example.org/talismans-south-park-ontology-explainer#eRBFeature",
+        "ERBEffortClass": "https://example.org/talismans-south-park-ontology-explainer#eRBEffortClass",
+        "DependsOnStory": "https://example.org/talismans-south-park-ontology-explainer#dependsOnStory",
+        "NeedsNewRulebookModelling": "https://example.org/talismans-south-park-ontology-explainer#needsNewRulebookModelling",
+        "SpikeCoveragePercent": "https://example.org/talismans-south-park-ontology-explainer#spikeCoveragePercent",
+        "RulebookGapNote": "https://example.org/talismans-south-park-ontology-explainer#rulebookGapNote",
+        "Roadblock": "https://example.org/talismans-south-park-ontology-explainer#roadblock",
+        "IsInScope": "https://example.org/talismans-south-park-ontology-explainer#isInScope",
+        "ERBRole": "https://example.org/talismans-south-park-ontology-explainer#eRBRole_ERBUserStories",
+        "Price": "https://example.org/talismans-south-park-ontology-explainer#price",
+        "Priority": "https://example.org/talismans-south-park-ontology-explainer#priority",
+        "IsOffered": "https://example.org/talismans-south-park-ontology-explainer#isOffered",
+        "IsIncludedByDefault": "https://example.org/talismans-south-park-ontology-explainer#isIncludedByDefault",
+        "IsRequired": "https://example.org/talismans-south-park-ontology-explainer#isRequired"
+      }
+    },
+    "ERBAcceptanceCriteria": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBAcceptanceCriteria",
+      "keyField": "ERBAcceptanceCriterionId",
+      "fields": {
+        "ERBAcceptanceCriterionId": "https://example.org/talismans-south-park-ontology-explainer#eRBAcceptanceCriterionId",
+        "ERBUserStory": "https://example.org/talismans-south-park-ontology-explainer#eRBUserStory",
+        "Criterion": "https://example.org/talismans-south-park-ontology-explainer#criterion",
+        "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder",
+        "DependsOnCriterion": "https://example.org/talismans-south-park-ontology-explainer#dependsOnCriterion",
+        "IsAccepted": "https://example.org/talismans-south-park-ontology-explainer#isAccepted",
+        "AcceptedAt": "https://example.org/talismans-south-park-ontology-explainer#acceptedAt",
+        "AcceptedBy": "https://example.org/talismans-south-park-ontology-explainer#acceptedBy"
+      }
+    },
+    "ERBProposalSections": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBProposalSections",
+      "keyField": "ERBProposalSectionId",
+      "fields": {
+        "ERBProposalSectionId": "https://example.org/talismans-south-park-ontology-explainer#eRBProposalSectionId",
+        "SectionKey": "https://example.org/talismans-south-park-ontology-explainer#sectionKey",
+        "Title": "https://example.org/talismans-south-park-ontology-explainer#title",
+        "Body": "https://example.org/talismans-south-park-ontology-explainer#body",
+        "Mode": "https://example.org/talismans-south-park-ontology-explainer#mode",
+        "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder",
+        "ClientVisible": "https://example.org/talismans-south-park-ontology-explainer#clientVisible"
+      }
+    },
+    "ERBStatusSnapshots": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBStatusSnapshots",
+      "keyField": "ERBStatusSnapshotId",
+      "fields": {
+        "ERBStatusSnapshotId": "https://example.org/talismans-south-park-ontology-explainer#eRBStatusSnapshotId",
+        "TakenAt": "https://example.org/talismans-south-park-ontology-explainer#takenAt",
+        "ERBBuildPhase": "https://example.org/talismans-south-park-ontology-explainer#eRBBuildPhase",
+        "StoriesInScope": "https://example.org/talismans-south-park-ontology-explainer#storiesInScope",
+        "CriteriaTotal": "https://example.org/talismans-south-park-ontology-explainer#criteriaTotal",
+        "CriteriaAccepted": "https://example.org/talismans-south-park-ontology-explainer#criteriaAccepted",
+        "UnitsTotal": "https://example.org/talismans-south-park-ontology-explainer#unitsTotal",
+        "UnitsAccepted": "https://example.org/talismans-south-park-ontology-explainer#unitsAccepted",
+        "AcceptedPercent": "https://example.org/talismans-south-park-ontology-explainer#acceptedPercent",
+        "Note": "https://example.org/talismans-south-park-ontology-explainer#note"
+      }
+    },
+    "ERBStoryDependencies": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBStoryDependencies",
+      "keyField": "ERBStoryDependencyId",
+      "fields": {
+        "ERBStoryDependencyId": "https://example.org/talismans-south-park-ontology-explainer#eRBStoryDependencyId",
+        "ERBUserStory": "https://example.org/talismans-south-park-ontology-explainer#eRBUserStory",
+        "DependsOnStory": "https://example.org/talismans-south-park-ontology-explainer#dependsOnStory",
+        "Note": "https://example.org/talismans-south-park-ontology-explainer#note"
+      }
+    },
+    "ERBProposalLines": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBProposalLines",
+      "keyField": "ERBProposalLineId",
+      "fields": {
+        "ERBProposalLineId": "https://example.org/talismans-south-park-ontology-explainer#eRBProposalLineId",
+        "Title": "https://example.org/talismans-south-park-ontology-explainer#title",
+        "Description": "https://example.org/talismans-south-park-ontology-explainer#description",
+        "Kind": "https://example.org/talismans-south-park-ontology-explainer#kind_ERBProposalLines",
+        "Basis": "https://example.org/talismans-south-park-ontology-explainer#basis",
+        "Amount": "https://example.org/talismans-south-park-ontology-explainer#amount",
+        "Percent": "https://example.org/talismans-south-park-ontology-explainer#percent",
+        "Hours": "https://example.org/talismans-south-park-ontology-explainer#hours",
+        "HourlyRate": "https://example.org/talismans-south-park-ontology-explainer#hourlyRate",
+        "Recurrence": "https://example.org/talismans-south-park-ontology-explainer#recurrence",
+        "YearlyAmount": "https://example.org/talismans-south-park-ontology-explainer#yearlyAmount",
+        "IsOptional": "https://example.org/talismans-south-park-ontology-explainer#isOptional",
+        "IsIncludedByDefault": "https://example.org/talismans-south-park-ontology-explainer#isIncludedByDefault",
+        "IsEstimate": "https://example.org/talismans-south-park-ontology-explainer#isEstimate",
+        "LineGroup": "https://example.org/talismans-south-park-ontology-explainer#lineGroup",
+        "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder"
+      }
+    },
+    "ERBDiscountTiers": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBDiscountTiers",
+      "keyField": "ERBDiscountTierId",
+      "fields": {
+        "ERBDiscountTierId": "https://example.org/talismans-south-park-ontology-explainer#eRBDiscountTierId",
+        "Title": "https://example.org/talismans-south-park-ontology-explainer#title",
+        "MinimumAmount": "https://example.org/talismans-south-park-ontology-explainer#minimumAmount",
+        "Percent": "https://example.org/talismans-south-park-ontology-explainer#percent",
+        "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder"
+      }
     }
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 143,
-    "fromAbsence": 87,
+    "derivedFields": 144,
+    "fromAbsence": 88,
     "neverFromAbsence": 56,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
@@ -1074,6 +1350,14 @@
       },
       {
         "table": "Statements",
+        "field": "IsMadeLast",
+        "restsOn": [],
+        "inherits": [
+          "Statements.LatestSiblingActivationSeq"
+        ]
+      },
+      {
+        "table": "Statements",
         "field": "IsNextToAdd",
         "restsOn": [],
         "inherits": [
@@ -1298,5 +1582,6 @@
         ]
       }
     ]
-  }
+  },
+  "closures": []
 }

@@ -257,6 +257,7 @@ _ƒ đánh dấu cột được tính._
 | Source | Được xác định theo thứ tự ưu tiên: built in source text nếu cờ “built in” được bật; trong mọi trường hợp còn lại, user source text. | _Order 2. Where a listed fact came from._ |
 | Subject Property Key | Được tính bằng subject, tiếp theo là “|”, tiếp theo là property. | _Order 1. Groups the values one subject has for one property._ |
 | Latest Sibling Activation Seq | Giá trị lớn nhất của trường “activation seq” trên các statements liên quan đến statement đó. | _Order 2. The most recent activation among this subject's values for this property._ |
+| Is Made Last | Đúng khi tất cả các điều kiện sau đều đúng: activation seq lớn hơn 0 và activation seq là latest sibling activation seq. | _Order 3. Switched on at some time, and the most recently switched on of this subject's values for this property. Switching it on again needs no new activation number, so a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
 | Is in Effect | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và ít nhất một trong các điều kiện sau đúng: cờ “property has one current value” không được bật hoặc activation seq là latest sibling activation seq. | _Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
 | Listed Unit | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “listed” được bật; trong mọi trường hợp còn lại, 0. | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “in effect” được bật; trong mọi trường hợp còn lại, 0. | _Order 4. 1 when the fact is in effect._ |
@@ -292,11 +293,11 @@ _ƒ đánh dấu cột được tính._
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Inverse Firings ƒ | Count of Symmetric Firings ƒ | Holds Before Chain ƒ | Count of Chain Firings ƒ | Holds Before Typing ƒ | Count of Type Firings ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Pre Chain Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | 1 | 1 | 0 | false | 0 | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 1 | 0 | 0 | — | 1.0 | — | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is Made Last ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Inverse Firings ƒ | Count of Symmetric Firings ƒ | Holds Before Chain ƒ | Count of Chain Firings ƒ | Holds Before Typing ƒ | Count of Type Firings ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Pre Chain Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 1 | 0 | 0 | — | 1.0 | — | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | — | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | — | 0.0 | — | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false |
 
 _ƒ đánh dấu cột được tính._
 
@@ -533,7 +534,7 @@ _ƒ đánh dấu cột được tính._
 | **Engine** | The execution engines the page can be computed by. Each is a build output of this rulebook. | — |
 | Label | Thuộc tính đã được định nghĩa. | _The engine's name in the switcher._ |
 | Substrate | Thuộc tính đã được định nghĩa. | _The conformance harness's name for this substrate._ |
-| Is Default | Đúng khi chuỗi rỗng. | _The engine a new visitor starts on._ |
+| Is Default | Đúng khi chuỗi rỗng. | _The engine Talisman's explainer (the first view) is computed by, as her page runs in TypeScript in the browser; also the one a new visitor starts on in the tools._ |
 | Description | Thuộc tính đã được định nghĩa. | _What computes the page on this engine._ |
 | Sort Order | Thuộc tính đã được định nghĩa. | _Position in the switcher._ |
 | Name | Có cùng giá trị với trường “label” của chính engine đó. | _Order 1. The engine's name._ |
@@ -543,8 +544,8 @@ _ƒ đánh dấu cột được tính._
 
 | Label | Substrate | Is Default | Description | Sort Order | Name ƒ |
 |---|---|---|---|---|---|
-| Postgres views | effortless-postgres | true | Every value is a column of a generated view; the database computes it when the page reads it. | 1 | Postgres views |
-| TypeScript | effortless-typescript | false | The generated TypeScript computes every field from the same rows, with no database. | 2 | TypeScript |
+| Postgres views | effortless-postgres | false | Every value is a column of a generated view; the database computes it when the page reads it. | 1 | Postgres views |
+| TypeScript | effortless-typescript | true | The generated TypeScript computes every field from the same rows, with no database. | 2 | TypeScript |
 | OWL and SHACL rules | effortless-owl | false | The generated ontology and SHACL rules, run over the same rows by a SPARQL engine. | 3 | OWL and SHACL rules |
 
 _ƒ đánh dấu cột được tính._
@@ -575,6 +576,324 @@ _ƒ đánh dấu cột được tính._
 
 </details>
 
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
+| Table Name | Thuộc tính đã được định nghĩa. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
+| Description | Thuộc tính đã được định nghĩa. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
+| Is Meta Table | Đúng khi chuỗi rỗng. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
+| Is Tenant Scoped | Đúng khi chuỗi rỗng. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
+| Tenant Parent Table | Thuộc tính đã được định nghĩa. | _For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through._ |
+| Tenant Parent Field | Thuộc tính đã được định nghĩa. | _The field on this table that points at TenantParentTable, when tenancy is inherited from a parent._ |
+| Sort Order | Thuộc tính đã được định nghĩa. | _Display order in lists and reports._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Field** | One row per field of every table in this rulebook, mirrored by the Sync step. Field-level permissions point at these rows. | — |
+| ERB Table | Thuộc tính đã được định nghĩa. | _The table this field belongs to._ |
+| Field Name | Thuộc tính đã được định nghĩa. | _The field name as it appears in the rulebook schema._ |
+| Field Type | Thuộc tính đã được định nghĩa. | _How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table._ |
+| Datatype | Thuộc tính đã được định nghĩa. | _The rulebook datatype: string, integer, number, boolean, datetime._ |
+| Is Primary Key | Đúng khi chuỗi rỗng. | _True for the field that identifies a row of its table._ |
+| Description | Thuộc tính đã được định nghĩa. | _What this field means. Copied from the rulebook on first sync and never overwritten afterwards._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Role** | A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views. | — |
+| Title | Thuộc tính đã được định nghĩa. | _Human-readable name shown in the editor._ |
+| Description | Thuộc tính đã được định nghĩa. | _What this role is for and who typically holds it._ |
+| Default CRUD | Thuộc tính đã được định nghĩa. | _Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override._ |
+| Default Row Filter | Thuộc tính đã được định nghĩa. | _Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter._ |
+| Is Admin Equivalent | Đúng khi chuỗi rỗng. | _True for a role that bypasses every restriction and sees every table and row._ |
+| Is Tenant Exempt | Đúng khi chuỗi rỗng. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
+| Sort Order | Thuộc tính đã được định nghĩa. | _Display order._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Title | Description | Default CRUD | Default Row Filter | Is Admin Equivalent | Is Tenant Exempt | Sort Order |
+|---|---|---|---|---|---|---|
+| Administrator | Sees and changes everything. The project owner holds it. | CRUD | — | true | true | 1 |
+| Reader | A visitor who explores the ontology, adds facts and switches rules to see what follows. | CRUD | — | false | false | 2 |
+| Ontology editor | The person who keeps the cast, facts and rules up to date. | CRUD | — | false | false | 3 |
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB User** | The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id. | — |
+| Email Address | Thuộc tính đã được định nghĩa. | _The email address the user signs in with. Unique._ |
+| Display Name | Thuộc tính đã được định nghĩa. | _Name shown in the application._ |
+| ERB Role | Thuộc tính đã được định nghĩa. | _The role this user holds._ |
+| External User ID | Thuộc tính đã được định nghĩa. | _The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email._ |
+| Is Active | Đúng khi chuỗi rỗng. | _False disables the account without deleting its history._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Email Address | Display Name | External User ID | Is Active |
+|---|---|---|---|
+| ej@effortlessapi.com | Ej effortless | — | true |
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Role Table Permission** | A per-table override of one role default CRUD and row filter. A table with no row here inherits the role defaults. | — |
+| ERB Role | Thuộc tính đã được định nghĩa. | _The role this override belongs to._ |
+| ERB Table | Thuộc tính đã được định nghĩa. | _The table being overridden._ |
+| CRUD | Thuộc tính đã được định nghĩa. | _Permissions for this table as a subset of C, R, U and D. Empty means no access._ |
+| Row Filter | Thuộc tính đã được định nghĩa. | _Row restriction for this table as a predicate; may use {{variable}} placeholders. Empty falls back to the role default filter._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Role Field Permission** | A per-field override for one role, used to hide or protect individual columns such as cost, margin or personal data that the table-level grant would otherwise expose. | — |
+| ERB Role | Thuộc tính đã được định nghĩa. | _The role this override belongs to._ |
+| ERB Field | Thuộc tính đã được định nghĩa. | _The field being overridden._ |
+| CRUD | Thuộc tính đã được định nghĩa. | _Permissions for this field as a subset of C, R, U and D. Omitting R removes the column from the role view; omitting U removes it from the role update grant._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Context Variable** | The identity facts a row filter may refer to as {{name}}. Each becomes a generated helper function app.name() that reads the current transaction token or resolves from other helpers. Seeded with user_id, email and role. | — |
+| Datatype | Thuộc tính đã được định nghĩa. | _The value type: string, integer, number or boolean. Drives the cast applied in generated SQL._ |
+| Source | Thuộc tính đã được định nghĩa. | _jwt-claim to read a claim from the transaction token, or resolver to compute the value with ResolverSql._ |
+| Claim Path | Thuộc tính đã được định nghĩa. | _For jwt-claim: the claim to read, for example email or app_metadata.tenant._ |
+| Resolver SQL | Thuộc tính đã được định nghĩa. | _For resolver: a SQL expression returning one value; may call other helpers such as app.email()._ |
+| Description | Thuộc tính đã được định nghĩa. | _What this variable represents and where its value ultimately comes from._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Datatype | Source | Claim Path | Resolver SQL | Description |
+|---|---|---|---|---|
+| string | jwt-claim | sub | — | The identity provider subject of the signed-in user. |
+| string | jwt-claim | email | — | The email address of the signed-in user. |
+| string | resolver | — | select erb_role from public.vw_erb_users where lower(email_address) = lower(app.email()) limit 1 | The role of the signed-in user, looked up in ERBUsers by email. |
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Package** | The commercial packages work is sold in. Every epic and feature routes to one package. | — |
+| Title | Thuộc tính đã được định nghĩa. | _Package name shown in the report._ |
+| Description | Thuộc tính đã được định nghĩa. | _One or two sentences on what the package gives, shown under its title on the proposal._ |
+| Primary Phase | Thuộc tính đã được định nghĩa. | _The build phase this package is mainly delivered in._ |
+| Sort Order | Thuộc tính đã được định nghĩa. | _Display order._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Epic** | The large themes user stories are grouped under. Each epic belongs to one package. | — |
+| Title | Thuộc tính đã được định nghĩa. | _Epic name shown in the report._ |
+| Description | Thuộc tính đã được định nghĩa. | _One line on what the epic covers, shown under its title on the proposal._ |
+| Price Adjustment | Thuộc tính đã được định nghĩa. | _The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none._ |
+| Single Package | Đúng khi chuỗi rỗng. | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
+| Image URL | Thuộc tính đã được định nghĩa. | _A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| ERB Package | Thuộc tính đã được định nghĩa. | _The package this epic is sold as part of._ |
+| Sort Order | Thuộc tính đã được định nghĩa. | _Display order within the package._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Title | Description | Price Adjustment | Single Package | Image URL | Sort Order |
+|---|---|---|---|---|---|
+| The explainer page | What a reader can do on day one: see the cast and their links, add a fact, flip a rule and be told why something follows. | — | — | — | 1 |
+| Making it your own | How an editor changes the people, places, facts and rules, keeps the changes and checks the answers agree. | — | — | — | 2 |
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Feature** | A concrete capability within an epic. Stories point at a feature, and the feature routes them to a package. | — |
+| Title | Thuộc tính đã được định nghĩa. | _Feature name._ |
+| ERB Epic | Thuộc tính đã được định nghĩa. | _The epic this feature belongs to._ |
+| ERB Package | Thuộc tính đã được định nghĩa. | _The package this feature is delivered in; blank inherits the epic package._ |
+| Sort Order | Thuộc tính đã được định nghĩa. | _Display order within the epic._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Effort Class** | Complexity bands a story is placed in. The weight multiplies acceptance criteria into units of work, so it moves the price. The most demanding band must be named G3. | — |
+| Title | Thuộc tính đã được định nghĩa. | _Band name such as Routine or Demanding._ |
+| Complexity Weight | Thuộc tính đã được định nghĩa. | _Multiplier applied per acceptance criterion. Must be non-zero for any band a story uses._ |
+| Sort Order | Thuộc tính đã được định nghĩa. | _Display order from easiest to hardest._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Title | Complexity Weight | Sort Order |
+|---|---|---|
+| Routine | 1 | 1 |
+| Involved | 1.6 | 2 |
+| Demanding | 2.5 | 3 |
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Delivery Discipline** | How every quoted price divides across kinds of work. The client-visible shares must sum to 100. | — |
+| Title | Thuộc tính đã được định nghĩa. | _Discipline name._ |
+| Share Percent | Thuộc tính đã được định nghĩa. | _Percentage of every price attributed to this discipline._ |
+| Description | Thuộc tính đã được định nghĩa. | _What this discipline covers._ |
+| Client Visible | Đúng khi chuỗi rỗng. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
+| Sort Order | Thuộc tính đã được định nghĩa. | _Display order._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Title | Share Percent | Description | Client Visible | Sort Order |
+|---|---|---|---|---|
+| Build | 70 | Modelling and generation. | true | 1 |
+| Assurance | 30 | Testing and acceptance. | true | 2 |
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Build Phase** | The phases work is scheduled and priced in. Exactly one phase is the current bid. | — |
+| Phase Number | Thuộc tính đã được định nghĩa. | _Ordinal of this phase in the plan._ |
+| Title | Thuộc tính đã được định nghĩa. | _Phase name shown in the report._ |
+| Description | Thuộc tính đã được định nghĩa. | _One or two sentences on what the phase delivers, shown under its title on the proposal._ |
+| Price Adjustment | Thuộc tính đã được định nghĩa. | _The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices._ |
+| Single Package | Đúng khi chuỗi rỗng. | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
+| Image URL | Thuộc tính đã được định nghĩa. | _A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| Quoted Price | Thuộc tính đã được định nghĩa. | _The price quoted for this phase, in the currency of the proposal._ |
+| Duration Months | Thuộc tính đã được định nghĩa. | _Planned duration in months._ |
+| Phase Kind | Thuộc tính đã được định nghĩa. | _fixed-price, time-and-materials or priced-option. Drives the commercial grouping._ |
+| Is Current Bid | Đúng khi chuỗi rỗng. | _True for the single phase this document is asking for._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Phase Number | Title | Description | Price Adjustment | Single Package | Image URL | Quoted Price | Duration Months | Phase Kind | Is Current Bid |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | The first release | A working explainer for your ontology: readers see the town as a graph, add facts, switch rules on and off and see why each conclusion holds, and your editors keep the facts up to date in grids and Excel. Everything computes from one rulebook, so the answers on the page are always the answers of the rules. | — | — | — | — | — | fixed-price | true |
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB User Story** | The atom of scope: one selectable piece of work, placed in a phase, an epic, a feature and an effort class. | — |
+| Req ID | Thuộc tính đã được định nghĩa. | _The requirement identifier shown to the client, for example ACC-01._ |
+| Story Text | Thuộc tính đã được định nghĩa. | _The story in the form: as a role I can do something so that outcome._ |
+| Short Title | Thuộc tính đã được định nghĩa. | _What the person gets, in a few words, the line the proposal leads with (for example "My wallet"). Blank shows the story text._ |
+| Description | Thuộc tính đã được định nghĩa. | _What the story gives, as the proposal tells it: a sentence or a short paragraph in plain words (Markdown). The story text stays the formal statement._ |
+| Image URL | Thuộc tính đã được định nghĩa. | _A picture shown with the story on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| ERB Build Phase | Thuộc tính đã được định nghĩa. | _The phase this story is delivered in._ |
+| ERB Epic | Thuộc tính đã được định nghĩa. | _The epic this story sits under. Read directly, not inferred through the feature._ |
+| ERB Feature | Thuộc tính đã được định nghĩa. | _The feature this story implements._ |
+| ERB Effort Class | Thuộc tính đã được định nghĩa. | _The complexity band, chosen by what the work is._ |
+| Depends on Story | Thuộc tính đã được định nghĩa. | _A story that must exist before this one. Drives the scope cascade; must be acyclic._ |
+| Needs New Rulebook Modelling | Đúng khi chuỗi rỗng. | _True when delivering this story requires new core modelling in the rulebook._ |
+| Spike Coverage Percent | Thuộc tính đã được định nghĩa. | _How much of this story was prototyped before the bid, as a percentage._ |
+| Rulebook Gap Note | Thuộc tính đã được định nghĩa. | _The note shown when the story needs new modelling._ |
+| Roadblock | Thuộc tính đã được định nghĩa. | _When set, the story is waiting on someone outside the build._ |
+| Is in Scope | Đúng khi chuỗi rỗng. | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
+| ERB Role | Thuộc tính đã được định nghĩa. | _The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off._ |
+| Price | Thuộc tính đã được định nghĩa. | _The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price._ |
+| Priority | Thuộc tính đã được định nghĩa. | _Order of importance, 1 first. The proposal menu lists stories in this order within an epic._ |
+| Is Offered | Đúng khi chuỗi rỗng. | _False keeps the story off the proposal menu. Blank counts as offered._ |
+| Is Included by Default | Đúng khi chuỗi rỗng. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
+| Is Required | Đúng khi chuỗi rỗng. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Req ID | Story Text | Short Title | Description | Image URL | Needs New Rulebook Modelling | Spike Coverage Percent | Rulebook Gap Note | Roadblock | Is in Scope | ERB Role | Price | Priority | Is Offered | Is Included by Default | Is Required |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| US-001 | As a Reader, I can see the people, places and classes as a graph with their links, so that I understand who is related to whom. | See the town as a graph | The first thing a reader sees: every person and place with a portrait, and the stated facts drawn as links between them. | — | — | — | — | — | false | customer | 200 | 1 | true | true | true |
+| US-002 | As a Reader, I can state a new fact, so that I see what follows from it. | Add a fact and watch it ripple | A small form to say something new about the cast; the graph updates and anything newly concluded is marked as concluded. | — | — | — | — | — | false | customer | 200 | 2 | true | true | false |
+| US-003 | As a Reader, I can switch each rule on or off, so that I see what each rule contributes. | Switch the rules on and off | One switch per rule. Turning one off removes what only it concluded; turning it on brings it back. | — | — | — | — | — | false | customer | 200 | 3 | true | true | true |
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Acceptance Criterion** | What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger. | — |
+| ERB User Story | Thuộc tính đã được định nghĩa. | _The story this criterion belongs to._ |
+| Criterion | Thuộc tính đã được định nghĩa. | _The testable statement._ |
+| Sort Order | Thuộc tính đã được định nghĩa. | _The order criteria are read in._ |
+| Depends on Criterion | Thuộc tính đã được định nghĩa. | _A criterion that must pass before this one is meaningful._ |
+| Is Accepted | Đúng khi chuỗi rỗng. | _True once the client has accepted this criterion as met._ |
+| Accepted At | Thuộc tính đã được định nghĩa. | _When IsAccepted was last set true. Cleared when the acceptance is withdrawn._ |
+| Accepted by | Thuộc tính đã được định nghĩa. | _Who accepted it: an email address or a name. Blank when the editor does not know._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Criterion | Sort Order | Is Accepted | Accepted At | Accepted by |
+|---|---|---|---|---|
+| Every person and place in the cast appears as a node with a portrait or a label. | 1 | false | — | — |
+| Each stated fact is drawn as a labelled link between its two nodes. | 2 | false | — | — |
+| The graph fits and is readable on a phone screen 360px wide. | 3 | false | — | — |
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Proposal Section** | Your own prose for the proposal, keyed by section. A meta table that drives the document only. | — |
+| Section Key | Thuộc tính đã được định nghĩa. | _Which section this targets, for example what-this-is or cost-curve._ |
+| Title | Thuộc tính đã được định nghĩa. | _Heading override; blank keeps the shipped heading._ |
+| Body | Thuộc tính đã được định nghĩa. | _The prose. Supports **bold**, *italic* and {placeholder} facts._ |
+| Mode | Thuộc tính đã được định nghĩa. | _replace, append or prepend; default append._ |
+| Sort Order | Thuộc tính đã được định nghĩa. | _Order within a section key._ |
+| Client Visible | Đúng khi chuỗi rỗng. | _False hides this row from the client-facing document._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Section Key | Title | Body | Mode | Sort Order | Client Visible |
+|---|---|---|---|---|---|
+| masthead | The South Park Ontology Explainer | — | — | 1 | true |
+| thesis | An ontology people can poke, and be told why | A page where readers add a fact, flip a rule and see exactly what follows and why, backed by editing tools for the people who keep it current. You pick from {{stories}} stories; your pick comes to {{total}}. | — | 2 | true |
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Status Snapshot** | The delivery status at one moment, appended whenever acceptance or scope changes, so progress over time is a list of rows (a burn-up), not git archaeology. Counts cover the in-scope stories only. | — |
+| Taken At | Thuộc tính đã được định nghĩa. | _When this status was recorded._ |
+| ERB Build Phase | Thuộc tính đã được định nghĩa. | _The phase that was the current bid when the snapshot was taken._ |
+| Stories in Scope | Thuộc tính đã được định nghĩa. | _How many stories were in scope._ |
+| Criteria Total | Thuộc tính đã được định nghĩa. | _Acceptance criteria across the in-scope stories._ |
+| Criteria Accepted | Thuộc tính đã được định nghĩa. | _Of those, how many were accepted._ |
+| Units Total | Thuộc tính đã được định nghĩa. | _Units of work in scope: criteria times their story effort weight._ |
+| Units Accepted | Thuộc tính đã được định nghĩa. | _Units of work accepted._ |
+| Accepted Percent | Thuộc tính đã được định nghĩa. | _UnitsAccepted as a percentage of UnitsTotal, 0 to 100._ |
+| Note | Thuộc tính đã được định nghĩa. | _What changed, for example criterion acc-01-a accepted._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Story Dependency** | One row per prerequisite: the story cannot be delivered without the one it depends on. A story may need several. Together with ERBUserStories.DependsOnStory these edges must stay acyclic; picking a story brings every prerequisite, dropping one takes every dependent. | — |
+| ERB User Story | Thuộc tính đã được định nghĩa. | _The story that has the prerequisite._ |
+| Depends on Story | Thuộc tính đã được định nghĩa. | _The story it needs first._ |
+| Note | Thuộc tính đã được định nghĩa. | _Why the dependency exists, when it is not obvious._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Proposal Line** | Proposal lines beyond the stories: a deliverable we build, a service, a licence, maintenance, or a third party cost passed through at cost. Every amount is a stored number. The build total of a pick is its stories plus its one-time build lines; a percent line is a percent of that build total, worked out at pick time. | — |
+| Title | Thuộc tính đã được định nghĩa. | _The line as the customer reads it._ |
+| Description | Thuộc tính đã được định nghĩa. | _What it covers._ |
+| Kind | Thuộc tính đã được định nghĩa. | _build (a deliverable we build: counts toward the build total), service (time-based work such as lab or field-trial support), license, maintenance, pass-through (a third party cost charged at cost: never discounted, shown apart from our price) or other._ |
+| Basis | Thuộc tính đã được định nghĩa. | _fixed (Amount), percent (Percent of the picked build total: stories plus one-time build lines) or hourly (Hours times HourlyRate)._ |
+| Amount | Thuộc tính đã được định nghĩa. | _The amount of a fixed line._ |
+| Percent | Thuộc tính đã được định nghĩa. | _The percent of a percent line, 0 to 100._ |
+| Hours | Thuộc tính đã được định nghĩa. | _The hours of an hourly line._ |
+| Hourly Rate | Thuộc tính đã được định nghĩa. | _The rate of an hourly line._ |
+| Recurrence | Thuộc tính đã được định nghĩa. | _one-time, monthly or yearly._ |
+| Yearly Amount | Thuộc tính đã được định nghĩa. | _For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only._ |
+| Is Optional | Đúng khi chuỗi rỗng. | _True lets the customer leave the line out._ |
+| Is Included by Default | Đúng khi chuỗi rỗng. | _For an optional line: true ticks it when the proposal first opens._ |
+| Is Estimate | Đúng khi chuỗi rỗng. | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
+| Line Group | Thuộc tính đã được định nghĩa. | _The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind._ |
+| Sort Order | Thuộc tính đã được định nghĩa. | _Display order._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Discount Tier** | Volume discount tiers. When the discountable total of a pick (every one-time line and story that is not pass-through) reaches MinimumAmount, Percent comes off it; the highest tier reached applies. Recurring and pass-through amounts are never discounted. | — |
+| Title | Thuộc tính đã được định nghĩa. | _The tier as the customer reads it._ |
+| Minimum Amount | Thuộc tính đã được định nghĩa. | _The discountable total at which the tier starts._ |
+| Percent | Thuộc tính đã được định nghĩa. | _The discount, 0 to 100._ |
+| Sort Order | Thuộc tính đã được định nghĩa. | _Display order._ |
+
 ## 2 Kiểu dữ kiện
 
 - Mỗi **firing kind** tham chiếu đến đúng một **rule**
@@ -598,6 +917,26 @@ _ƒ đánh dấu cột được tính._
 - Mỗi **scenario fact change** tham chiếu đến đúng một **property**
 - Mỗi **scenario rule setting** tham chiếu đến đúng một **scenario**
 - Mỗi **scenario rule setting** tham chiếu đến đúng một **rule**
+- Mỗi **ERB table** có thể tham chiếu đến một **ERB table**
+- Mỗi **ERB field** có thể tham chiếu đến một **ERB table**
+- Mỗi **ERB user** có thể tham chiếu đến một **ERB role**
+- Mỗi **ERB role table permission** có thể tham chiếu đến một **ERB role**
+- Mỗi **ERB role table permission** có thể tham chiếu đến một **ERB table**
+- Mỗi **ERB role field permission** có thể tham chiếu đến một **ERB role**
+- Mỗi **ERB role field permission** có thể tham chiếu đến một **ERB field**
+- Mỗi **ERB package** có thể tham chiếu đến một **ERB build phase**
+- Mỗi **ERB epic** có thể tham chiếu đến một **ERB package**
+- Mỗi **ERB feature** có thể tham chiếu đến một **ERB epic**
+- Mỗi **ERB feature** có thể tham chiếu đến một **ERB package**
+- Mỗi **ERB user story** có thể tham chiếu đến một **ERB build phase**
+- Mỗi **ERB user story** có thể tham chiếu đến một **ERB epic**
+- Mỗi **ERB user story** có thể tham chiếu đến một **ERB feature**
+- Mỗi **ERB user story** có thể tham chiếu đến một **ERB effort class**
+- Mỗi **ERB user story** có thể tham chiếu đến một **ERB user story**
+- Mỗi **ERB acceptance criterion** có thể tham chiếu đến một **ERB user story**
+- Mỗi **ERB acceptance criterion** có thể tham chiếu đến một **ERB acceptance criterion**
+- Mỗi **ERB status snapshot** có thể tham chiếu đến một **ERB build phase**
+- Mỗi **ERB story dependency** có thể tham chiếu đến một **ERB user story**
 
 ## 3 Quy tắc tác nghiệp
 
@@ -713,92 +1052,93 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-55 Source** | Trường “source” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. built in source text, nếu cờ “built in” được bật;<br>2. trong mọi trường hợp còn lại, user source text. |
 | **DR-56 Subject Property Key** | Trường “subject property key” của mỗi statement được tính bằng subject, tiếp theo là “|”, tiếp theo là property. |
 | **DR-57 Latest Sibling Activation Seq** | Trường “latest sibling activation seq” của mỗi statement là giá trị lớn nhất của trường “activation seq” trên các statements liên quan đến statement đó. |
-| **DR-58 Is in Effect** | Mỗi statement được coi là “in effect” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và ít nhất một trong các điều kiện sau đúng: cờ “property has one current value” không được bật hoặc activation seq là latest sibling activation seq. |
-| **DR-59 Listed Unit** | Trường “listed unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “listed” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-60 In Effect Unit** | Trường “in effect unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “in effect” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-61 Listed Off Unit** | Trường “listed off unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “listed” được bật và cờ “in effect” không được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-62 Is Next to Add** | Mỗi statement được coi là “next to add” nếu tất cả các điều kiện sau đều đúng: listed off unit là 1 và sort order là next fact sort order. |
-| **DR-63 Count of Inverse Firings** | Trường “count of inverse firings” của mỗi statement là giá trị tổng cộng của trường “inverse fired unit” trên các firings liên quan đến statement đó. |
-| **DR-64 Count of Symmetric Firings** | Trường “count of symmetric firings” của mỗi statement là giá trị tổng cộng của trường “symmetric fired unit” trên các firings liên quan đến statement đó. |
-| **DR-65 Holds Before Chain** | Mỗi statement được coi là thỏa điều kiện “holds before chain” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect, count of inverse firings lớn hơn 0 và count of symmetric firings lớn hơn 0 và đúng. |
-| **DR-66 Count of Chain Firings** | Trường “count of chain firings” của mỗi statement là giá trị tổng cộng của trường “chain fired unit” trên các firings liên quan đến statement đó. |
-| **DR-67 Holds Before Typing** | Mỗi statement được coi là thỏa điều kiện “holds before typing” nếu kết quả của hàm IF trên kết quả của hàm OR trên holds before chain và count of chain firings lớn hơn 0 và đúng. |
-| **DR-68 Count of Type Firings** | Trường “count of type firings” của mỗi statement là giá trị tổng cộng của trường “type fired unit” trên các firings liên quan đến statement đó. |
-| **DR-69 Holds** | Mỗi statement được đánh dấu là “holds” nếu kết quả của hàm IF trên kết quả của hàm OR trên holds before typing và count of type firings lớn hơn 0 và đúng. |
-| **DR-70 Is Conclusion** | Mỗi statement được coi là “conclusion” nếu kết quả của hàm IF trên kết quả của hàm AND trên holds và cờ “in effect” không được bật và đúng. |
-| **DR-71 Holds Unit** | Trường “holds unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “holds” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-72 Conclusion Unit** | Trường “conclusion unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “conclusion” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-73 Parent Unit** | Trường “parent unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “isParentOf”;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-74 Grandparent Unit** | Trường “grandparent unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “isGrandparentOf”;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-75 Place Unit** | Trường “place unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “attends”;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-76 First Pre Chain Order Key** | Trường “first pre chain order key” của mỗi statement là giá trị nhỏ nhất của trường “pre chain order key” trên các firings liên quan đến statement đó, chỉ tính các bản ghi là “pre chain fired unit”. |
-| **DR-77 Snap Position** | Trường “snap position” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. sort order, nếu cờ “in effect” được bật;<br>2. 100000 cộng first pre chain order key, nếu cờ “holds before chain” được bật;<br>3. trong mọi trường hợp còn lại, 0. |
-| **DR-78 First Fired Order Key** | Trường “first fired order key” của mỗi statement là giá trị nhỏ nhất của trường “order key” trên các firings liên quan đến statement đó, chỉ tính các bản ghi là “fired unit”. |
-| **DR-79 Count of Chosen Firings** | Trường “count of chosen firings” của mỗi statement là giá trị tổng cộng của trường “chosen unit” trên các firings liên quan đến statement đó. |
-| **DR-80 Subject Node Key** | Trường “subject node key” của mỗi statement có cùng giá trị với trường “subject” của chính statement đó. |
-| **DR-81 Object Node Key** | Trường “object node key” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. “literal|”, tiếp theo là object value, tiếp theo là “|”, tiếp theo là property datatype, nếu object thing để trống;<br>2. trong mọi trường hợp còn lại, object thing. |
-| **DR-82 Subject Node Kind** | Trường “subject node kind” của mỗi statement được lấy từ bản ghi liên kết qua trường “subject”. |
-| **DR-83 Object Thing Node Kind** | Trường “object thing node kind” của mỗi statement được lấy từ bản ghi liên kết qua trường “object thing”. |
-| **DR-84 Object Node Kind** | Trường “object node kind” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. “value”, nếu object thing để trống;<br>2. trong mọi trường hợp còn lại, object thing node kind. |
-| **DR-85 Object Value Node Label** | Trường “object value node label” của mỗi statement được lấy từ bản ghi liên kết qua trường “property”. |
-| **DR-86 Count of Violations As First** | Trường “count of violations as first” của mỗi statement là giá trị tổng cộng của trường “violation unit” trên các disjoint checks liên quan đến statement đó. |
-| **DR-87 Count of Violations As Second** | Trường “count of violations as second” của mỗi statement là giá trị tổng cộng của trường “violation unit” trên các disjoint checks liên quan đến statement đó. |
-| **DR-88 Is in Contradiction** | Mỗi statement được coi là “in contradiction” nếu ít nhất một trong các điều kiện sau đúng: count of violations as first lớn hơn 0 hoặc count of violations as second lớn hơn 0. |
-| **DR-89 Rule Enabled** | Trường “rule enabled” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “rule” là “enabled”. |
-| **DR-90 Kind Wording** | Trường “kind wording” của mỗi firing được lấy từ bản ghi liên kết qua trường “kind”. |
-| **DR-91 Kind Sort Order** | Trường “kind sort order” của mỗi firing được lấy từ bản ghi liên kết qua trường “kind”. |
-| **DR-92 Target Name** | Trường “target name” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-93 Target Subject Label** | Trường “target subject label” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-94 Target Property Label** | Trường “target property label” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-95 Target Object Text** | Trường “target object text” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-96 Target is Conclusion** | Trường “target is conclusion” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “target” là “conclusion”. |
-| **DR-97 Target Subject Node Key** | Trường “target subject node key” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-98 Target Object Node Key** | Trường “target object node key” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-99 Target First Fired Order Key** | Trường “target first fired order key” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-100 First Words** | Trường “first words” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-101 Second Words** | Trường “second words” của mỗi firing được lấy từ bản ghi liên kết qua trường “second”. |
-| **DR-102 First is in Effect** | Trường “first is in effect” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” là “in effect”. |
-| **DR-103 First Holds Before Chain** | Trường “first holds before chain” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds before chain”. |
-| **DR-104 Second Holds Before Chain** | Trường “second holds before chain” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “second” thỏa điều kiện “holds before chain”. |
-| **DR-105 First Holds Before Typing** | Trường “first holds before typing” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds before typing”. |
-| **DR-106 First Property** | Trường “first property” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-107 First Property Domain Class** | Trường “first property domain class” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-108 First Property Range Class** | Trường “first property range class” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-109 First Sort Order** | Trường “first sort order” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-110 Second is in Effect** | Trường “second is in effect” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “second” là “in effect”. |
-| **DR-111 First Snap Position** | Trường “first snap position” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-112 Second Snap Position** | Trường “second snap position” của mỗi firing được lấy từ bản ghi liên kết qua trường “second”. |
-| **DR-113 Inverse Fired Unit** | Trường “inverse fired unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật, kind là “inverse” và cờ “first is in effect” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-114 Symmetric Fired Unit** | Trường “symmetric fired unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật, kind là “symmetric” và cờ “first is in effect” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-115 Chain Fired Unit** | Trường “chain fired unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật, kind là “chain”, cờ “first holds before chain” được bật và cờ “second holds before chain” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-116 Type Fired Unit** | Trường “type fired unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật; ít nhất một trong các điều kiện sau đúng: kind là “domain” hoặc kind là “range”; và cờ “first holds before typing” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-117 Fired Unit** | Trường “fired unit” của mỗi firing được tính bằng inverse fired unit cộng symmetric fired unit cộng chain fired unit cộng type fired unit. |
-| **DR-118 Pre Chain Fired Unit** | Trường “pre chain fired unit” của mỗi firing được tính bằng inverse fired unit cộng symmetric fired unit. |
-| **DR-119 Pre Chain Order Key** | Trường “pre chain order key” của mỗi firing được tính bằng first sort order nhân 10 cộng kind sort order. |
-| **DR-120 Round** | Trường “round” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 2, nếu tất cả các điều kiện sau đều đúng: kind là “chain” và không xảy ra việc tất cả các điều kiện sau đều đúng: cờ “first is in effect” được bật và cờ “second is in effect” được bật;<br>2. trong mọi trường hợp còn lại, 1. |
-| **DR-121 Order Key** | Trường “order key” của mỗi firing được tính bằng round nhân 1000000000000000 cộng first snap position nhân 100000000 cộng kind sort order nhân 10000000 cộng 0 nếu second để trống, trong mọi trường hợp còn lại là second snap position. |
-| **DR-122 Is Chosen** | Mỗi firing được coi là “chosen” nếu tất cả các điều kiện sau đều đúng: fired unit là 1, cờ “target is conclusion” được bật và order key là target first fired order key. |
-| **DR-123 Chosen Unit** | Trường “chosen unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “chosen” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-124 Card Text** | Trường “card text” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. “Worked out by the ”, tiếp theo là kind wording, tiếp theo là “ from “”, tiếp theo là first words, tiếp theo là “””, tiếp theo là “ and “”, tiếp theo là second words, tiếp theo là “”” nếu kind là “chain”, trong mọi trường hợp còn lại là “ and “”, tiếp theo là first property, tiếp theo là “ has domain ”, tiếp theo là first property domain class, tiếp theo là “”” nếu kind là “domain”, trong mọi trường hợp còn lại là “ and “”, tiếp theo là first property, tiếp theo là “ has range ”, tiếp theo là first property range class, tiếp theo là “””, tiếp theo là dấu chấm, nếu cờ “chosen” được bật;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. ⚠︎ máy móc <!-- rulespeak:reword --> |
-| **DR-125 Name** | Trường “name” của mỗi firing có cùng giá trị với trường “firing ID” của chính firing đó. |
-| **DR-126 Rule Enabled** | Trường “rule enabled” của mỗi disjoint check có giá trị đúng khi bản ghi liên kết qua trường “rule” là “enabled”. |
-| **DR-127 First Holds** | Trường “first holds” của mỗi disjoint check có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds”. |
-| **DR-128 Second Holds** | Trường “second holds” của mỗi disjoint check có giá trị đúng khi bản ghi liên kết qua trường “second” thỏa điều kiện “holds”. |
-| **DR-129 Subject Label** | Trường “subject label” của mỗi disjoint check được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-130 Object Label** | Trường “object label” của mỗi disjoint check được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-131 Violation Unit** | Trường “violation unit” của mỗi disjoint check được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật, cờ “first holds” được bật và cờ “second holds” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-132 Alarm Text** | Trường “alarm text” của mỗi disjoint check được xác định theo thứ tự ưu tiên sau:<br>1. “Contradiction found. ”, tiếp theo là subject label, tiếp theo là “ is recorded as both parent and spouse of ”, tiếp theo là object label, tiếp theo là “. Check those facts and the selected disjoint rule.”, nếu violation unit là 1;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
-| **DR-133 Name** | Trường “name” của mỗi disjoint check có cùng giá trị với trường “disjoint check ID” của chính disjoint check đó. |
-| **DR-134 Name** | Trường “name” của mỗi scenario có cùng giá trị với trường “label” của chính scenario đó. |
-| **DR-135 Graph Has Facts to Add** | Trường “graph has facts to add” của mỗi scenario có giá trị đúng khi bản ghi liên kết qua trường “graph” có “facts to add”. |
-| **DR-136 Is Available** | Mỗi scenario được coi là “available” nếu ít nhất một trong các điều kiện sau đúng: fact baseline khác “next” hoặc cờ “graph has facts to add” được bật. |
-| **DR-137 Name** | Trường “name” của mỗi scenario fact change có cùng giá trị với trường “scenario fact change ID” của chính scenario fact change đó. |
-| **DR-138 Name** | Trường “name” của mỗi scenario rule setting có cùng giá trị với trường “scenario rule setting ID” của chính scenario rule setting đó. |
-| **DR-139 Name** | Trường “name” của mỗi node layout có cùng giá trị với trường “node layout ID” của chính node layout đó. |
-| **DR-140 Name** | Trường “name” của mỗi layout slot có cùng giá trị với trường “layout slot ID” của chính layout slot đó. |
-| **DR-141 Name** | Trường “name” của mỗi page text có cùng giá trị với trường “page text ID” của chính page text đó. |
-| **DR-142 Name** | Trường “name” của mỗi engine có cùng giá trị với trường “label” của chính engine đó. |
-| **DR-143 Name** | Trường “name” của mỗi rulebook tool có cùng giá trị với trường “label” của chính rulebook tool đó. |
+| **DR-58 Is Made Last** | Mỗi statement được coi là “made last” nếu tất cả các điều kiện sau đều đúng: activation seq lớn hơn 0 và activation seq là latest sibling activation seq. |
+| **DR-59 Is in Effect** | Mỗi statement được coi là “in effect” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và ít nhất một trong các điều kiện sau đúng: cờ “property has one current value” không được bật hoặc activation seq là latest sibling activation seq. |
+| **DR-60 Listed Unit** | Trường “listed unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “listed” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-61 In Effect Unit** | Trường “in effect unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “in effect” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-62 Listed Off Unit** | Trường “listed off unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “listed” được bật và cờ “in effect” không được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-63 Is Next to Add** | Mỗi statement được coi là “next to add” nếu tất cả các điều kiện sau đều đúng: listed off unit là 1 và sort order là next fact sort order. |
+| **DR-64 Count of Inverse Firings** | Trường “count of inverse firings” của mỗi statement là giá trị tổng cộng của trường “inverse fired unit” trên các firings liên quan đến statement đó. |
+| **DR-65 Count of Symmetric Firings** | Trường “count of symmetric firings” của mỗi statement là giá trị tổng cộng của trường “symmetric fired unit” trên các firings liên quan đến statement đó. |
+| **DR-66 Holds Before Chain** | Mỗi statement được coi là thỏa điều kiện “holds before chain” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect, count of inverse firings lớn hơn 0 và count of symmetric firings lớn hơn 0 và đúng. |
+| **DR-67 Count of Chain Firings** | Trường “count of chain firings” của mỗi statement là giá trị tổng cộng của trường “chain fired unit” trên các firings liên quan đến statement đó. |
+| **DR-68 Holds Before Typing** | Mỗi statement được coi là thỏa điều kiện “holds before typing” nếu kết quả của hàm IF trên kết quả của hàm OR trên holds before chain và count of chain firings lớn hơn 0 và đúng. |
+| **DR-69 Count of Type Firings** | Trường “count of type firings” của mỗi statement là giá trị tổng cộng của trường “type fired unit” trên các firings liên quan đến statement đó. |
+| **DR-70 Holds** | Mỗi statement được đánh dấu là “holds” nếu kết quả của hàm IF trên kết quả của hàm OR trên holds before typing và count of type firings lớn hơn 0 và đúng. |
+| **DR-71 Is Conclusion** | Mỗi statement được coi là “conclusion” nếu kết quả của hàm IF trên kết quả của hàm AND trên holds và cờ “in effect” không được bật và đúng. |
+| **DR-72 Holds Unit** | Trường “holds unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “holds” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-73 Conclusion Unit** | Trường “conclusion unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “conclusion” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-74 Parent Unit** | Trường “parent unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “isParentOf”;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-75 Grandparent Unit** | Trường “grandparent unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “isGrandparentOf”;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-76 Place Unit** | Trường “place unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “attends”;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-77 First Pre Chain Order Key** | Trường “first pre chain order key” của mỗi statement là giá trị nhỏ nhất của trường “pre chain order key” trên các firings liên quan đến statement đó, chỉ tính các bản ghi là “pre chain fired unit”. |
+| **DR-78 Snap Position** | Trường “snap position” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. sort order, nếu cờ “in effect” được bật;<br>2. 100000 cộng first pre chain order key, nếu cờ “holds before chain” được bật;<br>3. trong mọi trường hợp còn lại, 0. |
+| **DR-79 First Fired Order Key** | Trường “first fired order key” của mỗi statement là giá trị nhỏ nhất của trường “order key” trên các firings liên quan đến statement đó, chỉ tính các bản ghi là “fired unit”. |
+| **DR-80 Count of Chosen Firings** | Trường “count of chosen firings” của mỗi statement là giá trị tổng cộng của trường “chosen unit” trên các firings liên quan đến statement đó. |
+| **DR-81 Subject Node Key** | Trường “subject node key” của mỗi statement có cùng giá trị với trường “subject” của chính statement đó. |
+| **DR-82 Object Node Key** | Trường “object node key” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. “literal|”, tiếp theo là object value, tiếp theo là “|”, tiếp theo là property datatype, nếu object thing để trống;<br>2. trong mọi trường hợp còn lại, object thing. |
+| **DR-83 Subject Node Kind** | Trường “subject node kind” của mỗi statement được lấy từ bản ghi liên kết qua trường “subject”. |
+| **DR-84 Object Thing Node Kind** | Trường “object thing node kind” của mỗi statement được lấy từ bản ghi liên kết qua trường “object thing”. |
+| **DR-85 Object Node Kind** | Trường “object node kind” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. “value”, nếu object thing để trống;<br>2. trong mọi trường hợp còn lại, object thing node kind. |
+| **DR-86 Object Value Node Label** | Trường “object value node label” của mỗi statement được lấy từ bản ghi liên kết qua trường “property”. |
+| **DR-87 Count of Violations As First** | Trường “count of violations as first” của mỗi statement là giá trị tổng cộng của trường “violation unit” trên các disjoint checks liên quan đến statement đó. |
+| **DR-88 Count of Violations As Second** | Trường “count of violations as second” của mỗi statement là giá trị tổng cộng của trường “violation unit” trên các disjoint checks liên quan đến statement đó. |
+| **DR-89 Is in Contradiction** | Mỗi statement được coi là “in contradiction” nếu ít nhất một trong các điều kiện sau đúng: count of violations as first lớn hơn 0 hoặc count of violations as second lớn hơn 0. |
+| **DR-90 Rule Enabled** | Trường “rule enabled” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “rule” là “enabled”. |
+| **DR-91 Kind Wording** | Trường “kind wording” của mỗi firing được lấy từ bản ghi liên kết qua trường “kind”. |
+| **DR-92 Kind Sort Order** | Trường “kind sort order” của mỗi firing được lấy từ bản ghi liên kết qua trường “kind”. |
+| **DR-93 Target Name** | Trường “target name” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-94 Target Subject Label** | Trường “target subject label” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-95 Target Property Label** | Trường “target property label” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-96 Target Object Text** | Trường “target object text” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-97 Target is Conclusion** | Trường “target is conclusion” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “target” là “conclusion”. |
+| **DR-98 Target Subject Node Key** | Trường “target subject node key” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-99 Target Object Node Key** | Trường “target object node key” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-100 Target First Fired Order Key** | Trường “target first fired order key” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-101 First Words** | Trường “first words” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-102 Second Words** | Trường “second words” của mỗi firing được lấy từ bản ghi liên kết qua trường “second”. |
+| **DR-103 First is in Effect** | Trường “first is in effect” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” là “in effect”. |
+| **DR-104 First Holds Before Chain** | Trường “first holds before chain” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds before chain”. |
+| **DR-105 Second Holds Before Chain** | Trường “second holds before chain” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “second” thỏa điều kiện “holds before chain”. |
+| **DR-106 First Holds Before Typing** | Trường “first holds before typing” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds before typing”. |
+| **DR-107 First Property** | Trường “first property” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-108 First Property Domain Class** | Trường “first property domain class” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-109 First Property Range Class** | Trường “first property range class” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-110 First Sort Order** | Trường “first sort order” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-111 Second is in Effect** | Trường “second is in effect” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “second” là “in effect”. |
+| **DR-112 First Snap Position** | Trường “first snap position” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-113 Second Snap Position** | Trường “second snap position” của mỗi firing được lấy từ bản ghi liên kết qua trường “second”. |
+| **DR-114 Inverse Fired Unit** | Trường “inverse fired unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật, kind là “inverse” và cờ “first is in effect” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-115 Symmetric Fired Unit** | Trường “symmetric fired unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật, kind là “symmetric” và cờ “first is in effect” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-116 Chain Fired Unit** | Trường “chain fired unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật, kind là “chain”, cờ “first holds before chain” được bật và cờ “second holds before chain” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-117 Type Fired Unit** | Trường “type fired unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật; ít nhất một trong các điều kiện sau đúng: kind là “domain” hoặc kind là “range”; và cờ “first holds before typing” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-118 Fired Unit** | Trường “fired unit” của mỗi firing được tính bằng inverse fired unit cộng symmetric fired unit cộng chain fired unit cộng type fired unit. |
+| **DR-119 Pre Chain Fired Unit** | Trường “pre chain fired unit” của mỗi firing được tính bằng inverse fired unit cộng symmetric fired unit. |
+| **DR-120 Pre Chain Order Key** | Trường “pre chain order key” của mỗi firing được tính bằng first sort order nhân 10 cộng kind sort order. |
+| **DR-121 Round** | Trường “round” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 2, nếu tất cả các điều kiện sau đều đúng: kind là “chain” và không xảy ra việc tất cả các điều kiện sau đều đúng: cờ “first is in effect” được bật và cờ “second is in effect” được bật;<br>2. trong mọi trường hợp còn lại, 1. |
+| **DR-122 Order Key** | Trường “order key” của mỗi firing được tính bằng round nhân 1000000000000000 cộng first snap position nhân 100000000 cộng kind sort order nhân 10000000 cộng 0 nếu second để trống, trong mọi trường hợp còn lại là second snap position. |
+| **DR-123 Is Chosen** | Mỗi firing được coi là “chosen” nếu tất cả các điều kiện sau đều đúng: fired unit là 1, cờ “target is conclusion” được bật và order key là target first fired order key. |
+| **DR-124 Chosen Unit** | Trường “chosen unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “chosen” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-125 Card Text** | Trường “card text” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. “Worked out by the ”, tiếp theo là kind wording, tiếp theo là “ from “”, tiếp theo là first words, tiếp theo là “””, tiếp theo là “ and “”, tiếp theo là second words, tiếp theo là “”” nếu kind là “chain”, trong mọi trường hợp còn lại là “ and “”, tiếp theo là first property, tiếp theo là “ has domain ”, tiếp theo là first property domain class, tiếp theo là “”” nếu kind là “domain”, trong mọi trường hợp còn lại là “ and “”, tiếp theo là first property, tiếp theo là “ has range ”, tiếp theo là first property range class, tiếp theo là “””, tiếp theo là dấu chấm, nếu cờ “chosen” được bật;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. ⚠︎ máy móc <!-- rulespeak:reword --> |
+| **DR-126 Name** | Trường “name” của mỗi firing có cùng giá trị với trường “firing ID” của chính firing đó. |
+| **DR-127 Rule Enabled** | Trường “rule enabled” của mỗi disjoint check có giá trị đúng khi bản ghi liên kết qua trường “rule” là “enabled”. |
+| **DR-128 First Holds** | Trường “first holds” của mỗi disjoint check có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds”. |
+| **DR-129 Second Holds** | Trường “second holds” của mỗi disjoint check có giá trị đúng khi bản ghi liên kết qua trường “second” thỏa điều kiện “holds”. |
+| **DR-130 Subject Label** | Trường “subject label” của mỗi disjoint check được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-131 Object Label** | Trường “object label” của mỗi disjoint check được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-132 Violation Unit** | Trường “violation unit” của mỗi disjoint check được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật, cờ “first holds” được bật và cờ “second holds” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-133 Alarm Text** | Trường “alarm text” của mỗi disjoint check được xác định theo thứ tự ưu tiên sau:<br>1. “Contradiction found. ”, tiếp theo là subject label, tiếp theo là “ is recorded as both parent and spouse of ”, tiếp theo là object label, tiếp theo là “. Check those facts and the selected disjoint rule.”, nếu violation unit là 1;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
+| **DR-134 Name** | Trường “name” của mỗi disjoint check có cùng giá trị với trường “disjoint check ID” của chính disjoint check đó. |
+| **DR-135 Name** | Trường “name” của mỗi scenario có cùng giá trị với trường “label” của chính scenario đó. |
+| **DR-136 Graph Has Facts to Add** | Trường “graph has facts to add” của mỗi scenario có giá trị đúng khi bản ghi liên kết qua trường “graph” có “facts to add”. |
+| **DR-137 Is Available** | Mỗi scenario được coi là “available” nếu ít nhất một trong các điều kiện sau đúng: fact baseline khác “next” hoặc cờ “graph has facts to add” được bật. |
+| **DR-138 Name** | Trường “name” của mỗi scenario fact change có cùng giá trị với trường “scenario fact change ID” của chính scenario fact change đó. |
+| **DR-139 Name** | Trường “name” của mỗi scenario rule setting có cùng giá trị với trường “scenario rule setting ID” của chính scenario rule setting đó. |
+| **DR-140 Name** | Trường “name” của mỗi node layout có cùng giá trị với trường “node layout ID” của chính node layout đó. |
+| **DR-141 Name** | Trường “name” của mỗi layout slot có cùng giá trị với trường “layout slot ID” của chính layout slot đó. |
+| **DR-142 Name** | Trường “name” của mỗi page text có cùng giá trị với trường “page text ID” của chính page text đó. |
+| **DR-143 Name** | Trường “name” của mỗi engine có cùng giá trị với trường “label” của chính engine đó. |
+| **DR-144 Name** | Trường “name” của mỗi rulebook tool có cùng giá trị với trường “label” của chính rulebook tool đó. |
 
 ## 5 Truy vết đến lược đồ
 
@@ -864,6 +1204,7 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Statements.Source** | công thức | `If(IsBuiltIn, BuiltInSourceText, UserSourceText)` |
 | **Statements.SubjectPropertyKey** | công thức | `Concat(Subject, "\|", Property)` |
 | **Statements.LatestSiblingActivationSeq** | tổng hợp | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
+| **Statements.IsMadeLast** | công thức | `And(ActivationSeq > 0, ActivationSeq = LatestSiblingActivationSeq)` |
 | **Statements.IsInEffect** | công thức | `And(IsStated, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.ListedUnit** | công thức | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | công thức | `If(IsInEffect, 1, 0)` |
