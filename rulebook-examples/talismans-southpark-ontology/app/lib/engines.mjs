@@ -98,7 +98,8 @@ class TypeScriptSdkEngine {
       const built = path.join(this.folder, 'dist', 'erb_sdk.js');
       const newest = this.newestSource();
       if (!fs.existsSync(built) || fs.statSync(built).mtimeMs < newest) {
-        if (!fs.existsSync(path.join(this.folder, 'node_modules'))) await run('npm', ['install', '--no-audit', '--no-fund', '--silent'], { cwd: this.folder });
+        // A published stage sets NODE_ENV=production, which skips devDependencies, and typescript is one.
+        if (!fs.existsSync(path.join(this.folder, 'node_modules', '.bin', 'tsc'))) await run('npm', ['install', '--include=dev', '--no-audit', '--no-fund', '--silent'], { cwd: this.folder });
         await run('npm', ['run', 'build', '--silent'], { cwd: this.folder });
       }
       const sdk = await import(pathToFileURL(built).href);
