@@ -255,3 +255,41 @@ test('without a repository, version 1 is the file as it was when the app started
   assert.equal(original(), '{"released": true}\n');
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+// Owner, 2026-11-29: after many test Saves, "Make v1" on a version makes it the starting point
+// Reset goes back to, and the versions kept so far are moved aside, not deleted.
+test('Make v1 makes a version the starting point; the earlier versions are kept aside; reset goes back to it', async () => {
+  const a = await app();
+  try {
+    await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
+    await a.api('POST', '/api/admin/save', { name: 'Kenny moves in' });
+    await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: true } }] });
+    await a.api('POST', '/api/admin/save', {});
+    let v = await a.api('GET', '/api/versions');
+    assert.equal(v.current, 3);
+    const stable = await listed(a), stableTown = await town(a), stableHash = v.hash;
+    await assert.rejects(a.api('POST', '/api/versions/1/make-first'), /already version 1/);
+
+    v = await a.api('POST', '/api/versions/3/make-first');
+    assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'the current rules are version 1, and the only one');
+    assert.equal(v.hash, stableHash, 'what the rules say did not change');
+    assert.equal(v.versions[0].isOriginal, false, 'version 1 is no longer the repo\'s');
+    const kept = fs.readdirSync(path.join(a.dir, '.rulebook-versions'));
+    const archive = kept.find((f) => f.startsWith('archive-'));
+    assert.ok(archive, 'the earlier versions are moved aside');
+    assert.deepEqual(fs.readdirSync(path.join(a.dir, '.rulebook-versions', archive)).sort(), ['v2.json', 'v3.json']);
+
+    // A change after it is version 2; reset goes back to the new version 1, not to the repo's.
+    await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Stan' });
+    await a.api('POST', '/api/admin/save', {});
+    v = await a.api('GET', '/api/versions');
+    assert.deepEqual([v.current, v.versions.map((x) => x.number)], [2, [1, 2]]);
+    v = await a.api('POST', '/api/versions/reset');
+    assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]]);
+    assert.deepEqual(await listed(a), stable);
+    assert.equal(await town(a), stableTown);
+    assert.equal(JSON.parse(fs.readFileSync(a.hub, 'utf8')).__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue, '1');
+  } finally {
+    a.stop();
+  }
+});

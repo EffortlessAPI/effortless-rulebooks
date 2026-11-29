@@ -1,7 +1,8 @@
 // The versions of the rulebook, kept on this machine.
 //
 // Version 1 is the rulebook as the repo has it (git's HEAD of the file), so it is the same on
-// every machine and is never stored here. Every later version is a Save on this machine, kept
+// every machine, unless the owner made another version the first (makeFirst): that one is kept as
+// `v1.json` and is then the version Reset goes back to. Every later version is a Save on this machine, kept
 // whole as `v<number>.json` in a folder git ignores. Nothing else describes a version: its
 // number and its name are rows of its own __meta__ (rulebook-version, version-name), its time
 // is the file's, and its hash is computed from what it says.
@@ -48,14 +49,14 @@ export function createVersions({ dir, original }) {
   const stored = () => (fs.existsSync(dir) ? fs.readdirSync(dir).map((f) => FILE.exec(f)).filter(Boolean).map((m) => Number(m[1])).filter((n) => n > 1) : []);
 
   function read(n) {
-    if (n === 1) return original();
+    if (n === 1) return fs.existsSync(fileOf(1)) ? fs.readFileSync(fileOf(1), 'utf8') : original();
     if (!fs.existsSync(fileOf(n))) throw new Error(`There is no version ${n} on this machine; there are ${list().map((v) => v.number).join(', ')}`);
     return fs.readFileSync(fileOf(n), 'utf8');
   }
 
   function list() {
-    const first = describe(original(), 'version 1 (the rulebook as the repo has it)');
-    const out = [{ number: 1, name: first.name, hash: first.hash, savedAt: null, isOriginal: true }];
+    const first = describe(read(1), 'version 1');
+    const out = [{ number: 1, name: first.name, hash: first.hash, savedAt: fs.existsSync(fileOf(1)) ? fs.statSync(fileOf(1)).mtime.toISOString() : null, isOriginal: !fs.existsSync(fileOf(1)) }];
     for (const n of stored().sort((a, b) => a - b)) {
       const v = describe(fs.readFileSync(fileOf(n), 'utf8'), fileOf(n));
       if (v.number !== n) throw new Error(`${fileOf(n)} says it is version ${v.number}`);
@@ -85,6 +86,20 @@ export function createVersions({ dir, original }) {
       }
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(fileOf(v.number), text, 'utf8');
+    },
+    // Makes a rulebook (text: already numbered 1) the first version. The versions kept until now,
+    // the earlier first one included, are moved to a folder of their own, so nothing is lost and
+    // they can be put back by moving the files.
+    makeFirst(text) {
+      if (describe(text, 'the new version 1').number !== 1) throw new Error('The new version 1 must carry the number 1');
+      fs.mkdirSync(dir, { recursive: true });
+      const old = [...stored(), ...(fs.existsSync(fileOf(1)) ? [1] : [])];
+      if (old.length) {
+        const archive = path.join(dir, `archive-${new Date().toISOString().replace(/[:.]/g, '-')}`);
+        fs.mkdirSync(archive, { recursive: true });
+        for (const n of old) fs.renameSync(fileOf(n), path.join(archive, `v${n}.json`));
+      }
+      fs.writeFileSync(fileOf(1), text, 'utf8');
     },
     // Back to only version 1: every version kept on this machine is deleted.
     forgetAll() {
