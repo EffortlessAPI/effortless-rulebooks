@@ -66,8 +66,9 @@
       ? `<select id="status" aria-label="${esc(T('admin-status'))}">${kinds.map((k) => `<option value="${k}">${esc(T('admin-status-' + k))}</option>`).join('')}</select>` : '') + picks;
   }
   // Whether a row passes the table's own filters (a value a computed field holds is blank when the fact does not hold).
-  const passes = (row) => {
+  const passes = (table, row) => {
     for (const [field, value] of Object.entries(facets)) if (value && String(row[field] ?? '') !== value) return false;
+    if (!hasStatus(table)) return true;
     if (status === 'linked') return !!row.Holds;
     if (status === 'stated') return !!row.IsInEffect;
     if (status === 'concluded') return !!row.IsConclusion;
@@ -106,7 +107,7 @@
     const showComputed = $('show-computed').checked;
     const fields = table.fields.filter((f) => f.stored || showComputed);
     const needle = $('filter').value.trim().toLowerCase();
-    const own = rows.filter(passes);
+    const own = rows.filter((row) => passes(table, row));
     const matching = needle ? own.filter((row) => fields.some((f) => String(row[f.name] ?? '').toLowerCase().includes(needle))) : own;
     const shown = matching.slice(0, MAX_ROWS);
     $('row-count').textContent = T('admin-rows', { shown: shown.length, total: rows.length });
