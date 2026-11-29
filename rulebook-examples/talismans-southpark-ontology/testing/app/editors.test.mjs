@@ -336,6 +336,31 @@ test('the first look at the concept rulebook file does not need the default engi
   }
 });
 
+// Owner, 2026-11-29, on the published site: "The concept rulebook file changed on disk ... It could not
+// be loaded: the concept form needs Python" with no choice that works. Where the mapping cannot run, the
+// concept file is a build output nobody can load or rewrite: it is not watched, and Save leaves it alone.
+test('where the mapping cannot run, a concept file that differs is no notice and no choice', async () => {
+  const hub = copyOfHub(), port = 43292;
+  const document = read(committed('concept-rulebook/talismans-southpark-ontology-concepts.json'));
+  document.__meta__.data.push({ MetaKey: 'edited-by-hand', StringValue: 'yes' });
+  fs.writeFileSync(conceptFileOf(hub), JSON.stringify(document, null, 2));
+  const before = fs.readFileSync(conceptFileOf(hub), 'utf8');
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: hub, CONCEPTS_UNAVAILABLE: '1' } });
+  try {
+    for (let i = 0; i < 2; i++) {
+      const state = await app.api('GET', '/api/admin/changes');
+      assert.deepEqual([state.file.exists, state.file.changedOnDisk, state.file.why, state.news], [true, false, null, null]);
+    }
+    await app.api('POST', '/api/rules/inverse/switch', { on: true });
+    const saved = await app.api('POST', '/api/admin/save');
+    assert.equal(saved.concept.written, false);
+    assert.equal(fs.readFileSync(conceptFileOf(hub), 'utf8'), before, 'the file is left alone');
+    assert.equal(saved.message.includes('concept'), false, 'and Save does not mention it');
+  } finally {
+    app.stop();
+  }
+});
+
 // ------------------------------------------------------------------ both changed: the reader chooses which to keep
 // A rulebook saved from outside while there are unsaved changes here is not taken by itself:
 // it is a conflict, and the reader chooses. Keep this app's version: the unsaved changes are

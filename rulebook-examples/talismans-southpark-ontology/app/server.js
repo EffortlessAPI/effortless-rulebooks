@@ -423,8 +423,11 @@ const conceptFileName = path.relative(PROJECT, CONCEPT_FILE);
 let conceptFileSeen;
 // The file as it is now is the reader's to load or overwrite, and why: { hash, why }.
 let conceptFileHeld = null;
+// Where the mapping cannot run (a published site), the concept file is a build output nobody can load or
+// rewrite from here, so it is not watched: no notice, and Save leaves it alone.
 function conceptFileState() {
   const now = hashOfFile(CONCEPT_FILE);
+  if (!concepts.available()) return { file: conceptFileName, exists: now !== null, changedOnDisk: false, why: null };
   return { file: conceptFileName, exists: now !== null, changedOnDisk: now !== null && now !== conceptFileSeen,
     why: conceptFileHeld && conceptFileHeld.hash === now ? conceptFileHeld.why : null };
 }
@@ -437,6 +440,7 @@ async function writeConceptFile(engine) {
 }
 // What Save does with the file, and says about it. The rows are saved either way.
 async function saveConceptFile(engine) {
+  if (!concepts.available()) return { written: false, message: '' };
   if (conceptFileState().changedOnDisk) return { written: false, message: fill(explainer.text('concepts-file-kept'), { file: conceptFileName }) };
   try {
     await writeConceptFile(engine);
@@ -503,6 +507,7 @@ function firstLook() {
     const hash = hashOfFile(CONCEPT_FILE);
     conceptFileSeen = null;
     if (hash === null) return;
+    if (!concepts.available()) { conceptFileSeen = hash; return; }
     const snapshot = ws.snapshot();
     try {
       await concepts.lay(engine, conceptFileText());
@@ -586,7 +591,7 @@ async function takeFiles(engine) {
   await writing.catch(() => {});
   const waiting = () => {
     const hubHash = ws.hubHashOnDisk(), hash = hashOfFile(CONCEPT_FILE);
-    return { hubHash, hash, hub: hubHash !== ws.hub.hash, concept: hash !== null && hash !== conceptFileSeen };
+    return { hubHash, hash, hub: hubHash !== ws.hub.hash, concept: concepts.available() && hash !== null && hash !== conceptFileSeen };
   };
   // What waits for the reader is said once.
   const wait = (w, form, message) => {

@@ -15,12 +15,23 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { rulebookWithRows } from './hub.mjs';
 import { syncCandidates } from './candidates.mjs';
 
 export function createConcepts({ ws, repoRoot }) {
   const script = path.join(repoRoot, 'orchestration', 'ontology_form.py');
+
+  // Whether the mapping can run here at all: a published stage has no python3 and no orchestration/
+  // folder. Looked at once. (CONCEPTS_UNAVAILABLE=1 says no, for the tests.)
+  let can = null;
+  function available() {
+    if (can === null) {
+      can = !process.env.CONCEPTS_UNAVAILABLE && fs.existsSync(script);
+      if (can) { try { execFileSync('python3', ['--version'], { stdio: 'ignore', timeout: 10000 }); } catch { can = false; } }
+    }
+    return can;
+  }
 
   // One run of the mapping. What it refuses it says on stderr in plain words (exit 1).
   function mapping(args) {
@@ -74,6 +85,7 @@ export function createConcepts({ ws, repoRoot }) {
   const view = (engine) => inTemp(async (dir) => JSON.parse(await mapping(['view', put(dir, 'ontology.json', (await ontology(engine)).doc)])));
 
   return {
+    available,
     view,
 
     // Edits made in the concept form ([{ op, ... }], the mapping's own vocabulary), applied to the live rows.
