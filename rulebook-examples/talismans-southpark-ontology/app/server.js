@@ -789,6 +789,21 @@ app.post('/api/versions/reset', route((req) => write(async () => {
   return { ...versionsView(), message: explainer.text('versions-reset-done') };
 })));
 
+// Make a version the first: its rules become version 1, what Reset goes back to. The versions kept
+// until now are moved aside (lib/versions.mjs, makeFirst), not deleted.
+app.post('/api/versions/:number/make-first', route((req) => write(async () => {
+  adopt();
+  const n = Number(req.params.number);
+  if (!versions.list().some((v) => v.number === n)) throw new Error(`There is no version ${req.params.number}`);
+  if (n === 1) throw new Error(explainer.text('versions-make-first-already'));
+  if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
+  const doc = JSON.parse(versions.read(n));
+  doc.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue = '1';
+  versions.makeFirst(layOut(doc));
+  await becomeVersion(1, engineOf(req));
+  return { ...versionsView(), message: fill(explainer.text('versions-make-first-done'), { number: n }) };
+})));
+
 // ------------------------------------------------------------------ the rulebook editors (each its own container)
 // Each form of the rulebook has the generated rulebook editor, in a container of its own, on
 // ports start.sh pins. A page links to it: straight there when it answers, otherwise to
