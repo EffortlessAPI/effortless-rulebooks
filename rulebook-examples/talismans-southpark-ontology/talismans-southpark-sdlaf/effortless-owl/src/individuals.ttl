@@ -358,6 +358,15 @@ south-park-ontology-in-sdlaf:total-contradiction a south-park-ontology-in-sdlaf:
     south-park-ontology-in-sdlaf:objectField "CountOfContradictions" ;
     south-park-ontology-in-sdlaf:sortOrder 30 .
 
+south-park-ontology-in-sdlaf:properties a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "properties" ;
+    south-park-ontology-in-sdlaf:factPatternId "properties" ;
+    south-park-ontology-in-sdlaf:kind "properties" ;
+    south-park-ontology-in-sdlaf:tableName "OtherProperties" ;
+    south-park-ontology-in-sdlaf:objectField "Label" ;
+    south-park-ontology-in-sdlaf:flagField "ValueIsIndividual" ;
+    south-park-ontology-in-sdlaf:sortOrder 31 .
+
 # === Individuals: Friendships ===
 
 south-park-ontology-in-sdlaf:Stan-isFriendOf-Kyle a south-park-ontology-in-sdlaf:Friendships ;
@@ -520,7 +529,7 @@ south-park-ontology-in-sdlaf:title a south-park-ontology-in-sdlaf:PageTexts ;
 south-park-ontology-in-sdlaf:lede a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "lede" ;
     south-park-ontology-in-sdlaf:pageTextId "lede" ;
-    south-park-ontology-in-sdlaf:text "The same facts as her explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it." .
+    south-park-ontology-in-sdlaf:text "The same facts as Talisman's explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it." .
 
 south-park-ontology-in-sdlaf:engine-label a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "engine-label" ;
@@ -570,7 +579,7 @@ south-park-ontology-in-sdlaf:saved-model a south-park-ontology-in-sdlaf:PageText
 south-park-ontology-in-sdlaf:version-label a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "version-label" ;
     south-park-ontology-in-sdlaf:pageTextId "version-label" ;
-    south-park-ontology-in-sdlaf:text "Rulebook version {ontology} · model version {model}" .
+    south-park-ontology-in-sdlaf:text "Version {number} · {hash}" .
 
 south-park-ontology-in-sdlaf:world-title a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "world-title" ;
@@ -580,7 +589,7 @@ south-park-ontology-in-sdlaf:world-title a south-park-ontology-in-sdlaf:PageText
 south-park-ontology-in-sdlaf:rules-title a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "rules-title" ;
     south-park-ontology-in-sdlaf:pageTextId "rules-title" ;
-    south-park-ontology-in-sdlaf:text "Her five rules" .
+    south-park-ontology-in-sdlaf:text "Talisman's five rules" .
 
 south-park-ontology-in-sdlaf:rules-hint a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "rules-hint" ;
@@ -865,7 +874,7 @@ south-park-ontology-in-sdlaf:import-running a south-park-ontology-in-sdlaf:PageT
 south-park-ontology-in-sdlaf:imported-model a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "imported-model" ;
     south-park-ontology-in-sdlaf:pageTextId "imported-model" ;
-    south-park-ontology-in-sdlaf:text "The workbook was read. {rows} rows of her ontology changed to match it." .
+    south-park-ontology-in-sdlaf:text "The workbook was read. {rows} rows of Talisman's ontology changed to match it." .
 
 south-park-ontology-in-sdlaf:import-stale a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "import-stale" ;
@@ -1101,6 +1110,26 @@ south-park-ontology-in-sdlaf:credits-note a south-park-ontology-in-sdlaf:PageTex
     erb:key "credits-note" ;
     south-park-ontology-in-sdlaf:pageTextId "credits-note" ;
     south-park-ontology-in-sdlaf:text "The portraits are Fandom images. The model's Portraits table links to them. Nothing is copied." .
+
+south-park-ontology-in-sdlaf:reset-button a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "reset-button" ;
+    south-park-ontology-in-sdlaf:pageTextId "reset-button" ;
+    south-park-ontology-in-sdlaf:text "Reset to version 1" .
+
+south-park-ontology-in-sdlaf:reset-confirm a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "reset-confirm" ;
+    south-park-ontology-in-sdlaf:pageTextId "reset-confirm" ;
+    south-park-ontology-in-sdlaf:text "Go back to version 1, the town as the repo has it, and delete every later version on this machine? Unsaved changes are lost too." .
+
+south-park-ontology-in-sdlaf:detail-other a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "detail-other" ;
+    south-park-ontology-in-sdlaf:pageTextId "detail-other" ;
+    south-park-ontology-in-sdlaf:text "Stated, with no column of its own" .
+
+south-park-ontology-in-sdlaf:detail-other-rule a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "detail-other-rule" ;
+    south-park-ontology-in-sdlaf:pageTextId "detail-other-rule" ;
+    south-park-ontology-in-sdlaf:text "Her property {property}: an other fact here until it gets a column or a table of its own." .
 
 # === Individuals: Parenthoods ===
 

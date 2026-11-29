@@ -96,4 +96,9 @@ ALTER TABLE other_facts DROP CONSTRAINT IF EXISTS fk_other_facts_reasoning;
 ALTER TABLE other_facts ADD CONSTRAINT fk_other_facts_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
 
--- 22 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- OtherProperties
+ALTER TABLE other_properties DROP CONSTRAINT IF EXISTS fk_other_properties_reasoning;
+ALTER TABLE other_properties ADD CONSTRAINT fk_other_properties_reasoning
+  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
+
+-- 23 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

@@ -301,6 +301,24 @@
         "StatedSeq": "https://example.org/south-park-ontology-in-sdlaf#statedSeq"
       }
     },
+    "OtherProperties": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#OtherProperties",
+      "keyField": "OtherPropertyId",
+      "fields": {
+        "OtherPropertyId": "https://example.org/south-park-ontology-in-sdlaf#otherPropertyId",
+        "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
+        "Reasoning": "https://example.org/south-park-ontology-in-sdlaf#reasoning",
+        "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
+        "PropertyKind": "https://example.org/south-park-ontology-in-sdlaf#propertyKind",
+        "Datatype": "https://example.org/south-park-ontology-in-sdlaf#datatype",
+        "DomainClass": "https://example.org/south-park-ontology-in-sdlaf#domainClass",
+        "RangeClass": "https://example.org/south-park-ontology-in-sdlaf#rangeClass",
+        "HasOneCurrentValue": "https://example.org/south-park-ontology-in-sdlaf#hasOneCurrentValue",
+        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder",
+        "ValueIsIndividual": "https://example.org/south-park-ontology-in-sdlaf#valueIsIndividual",
+        "CountOfStatedFacts": "https://example.org/south-park-ontology-in-sdlaf#countOfStatedFacts"
+      }
+    },
     "FactPatterns": {
       "class": "https://example.org/south-park-ontology-in-sdlaf#FactPatterns",
       "keyField": "FactPatternId",
@@ -336,9 +354,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 150,
-    "fromAbsence": 86,
-    "neverFromAbsence": 64,
+    "derivedFields": 153,
+    "fromAbsence": 87,
+    "neverFromAbsence": 66,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Enrollments",
       "Friendships",
@@ -914,6 +932,18 @@
           {
             "kind": "rollup",
             "over": "Marriages",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "OtherProperties",
+        "field": "CountOfStatedFacts",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "OtherFacts",
             "declaredComplete": false
           }
         ],

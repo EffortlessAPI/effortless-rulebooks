@@ -168,8 +168,20 @@ export function project(hub, sdlaf) {
     const t = sdlaf.tables[p.TableName];
     out[p.TableName] = hub.rows('Portraits').map((r) => Object.fromEntries(t.stored.map((f) => [f, r[f] ?? null])));
   }
+  // Her properties no pattern names (one added in her ontology or its concept form): a row each,
+  // as her Properties table has it, so the model says whatever her ontology can. Their stated
+  // values are the other facts above.
+  for (const p of P.of('properties')) {
+    const homed = homedProperties(P);
+    out[p.TableName] = hub.rows('Properties').filter((r) => !homed.has(r.PropertyId)).sort((a, b) => a.SortOrder - b.SortOrder)
+      .map((r) => make(p.TableName, r.PropertyId, propertyValues(sdlaf.tables[p.TableName], r)));
+  }
   return out;
 }
+// The properties a pattern gives a table or a column of their own.
+const homedProperties = (P) => new Set(P.rows.filter((p) => !['switch', 'total', 'other', 'properties'].includes(p.Kind) && !blank(p.Property)).map((p) => p.Property));
+// A row of her Properties table as the model's row of it: the fields the two share by name.
+const propertyValues = (t, r) => Object.fromEntries(t.fields.filter((f) => f.stored && f.name !== t.key && f.relatedTo !== 'Reasoning' && f.name in r).map((f) => [f.name, r[f.name] ?? null]));
 
 // ---------------------------------------------------------------------------
 // stated: what the SDLAF model's rows say, in her fact pattern
@@ -191,7 +203,8 @@ export function stated(sdlaf) {
   const others = sdlaf.rows(o.TableName).map((r) => ({ pattern: o.FactPatternId, property: r[o.PropertyField], subject: r[o.SubjectField], text: r[o.ObjectField], seq: r[o.SeqField] }));
   const rules = Object.fromEntries(P.of('switch').map((p) => [p.Property, !!sdlaf.rows(p.TableName)[0][p.ObjectField]]));
   const portraits = P.of('portraits').flatMap((p) => sdlaf.rows(p.TableName));
-  return { individuals, facts, others, rules, portraits };
+  const properties = P.of('properties').flatMap((p) => sdlaf.rows(p.TableName).map((r) => ({ id: String(r[sdlaf.tables[p.TableName].key]), values: propertyValues(sdlaf.tables[p.TableName], r) })));
+  return { individuals, facts, others, rules, portraits, properties };
 }
 
 // ---------------------------------------------------------------------------
@@ -217,6 +230,16 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
     const values = Object.fromEntries(t.stored.filter((f) => f in p).map((f) => [f, p[f]]));
     if (hub.get('Portraits', p.PortraitId)) patch('Portraits', p.PortraitId, values);
     else { hub.insert('Portraits', values); wrote++; }
+  }
+
+  // Her properties come from her ontology, which is where one is added, renamed or removed: a model
+  // that says otherwise (a workbook, its rulebook editor) is refused, not quietly put back.
+  const P = patterns(sdlaf), homed = homedProperties(P);
+  if (P.of('properties').length) {
+    const theirs = new Map(hub.rows('Properties').filter((r) => !homed.has(r.PropertyId)).map((r) => [r.PropertyId, r]));
+    const differs = want.properties.filter((x) => !theirs.has(x.id) || Object.entries(x.values).some(([f, v]) => (theirs.get(x.id)[f] ?? null) !== (v ?? null)));
+    const missing = [...theirs.keys()].filter((id) => !want.properties.some((x) => x.id === id));
+    if (differs.length || missing.length) throw new Error(`The model's ${P.of('properties')[0].TableName} must say what her ontology's Properties say (${[...differs.map((x) => x.id), ...missing].join(', ')}): add, rename or remove a property in the ontology form or the concept form`);
   }
 
   // The cast.
