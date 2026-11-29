@@ -5,8 +5,6 @@
   const svg = document.getElementById('graph');
   const $ = (id) => document.getElementById(id);
   let P = null;                 // the page as the chosen engine computes it
-  let engines = [];             // the execution engines the rulebook lists, with whether each is available
-  let editor = { running: false, url: '' };
   // 'original' shows what the original explainer shows; 'tools' adds what the rulebook tools bring.
   // Which view of the town this page is showing: her explainer alone (original), or with the rulebook
   // underneath it (tools). A first visit opens on hers; ?step=1 or 2 (the steps bar's links) says which.
@@ -16,11 +14,17 @@
     history.replaceState(null, '', location.pathname);
   }
   let mode = localStorage.getItem('southpark.mode') === 'tools' ? 'tools' : 'original';
-  let engineId = localStorage.getItem('erb.backend');   // the engine picked in the tools
-  let originalId = null;        // the engine her explainer is computed by: the rulebook's default engine (TypeScript)
+  // The header every page wears. In the first view it is the steps alone; in the second it has the
+  // rulebook bar (the engine, Save, Excel, the rulebook editor), acting on the ontology form.
+  const H = window.RulebookAdmin.header({
+    el: $('app-header'), step: mode === 'tools' ? 2 : 1, part: 'page', form: 'ontology',
+    onEngine: async () => { P = await api('GET', '/api/page'); render(); },   // the same rows, computed by the other engine
+    reload: async () => { P = await api('GET', '/api/page'); render(); },
+    quiet: () => !!drag,
+  });
   // Talisman's page runs in the browser, so the first view is always the rulebook's default engine;
-  // the tools compute with whichever engine was picked there.
-  const engineNow = () => (mode === 'original' ? originalId : engineId);
+  // the tools compute with whichever engine was picked in the bar.
+  const engineNow = () => (mode === 'original' ? H.defaultId() : H.engine());
   let pos = {};                 // node key -> [x, y]; layout and dragging are the page's own
   let slotIndex = 0, seen = {}, selected = null, selectedEdge = null, drag = null, explainerReady = false;
 
@@ -52,6 +56,7 @@
       if (res.page) P = res.page;
       if (after) after(res);
       render();
+      if (mode === 'tools') await H.refresh();   // the bar's count of what is unsaved
     } catch (e) {
       console.error(e);
       $('form-message').textContent = e.message;
@@ -273,22 +278,11 @@
     if (!window.EffortlessExplainer) return;
     try { window.EffortlessExplainer.setRows(await api('GET', '/api/rows')); } catch (e) { console.error(e); }
   }
-  // The tools layer: which engine computes the page, how the engines compare, and what each tool adds.
+  // The tools layer: which engine computes the page, and how long it took.
   function renderTools() {
     document.body.dataset.mode = mode;
     document.body.dataset.engine = engineNow();
-    window.RulebookAdmin.steps($('steps'), P.texts, mode === 'tools' ? 2 : 1);
-    const current = engines.find((e) => e.id === engineId);
-    $('engines').innerHTML = engines.map((e) =>
-      `<button type="button" data-engine="${esc(e.id)}" aria-pressed="${e.id === engineId}"${e.ok ? '' : ' disabled'} title="${esc(e.ok ? e.description : T('engine-unavailable', { engine: e.label, reason: e.reason }))}">${esc(e.label)}</button>`).join('');
-    $('engine-description').textContent = current ? current.description : '';
-    $('engine-timing').textContent = T('engine-timing', { ms: P.pageMs });
-    const unsaved = $('unsaved');
-    unsaved.textContent = P.unsaved === 1 ? T('unsaved-one') : P.unsaved ? T('unsaved', { count: P.unsaved }) : T('unsaved-none');
-    unsaved.classList.toggle('dirty', P.unsaved > 0);
-    window.RulebookAdmin.showVersion($('version'), T, P.version, P.unsaved);
-    $('tools').innerHTML = window.RulebookAdmin.toolList(P.tools, { T, editor });
-    window.RulebookAdmin.nameKinds(T, P.texts, $('tools'));
+    H.timing(P.pageMs);
   }
 
   function render(listsToo = true) {
@@ -305,8 +299,6 @@
       refreshWitnessRows();
     }
   }
-
-  const compareEngines = () => window.RulebookAdmin.compareEngines({ api, T, box: $('conformance') });
 
   // ---------------------------------------------------------------- events
   document.addEventListener('change', (e) => {
@@ -384,43 +376,10 @@
     node.querySelector('.picture-fallback').style.display = '';
   }, true);
 
-  document.addEventListener('click', (e) => {
-    const m = e.target.closest('[data-mode-choice]');
-    if (m) {
-      const before = engineNow();
-      mode = m.dataset.modeChoice; localStorage.setItem('southpark.mode', mode);
-      if (engineNow() !== before) act('GET', '/api/page', null, (page) => { P = page; });   // the other view computes on its own engine
-      else render();
-      return;
-    }
-    const b = e.target.closest('[data-engine]');
-    if (b && b.dataset.engine !== engineId) {
-      engineId = b.dataset.engine;
-      localStorage.setItem('erb.backend', engineId);
-      $('conformance').textContent = ''; $('conformance').className = '';
-      act('GET', '/api/page', null, (page) => { P = page; });   // the same rows, computed by the other engine
-    }
-  });
-  $('compare').addEventListener('click', compareEngines);
-
   (async () => {
-    const listed = await api('GET', '/api/engines');
-    engines = listed.engines;
-    const mine = engines.find((e) => e.id === engineId && e.ok) || engines.find((e) => e.id === listed.defaultId && e.ok) || engines.find((e) => e.ok);
-    if (!mine) throw new Error(engines.map((e) => `${e.label}: ${e.reason}`).join(' | '));
-    engineId = mine.id;
-    const original = engines.find((e) => e.id === listed.defaultId);
-    if (!original || !original.ok) throw new Error(`Talisman's explainer is computed by the default engine ${listed.defaultId}, and it is not available: ${original ? original.reason : 'the rulebook has no such engine'}`);
-    originalId = original.id;
-    editor = await api('GET', '/api/editor?form=ontology');
+    await H.ready;
     P = await api('GET', '/api/page');
     applyLayout('default');
     render();
-    // A file saved from a rulebook editor is taken in by the server: the page shows it, and the tools layer says so.
-    window.RulebookAdmin.watchFiles({
-      api, state: await api('GET', '/api/admin/changes'),
-      reload: () => act('GET', '/api/page', null, (page) => { P = page; }),
-      say: (message, bad) => { $('file-news').textContent = message; $('file-news').classList.toggle('bad', !!bad); },
-    });
   })().catch((e) => { console.error(e); document.body.insertAdjacentHTML('afterbegin', `<p class="alarm">${esc(e.message)}</p>`); });
 })();

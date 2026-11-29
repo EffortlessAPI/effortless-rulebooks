@@ -96,3 +96,49 @@ test('A conflict: the page asks which version to keep, and keeps the one chosen'
     await page.close();
   }
 });
+
+// Owner, 2026-11-28: "I'm picturing the header being consistent across the whole UI/UX ... switching
+// the runtime engine, changes/saving the changes (it does not need to go to a whole other page: we
+// should be able to invoke it from anywhere anytime there are changes), export to/from excel, rulebook
+// editor." Every page wears one header: the steps, then the rulebook bar. A change made on one page
+// is counted in the bar of every page, and Save on any of them writes the file. Her explainer shows
+// the steps alone.
+test('One header on every page: a change made anywhere is saved from anywhere', async () => {
+  const port = 43279, hub = copyOfHub();
+  const read = () => JSON.parse(fs.readFileSync(hub, 'utf8'));
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: hub } });
+  const barOf = `(() => ({ save: document.getElementById('save').textContent, dirty: document.getElementById('unsaved').classList.contains('dirty'),
+    disabled: document.getElementById('save').disabled, shown: !!document.getElementById('bar').offsetParent,
+    form: document.getElementById('form-name').textContent, engines: document.querySelectorAll('#engines [data-engine]').length }))()`;
+  let page = await openPage(`http://127.0.0.1:${port}/admin.html`);
+  try {
+    await page.until(idle, 'the admin page, loaded');
+    assert.deepEqual(await page.run(barOf), { save: 'Saved', dirty: false, disabled: true, shown: true, form: 'The ontology form', engines: 3 });
+    // A change made on the model's page...
+    await page.close();
+    page = await openPage(`http://127.0.0.1:${port}/sdlaf.html`);
+    await page.until(`document.querySelectorAll('#cards .person').length === 7`, 'the model\'s page');
+    assert.equal((await page.run(barOf)).form, 'The town as a model', 'the bar acts on the model there');
+    await page.run(`document.querySelector('#rules input[data-rule="InverseIsOn"]').click()`);
+    await page.until(`document.getElementById('unsaved').classList.contains('dirty')`, 'the bar counts the change');
+    const counted = (await page.run(barOf)).save;
+    assert.match(counted, /^Save \d+ changes?$/);
+    // ...is counted in the bar of the concept form, and saved from there.
+    await page.close();
+    page = await openPage(`http://127.0.0.1:${port}/concepts.html`);
+    await page.until(`document.getElementById('save').textContent === ${JSON.stringify(counted)}`, 'the same count on the concept form');
+    assert.equal(await page.run(`document.querySelector('#steps .part[aria-current="page"]').textContent`), 'The concept form');
+    await page.run(`document.getElementById('save').click()`);
+    await page.until(`!document.getElementById('unsaved').classList.contains('dirty') && /Saved/.test(document.getElementById('message').textContent)`, 'saved');
+    assert.equal(read().Rules.data.find((r) => r.RuleId === 'inverse').IsEnabled, true, 'the file has the rule on');
+    // Her explainer: the steps alone.
+    await page.close();
+    page = await openPage(`http://127.0.0.1:${port}/?step=1`);
+    await page.until(`document.body.dataset.engine`, 'her explainer');
+    assert.equal(await page.run(`!!document.getElementById('bar').offsetParent`), false, 'no bar on her explainer');
+    assert.equal(await page.run(`!!document.getElementById('steps').offsetParent`), true, 'the steps are there');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});

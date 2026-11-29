@@ -16,15 +16,21 @@
   let V = null;                                  // the view the server last gave
   let F = null;                                  // its facts, read off the rows through the patterns (readFacts)
   let G = null;                                  // the graph as last drawn: where everybody stands
-  let engineId = new URLSearchParams(location.search).get('backend') || localStorage.getItem('erb.backend');   // ?backend= names an engine for one visit
   let tab = localStorage.getItem('southpark.town-tab') || 'people';
-  let seen = '';                                 // what /api/admin/changes last said, to notice other pages' edits
   let selected = null;                           // the individual picked in the graph or on a card
   let lightKey = '';                             // what the pointer is on: 'rule:<id>', 'fact:<id>' or 'who:<id>'
   let drag = null;
   const moved = {};                              // individual -> [x, y], where a reader dragged it
   const drawn = new Set();                       // people and lines already shown once: a new one fades in
 
+  // The header every page wears: the views, and the rulebook bar acting on the model (its own engines,
+  // its workbook, its rulebook editor). ?backend= names an engine for one visit. An engine that cannot
+  // compute the town says why, and the page stays with the one that can (load throws; the bar goes back).
+  const H = window.RulebookAdmin.header({
+    el: $('app-header'), step: 3, form: 'sdlaf', engine: new URLSearchParams(location.search).get('backend'),
+    onEngine: () => load(), reload: () => load(),
+    quiet: () => !!drag || $('detail').open,
+  });
   const T = (key, values = {}) => {
     if (V.texts[key] == null) throw new Error(`The SDLAF rulebook has no page text "${key}"`);
     return V.texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
@@ -35,13 +41,13 @@
   // raw: a file's bytes, sent as they are (the Excel import).
   async function api(method, url, body, raw) {
     const headers = raw ? {} : { 'content-type': 'application/json' };
-    if (engineId) headers['X-ERB-Backend'] = engineId;
+    headers['X-ERB-Backend'] = H.engine();
     const res = await fetch(url, { method, headers, body: raw || (body ? JSON.stringify(body) : undefined) });
     const json = await res.json();
     if (!res.ok) throw new Error(json.error || `${method} ${url} answered ${res.status}`);
     return json;
   }
-  const say = (message, bad) => { $('message').textContent = message || ''; $('message').classList.toggle('bad', !!bad); };
+  const say = H.say;
 
   // ---- the model, as the patterns describe it
   const kind = (k) => V.patterns.filter((p) => p.Kind === k);
@@ -65,6 +71,7 @@
       const r = await api('POST', '/api/sdlaf/edit', { edits });
       V = r.view;
       render();
+      await H.refresh();   // the bar's count of what is unsaved
     } catch (e) { console.error(e); say(e.message, true); await load(); }
   }
   async function load() {
@@ -419,9 +426,6 @@
     $('counts').innerHTML = fields.filter((f) => f.type === 'aggregation' && w[f.name] > 0 && !shown.has(f.name))
       .map((f) => `<li title="${esc(f.description)}"><b>${esc(w[f.name])}</b> ${esc(countName(f).toLowerCase())}</li>`).join('');
 
-    $('tools').innerHTML = [['tool-editor', '/editor.html?form=sdlaf'], ['tool-docs', '/sdlaf-model/rulespeak/rulespeak.html'],
-      ['tool-explainer', '/sdlaf-model/explainer/rulebook-explainer-dag/pages/index.html'], ['tool-file', `/sdlaf-rulebook/${V.file.split('/').pop()}`]]
-      .map(([key, href]) => `<li><a href="${esc(href)}" target="_blank" rel="noopener" data-kind="newtab">${esc(T(key))}</a></li>`).join('');
     const credited = new Map(things().rows.map(portraitOf).filter((p) => p && p.Page).map((p) => [p.Page, p]));
     $('credits').innerHTML = [...credited.values()].map((p) => `<li><a href="${esc(p.Page)}" target="_blank" rel="noopener noreferrer" data-kind="newtab">${esc(p.DisplayName)}</a></li>`).join('');
   }
@@ -680,15 +684,7 @@
     for (const el of document.querySelectorAll('[data-label]')) el.setAttribute('aria-label', T(el.dataset.label));
     document.title = T('title');
     document.body.dataset.tab = tab;
-    window.RulebookAdmin.steps($('steps'), V.steps, 3);
-    $('engines').innerHTML = V.engines.map((e) => `<button type="button" data-engine="${esc(e.id)}" aria-pressed="${e.id === V.engine}" ${e.ok ? '' : 'disabled'} title="${esc(e.ok ? e.description : e.reason)}">${esc(e.label)}</button>`).join('');
-    $('timing').textContent = T('engine-ms', { ms: V.ms });
-    const unsaved = V.unsaved.ontology + V.unsaved.model;
-    $('save').textContent = unsaved ? T('save-dirty', { count: unsaved }) : T('save-clean');
-    $('save').disabled = !unsaved;
-    window.RulebookAdmin.showConflict($('conflict'), V.conflict, { api, say, done: load });
-    $('version').textContent = T('version-label', { number: V.version, hash: V.hash.slice(0, 12) });
-    $('reset').textContent = T('reset-button');
+    H.timing(V.ms);
     $('tabs').innerHTML = ['people', 'relationships', 'model'].map((k) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${esc(T(`tab-${k}`))}</button>`).join('');
     for (const k of ['people', 'relationships', 'model']) $(`tab-${k}`).hidden = k !== tab;
     renderWorld();
@@ -740,18 +736,9 @@
     } catch (err) { say(err.message, true); }
   });
   document.addEventListener('click', async (e) => {
-    const b = e.target.closest('button, [data-engine]');
-    if (!b) return;
+    const b = e.target.closest('button');
+    if (!b || b.closest('#app-header')) return;   // the header's own controls are the header's
     const d = b.dataset, personCard = b.closest('.person');
-    if (d.engine && d.engine !== V.engine) {
-      // An engine that cannot compute the town says why, and the page stays with the one that can.
-      const was = engineId;
-      engineId = d.engine;
-      $('conformance').textContent = ''; $('conformance').className = '';
-      say('');
-      try { await load(); localStorage.setItem('erb.backend', engineId); } catch (err) { console.error(err); engineId = was; say(err.message, true); }
-      return null;
-    }
     if (d.tab) { tab = d.tab; localStorage.setItem('southpark.town-tab', tab); return render(); }
     if (d.select) return select(d.select, 'card');
     if (personCard && d.flag && d.on !== undefined && !d.recordSwitch) return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [d.flag]: d.on === '1' } }]);
@@ -773,57 +760,7 @@
       for (const el of b.closest('tr').querySelectorAll('[data-new-cell]')) values[el.dataset.newCell] = typedValue(el);
       return edit([{ op: 'insert', table: d.insert, values }]);
     }
-    if (b.id === 'reset') {
-      if (!window.confirm(T('reset-confirm'))) return null;
-      try { const r = await api('POST', '/api/versions/reset'); await load(); say(r.message); } catch (err) { say(err.message, true); }
-      return null;
-    }
-    if (b.id === 'save') {
-      try { const r = await api('POST', '/api/admin/save'); await load(); say(r.message); } catch (err) { say(err.message, true); }
-      return null;
-    }
-    if (b.id === 'compare') {
-      const box = $('conformance');
-      box.className = 'conformance'; box.textContent = T('compare-running');
-      try {
-        const r = await api('POST', '/api/sdlaf/conformance');
-        const agree = r.differingCount === 0 && r.missingRowCount === 0;
-        box.className = 'conformance' + (agree ? '' : ' differ');
-        box.innerHTML = esc(agree ? T('compare-agree', { engines: r.engines.length, cells: r.cells }) : T('compare-differ', { count: r.differingCount + r.missingRowCount, cells: r.cells })) +
-          `<div class="muted">${esc(r.engines.map((x) => `${x.label} ${T('engine-ms', { ms: x.ms })}`).join(' · '))}</div>` +
-          (r.skipped.length ? `<div class="muted">${r.skipped.map((s) => esc(`${s.label}: ${s.reason}`)).join('<br>')}</div>` : '') +
-          (agree ? '' : '<ul>' + r.differing.slice(0, 12).map((x) => `<li>${esc(x.table)}.${esc(x.field)} · ${esc(x.key)}: ${Object.entries(x.values).map(([k, v]) => `${esc(k)} = ${esc(JSON.stringify(v))}`).join(', ')}</li>`).join('') + '</ul>');
-      } catch (err) { box.className = 'conformance differ'; box.textContent = err.message; }
-    }
     return null;
-  });
-
-  // The model in Excel, both ways: a job on the server that the page starts and then watches
-  // (RulebookAdmin.jobs, as on the ontology's page). An imported workbook is stated back as her facts.
-  const JOBS = {
-    'model-export': {
-      control: 'export', text: 'export', label: 'export-button', running: 'export-running',
-      async done() { say(T('export-done')); location.href = '/api/admin/jobs/model-export/download'; },
-      failed: (job) => job.error,
-    },
-    'model-import': {
-      control: 'import', text: 'import-text', label: 'import-button', running: 'import-running',
-      async done(job) {
-        const r = job.result;
-        await load();
-        say(r.message + (r.schemaDiffers.length ? ' ' + T('import-schema', { count: r.schemaDiffers.length }) : ''));
-      },
-      failed: (job) => job.error,
-    },
-  };
-  const jobs = window.RulebookAdmin.jobs({ api, say, T, $, kinds: JOBS });
-  $('export').addEventListener('click', () => jobs.start('model-export'));
-  $('import').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const body = await file.arrayBuffer();
-    e.target.value = '';
-    jobs.start('model-import', body);
   });
 
   // ---- the graph under the pointer: tap somebody to pick them, drag to move them (as on her page)
@@ -880,22 +817,9 @@
   let wasWide = null;
   window.addEventListener('resize', () => { if (V && isWide() !== wasWide) { wasWide = isWide(); drawGraph(); } });
 
-  // Another view of the town changed the facts (her page, the ontology's tables, a rulebook editor's Save): show them here.
-  setInterval(async () => {
-    try {
-      const now = await api('GET', '/api/admin/changes');
-      const mark = [now.revision, now.version, now.model.version, now.news?.id ?? 0].join('|');
-      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') && document.activeElement.type !== 'checkbox';
-      if (mark === seen || typing || drag || $('detail').open) return;
-      const first = seen === '';
-      seen = mark;
-      if (!first) await load();
-    } catch (e) { console.error(e); }
-  }, 3000);
-
   (async () => {
+    await H.ready;
     await load();
     wasWide = isWide();
-    for (const k of Object.keys(JOBS)) await jobs.watch(k, false);
   })().catch((e) => { console.error(e); document.getElementById('message').textContent = e.message; });
 })();

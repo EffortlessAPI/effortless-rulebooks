@@ -137,7 +137,7 @@ them there. See "Two forms of one rulebook" in the README.
   The concept form's link starts it (`./start.sh --concept-editor` by hand).
 - **Both forms have the same tools, each made from its own rulebook.** A `RulebookTools` row
   says which form it is about (`Form`: `ontology` or `concept`); `GET /api/tools?form=` gives
-  one form's list and `toolList` (in `admin-shared.js`) draws it on all three pages. The
+  one form's list and `toolList` (in `admin-shared.js`) draws it in the header's More menu. The
   concept rulebook's documentation and explainer are build steps on the concept file
   (`conceptrulebooktorulespeak`, `conceptrulebooktoexplainerdag`, `conceptexplainertypescript`,
   after `concept-rulebook`), served under `/concept-rulebook/`. A tool added for one form is
@@ -149,8 +149,8 @@ them there. See "Two forms of one rulebook" in the README.
 
 ## Three views of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-28)
 
-The app is three views, in this order, with the same steps bar on every page (`steps` in
-`admin-shared.js`; its words are `step-*` in `PageTexts`):
+The app is three views, in this order, with the same header on every page (`header` in
+`admin-shared.js`; see "One header on every page" below):
 
 1. **Talisman's explainer** (`/`, original mode): her page alone. A first visit opens here. It is
    always computed by the `Engines` row marked `IsDefault` (TypeScript: her page runs in the browser),
@@ -271,22 +271,37 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **A rulebook editor is a link, and the app starts it.** `GET /api/editor?form=` says whether a
   form's editor is running, `POST /api/editor/start?form=` runs this project's own
   `./start.sh --editor` or `--concept-editor` (never a second launcher), and `/editor.html`
-  is where a link goes while its editor is not running. `editorLink` and `toolList`
-  (`admin-shared.js`) draw the link on every page; never show an editor as a note with no link.
+  is where a link goes while its editor is not running. The header's bar draws the link of the
+  form the page acts on, on every page; never show an editor as a note with no link.
 - **A file saved from outside the app is taken in by the server, in one place**: `takeFiles` in
   `app/server.js`, which runs when a page asks how things stand (`GET /api/admin/changes`, every
-  few seconds, from `watchFiles` in `admin-shared.js`). The rules for what is taken and what
+  few seconds, from the header in `admin-shared.js`). The rules for what is taken and what
   waits are the table in the README's "The rulebook editors"; `testing/app/editors.test.mjs`
   holds each row. Do not add a file watcher or a second poller, and never take a file over
   unsaved changes or over a later version: what would be lost is not ours to choose.
 - **A conflict is the reader's to settle** (2026-11-28). When the rulebook file changed on disk
   and was not taken in by itself, the state every page loads carries `conflict` (`conflict()` in
-  `server.js`), and `showConflict` (`admin-shared.js`) puts the two choices in each page's
+  `server.js`), and `showConflict` (`admin-shared.js`) puts the two choices in the header's
   `#conflict`: `POST /api/admin/conflict` with `keep: 'mine'` (the file is first kept as a
   version, then the rows here are saved over it) or `keep: 'file'` (the unsaved changes are
   dropped and the file is taken by `takeHub`, the same code as when nothing is unsaved). Its
   words are `conflict-*` in `PageTexts`. A test in `editors.test.mjs` and one in
   `admin-page.test.mjs` hold it.
+- **One header on every page** (owner, 2026-11-28: "the header being consistent across the whole
+  UI/UX", with the engine, saving the changes "from anywhere anytime there are changes", Excel and
+  the rulebook editor in it). `RulebookAdmin.header` (`admin-shared.js`) draws it into each page's
+  `#app-header`: the steps (on the second view, its three parts as tabs inside its step), then the
+  rulebook bar (engine and Compare; the version and Save with its list of what is unsaved; the
+  form the page acts on, with its Excel, its rulebook editor and More), then the tray (`#message`,
+  `#conflict`, `#conformance`). `GET /api/frame?form=` gives it everything in one request: the
+  ontology's `PageTexts`, the form's engines (the model computes on its own), its tools and
+  editor, and how things stand. The header is also the one poller (`/api/admin/changes` every few
+  seconds) and calls the page's `reload()`; a page calls `H.refresh()` after its own writes. A page
+  keeps its content and gives the header `onEngine`, `reload` and `quiet`; it never draws an
+  engine switch, a Save, an Excel button or an editor link of its own. Its words are `bar-*` and
+  `sub-*` in `PageTexts`; `node --test testing/app/admin-page.test.mjs` holds "a change made
+  anywhere is saved from anywhere". The count to save (`unsavedTotal`) is the ontology's rows
+  plus the model's that follow them, so a file taken in (`takeHub`) writes the model's file too.
 - **Nothing in the server waits on another process without a time limit.** `layOut`
   (`app/lib/hub.mjs`) runs `scripts/rulebook_layout.py` synchronously inside Save; on
   2026-11-27 it piped the document to the script's stdin, the pipe stalled twice while the
