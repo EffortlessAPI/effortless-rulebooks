@@ -27,6 +27,8 @@ export function createConcepts({ ws, repoRoot }) {
     return new Promise((resolve, reject) => {
       execFile('python3', [script, ...args], { maxBuffer: 256 * 1024 * 1024 }, (error, stdout, stderr) => {
         if (!error) return resolve(stdout);
+        // A published stage has no python3 and no orchestration/ folder: the concept form is not there.
+        if (error.code === 'ENOENT' || /can't open file|No such file/.test(stderr)) return reject(new Error('the concept form needs Python and the platform\'s mapping, which this published site does not have'));
         if (error.code === 1 && stderr.trim()) return reject(new Error(stderr.trim()));
         reject(new Error(`orchestration/ontology_form.py ${args[0]} failed: ${(stderr || error.message).trim().split('\n').slice(-3).join(' ')}`));
       });
