@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
-<!-- One of the rulebook's two files, as it is written: standard JSON with single-line leaves
-     (one field or one row per line), coloured as JSON. ?form= ontology | concept picks the file;
+<!-- One of the rulebook's files: standard JSON with single-line leaves (one field or one row per line),
+     coloured as JSON. It opens on what is stored, and on the ontology's own tables (a switch each shows the computed fields and values, and the tables behind the page). ?form= ontology | concept picks the file;
      &live shows the concept rulebook of the live rows (unsaved changes included) instead of its file. -->
 <body class="admin">
 <!-- One header on every page (RulebookAdmin.header): the four tabs, Save, the engine, and More for this file's form. -->
@@ -26,6 +26,8 @@
     <div class="jsonfile-bar">
       <label><span data-text="jsonfile-jump"></span> <select id="jump"></select></label>
       <label><input type="checkbox" id="wrap" checked> <span data-text="jsonfile-wrap"></span></label>
+      <label><input type="checkbox" id="computed"> <span data-text="jsonfile-computed"></span></label>
+      <label><input type="checkbox" id="tables-too"> <span data-text="jsonfile-tables"></span></label>
       <a id="raw" target="_blank" rel="noopener" data-kind="newtab" data-text="jsonfile-raw"></a>
     </div>
     <p id="status" role="status"></p>

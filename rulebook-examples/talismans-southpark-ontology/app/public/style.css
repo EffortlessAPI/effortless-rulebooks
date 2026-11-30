@@ -175,6 +175,10 @@ label.inline { display: inline-flex; align-items: center; gap: 6px; font-size: 0
 .concept-main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .table-list .group-title { margin: 10px 0 2px; padding: 0 10px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--quiet); }
 .table-list .group-title:first-child { margin-top: 0; }
+/* The ontology form's list: the tables that run the page are folded under the ontology's own. */
+.table-list details { margin-top: 8px; border-top: 1px solid var(--line, rgba(0,0,0,.12)); padding-top: 6px; }
+.table-list details > summary { cursor: pointer; padding: 4px 10px; font-size: 0.8rem; font-weight: 600; color: var(--quiet); }
+.table-list .more-tables { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
 .table-list button.new-concept { color: var(--pine); font-weight: 600; }
 .table-list button.new-concept[aria-pressed="true"] { color: var(--panel); }
 .about > p { margin: 0 0 10px; max-width: 80ch; }
@@ -291,6 +295,8 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .j-line code { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 2ch; text-indent: -2ch; }
 .jsonfile-code.nowrap .j-line code { white-space: pre; overflow-wrap: normal; }
 .jsonfile-code.nowrap .j-line { width: max-content; min-width: 100%; }
+.j-line.j-fold code { color: var(--quiet); font-style: italic; }
+.j-line.j-closed i { color: var(--quiet); }
 .j-key { color: var(--fx); font-weight: 600; }
 .j-str { color: var(--j-str); }
 .j-num { color: var(--j-num); }

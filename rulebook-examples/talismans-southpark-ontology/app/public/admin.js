@@ -1,15 +1,13 @@
-// The rulebook admin: every table of the rulebook as a grid. Stored values are
+// The rulebook admin: every table of the rulebook as a grid, the ontology's own tables first. Stored values are
 // editable and go straight to the live rows; computed values are shown as the
 // chosen engine computes them. Save keeps the rows as the next version, in the app's database.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const { esc, nameKinds } = window.RulebookAdmin;   // shared with the other pages
+  const { esc, nameKinds, isMeta } = window.RulebookAdmin;   // shared with the other pages (isMeta: the rulebook's bookkeeping tables)
   const MAX_ROWS = 200, MAX_OPTIONS = 80;
   let texts = {}, live = {}, tables = [], current = null, rows = [], explainerReady = false;
   // A table's own filters: one pick per field that links to another table, and which facts are linked.
-  let facets = {}, status = 'linked', facetsFor = null, showMeta = false;
-  // The ERB* tables and __meta__ are the rulebook's bookkeeping, not the town: the list keeps them behind a switch.
-  const isMeta = (name) => name.startsWith('ERB') || name.startsWith('__');
+  let facets = {}, status = 'linked', facetsFor = null, showMeta = false, otherOpen = false;
   // A table whose rows say whether each holds (Statements) gets the linked / stated / concluded filter.
   const hasStatus = (table) => !!table && table.fields.some((f) => f.name === 'Holds' && !f.stored);
   // The header every page wears: the four tabs, Save, the engine, and More for the ontology form.
@@ -47,10 +45,26 @@
     nameKinds(T, texts);
     document.title = T('form-switch-ontology');
     $('filter').placeholder = T('admin-filter');
+    // The ontology's own tables come first. Which ones they are is a row of the rulebook (__meta__, ontology-tables);
+    // the tables that run the page and its reasoning are in a section that opens when it is asked for, and the
+    // rulebook's bookkeeping (the meta tables) is behind its switch inside that section.
+    const named = (live.__meta__ || []).find((m) => m.MetaKey === 'ontology-tables');
+    if (!named) throw new Error('The rulebook has no __meta__ row "ontology-tables"');
+    const ontology = JSON.parse(named.JsonValue).map((name) => {
+      const table = tables.find((t) => t.name === name);
+      if (!table) throw new Error(`__meta__ ontology-tables names "${name}", and the rulebook has no such table`);
+      return table;
+    });
+    const other = tables.filter((t) => !isMeta(t.name) && !ontology.includes(t));
     const meta = tables.filter((t) => isMeta(t.name));
     const button = (t) => `<button type="button" data-table="${esc(t.name)}" aria-pressed="${current === t.name}">${esc(t.name)} <span>${t.rowCount}</span></button>`;
-    $('tables').innerHTML = tables.filter((t) => !isMeta(t.name) || showMeta || t.name === current).map(button).join('')
-      + (meta.length ? `<label class="inline"><input type="checkbox" id="show-meta"${showMeta ? ' checked' : ''}> <span>${esc(T('admin-show-meta', { count: meta.length }))}</span></label>` : '');
+    const open = otherOpen || (!!current && !ontology.some((t) => t.name === current));   // the table being shown is never folded away
+    $('tables').innerHTML = `<p class="group-title">${esc(T('admin-ontology-tables'))}</p>` + ontology.map(button).join('')
+      + `<details id="other-tables"${open ? ' open' : ''}><summary>${esc(T('admin-other-tables', { count: other.length }))}</summary><div class="more-tables">`
+      + other.map(button).join('')
+      + (meta.length ? `<label class="inline"><input type="checkbox" id="show-meta"${showMeta ? ' checked' : ''}> <span>${esc(T('admin-show-meta', { count: meta.length }))}</span></label>` : '')
+      + meta.filter((t) => showMeta || t.name === current).map(button).join('')
+      + '</div></details>';
   }
   // The pick lists and the fact filter belong to the table shown; they are drawn again only when the table changes.
   function drawFacets(table) {
@@ -167,6 +181,8 @@
     });
   });
   $('tables').addEventListener('change', (e) => { if (e.target.id === 'show-meta') { showMeta = e.target.checked; busy(loadTables); } });
+  // (toggle does not bubble: it is heard on its way down) The section stays as the reader left it when the list is drawn again.
+  $('tables').addEventListener('toggle', (e) => { if (e.target.id === 'other-tables') otherOpen = e.target.open; }, true);
   $('facets').addEventListener('change', (e) => {
     if (e.target.id === 'status') status = e.target.value; else facets[e.target.dataset.facet] = e.target.value;
     renderGrid(tableNow());

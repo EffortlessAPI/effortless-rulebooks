@@ -292,6 +292,16 @@ store and no rule engine. Its README maps each fact and rule to its field.
   (`dag(...)` in `sdlaf.js`, built from the pattern and the field, never a table name typed into the page).
   `node --test testing/app/explainer-opens.test.mjs` holds it: every mark names a real field and row, and what opens
   behind a conclusion contains no wording field.
+- **The ontology's own tables lead, and the rest is one fold away** (owner, 2026-11-30: "group the ontology tables at the
+  top - and then have a collapsable UI/UX section with the rest of the infrastructure tables"; a fact's line in the file
+  showed 63 values, 51 of them computed). Which tables are the ontology's own is a row of the rulebook: `__meta__`
+  `ontology-tables`, a list in the order they are shown. Tab 2's list (`admin.js`) shows those first and folds every other
+  table under "Behind the page"; the meta tables (`isMeta` in `admin-shared.js`: `ERB*` and `__meta__`) keep their switch
+  inside that section. The rulebook file page (`file.js`) opens on the same view of the file: the ontology's tables with
+  their stored fields and rows only, each other table one line until it is picked under Go to, and a switch each for the
+  computed fields and for the other tables. The file itself is not changed by any of it. A new table is "behind the
+  page" unless that row names it; never type a table's name into a page to say where it is listed.
+  `node --test testing/app/admin-page.test.mjs` holds both pages.
 - **Tests start from the committed rulebooks** (`committed`, `committedHub` and `startApp` in
   `testing/her-app/lib.mjs`), never from the project's own files, which hold whatever was last saved.
 - **Make v1 writes stored rows only** (`writeHub` in `app/lib/hub.mjs`): never schema, never computed

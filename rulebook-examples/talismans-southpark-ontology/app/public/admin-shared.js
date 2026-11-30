@@ -5,6 +5,8 @@
 window.RulebookAdmin = (function () {
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fillIn = (text, values) => (values ? text.replace(/\{(\w+)\}/g, (_, k) => values[k]) : text);
+  // The ERB* tables and __meta__ are the rulebook's bookkeeping, not the town: every list of tables keeps them apart.
+  const isMeta = (name) => name.startsWith('ERB') || name.startsWith('__');
 
   // The rulebook file's version. With unsaved changes the page is no longer that version, and the label says so.
   function showVersion(el, T, version, unsaved) {
@@ -528,5 +530,5 @@ window.RulebookAdmin = (function () {
     };
   }
 
-  return { esc, steps, header, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
+  return { esc, isMeta, steps, header, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
 })();

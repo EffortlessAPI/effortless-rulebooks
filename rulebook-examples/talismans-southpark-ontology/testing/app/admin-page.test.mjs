@@ -223,3 +223,87 @@ test('The table list hides the meta tables, and Statements shows only linked fac
     await page.close();
   }
 });
+
+// Owner, 2026-11-30: "group the ontology tables at the top - and then have a collapsable ... section with the rest of
+// the infrastructure tables". Which tables are the ontology's own is a row of the rulebook (__meta__, ontology-tables).
+test('The table list leads with the ontology: its tables first, the rest folded until asked for', async () => {
+  const port = 43292;
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
+  const page = await openPage(`http://127.0.0.1:${port}/admin.html`);
+  // (what a folded section holds is still laid out in Chrome, so a button is in view when Chrome says it is drawn)
+  const inView = `[...document.querySelectorAll('#tables [data-table]')].filter((b) => b.checkVisibility({ contentVisibilityAuto: true, checkVisibilityCSS: true }) && !b.closest('details:not([open])')).map((b) => b.dataset.table)`;
+  const section = `document.getElementById('other-tables')`;
+  try {
+    await page.until(idle, 'the admin page, loaded');
+    const named = JSON.parse(JSON.parse(fs.readFileSync(HUB, 'utf8')).__meta__.data.find((m) => m.MetaKey === 'ontology-tables').JsonValue);
+    assert.ok(named.includes('Things') && named.includes('Statements'), 'the rulebook names its ontology tables');
+    assert.deepEqual(await page.run(inView), named, 'only the ontology\'s tables are in view, in the rulebook\'s order');
+    assert.equal(await page.run(`${section}.open`), false, 'the tables behind the page are folded');
+
+    // Asked for, the rest are listed under the ontology's.
+    await page.run(`${section}.querySelector('summary').click()`);
+    await page.until(`${section}.open`, 'the section, opened');
+    const all = await page.run(inView);
+    assert.deepEqual(all.slice(0, named.length), named, 'the ontology\'s tables still lead');
+    assert.ok(all.includes('PageTexts') && all.includes('Scenarios'), 'the page\'s own tables are listed');
+    assert.deepEqual(all.filter((n) => n.startsWith('ERB') || n.startsWith('__')), [], 'the meta tables stay behind their switch');
+
+    // A table of that section opens, and the section is still open when the list is drawn again.
+    await page.run(`document.querySelector('#tables [data-table="PageTexts"]').click()`);
+    await page.until(`document.getElementById('table-name').textContent === 'PageTexts' && !document.body.classList.contains('busy')`, 'PageTexts');
+    assert.equal(await page.run(`${section}.open`), true, 'the section stays open');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
+// Owner, 2026-11-30: "the rulebook json ... should have like 10-15 fields at most - not the 50 we show right now".
+// A rulebook's rows carry copies of every computed value; the page opens on what is stored.
+test('The rulebook file page opens on what is stored, in the ontology\'s own tables: a fact has its stored fields only, and a table behind the page is one line, until asked for', async () => {
+  const port = 43296;
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
+  const page = await openPage(`http://127.0.0.1:${port}/file.html?form=ontology`);
+  const fact = `[...document.querySelectorAll('#code .j-line code')].map((c) => c.textContent).find((t) => t.includes('"StatementId": "Marvin|isParentOf|Randy"'))`;
+  const keys = async () => Object.keys(JSON.parse((await page.run(fact)).trim().replace(/,$/, '')));
+  try {
+    await page.until(`document.querySelectorAll('#code .j-line').length > 100`, 'the file, shown');
+    // what the page shows is the file its own link opens
+    const file = JSON.parse(await (await fetch(await page.run(`document.getElementById('raw').href`))).text());
+    const stored = file.Statements.schema.filter((f) => ['raw', 'relationship'].includes(f.type || 'raw')).map((f) => f.name);
+    const row = file.Statements.data.find((r) => r.StatementId === 'Marvin|isParentOf|Randy');
+    assert.ok(stored.length <= 15 && Object.keys(row).length > 40, `the file's row has ${Object.keys(row).length} values, ${stored.length} of them stored`);
+
+    assert.deepEqual(await keys(), stored, 'the fact is shown by its stored fields, in the file\'s order');
+    const computed = file.Statements.schema.length - stored.length;
+    assert.ok(await page.run(`[...document.querySelectorAll('#code .j-fold')].some((l) => l.textContent.includes('${computed} computed'))`), 'the computed fields of Statements are one folded line');
+    assert.equal(await page.run(`[...document.querySelectorAll('#code .j-line code')].some((c) => c.textContent.includes('"name": "SubjectLabel"'))`), false, 'a computed field\'s line is folded');
+
+    // The tables that are not the ontology's own (the rulebook names which are) are one line each.
+    const shows = (needle) => `[...document.querySelectorAll('#code .j-line:not(.j-closed) code')].some((c) => c.textContent.includes(${JSON.stringify(needle)}))`;
+    const closed = `[...document.querySelectorAll('#code .j-closed')].map((l) => JSON.parse(l.textContent.match(/"[^"]+"/)[0]))`;
+    const own = JSON.parse(file.__meta__.data.find((m) => m.MetaKey === 'ontology-tables').JsonValue);
+    const tables = Object.keys(file).filter((k) => file[k] && Array.isArray(file[k].schema));
+    assert.deepEqual(await page.run(closed), tables.filter((t) => !own.includes(t)), 'every table but the ontology\'s own is one line');
+    assert.equal(await page.run(shows('"PageTextId": "admin-intro"')), false, 'a page text\'s row is not shown');
+    assert.match(await page.run(`[...document.querySelectorAll('#code .j-closed')].find((l) => l.textContent.includes('"PageTexts"')).textContent`),
+      new RegExp(`${file.PageTexts.schema.length} fields and ${file.PageTexts.data.length} rows`), 'the line says what the table holds');
+    // Picking one under Go to opens it, and only it.
+    await page.run(`(() => { const j = document.getElementById('jump'); j.value = [...j.options].find((o) => o.textContent === 'PageTexts').value; j.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await page.until(shows('"PageTextId": "admin-intro"'), 'PageTexts, opened from Go to');
+    assert.deepEqual(await page.run(closed), tables.filter((t) => !own.includes(t) && t !== 'PageTexts'), 'the others stay one line');
+    // Its switch shows them all.
+    await page.run(`document.getElementById('tables-too').click()`);
+    await page.until(shows('"FiringId"'), 'the tables behind the page, shown');
+    assert.equal(await page.run(`document.querySelectorAll('#code .j-closed').length`), 0, 'no table is one line');
+
+    // The switch shows the file's own lines whole.
+    await page.run(`document.getElementById('computed').click()`);
+    await page.until(`[...document.querySelectorAll('#code .j-line code')].some((c) => c.textContent.includes('"name": "SubjectLabel"'))`, 'the computed fields, shown');
+    assert.deepEqual(await keys(), Object.keys(row), 'the fact\'s line is the file\'s own');
+    assert.equal(await page.run(`document.querySelectorAll('#code .j-fold').length`), 0, 'nothing is folded');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});

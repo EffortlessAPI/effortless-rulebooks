@@ -1,10 +1,14 @@
 // One of the rulebook's two files, shown as it is written and coloured as JSON. Each line of the
 // file is one line here (a field or a row of a table, in the single-line-leaves layout), numbered,
 // with a link to it (#L<number>), and the list at the top jumps to where each table starts.
-// Nothing is parsed or rewritten: the colours come from the file's own text.
+// Nothing is rewritten: the colours come from the file's own text. A rulebook's computed fields (and the copies of
+// their values a file carries) are five times its stored ones, so the page opens on what is stored: each table's stored
+// fields and rows, with the file's own line numbers. The switch shows every line whole. In the ontology rulebook the
+// tables that are not the ontology's own (the ones that run the page, and the bookkeeping) are one line each until one
+// is asked for: which tables are the ontology's is a row of that rulebook (__meta__, ontology-tables).
 (function () {
   const $ = (id) => document.getElementById(id);
-  const { esc, nameKinds } = window.RulebookAdmin;
+  const { esc, nameKinds, isMeta } = window.RulebookAdmin;
   const params = new URLSearchParams(location.search);
   const form = params.get('form') || '';
   const live = params.has('live');
@@ -45,25 +49,109 @@
     return out + esc(line.slice(at));
   }
 
+  // ---- what is stored, and what is computed from it. The file is read once for its fields; what is shown is still
+  // its own text, line by line: a stored row keeps the pairs of its stored fields, a computed field's line is folded.
+  const STORED = new Set(['raw', 'relationship']);
+  // The pairs of an object written on one line ("Key": value, ...), as the text of each, cut at the commas between them.
+  function pairsOf(inner) {
+    const out = []; let depth = 0, quoted = false, start = 0;
+    for (let i = 0; i < inner.length; i++) {
+      const c = inner[i];
+      if (quoted) { if (c === '\\') i++; else if (c === '"') quoted = false; continue; }
+      if (c === '"') quoted = true;
+      else if (c === '{' || c === '[') depth++;
+      else if (c === '}' || c === ']') depth--;
+      else if (c === ',' && depth === 0) { out.push(inner.slice(start, i).trim()); start = i + 1; }
+    }
+    const last = inner.slice(start).trim(); if (last) out.push(last);
+    return out;
+  }
+  const keyOf = (pair) => JSON.parse(pair.match(/^"(?:[^"\\]|\\.)*"/)[0]);
+  // Every line of the file with what the stored-values view makes of it: { number, text, stored, table } where stored
+  // is the line as that view shows it (null: folded) and table is the table the line belongs to; a fold line where a
+  // table's computed fields were; and the tables, each with where it starts and how its last line reads.
+  function read(text) {
+    const doc = JSON.parse(text), lines = text.replace(/\n$/, '').split('\n');
+    const storedIn = (name) => new Set((doc[name].schema || []).filter((f) => STORED.has(f.type || 'raw')).map((f) => f.name));
+    const out = [], tables = []; let table = null, at = null, part = null, stored = null, folded = 0, total = 0;
+    lines.forEach((text1, i) => {
+      const line = { number: i + 1, text: text1, stored: text1, table: null };
+      // A table starts on a line `  "Name": {` (two spaces in: a key of the rulebook itself) and ends on `  }`.
+      const head = /^ {2}"([^"]+)": \{\s*$/.exec(text1);
+      if (head) {
+        table = doc[head[1]] && Array.isArray(doc[head[1]].schema) ? head[1] : null; part = null; stored = table && storedIn(table);
+        at = table && { name: table, line: i + 1, fields: doc[table].schema.length, rows: (doc[table].data || []).length, end: '}' };
+        if (at) tables.push(at);   // (a key that holds no table, such as _meta, is shown as it is written)
+      }
+      line.table = at && at.name;
+      if (head) { /* the table's first line */ }
+      else if (at && /^ {2}\},?\s*$/.test(text1)) { at.end = text1.trim(); at = null; table = null; part = null; }
+      else if (table && /^ {4}"(schema|data)": \[\s*$/.test(text1)) part = /"schema"/.test(text1) ? 'schema' : 'data';
+      else if (table && part && /^ {4}\],?\s*$/.test(text1)) {
+        if (part === 'schema' && folded) { out.push({ fold: folded, table }); total += folded; folded = 0; }
+        part = null;
+      } else if (table && part) {
+        const row = /^(\s*)\{(.*)\}(,?)\s*$/.exec(text1);
+        if (row && part === 'schema') { if (!stored.has(JSON.parse(`{${row[2]}}`).name)) { line.stored = null; folded++; } }
+        else if (row && part === 'data') line.stored = `${row[1]}{${pairsOf(row[2]).filter((pair) => stored.has(keyOf(pair))).join(', ')}}${row[3]}`;
+      }
+      out.push(line);
+    });
+    // Which tables are the ontology's own (the ontology rulebook says so in __meta__): they lead the Go to list and
+    // are shown whole; a rulebook that names none (the concept rulebook, the model's) is shown whole.
+    const named = ((doc.__meta__ || {}).data || []).find((m) => m.MetaKey === 'ontology-tables');
+    const ontology = named ? JSON.parse(named.JsonValue) : [];
+    return { lines: out, tables, computed: total, ontology, behind: new Set(ontology.length ? tables.filter((t) => !ontology.includes(t.name)).map((t) => t.name) : []) };
+  }
+
+  let file = null;   // { lines, tables, computed, ontology, behind, src, kb }
+  const opened = new Set();   // the tables behind the page that were asked for by name
+  function draw() {
+    const whole = $('computed').checked, all = $('tables-too').checked;
+    const closed = (name) => !all && file.behind.has(name) && !opened.has(name);
+    const start = Object.fromEntries(file.tables.map((t) => [t.line, t]));
+    $('code').innerHTML = file.lines.map((line) => {
+      if (closed(line.table)) {   // a table behind the page: its first line, what it holds, and its last
+        const t = start[line.number];
+        return t ? `<div class="j-line j-closed" id="L${t.line}"><a class="j-no" href="#L${t.line}">${t.line}</a><code>${colour(line.text)} <i>${esc(T('jsonfile-table-folded', { fields: t.fields, rows: t.rows }))}</i> ${colour(t.end)}</code></div>` : '';
+      }
+      if (line.fold) return whole ? '' : `<div class="j-line j-fold"><span class="j-no"></span><code>      ${esc(T('jsonfile-folded', { count: line.fold }))}</code></div>`;
+      const text = whole ? line.text : line.stored;
+      return text == null ? '' : `<div class="j-line" id="L${line.number}"><a class="j-no" href="#L${line.number}">${line.number}</a><code>${colour(text)}</code></div>`;
+    }).join('');
+    const shut = file.tables.filter((t) => closed(t.name)).length;
+    $('status').textContent = T('jsonfile-size', { lines: file.lines.filter((l) => !l.fold).length.toLocaleString(), kb: file.kb.toLocaleString(), file: file.src })
+      + (whole || !file.computed ? '' : ` ${T('jsonfile-stored-only', { count: file.computed })}`)
+      + (shut ? ` ${T('jsonfile-behind-folded', { count: shut })}` : '');
+  }
+  // The line a link names (#L<number>) is shown even when its table is one of those behind the page.
+  function openAt(number) {
+    const line = file.lines.find((l) => l.number === number);
+    if (line && line.table && file.behind.has(line.table) && !opened.has(line.table)) { opened.add(line.table); draw(); }
+    return document.getElementById(`L${number}`);
+  }
   function show(text, src) {
-    const lines = text.replace(/\n$/, '').split('\n');
-    $('code').innerHTML = lines.map((line, i) =>
-      `<div class="j-line" id="L${i + 1}"><a class="j-no" href="#L${i + 1}">${i + 1}</a><code>${colour(line)}</code></div>`).join('');
-    // A table starts on a line `  "Name": {` (two spaces in: a key of the rulebook itself).
-    const tables = [];
-    lines.forEach((line, i) => { const m = /^ {2}"([^"]+)": \{$/.exec(line); if (m) tables.push({ name: m[1], line: i + 1 }); });
-    $('jump').innerHTML = `<option value="">${esc(T('jsonfile-jump-choose', { count: tables.length }))}</option>` +
-      tables.map((t) => `<option value="${t.line}">${esc(t.name)}</option>`).join('');
-    $('status').textContent = T('jsonfile-size', { lines: lines.length.toLocaleString(), kb: Math.round(text.length / 1024).toLocaleString(), file: src });
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'center' });
+    file = { ...read(text), src, kb: Math.round(text.length / 1024) };
+    const option = (t) => `<option value="${t.line}">${esc(t.name)}</option>`;
+    const group = (key, list) => (list.length ? `<optgroup label="${esc(T(key, { count: list.length }))}">${list.map(option).join('')}</optgroup>` : '');
+    const first = file.ontology.map((name) => file.tables.find((t) => t.name === name)).filter(Boolean);
+    const rest = file.tables.filter((t) => !first.includes(t));
+    $('jump').innerHTML = `<option value="">${esc(T('jsonfile-jump-choose', { count: file.tables.length }))}</option>` + (first.length
+      ? group('admin-ontology-tables', first) + group('admin-other-tables', rest.filter((t) => !isMeta(t.name))) + group('admin-meta-tables', rest.filter((t) => isMeta(t.name)))
+      : file.tables.map(option).join(''));
+    $('tables-too').closest('label').hidden = !file.behind.size;
+    draw();
+    if (/^#L\d+$/.test(location.hash)) openAt(Number(location.hash.slice(2)))?.scrollIntoView({ block: 'center' });
   }
 
   $('jump').addEventListener('change', (e) => {
     if (!e.target.value) return;
     location.hash = `L${e.target.value}`;
-    document.getElementById(`L${e.target.value}`).scrollIntoView({ block: 'start' });
+    openAt(Number(e.target.value)).scrollIntoView({ block: 'start' });
   });
   $('wrap').addEventListener('change', (e) => $('code').classList.toggle('nowrap', !e.target.checked));
+  $('computed').addEventListener('change', () => draw());
+  $('tables-too').addEventListener('change', () => draw());
 
   (async () => {
     await H.ready;
