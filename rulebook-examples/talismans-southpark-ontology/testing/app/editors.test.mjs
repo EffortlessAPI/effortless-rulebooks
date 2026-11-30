@@ -126,13 +126,28 @@ exec node -e "require('http').createServer((q, s) => s.end('the rulebook editor'
 });
 
 // ------------------------------------------------------------------ a site with no Docker
-// A published site has no docker: its editors cannot start, so each says it is not available
-// there and its launcher is never run (2026-11-29: the published site's editor page showed
-// "start.sh --sdlaf-editor ended (1) ... Required command 'docker' was not found.").
-test('on a machine with no docker, every rulebook editor is unavailable and its launcher is never run', async () => {
+// A published site has no docker, and one address. Its editors run there without Docker
+// (start.sh runs edit-rulebook.sh --host), each under /editor/<form>/ of the app, which passes the
+// requests on (2026-11-29: the published site's editor page showed "start.sh --sdlaf-editor ended
+// (1) ... Required command 'docker' was not found.", and saying the editor is not available there
+// is no answer: the editor is the point of the demo).
+test('on a machine with no docker, a rulebook editor runs here, under /editor/<form>/ of the app', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-no-docker-'));
+  const ports = { '--editor': 43271, '--concept-editor': 43272, '--sdlaf-editor': 43273 };
+  // The stand-in for ./start.sh: it notes how it was called and the path it was told, and serves
+  // that path on the form's UI port as an editor does: its boot status, and anything else echoed.
   const launcher = path.join(dir, 'start.sh');
-  fs.writeFileSync(launcher, `#!/usr/bin/env bash\necho "$1" >> "${dir}/calls"\necho "ERROR: Required command 'docker' was not found." >&2\nexit 1\n`);
+  fs.writeFileSync(launcher, `#!/usr/bin/env bash
+echo "$1 $EDITOR_BASE_PATH" >> "${dir}/calls"
+case "$1" in --editor) PORT=${ports['--editor']};; --concept-editor) PORT=${ports['--concept-editor']};; *) PORT=${ports['--sdlaf-editor']};; esac
+exec node -e '
+const base = process.env.EDITOR_BASE_PATH;
+require("http").createServer((q, s) => {
+  if (!q.url.startsWith(base)) { s.statusCode = 404; return s.end("not under " + base); }
+  if (q.url === base + "__boot/status") return s.end(JSON.stringify({ state: "ready" }));
+  let body = ""; q.on("data", (d) => body += d); q.on("end", () => s.end(q.method + " " + q.url + " " + body));
+}).listen(Number(process.argv[1]));' $PORT
+`);
   // A PATH that has what the app runs and no docker, as on a published site.
   const bin = path.join(dir, 'bin');
   fs.mkdirSync(bin);
@@ -148,18 +163,45 @@ test('on a machine with no docker, every rulebook editor is unavailable and its 
   fs.mkdirSync(notRunnable);
   fs.writeFileSync(path.join(notRunnable, 'docker'), 'not a program', { mode: 0o644 });
   const app = await startApp({ engine: 'typescript', port: 43270, env: {
-    RULEBOOK_PATH: copyOfHub(), START_SCRIPT: launcher, PATH: [bin, lookalikes, notRunnable, '/bin'].join(path.delimiter),
-    RULEBOOK_EDITOR_UI_PORT: '43271', CONCEPT_EDITOR_UI_PORT: '43272', SDLAF_EDITOR_UI_PORT: '43273' } });
-  try {
-    for (const form of ['ontology', 'concept', 'sdlaf']) {
-      assert.equal((await app.api('GET', `/api/editor?form=${form}`)).state, 'unavailable', form);
-      assert.equal((await app.api('POST', `/api/editor/start?form=${form}`)).state, 'unavailable', form);
-      await sleep(500);
-      assert.equal((await app.api('GET', `/api/editor?form=${form}`)).state, 'unavailable', form);
+    RULEBOOK_PATH: copyOfHub(), START_SCRIPT: launcher, EDITOR_START_LIMIT_MS: '5000', PATH: [bin, lookalikes, notRunnable, '/bin'].join(path.delimiter),
+    RULEBOOK_EDITOR_UI_PORT: String(ports['--editor']), CONCEPT_EDITOR_UI_PORT: String(ports['--concept-editor']), SDLAF_EDITOR_UI_PORT: String(ports['--sdlaf-editor']) } });
+  const APP = 'http://127.0.0.1:43270';
+  const until = async (form, state) => {
+    for (let i = 0; i < 40; i++) {
+      const editor = await app.api('GET', `/api/editor?form=${form}`);
+      if (editor.state === state) return editor;
+      await sleep(250);
     }
-    assert.equal(fs.existsSync(path.join(dir, 'calls')), false, 'the launcher was run on a machine with no docker');
+    throw new Error(`the ${form} editor never became ${state}: ${JSON.stringify(await app.api('GET', `/api/editor?form=${form}`))}`);
+  };
+  try {
+    // Not running yet: its link is a path of this app, and a page asked for there goes to the page that starts it.
+    assert.deepEqual(await app.api('GET', '/api/editor?form=sdlaf'), { form: 'sdlaf', url: '/editor/sdlaf/', state: 'stopped' });
+    const before = await fetch(`${APP}/editor/sdlaf/`, { redirect: 'manual', headers: { accept: 'text/html' } });
+    assert.equal(before.status, 302);
+    assert.equal(before.headers.get('location'), '/editor.html?form=sdlaf');
+
+    // Started, it is this project's start.sh, told the path it is served under; it is running when it answers there.
+    assert.equal((await app.api('POST', '/api/editor/start?form=sdlaf')).state, 'starting');
+    const editor = await until('sdlaf', 'running');
+    assert.equal(editor.url, '/editor/sdlaf/');
+    assert.deepEqual(fs.readFileSync(path.join(dir, 'calls'), 'utf8').trim().split('\n'), ['--sdlaf-editor /editor/sdlaf/']);
+
+    // Every request under its path goes on to it as it came, a body included, and comes back.
+    assert.equal(await (await fetch(`${APP}/editor/sdlaf/api/tables/Individuals?limit=1`)).text(), 'GET /editor/sdlaf/api/tables/Individuals?limit=1 ');
+    const saved = await fetch(`${APP}/editor/sdlaf/api/save-changes`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"rows":1}' });
+    assert.equal(await saved.text(), 'POST /editor/sdlaf/api/save-changes {"rows":1}');
+    const bare = await fetch(`${APP}/editor/sdlaf`, { redirect: 'manual' });
+    assert.equal(bare.headers.get('location'), '/editor/sdlaf/');
+
+    // The other forms the same way, each on its own.
+    await app.api('POST', '/api/editor/start?form=concept');
+    assert.equal((await until('concept', 'running')).url, '/editor/concept/');
+    assert.equal(await (await fetch(`${APP}/editor/concept/__boot/status`)).text(), '{"state":"ready"}');
+    assert.equal((await app.api('GET', '/api/editor?form=ontology')).state, 'stopped');
   } finally {
     app.stop();
+    await sleep(300);
   }
 });
 

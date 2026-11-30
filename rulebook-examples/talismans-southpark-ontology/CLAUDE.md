@@ -305,9 +305,17 @@ store and no rule engine. Its README maps each fact and rule to its field.
   run "literally defeats the entire purpose"). When an editor cannot start somewhere (no Docker on
   a published site, a missing tool, a port), the bug is that it cannot start: make it start there,
   in the platform when the platform is what lacks it. A message that says why it has not started
-  yet is fine as a stopgap beside that work, never instead of it. The `unavailable` state that
-  `editorState` in `server.js` reports on a machine with no docker (commit d9810784) is such a
-  stopgap, until the editors run on a published site.
+  yet is fine as a stopgap beside that work, never instead of it.
+- **Where there is no Docker (a published site), the editors run here, under `/editor/<form>/` of
+  the app** (2026-11-29). `start.sh` runs the generated `edit-rulebook.sh --host` (the same editor
+  as this user: its own Postgres cluster, build and state in a folder of its own, on the pinned
+  ports plus a `*_VITE_PORT` for its page), and the app starts it with `EDITOR_BASE_PATH=/editor/<form>/`
+  and passes every request under that path on to it (the pass-through before `express.json` in
+  `server.js`). With Docker it is the container on its own port, as before. The tools that make
+  this work are the platform's: `effortless-rulebook-editor` (`--host`, `EDITOR_BASE_PATH`),
+  `rulebook-to-vite-admin-portal` (its `lib/base.js`), and the stage's `rulebook-editor` tool
+  (`needs` in `effortless-app.json`: Postgres, the CLI, curl, inotify-tools, psmisc).
+  `testing/app/editors.test.mjs` holds the app's side.
 - **A file saved from outside the app is taken in by the server, in one place**: `takeFiles` in
   `app/server.js`, which runs when a page asks how things stand (`GET /api/admin/changes`, every
   few seconds, from the header in `admin-shared.js`). The rules for what is taken and what

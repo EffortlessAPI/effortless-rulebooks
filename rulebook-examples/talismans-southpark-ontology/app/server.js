@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
+import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { Workspace } from './lib/workspace.mjs';
 import { createEngines, display } from './lib/engines.mjs';
@@ -32,15 +33,15 @@ const PORT = Number(process.env.PORT || 43210);
 const DATABASE_URL = process.env.DATABASE_URL || `postgresql://postgres@localhost:5432/erb_${SLUG.replace(/-/g, '_')}`;
 // How long a rulebook editor's launcher is given before it is stopped and called failed.
 const EDITOR_START_LIMIT_MS = Number(process.env.EDITOR_START_LIMIT_MS || 15 * 60 * 1000);
-// The rulebook editor's pinned ports (./start.sh --editor starts it on these).
-const EDITOR_UI_URL = `http://localhost:${process.env.RULEBOOK_EDITOR_UI_PORT || 43612}`;
+// The rulebook editor's pinned UI port (./start.sh --editor starts it on it).
+const EDITOR_UI_PORT = Number(process.env.RULEBOOK_EDITOR_UI_PORT || 43612);
 // What starts a rulebook editor: this project's start.sh, with the form's flag.
 const START_SCRIPT = process.env.START_SCRIPT || path.join(PROJECT, 'start.sh');
 // The concept rulebook as a file: what its own rulebook editor (./start.sh --concept-editor)
 // opens and saves. Beside the hub when RULEBOOK_PATH points the app at a copy.
 const CONCEPT_FILE = process.env.CONCEPT_RULEBOOK_PATH
   || (process.env.RULEBOOK_PATH ? path.join(path.dirname(HUB), `${SLUG}-concepts.json`) : path.join(PROJECT, 'concept-rulebook', `${SLUG}-concepts.json`));
-const CONCEPT_EDITOR_UI_URL = `http://localhost:${process.env.CONCEPT_EDITOR_UI_PORT || 43622}`;
+const CONCEPT_EDITOR_UI_PORT = Number(process.env.CONCEPT_EDITOR_UI_PORT || 43622);
 
 // The SDLAF model: the same town as an ordinary rulebook, a project of its own inside this one
 // (its own generated substrates and its own database). Its file sits beside the hub when
@@ -51,7 +52,7 @@ const SDLAF_SOURCE = path.join(SDLAF_DIR, 'effortless-rulebook', `${SDLAF_SLUG}-
 const SDLAF_FILE = process.env.SDLAF_RULEBOOK_PATH || (process.env.RULEBOOK_PATH ? path.join(path.dirname(HUB), path.basename(SDLAF_SOURCE)) : SDLAF_SOURCE);
 if (SDLAF_FILE !== SDLAF_SOURCE && !fs.existsSync(SDLAF_FILE)) fs.copyFileSync(SDLAF_SOURCE, SDLAF_FILE);
 const SDLAF_DATABASE_URL = process.env.SDLAF_DATABASE_URL || `postgresql://postgres@localhost:5432/erb_${SDLAF_SLUG.replace(/-/g, '_')}`;
-const SDLAF_EDITOR_UI_URL = `http://localhost:${process.env.SDLAF_EDITOR_UI_PORT || 43632}`;
+const SDLAF_EDITOR_UI_PORT = Number(process.env.SDLAF_EDITOR_UI_PORT || 43632);
 
 // The versions of the rulebook (lib/versions.mjs): version 1 is the rulebook file as this app finds
 // it, what the platform builds; every later one is a Save, kept in this app's database (DATABASE_URL:
@@ -114,6 +115,25 @@ function write(fn) {
 }
 
 const app = express();
+// Without Docker the rulebook editors run here, each under /editor/<form>/ (EDITORS, below). A
+// request there goes on to that editor as it came, body and all, and its answer comes back as
+// it is sent (the build log is a stream). An editor that is not running yet: a page asks for it,
+// and /editor.html starts it and comes back when it answers.
+app.use('/editor/:form', (req, res, next) => {
+  const editor = EDITORS[req.params.form];
+  if (!editor?.base) return next();
+  if (req.originalUrl === editor.base.slice(0, -1)) return res.redirect(editor.base);
+  const upstream = http.request({ host: '127.0.0.1', port: editor.port, path: req.originalUrl, method: req.method, headers: req.headers }, (answer) => {
+    res.writeHead(answer.statusCode, answer.headers);
+    answer.pipe(res);
+  });
+  upstream.on('error', (e) => {
+    if (res.headersSent) return res.end();
+    if (req.method === 'GET' && req.accepts('html')) return res.redirect(`/editor.html?form=${editor.form}`);
+    res.status(502).type('text/plain').send(`The ${editor.form} rulebook editor is not answering at ${editor.url} (${e.code || e.message}).`);
+  });
+  req.pipe(upstream);
+});
 app.use(express.json({ limit: '5mb' }));
 // Before the first request that reads or changes rows is answered, the concept rulebook file gets its first look (see firstLook).
 app.use('/api', (req, res, next) => {
@@ -859,10 +879,27 @@ app.post('/api/versions/:number/make-first', route((req) => write(async () => {
 // is this project's own `./start.sh --editor` (or --concept-editor): the platform's launcher,
 // which brings the editor up to date, starts the container and then follows its log for ever.
 // The launcher is let go as soon as the editor answers; the container stays.
+//
+// Where an editor runs. With Docker (a developer's machine) in a container of its own, at its own
+// port. Without it (a published site, which has one address) here, as this app's user
+// (edit-rulebook.sh --host, which start.sh runs when there is no docker), under /editor/<form>/ of
+// this app, which passes every request there on to it (EDITOR_BASE_PATH tells the editor so).
+// `url` is where a link sends a person; `probe` is where this app asks whether it answers.
+// The editors are started by this project's start.sh, which counts docker as `command -v docker`
+// does: a file on the PATH that can run. This app counts it the same way.
+const runnable = (file) => { try { fs.accessSync(file, fs.constants.X_OK); return fs.statSync(file).isFile(); } catch { return false; } };
+const hasDocker = () => (process.env.PATH || '').split(path.delimiter).some((dir) => dir && runnable(path.join(dir, 'docker')));
+const WITHOUT_DOCKER = !hasDocker();
+const editorAt = (form, flag, port) => {
+  const base = `/editor/${form}/`;
+  return WITHOUT_DOCKER
+    ? { form, flag, port, base, url: base, probe: `http://127.0.0.1:${port}${base}__boot/status` }
+    : { form, flag, port, base: null, url: `http://localhost:${port}`, probe: `http://localhost:${port}` };
+};
 const EDITORS = {
-  ontology: { form: 'ontology', url: EDITOR_UI_URL, flag: '--editor' },
-  concept: { form: 'concept', url: CONCEPT_EDITOR_UI_URL, flag: '--concept-editor' },
-  sdlaf: { form: 'sdlaf', url: SDLAF_EDITOR_UI_URL, flag: '--sdlaf-editor' },
+  ontology: editorAt('ontology', '--editor', EDITOR_UI_PORT),
+  concept: editorAt('concept', '--concept-editor', CONCEPT_EDITOR_UI_PORT),
+  sdlaf: editorAt('sdlaf', '--sdlaf-editor', SDLAF_EDITOR_UI_PORT),
 };
 const editorOf = (req) => {
   const editor = EDITORS[String(req.query.form ?? '')];
@@ -880,16 +917,25 @@ async function answers(url) {
     clearTimeout(timer);
   }
 }
-// The editors are Docker containers, started by this project's start.sh: a machine with no docker
-// (a published site) cannot start one, and says so instead of failing on every try.
-// It counts docker as start.sh's `command -v docker` does: a file on the PATH that can run.
-const runnable = (file) => { try { fs.accessSync(file, fs.constants.X_OK); return fs.statSync(file).isFile(); } catch { return false; } };
-const hasDocker = () => (process.env.PATH || '').split(path.delimiter).some((dir) => dir && runnable(path.join(dir, 'docker')));
-// running | starting (its launcher is at work: how long, and its last lines) | failed (the launcher gave up: why) | unavailable (no docker here) | stopped
+// An editor without Docker answers its boot page before its build is done; it is running when the
+// page it serves is the editor itself (its state is ready, or degraded: up with a failed step).
+async function editorAnswers(editor) {
+  if (!editor.base) return answers(editor.probe);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 1500);
+  try {
+    const r = await fetch(editor.probe, { signal: controller.signal });
+    return r.ok && ['ready', 'degraded'].includes((await r.json()).state);
+  } catch (e) {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+// running | starting (its launcher is at work: how long, and its last lines) | failed (the launcher gave up: why) | stopped
 async function editorState(editor) {
   const { form, url } = editor;
-  if (await answers(url)) return { form, url, state: 'running' };
-  if (!editor.launcher && !hasDocker()) return { form, url, state: 'unavailable' };
+  if (await editorAnswers(editor)) return { form, url, state: 'running' };
   if (editor.launcher) return { form, url, state: 'starting', seconds: Math.round((Date.now() - editor.startedAt) / 1000), tail: editor.tail.slice(-4) };
   if (editor.failed) return { form, url, state: 'failed', reason: editor.failed };
   return { form, url, state: 'stopped' };
@@ -907,7 +953,8 @@ function startEditor(editor) {
   editor.launcher = launching.then(() => new Promise((resolve) => {
     fs.mkdirSync(RUN_DIR, { recursive: true });
     const log = fs.createWriteStream(path.join(RUN_DIR, `editor-${editor.form}.log`));
-    const child = spawn('bash', [START_SCRIPT, editor.flag], { cwd: PROJECT, stdio: ['ignore', 'pipe', 'pipe'] });
+    const env = editor.base ? { ...process.env, EDITOR_BASE_PATH: editor.base } : process.env;
+    const child = spawn('bash', [START_SCRIPT, editor.flag], { cwd: PROJECT, env, stdio: ['ignore', 'pipe', 'pipe'] });
     editor.child = child;
     const keep = (data) => { log.write(data); editor.tail = [...editor.tail, ...String(data).split('\n').map((l) => l.trim()).filter(Boolean)].slice(-12); };
     child.stdout.on('data', keep);
@@ -923,7 +970,7 @@ function startEditor(editor) {
     };
     const began = Date.now();
     const watch = setInterval(async () => {
-      if (await answers(editor.url)) return settle(null);
+      if (await editorAnswers(editor)) return settle(null);
       if (Date.now() - began < EDITOR_START_LIMIT_MS) return;
       settle([`The editor did not answer at ${editor.url} within ${Math.round(EDITOR_START_LIMIT_MS / 1000)} s, so its launcher was stopped.`, ...editor.tail.slice(-6)].join('\n'));
       child.kill();
@@ -931,7 +978,7 @@ function startEditor(editor) {
     const ended = async (why) => {
       log.end();
       editor.child = null;
-      settle((await answers(editor.url)) ? null : [why, ...editor.tail.slice(-6)].join('\n'));
+      settle((await editorAnswers(editor)) ? null : [why, ...editor.tail.slice(-6)].join('\n'));
     };
     child.on('error', (e) => ended(e.message));
     child.on('close', (code) => ended(`${path.relative(PROJECT, START_SCRIPT)} ${editor.flag} ended (${code ?? 'stopped'}) before the editor answered at ${editor.url}.`));
@@ -944,7 +991,7 @@ for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => p
 app.get('/api/editor', route((req) => editorState(editorOf(req))));
 app.post('/api/editor/start', route(async (req) => {
   const editor = editorOf(req);
-  if (!(await answers(editor.url)) && hasDocker()) startEditor(editor);
+  if (!(await editorAnswers(editor))) startEditor(editor);
   return editorState(editor);
 }));
 
