@@ -300,8 +300,10 @@ store and no rule engine. Its README maps each fact and rule to its field.
   inside that section. The rulebook file page (`file.js`) opens on the same view of the file: the ontology's tables with
   their stored fields and rows only, each other table one line until it is picked under Go to, and a switch each for the
   computed fields and for the other tables. The file itself is not changed by any of it. A new table is "behind the
-  page" unless that row names it; never type a table's name into a page to say where it is listed.
-  `node --test testing/app/admin-page.test.mjs` holds both pages.
+  page" unless that row names it; never type a table's name into a page to say where it is listed. Tab 3's list
+  (`concepts.js`) does the same by what the mapping says each table is: the individuals, classes, relationships and
+  values lead, and the rest of the concept rulebook (its Schema rows, the linked tables, `__meta__`) is folded under
+  the same line. `node --test testing/app/admin-page.test.mjs` holds all three pages.
 - **Tests start from the committed rulebooks** (`committed`, `committedHub` and `startApp` in
   `testing/her-app/lib.mjs`), never from the project's own files, which hold whatever was last saved.
 - **Make v1 writes stored rows only** (`writeHub` in `app/lib/hub.mjs`): never schema, never computed

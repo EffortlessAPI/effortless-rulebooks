@@ -260,6 +260,36 @@ test('The table list leads with the ontology: its tables first, the rest folded 
 
 // Owner, 2026-11-30: "the rulebook json ... should have like 10-15 fields at most - not the 50 we show right now".
 // A rulebook's rows carry copies of every computed value; the page opens on what is stored.
+test('The concept form\'s list leads with the concepts: what else its rulebook holds is folded until asked for', async () => {
+  const port = 43283;
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
+  const page = await openPage(`http://127.0.0.1:${port}/concepts.html`);
+  const inView = `[...document.querySelectorAll('#tables [data-table]')].filter((b) => b.checkVisibility({ contentVisibilityAuto: true, checkVisibilityCSS: true }) && !b.closest('details:not([open])')).map((b) => b.dataset.table)`;
+  const section = `document.getElementById('other-tables')`;
+  try {
+    await page.until(`document.querySelectorAll('#tables [data-table]').length > 5 && !document.body.classList.contains('busy')`, 'the concept form, loaded');
+    // what each table is comes from the mapping: the concepts are the individuals, the classes and the properties
+    const view = await (await fetch(`http://127.0.0.1:${port}/api/concepts`, { headers: { 'X-ERB-Backend': 'typescript' } })).json();
+    const concept = (t) => ['individuals', 'class', 'relationship', 'values'].includes(t.role);
+    const concepts = view.description.tables.filter(concept).map((t) => t.name), rest = view.description.tables.filter((t) => !concept(t)).map((t) => t.name);
+    assert.ok(concepts.includes('Things') && concepts.includes('isParentOf') && rest.includes('ERBTables') && rest.includes('__meta__'), 'the mapping says which tables are concepts');
+    assert.deepEqual((await page.run(inView)).sort(), [...concepts].sort(), 'only the concept tables are in view');
+    assert.equal(await page.run(`${section}.open`), false, 'the rest of the rulebook is folded');
+    assert.match(await page.run(`${section}.querySelector('summary').textContent`), new RegExp(`\\b${rest.length}\\b`), 'the folded line says how many tables it holds');
+
+    // Asked for, they are listed under the concepts, and the section stays open while one of them is shown.
+    await page.run(`${section}.querySelector('summary').click()`);
+    await page.until(`${section}.open`, 'the section, opened');
+    assert.deepEqual((await page.run(inView)).sort(), [...concepts, ...rest].sort(), 'every table is listed');
+    await page.run(`document.querySelector('#tables [data-table="ERBTables"]').click()`);
+    await page.until(`document.getElementById('table-name').textContent === 'ERBTables'`, 'ERBTables');
+    assert.equal(await page.run(`${section}.open`), true, 'the section stays open');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
 test('The rulebook file page opens on what is stored, in the ontology\'s own tables: a fact has its stored fields only, and a table behind the page is one line, until asked for', async () => {
   const port = 43296;
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });

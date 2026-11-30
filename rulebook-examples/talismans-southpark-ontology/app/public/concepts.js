@@ -10,9 +10,12 @@
   const { esc, nameKinds } = window.RulebookAdmin;
   const MAX_ROWS = 300;
   const GROUPS = ['individuals', 'class', 'relationship', 'values', 'attributes', 'support', 'meta'];
+  // The concepts lead the list: the individuals, the classes and the properties. What else the concept rulebook holds
+  // (its Schema rows, the linked tables, its __meta__) is in a section that opens when it is asked for.
+  const CONCEPTS = new Set(['individuals', 'class', 'relationship', 'values']);
   const NEW = { class: 'concepts-new-class', relationship: 'concepts-new-relationship', values: 'concepts-new-values' };
   const PROPERTY_PICKS = new Set(['InverseOf', 'ChainFirst', 'ChainSecond']);
-  let texts = {}, view = null, current = 'Things', creating = null, armed = null;
+  let texts = {}, view = null, current = 'Things', creating = null, armed = null, otherOpen = false;
   // The header every page wears: the four tabs, Save, the engine, and More for the concept form.
   const H = window.RulebookAdmin.header({
     el: $('app-header'), step: 3, form: 'concept',
@@ -71,17 +74,18 @@
 
   // ---------------------------------------------------------------- the list of tables, by what each is
   function renderTables() {
-    const html = [];
-    for (const role of GROUPS) {
+    const group = (role) => {
       const mine = view.description.tables.filter((t) => t.role === role);
-      if (!mine.length && !NEW[role]) continue;
-      html.push(`<div class="group-title">${esc(T(`concepts-group-${role}`))}</div>`);
-      for (const t of mine) {
-        html.push(`<button type="button" data-table="${esc(t.name)}" aria-pressed="${!creating && current === t.name}">${esc(t.name)} <span>${table(t.name).data.length}</span></button>`);
-      }
-      if (NEW[role]) html.push(`<button type="button" class="new-concept" data-create="${role}" aria-pressed="${creating === role}">+ ${esc(T(NEW[role]))}</button>`);
-    }
-    $('tables').innerHTML = html.join('');
+      if (!mine.length && !NEW[role]) return '';
+      return `<div class="group-title">${esc(T(`concepts-group-${role}`))}</div>`
+        + mine.map((t) => `<button type="button" data-table="${esc(t.name)}" aria-pressed="${!creating && current === t.name}">${esc(t.name)} <span>${table(t.name).data.length}</span></button>`).join('')
+        + (NEW[role] ? `<button type="button" class="new-concept" data-create="${role}" aria-pressed="${creating === role}">+ ${esc(T(NEW[role]))}</button>` : '');
+    };
+    const rest = view.description.tables.filter((t) => !CONCEPTS.has(t.role));
+    const open = otherOpen || (!creating && rest.some((t) => t.name === current));   // the table being shown is never folded away
+    $('tables').innerHTML = GROUPS.filter((role) => CONCEPTS.has(role)).map(group).join('')
+      + (rest.length ? `<details id="other-tables"${open ? ' open' : ''}><summary>${esc(T('admin-other-tables', { count: rest.length }))}</summary><div class="more-tables">`
+        + GROUPS.filter((role) => !CONCEPTS.has(role)).map(group).join('') + '</div></details>' : '');
   }
 
   // ---------------------------------------------------------------- what this table is, and what its fields cannot say
@@ -270,6 +274,8 @@
     });
   });
   $('filter').addEventListener('input', renderGrid);
+  // (toggle does not bubble: it is heard on its way down) The section stays as the reader left it when the list is drawn again.
+  $('tables').addEventListener('toggle', (e) => { if (e.target.id === 'other-tables') otherOpen = e.target.open; }, true);
   async function load() {
     view = await api('GET', '/api/concepts');
     if (!table(current)) current = 'Things';
