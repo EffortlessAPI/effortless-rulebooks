@@ -19,6 +19,7 @@
       { "MetaKey": "model_namespace", "ValueType": "string", "StringValue": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#", "JsonValue": null, "Name": "model_namespace" },
       { "MetaKey": "reference_note", "ValueType": "string", "StringValue": "The model follows the explainer page's own script as read on 2026-11-26: its ten facts, five rules, property wiring, provenance wording and the one-current-grade-and-role policy. Her starting state is the seed: facts on, rules off.", "JsonValue": null, "Name": "reference_note" },
       { "MetaKey": "image_credit", "ValueType": "string", "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.", "JsonValue": null, "Name": "image_credit" },
+      { "MetaKey": "ontology-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Properties\", \"Statements\", \"PropertyAxioms\", \"Rules\"]", "Name": "ontology-tables" },
       { "MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version" }
     ]
   },
@@ -1382,6 +1383,8 @@
       { "PageTextId": "admin-status-all", "Text": "All", "Name": "admin-status-all" },
       { "PageTextId": "admin-any", "Text": "Any {field}", "Name": "admin-any" },
       { "PageTextId": "admin-show-meta", "Text": "Show meta tables ({count})", "Name": "admin-show-meta" },
+      { "PageTextId": "admin-ontology-tables", "Text": "The ontology", "Name": "admin-ontology-tables" },
+      { "PageTextId": "admin-other-tables", "Text": "Behind the page ({count} tables)", "Name": "admin-other-tables" },
       { "PageTextId": "admin-saved", "Text": "Saved {rows} changed rows as version {number}, in this app's database. The rulebook file ({file}) is not written: it stays version 1.", "Name": "admin-saved" },
       { "PageTextId": "admin-nothing-to-save", "Text": "Nothing to save.", "Name": "admin-nothing-to-save" },
       { "PageTextId": "admin-discarded", "Text": "Dropped the unsaved changes: the rows are version {number} again.", "Name": "admin-discarded" },
@@ -1502,6 +1505,9 @@
       { "PageTextId": "jsonfile-wrap", "Text": "Wrap long lines", "Name": "jsonfile-wrap" },
       { "PageTextId": "jsonfile-raw", "Text": "Open the plain JSON", "Name": "jsonfile-raw" },
       { "PageTextId": "jsonfile-size", "Text": "{file}: {lines} lines, {kb} KB", "Name": "jsonfile-size" },
+      { "PageTextId": "jsonfile-computed", "Text": "Show computed fields and values too", "Name": "jsonfile-computed" },
+      { "PageTextId": "jsonfile-stored-only", "Text": "Shown here: the stored fields and rows. {count} computed fields, and the copies of their values the file carries, are folded away.", "Name": "jsonfile-stored-only" },
+      { "PageTextId": "jsonfile-folded", "Text": "{count} computed fields, folded", "Name": "jsonfile-folded" },
       { "PageTextId": "step-label", "Text": "One town, four ways:", "Name": "step-label" },
       { "PageTextId": "step-1", "Text": "1 · Talisman's explainer", "Name": "step-1" },
       { "PageTextId": "step-1-hint", "Text": "Talisman's page, rebuilt on the rulebook: hover a dotted value for the rule behind it.", "Name": "step-1-hint" },
