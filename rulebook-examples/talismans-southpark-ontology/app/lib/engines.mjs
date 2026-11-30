@@ -188,6 +188,14 @@ class LiveSubstrateEngine {
     return missing.length ? { ok: false, reason: `${missing.join(', ')} is missing; run effortless build in the project` } : { ok: true };
   }
 
+  // The tables the project's rulebook file declares: the runner reads that same file.
+  declaredTables() {
+    const dir = path.join(this.projectDir, 'effortless-rulebook');
+    const file = [`${path.basename(this.projectDir)}-rulebook.json`, 'effortless-rulebook.json'].map((f) => path.join(dir, f)).find((f) => fs.existsSync(f));
+    const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return new Set(Object.keys(doc).filter((k) => doc[k] && typeof doc[k] === 'object' && Array.isArray(doc[k].schema)));
+  }
+
   evaluate() {
     const version = this.ws.version;
     if (this.cache && this.cache.version === version) return this.cache.promise;
@@ -195,10 +203,15 @@ class LiveSubstrateEngine {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-live-'));
       try {
         const rowsFile = path.join(dir, 'rows.json'), outFile = path.join(dir, 'out.json');
-        // The runner wants every table the rulebook declares; the app's own database tables
-        // (the versions) hold no part of the town, so they go over empty.
+        // The runner wants exactly the tables the rulebook declares; the app's own database tables
+        // (the versions) hold no part of the town, so they go over empty where this rulebook
+        // declares them (the ontology's does, the model's does not) and are left out where not.
+        const declared = this.declaredTables();
         const rows = { ...this.ws.data };
-        for (const name of DATABASE_TABLES) rows[name] = rows[name] || [];
+        for (const name of DATABASE_TABLES) {
+          if (declared.has(name)) rows[name] = rows[name] || [];
+          else delete rows[name];
+        }
         fs.writeFileSync(rowsFile, JSON.stringify(rows));
         await ensurePythonPackages();
         await runPython([path.join(liveRoot(this.repoRoot), 'orchestration/live_substrates.py'), 'evaluate',
