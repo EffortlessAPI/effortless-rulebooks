@@ -62,8 +62,9 @@
       if (!table(current)) current = 'Things';
       render();
       await H.refresh();   // the bar's count of what is unsaved
-      const c = result.candidates;
-      say(c && (c.added || c.removed) ? T('admin-candidates', c) : T('concepts-applied'));
+      // (An edit here can make or drop hundreds of candidate facts in the ontology form. This form never shows them, so
+      // it does not count them either: the ontology form says so when it is opened.)
+      say(T('concepts-applied'));
     });
   }
   // An attribute of a class or a property that is a table: a cell of its ERBTables row (made when it has none).

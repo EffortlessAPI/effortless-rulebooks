@@ -290,6 +290,25 @@ test('The concept form\'s list leads with the concepts: what else its rulebook h
   }
 });
 
+test('The concept form answers an edit in its own words: it does not count candidate facts, which it never shows', async () => {
+  const port = 43282;
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
+  const page = await openPage(`http://127.0.0.1:${port}/concepts.html`);
+  try {
+    await page.until(`document.querySelectorAll('#tables [data-table]').length > 5 && !document.body.classList.contains('busy')`, 'the concept form, loaded');
+    const applied = JSON.parse(fs.readFileSync(HUB, 'utf8')).PageTexts.data.find((t) => t.PageTextId === 'concepts-applied').Text;
+    // a new individual makes hundreds of candidate facts in the ontology form; that is not this form's news
+    await page.run(`document.getElementById('add-row').click()`);
+    await page.until(`!!document.getElementById('new-row')`, 'the new line');
+    await page.run(`(() => { const set = (f, v) => { document.querySelector('#new-row [data-new="' + f + '"]').value = v; }; set('ThingId', 'Butters'); set('Label', 'Butters'); document.getElementById('new-row-add').click(); })()`);
+    await page.until(`!!document.querySelector('#grid [data-key="Butters"]') && !document.body.classList.contains('busy')`, 'Butters, added');
+    assert.equal(await page.run(`document.getElementById('message').textContent.trim()`), applied, 'the message is the form\'s own');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
 test('The rulebook file page opens on what is stored, in the ontology\'s own tables: a fact has its stored fields only, and a table behind the page is one line, until asked for', async () => {
   const port = 43296;
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
