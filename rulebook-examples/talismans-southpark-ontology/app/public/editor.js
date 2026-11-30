@@ -29,13 +29,6 @@
   function show(editor) {
     if (editor.state === 'running') { location.replace(editor.url); return true; }
     if (editor.state === 'failed') { failed(editor.reason); return true; }
-    if (editor.state === 'unavailable') {
-      $('status').classList.remove('bad');
-      $('status').textContent = T('editor-unavailable-page');
-      $('tail').hidden = true;
-      $('retry').hidden = true;
-      return true;
-    }
     $('status').classList.remove('bad');
     $('status').textContent = T('editor-starting', { seconds: editor.seconds ?? 0 });
     $('tail').textContent = (editor.tail || []).join('\n');
