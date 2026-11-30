@@ -1,0 +1,58 @@
+# Project c035ac0d-d815-4bb7-8631-107d4bb5049e, production stage: the app alone on its own base; scales to zero when idle
+# Applied by effortlessapi.com when the stage is added or published; also what `cpln apply --gvc pw-prod-oci-9ebf8dfe-1989-4544-b127-e3433af9750a-d13da1` would deploy.
+kind: workload
+name: st-c035ac0dd815-production
+gvc: pw-prod-oci-9ebf8dfe-1989-4544-b127-e3433af9750a-d13da1
+tags:
+  project: internal
+  pw-managed: "true"
+  pw-env: dev
+  pw-project: c035ac0d-d815-4bb7-8631-107d4bb5049e
+  pw-stage: production
+  pw-stage-id: c035ac0d-d815-4bb7-8631-107d4bb5049e-production
+  cpln/kata: "true"
+  cpln/warmDuration: "604800"
+  cpln/scaleToZero: "true"
+spec:
+  type: standard
+  defaultOptions:
+    capacityAI: false
+    timeoutSeconds: 180
+    autoscaling:
+      metric: rps
+      target: 100
+      minScale: 1
+      maxScale: 2
+      scaleToZeroDelay: 300
+  firewallConfig:
+    external:
+      inboundAllowCIDR:
+        - 0.0.0.0/0
+      outboundAllowCIDR:
+        - 0.0.0.0/0
+  containers:
+    - name: app
+      image: //image/effortless-app-runtime:latest
+      cpu: 250m
+      memory: 500Mi
+      env:
+        - name: PORT
+          value: "8080"
+        - name: BUNDLE_URL
+          value: "https://www-rulebook-server-ahrnz660db6k4.cpln.app/api/stages/bundles/8bbb248e4a6f2a7bbc9744b20ed08b886b7ed2a6a7d8182cb709315b707a9767"
+        - name: BUNDLE_SHA256
+          value: 8bbb248e4a6f2a7bbc9744b20ed08b886b7ed2a6a7d8182cb709315b707a9767
+        - name: DATABASE_URL
+          value: cpln://secret/pw-stage-c035ac0dd815-production-app
+        - name: STAGE
+          value: production
+        - name: PW_PROJECT_ID
+          value: c035ac0d-d815-4bb7-8631-107d4bb5049e
+      ports:
+        - number: 8080
+          protocol: http
+      readinessProbe:
+        httpGet:
+          path: /__health
+          port: 8080
+        periodSeconds: 5
