@@ -882,7 +882,9 @@ async function answers(url) {
 }
 // The editors are Docker containers, started by this project's start.sh: a machine with no docker
 // (a published site) cannot start one, and says so instead of failing on every try.
-const hasDocker = () => (process.env.PATH || '').split(path.delimiter).some((dir) => dir && fs.existsSync(path.join(dir, 'docker')));
+// It counts docker as start.sh's `command -v docker` does: a file on the PATH that can run.
+const runnable = (file) => { try { fs.accessSync(file, fs.constants.X_OK); return fs.statSync(file).isFile(); } catch { return false; } };
+const hasDocker = () => (process.env.PATH || '').split(path.delimiter).some((dir) => dir && runnable(path.join(dir, 'docker')));
 // running | starting (its launcher is at work: how long, and its last lines) | failed (the launcher gave up: why) | unavailable (no docker here) | stopped
 async function editorState(editor) {
   const { form, url } = editor;

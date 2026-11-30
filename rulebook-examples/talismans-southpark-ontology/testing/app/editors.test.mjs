@@ -125,6 +125,44 @@ exec node -e "require('http').createServer((q, s) => s.end('the rulebook editor'
   }
 });
 
+// ------------------------------------------------------------------ a site with no Docker
+// A published site has no docker: its editors cannot start, so each says it is not available
+// there and its launcher is never run (2026-11-29: the published site's editor page showed
+// "start.sh --sdlaf-editor ended (1) ... Required command 'docker' was not found.").
+test('on a machine with no docker, every rulebook editor is unavailable and its launcher is never run', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-no-docker-'));
+  const launcher = path.join(dir, 'start.sh');
+  fs.writeFileSync(launcher, `#!/usr/bin/env bash\necho "$1" >> "${dir}/calls"\necho "ERROR: Required command 'docker' was not found." >&2\nexit 1\n`);
+  // A PATH that has what the app runs and no docker, as on a published site.
+  const bin = path.join(dir, 'bin');
+  fs.mkdirSync(bin);
+  for (const tool of ['node', 'bash', 'python3', 'psql']) {
+    const found = (process.env.PATH || '').split(path.delimiter).map((d) => path.join(d, tool)).find((f) => fs.existsSync(f));
+    if (found) fs.symlinkSync(found, path.join(bin, tool));
+  }
+  // A "docker" that is not a command (a folder, a file that cannot run) does not count: start.sh's
+  // `command -v docker` would not find it either.
+  const lookalikes = path.join(dir, 'lookalikes');
+  fs.mkdirSync(path.join(lookalikes, 'docker'), { recursive: true });
+  const notRunnable = path.join(dir, 'not-runnable');
+  fs.mkdirSync(notRunnable);
+  fs.writeFileSync(path.join(notRunnable, 'docker'), 'not a program', { mode: 0o644 });
+  const app = await startApp({ engine: 'typescript', port: 43270, env: {
+    RULEBOOK_PATH: copyOfHub(), START_SCRIPT: launcher, PATH: [bin, lookalikes, notRunnable, '/bin'].join(path.delimiter),
+    RULEBOOK_EDITOR_UI_PORT: '43271', CONCEPT_EDITOR_UI_PORT: '43272', SDLAF_EDITOR_UI_PORT: '43273' } });
+  try {
+    for (const form of ['ontology', 'concept', 'sdlaf']) {
+      assert.equal((await app.api('GET', `/api/editor?form=${form}`)).state, 'unavailable', form);
+      assert.equal((await app.api('POST', `/api/editor/start?form=${form}`)).state, 'unavailable', form);
+      await sleep(500);
+      assert.equal((await app.api('GET', `/api/editor?form=${form}`)).state, 'unavailable', form);
+    }
+    assert.equal(fs.existsSync(path.join(dir, 'calls')), false, 'the launcher was run on a machine with no docker');
+  } finally {
+    app.stop();
+  }
+});
+
 // ------------------------------------------------------------------ the concept rulebook file, saved from outside
 // The concept rulebook file is the concept form of version 1 (the build writes it, and Make v1). An
 // editor's Save of it is laid over the rows and kept as the next version in the app's database; the
