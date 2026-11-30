@@ -778,6 +778,8 @@ app.post('/api/sdlaf/edit', route((req) => write(async () => {
   const result = await town.edit(engineOf(req), req.body.edits);
   return { ...result, view: await townView(req) };
 })));
+// The model's stored rows, for the explainer's witness on the model's page (as /api/rows is for her page's).
+app.get('/api/sdlaf/rows', route(async () => town.level().data));
 app.post('/api/sdlaf/conformance', route(async () => { town.level(); return modelEngines.compare(); }));
 
 // The model in Excel, both ways, by the same catalog tools and the same kind of job as the ontology's
@@ -1003,6 +1005,13 @@ app.use('/rulebook', express.static(path.join(PROJECT, 'effortless-rulebook')));
 app.use('/concept-rulebook', express.static(path.join(PROJECT, 'concept-rulebook'), { maxAge: 0 }));
 // The SDLAF model's own folder: its rulebook file, documentation and explainer, as its build wrote them.
 app.use('/sdlaf-rulebook', express.static(path.dirname(SDLAF_FILE), { maxAge: 0 }));
+// The witness on the model's page runs the model's own generated TypeScript in the browser. The explainer looks for
+// it in its own folder (rulebook-explainer-dag/typescript), so that is where the two files it reads are served from:
+// the build's output, the same files the model's TypeScript engine runs. (Naming the folder in init() instead would
+// be remembered for the whole site and send her page's witness to the model's code.)
+const WITNESS_SOURCES = new Set(['erb_runtime.ts', 'erb_sdk.ts']);
+app.use('/sdlaf-model/explainer/rulebook-explainer-dag/typescript', (req, res, next) => (WITNESS_SOURCES.has(req.path.slice(1)) ? next() : res.status(404).end()),
+  express.static(path.join(SDLAF_DIR, 'effortless-typescript'), { maxAge: 0 }));
 for (const folder of ['rulespeak', 'explainer']) app.use(`/sdlaf-model/${folder}`, express.static(path.join(SDLAF_DIR, folder), { maxAge: 0 }));
 app.use('/', express.static(path.join(HERE, 'public')));
 

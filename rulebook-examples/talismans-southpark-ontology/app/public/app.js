@@ -198,11 +198,14 @@
   // ---------------------------------------------------------------- panels
   const tripleHtml = (s, p, o, datatype) => `<span class="triple"><b>${esc(s)}</b><i>${esc(p)}</i><b>${esc(o)}</b>` +
     (datatype ? `<span class="literal-type">${esc(datatype)}</span>` : '') + '</span>';
+  // A conclusion is opened where it is stated, as the fact that holds: the rule, the facts it needs, and what somebody
+  // stated. The sentence that tells it in words (the card) is only text; opening that would explain how a sentence is spelled.
+  const holds = (statementId, inner) => dag('Statements.Holds', statementId, inner);
   const cardFor = (statementId) => P.conclusions.find((c) => c.target === statementId);
   function whyHtml(e) {
     if (!e.is_conclusion) return `<span class="why">${dag('Statements.Source', e.statement_id, esc(e.source))}</span>`;
     const c = cardFor(e.statement_id);
-    return c ? `<span class="why">${dag('Firings.CardText', c.firing_id, esc(c.card_text))}</span>` : '';
+    return c ? `<span class="why">${esc(c.card_text)}</span>` : '';
   }
 
   function renderPanels(info) {
@@ -222,8 +225,8 @@
       `<li><label class="row"><input type="checkbox" data-rule="${esc(r.rule_id)}"${r.is_enabled ? ' checked' : ''}>` +
       `<span><span class="rule-name">${esc(r.label)}</span><span class="rule-desc">${esc(r.explanation)}</span></span></label></li>`).join('');
     $('inferred').innerHTML = P.conclusions.length
-      ? '<ul class="rows inferred">' + P.conclusions.map((c) => '<li>' + tripleHtml(c.target_subject_label, c.target_property_label, c.target_object_text) +
-          `<span class="why">${dag('Firings.CardText', c.firing_id, esc(c.card_text))}</span>` + '</li>').join('') + '</ul>'
+      ? '<ul class="rows inferred">' + P.conclusions.map((c) => '<li>' + holds(c.target, tripleHtml(c.target_subject_label, c.target_property_label, c.target_object_text)) +
+          `<span class="why">${esc(c.card_text)}</span>` + '</li>').join('') + '</ul>'
       : dag('Graphs.ConclusionsMessage', P.graph.graph_id, esc(P.graph.conclusions_message), 'p', 'empty');
     $('alarm').innerHTML = P.alarms.map((a) => dag('DisjointChecks.AlarmText', a.disjoint_check_id, esc(a.alarm_text), 'div', 'alarm')).join('');
     for (const [group, el] of [['stan', $('buttons-stan')], ['facts', $('buttons-facts')]]) {
@@ -269,7 +272,8 @@
       }
     }
     focus.innerHTML = mine ? head + '<ul class="rows inferred" style="margin-top:6px">' + mine.map((e) =>
-      '<li>' + tripleHtml(e.subject_label, e.property_label, e.object_text, e.is_literal && !e.is_conclusion ? e.property_datatype : '') + whyHtml(e) + '</li>').join('') + '</ul>' : '';
+      '<li>' + (e.is_conclusion ? holds(e.statement_id, tripleHtml(e.subject_label, e.property_label, e.object_text))
+        : tripleHtml(e.subject_label, e.property_label, e.object_text, e.is_literal ? e.property_datatype : '')) + whyHtml(e) + '</li>').join('') + '</ul>' : '';
   }
 
   async function refreshWitnessRows() {

@@ -281,6 +281,17 @@ store and no rule engine. Its README maps each fact and rule to its field.
   the town (not rows, not hashed, not mirrored by an engine, not in Excel or the concept form).
   `.rulebook-versions/` on disk was the store until 2026-11-29 and is no longer read. The committed
   rulebook files carry version 1: keep it so.
+- **What a reader opens with the explainer is the rule, never the sentence that words it** (owner, 2026-11-30: the film
+  drilled into "Marvin is grandparent of Stan" and spent its layers on how the English is spelled). A conclusion is marked
+  as the fact that holds (`Statements.Holds` on tab 1; the conclusion flag its `FactPatterns` row names on tab 4); the card
+  or sentence that words it (`Firings.CardText`, `Words`, `Name`) is plain text and carries no mark. Tab 4 has the
+  explainer too, built from the model's own rulebook (`/sdlaf-model/explainer/`) and run on the model's own rows
+  (`GET /api/sdlaf/rows`) with the model's own generated TypeScript, which the server serves from
+  `effortless-typescript/` as the explainer's own `typescript/` folder (a folder named in `init()` is remembered for the
+  whole site and would send tab 1's witness to the model's code). A new derived value on a page gets its mark
+  (`dag(...)` in `sdlaf.js`, built from the pattern and the field, never a table name typed into the page).
+  `node --test testing/app/explainer-opens.test.mjs` holds it: every mark names a real field and row, and what opens
+  behind a conclusion contains no wording field.
 - **Tests start from the committed rulebooks** (`committed`, `committedHub` and `startApp` in
   `testing/her-app/lib.mjs`), never from the project's own files, which hold whatever was last saved.
 - **Make v1 writes stored rows only** (`writeHub` in `app/lib/hub.mjs`): never schema, never computed

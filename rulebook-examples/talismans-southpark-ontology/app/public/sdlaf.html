@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/sdlaf-model/explainer/rulebook-explainer-dag/dag.css">
 <link rel="stylesheet" href="/sdlaf.css">
 </head>
 <!-- The third view: the same town as people, families and schools. The graph and her five rules stay in
@@ -91,6 +92,11 @@
 </footer>
 
 <dialog id="detail" class="detail"></dialog>
+<!-- The model's own explainer: hover a derived value for its rule and the values it came from, down to what was stated. -->
+<script src="/sdlaf-model/explainer/rulebook-explainer-dag/embedded-graph.js"></script>
+<script src="/sdlaf-model/explainer/rulebook-explainer-dag/dag-resolver.js"></script>
+<script src="/sdlaf-model/explainer/rulebook-explainer-dag/routing.js"></script>
+<script src="/sdlaf-model/explainer/rulebook-explainer-dag/explainer-dag.js"></script>
 <script src="/admin-shared.js"></script>
 <script src="/sdlaf.js"></script>
 </body>

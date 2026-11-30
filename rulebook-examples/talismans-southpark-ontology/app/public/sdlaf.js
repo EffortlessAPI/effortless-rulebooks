@@ -118,7 +118,7 @@
   const classesOf = (row) => kind('class').map((c) => {
     const conclusion = kind('conclusion').find((x) => x.Property === c.Property && x.ObjectClass === c.ObjectClass);
     const state = row[c.FlagField] === true ? 'stated' : (conclusion && row[conclusion.FlagField] === true ? 'concluded' : 'off');
-    return { c, state, rules: state === 'concluded' ? F.rulesOf.get(conclusion.FactPatternId) : [] };
+    return { c, state, conclusion, rules: state === 'concluded' ? F.rulesOf.get(conclusion.FactPatternId) : [] };
   });
   const clashesOf = (id) => F.clashes.filter((c) => c.s === id || c.o === id);
 
@@ -155,6 +155,11 @@
     return `<span class="avatar ${size}" data-initial="${esc(initial(row))}" aria-hidden="true"><img src="${esc(row.PortraitImage)}" alt="" referrerpolicy="no-referrer" loading="lazy"${place}></span>`;
   }
   const triple = (s, wording, o) => `<span class="triple"><b>${esc(s)}</b><i>${esc(wording)}</i><b>${esc(o)}</b></span>`;
+  // A derived value the explainer opens: hover it for its rule and the values it came from, down to what was stated.
+  // The spec is the rulebook's own Table.Field and the row's key, as FactPatterns and the table's fields name them.
+  const dag = (tableName, field, key, inner) => `<span data-er-dag="${esc(tableName)}.${esc(field)}" data-er-row="${esc(key)}">${inner}</span>`;
+  // One of the town's own counts (a field of the one world row).
+  const townCount = (fieldName, inner) => dag(worldTable().name, fieldName, worldKey(), inner);
 
   // =====================================================================================
   // The graph: everybody in town as a portrait, generations top to bottom. A stated link is
@@ -408,7 +413,7 @@
     $('headline').innerHTML = kind('total').map((p) => {
       const f = fields.find((x) => x.name === p.ObjectField);
       const cls = p.Property === 'concluded' ? 'concluded' : p.Property === 'contradiction' ? `clash${w[f.name] > 0 ? ' some' : ''}` : '';
-      return `<div class="${cls}" title="${esc(f.description)}"><dt>${esc(p.Wording)}</dt><dd>${esc(w[f.name])}</dd></div>`;
+      return `<div class="${cls}" title="${esc(f.description)}"><dt>${esc(p.Wording)}</dt><dd>${townCount(f.name, esc(w[f.name]))}</dd></div>`;
     }).join('');
     $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('');
 
@@ -417,7 +422,7 @@
       const f = fields.find((x) => x.name === p.ObjectField);
       const effects = outcomes.filter((o) => F.rulesOf.get(o.FactPatternId).includes(p)).map((o) => {
         const count = counted.get(o.FactPatternId), n = count ? w[count.name] : null;
-        return `<span class="effect${o.Kind === 'contradiction' ? ' clash' : ''}${n > 0 ? ' some' : ''}" title="${esc(count ? count.description : '')}">${n === null ? '' : `<b>${esc(n)}</b> `}${esc(classText(o))}</span>`;
+        return `<span class="effect${o.Kind === 'contradiction' ? ' clash' : ''}${n > 0 ? ' some' : ''}" title="${esc(count ? count.description : '')}">${n === null ? '' : `<b>${townCount(count.name, esc(n))}</b> `}${esc(classText(o))}</span>`;
       }).join('');
       return `<li data-light="rule:${esc(p.Property)}"><label class="row" title="${esc(f.description)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${w[p.ObjectField] ? 'checked' : ''}>` +
         `<span><span class="rule-name">${esc(p.Wording)}</span><span class="rule-desc">${esc(f.description)}</span>` +
@@ -425,20 +430,23 @@
     }).join('');
 
     const by = (rules) => (rules.length ? `<span class="by" title="${esc(T('concluded-by', { rule: ruleNames(rules) }))}">${esc(ruleNames(rules))}</span>` : '');
-    const clashes = F.clashes.map((c) => `<li class="clash"><span>${esc(T('contradiction', { sentence: c.sentence }))}</span><span class="by">${esc(ruleNames(c.rules))}</span></li>`);
+    const clashes = F.clashes.map((c) => `<li class="clash"><span>${dag(c.p.TableName, c.p.FlagField, c.key, esc(T('contradiction', { sentence: c.sentence })))}</span><span class="by">${esc(ruleNames(c.rules))}</span></li>`);
     const concluded = V.conclusions.map((id) => {
       const [s, p, o] = id.split('|');
       const pattern = kind('conclusion').find((x) => x.Property === p && (isBlank(x.ObjectClass) || x.ObjectClass === o));
       const rules = pattern ? F.rulesOf.get(pattern.FactPatternId) : [];
-      return `<li data-light="fact:${esc(id)}">${triple(nameOf(s), pattern ? pattern.Wording : p, pattern && !isBlank(pattern.ObjectClass) ? pattern.ObjectClass : nameOf(o))}` +
-        `${by(rules)}</li>`;
+      const sentence = triple(nameOf(s), pattern ? pattern.Wording : p, pattern && !isBlank(pattern.ObjectClass) ? pattern.ObjectClass : nameOf(o));
+      // The flag that says "concluded" on the row that holds the fact: a link's row, or the individual's own for a class.
+      const fact = F.facts.find((x) => x.id === id && x.state === 'concluded');
+      const key = fact ? fact.key : (pattern && !isBlank(pattern.ObjectClass) ? s : null);
+      return `<li data-light="fact:${esc(id)}">${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>`;
     });
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
 
     // The rest of the town's counts (the ones a rule already shows are beside that rule).
     const shown = new Set([...counted.values()].filter(Boolean).map((f) => f.name));
     $('counts').innerHTML = fields.filter((f) => f.type === 'aggregation' && w[f.name] > 0 && !shown.has(f.name))
-      .map((f) => `<li title="${esc(f.description)}"><b>${esc(w[f.name])}</b> ${esc(countName(f).toLowerCase())}</li>`).join('');
+      .map((f) => `<li title="${esc(f.description)}"><b>${townCount(f.name, esc(w[f.name]))}</b> ${esc(countName(f).toLowerCase())}</li>`).join('');
 
     const credited = new Map(things().rows.map(portraitOf).filter((p) => p && p.Page).map((p) => [p.Page, p]));
     $('credits').innerHTML = [...credited.values()].map((p) => `<li><a href="${esc(p.Page)}" target="_blank" rel="noopener noreferrer" data-kind="newtab">${esc(p.DisplayName)}</a></li>`).join('');
@@ -447,8 +455,8 @@
   // ---- the people: a profile each, drawn from the patterns
   function card(row) {
     const t = things(), id = String(row[t.key]);
-    const classes = classesOf(row).map(({ c, state }) =>
-      `<button type="button" class="chip ${state}" data-flag="${esc(c.FlagField)}" data-on="${state === 'stated' ? '0' : '1'}" title="${esc(T(`class-${state}`))}">${esc(c.ObjectClass)}` +
+    const classes = classesOf(row).map(({ c, state, conclusion }) =>
+      `<button type="button" class="chip ${state}" data-flag="${esc(c.FlagField)}" data-on="${state === 'stated' ? '0' : '1'}" title="${esc(T(`class-${state}`))}">${state === 'concluded' ? dag(conclusion.TableName, conclusion.FlagField, id, esc(c.ObjectClass)) : esc(c.ObjectClass)}` +
       (state === 'off' ? '' : `<small>${esc(T(state === 'stated' ? 'stated-tag' : 'concluded-tag'))}</small>`) + '</button>').join('');
     const wording = [...new Set(kind('class').map((c) => c.Wording))].join(' / ');
 
@@ -469,7 +477,7 @@
       const bad = f.bad ? ' bad' : '';
       put(f.p, f.state === 'stated'
         ? `<span class="chip stated${bad}" title="${esc(T('stated-tag'))}">${avatar(person(f.o), 'mini')}${esc(nameOf(f.o))}<button type="button" class="x" data-unstate="${esc(f.p.FactPatternId)}" data-key="${esc(f.key)}" aria-label="${esc(T('remove'))}">×</button></span>`
-        : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}">${avatar(person(f.o), 'mini')}${esc(nameOf(f.o))}<small>${esc(T('concluded-tag'))}</small></span>`);
+        : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}">${avatar(person(f.o), 'mini')}${dag(f.p.TableName, f.p.FlagField, f.key, esc(nameOf(f.o)))}<small>${esc(T('concluded-tag'))}</small></span>`);
     }
     for (const p of kind('record')) {
       const tt = table(p.TableName);
@@ -500,7 +508,7 @@
 
     // The headline counts (ChildCount, FriendCount...); the counts behind them are under Everything known.
     const stats = t.fields.filter((f) => !f.stored && isNumber(f) && row[f.name] > 0 && /^[A-Z][a-z]+Count$/.test(f.name))
-      .map((f) => `<div title="${esc(f.description)}"><dt>${esc(worded(`stat-${f.name}`, words(f.name.replace(/Count$/, ''))))}</dt><dd>${esc(row[f.name])}</dd></div>`).join('');
+      .map((f) => `<div title="${esc(f.description)}"><dt>${esc(worded(`stat-${f.name}`, words(f.name.replace(/Count$/, ''))))}</dt><dd>${dag(t.name, f.name, id, esc(row[f.name]))}</dd></div>`).join('');
     const clashes = clashesOf(id).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
     const choices = [...kind('link'), ...kind('record')].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('') +
       otherProps().map((op) => `<option value="other:${esc(op.id)}">${esc(op.wording)}</option>`).join('');
@@ -605,7 +613,7 @@
           : (stated ? `<span class="tag stated">${esc(T('stated-tag'))}</span>`
             : (again ? `<button type="button" class="small" data-state-link="${esc(again.FactPatternId)}" data-s="${esc(s)}" data-o="${esc(o)}">${esc(T('add-fact-button'))}</button>` : ''));
         return `<div class="lane ${stated ? 'stated' : (concluded ? 'concluded' : 'unknown')}${bad ? ' bad' : ''}"${concluded ? ` data-light="fact:${esc(id)}"` : ''}>` +
-          `${triple(nameOf(s), lane.Wording, nameOf(o))}<span class="marks">${concluded && lane.conclusion ? tagged(F.rulesOf.get(lane.conclusion.FactPatternId)) : ''}${say}</span></div>`;
+          `${concluded && lane.conclusion ? dag(lane.conclusion.TableName, lane.conclusion.FlagField, key, triple(nameOf(s), lane.Wording, nameOf(o))) : triple(nameOf(s), lane.Wording, nameOf(o))}<span class="marks">${concluded && lane.conclusion ? tagged(F.rulesOf.get(lane.conclusion.FactPatternId)) : ''}${say}</span></div>`;
       }).join('');
       const clashes = F.clashes.filter((c) => c.p.TableName === name && c.key === key).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
       return `<li class="linkrow${clashes ? ' bad' : ''}${selected && (a === selected || b === selected) ? ' sel' : ''}" data-s="${esc(a)}" data-o="${esc(b)}">` +
@@ -630,7 +638,7 @@
       const s = String(r[c.SubjectField]), o = String(r[c.ObjectField]);
       held.push(`<li class="linkrow${selected && (s === selected || o === selected) ? ' sel' : ''}" data-s="${esc(s)}" data-o="${esc(o)}" data-light="fact:${esc(factId(s, c.Property, o))}">` +
         `<div class="pair">${avatar(person(s), 'mid')}<span>${esc(nameOf(s))}</span><span class="tie con"></span>${avatar(person(o), 'mid')}<span>${esc(nameOf(o))}</span></div>` +
-        `<div class="lane concluded">${triple(nameOf(s), c.Wording, nameOf(o))}<span class="marks">${tagged(F.rulesOf.get(c.FactPatternId))}</span></div>` +
+        `<div class="lane concluded">${dag(c.TableName, c.FlagField, r[t.key], triple(nameOf(s), c.Wording, nameOf(o)))}<span class="marks">${tagged(F.rulesOf.get(c.FactPatternId))}</span></div>` +
         `<p class="because">${esc(T('pair-from', { upper: from(r[p.SubjectField]), lower: from(r[p.ObjectField]) }))}</p></li>`);
     }
     return `<section class="rel">${sectionHead(p.TableName)}<ul class="linkrows">${held.join('')}</ul>` +
@@ -681,7 +689,7 @@
     const v = row[f.name];
     if (f.stored && editable && f.name !== t.key) return `<td>${control(f, v, `data-cell="${esc(f.name)}"`)}</td>`;
     const text = f.datatype === 'boolean' ? (v === true ? '✓' : v === false ? T('value-no') : '') : (v ?? '');
-    return `<td class="${f.stored ? '' : 'computed'}" title="${esc(f.formula || '')}">${esc(text)}</td>`;
+    return `<td class="${f.stored ? '' : 'computed'}" title="${esc(f.formula || '')}">${f.stored ? esc(text) : dag(t.name, f.name, row[t.key], esc(text))}</td>`;
   }
   function grid(name) {
     const t = table(name);
@@ -736,6 +744,16 @@
     renderPeople();
     renderRelationships();
     renderGrids();
+    explain().catch((e) => { console.error(e); say(e.message, true); });
+  }
+  // The explainer opens every value marked data-er-dag, computing its witness from the model's own rows (the ones
+  // on this page, not the rulebook file's) with the model's own generated TypeScript.
+  let explainerReady = false;
+  async function explain() {
+    const X = window.EffortlessExplainer;
+    if (!X) throw new Error("The model's explainer did not load (/sdlaf-model/explainer/rulebook-explainer-dag/): build the project talismans-southpark-sdlaf");
+    if (!explainerReady) { X.init({ mode: 'modal', corner: 'bottom-right' }); explainerReady = true; } else X.enhanceCells(document);
+    X.setRows(await api('GET', '/api/sdlaf/rows'));
   }
 
   // ---- what a reader does
