@@ -299,6 +299,15 @@ store and no rule engine. Its README maps each fact and rule to its field.
   `./start.sh --editor` or `--concept-editor` (never a second launcher), and `/editor.html`
   is where a link goes while its editor is not running. The header's More draws the link of the
   form the page acts on, on every page; never show an editor as a note with no link.
+- **🛑 Every rulebook editor RUNS, everywhere the app runs, the published site included. Turning an
+  editor off, hiding its link, or saying it is "not available here" is NEVER a fix and never an
+  option to offer** (owner, 2026-11-29: the editor is the point of the demo; a site where it cannot
+  run "literally defeats the entire purpose"). When an editor cannot start somewhere (no Docker on
+  a published site, a missing tool, a port), the bug is that it cannot start: make it start there,
+  in the platform when the platform is what lacks it. A message that says why it has not started
+  yet is fine as a stopgap beside that work, never instead of it. The `unavailable` state that
+  `editorState` in `server.js` reports on a machine with no docker (commit d9810784) is such a
+  stopgap, until the editors run on a published site.
 - **A file saved from outside the app is taken in by the server, in one place**: `takeFiles` in
   `app/server.js`, which runs when a page asks how things stand (`GET /api/admin/changes`, every
   few seconds, from the header in `admin-shared.js`). The rules for what is taken and what
