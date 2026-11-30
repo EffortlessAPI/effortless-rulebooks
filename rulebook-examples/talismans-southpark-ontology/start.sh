@@ -3,7 +3,10 @@
 # ./start.sh --editor   the generated rulebook editor, in its own container
 # ./start.sh --concept-editor   the same editor on the concept rulebook, in a second container
 # ./start.sh --sdlaf-editor     the same editor on the SDLAF model's rulebook (talismans-southpark-sdlaf/), in a third
-# (The app runs these two itself when a form's "Rulebook editor" link is opened: app/server.js.)
+# (The app runs these itself when a form's "Rulebook editor" link is opened: app/server.js.)
+# An editor runs in Docker where there is docker, and without it where there is not (a published
+# site): edit-rulebook.sh --host, the same editor as this user, on the ports below, under the path
+# the app serves it at (EDITOR_BASE_PATH, which the app sets).
 set -euo pipefail
 
 PROJECT_NAME="Talisman's South Park Ontology Explainer"
@@ -20,6 +23,9 @@ EDITOR_PG_PORT=43613
 CONCEPT_EDITOR_API_PORT=43621
 CONCEPT_EDITOR_UI_PORT=43622
 CONCEPT_EDITOR_PG_PORT=43623
+# Without Docker each editor also runs its page's dev server, behind its UI port, on one of these.
+EDITOR_VITE_PORT=43614
+CONCEPT_EDITOR_VITE_PORT=43624
 export DATABASE_URL="${DATABASE_URL:-postgresql://postgres@localhost:5432/erb_talismans_southpark_ontology}"
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -40,14 +46,19 @@ free_port() {
   fi
 }
 
+# run_editor <folder> <api port> <ui port> <pg port> <vite port>: the generated editor in that folder.
+run_editor() {
+  cd "$1"
+  export RULEBOOK_EDITOR_API_PORT="$2" RULEBOOK_EDITOR_UI_PORT="$3" RULEBOOK_EDITOR_PG_PORT="$4" RULEBOOK_EDITOR_VITE_PORT="$5"
+  if command -v docker >/dev/null 2>&1; then exec bash edit-rulebook.sh; fi
+  exec bash edit-rulebook.sh --host
+}
+
 if [[ "${1:-}" == "--editor" ]]; then
-  command -v docker >/dev/null 2>&1 || fail "Required command 'docker' was not found."
   [[ -f "$PROJECT_ROOT/effortless-rulebook/edit-rulebook.sh" ]] \
     || fail "The rulebook editor is not generated: run 'effortless build' in $PROJECT_ROOT"
   printf '%s\n' "Rulebook editor: http://localhost:${EDITOR_UI_PORT}  (API http://localhost:${EDITOR_API_PORT})"
-  cd "$PROJECT_ROOT/effortless-rulebook"
-  RULEBOOK_EDITOR_API_PORT="$EDITOR_API_PORT" RULEBOOK_EDITOR_UI_PORT="$EDITOR_UI_PORT" RULEBOOK_EDITOR_PG_PORT="$EDITOR_PG_PORT" \
-    exec bash edit-rulebook.sh
+  run_editor "$PROJECT_ROOT/effortless-rulebook" "$EDITOR_API_PORT" "$EDITOR_UI_PORT" "$EDITOR_PG_PORT" "$EDITOR_VITE_PORT"
 fi
 
 if [[ "${1:-}" == "--sdlaf-editor" ]]; then
@@ -56,16 +67,13 @@ if [[ "${1:-}" == "--sdlaf-editor" ]]; then
 fi
 
 if [[ "${1:-}" == "--concept-editor" ]]; then
-  command -v docker >/dev/null 2>&1 || fail "Required command 'docker' was not found."
   [[ -f "$PROJECT_ROOT/concept-rulebook/edit-rulebook.sh" ]] \
     || fail "The concept rulebook editor is not generated: run 'effortless build' in $PROJECT_ROOT"
   [[ -f "$PROJECT_ROOT/concept-rulebook/talismans-southpark-ontology-concepts.json" ]] \
     || fail "There is no concept rulebook yet: run 'effortless build' in $PROJECT_ROOT, or Save in the app"
   printf '%s\n' "Concept rulebook editor: http://localhost:${CONCEPT_EDITOR_UI_PORT}  (API http://localhost:${CONCEPT_EDITOR_API_PORT})" \
     "Its Save rewrites concept-rulebook/talismans-southpark-ontology-concepts.json; the app takes that file into the ontology as the rulebook's next version."
-  cd "$PROJECT_ROOT/concept-rulebook"
-  RULEBOOK_EDITOR_API_PORT="$CONCEPT_EDITOR_API_PORT" RULEBOOK_EDITOR_UI_PORT="$CONCEPT_EDITOR_UI_PORT" RULEBOOK_EDITOR_PG_PORT="$CONCEPT_EDITOR_PG_PORT" \
-    exec bash edit-rulebook.sh
+  run_editor "$PROJECT_ROOT/concept-rulebook" "$CONCEPT_EDITOR_API_PORT" "$CONCEPT_EDITOR_UI_PORT" "$CONCEPT_EDITOR_PG_PORT" "$CONCEPT_EDITOR_VITE_PORT"
 fi
 
 for command_name in node npm python3 lsof; do

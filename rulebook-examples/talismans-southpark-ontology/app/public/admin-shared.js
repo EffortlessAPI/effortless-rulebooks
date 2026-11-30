@@ -42,7 +42,7 @@ window.RulebookAdmin = (function () {
   // link: straight to the editor when it is running, otherwise to the page of this app that
   // starts it and goes there when it answers.
   const editorHref = (editor) => (editor.state === 'running' ? editor.url : `/editor.html?form=${encodeURIComponent(editor.form)}`);
-  const editorNote = (editor, T) => (editor.state === 'running' ? '' : T(editor.state === 'unavailable' ? 'editor-unavailable' : 'editor-starts'));
+  const editorNote = (editor, T) => (editor.state === 'running' ? '' : T('editor-starts'));
 
   // A conflict: the rulebook file changed on disk and was not taken in by itself (the server's
   // conflict(), in every state a page loads). The reader chooses which version to keep, this app's
