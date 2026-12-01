@@ -10,13 +10,17 @@ and then opened up: the same page runs on three interchangeable execution engine
 model behind it can be edited from the page, an admin, a generated rulebook editor, Excel,
 or the file itself.
 
-The page has two views, switched at the top:
+## Watch: one town, four ways
 
-- **The original explainer.** What her page shows and does, and nothing else: the graph,
-  the fact list and her seven buttons, the five rule switches, the conclusions with their
-  provenance lines, the contradiction alert, and the Add fact form taking any name or value.
-- **With the rulebook tools.** The same page plus everything the rulebook brings, listed
-  below. None of it changes how the explainer behaves.
+[![Watch: Talisman's South Park Ontology, one town four ways](assets/one-town-four-ways-player.png)](https://www.youtube.com/watch?v=Mmhr1_vdxUw)
+
+▶ [**Play: Talisman's Southpark Ontology**](https://www.youtube.com/watch?v=Mmhr1_vdxUw)
+
+A 25-minute walk through this project. It builds an ontology from an empty graph in Talisman's
+explainer, one fact and one rule at a time. Then it shows where those facts and rules are written
+down, changes the town from all four tabs, a general purpose rulebook editor and an Excel
+workbook, and follows one change back through every tab. If you work with ontologies,
+[For ontologists](#for-ontologists) below says what this is in your terms, and what it is not.
 
 The South Park characters are the work of Trey Parker and Matt Stone; the portraits are
 Fandom images, linked (not copied) from the `Portraits` table. The page says it is a
@@ -50,6 +54,122 @@ again after every change. Her ontology and the model are two
 rulebooks; what goes between them is the fact pattern (who there is, what is stated, which
 rules are on), and a test walks both through hundreds of states to hold them to the same
 conclusions (`node --test testing/app/two-rulebooks.test.mjs`).
+
+## For ontologists
+
+This is a small ontology (seven individuals, two classes, ten properties, five kinds of rule)
+held as data in one rulebook, with every conclusion computed by formulas and checked across
+engines. It is offered for review, so this section says plainly how it maps to OWL and RDF,
+how it reasons, and where it stops.
+
+### Where the familiar pieces live
+
+| In OWL and RDF terms | Here, in [`effortless-rulebook.json`](effortless-rulebook/effortless-rulebook.json) |
+|---|---|
+| An individual | A row of `Things` with `Kind` `individual` (Marvin, Stan, South Park Elementary) |
+| A class | A row of `Things` with `Kind` `class` (Person, School). Membership is a statement whose property is `isA` (`rdf:type`) |
+| An object, datatype or type property | A row of `Properties` (`PropertyKind`, and `Datatype` `xsd:integer` or `xsd:string`) |
+| An assertion | A row of `Statements`: `Subject`, `Property`, and `ObjectThing` or `ObjectValue`. `IsStated` says that someone asserted it |
+| `owl:inverseOf` | A `PropertyAxioms` row of kind `inverse`, one each way (`isParentOf` and `isChildOf`) |
+| `owl:SymmetricProperty` | `Properties.IsSymmetric`, ticked for `isSpouseOf` and `isFriendOf` |
+| `owl:propertyChainAxiom` | A `PropertyAxioms` row of kind `chain`: `isGrandparentOf` is `isParentOf` then `isParentOf` |
+| `rdfs:domain`, `rdfs:range` | `Properties.DomainClass` and `RangeClass` (`attends` goes from Person to School) |
+| `owl:propertyDisjointWith` | A `PropertyAxioms` row of kind `disjoint` (`isParentOf` and `isSpouseOf`). A pair that holds both is reported as a contradiction, never concluded from |
+| An entailment | A `Statements` row that holds (`Holds` is TRUE) and that nobody stated. `Firings` lists every way a rule could conclude it |
+| A property with one current value | `Properties.HasOneCurrentValue` (grade level, role). Not `owl:FunctionalProperty`: the value switched on most recently is in effect and the earlier one stays as a record, so a second value replaces the first instead of contradicting it |
+
+### How it reasons
+
+No reasoner decides what follows. Every fact a rule could conclude about the individuals in
+`Things` is already a row of `Statements` (a *candidate*), and every way a rule could conclude it
+is a row of `Firings`. Whether a candidate holds is a formula over those rows: it holds when it
+is stated or one of its firings fires, and a firing fires when its rule is switched on and its
+premises hold (for the chain, `FirstHoldsBeforeChain` and `SecondHoldsBeforeChain`). So it is
+forward chaining, materialized as spreadsheet-style formulas over a finite set of candidates,
+applied in three fixed strata: inverse and symmetric, then the chain, then domain and range.
+[`app/lib/candidates.mjs`](app/lib/candidates.mjs) is the one place candidates come from; a new
+individual adds about 90 candidate facts and a few hundred firings, and the count grows with the
+cube of the cast because of the chain.
+
+The formulas are compiled three ways, and the app can switch between them: Postgres views, a
+generated TypeScript library, and generated OWL with SHACL rules. **The third is not an OWL
+model of South Park.** [`effortless-owl/src/`](effortless-owl/src/) encodes the rulebook's own
+tables as classes (`Things`, `Statements`, `Firings`...), its rows as individuals, and its
+formulas as SHACL-AF SPARQL rules run in `sh:order`. `isParentOf` there is a row, not an
+`owl:ObjectProperty` with an `owl:inverseOf`, and the conclusions do not come from DL
+entailment. HermiT does check the generated ontology (OWL 2 DL, consistent, no unsatisfiable
+class; see [Conformance](#conformance)). Compare checks every computed value on all three
+engines for the current facts (about 32,000 of them), and the repo's harness grades 31,456 values
+on five substrates at 100%.
+
+Every conclusion explains itself: hover a dotted value and the explainer shows the rule, then the
+values it came from, down to the facts somebody stated. That justification can be read without
+trusting any one engine.
+
+### Open world
+
+As her page says, removing a statement does not make its opposite true. A fact about the town is
+TRUE (stated, or concluded by a rule that is switched on) or not known (blank), never FALSE.
+Rules fire only on facts known to hold, and no rule concludes anything from a fact being absent.
+Domain and range infer, RDFS style; they do not validate. Stating that Kyle attends something
+never checks that it is a school: with the Domain and range rule on, it concludes that it is one
+(and the concept form lists it in School with `IsAsserted` false). Every individual is a row with its own
+`ThingId` and nothing merges two of them (there is no `owl:sameAs`). No rule creates an
+individual: there are no existentials and no anonymous individuals, so every conclusion is about
+something already in `Things`. [`testing/app/open-world.test.mjs`](testing/app/open-world.test.mjs)
+holds this on every engine.
+
+### The same facts in two more shapes
+
+- **The concept form (tab 3)** holds the same individuals and vocabulary as ordinary tables:
+  one table per class, a table per property with many values (`Subject` with `Object` or
+  `Value`), and a column per property with one current value. What the shape cannot say (labels,
+  symmetric, the inverse, chain and disjoint axioms) is rows of `ERBTables` and `ERBFields`. The
+  mapping is [`orchestration/ontology_form.py`](../../orchestration/ontology_form.py). It works
+  for any rulebook, both ways, and `python3 ../../scripts/tests/test_ontology_form.py`
+  round-trips the whole corpus.
+- **The model (tab 4,
+  [`talismans-southpark-sdlaf/`](talismans-southpark-sdlaf/README.md))** makes each
+  relationship a thing of its own, the way an n-ary relation is modelled. A `Parenthoods` row
+  has a parent and a child, so "is parent of" and "is child of" are one row read from either
+  end, not two statements and an inverse rule. Marriages, friendships and enrollments work the
+  same way, and a grandparenthood is two parenthoods that meet. What passes between the model
+  and the ontology is only the fact pattern: who there is, what is stated, which rules are on
+  (`FactPatterns`, [`app/lib/sdlaf.mjs`](app/lib/sdlaf.mjs)).
+  [`testing/app/two-rulebooks.test.mjs`](testing/app/two-rulebooks.test.mjs) walks both through
+  hundreds of states and requires the same facts in effect, conclusions and contradictions.
+
+### What it does not do
+
+- **Five kinds of rule, and no others.** There are no class expressions (intersection, union,
+  complement), no restrictions (some or all values, cardinality), no `rdfs:subClassOf`
+  reasoning, and no transitive or functional properties. A new kind of axiom is new fields and
+  formulas in the rulebook, then a rebuild.
+- **A chain has exactly two links and is applied once.** The chain gives grandparents, not
+  ancestors. There is no transitive closure.
+- **The strata are fixed, with no fixpoint.** An axiom whose conclusions would feed an earlier
+  stratum (an inverse of a chained property, say) is not iterated, and gives wrong answers
+  without a warning.
+- **It never imports.** The input is the rulebook, the app, Excel or the editors. There is no
+  OWL or Turtle import, and the OWL that comes out is the encoding described above.
+- **One shared state.** Everyone using a running app sees and changes the same rows.
+
+### What we would like your view on
+
+- Whether "TRUE or not known" captures the open world her page teaches, and where you would
+  expect FALSE.
+- What tab 4's relationships-as-things gives up compared with properties, for instance when a
+  symmetric property becomes one undirected row.
+- Which OWL 2 constructs to add next as rule kinds, and whether materializing every candidate
+  still works for them.
+- Whether the generated OWL should be (or also be) a South Park TBox, `isParentOf` as an
+  `owl:ObjectProperty` with `owl:inverseOf`, so that standard tools can reason over the town
+  directly.
+
+Start with the rulebook's `Statements`, `Firings` and `PropertyAxioms` tables (or the plain
+language version in [`rulespeak/`](rulespeak/)), then the generated OWL and SHACL in
+[`effortless-owl/src/`](effortless-owl/src/), and the tests that hold the rebuild to her page in
+[`testing/her-app/`](testing/her-app/).
 
 ## What the rulebook tools add
 
