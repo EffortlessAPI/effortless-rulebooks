@@ -1,0 +1,20 @@
+{
+  "about": "Full-strength connectives: disjunction, negation, 'some' and 'only' restrictions. No individuals. A literal is [class, true] for the class and [class, false] for its complement.",
+  "classes": ["Agent", "Human", "AI", "Audited", "Rogue"],
+  "properties": ["supervisedBy"],
+  "clauses": [
+    {"says": "Human SubClassOf Agent", "anyOf": [["Human", false], ["Agent", true]]},
+    {"says": "AI SubClassOf Agent", "anyOf": [["AI", false], ["Agent", true]]},
+    {"says": "Agent SubClassOf (Human or AI)", "anyOf": [["Agent", false], ["Human", true], ["AI", true]]},
+    {"says": "Human and AI are disjoint", "anyOf": [["Human", false], ["AI", false]]},
+    {"says": "Rogue SubClassOf AI", "anyOf": [["Rogue", false], ["AI", true]]}
+  ],
+  "some": [
+    {"says": "Human SubClassOf supervisedBy some Human", "subject": ["Human", true], "property": "supervisedBy", "filler": ["Human", true]},
+    {"says": "AI SubClassOf supervisedBy some Human", "subject": ["AI", true], "property": "supervisedBy", "filler": ["Human", true]}
+  ],
+  "only": [
+    {"says": "(not Audited) SubClassOf supervisedBy only (not Agent)", "subject": ["Audited", false], "property": "supervisedBy", "filler": ["Agent", false]},
+    {"says": "Rogue SubClassOf supervisedBy only AI", "subject": ["Rogue", true], "property": "supervisedBy", "filler": ["AI", true]}
+  ]
+}

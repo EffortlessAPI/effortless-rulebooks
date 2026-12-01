@@ -1,0 +1,22 @@
+{
+  "about": "Five small worlds. In each: two agent types with an audit rule each (audited, not-audited or unknown), a flag saying whether the two types are every type there is, three agents (one of unknown type), and five steps with recorded approvals and a flag saying whether the approvals on record are all there are.",
+  "worlds": [
+    {"id": "every-type-audited", "typesAreComplete": true, "types": {"Human": "audited", "AI": "audited"}},
+    {"id": "types-disagree", "typesAreComplete": true, "types": {"Human": "audited", "AI": "not-audited"}},
+    {"id": "type-list-open", "typesAreComplete": false, "types": {"Human": "audited", "AI": "audited"}},
+    {"id": "no-type-audited", "typesAreComplete": true, "types": {"Human": "not-audited", "AI": "not-audited"}},
+    {"id": "one-rule-unknown", "typesAreComplete": true, "types": {"Human": "audited", "AI": "unknown"}}
+  ],
+  "agents": [
+    {"id": "a-human", "type": "Human"},
+    {"id": "a-ai", "type": "AI"},
+    {"id": "a-unknown", "type": ""}
+  ],
+  "steps": [
+    {"id": "s-approved-open", "approvals": 1, "approvalsAreComplete": false, "executor": "a-unknown"},
+    {"id": "s-approved-by-human", "approvals": 1, "approvalsAreComplete": false, "executor": "a-human"},
+    {"id": "s-none-open", "approvals": 0, "approvalsAreComplete": false, "executor": "a-human"},
+    {"id": "s-none-closed", "approvals": 0, "approvalsAreComplete": true, "executor": "a-unknown"},
+    {"id": "s-approved-closed", "approvals": 1, "approvalsAreComplete": true, "executor": "a-ai"}
+  ]
+}

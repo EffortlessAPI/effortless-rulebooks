@@ -1,0 +1,8 @@
+# Written by each run.py and rebuilt on every run: the generated rulebooks (2 to 8 MB each),
+# HermiT's question files, and the downloaded Pizza file.
+*-rulebook.json
+*-rulebook.compiled.json
+*-with-probes.ofn
+*-with-probes.owl
+pizza/pizza.owl
+__pycache__/

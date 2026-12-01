@@ -1,0 +1,33 @@
+{
+  "about": "A restricted-profile (EL) schema: subclass, conjunction, disjointness and 'some' restrictions. No individuals.",
+  "classes": ["Agent", "Human", "AI", "Manager", "Approver", "AIApprover", "Reviewer", "Supervised", "Audited", "Step", "Gate", "ApprovalGate", "BrokenGate"],
+  "properties": ["reportsTo", "approvedBy"],
+  "subClassOf": [
+    ["Human", "Agent"],
+    ["AI", "Agent"],
+    ["Manager", "Human"],
+    ["Approver", "Human"],
+    ["AIApprover", "AI"],
+    ["AIApprover", "Approver"],
+    ["Human", "Audited"],
+    ["AI", "Audited"],
+    ["Gate", "Step"],
+    ["ApprovalGate", "Gate"],
+    ["BrokenGate", "Gate"]
+  ],
+  "conjunctions": [
+    ["Human", "AI", "Nothing"],
+    ["Agent", "Step", "Nothing"],
+    ["Human", "Supervised", "Reviewer"]
+  ],
+  "someOnRight": [
+    ["Manager", "reportsTo", "Manager"],
+    ["Reviewer", "reportsTo", "Manager"],
+    ["ApprovalGate", "approvedBy", "Approver"],
+    ["BrokenGate", "approvedBy", "AIApprover"]
+  ],
+  "someOnLeft": [
+    ["reportsTo", "Agent", "Supervised"],
+    ["approvedBy", "Human", "Audited"]
+  ]
+}

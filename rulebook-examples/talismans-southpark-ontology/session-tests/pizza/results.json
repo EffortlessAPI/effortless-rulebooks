@@ -1,0 +1,183 @@
+{
+  "test": "The Pizza ontology as a rulebook, against HermiT on the published file",
+  "run_on": "2026-12-01",
+  "published_file": "https://raw.githubusercontent.com/owlcs/pizza-ontology/4922ecbdf5535a00a6515276324c3aa7f5e4407a/pizza.owl",
+  "published_file_sha256": "0de2cd4df0bc09dfd9403df46ae7aa9d26ec31c32cc9a59c514f459c312a751c",
+  "compiler": "effortless compile-rulebook (catalog tool)",
+  "second_engine": {
+    "engine": "effortless rulebook-to-typescript (catalog tool), run with node",
+    "computed_cells": 97834,
+    "equal": 97834,
+    "blank_written_differently": 0,
+    "other_differences": 0,
+    "examples": []
+  },
+  "reasoner": "HermiT 1.3.8.1099",
+  "catalog_tools": {
+    "compile-rulebook": "v2026.11.27.1356",
+    "rulebook-to-typescript": "v2026.11.26.1239"
+  },
+  "named_pizzas": 23,
+  "defined_pizza_classes": 11,
+  "pizza_classifications": {
+    "questions": 253,
+    "agree": 253,
+    "entailed_by_hermit": 105,
+    "disagreements": []
+  },
+  "toppings": 48,
+  "topping_classes": [
+    "VegetarianTopping",
+    "SpicyTopping",
+    "CheeseTopping",
+    "MeatTopping"
+  ],
+  "topping_classifications": {
+    "questions": 192,
+    "agree": 192,
+    "entailed_by_hermit": 58,
+    "disagreements": []
+  },
+  "unsatisfiable": {
+    "rulebook": [
+      "CheeseyVegetableTopping",
+      "IceCream"
+    ],
+    "hermit": [
+      "CheeseyVegetableTopping",
+      "IceCream"
+    ]
+  },
+  "rulebook_rows": 27839,
+  "rulebook_derived_fields": 82,
+  "rulebook_formula_cells": 97834,
+  "pizzas_by_class": {
+    "CheeseyPizza": [
+      "American",
+      "AmericanHot",
+      "Cajun",
+      "Capricciosa",
+      "Caprina",
+      "Fiorentina",
+      "FourSeasons",
+      "Giardiniera",
+      "LaReine",
+      "Margherita",
+      "Mushroom",
+      "Napoletana",
+      "Parmense",
+      "PolloAdAstra",
+      "PrinceCarlo",
+      "QuattroFormaggi",
+      "Rosa",
+      "Siciliana",
+      "SloppyGiuseppe",
+      "Soho",
+      "UnclosedPizza",
+      "Veneziana"
+    ],
+    "InterestingPizza": [
+      "American",
+      "AmericanHot",
+      "Cajun",
+      "Capricciosa",
+      "Caprina",
+      "Fiorentina",
+      "FourSeasons",
+      "FruttiDiMare",
+      "Giardiniera",
+      "LaReine",
+      "Mushroom",
+      "Napoletana",
+      "Parmense",
+      "PolloAdAstra",
+      "PrinceCarlo",
+      "Rosa",
+      "Siciliana",
+      "SloppyGiuseppe",
+      "Soho",
+      "Veneziana"
+    ],
+    "MeatyPizza": [
+      "American",
+      "AmericanHot",
+      "Capricciosa",
+      "FourSeasons",
+      "LaReine",
+      "Parmense",
+      "PolloAdAstra",
+      "Siciliana",
+      "SloppyGiuseppe"
+    ],
+    "NonVegetarianPizza": [
+      "American",
+      "AmericanHot",
+      "Cajun",
+      "Capricciosa",
+      "FourSeasons",
+      "FruttiDiMare",
+      "LaReine",
+      "Napoletana",
+      "Parmense",
+      "PolloAdAstra",
+      "Siciliana",
+      "SloppyGiuseppe"
+    ],
+    "RealItalianPizza": [
+      "Napoletana",
+      "Veneziana"
+    ],
+    "SpicyPizza": [
+      "AmericanHot",
+      "Cajun",
+      "PolloAdAstra",
+      "SloppyGiuseppe"
+    ],
+    "SpicyPizzaEquivalent": [
+      "AmericanHot",
+      "Cajun",
+      "PolloAdAstra",
+      "SloppyGiuseppe"
+    ],
+    "ThinAndCrispyPizza": [
+      "Napoletana",
+      "Veneziana"
+    ],
+    "VegetarianPizza": [
+      "Caprina",
+      "Fiorentina",
+      "Giardiniera",
+      "Margherita",
+      "Mushroom",
+      "PrinceCarlo",
+      "QuattroFormaggi",
+      "Rosa",
+      "Soho",
+      "Veneziana"
+    ],
+    "VegetarianPizzaEquivalent1": [
+      "Caprina",
+      "Fiorentina",
+      "Giardiniera",
+      "Margherita",
+      "Mushroom",
+      "PrinceCarlo",
+      "QuattroFormaggi",
+      "Rosa",
+      "Soho",
+      "Veneziana"
+    ],
+    "VegetarianPizzaEquivalent2": [
+      "Caprina",
+      "Fiorentina",
+      "Giardiniera",
+      "Margherita",
+      "Mushroom",
+      "PrinceCarlo",
+      "QuattroFormaggi",
+      "Rosa",
+      "Soho",
+      "Veneziana"
+    ]
+  }
+}

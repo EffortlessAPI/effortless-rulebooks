@@ -1,0 +1,522 @@
+{
+  "test": "Open-world answers over incomplete data (known true, known false, not known)",
+  "run_on": "2026-12-01",
+  "compiler": "effortless compile-rulebook (catalog tool)",
+  "second_engine": {
+    "engine": "effortless rulebook-to-typescript (catalog tool), run with node",
+    "computed_cells": 360,
+    "equal": 355,
+    "blank_written_differently": 5,
+    "other_differences": 0,
+    "examples": [
+      {
+        "table": "Agents",
+        "row": "every-type-audited|a-unknown",
+        "field": "TypeAuditRule",
+        "compile_rulebook": null,
+        "typescript": ""
+      },
+      {
+        "table": "Agents",
+        "row": "types-disagree|a-unknown",
+        "field": "TypeAuditRule",
+        "compile_rulebook": null,
+        "typescript": ""
+      },
+      {
+        "table": "Agents",
+        "row": "type-list-open|a-unknown",
+        "field": "TypeAuditRule",
+        "compile_rulebook": null,
+        "typescript": ""
+      },
+      {
+        "table": "Agents",
+        "row": "no-type-audited|a-unknown",
+        "field": "TypeAuditRule",
+        "compile_rulebook": null,
+        "typescript": ""
+      },
+      {
+        "table": "Agents",
+        "row": "one-rule-unknown|a-unknown",
+        "field": "TypeAuditRule",
+        "compile_rulebook": null,
+        "typescript": ""
+      }
+    ]
+  },
+  "reasoner": "HermiT 1.3.8.1099",
+  "catalog_tools": {
+    "compile-rulebook": "v2026.11.27.1356",
+    "rulebook-to-typescript": "v2026.11.26.1239"
+  },
+  "worlds": 5,
+  "questions": 65,
+  "agree": 65,
+  "disagreements": [],
+  "hermit_answers": {
+    "true": 29,
+    "false": 19,
+    "not known": 17
+  },
+  "rulebook_rows": 70,
+  "rulebook_formula_cells": 360,
+  "answers": [
+    {
+      "world": "every-type-audited",
+      "individual": "a-human",
+      "is": "Audited",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "every-type-audited",
+      "individual": "a-ai",
+      "is": "Audited",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "every-type-audited",
+      "individual": "a-unknown",
+      "is": "Audited",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "every-type-audited",
+      "individual": "s-approved-open",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "every-type-audited",
+      "individual": "s-approved-by-human",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "every-type-audited",
+      "individual": "s-none-open",
+      "is": "Approved",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "every-type-audited",
+      "individual": "s-none-closed",
+      "is": "Approved",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "every-type-audited",
+      "individual": "s-approved-closed",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "every-type-audited",
+      "individual": "s-approved-open",
+      "is": "Cleared",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "every-type-audited",
+      "individual": "s-approved-by-human",
+      "is": "Cleared",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "every-type-audited",
+      "individual": "s-none-open",
+      "is": "Cleared",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "every-type-audited",
+      "individual": "s-none-closed",
+      "is": "Cleared",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "every-type-audited",
+      "individual": "s-approved-closed",
+      "is": "Cleared",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "types-disagree",
+      "individual": "a-human",
+      "is": "Audited",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "types-disagree",
+      "individual": "a-ai",
+      "is": "Audited",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "types-disagree",
+      "individual": "a-unknown",
+      "is": "Audited",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "types-disagree",
+      "individual": "s-approved-open",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "types-disagree",
+      "individual": "s-approved-by-human",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "types-disagree",
+      "individual": "s-none-open",
+      "is": "Approved",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "types-disagree",
+      "individual": "s-none-closed",
+      "is": "Approved",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "types-disagree",
+      "individual": "s-approved-closed",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "types-disagree",
+      "individual": "s-approved-open",
+      "is": "Cleared",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "types-disagree",
+      "individual": "s-approved-by-human",
+      "is": "Cleared",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "types-disagree",
+      "individual": "s-none-open",
+      "is": "Cleared",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "types-disagree",
+      "individual": "s-none-closed",
+      "is": "Cleared",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "types-disagree",
+      "individual": "s-approved-closed",
+      "is": "Cleared",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "type-list-open",
+      "individual": "a-human",
+      "is": "Audited",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "type-list-open",
+      "individual": "a-ai",
+      "is": "Audited",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "type-list-open",
+      "individual": "a-unknown",
+      "is": "Audited",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "type-list-open",
+      "individual": "s-approved-open",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "type-list-open",
+      "individual": "s-approved-by-human",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "type-list-open",
+      "individual": "s-none-open",
+      "is": "Approved",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "type-list-open",
+      "individual": "s-none-closed",
+      "is": "Approved",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "type-list-open",
+      "individual": "s-approved-closed",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "type-list-open",
+      "individual": "s-approved-open",
+      "is": "Cleared",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "type-list-open",
+      "individual": "s-approved-by-human",
+      "is": "Cleared",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "type-list-open",
+      "individual": "s-none-open",
+      "is": "Cleared",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "type-list-open",
+      "individual": "s-none-closed",
+      "is": "Cleared",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "type-list-open",
+      "individual": "s-approved-closed",
+      "is": "Cleared",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "no-type-audited",
+      "individual": "a-human",
+      "is": "Audited",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "no-type-audited",
+      "individual": "a-ai",
+      "is": "Audited",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "no-type-audited",
+      "individual": "a-unknown",
+      "is": "Audited",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "no-type-audited",
+      "individual": "s-approved-open",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "no-type-audited",
+      "individual": "s-approved-by-human",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "no-type-audited",
+      "individual": "s-none-open",
+      "is": "Approved",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "no-type-audited",
+      "individual": "s-none-closed",
+      "is": "Approved",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "no-type-audited",
+      "individual": "s-approved-closed",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "no-type-audited",
+      "individual": "s-approved-open",
+      "is": "Cleared",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "no-type-audited",
+      "individual": "s-approved-by-human",
+      "is": "Cleared",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "no-type-audited",
+      "individual": "s-none-open",
+      "is": "Cleared",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "no-type-audited",
+      "individual": "s-none-closed",
+      "is": "Cleared",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "no-type-audited",
+      "individual": "s-approved-closed",
+      "is": "Cleared",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "one-rule-unknown",
+      "individual": "a-human",
+      "is": "Audited",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "one-rule-unknown",
+      "individual": "a-ai",
+      "is": "Audited",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "one-rule-unknown",
+      "individual": "a-unknown",
+      "is": "Audited",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "one-rule-unknown",
+      "individual": "s-approved-open",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "one-rule-unknown",
+      "individual": "s-approved-by-human",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "one-rule-unknown",
+      "individual": "s-none-open",
+      "is": "Approved",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "one-rule-unknown",
+      "individual": "s-none-closed",
+      "is": "Approved",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "one-rule-unknown",
+      "individual": "s-approved-closed",
+      "is": "Approved",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "one-rule-unknown",
+      "individual": "s-approved-open",
+      "is": "Cleared",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "one-rule-unknown",
+      "individual": "s-approved-by-human",
+      "is": "Cleared",
+      "rulebook": "true",
+      "hermit": "true"
+    },
+    {
+      "world": "one-rule-unknown",
+      "individual": "s-none-open",
+      "is": "Cleared",
+      "rulebook": "not known",
+      "hermit": "not known"
+    },
+    {
+      "world": "one-rule-unknown",
+      "individual": "s-none-closed",
+      "is": "Cleared",
+      "rulebook": "false",
+      "hermit": "false"
+    },
+    {
+      "world": "one-rule-unknown",
+      "individual": "s-approved-closed",
+      "is": "Cleared",
+      "rulebook": "not known",
+      "hermit": "not known"
+    }
+  ]
+}
