@@ -1,0 +1,80 @@
+{
+  "test": "Schema-level reasoning, restricted profile (EL), no instance data",
+  "run_on": "2026-12-01",
+  "compiler": "effortless compile-rulebook (catalog tool)",
+  "second_engine": {
+    "engine": "effortless rulebook-to-typescript (catalog tool), run with node",
+    "computed_cells": 46000,
+    "equal": 46000,
+    "blank_written_differently": 0,
+    "other_differences": 0,
+    "examples": []
+  },
+  "reasoner": "HermiT 1.3.8.1099",
+  "catalog_tools": {
+    "compile-rulebook": "v2026.11.27.1356",
+    "rulebook-to-typescript": "v2026.11.26.1239"
+  },
+  "classes": 13,
+  "questions": 169,
+  "agree": 169,
+  "disagreements": [],
+  "entailed_by_hermit": 54,
+  "unsatisfiable": {
+    "rulebook": [
+      "AIApprover",
+      "BrokenGate"
+    ],
+    "hermit": [
+      "AIApprover",
+      "BrokenGate"
+    ]
+  },
+  "rounds_run": 7,
+  "first_round_with_nothing_new": 5,
+  "rulebook_rows": 10756,
+  "rulebook_formula_cells": 46000,
+  "entailed_subsumptions_between_different_classes": [
+    "AI SubClassOf Agent",
+    "AI SubClassOf Audited",
+    "AIApprover SubClassOf AI",
+    "AIApprover SubClassOf Agent",
+    "AIApprover SubClassOf ApprovalGate",
+    "AIApprover SubClassOf Approver",
+    "AIApprover SubClassOf Audited",
+    "AIApprover SubClassOf BrokenGate",
+    "AIApprover SubClassOf Gate",
+    "AIApprover SubClassOf Human",
+    "AIApprover SubClassOf Manager",
+    "AIApprover SubClassOf Reviewer",
+    "AIApprover SubClassOf Step",
+    "AIApprover SubClassOf Supervised",
+    "ApprovalGate SubClassOf Audited",
+    "ApprovalGate SubClassOf Gate",
+    "ApprovalGate SubClassOf Step",
+    "Approver SubClassOf Agent",
+    "Approver SubClassOf Audited",
+    "Approver SubClassOf Human",
+    "BrokenGate SubClassOf AI",
+    "BrokenGate SubClassOf AIApprover",
+    "BrokenGate SubClassOf Agent",
+    "BrokenGate SubClassOf ApprovalGate",
+    "BrokenGate SubClassOf Approver",
+    "BrokenGate SubClassOf Audited",
+    "BrokenGate SubClassOf Gate",
+    "BrokenGate SubClassOf Human",
+    "BrokenGate SubClassOf Manager",
+    "BrokenGate SubClassOf Reviewer",
+    "BrokenGate SubClassOf Step",
+    "BrokenGate SubClassOf Supervised",
+    "Gate SubClassOf Step",
+    "Human SubClassOf Agent",
+    "Human SubClassOf Audited",
+    "Manager SubClassOf Agent",
+    "Manager SubClassOf Audited",
+    "Manager SubClassOf Human",
+    "Manager SubClassOf Reviewer",
+    "Manager SubClassOf Supervised",
+    "Reviewer SubClassOf Supervised"
+  ]
+}

@@ -391,6 +391,14 @@ store and no rule engine. Its README maps each fact and rule to its field.
   screenshot, its workbook, docs and OWL). It is history, not input to the build.
 - `conversation.txt` and `original-post.txt` are that session's transcript and the
   LinkedIn post that pointed at her article.
+- `FINDINGS.md` is the digest of that transcript: what was tested, each result, its limits,
+  and the positions the session reversed. Read it before quoting `conversation.txt`. The
+  transcript states positions it later withdraws, so a passage found by search can say the
+  opposite of where the session ended.
+- `session-tests/` holds new tests of that session's claims (open-world answers, schema-level
+  reasoning with no data, the Pizza ontology), each compared with HermiT. They are not part of
+  the build or of the registered corpus. `python3 session-tests/run_all.py` runs them; its
+  README has the results and the limits. The generated rulebooks there are not committed.
 
 
 ## Effortless Loops

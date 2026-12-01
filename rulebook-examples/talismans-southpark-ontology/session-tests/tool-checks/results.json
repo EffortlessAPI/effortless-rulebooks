@@ -1,0 +1,40 @@
+{
+  "run_on": "2026-12-01",
+  "catalog_tools": {
+    "compile-rulebook": "v2026.11.27.1356",
+    "rulebook-to-owl": "v2026.11.28.1525",
+    "rulebook-to-xlsx": "v2026.11.29.1336"
+  },
+  "checks": [
+    {
+      "defect": "Fields named From and To make compile-rulebook exit successfully with no output",
+      "transcript_line": 185,
+      "verdict": "not reproduced",
+      "seen": "Hops.Label came back as 'a to b'"
+    },
+    {
+      "defect": "The TRIM rule's regex loses its backslash in the generated Turtle",
+      "transcript_line": 20,
+      "verdict": "not reproduced",
+      "seen": "BIND(REPLACE(STR(?label), \"^\\\\\\\\s+|\\\\\\\\s+$\", \"\") AS ?_result)"
+    },
+    {
+      "defect": "Generated OWL rules give wrong values when a field depends on itself through other rows",
+      "transcript_line": 21,
+      "verdict": "changed, values not checked here",
+      "seen": "the rules now mark fixed-point groups ['Items.Holds'] and wait for the row they read"
+    },
+    {
+      "defect": "Generated OWL uses one fixed namespace",
+      "transcript_line": 19,
+      "verdict": "not settled here",
+      "seen": "the namespace is made from the rulebook's name and manifest.json marks it a placeholder; whether a real ontology IRI and external terms can be set was not explored: {\"iri\": \"https://example.org/probe\", \"versionIri\": null, \"namespace\": \"https://example.org/probe#\", \"dataNamespace\": \"https://example.org/probe#\", \"prefix\": \"probe\", \"placeholder\": true}"
+    },
+    {
+      "defect": "Excel: a lookup into the same table is written against a single cell and returns nothing",
+      "transcript_line": 398,
+      "verdict": "still there",
+      "seen": "6 of 6 lookup formulas index one cell, for example '_xlfn.IFNA(IF(((INDEX(D2, MATCH(E2,A2, 0))=\"\")=TRUE),  \"\",  INDEX(D2, MATCH(E2,A2, 0))), \"\")'; compile-rulebook gives Holds = True for row b, which this formula cannot reach"
+    }
+  ]
+}
