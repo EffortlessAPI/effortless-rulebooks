@@ -303,7 +303,10 @@ store and no rule engine. Its README maps each fact and rule to its field.
   page" unless that row names it; never type a table's name into a page to say where it is listed. Tab 3's list
   (`concepts.js`) does the same by what the mapping says each table is: the individuals, classes, relationships and
   values lead, and the rest of the concept rulebook (its Schema rows, the linked tables, `__meta__`) is folded under
-  the same line. `node --test testing/app/admin-page.test.mjs` holds all three pages.
+  the same line. Tab 3's grids show a table's rows in the order of their keys: an edit to a fact is a new statement,
+  so in the mapping's own order the row just edited jumped to the end (owner, 2026-12-01: "always sort by the id or
+  name column"). Tab 2 shows the file's own order, which an edit never changes. `node --test
+  testing/app/admin-page.test.mjs` holds all three pages.
 - **Tests start from the committed rulebooks** (`committed`, `committedHub` and `startApp` in
   `testing/her-app/lib.mjs`), never from the project's own files, which hold whatever was last saved.
 - **Make v1 writes stored rows only** (`writeHub` in `app/lib/hub.mjs`): never schema, never computed

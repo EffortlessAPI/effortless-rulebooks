@@ -193,7 +193,10 @@
   const asked = (name) => stored(name).filter((f) => !(f.name === keyOf(name) && (info(name).role === 'class' || isFacts(info(name).role))));
 
   function renderGrid() {
-    const name = current, t = info(name), fields = stored(name), rows = table(name).data;
+    // Rows are shown in the order of their keys (owner, 2026-12-01: "always sort by the id or name column"). An edit to a
+    // fact is a new statement, made after the others, so in the mapping's own order the row just edited jumped to the end.
+    const name = current, t = info(name), fields = stored(name);
+    const rows = [...table(name).data].sort((a, b) => String(a[t.key] ?? '').localeCompare(String(b[t.key] ?? '')));
     const fixedRows = t.role === 'attributes';
     const needle = $('filter').value.trim().toLowerCase();
     const matching = needle ? rows.filter((row) => fields.some((f) => String(row[f.name] ?? '').toLowerCase().includes(needle))) : rows;

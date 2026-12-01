@@ -309,6 +309,37 @@ test('The concept form answers an edit in its own words: it does not count candi
   }
 });
 
+test('The concept form keeps each table in one order, by its key: an edit or a new row never moves the rows already there', async () => {
+  const port = 43281;
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
+  const page = await openPage(`http://127.0.0.1:${port}/concepts.html`);
+  const edit = (ops) => fetch(`http://127.0.0.1:${port}/api/concepts/edit`, { method: 'POST', headers: { 'content-type': 'application/json', 'X-ERB-Backend': 'typescript' }, body: JSON.stringify(ops) }).then((r) => r.json());
+  const shown = `[...document.querySelectorAll('#grid tbody tr')].map((tr) => (tr.querySelector('code') || {}).textContent || '').filter(Boolean)`;
+  const byKey = (keys) => [...keys].sort((a, b) => a.localeCompare(b));
+  try {
+    await page.until(`document.querySelectorAll('#tables [data-table]').length > 5 && !document.body.classList.contains('busy')`, 'the concept form, loaded');
+    // two more ages, added the way the form adds them (each one a new statement, after the others)
+    await edit([{ op: 'insert', table: 'Things', values: { ThingId: 'Kenny', Label: 'Kenny' } }]);
+    await edit([{ op: 'insert', table: 'hasAge', values: { Subject: 'Kenny', Value: 9 } }]);
+    await edit([{ op: 'insert', table: 'hasAge', values: { Subject: 'Kyle', Value: 10 } }]);
+    await page.run(`location.reload()`);
+    await page.until(`document.querySelectorAll('#tables [data-table]').length > 5 && !document.body.classList.contains('busy')`, 'the concept form, again');
+    await page.run(`document.querySelector('#tables [data-table="hasAge"]').click()`);
+    await page.until(`document.getElementById('table-name').textContent === 'hasAge' && document.querySelectorAll('#grid tbody tr').length === 3`, 'hasAge, three ages');
+    const before = await page.run(shown);
+    assert.deepEqual(before, byKey(before), 'the rows are in the order of their keys');
+
+    // Stan's age changed in the grid itself: his row stays where it was
+    await page.run(`(() => { const i = document.querySelector('#grid [data-key^="Stan|hasAge|"][data-field="Value"]'); i.value = '11'; i.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await page.until(`[...document.querySelectorAll('#grid tbody tr code')].some((c) => c.textContent === 'Stan|hasAge|11') && !document.body.classList.contains('busy')`, "Stan's new age");
+    const after = await page.run(shown);
+    assert.deepEqual(after.map((k) => k.split('|')[0]), before.map((k) => k.split('|')[0]), 'every row is where it was');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
 test('The rulebook file page opens on what is stored, in the ontology\'s own tables: a fact has its stored fields only, and a table behind the page is one line, until asked for', async () => {
   const port = 43296;
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
