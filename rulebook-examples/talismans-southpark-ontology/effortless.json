@@ -75,7 +75,7 @@
       "RelativePath": "/effortless-xlsx",
       "CommandLine": "rulebook-to-xlsx -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.15.1835",
+      "LastVersionUsed": "v2026.11.29.1336",
       "LastUrl": "https://effortless-rulebook-to-xlsx-v2026-11-15-1835-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Excel workbook with every rule as a live formula."
     },

@@ -1,0 +1,202 @@
+0:022 secondsThis is a video about a very small town and about a word that can sound more abstract than it is. The word is ontology. We are going to build one from
+0:1010 secondsan empty page, one fact at a time using a fantastic teaching tool that Jessica Talisman made. Then we are going to change that town from six different
+0:1818 secondsplaces. Her explainer, three other views of the same town, a general purpose editor, and an Excel spreadsheet. What you'll notice quickly though is that
+0:2727 secondsevery one of those places will show each change that we make. But not because anything is copied from one place to another, but rather they will always
+0:3535 secondsshow the same facts because they all share one rule book, a common conceptual model of what we know. We will come back to what that means more in a few minutes.
+0:4545 secondsThe trouble with the word is the way it usually gets defined. An ontology is a formal specification of a shared conceptualization that is accurate, but
+0:5353 secondsit is opaque and abstract. If the ideas inside it are new to you, Jessica Talisman took a different route in an article called What is an ontology? She
+1:011 minute, 1 secondexplains the whole idea with South Park and beside the article, she built a small interactive explainer where you switch facts and rules on and watch what
+1:091 minute, 9 secondsfollows. I think it is one of the clearest explanations of the subject anywhere. So, the first part of this video is her explainer used the way she
+1:161 minute, 16 secondsdesigned it. Here's the plan. First, the explainer from an empty graph so that you know what a fact, a class, and a
+1:241 minute, 24 secondsrule are. Second, where those facts and rules are written down because once they are data, other tools can read them.
+1:311 minute, 31 secondsThird and fourth, two more ways of laying out the same town. And last, we leave the app and change the town from an editor and from a spreadsheet. The
+1:391 minute, 39 secondstown has seven individuals. There is Stan, who is 10, and whose facts are the ones that change. There are his parents,
+1:461 minute, 46 secondsRandy and Sharon, and his sister, Shelley. There is his grandfather Marvin who is here so that somebody can be a grandparent and his friend Kyle. And
+1:561 minute, 56 secondsthere is South Park Elementary so that not everything in town is a person.
+2:002 minutesThis is a rebuild of Talisman's explainer. It looks and behaves like hers. And the header across the top is our map. One town, four ways. We are on
+2:102 minutes, 10 secondsnumber one. I press clear the graph and the town is gone because an ontology starts with nothing and grows by
+2:172 minutes, 17 secondsstatements. I press add next fact and it says Marvin is parent of Randy. Every statement has the same three parts.
+2:262 minutes, 26 secondsThere is a subject which is the thing we are describing. There is a predicate which says how it is connected and there is an object which is what it is
+2:342 minutes, 34 secondsconnected to. In the picture that is two circles and one arrow between them.
+2:392 minutes, 39 secondsLook at the line that keeps score. one fact and effect and no conclusions. The other half of an ontology is rules and a rule says what else must be true given
+2:482 minutes, 48 secondsthe facts. Here's the first inverse. A parent link also gives a child link between the same two people. I switch it
+2:552 minutes, 55 secondson and a second arrow appears dashed in orange and it says Randy is child of Marvin. We never typed that fact in. The
+3:033 minutes, 3 secondsrule worked it out as the inverse of the one fact we did state and the card underneath says so. worked out by the inverse rule from Marvin is parent of
+3:113 minutes, 11 secondsRandy. So a solid line is a fact that somebody stated and a dashed line is a conclusion that a rule drew.
+3:183 minutes, 18 secondsI add the next fact. Randy is parent of Stan. Now there is a path from Marvin to Randy to Stan, but nothing in the graph says what Marvin is to Stan.
+3:293 minutes, 29 secondsThe second rule does property chain. A parent of a parent is a grandparent. I switch it on and a dashed arrow runs
+3:353 minutes, 35 secondsfrom Marvin straight to Stan. Marvin is grandparent of Stan.
+3:413 minutes, 41 secondsThis conclusion needed two facts joined in the middle at Randy and the card names them both. Marvin is parent of Randy and Randy is parent of Stan. Now
+3:513 minutes, 51 secondswatch what happens when I add one more fact. Randy is parent of Shelly. Stan has a sister. And in the same moment, Marvin has a second grandchild.
+4:004 minutesNobody said a word about Marvin. The same rule followed the same kind of path from Marvin to Randy to Shel.
+4:064 minutes, 6 secondsTwo more facts. Randy is spouse of Sharon and Stan is friend of Kyle. Look at those two arrows because each one points one way only as if Randy were
+4:144 minutes, 14 secondsmarried to Sharon but Sharon were not married to Randy. The third rule fixes that symmetric. A friend link or a spouse link is true for both people. I
+4:224 minutes, 22 secondsswitch it on and both come back the other way. Sharon is spouse of Randy and Kyle is friend of Stan. The parent arrows did not turn around though. Which
+4:304 minutes, 30 secondsproperties are symmetric is something the ontology has to be told and it was told about friends and spouses only.
+4:374 minutes, 37 secondsSo far, every circle is an individual, which means one particular thing. An ontology also has classes, which are kinds of thing. I add the next fact.
+4:454 minutes, 45 secondsStan attends South Park Elementary. The school has a picture, but the graph knows nothing about what it is. The fourth rule, domain and range, says that
+4:524 minutes, 52 secondswhoever attends something is a person, and that the place attended is a school.
+4:564 minutes, 56 secondsI switch it on, and two dashed circles appear, person and school, with a conclusion for each. Stan is a person and South Park Elementary is a school.
+5:085 minutes, 8 secondsThe graph was never told that the building is a school. It was told that Stan attends it and it was told what attending means.
+5:165 minutes, 16 secondsThe last kind of fact does not join two things at all. I press add all current facts and Stan has age 10, grade level 4, and the role of student. Those
+5:255 minutes, 25 secondsobjects are plain values, a number or a word drawn as circles with no picture.
+5:305 minutes, 30 secondsNow look at the heading above these buttons. Stan can change while his identity stays the same. I press move Stan to grade five. The four becomes a
+5:375 minutes, 37 secondsfive and nothing else moves. An individual is one thing and the facts about him are another. So the facts can change while Stan stays Stan.
+5:475 minutes, 47 secondsEvery fact so far came with the explainer. At the bottom there is a form for facts of your own. Right now Sharon is married to Randy and that is all the town knows about her. So I state a fact.
+5:595 minutes, 59 secondsThe subject is Sharon picked from the list of everyone in town. The predicate is is parent of and the object is Stan.
+6:076 minutes, 7 secondsI press add fact and a solid arrow appears from Sharon to Stan and a dashed one comes straight back. Stan is child
+6:156 minutes, 15 secondsof Sharon. The inverse rule was written before this fact existed. It knows about parent links, so it applies to every one
+6:226 minutes, 22 secondsof them, including the one I just made up. There is a fifth switch disjoint which concludes nothing and catches contradictions instead. I will leave that one for you to try.
+6:336 minutes, 33 secondsSo that is an ontology and the explainer has shown us every piece of one. There are individuals. There are statements which join an individual to another
+6:406 minutes, 40 secondsindividual to a class or to a plain value and there are rules which work out what else is true. This rebuild adds one
+6:486 minutes, 48 secondsthing to the page. Every conclusion can explain itself. Here's one from earlier.
+6:536 minutes, 53 secondsMarvin is grandparent of Stan. I point at the small badge beside it and a card opens with the reasoning behind it. I open it step by step down to where the
+7:017 minutes, 1 secondproperty chain rule fired. It fired because the rule is switched on and because two facts hold. Marvin is parent of Randy and Randy is parent of Stan.
+7:137 minutes, 13 secondsThose two facts are what make Marvin a grandparent. Either one can be opened in the same way all the way down to a fact that somebody stated, but this is the part that matters.
+7:227 minutes, 22 secondsSo, where is all of this written down? That is the next tab.
+7:267 minutes, 26 secondsIn Talisman's original, the facts and the rules live inside the pages own code, which is exactly right for something built to teach. In this rebuild, they are written down as data.
+7:377 minutes, 37 secondsUnder more, I open the file. It is plain text. And here's the first fact we stated Marvin is parent of Randy. A
+7:457 minutes, 45 secondssubject, a property, and an object. The same three parts as before, written on one line. A file like this is called a
+7:537 minutes, 53 secondsrule book. It holds tables, the rows in them, and the formulas that work out everything else. This one is laid out the way an ontology is, has things,
+8:018 minutes, 1 secondproperties, and statements. It is the first of three layouts we will look at, but no one of them is the official one.
+8:088 minutes, 8 secondsThis is the one the app updates first, but any of the others could rebuild its facts.
+8:138 minutes, 13 secondsTab 2 shows this layout as tables you can edit, and it is called the ontology form.
+8:188 minutes, 18 secondsThe list on the left starts with the ontology itself and each of its tables answers a different question. Things is who and what there is. Properties is the
+8:268 minutes, 26 secondskinds of link a statement can make and statements is the facts. Which thing is linked to which the last two property
+8:338 minutes, 33 secondsaxioms and rules hold the rules and we will come back to them. Everything else the app needs, its wording, its buttons and its layout is folded away underneath
+8:428 minutes, 42 secondsand we will leave it there. In things there are nine rows. Seven are the individuals we met from Marvin down to South Park Elementary and two are the
+8:508 minutes, 50 secondsclasses, person and school. They are the two dashed circles from the explainer.
+8:568 minutes, 56 secondsAnd here each one is a row like everything else. In properties there are 10. One for each kind of link. Is parent
+9:039 minutes, 3 secondsof, is spouse of, attends, has age and so on. And statements holds the facts.
+9:099 minutes, 9 secondsHere is Marvin is parent of Randy again with its subject, its property and its object each in a column of its own. And here is the one I typed into the form.
+9:209 minutes, 20 secondsSharon is parent of Stan. The rules are data too. In properties, there is a column called is symmetric and it is
+9:279 minutes, 27 secondsticked for is spouse of and is friend of and for nothing else. That tick is the symmetric rule. And in property axioms, one row says that his child of is the
+9:369 minutes, 36 secondsinverse of his parent of and another says that his grandparent of is a chain of two parent links.
+9:429 minutes, 42 secondsIf the facts are rows, then changing the town means changing a cell. To watch that happen, I press graph in the header, which keeps the explainer's
+9:509 minutes, 50 secondspicture open beside the table. In things, every individual has an ID, which never changes, and a label, which
+9:579 minutes, 57 secondsis only what the picture calls him. I change Marvin's label to Grandpa Marvin.
+10:0110 minutes, 1 secondAnd the picture beside the table already says Grandpa Marvin.
+10:0510 minutes, 5 secondsNow the full view on tab one. Every rule is off. So when I click on him, he and his one fact stand out from the rest of the town. Nothing on this page was
+10:1310 minutes, 13 secondsedited. One cell in the rule book changed and the picture follows along.
+10:1810 minutes, 18 secondsSo what is doing the working out when a rule is switched on? Under the tabs, a line says computed by and right now it says TypeScript. A tool read the
+10:2610 minutes, 26 secondsrulebook and wrote a TypeScript library from it and that library computes every conclusion on this page. I switch property chain on and it has the answer
+10:3510 minutes, 35 secondsin about a tenth of a second. I click Postgress views and now the town is a database generated from the same rule book and the database itself works out
+10:4410 minutes, 44 secondswho is related to whom. I click owl and shackle rules and this time the rule book has been written out as an owl ontology with shackle rules and a
+10:5210 minutes, 52 secondsreasoner does the reasoning. It reaches the same answer, but it takes about a second and a half, which is more than 10 times as long because a reasoner is a general purpose engine that works from
+11:0011 minutesthe rules alone. These are three programs that share no code, and each one follows along. When a rule changes, it changes once in the rule book, and
+11:0911 minutes, 9 secondsall three are generated again. Compare checks every computed value on all three, and they agree on all 31,930 of
+11:1611 minutes, 16 secondsthem for every fact and every conclusion that could be drawn. We have changed the town three times now. a new grade, a new fact, and a new label. In the header,
+11:2511 minutes, 25 secondsthe save button has been counting changes. I press it and give the version a name. Saving keeps the whole ontology,
+11:3211 minutes, 32 secondsevery fact and every rule as it stands, as data, and names that version by a hash of exactly what it says. The header now says rulebook version two. On the
+11:4211 minutes, 42 secondsversions page, there are two lines, each with its own hash. Version one is the town as the explainer first opens. Version two is the town as it stands.
+11:5011 minutes, 50 secondsBecause a version is the whole ontology as data. Going back is one click. I switch to version one and on tab one, Marvin has lost his title and Sharon's
+11:5711 minutes, 57 secondsarrow to Stan is gone. I switch to version two and both are back. So writing the town down as data gave us three engines and versions.
+12:0612 minutes, 6 secondsBut this layout is hard to read. To find out about Stan, you have to search every statement for his name, whether he is the subject or the object. Tab 3 starts
+12:1412 minutes, 14 secondsto fix that. Tab 2 would look the same for any ontology at all. things, properties, and statements.
+12:2112 minutes, 21 secondsTab three, the concept form is shaped by this one, and you can read its shape down the left. There is a table for the individuals.
+12:2912 minutes, 29 secondsThere is a table for each class, person in school. There is a table for each relationship, such as is parent of and is friend of. And there is a table for
+12:3812 minutes, 38 secondsthe one value we have has age. These are the same facts as before, sorted into tables by what they are about. In things
+12:4512 minutes, 45 secondsMarvin's label reads grandpa Marvin person has one row which is Stan with his grade level and his role is parent of has four rows and the last one is
+12:5412 minutes, 54 secondsSharon and Stan and has age has one row Stan 10.
+12:5912 minutes, 59 secondsSo let us add a whole person from here in things I add a row for Kenny with his picture that makes him an individual and
+13:0613 minutes, 6 secondsnothing more. In person I add Kenny and fill in his grade level four. Now he is a person and it is stated in his age I
+13:1513 minutes, 15 secondsadd Kenny nine and in his friend of I add Kenny and Stan. That was four small rows in four small tables. But look at
+13:2313 minutes, 23 secondswhat each one is. Each row is a statement with a subject, a predicate and an object exactly like the ones we ticked on in the explainer. We are
+13:3213 minutes, 32 secondsediting the same facts as before. We are only looking at them through a different lens.
+13:3713 minutes, 37 secondsNow something the town has never had. I want it to know everybody's favorite color and there is no such property. So on the person table I add a column. Its
+13:4513 minutes, 45 secondsname is favorite color. Its wording is has favorite color and it holds text.
+13:5013 minutes, 50 secondsWe have just changed what it means to be a person in South Park. I set Stan's to red and Kenny's to orange. Kyle is not
+13:5813 minutes, 58 secondsin the person table yet. So I add him and set his to green. It looked like adding a column to a table, but in the ontology, the town just gained a new
+14:0614 minutes, 6 secondsproperty, has favorite color, which applies to a person, and three facts were stated with it. If these really are the same facts, the explainer should
+14:1414 minutes, 14 secondsalready have them. Back to tab one, and here is Kenny with everything we typed into those four small tables. He is a
+14:2114 minutes, 21 secondsperson, his grade level is four, his age is nine, he is friend of Stan, and his favorite color is orange.
+14:2814 minutes, 28 secondsAnd in the list of facts on the right, there they all are. Each one a subject, a predicate, and an object, like everything else we know about South
+14:3514 minutes, 35 secondsPark. Stan has a favorite color, too, red. A property this town did not have a few minutes ago. The explainer was not
+14:4214 minutes, 42 secondschanged to make this work. New facts and a new property arrived as data, and the picture follows along.
+14:4814 minutes, 48 secondsSo far, that is three ways of looking at one town. Tab one draws it as a picture.
+14:5314 minutes, 53 secondsTab two holds it as statements, the way any ontology could be held. Tab three sorts those same statements by this town's own concepts.
+15:0015 minutesTab 4 takes one more step in the same direction. It does not hold a statement that says is parent of. It holds a parenthood one thing with a parent at
+15:0915 minutes, 9 secondsone end and a child at the other. The same goes for a marriage, a friendship and an enrollment. This is a conceptual model of the town. It does not replace
+15:1815 minutes, 18 secondsthe other three and none of them is the right one. They are the same facts through four different lenses, and a change made through any one of them shows in all the others.
+15:2815 minutes, 28 secondsHere is the model's first view. People in places read the top line first. 19 stated facts, no conclusions, no
+15:3615 minutes, 36 secondscontradictions. The explainer counts the same 19 because it is the same town. The picture is a family tree. Now, Grandpa Marvin is at the top with his new title.
+15:4515 minutes, 45 secondsRandy and Sharon are under him. Then Shelley, Stan, and Kyle, the school, and Kenny out on the right. When I point at
+15:5215 minutes, 52 secondsKenny, the facts we typed into four small tables are here. He is a person. He has age nine and grade level four.
+16:0016 minutesAnd when I tap Stan, the page takes me to his card.
+16:0416 minutes, 4 secondsEverybody in town has a card, and a card answers the question that the other tabs made you work for. What do we know about
+16:1116 minutes, 11 secondsStan? He is a person. And the tag says stated.
+16:1616 minutes, 16 secondsThen a line of counts. One school, two parents, three ancestors, two friends.
+16:2116 minutes, 21 secondsEach one counted from the enrollments, parenthoods, and friendships we just looked at. Then come the facts themselves. He is friend of Kyle.
+16:3016 minutes, 30 secondsBut the count says two friends. The second one is Kenny, who said that he is friend of Stan. A friendship counts from both ends, but the card lists only what
+16:3716 minutes, 37 secondsStan said until I switch on the symmetric rule. Now Kenny is here too in a dash tag because a rule concluded it.
+16:4516 minutes, 45 secondsStan attends South Park Elementary as a student. Both of his grade levels are here, the four and the five that replaced it. His age is 10, and his
+16:5316 minutes, 53 secondsfavorite color is red. Every solid tag has a small cross because somebody stated it, and you can take it back.
+17:0017 minutesTalisman's five rules are here, too, under the tree, each with a switch. They are the same switches as on tab one. I switch inverse on. In the tree, four
+17:0917 minutes, 9 secondsdashed green lines appear, one for each child link. On the right, a list called what follows names all four. From Randy
+17:1617 minutes, 16 secondsis child of Grandpa Marvin down to Stan is child of Sharon. And on Stan's card, there is a new line is child of with
+17:2317 minutes, 23 secondsRandy and Sharon in dashed green tags that say concluded. A dash tag has no cross because you cannot delete a
+17:3117 minutes, 31 secondsconclusion. You can only change the facts or the rule that it came from.
+17:3617 minutes, 36 secondsWhen I point at the rule, the four lines it is responsible for light up in the tree.
+17:4217 minutes, 42 secondsEvery card has a button called everything known. For Stan, it lists every value the model holds about him, grouped by how it is known. His age 10
+17:5017 minutes, 50 secondsis stated. Somebody typed it. His grade level five is looked up from his latest grade record. His parent count too is rolled up, which means counted from the
+17:5917 minutes, 59 secondsparenthoods. And whether he is a person is worked out from the others, stated, linked, looked up, rolled up, worked out. Those five words are the whole
+18:0718 minutes, 7 secondsmethod. A value is either stated by a person or derived in one of four simple ways and you can always see which the
+18:1518 minutes, 15 secondsschool has the same kind of card. It knows one thing that nobody typed in its student count which is one rolled up from the enrollments. Right now that one
+18:2318 minutes, 23 secondsstudent is Stan. Um so let us give the school more students from the cards themselves. On Kenny's
+18:3018 minutes, 30 secondscard there is a small form I choose attends. Pick South Park Elementary from the list of everyone in town and press stated.
+18:3718 minutes, 37 secondsKenny's card gets a school line and right beside it, the school's count goes from one to two. Nobody edited the school. Kyle goes there, too. So on his
+18:4518 minutes, 45 secondscard, I state the same thing. Attends and then South Park Elementary from the same list. And so does Shel from her own
+18:5218 minutes, 52 secondscard in the same way. Back on the school's card, it says four students.
+18:5718 minutes, 57 secondsAnd everything known agrees. Student count four. A fact went in on one card and a count on another card follows along. And the top line, which read 19,
+19:0619 minutes, 6 secondsstated facts. when we came to this tab now reads 22. Each of those three is one more thing we know to be true about the town. Back in the relationships view
+19:1519 minutes, 15 secondslook at one parenthood more closely because this is where the model and the ontology hold the same fact differently.
+19:2019 minutes, 20 secondsIn the ontology is parent of and is child of are two separate properties and the inverse rule writes a second statement. In the model there is one row
+19:2919 minutes, 29 secondsa parenthood with a parent at one end and a child at the other. Read it one way and it says grandpa Marvin is parent of Randy stated. Read it the other way
+19:3619 minutes, 36 secondsand it says Randy is child of grandpa Marvin concluded by the inverse rule.
+19:4119 minutes, 41 secondsNothing more is stored than that one row. Now the grandparent. I switch property chain on and further down there are two grandparenthoods. Grandpa Marvin and Stan and Grandpa Marvin and Shelley.
+19:5119 minutes, 51 secondsThe line under each says where it comes from. For Stan, Grandpa Marvin is parent of Randy and Randy is parent of Stan.
+19:5819 minutes, 58 secondsTwo parenthoods that meet in the middle.
+20:0120 minutes, 1 secondSo hold on to that one fact. Marvin is Stan's grandfather. and walk it back through the tabs. In the model, it is two parenthoods joined at Randy. On tab
+20:1120 minutes, 11 secondsthree, it is not a row at all. It is the two rows of his parent of that it follows from Marvin is parent of Randy and Randy is parent of Stan. On tab two,
+20:2020 minutes, 20 secondsit is one row of statements. Its subject is Marvin. Its property is his grandparent of and its object is Stan and a rule switched it on. And on tab
+20:3020 minutes, 30 secondsone, it is a dashed arrow from Grandpa Marvin to Stan with a second one beside it to Shel.
+20:3620 minutes, 36 secondsThose are four shapes for one fact, and none of them is the right one. Each is good for something different. And because the same facts travel between them, you can read the town or change it
+20:4420 minutes, 44 secondsin whichever shape suits what you are doing. Everything so far happened inside this app and the next two places are outside it. Under more, there is a link to the rulebook editor.
+20:5420 minutes, 54 secondsThis editor was not written for South Park. It is a general purpose rulebook editor. Point it at any rulebook and it gives you a grid for every table and
+21:0221 minutes, 2 secondsevery rule in plain language. On the left are the models tables. Under individuals are the tables about them.
+21:0821 minutes, 8 secondsParenthoods, marriages, friendships, and enrollments.
+21:1221 minutes, 12 secondsI open parenthoods and there is every parent and child in town, one row each.
+21:1621 minutes, 16 secondsThen individuals, there is a row for everybody in town and Kenny is at the bottom. Now look at Kyle's row. His age
+21:2421 minutes, 24 secondsis empty because nobody has ever stated it. So I click that cell and I type 10.
+21:2921 minutes, 29 secondsThere it is. Kyle, age 10, typed into an editor that has never heard of South Park. The editor says one uncommitted
+21:3721 minutes, 37 secondschange and I press its own save changes button. Now back to the app where I do nothing at all. A few seconds later, the header reports that the rule book was
+21:4621 minutes, 46 secondssaved from outside and that the change has been taken in. The top line reads 23 stated facts. Now, one more than before.
+21:5421 minutes, 54 secondsAnd here is Kyle's card. His age says 10. One more place, and it is the one everybody already has. Under more, I
+22:0222 minutes, 2 secondspress export to Excel, and a workbook downloads.
+22:0522 minutes, 5 secondsI open it, and it has a sheet for every table of the model. In the individual sheet, Kyle's age is 10 from a minute ago. The workbook is live. When I click
+22:1522 minutes, 15 secondsStan's parent count, the formula bar shows a count over the parenthood sheet because every rule in the rulebook was written out as an Excel formula. Now I
+22:2322 minutes, 23 secondsfind Shel type 13 for her age and save the file. Back in the app under more, I press import from Excel and choose that
+22:3122 minutes, 31 secondsfile. The app reads the workbook and states whatever changed in it as facts and that takes a few seconds. Then the header reports what changed and the top line reads 24 stated facts.
+22:4222 minutes, 42 secondsWe came to this tab with 19. The ontology has grown by five facts since then, stated on cards, in an editor, and in a spreadsheet. And each one is
+22:5022 minutes, 50 secondssomething more that we know to be true about the town. And Shel's card says 13. A spreadsheet just edited an ontology.
+22:5922 minutes, 59 secondsThat change was made in a spreadsheet.
+23:0123 minutes, 1 secondSo, let us follow it all the way back to where we started. On tab four, the model Shel's card says age 13. On tab three,
+23:0823 minutes, 8 secondsthe concept form, the has age table, has four rows. now and Shel says 13. On tab two, the ontology form, I filter
+23:1623 minutes, 16 secondsstatements for Shelly and there is the row Shelly has age 13. And on tab one, the explainer. I click on Shelly and
+23:2523 minutes, 25 secondsthere is a circle with 13 in it and an arrow that says has age. That is full circle. A number typed into Excel is a
+23:3223 minutes, 32 secondsfact in Talisman's explainer, but nobody had to carry it there because these are all different views of the same ontology.
+23:3923 minutes, 39 secondsBefore we finish, one last check and a count. I press compare and all three engines work the whole town out again.
+23:4523 minutes, 45 secondsWhile they do count what we used, there were six places where we changed the town. The explainer, the ontology form,
+23:5223 minutes, 52 secondsthe concept form, the model, a general purpose editor, and a spreadsheet. There were three engines computing it.
+23:5823 minutes, 58 secondsTypescript, Postgres, and an owl reasoner. That makes nine. The 10th is the rule book. They all share one set of facts and rules written down as data in
+24:0624 minutes, 6 secondswhichever layout suits the job. Nine things follow along because there is one thing to follow and compare has finished. Three engines, every computed value, and they agree.
+24:1724 minutes, 17 secondsHere's what we saw. An ontology is a set of individuals, a set of statements about them, and a set of rules that say what follows. Jessica Talisman's
+24:2624 minutes, 26 secondsexplainer teaches that better than any definition by letting you build a town one fact at a time. Everything after
+24:3324 minutes, 33 secondsthat came from one decision, which was to write her facts and her rules down as data in a rule book. Once they were
+24:4124 minutes, 41 secondsdata, tools could read them. So the same town could be a picture, a set of tables, a model, a database, and a spreadsheet, and it could change in any
+24:4824 minutes, 48 secondsone of them and be right in all the others. Jessica, thank you for the idea and for the town. Her article and her original explainer are linked below, and
+24:5724 minutes, 57 secondsyou should read the article first. This rebuild is in the effortless rulebooks repository with the tests that hold it to her explainer. Run it, add somebody
+25:0625 minutes, 6 secondsto the town, and watch all four tabs follow along.
+25:1025 minutes, 10 secondsThank you as always for joining us on this effortless experience. Your rulebooks are waiting at effortless.com.
+
+Sync to video time
