@@ -1,27 +1,26 @@
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix a1-effortless-init-sample: <https://example.org/a1-effortless-init-sample#> .
+@prefix a1-effortless-init-sample-shapes: <https://example.org/a1-effortless-init-sample/shapes#> .
+@prefix erb: <https://effortlessapi.com/ns/erb#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix effortless-ntwf: <https://w3id.org/effortless-ntwf#> .
 
-# === Shape with rules for HelloWhos ===
-effortless-ntwf:HelloWhosShape a sh:NodeShape ;
-    sh:targetClass effortless-ntwf:HelloWhos ;
+# === Rules for HelloWhos ===
+a1-effortless-init-sample-shapes:HelloWhos_Introduction a sh:NodeShape ;
+    sh:targetClass a1-effortless-init-sample:HelloWhos ;
+    sh:order 1 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_HelloWhos_Introduction" ;
-        sh:prefixes effortless-ntwf: ;
         sh:construct """
-            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
-            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-            PREFIX math: <http://www.w3.org/2005/xpath-functions/math#>
+            PREFIX a1-effortless-init-sample: <https://example.org/a1-effortless-init-sample#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this effortless-ntwf:introduction ?_result .
+                $this a1-effortless-init-sample:introduction ?_result .
             }
             WHERE {
-    $this a effortless-ntwf:HelloWhos .
-    OPTIONAL { $this effortless-ntwf:name ?name . }
-                BIND(CONCAT("Hello ", IF(isIRI(?name), REPLACE(STR(?name), "^.*[#/]", ""), STR(?name)), "!!!") AS ?_result)
+    $this a a1-effortless-init-sample:HelloWhos .
+    OPTIONAL { $this a1-effortless-init-sample:name ?name . OPTIONAL { ?name erb:key ?name__key . } }
+                BIND(CONCAT("Hello ", COALESCE(COALESCE(?name__key, IF(isIRI(?name), REPLACE(STR(?name), "^.*[#/]", ""), STR(?name))), ""), "!!!") AS ?_result)
             }
         """ ;
     ] .

@@ -12,7 +12,7 @@
     "description": "A faster close calendar skips the documented second variance review.",
     "since_release": null,
     "resolved_at": "2026-05-20 09:00:00-05:00",
-    "release_passed_validation": false,
+    "release_passed_validation": null,
     "release_issued_at": null,
     "is_open_practice_mismatch": false,
     "went_undetected_by_passing_suite": false,

@@ -216,9 +216,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Display Name ƒ | Rating | Series Name ƒ | Episode Name ƒ | Episode Season Title ƒ | Users Name | Email Address | Phone Nmber | Notes | Created At |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Series: 1-TOS-Riley Shaw | Series: 1-TOS | 5 | 1-TOS | -Episode-0 | — | Riley Shaw | riley.shaw@example.com | 555-0107 | — | 2026-01-12T19:46:59Z |
-| Series: 1-TOS-Alex Mercer | Series: 1-TOS | 5 | 1-TOS | -Episode-0 | — | Alex Mercer | alex.mercer@example.com | 555-0101 | — | 2026-01-12T19:46:59Z |
-| Series: 1-TOS-Drew Patel | Series: 1-TOS | 3 | 1-TOS | -Episode-0 | — | Drew Patel | drew.patel@example.com | 555-0108 | — | 2026-01-12T19:46:59Z |
+| Series: 1-TOS-Riley Shaw | Series: 1-TOS | 5 | 1-TOS | — | — | Riley Shaw | riley.shaw@example.com | 555-0107 | — | 2026-01-12T19:46:59Z |
+| Series: 1-TOS-Alex Mercer | Series: 1-TOS | 5 | 1-TOS | — | — | Alex Mercer | alex.mercer@example.com | 555-0101 | — | 2026-01-12T19:46:59Z |
+| Series: 1-TOS-Drew Patel | Series: 1-TOS | 3 | 1-TOS | — | — | Drew Patel | drew.patel@example.com | 555-0108 | — | 2026-01-12T19:46:59Z |
 
 _ƒ marks a computed column._
 

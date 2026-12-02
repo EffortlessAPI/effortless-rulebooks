@@ -1605,7 +1605,7 @@ pko-native-procedural-knowledge-rulebook-shapes:Agents_OverrideRatePercent a sh:
     $this a prov:Agent .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:decisionCount ?decision_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:overriddenDecisionCount ?overridden_decision_count . }
-                BIND(IF(COALESCE((COALESCE(?decision_count, 0) = 0), false), 0, xsd:double((?overridden_decision_count * 100) / ?decision_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?decision_count, 0) = 0), false), 0, xsd:double((COALESCE(?overridden_decision_count, 0) * 100) / ?decision_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -1752,7 +1752,7 @@ pko-native-procedural-knowledge-rulebook-shapes:Agents_DraftRewriteRatePercent a
     $this a prov:Agent .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:draftDecisionCount ?draft_decision_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:overriddenDraftCount ?overridden_draft_count . }
-                BIND(IF(COALESCE((COALESCE(?draft_decision_count, 0) = 0), false), 0, xsd:double((?overridden_draft_count * 100) / ?draft_decision_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?draft_decision_count, 0) = 0), false), 0, xsd:double((COALESCE(?overridden_draft_count, 0) * 100) / ?draft_decision_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -1944,7 +1944,7 @@ pko-native-procedural-knowledge-rulebook-shapes:Agents_AiTaskCompletionPercent a
     $this a prov:Agent .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:aiTaskCompletedCount ?ai_task_completed_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:answerCount ?answer_count . }
-                BIND(IF(COALESCE((COALESCE(?answer_count, 0) = 0), false), 0, (ROUND(xsd:double((100 * ?ai_task_completed_count) / ?answer_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?answer_count, 0) = 0), false), 0, (ROUND(xsd:double((100 * COALESCE(?ai_task_completed_count, 0)) / ?answer_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -6377,7 +6377,7 @@ pko-native-procedural-knowledge-rulebook-shapes:AssistantBenchmarks_AccuracyLift
     $this a pko-extension:AssistantBenchmark .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:graphGroundedAccuracyPercent ?graph_grounded_accuracy_percent . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:ungroundedAccuracyPercent ?ungrounded_accuracy_percent . }
-                BIND((?graph_grounded_accuracy_percent - ?ungrounded_accuracy_percent) AS ?_result)
+                BIND((COALESCE(?graph_grounded_accuracy_percent, 0) - COALESCE(?ungrounded_accuracy_percent, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -10601,7 +10601,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ConformanceRuns_CellsFailed a sh
     $this a pko-extension:ConformanceRun .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:cellsPassed ?cells_passed . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:cellsTested ?cells_tested . }
-                BIND((?cells_tested - ?cells_passed) AS ?_result)
+                BIND((COALESCE(?cells_tested, 0) - COALESCE(?cells_passed, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -10622,7 +10622,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ConformanceRuns_OverallScore a s
     $this a pko-extension:ConformanceRun .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:cellsPassed ?cells_passed . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:cellsTested ?cells_tested . }
-                BIND(IF(COALESCE((COALESCE(?cells_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * ?cells_passed) / ?cells_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?cells_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * COALESCE(?cells_passed, 0)) / ?cells_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -10642,7 +10642,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ConformanceRuns_ImperfectSubstra
     $this a pko-extension:ConformanceRun .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:perfectSubstrateCount ?perfect_substrate_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:substrateCount ?substrate_count . }
-                BIND((?substrate_count - ?perfect_substrate_count) AS ?_result)
+                BIND((COALESCE(?substrate_count, 0) - COALESCE(?perfect_substrate_count, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -10838,7 +10838,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ConformanceSubstrates_LatestCell
     $this a pko-extension:ConformanceSubstrate .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:latestCellsPassed ?latest_cells_passed . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:latestCellsTested ?latest_cells_tested . }
-                BIND((?latest_cells_tested - ?latest_cells_passed) AS ?_result)
+                BIND((COALESCE(?latest_cells_tested, 0) - COALESCE(?latest_cells_passed, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -10859,7 +10859,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ConformanceSubstrates_LatestScor
     $this a pko-extension:ConformanceSubstrate .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:latestCellsPassed ?latest_cells_passed . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:latestCellsTested ?latest_cells_tested . }
-                BIND(IF(COALESCE((COALESCE(?latest_cells_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * ?latest_cells_passed) / ?latest_cells_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?latest_cells_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * COALESCE(?latest_cells_passed, 0)) / ?latest_cells_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -13160,7 +13160,7 @@ pko-native-procedural-knowledge-rulebook-shapes:EvaluationContexts_AssistantAnsw
     $this a pko-extension:EvaluationContext .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:modelReasonedAnswerCount ?model_reasoned_answer_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:otherwiseReasonedAnswerCount ?otherwise_reasoned_answer_count . }
-                BIND(ROUND((?model_reasoned_answer_count + ?otherwise_reasoned_answer_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?model_reasoned_answer_count, 0) + COALESCE(?otherwise_reasoned_answer_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -13260,7 +13260,7 @@ pko-native-procedural-knowledge-rulebook-shapes:EvaluationContexts_StepExecution
     $this a pko-extension:EvaluationContext .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:inOrderStepExecutionCount ?in_order_step_execution_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:outOfOrderStepExecutionCount ?out_of_order_step_execution_count . }
-                BIND(ROUND((?out_of_order_step_execution_count + ?in_order_step_execution_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?out_of_order_step_execution_count, 0) + COALESCE(?in_order_step_execution_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -18446,7 +18446,7 @@ pko-native-procedural-knowledge-rulebook-shapes:KnowledgeConsumerSystems_IsUnlin
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:integrationCount ?integration_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:modelSyncCount ?model_sync_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:systemKind ?system_kind . OPTIONAL { ?system_kind erb:key ?system_kind__key . } }
-                BIND((COALESCE((COALESCE((COALESCE(?system_kind__key, COALESCE(IF(isIRI(?system_kind), REPLACE(STR(?system_kind), "^.*[#/]", ""), STR(?system_kind)), "")) = "ProcessModelingTool"), false) || COALESCE((COALESCE(?system_kind__key, COALESCE(IF(isIRI(?system_kind), REPLACE(STR(?system_kind), "^.*[#/]", ""), STR(?system_kind)), "")) = "SemanticRepository"), false) || COALESCE((COALESCE(?system_kind__key, COALESCE(IF(isIRI(?system_kind), REPLACE(STR(?system_kind), "^.*[#/]", ""), STR(?system_kind)), "")) = "AIPlatform"), false)), false) && COALESCE((COALESCE((?model_sync_count + ?integration_count), 0) = 0), false)) AS ?_result)
+                BIND((COALESCE((COALESCE((COALESCE(?system_kind__key, COALESCE(IF(isIRI(?system_kind), REPLACE(STR(?system_kind), "^.*[#/]", ""), STR(?system_kind)), "")) = "ProcessModelingTool"), false) || COALESCE((COALESCE(?system_kind__key, COALESCE(IF(isIRI(?system_kind), REPLACE(STR(?system_kind), "^.*[#/]", ""), STR(?system_kind)), "")) = "SemanticRepository"), false) || COALESCE((COALESCE(?system_kind__key, COALESCE(IF(isIRI(?system_kind), REPLACE(STR(?system_kind), "^.*[#/]", ""), STR(?system_kind)), "")) = "AIPlatform"), false)), false) && COALESCE((COALESCE((COALESCE(?model_sync_count, 0) + COALESCE(?integration_count, 0)), 0) = 0), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -19846,7 +19846,7 @@ pko-native-procedural-knowledge-rulebook-shapes:KnowledgeFragments_RelianceSurfa
     $this a pko-extension:KnowledgeFragment .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:isInvokedByAnException ?is_invoked_by_an_exception . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:ratifiedBoundaryCount ?ratified_boundary_count . }
-                BIND(ROUND((?is_invoked_by_an_exception + ?ratified_boundary_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?is_invoked_by_an_exception, 0) + COALESCE(?ratified_boundary_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -20790,7 +20790,7 @@ pko-native-procedural-knowledge-rulebook-shapes:KnowledgeMethods_UsageCount a sh
     $this a pko-extension:KnowledgeMethod .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:applicationCount ?application_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:elicitationUseCount ?elicitation_use_count . }
-                BIND(ROUND((?elicitation_use_count + ?application_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?elicitation_use_count, 0) + COALESCE(?application_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -22494,7 +22494,7 @@ pko-native-procedural-knowledge-rulebook-shapes:LifecycleStatuses_IsNonPkoStatus
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:executionUseCount ?execution_use_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:isPkoStatus ?is_pko_status . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:versionUseCount ?version_use_count . }
-                BIND((COALESCE((COALESCE(?is_pko_status, false) = false), false) && COALESCE((COALESCE((?version_use_count + ?execution_use_count), 0) > 0), false)) AS ?_result)
+                BIND((COALESCE((COALESCE(?is_pko_status, false) = false), false) && COALESCE((COALESCE((COALESCE(?version_use_count, 0) + COALESCE(?execution_use_count, 0)), 0) > 0), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -23624,7 +23624,7 @@ pko-native-procedural-knowledge-rulebook-shapes:MessageDeliveries_SegmentCount a
     $this a pko-extension:MessageDelivery .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:policyMaxMessageLengthAtSend ?policy_max_message_length_at_send . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:renderedBodyLength ?rendered_body_length . }
-                BIND(ROUND(IF(COALESCE((COALESCE(?rendered_body_length, 0) = 0), false), 0, IF(COALESCE((COALESCE(?rendered_body_length, 0) <= COALESCE(?policy_max_message_length_at_send, 0)), false), 1, (CEIL(xsd:double(?rendered_body_length / ?policy_max_message_length_at_send) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))))) AS ?_result)
+                BIND(ROUND(IF(COALESCE((COALESCE(?rendered_body_length, 0) = 0), false), 0, IF(COALESCE((COALESCE(?rendered_body_length, 0) <= COALESCE(?policy_max_message_length_at_send, 0)), false), 1, (CEIL(xsd:double(COALESCE(?rendered_body_length, 0) / ?policy_max_message_length_at_send) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))))) AS ?_result)
             }
         """ ;
     ] .
@@ -24878,7 +24878,7 @@ pko-native-procedural-knowledge-rulebook-shapes:MinedFlowEdges_IsBottleneck a sh
     $this a pko-extension:MinedFlowEdge .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:medianWaitMinutes ?median_wait_minutes . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:toStepExpectedMinutes ?to_step_expected_minutes . }
-                BIND((COALESCE((COALESCE(?to_step_expected_minutes, 0) > 0), false) && COALESCE((COALESCE(?median_wait_minutes, 0) > COALESCE((4 * ?to_step_expected_minutes), 0)), false)) AS ?_result)
+                BIND((COALESCE((COALESCE(?to_step_expected_minutes, 0) > 0), false) && COALESCE((COALESCE(?median_wait_minutes, 0) > COALESCE((4 * COALESCE(?to_step_expected_minutes, 0)), 0)), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -26369,7 +26369,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ModelChangeRequests_IntuitiveDis
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:changeOperation ?change_operation . OPTIONAL { ?change_operation erb:key ?change_operation__key . } }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:lacksMotivatingQuestion ?lacks_motivating_question . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:postDeployInconsistentCount ?post_deploy_inconsistent_count . }
-                BIND((COALESCE((COALESCE(?change_operation__key, COALESCE(IF(isIRI(?change_operation), REPLACE(STR(?change_operation), "^.*[#/]", ""), STR(?change_operation)), "")) = "AddDisjointness"), false) && COALESCE(?lacks_motivating_question, false) && COALESCE((COALESCE((?assessed_inconsistent_count + ?post_deploy_inconsistent_count), 0) > 0), false)) AS ?_result)
+                BIND((COALESCE((COALESCE(?change_operation__key, COALESCE(IF(isIRI(?change_operation), REPLACE(STR(?change_operation), "^.*[#/]", ""), STR(?change_operation)), "")) = "AddDisjointness"), false) && COALESCE(?lacks_motivating_question, false) && COALESCE((COALESCE((COALESCE(?assessed_inconsistent_count, 0) + COALESCE(?post_deploy_inconsistent_count, 0)), 0) > 0), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -27376,7 +27376,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ModelCharters_IsNamedButUnexerci
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:modelReviewCount ?model_review_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:procedureDecisionCount ?procedure_decision_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:stewardActivityCount ?steward_activity_count . }
-                BIND((COALESCE(?is_current, false) && COALESCE((COALESCE((COALESCE(?steward_activity_count, 0) = 0), false) || COALESCE((COALESCE((?procedure_decision_count + ?model_review_count), 0) = 0), false)), false)) AS ?_result)
+                BIND((COALESCE(?is_current, false) && COALESCE((COALESCE((COALESCE(?steward_activity_count, 0) = 0), false) || COALESCE((COALESCE((COALESCE(?procedure_decision_count, 0) + COALESCE(?model_review_count, 0)), 0) = 0), false)), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -29542,7 +29542,7 @@ pko-native-procedural-knowledge-rulebook-shapes:Organizations_RetainedDepartedKn
     $this a pko-industry:Department .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:departedHolderKnowHowCount ?departed_holder_know_how_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:lostDepartedKnowHowCount ?lost_departed_know_how_count . }
-                BIND(IF(COALESCE((COALESCE(?departed_holder_know_how_count, 0) = 0), false), 100, (ROUND(xsd:double((100 * (?departed_holder_know_how_count - ?lost_departed_know_how_count)) / ?departed_holder_know_how_count) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?departed_holder_know_how_count, 0) = 0), false), 100, (ROUND(xsd:double((100 * (COALESCE(?departed_holder_know_how_count, 0) - COALESCE(?lost_departed_know_how_count, 0))) / ?departed_holder_know_how_count) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -29733,7 +29733,7 @@ pko-native-procedural-knowledge-rulebook-shapes:Organizations_TreatsKnowledgeWor
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:transferGivenCount ?transfer_given_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:unallocatedDocumentationCount ?unallocated_documentation_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:unallocatedTransferCount ?unallocated_transfer_count . }
-                BIND((COALESCE((COALESCE((?documentation_entry_count + ?transfer_given_count), 0) > 0), false) && COALESCE(COALESCE(((2 * (?unallocated_documentation_count + ?unallocated_transfer_count)) > (?documentation_entry_count + ?transfer_given_count)), false), false)) AS ?_result)
+                BIND((COALESCE((COALESCE((COALESCE(?documentation_entry_count, 0) + COALESCE(?transfer_given_count, 0)), 0) > 0), false) && COALESCE(COALESCE(((2 * (COALESCE(?unallocated_documentation_count, 0) + COALESCE(?unallocated_transfer_count, 0))) > (COALESCE(?documentation_entry_count, 0) + COALESCE(?transfer_given_count, 0))), false), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -31448,7 +31448,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ProcedureExecutions_EvaluatedCon
     $this a pko:ProcedureExecution .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:assertedOnlyControlCount ?asserted_only_control_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:computedlyWitnessedControlCount ?computedly_witnessed_control_count . }
-                BIND((?computedly_witnessed_control_count + ?asserted_only_control_count) AS ?_result)
+                BIND((COALESCE(?computedly_witnessed_control_count, 0) + COALESCE(?asserted_only_control_count, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -31469,7 +31469,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ProcedureExecutions_ComputedAssu
     $this a pko:ProcedureExecution .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:computedlyWitnessedControlCount ?computedly_witnessed_control_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:evaluatedControlCount ?evaluated_control_count . }
-                BIND(IF(COALESCE((COALESCE(?evaluated_control_count, 0) = 0), false), 0, xsd:double(?computedly_witnessed_control_count / ?evaluated_control_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?evaluated_control_count, 0) = 0), false), 0, xsd:double(COALESCE(?computedly_witnessed_control_count, 0) / ?evaluated_control_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -31884,7 +31884,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ProcedureExecutions_DeliveryYiel
     $this a pko:ProcedureExecution .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:intendedRecipientCount ?intended_recipient_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:reachedRecipientCount ?reached_recipient_count . }
-                BIND(IF(COALESCE((COALESCE(?intended_recipient_count, 0) > 0), false), xsd:double((?reached_recipient_count * 100) / ?intended_recipient_count), 0) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?intended_recipient_count, 0) > 0), false), xsd:double((COALESCE(?reached_recipient_count, 0) * 100) / ?intended_recipient_count), 0) AS ?_result)
             }
         """ ;
     ] .
@@ -35039,7 +35039,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ProcedureVersions_NonHumanStepCo
     $this a pko-native-procedural-knowledge-rulebook:ProcedureVersions .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:countOfSteps ?count_of_steps . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:humanStepCount ?human_step_count . }
-                BIND(ROUND((?count_of_steps - ?human_step_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?count_of_steps, 0) - COALESCE(?human_step_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -35575,7 +35575,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ProcedureVersions_ElicitationEvi
     $this a pko-native-procedural-knowledge-rulebook:ProcedureVersions .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:elicitationSessionCount ?elicitation_session_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:expertCaptureCount ?expert_capture_count . }
-                BIND(ROUND((?elicitation_session_count + ?expert_capture_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?elicitation_session_count, 0) + COALESCE(?expert_capture_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -35676,7 +35676,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ProcedureVersions_SearchSuccessP
     $this a pko-native-procedural-knowledge-rulebook:ProcedureVersions .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:searchCount ?search_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:successfulSearchCount ?successful_search_count . }
-                BIND(IF(COALESCE((COALESCE(?search_count, 0) = 0), false), 0, (ROUND(xsd:double((100 * ?successful_search_count) / ?search_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?search_count, 0) = 0), false), 0, (ROUND(xsd:double((100 * COALESCE(?successful_search_count, 0)) / ?search_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -36020,7 +36020,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ProcedureVersions_HumanChannelCo
     $this a pko-native-procedural-knowledge-rulebook:ProcedureVersions .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:humanSyncCount ?human_sync_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:publishedProjectionCount ?published_projection_count . }
-                BIND(ROUND((?published_projection_count + ?human_sync_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?published_projection_count, 0) + COALESCE(?human_sync_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -36039,7 +36039,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ProcedureVersions_MachineChannel
     $this a pko-native-procedural-knowledge-rulebook:ProcedureVersions .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:machineSyncCount ?machine_sync_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:servedAssertionCount ?served_assertion_count . }
-                BIND(ROUND((?machine_sync_count + ?served_assertion_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?machine_sync_count, 0) + COALESCE(?served_assertion_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -36059,7 +36059,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ProcedureVersions_ServesOnlyHuma
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:humanChannelCount ?human_channel_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:isCurrent ?is_current . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:machineChannelCount ?machine_channel_count . }
-                BIND((COALESCE(?is_current, false) && COALESCE((COALESCE((?human_channel_count + ?machine_channel_count), 0) > 0), false) && COALESCE((COALESCE((COALESCE(?human_channel_count, 0) = 0), false) || COALESCE((COALESCE(?machine_channel_count, 0) = 0), false)), false)) AS ?_result)
+                BIND((COALESCE(?is_current, false) && COALESCE((COALESCE((COALESCE(?human_channel_count, 0) + COALESCE(?machine_channel_count, 0)), 0) > 0), false) && COALESCE((COALESCE((COALESCE(?human_channel_count, 0) = 0), false) || COALESCE((COALESCE(?machine_channel_count, 0) = 0), false)), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -36196,7 +36196,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ProcedureVersions_AiConsumptionC
     $this a pko-native-procedural-knowledge-rulebook:ProcedureVersions .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:indexedSegmentCount ?indexed_segment_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:servedAssertionCount ?served_assertion_count . }
-                BIND(ROUND((?served_assertion_count + ?indexed_segment_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?served_assertion_count, 0) + COALESCE(?indexed_segment_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -37174,7 +37174,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ProcedureVersions_TacitJudgmentF
     $this a pko-native-procedural-knowledge-rulebook:ProcedureVersions .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:situatedJudgmentFragmentCount ?situated_judgment_fragment_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:tacitFormFragmentCount ?tacit_form_fragment_count . }
-                BIND(ROUND((?tacit_form_fragment_count + ?situated_judgment_fragment_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?tacit_form_fragment_count, 0) + COALESCE(?situated_judgment_fragment_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -38740,7 +38740,7 @@ pko-native-procedural-knowledge-rulebook-shapes:Procedures_AvgDaysToProficiencyW
     $this a pko-native-procedural-knowledge-rulebook:Procedures .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:daysWithCaptureTotal ?days_with_capture_total . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:proficientWithCaptureCount ?proficient_with_capture_count . }
-                BIND(IF(COALESCE((COALESCE(?proficient_with_capture_count, 0) = 0), false), 0, (ROUND(xsd:double(?days_with_capture_total / ?proficient_with_capture_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?proficient_with_capture_count, 0) = 0), false), 0, (ROUND(xsd:double(COALESCE(?days_with_capture_total, 0) / ?proficient_with_capture_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -38760,7 +38760,7 @@ pko-native-procedural-knowledge-rulebook-shapes:Procedures_AvgDaysToProficiencyW
     $this a pko-native-procedural-knowledge-rulebook:Procedures .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:daysWithoutCaptureTotal ?days_without_capture_total . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:proficientWithoutCaptureCount ?proficient_without_capture_count . }
-                BIND(IF(COALESCE((COALESCE(?proficient_without_capture_count, 0) = 0), false), 0, (ROUND(xsd:double(?days_without_capture_total / ?proficient_without_capture_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?proficient_without_capture_count, 0) = 0), false), 0, (ROUND(xsd:double(COALESCE(?days_without_capture_total, 0) / ?proficient_without_capture_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -39306,7 +39306,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ProcessMiningRuns_ConformanceRat
     $this a pko-extension:ProcessMiningRun .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:conformingVariantCount ?conforming_variant_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:discoveredVariantCount ?discovered_variant_count . }
-                BIND(IF(COALESCE((COALESCE(?discovered_variant_count, 0) = 0), false), 0, xsd:double(?conforming_variant_count / ?discovered_variant_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?discovered_variant_count, 0) = 0), false), 0, xsd:double(COALESCE(?conforming_variant_count, 0) / ?discovered_variant_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -39559,7 +39559,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ProcessMiningRuns_ConformancePer
             WHERE {
     $this a pko-extension:ProcessMiningRun .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:conformanceRate ?conformance_rate . }
-                BIND(ROUND((ROUND((?conformance_rate * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))) AS ?_result)
+                BIND(ROUND((ROUND((COALESCE(?conformance_rate, 0) * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -39868,7 +39868,7 @@ pko-native-procedural-knowledge-rulebook-shapes:PromptTemplates_CondensationPerc
     $this a pko-extension:PromptTemplate .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:estimatedTokens ?estimated_tokens . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:sourceTokenCount ?source_token_count . }
-                BIND(IF(COALESCE((COALESCE(?source_token_count, 0) = 0), false), 0, (ROUND(xsd:double((100 * ?estimated_tokens) / ?source_token_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?source_token_count, 0) = 0), false), 0, (ROUND(xsd:double((100 * COALESCE(?estimated_tokens, 0)) / ?source_token_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -42581,7 +42581,7 @@ pko-native-procedural-knowledge-rulebook-shapes:Resources_IsContentWithoutOrgani
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:keywords ?keywords . OPTIONAL { ?keywords erb:key ?keywords__key . } }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:referencingStepCount ?referencing_step_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:referencingVersionCount ?referencing_version_count . }
-                BIND((COALESCE((COALESCE(?description__key, COALESCE(IF(isIRI(?description), REPLACE(STR(?description), "^.*[#/]", ""), STR(?description)), "")) != ""), false) && COALESCE((COALESCE((COALESCE(?artifact_type_concept__key, COALESCE(IF(isIRI(?artifact_type_concept), REPLACE(STR(?artifact_type_concept), "^.*[#/]", ""), STR(?artifact_type_concept)), "")) = ""), false) || COALESCE((COALESCE(?keywords__key, COALESCE(IF(isIRI(?keywords), REPLACE(STR(?keywords), "^.*[#/]", ""), STR(?keywords)), "")) = ""), false) || COALESCE((COALESCE((?referencing_step_count + ?referencing_version_count), 0) = 0), false)), false)) AS ?_result)
+                BIND((COALESCE((COALESCE(?description__key, COALESCE(IF(isIRI(?description), REPLACE(STR(?description), "^.*[#/]", ""), STR(?description)), "")) != ""), false) && COALESCE((COALESCE((COALESCE(?artifact_type_concept__key, COALESCE(IF(isIRI(?artifact_type_concept), REPLACE(STR(?artifact_type_concept), "^.*[#/]", ""), STR(?artifact_type_concept)), "")) = ""), false) || COALESCE((COALESCE(?keywords__key, COALESCE(IF(isIRI(?keywords), REPLACE(STR(?keywords), "^.*[#/]", ""), STR(?keywords)), "")) = ""), false) || COALESCE((COALESCE((COALESCE(?referencing_step_count, 0) + COALESCE(?referencing_version_count, 0)), 0) = 0), false)), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -42945,7 +42945,7 @@ pko-native-procedural-knowledge-rulebook-shapes:ReviewEvents_CadenceDriftDays a 
     $this a pko:ReviewEvent .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:daysSinceReviewed ?days_since_reviewed . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:promisedCadenceDays ?promised_cadence_days . }
-                BIND(ROUND((?days_since_reviewed - ?promised_cadence_days)) AS ?_result)
+                BIND(ROUND((COALESCE(?days_since_reviewed, 0) - COALESCE(?promised_cadence_days, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -43194,7 +43194,7 @@ pko-native-procedural-knowledge-rulebook-shapes:RoleAssignmentUpdateTasks_Exceed
     $this a pko-extension:RoleAssignmentUpdateTask .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:elapsedMinutes ?elapsed_minutes . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:policySlaHours ?policy_sla_hours . }
-                BIND((COALESCE((COALESCE(?policy_sla_hours, 0) = 0), false) || COALESCE((COALESCE(?elapsed_minutes, 0) > COALESCE((?policy_sla_hours * 60), 0)), false)) AS ?_result)
+                BIND((COALESCE((COALESCE(?policy_sla_hours, 0) = 0), false) || COALESCE((COALESCE(?elapsed_minutes, 0) > COALESCE((COALESCE(?policy_sla_hours, 0) * 60), 0)), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -43804,7 +43804,7 @@ pko-native-procedural-knowledge-rulebook-shapes:RoleAssignments_OverrideRatePerc
     $this a pro:RoleInTime .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:decisionCount ?decision_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:overriddenDecisionCount ?overridden_decision_count . }
-                BIND(IF(COALESCE((COALESCE(?decision_count, 0) = 0), false), 0, xsd:double((?overridden_decision_count * 100) / ?decision_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?decision_count, 0) = 0), false), 0, xsd:double((COALESCE(?overridden_decision_count, 0) * 100) / ?decision_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -44056,7 +44056,7 @@ pko-native-procedural-knowledge-rulebook-shapes:RoleAssignments_ErrorRatePercent
     $this a pro:RoleInTime .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:decisionCount ?decision_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:errorCorrectionCount ?error_correction_count . }
-                BIND(IF(COALESCE((COALESCE(?decision_count, 0) > 0), false), xsd:double((?error_correction_count * 100) / ?decision_count), 0) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?decision_count, 0) > 0), false), xsd:double((COALESCE(?error_correction_count, 0) * 100) / ?decision_count), 0) AS ?_result)
             }
         """ ;
     ] .
@@ -46095,7 +46095,7 @@ pko-native-procedural-knowledge-rulebook-shapes:RulebookReleases_ExpectedMajor a
     $this a pko-native-procedural-knowledge-rulebook:RulebookReleases .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:declaredScale ?declared_scale . OPTIONAL { ?declared_scale erb:key ?declared_scale__key . } }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:prevMajor ?prev_major . }
-                BIND(ROUND(IF(COALESCE((COALESCE(?declared_scale__key, COALESCE(IF(isIRI(?declared_scale), REPLACE(STR(?declared_scale), "^.*[#/]", ""), STR(?declared_scale)), "")) = "Major"), false), (?prev_major + 1), ?prev_major)) AS ?_result)
+                BIND(ROUND(IF(COALESCE((COALESCE(?declared_scale__key, COALESCE(IF(isIRI(?declared_scale), REPLACE(STR(?declared_scale), "^.*[#/]", ""), STR(?declared_scale)), "")) = "Major"), false), (COALESCE(?prev_major, 0) + 1), ?prev_major)) AS ?_result)
             }
         """ ;
     ] .
@@ -46115,7 +46115,7 @@ pko-native-procedural-knowledge-rulebook-shapes:RulebookReleases_ExpectedMinor a
     $this a pko-native-procedural-knowledge-rulebook:RulebookReleases .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:declaredScale ?declared_scale . OPTIONAL { ?declared_scale erb:key ?declared_scale__key . } }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:prevMinor ?prev_minor . }
-                BIND(ROUND(IF(COALESCE((COALESCE(?declared_scale__key, COALESCE(IF(isIRI(?declared_scale), REPLACE(STR(?declared_scale), "^.*[#/]", ""), STR(?declared_scale)), "")) = "Major"), false), 0, IF(COALESCE((COALESCE(?declared_scale__key, COALESCE(IF(isIRI(?declared_scale), REPLACE(STR(?declared_scale), "^.*[#/]", ""), STR(?declared_scale)), "")) = "Minor"), false), (?prev_minor + 1), ?prev_minor))) AS ?_result)
+                BIND(ROUND(IF(COALESCE((COALESCE(?declared_scale__key, COALESCE(IF(isIRI(?declared_scale), REPLACE(STR(?declared_scale), "^.*[#/]", ""), STR(?declared_scale)), "")) = "Major"), false), 0, IF(COALESCE((COALESCE(?declared_scale__key, COALESCE(IF(isIRI(?declared_scale), REPLACE(STR(?declared_scale), "^.*[#/]", ""), STR(?declared_scale)), "")) = "Minor"), false), (COALESCE(?prev_minor, 0) + 1), ?prev_minor))) AS ?_result)
             }
         """ ;
     ] .
@@ -46135,7 +46135,7 @@ pko-native-procedural-knowledge-rulebook-shapes:RulebookReleases_ExpectedPatch a
     $this a pko-native-procedural-knowledge-rulebook:RulebookReleases .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:declaredScale ?declared_scale . OPTIONAL { ?declared_scale erb:key ?declared_scale__key . } }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:prevPatch ?prev_patch . }
-                BIND(ROUND(IF(COALESCE((COALESCE(?declared_scale__key, COALESCE(IF(isIRI(?declared_scale), REPLACE(STR(?declared_scale), "^.*[#/]", ""), STR(?declared_scale)), "")) = "Patch"), false), (?prev_patch + 1), 0)) AS ?_result)
+                BIND(ROUND(IF(COALESCE((COALESCE(?declared_scale__key, COALESCE(IF(isIRI(?declared_scale), REPLACE(STR(?declared_scale), "^.*[#/]", ""), STR(?declared_scale)), "")) = "Patch"), false), (COALESCE(?prev_patch, 0) + 1), 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -46711,7 +46711,7 @@ pko-native-procedural-knowledge-rulebook-shapes:RulebookReleases_CqCoveragePerce
     $this a pko-native-procedural-knowledge-rulebook:RulebookReleases .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:answerableCqRunCount ?answerable_cq_run_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:cqRunCount ?cq_run_count . }
-                BIND(IF(COALESCE((COALESCE(?cq_run_count, 0) = 0), false), 0, (ROUND(xsd:double((100 * ?answerable_cq_run_count) / ?cq_run_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?cq_run_count, 0) = 0), false), 0, (ROUND(xsd:double((100 * COALESCE(?answerable_cq_run_count, 0)) / ?cq_run_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -47525,7 +47525,7 @@ pko-native-procedural-knowledge-rulebook-shapes:RulebookTables_IsUnalignedToStan
     $this a pko-extension:RulebookTable .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:alignedMappingCount ?aligned_mapping_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:exactMappingCount ?exact_mapping_count . }
-                BIND((COALESCE((?exact_mapping_count + ?aligned_mapping_count), 0) = 0) AS ?_result)
+                BIND((COALESCE((COALESCE(?exact_mapping_count, 0) + COALESCE(?aligned_mapping_count, 0)), 0) = 0) AS ?_result)
             }
         """ ;
     ] .
@@ -48166,7 +48166,7 @@ pko-native-procedural-knowledge-rulebook-shapes:SendIntents_HoursUntilWindowOpen
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:intentQuietEndHour ?intent_quiet_end_hour . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:proposedSendAtLocalHour ?proposed_send_at_local_hour . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:timingGatePassed ?timing_gate_passed . }
-                BIND(ROUND(IF(COALESCE(?timing_gate_passed, false), 0, IF(COALESCE((COALESCE(?proposed_send_at_local_hour, 0) < COALESCE(?intent_quiet_end_hour, 0)), false), (?intent_quiet_end_hour - ?proposed_send_at_local_hour), ((24 - ?proposed_send_at_local_hour) + ?intent_quiet_end_hour)))) AS ?_result)
+                BIND(ROUND(IF(COALESCE(?timing_gate_passed, false), 0, IF(COALESCE((COALESCE(?proposed_send_at_local_hour, 0) < COALESCE(?intent_quiet_end_hour, 0)), false), (COALESCE(?intent_quiet_end_hour, 0) - COALESCE(?proposed_send_at_local_hour, 0)), ((24 - COALESCE(?proposed_send_at_local_hour, 0)) + COALESCE(?intent_quiet_end_hour, 0))))) AS ?_result)
             }
         """ ;
     ] .
@@ -49856,7 +49856,7 @@ pko-native-procedural-knowledge-rulebook-shapes:SourceArticles_UncoveredClaimCou
     $this a pko-extension:SourceArticle .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:claimCount ?claim_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:coveredClaimCount ?covered_claim_count . }
-                BIND(ROUND((?claim_count - ?covered_claim_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?claim_count, 0) - COALESCE(?covered_claim_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -49877,7 +49877,7 @@ pko-native-procedural-knowledge-rulebook-shapes:SourceArticles_CoveragePercent a
     $this a pko-extension:SourceArticle .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:claimCount ?claim_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:coveredClaimCount ?covered_claim_count . }
-                BIND(IF(COALESCE((COALESCE(?claim_count, 0) = 0), false), 0, (ROUND(xsd:double((100 * ?covered_claim_count) / ?claim_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?claim_count, 0) = 0), false), 0, (ROUND(xsd:double((100 * COALESCE(?covered_claim_count, 0)) / ?claim_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -49898,7 +49898,7 @@ pko-native-procedural-knowledge-rulebook-shapes:SourceArticles_AgreedCoveragePer
     $this a pko-extension:SourceArticle .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:agreedClaimCount ?agreed_claim_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:claimCount ?claim_count . }
-                BIND(IF(COALESCE((COALESCE(?claim_count, 0) = 0), false), 0, (ROUND(xsd:double((100 * ?agreed_claim_count) / ?claim_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?claim_count, 0) = 0), false), 0, (ROUND(xsd:double((100 * COALESCE(?agreed_claim_count, 0)) / ?claim_count) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -51792,7 +51792,7 @@ pko-native-procedural-knowledge-rulebook-shapes:StepExecutions_UnevaluatedBlocki
     $this a pko:StepExecution .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:evaluatedBlockingCount ?evaluated_blocking_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:expectedBlockingCount ?expected_blocking_count . }
-                BIND((?expected_blocking_count - ?evaluated_blocking_count) AS ?_result)
+                BIND((COALESCE(?expected_blocking_count, 0) - COALESCE(?evaluated_blocking_count, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -51999,7 +51999,7 @@ pko-native-procedural-knowledge-rulebook-shapes:StepExecutions_SkippedVerificati
     $this a pko:StepExecution .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:expectedVerificationCount ?expected_verification_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:performedVerificationCount ?performed_verification_count . }
-                BIND((?expected_verification_count - ?performed_verification_count) AS ?_result)
+                BIND((COALESCE(?expected_verification_count, 0) - COALESCE(?performed_verification_count, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -53389,7 +53389,7 @@ pko-native-procedural-knowledge-rulebook-shapes:StepExecutions_PerformedCheckCou
     $this a pko:StepExecution .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:evaluatedBlockingCount ?evaluated_blocking_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:performedVerificationCount ?performed_verification_count . }
-                BIND((?performed_verification_count + ?evaluated_blocking_count) AS ?_result)
+                BIND((COALESCE(?performed_verification_count, 0) + COALESCE(?evaluated_blocking_count, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -53409,7 +53409,7 @@ pko-native-procedural-knowledge-rulebook-shapes:StepExecutions_DeclaredCheckCoun
     $this a pko:StepExecution .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:expectedBlockingCount ?expected_blocking_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:expectedVerificationCount ?expected_verification_count . }
-                BIND((?expected_verification_count + ?expected_blocking_count) AS ?_result)
+                BIND((COALESCE(?expected_verification_count, 0) + COALESCE(?expected_blocking_count, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -56824,7 +56824,7 @@ pko-native-procedural-knowledge-rulebook-shapes:Steps_HasInstructionOnly a sh:No
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:knowledgeFragmentCount ?knowledge_fragment_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:postconditionCount ?postcondition_count . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:preconditionCount ?precondition_count . }
-                BIND((COALESCE((COALESCE(((?precondition_count + ?postcondition_count) + ?invariant_count), 0) = 0), false) && COALESCE((COALESCE(?cue_count, 0) = 0), false) && COALESCE((COALESCE(?failure_mode_count, 0) = 0), false) && COALESCE((COALESCE(?decision_point_count, 0) = 0), false) && COALESCE((COALESCE(?knowledge_fragment_count, 0) = 0), false)) AS ?_result)
+                BIND((COALESCE((COALESCE(((COALESCE(?precondition_count, 0) + COALESCE(?postcondition_count, 0)) + COALESCE(?invariant_count, 0)), 0) = 0), false) && COALESCE((COALESCE(?cue_count, 0) = 0), false) && COALESCE((COALESCE(?failure_mode_count, 0) = 0), false) && COALESCE((COALESCE(?decision_point_count, 0) = 0), false) && COALESCE((COALESCE(?knowledge_fragment_count, 0) = 0), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -58288,7 +58288,7 @@ pko-native-procedural-knowledge-rulebook-shapes:SubstrateRunScores_CellsFailed a
     $this a pko-extension:SubstrateRunScore .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:cellsPassed ?cells_passed . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:cellsTested ?cells_tested . }
-                BIND((?cells_tested - ?cells_passed) AS ?_result)
+                BIND((COALESCE(?cells_tested, 0) - COALESCE(?cells_passed, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -58309,7 +58309,7 @@ pko-native-procedural-knowledge-rulebook-shapes:SubstrateRunScores_Score a sh:No
     $this a pko-extension:SubstrateRunScore .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:cellsPassed ?cells_passed . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:cellsTested ?cells_tested . }
-                BIND(IF(COALESCE((COALESCE(?cells_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * ?cells_passed) / ?cells_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?cells_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * COALESCE(?cells_passed, 0)) / ?cells_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -58330,7 +58330,7 @@ pko-native-procedural-knowledge-rulebook-shapes:SubstrateRunScores_CalculatedSco
     $this a pko-extension:SubstrateRunScore .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:calculatedPassed ?calculated_passed . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:calculatedTested ?calculated_tested . }
-                BIND(IF(COALESCE((COALESCE(?calculated_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * ?calculated_passed) / ?calculated_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?calculated_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * COALESCE(?calculated_passed, 0)) / ?calculated_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -58351,7 +58351,7 @@ pko-native-procedural-knowledge-rulebook-shapes:SubstrateRunScores_LookupScore a
     $this a pko-extension:SubstrateRunScore .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:lookupPassed ?lookup_passed . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:lookupTested ?lookup_tested . }
-                BIND(IF(COALESCE((COALESCE(?lookup_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * ?lookup_passed) / ?lookup_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?lookup_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * COALESCE(?lookup_passed, 0)) / ?lookup_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -58372,7 +58372,7 @@ pko-native-procedural-knowledge-rulebook-shapes:SubstrateRunScores_AggregationSc
     $this a pko-extension:SubstrateRunScore .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:aggregationPassed ?aggregation_passed . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:aggregationTested ?aggregation_tested . }
-                BIND(IF(COALESCE((COALESCE(?aggregation_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * ?aggregation_passed) / ?aggregation_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?aggregation_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * COALESCE(?aggregation_passed, 0)) / ?aggregation_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -58558,7 +58558,7 @@ pko-native-procedural-knowledge-rulebook-shapes:TableConformance_CellsFailed a s
     $this a pko-extension:TableConformance .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:cellsPassed ?cells_passed . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:cellsTested ?cells_tested . }
-                BIND((?cells_tested - ?cells_passed) AS ?_result)
+                BIND((COALESCE(?cells_tested, 0) - COALESCE(?cells_passed, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -58579,7 +58579,7 @@ pko-native-procedural-knowledge-rulebook-shapes:TableConformance_Score a sh:Node
     $this a pko-extension:TableConformance .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:cellsPassed ?cells_passed . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:cellsTested ?cells_tested . }
-                BIND(IF(COALESCE((COALESCE(?cells_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * ?cells_passed) / ?cells_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?cells_tested, 0) = 0), false), 0, (ROUND(xsd:double((100 * COALESCE(?cells_passed, 0)) / ?cells_tested) * STRDT(CONCAT("1e", STR(2)), xsd:double)) / STRDT(CONCAT("1e", STR(2)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .
@@ -58747,7 +58747,7 @@ pko-native-procedural-knowledge-rulebook-shapes:TacticalResourceAllocations_Util
     $this a pko-extension:TacticalResourceAllocation .
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:availableUnitsPerWeek ?available_units_per_week . }
     OPTIONAL { $this pko-native-procedural-knowledge-rulebook:demandedUnitsPerWeek ?demanded_units_per_week . }
-                BIND(IF(COALESCE((COALESCE(?available_units_per_week, 0) = 0), false), 0, (ROUND(xsd:double((?demanded_units_per_week * 100) / ?available_units_per_week) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?available_units_per_week, 0) = 0), false), 0, (ROUND(xsd:double((COALESCE(?demanded_units_per_week, 0) * 100) / ?available_units_per_week) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))) AS ?_result)
             }
         """ ;
     ] .

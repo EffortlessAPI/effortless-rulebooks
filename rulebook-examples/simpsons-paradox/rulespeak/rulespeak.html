@@ -414,7 +414,6 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <li><a href="#en-t-corpusbalance">Corpus Balance</a> <span class="toc-meta">5 rules · 0 links</span></li>
   </ul>
 </nav>
-<p class="sample-note elem elem-data">Example data is not shown: the formula simulator could not be generated: formula: '=LOOKUP({{TraditionId}}, ResearchTraditions[TraditionId], ResearchTraditions[Name])'. No value is displayed rather than a possibly-incorrect one.</p>
 <section class="entity" id="en-t-loops" data-entity="Loop" data-links="" data-rules="4">
   <header class="entity-head">
     <h2 class="entity-title">Loop</h2>
@@ -694,6 +693,84 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Optional milestone tag pointing at this loop's landing commit (sp-loop-milestone-*). Used for discovery replay without memorizing SHAs.</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>New Concept</th>
+        <th>Domain Question</th>
+        <th>Mock Data Note</th>
+        <th>Next Suggestion</th>
+        <th>Tradition ID</th>
+        <th class="sample-derived">Tradition Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Tradition Core Conern<span class="sample-fx">ƒ</span></th>
+        <th>Commit Hash</th>
+        <th class="sample-derived">Commit Short<span class="sample-fx">ƒ</span></th>
+        <th>Commit Date</th>
+        <th>Commit Message</th>
+        <th>Git Tag</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">loop-01</td>
+          <td>Core domain: Study, Treatment, Stratum, CaseCell → SuccessRate falls out</td>
+          <td>complete</td>
+          <td>Studies, Treatments, Strata, CaseCells</td>
+          <td>For each (stratum, treatment) cell in a study, what is the success rate?</td>
+          <td>Kidney stone study (Charig 1986): 2 strata (small/large), 2 treatments (A/B), 4 cells. CellSuccessRate is the first derived fact.</td>
+          <td>Ask: for each treatment, what is its pooled (across all strata) success rate? That requires TreatmentSummary — aggregating CaseCells by treatment, ignoring stratum.</td>
+          <td>tradition-historical</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td>b96e0fe6e3402d85b16e9772518d9241c64c1b1e</td>
+          <td class="sample-derived">b96e0fe</td>
+          <td>2026-06-27</td>
+          <td>loop-05: StratumVariables + IsParadoxExplained — the DAG witnesses its own explanation</td>
+          <td>sp-loop-milestone-01-loops-01-10</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">loop-02</td>
+          <td>TreatmentSummary: pooled rate per treatment across all strata</td>
+          <td>complete</td>
+          <td>TreatmentSummaries</td>
+          <td>If you ignore stratum entirely, what is each treatment's overall success rate?</td>
+          <td>Pooled: A=273/350=78%, B=289/350=83%. B looks better — this is the misleading aggregate view.</td>
+          <td>Ask: for each (stratum, treatment) pair, what is the success rate WITHIN that stratum? That requires StratumSummary — the view that contradicts the pooled view.</td>
+          <td>tradition-historical</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td>b96e0fe6e3402d85b16e9772518d9241c64c1b1e</td>
+          <td class="sample-derived">b96e0fe</td>
+          <td>2026-06-27</td>
+          <td>loop-05: StratumVariables + IsParadoxExplained — the DAG witnesses its own explanation</td>
+          <td>sp-loop-milestone-01-loops-01-10</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">loop-03</td>
+          <td>StratumSummary: per-stratum rate per treatment — the true picture</td>
+          <td>complete</td>
+          <td>StratumSummaries</td>
+          <td>Within each stratum, which treatment has the higher success rate?</td>
+          <td>Small: A=93.1% &gt; B=86.7%. Large: A=73.0% &gt; B=68.8%. A wins in BOTH strata. Contradiction with pooled view is now visible.</td>
+          <td>Ask: for each treatment pair in a study, does the pooled winner match the per-stratum winner? That requires TreatmentRanking — the node where the paradox either exists or doesn't.</td>
+          <td>tradition-historical</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td>b96e0fe6e3402d85b16e9772518d9241c64c1b1e</td>
+          <td class="sample-derived">b96e0fe</td>
+          <td>2026-06-27</td>
+          <td>loop-05: StratumVariables + IsParadoxExplained — the DAG witnesses its own explanation</td>
+          <td>sp-loop-milestone-01-loops-01-10</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-studies" data-entity="Study" data-links="" data-rules="19">
   <header class="entity-head">
@@ -1736,6 +1813,148 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Title</th>
+        <th>Source</th>
+        <th>Source URL</th>
+        <th>Publication Year</th>
+        <th>Domain</th>
+        <th>Is Synthetic</th>
+        <th class="sample-derived">Total Cases<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Cell Count<span class="sample-fx">ƒ</span></th>
+        <th>Tradition ID</th>
+        <th>Primary Researcher ID</th>
+        <th class="sample-derived">Tradition Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Tradition Core Conern<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Primary Researcher Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Primary Researcher Affiliation<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Distortion Type<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Policy Implication<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Allocation Distortion<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Signal Purity<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Sign Flip<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Corrected Winner<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Confounding Variable<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Causal Role<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Ingestion Cell Parity<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Ingestion Compliance<span class="sample-fx">ƒ</span></th>
+        <th>Is Control Study</th>
+        <th>Control Domain</th>
+        <th>Valid Time Start</th>
+        <th>Valid Time End</th>
+        <th class="sample-derived">Valid Time Midpoint<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Valid Time Decade<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">kidney-1986</td>
+          <td>Kidney Stone Treatment Study (Charig et al. 1986)</td>
+          <td>Charig CR et al. Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy. Br Med J. 1986;292:879.</td>
+          <td>https://www.bmj.com/content/292/6524/879</td>
+          <td>1986</td>
+          <td>medicine</td>
+          <td>false</td>
+          <td class="sample-derived">700</td>
+          <td class="sample-derived">4</td>
+          <td>tradition-historical</td>
+          <td>researcher-blyth</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td>false</td>
+          <td>—</td>
+          <td>1986</td>
+          <td>1986</td>
+          <td class="sample-derived">1986.0</td>
+          <td class="sample-derived">1980</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">balanced-synthetic</td>
+          <td>Balanced Synthetic Study (degenerate case — reversal structurally impossible)</td>
+          <td>Synthetic dataset constructed to demonstrate that perfectly balanced treatment allocation across strata algebraically prevents Simpson's Paradox. Not based on real data.</td>
+          <td>—</td>
+          <td>—</td>
+          <td>synthetic</td>
+          <td>true</td>
+          <td class="sample-derived">400</td>
+          <td class="sample-derived">4</td>
+          <td>tradition-historical</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td>false</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-balanced</td>
+          <td>Kidney Stone Counterfactual (balanced allocation — reversal algebraically impossible)</td>
+          <td>Synthetic dataset derived from Charig 1986 kidney stone rates but with equal treatment allocation across strata (175 cases per cell). Demonstrates that the reversal in the original study is purely an allocation artifact.</td>
+          <td>—</td>
+          <td>—</td>
+          <td>synthetic</td>
+          <td>true</td>
+          <td class="sample-derived">700</td>
+          <td class="sample-derived">4</td>
+          <td>tradition-historical</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td>false</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-treatments" data-entity="Treatment" data-links="en-t-studies" data-rules="4">
   <header class="entity-head">
@@ -2009,6 +2228,48 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Treatment Label</th>
+        <th>Description</th>
+        <th class="sample-derived">Total Cases<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Total Successes<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Pooled Success Rate<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">kidney-1986-A</td>
+          <td>A</td>
+          <td>Open surgery / percutaneous nephrolithotomy (PCNL) — the more invasive procedure, used preferentially for large stones.</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">273</td>
+          <td class="sample-derived">0.78</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-1986-B</td>
+          <td>B</td>
+          <td>Extracorporeal shock wave lithotripsy (ESWL) — the less invasive procedure, used more for small stones.</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">289</td>
+          <td class="sample-derived">0.8257142857142857</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-balanced-A</td>
+          <td>A</td>
+          <td>Open surgery / PCNL — same per-stratum rates as kidney-1986 (small:93.1%, large:73.0%) but now allocated equally (50%) to each stratum. Counterfactual treatment A.</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">291</td>
+          <td class="sample-derived">0.8314285714285714</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-strata" data-entity="Strata" data-links="en-t-studies" data-rules="2">
   <header class="entity-head">
@@ -2157,6 +2418,40 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Stratum Label</th>
+        <th>Description</th>
+        <th class="sample-derived">Total Cases<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">kidney-1986-small</td>
+          <td>small</td>
+          <td>Patients with small kidney stones — easier to treat, higher baseline success rate regardless of treatment.</td>
+          <td class="sample-derived">357</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-1986-large</td>
+          <td>large</td>
+          <td>Patients with large kidney stones — harder to treat, lower baseline success rate regardless of treatment. Preferentially assigned to Treatment A.</td>
+          <td class="sample-derived">343</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-balanced-small</td>
+          <td>small</td>
+          <td>Small kidney stones — same baseline rates as kidney-1986 small stratum but now receiving exactly 50% of each treatment's cases. Counterfactual stratum.</td>
+          <td class="sample-derived">350</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-casecells" data-entity="Case Cell" data-links="en-t-studies" data-rules="5">
   <header class="entity-head">
@@ -3097,6 +3392,60 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Stratum Label</th>
+        <th>Treatment Label</th>
+        <th>Successes</th>
+        <th>Cases</th>
+        <th class="sample-derived">Cell Success Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Total Cases for Treatment<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Treatment Exposure Fraction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Valid Ingestion Cell<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">kidney-1986-small-A</td>
+          <td>small</td>
+          <td>A</td>
+          <td>81</td>
+          <td>87</td>
+          <td class="sample-derived">0.9310344827586207</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">0.24857142857142858</td>
+          <td class="sample-derived">true</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-1986-small-B</td>
+          <td>small</td>
+          <td>B</td>
+          <td>234</td>
+          <td>270</td>
+          <td class="sample-derived">0.8666666666666667</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">0.7714285714285715</td>
+          <td class="sample-derived">true</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-1986-large-A</td>
+          <td>large</td>
+          <td>A</td>
+          <td>192</td>
+          <td>263</td>
+          <td class="sample-derived">0.7300380228136882</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">0.7514285714285714</td>
+          <td class="sample-derived">true</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-stratumsummaries" data-entity="Stratum Summary" data-links="en-t-studies" data-rules="26">
   <header class="entity-head">
@@ -6022,6 +6371,136 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Stratum Label</th>
+        <th>Treatment Label</th>
+        <th class="sample-derived">Stratum Successes<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Cases<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Success Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Successes a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Cases a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Rate a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Successes B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Cases B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Rate B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Winner<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Study Total Cases<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Total Cases<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Fraction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Weighted Stratum Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Treatment a Cases Here<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Treatment B Cases Here<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Treatment a Total Cases<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Treatment B Total Cases<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Allocation Fraction a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Allocation Fraction B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Allocation Bias<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Gap<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Weighted Stratum Gap<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Abs Allocation Bias<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Abs Stratum Gap<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">kidney-1986-small-A</td>
+          <td>small</td>
+          <td>A</td>
+          <td class="sample-derived">81</td>
+          <td class="sample-derived">87</td>
+          <td class="sample-derived">0.9310344827586207</td>
+          <td class="sample-derived">81</td>
+          <td class="sample-derived">87</td>
+          <td class="sample-derived">0.9310344827586207</td>
+          <td class="sample-derived">234</td>
+          <td class="sample-derived">270</td>
+          <td class="sample-derived">0.8666666666666667</td>
+          <td class="sample-derived">A</td>
+          <td class="sample-derived">700</td>
+          <td class="sample-derived">357</td>
+          <td class="sample-derived">0.51</td>
+          <td class="sample-derived">0.4748275862068965</td>
+          <td class="sample-derived">87</td>
+          <td class="sample-derived">270</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">0.24857142857142858</td>
+          <td class="sample-derived">0.7714285714285715</td>
+          <td class="sample-derived">-0.5228571428571429</td>
+          <td class="sample-derived">0.06436781609195397</td>
+          <td class="sample-derived">0.03282758620689653</td>
+          <td class="sample-derived">0.5228571428571429</td>
+          <td class="sample-derived">0.06436781609195397</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-1986-small-B</td>
+          <td>small</td>
+          <td>B</td>
+          <td class="sample-derived">234</td>
+          <td class="sample-derived">270</td>
+          <td class="sample-derived">0.8666666666666667</td>
+          <td class="sample-derived">81</td>
+          <td class="sample-derived">87</td>
+          <td class="sample-derived">0.9310344827586207</td>
+          <td class="sample-derived">234</td>
+          <td class="sample-derived">270</td>
+          <td class="sample-derived">0.8666666666666667</td>
+          <td class="sample-derived">A</td>
+          <td class="sample-derived">700</td>
+          <td class="sample-derived">357</td>
+          <td class="sample-derived">0.51</td>
+          <td class="sample-derived">0.442</td>
+          <td class="sample-derived">87</td>
+          <td class="sample-derived">270</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">0.24857142857142858</td>
+          <td class="sample-derived">0.7714285714285715</td>
+          <td class="sample-derived">-0.5228571428571429</td>
+          <td class="sample-derived">0.06436781609195397</td>
+          <td class="sample-derived">0.03282758620689653</td>
+          <td class="sample-derived">0.5228571428571429</td>
+          <td class="sample-derived">0.06436781609195397</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-1986-large-A</td>
+          <td>large</td>
+          <td>A</td>
+          <td class="sample-derived">192</td>
+          <td class="sample-derived">263</td>
+          <td class="sample-derived">0.7300380228136882</td>
+          <td class="sample-derived">192</td>
+          <td class="sample-derived">263</td>
+          <td class="sample-derived">0.7300380228136882</td>
+          <td class="sample-derived">55</td>
+          <td class="sample-derived">80</td>
+          <td class="sample-derived">0.6875</td>
+          <td class="sample-derived">A</td>
+          <td class="sample-derived">700</td>
+          <td class="sample-derived">343</td>
+          <td class="sample-derived">0.49</td>
+          <td class="sample-derived">0.3577186311787072</td>
+          <td class="sample-derived">263</td>
+          <td class="sample-derived">80</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">0.7514285714285714</td>
+          <td class="sample-derived">0.22857142857142856</td>
+          <td class="sample-derived">0.5228571428571429</td>
+          <td class="sample-derived">0.04253802281368824</td>
+          <td class="sample-derived">0.020843631178707234</td>
+          <td class="sample-derived">0.5228571428571429</td>
+          <td class="sample-derived">0.04253802281368824</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-modelsummary" data-entity="Model Summary" data-links="" data-rules="112">
   <header class="entity-head">
@@ -11331,6 +11810,262 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Reversal Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Non Reversal Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Explained Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Total Paradox Strength<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Avg Paradox Strength<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type a Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Danger Tier Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Caution Tier Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Safe Tier Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type B Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type D Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type C Plus Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type C Minus Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type a Fraction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Distortion Taxonomy Coverage<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Distortion Only Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">C Amplification Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">C Compression Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Avg Signal Purity<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sweep Corrected Gap Max<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sweep Corrected Gap Min<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sweep Corrected Gap Range<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sweep Pooled Gap Range<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Real Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Avg Signal Purity Reversal<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Avg Signal Purity Non Reversal<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Signal Purity Gap<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Medicine Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Epidemiology Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Other Domain Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Domain Diversity Note<span class="sample-fx">ƒ</span></th>
+        <th>Synthetic Phase Count</th>
+        <th>Phase Diagram Complete</th>
+        <th>Phase Taxonomy Coverage</th>
+        <th class="sample-derived">Ingestion Protocol Item Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Corpus Passes Ingestion Contract<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Ingestion Witness Note<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Catalog Entry Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Pending Import Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Ready to Encode Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Import Session Ready<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Catalog Witness Note<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Latent Type D Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stable Type D Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Latent Type D Fraction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Cross Zero Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sign Flip Signal Purity Max<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Economics Sign Flip Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sum Pooled Gap Latent D<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Avg Pooled Gap Latent D<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sum Pooled Gap Stable D<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Avg Pooled Gap Stable D<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Epidemiology Avg Distortion<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Education Avg Distortion<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Confounder Sign Flip Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Confounder Latent Only Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Collider Selection Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Collider Selection Manifest Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Collider Selection Latent Only Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Explained Confounder Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Contested or Mediator Explained Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Discovery Witness Note<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type Prediction Match Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type Prediction Mismatch Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type Prediction Match Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sign Flip Prediction Match Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Catalog Prediction Witness Note<span class="sample-fx">ƒ</span></th>
+        <th>High Imbalance Sign Flip Threshold</th>
+        <th>Economics High Imbalance Sign Flip Count</th>
+        <th>Epidemiology High Imbalance Sign Flip Rate</th>
+        <th>Legal High Imbalance Sign Flip Rate</th>
+        <th>Sports High Imbalance Sign Flip Rate</th>
+        <th class="sample-derived">C Plus Avg Distortion<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">C Minus Avg Distortion<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type D Avg Distortion<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sweep Fragile Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Expansion Wave1 Economics Expected a Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Expansion Wave1 Economics Expected AD Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Economics Expected a Mismatch Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Unanimous Sign Flip Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Max Study Sweep Corrected Gap Range<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Corrected Gap Invariant Fail Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">False Positive Explained Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Unexplained Confounder Sign Flip Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Theorem Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Education Latent Fraction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sports Latent Fraction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Economics Sign Flip Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Education Type D Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Education Latent D Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sports Type D Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sports Latent D Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Economics Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Expansion Wave2 Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Confounder Identity Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Mapped Stratum Variable Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Unmapped Stratum Variable Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Age Identity Manifest Flip Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Age Identity Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Age Identity Latent Fraction Among Type D<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Severity Identity Latent Fraction Among Type D<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Identity Map Coverage Rate<span class="sample-fx">ƒ</span></th>
+        <th>Identity Cluster Witness Note</th>
+        <th class="sample-derived">Severity Medicine Manifest Flip Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Severity Epi Manifest Flip Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Identity Domain Cell Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Selection Frailty Manifest Flip Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Selection Frailty Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Collider Identity Manifest Flip Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Geographic Type D Fraction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Severity Drift Direction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Geographic Drift Direction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Situational Drift Direction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Age Drift Direction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Institutional Drift Direction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Socioeconomic Drift Direction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Domain Flip Gap Survives Geometry Control<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Corpus Pattern Superseded Fail Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Expansion Wave3 Discovery Note<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">simpsons-paradox-v1</td>
+          <td class="sample-derived">89</td>
+          <td class="sample-derived">153</td>
+          <td class="sample-derived">242</td>
+          <td class="sample-derived">85</td>
+          <td class="sample-derived">3.32859356515711</td>
+          <td class="sample-derived">0.01375451886428558</td>
+          <td class="sample-derived">79</td>
+          <td class="sample-derived">89</td>
+          <td class="sample-derived">15</td>
+          <td class="sample-derived">138</td>
+          <td class="sample-derived">10</td>
+          <td class="sample-derived">138</td>
+          <td class="sample-derived">8</td>
+          <td class="sample-derived">7</td>
+          <td class="sample-derived">0.32644628099173556</td>
+          <td class="sample-derived">A:79 B:10 C+:8 C-:7 D:138</td>
+          <td class="sample-derived">15</td>
+          <td class="sample-derived">8</td>
+          <td class="sample-derived">7</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">290</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">47</td>
+          <td class="sample-derived">46</td>
+          <td class="sample-derived">197</td>
+          <td class="sample-derived">real=290 studies; wave2=; eduLatent=0%; sportsLatent=0%; econFlipRate=0%</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">17</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">5.210535331210709</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">85</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">sweep: latentD=0 purityMax= catalogExact= identities=19</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">19</td>
+          <td class="sample-derived">238</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.8206896551724138</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">8</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">superseded=; econFlips=; flipPred=; catalogExact=; theorems=</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-stratumvariables" data-entity="Stratum Variable" data-links="en-t-studies" data-rules="3">
   <header class="entity-head">
@@ -11651,6 +12386,76 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">TRUE if this row's CausalRole value differs across any two points in its git history (a real reclassification); FALSE if the value has been identical since AnnotationCommitHash. Computed once at loop-97 backfill via full-history diff, not re-derived live — re-run the backfill script after any future CausalRole edit to keep this accurate.</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Variable Name</th>
+        <th>Causal Role</th>
+        <th>Affects Treatment Assignment</th>
+        <th>Affects Outcome</th>
+        <th class="sample-derived">Is Confounder<span class="sample-fx">ƒ</span></th>
+        <th>Mechanism Note</th>
+        <th>Conditioning Risk</th>
+        <th class="sample-derived">Confounder Identity<span class="sample-fx">ƒ</span></th>
+        <th>Annotation Commit Hash</th>
+        <th>Annotation Commit Date</th>
+        <th>Annotation Commit Subject</th>
+        <th>Causal Role Ever Revised</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">kidney-1986-stone-size</td>
+          <td>stone_size</td>
+          <td>confounder</td>
+          <td>true</td>
+          <td>true</td>
+          <td class="sample-derived">true</td>
+          <td>Large kidney stones were preferentially assigned to Treatment A (the more aggressive procedure), while small stones more often received Treatment B. Independently, large stones have lower baseline cure rates regardless of treatment. This dual influence — on both assignment and on outcome — is what drives the pooled reversal.</td>
+          <td>confounder</td>
+          <td class="sample-derived">—</td>
+          <td>b96e0fe6e3402d85b16e9772518d9241c64c1b1e</td>
+          <td>2026-06-27</td>
+          <td>loop-05: StratumVariables + IsParadoxExplained — the DAG witnesses its own explanation</td>
+          <td>false</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">berkeley-1973-department</td>
+          <td>department</td>
+          <td>contested</td>
+          <td>true</td>
+          <td>true</td>
+          <td class="sample-derived">false</td>
+          <td>Department choice correlates with both gender (women applied disproportionately to competitive departments) and admission rate (competitive departments admit fewer applicants regardless of gender). However, department choice may itself be downstream of gender — if women systematically self-select into harder departments due to societal factors, then department is a mediator, not a confounder. The causal role is genuinely contested in the literature. IsConfounder=FALSE because CausalRole='contested', not because the flags are false.</td>
+          <td>confounder</td>
+          <td class="sample-derived">—</td>
+          <td>29337f5cd3855ee5aa53d969d59a67994458059b</td>
+          <td>2026-06-27</td>
+          <td>loop-10: ModelSummary — the DAG witnesses its own epistemic state</td>
+          <td>false</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-balanced-stone-size</td>
+          <td>stone_size</td>
+          <td>confounder</td>
+          <td>false</td>
+          <td>true</td>
+          <td class="sample-derived">false</td>
+          <td>In this counterfactual, stone size still affects outcome (hard cases have lower success rates) but does NOT affect treatment assignment — both treatments receive exactly 50% of their cases in each stratum. Because treatment assignment is now independent of stone size, no confounding occurs and AllocationBias=0 everywhere. IsConfounder=FALSE (AffectsTreatmentAssignment=false). The reversal is impossible by construction.</td>
+          <td>confounder</td>
+          <td class="sample-derived">—</td>
+          <td>49f01e7cafcdb6b529db5743081ee7b32d708b01</td>
+          <td>2026-06-27</td>
+          <td>loop-15: ReversalThreshold — intensity and margin witness paradox robustness vs fragility</td>
+          <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-treatmentrankings" data-entity="Treatment Ranking" data-links="en-t-studies" data-rules="56">
   <header class="entity-head">
@@ -13389,7 +14194,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <div class="view-body"><p class="rt-headline">A treatment ranking is considered stratum-unanimous if all of the following:</p><ol class="rt-priority"><ul class="rt-group"><li>the <a class="ref" href="#en-f-treatmentrankings-stratawonbya">strata won by a</a> is the <a class="ref" href="#en-f-treatmentrankings-stratumcount">stratum count</a></li><li>the <a class="ref" href="#en-f-treatmentrankings-stratawonbyb">strata won by b</a> is the <a class="ref" href="#en-f-treatmentrankings-stratumcount">stratum count</a></li></ul></ol></div>
+        <div class="view-body"><p class="rt-headline">A treatment ranking is considered stratum-unanimous if any of the following:</p><ol class="rt-priority"><ul class="rt-group"><li>the <a class="ref" href="#en-f-treatmentrankings-stratawonbya">strata won by a</a> is the <a class="ref" href="#en-f-treatmentrankings-stratumcount">stratum count</a></li><li>the <a class="ref" href="#en-f-treatmentrankings-stratawonbyb">strata won by b</a> is the <a class="ref" href="#en-f-treatmentrankings-stratumcount">stratum count</a></li></ul></ol></div>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
@@ -16363,6 +17168,260 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Treatment a</th>
+        <th>Treatment B</th>
+        <th class="sample-derived">Total Cases a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Total Successes a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Pooled Rate a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Total Cases B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Total Successes B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Pooled Rate B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Pooled Winner<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Strata Won by a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Strata Won by B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Per Stratum Winner<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Stratum Unanimous<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Reversal<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Confounders in Study<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Paradox Explained<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Pooled Gap<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Strata Won by Loser<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Paradox Strength<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Pooled Rate From Weights a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Pooled Rate From Weights B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Reversal Intensity<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Threshold Margin<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Signed Pooled Gap<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Weighted Stratum Gap Sum<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Sign Flip<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Allocation Distortion<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Distortion Type<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Policy Implication<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Corrected Gap<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Corrected Winner<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Corrected Vs Pooled Agreement<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Corrected Policy Implication<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Allocation Direction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Signal Purity<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Pooled Gap Crosses Zero<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sweep Pooled Gap Range<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Latent Flip Potential<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Allocation Fragility<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Max Stratum Imbalance<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Max Stratum Gap<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Sweep Fragile<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Study Domain<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Stratum Causal Role<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Latent Only Flip<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Confirmed Causal Role Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Mediator Risk Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Contested Stratum Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Unknown Causal Role Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Causal Claim Status<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Adjustment Appropriate<span class="sample-fx">ƒ</span></th>
+        <th>Adjustment Rationale</th>
+        <th class="sample-derived">Purity Trap Flag<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Distortion Ratio<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Screening Tier<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Arm Size Ratio<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Symmetry Departure<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">kidney-1986-A-vs-B</td>
+          <td>A</td>
+          <td>B</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">273</td>
+          <td class="sample-derived">0.78</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">289</td>
+          <td class="sample-derived">0.8257142857142857</td>
+          <td class="sample-derived">B</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">A</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">0.04571428571428571</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">0.04571428571428571</td>
+          <td class="sample-derived">0.8325462173856037</td>
+          <td class="sample-derived">0.778875</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">-0.04571428571428571</td>
+          <td class="sample-derived">0.053671217385603764</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">0.09938550309988947</td>
+          <td class="sample-derived">A</td>
+          <td class="sample-derived">stratify-immediately</td>
+          <td class="sample-derived">0.053671217385603764</td>
+          <td class="sample-derived">A</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">use-corrected-winner</td>
+          <td class="sample-derived">reversal</td>
+          <td class="sample-derived">0.35066227223057966</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.5228571428571429</td>
+          <td class="sample-derived">0.06436781609195397</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">established</td>
+          <td class="sample-derived">true</td>
+          <td>Stone size is a confirmed confounder (affects both assignment and outcome via baseline severity). Conditioning recovers the true per-stratum treatment effect.</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">-0.8517467637420808</td>
+          <td class="sample-derived">DANGER</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-balanced-A-vs-B</td>
+          <td>A</td>
+          <td>B</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">291</td>
+          <td class="sample-derived">0.8314285714285714</td>
+          <td class="sample-derived">350</td>
+          <td class="sample-derived">272</td>
+          <td class="sample-derived">0.7771428571428571</td>
+          <td class="sample-derived">A</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">A</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0.05428571428571427</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.8314285714285714</td>
+          <td class="sample-derived">0.7771428571428571</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">-0.5</td>
+          <td class="sample-derived">0.05428571428571427</td>
+          <td class="sample-derived">0.05428571428571427</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">D</td>
+          <td class="sample-derived">pooled-analysis-trustworthy</td>
+          <td class="sample-derived">0.05428571428571427</td>
+          <td class="sample-derived">A</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">pooled-analysis-trustworthy</td>
+          <td class="sample-derived">neutral</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.06285714285714283</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">established</td>
+          <td class="sample-derived">true</td>
+          <td>Balanced allocation; stone size is a confounder but allocation distortion is negligible (Type D). CorrectedGap = SignedPooledGap. Adjustment appropriate but immaterial.</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">SAFE</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">balanced-synthetic-A-vs-B</td>
+          <td>A</td>
+          <td>B</td>
+          <td class="sample-derived">200</td>
+          <td class="sample-derived">120</td>
+          <td class="sample-derived">0.6</td>
+          <td class="sample-derived">200</td>
+          <td class="sample-derived">100</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">A</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">A</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0.09999999999999998</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.6</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">-0.5</td>
+          <td class="sample-derived">0.09999999999999998</td>
+          <td class="sample-derived">0.09999999999999998</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">D</td>
+          <td class="sample-derived">pooled-analysis-trustworthy</td>
+          <td class="sample-derived">0.09999999999999998</td>
+          <td class="sample-derived">A</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">pooled-analysis-trustworthy</td>
+          <td class="sample-derived">neutral</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.09999999999999998</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">geometric-only</td>
+          <td class="sample-derived">false</td>
+          <td>Synthetic study with balanced allocation and unknown causal role. No causal warrant for adjustment — CorrectedGap is a geometric identity here.</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">SAFE</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-invariantchecks" data-entity="Invariant Check" data-links="" data-rules="8">
   <header class="entity-head">
@@ -16841,6 +17900,104 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Algebraic Statement</th>
+        <th>Natural Language</th>
+        <th>Source Table</th>
+        <th>Filter Expression</th>
+        <th>Assertion Expression</th>
+        <th>SQL Filter</th>
+        <th>SQL Assertion</th>
+        <th>Pass Count</th>
+        <th>Fail Count</th>
+        <th class="sample-derived">Universe Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Green<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Status Label<span class="sample-fx">ƒ</span></th>
+        <th>Severity</th>
+        <th>Tradition ID</th>
+        <th>Protects Conclusion</th>
+        <th class="sample-derived">Tradition Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Tradition Key Claim Summary<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Protects Conclusion Title<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Protects Conclusion Category<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">inv-taxonomy-complete</td>
+          <td>DistortionType ∈ {A,B,C+,C-,D} for all rows</td>
+          <td>Every TreatmentRanking row in the 40-study corpus must have a non-null five-type DistortionType. A blank classification means the DAG has a gap.</td>
+          <td>TreatmentRankings</td>
+          <td>—</td>
+          <td>DistortionType IS NOT NULL AND DistortionType &lt;&gt; ''</td>
+          <td>—</td>
+          <td>distortion_type IS NOT NULL AND distortion_type &lt;&gt; ''</td>
+          <td>40</td>
+          <td>0</td>
+          <td class="sample-derived">40</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">PASS</td>
+          <td>critical</td>
+          <td>tradition-historical</td>
+          <td>conc-01-paradox-is-derived</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">inv-type-ab-sign-flip</td>
+          <td>DistortionType ∈ {A,B} → IsSignFlip=TRUE</td>
+          <td>Types A and B are sign-flip reversals. A study classified A or B where IsSignFlip is FALSE violates the type definition.</td>
+          <td>TreatmentRankings</td>
+          <td>DistortionType IN ('A','B')</td>
+          <td>IsSignFlip = TRUE</td>
+          <td>distortion_type IN ('A','B')</td>
+          <td>is_sign_flip = TRUE</td>
+          <td>12</td>
+          <td>0</td>
+          <td class="sample-derived">12</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">PASS</td>
+          <td>critical</td>
+          <td>tradition-historical</td>
+          <td>conc-03-binary-excludes-partial</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">inv-type-cd-no-sign-flip</td>
+          <td>DistortionType ∈ {C+,C-,D} → IsSignFlip=FALSE</td>
+          <td>Types C+, C-, and D are non-reversal types. Any such study where IsSignFlip is TRUE is a classification contradiction.</td>
+          <td>TreatmentRankings</td>
+          <td>DistortionType IN ('C+','C-','D')</td>
+          <td>IsSignFlip = FALSE</td>
+          <td>distortion_type LIKE 'C%' OR distortion_type = 'D'</td>
+          <td>(is_sign_flip = FALSE OR is_sign_flip IS NULL)</td>
+          <td>28</td>
+          <td>0</td>
+          <td class="sample-derived">28</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">PASS</td>
+          <td>critical</td>
+          <td>tradition-historical</td>
+          <td>conc-04-type-c-exists</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-materializedentities" data-entity="Materialized Entity" data-links="" data-rules="1">
   <header class="entity-head">
@@ -16932,6 +18089,48 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The measured cost or evidence that justified materializing this entity instead of leaving it as a live calculated/aggregation field.</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Entity Table</th>
+        <th>Refresh Contract</th>
+        <th>Refresh Function</th>
+        <th>Upstream Tables</th>
+        <th>Justification</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">mat-sweep-study-summary</td>
+          <td>SweepStudySummary</td>
+          <td>eager-on-write</td>
+          <td>refresh_sweep_study_summary()</td>
+          <td>AllocationSweep, SweepStudyConfig</td>
+          <td>Loop-93: computing calc_model_summary_latent_type_d_count (or any ModelSummary/DiscoveryFindings field touching PooledGapCrossesZero/SweepPooledGapRange) fanned a 242-study TreatmentRankings scan out into 242 independent 10-row AllocationSweep sub-scans with zero memoization, measured at 22.5s for a single field (single-study sub-scan alone: 67.7ms). AllocationSweep/SweepStudyConfig are both sealed per build (raw sweep-simulation input, unchanged unless the sweep is re-run), so materializing SweepStudySummary once collapses every downstream consumer (TreatmentRankings.PooledGapCrossesZero/SweepPooledGapRange, 37+ ModelSummary aggregates, DiscoveryFindings rows keyed to H-latent-d and related hypotheses) from a nested function fan-out to a single indexed row read.</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">mat-identity-cluster-summaries</td>
+          <td>IdentityClusterSummaries</td>
+          <td>eager-on-write</td>
+          <td>refresh_identity_cluster_summaries()</td>
+          <td>StratumVariableIdentityMaps, StratumVariables, Studies, TreatmentRankings</td>
+          <td>Loop-81 (retroactively recorded here in loop-93): an N-way join over a sealed set of stratum-variable identity maps, refreshed as an explicit container-level action rather than recomputed per read. Pre-existing principled materialization; this row documents it under the same governance convention introduced for SweepStudySummary.</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">mat-identity-domain-cells</td>
+          <td>IdentityDomainCells</td>
+          <td>eager-on-write</td>
+          <td>refresh_identity_domain_cells()</td>
+          <td>StratumVariableIdentityMaps, StratumVariables, Studies, TreatmentRankings</td>
+          <td>Loop-82 (retroactively recorded here in loop-93): domain × identity cross-tabulation over the same sealed identity-map set as IdentityClusterSummaries, same refresh-on-write contract. Pre-existing principled materialization; this row documents it under the same governance convention introduced for SweepStudySummary.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-methodology" data-entity="Methodology" data-links="" data-rules="6">
   <header class="entity-head">
@@ -17261,6 +18460,76 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Phase</th>
+        <th>Title</th>
+        <th>Statement</th>
+        <th>Why It Matters</th>
+        <th>Illustrated by Loop</th>
+        <th>Tradition ID</th>
+        <th>Pioneering Researcher</th>
+        <th class="sample-derived">Tradition Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Tradition Primary Venue<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Pioneering Researcher Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Pioneering Researcher Affiliation<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Loop Count<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">method-01-cmcc</td>
+          <td>axiom</td>
+          <td>CMCC: any sufficiently crisp conceptual world decomposes into a DAG of S/D/L/A/F primitives</td>
+          <td>The Conceptual Model Conjecture (CMCC) holds that every domain can be decomposed into Schema, Data, Lookups, Aggregations, and Functions arranged as a directed acyclic graph. Each node is locally simple; complexity emerges from composition, not from any single node. This is the working assumption for the entire model, not a hypothesis to relitigate each turn.</td>
+          <td>If CMCC holds, the paradox can be derived rather than modeled. The model does not need a 'ReversalDetection' entity — it just needs the right leaf data and the right DAG edges. The paradox falls out as a consequence.</td>
+          <td>loop-01</td>
+          <td>tradition-historical</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">29</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">method-02-dag-first</td>
+          <td>decomposition</td>
+          <td>Model the domain entities first; derived facts emerge from the DAG</td>
+          <td>Start with the empirical leaf data: Cases and Successes in each (Study, Stratum, Treatment) cell. Never model the phenomenon of interest (the paradox) directly. The paradox is a derived fact — it emerges when you ask the right questions of a correctly-shaped DAG.</td>
+          <td>Modeling the paradox directly (e.g. a 'ReversalDetection' table) would conflate the phenomenon with the domain. The domain is Studies, Treatments, Strata, and CaseCells. The paradox is a read on that domain.</td>
+          <td>loop-01, loop-04</td>
+          <td>tradition-dag</td>
+          <td>researcher-spirtes-glymour-scheines</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">38</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">method-03-effortless-loops</td>
+          <td>decomposition</td>
+          <td>Build the model incrementally via Effortless Loops — one new concept per loop</td>
+          <td>Each loop introduces exactly one new first-class concept and asks the natural-language question that concept answers. The loop ends when the new derived fact is witnessed in the database. Loop N's NextSuggestion seeds Loop N+1.</td>
+          <td>Introducing multiple concepts per loop makes it hard to witness whether each concept earns its place. One concept per loop forces the question: 'what new thing can I now ask that I couldn't before?'</td>
+          <td>loop-01, loop-02, loop-03, loop-04, loop-05</td>
+          <td>tradition-historical</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">29</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-conclusions" data-entity="Conclusion" data-links="" data-rules="14">
   <header class="entity-head">
@@ -17982,6 +19251,124 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Report Tier</th>
+        <th>Validating Hypothesis</th>
+        <th class="sample-derived">Live Status Confirmed<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Live Status Observed Metric<span class="sample-fx">ƒ</span></th>
+        <th>Title</th>
+        <th>Evidence</th>
+        <th>Witnessed in Loop</th>
+        <th>Target Loop</th>
+        <th>Tradition ID</th>
+        <th>Researcher ID</th>
+        <th>Challenges Researcher</th>
+        <th class="sample-derived">Tradition Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Tradition Key Claim Summary<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Researcher Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Researcher Affiliation<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Challenges Researcher Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Witnessed in Loop Title<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Witnessed in Loop Commit Hash<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Witnessed in Loop Commit Short<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Witnessed in Loop Commit Date<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Witnessed in Loop Git Tag<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Invariant Protecting Count<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">conc-01-paradox-is-derived</td>
+          <td>domain</td>
+          <td>witnessed</td>
+          <td>supporting</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td>Simpson's Paradox is a derived fact from the DAG, not a modeled entity</td>
+          <td>IsReversal (and later IsSignFlip) falls out as a calculated field on TreatmentRankings, derived from aggregated CaseCell counts. No 'ReversalDetection' entity was ever needed.</td>
+          <td>loop-04</td>
+          <td>—</td>
+          <td>tradition-historical</td>
+          <td>researcher-blyth</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">2</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">conc-02-reversal-from-allocation</td>
+          <td>domain</td>
+          <td>witnessed</td>
+          <td>supporting</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td>The reversal in kidney-1986 is entirely an allocation artifact — same rates with balanced allocation produce no reversal</td>
+          <td>kidney-balanced uses identical stratum success rates to kidney-1986 but with equal allocation (175 cases per cell). IsReversal=FALSE, AllocationDistortion=0. The paradox is algebraically isolated as a property of allocation, not of treatment efficacy.</td>
+          <td>loop-14</td>
+          <td>—</td>
+          <td>tradition-historical</td>
+          <td>researcher-pearson</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">3</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">conc-03-binary-excludes-partial</td>
+          <td>instrument</td>
+          <td>witnessed</td>
+          <td>supporting</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td>The unanimity criterion (IsReversal) incorrectly excludes Berkeley 1973 despite its being a Simpson-type paradox</td>
+          <td>Berkeley: WSGSUM=−0.0642, SignedPooledGap=+0.1292, IsSignFlip=TRUE, AllocationDistortion=0.1934 — greater distortion than kidney-1986. But IsReversal=FALSE because dept-C marginally favors male. The unanimity criterion is a strict subtype, not the primary definition.</td>
+          <td>loop-17</td>
+          <td>—</td>
+          <td>tradition-historical</td>
+          <td>researcher-blyth</td>
+          <td>researcher-cohen-nagel</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">5</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-uiscreens" data-entity="UI Screen" data-links="" data-rules="5">
   <header class="entity-head">
@@ -18274,6 +19661,76 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Title</th>
+        <th>Route</th>
+        <th>Primary Entity</th>
+        <th>Purpose</th>
+        <th>Key Fields</th>
+        <th>User Action</th>
+        <th>Tradition ID</th>
+        <th>Primary Conclusion</th>
+        <th class="sample-derived">Tradition Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Tradition Core Conern<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Primary Conclusion Title<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Primary Conclusion Evidence<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">screen-01-study-list</td>
+          <td>Study List</td>
+          <td>/</td>
+          <td>Studies</td>
+          <td>Show all studies with their DistortionType badge and AllocationDistortion magnitude so a user can immediately see which studies exhibit the paradox and how severely.</td>
+          <td>Title, DistortionType (from TreatmentRankings), AllocationDistortion, PolicyImplication, IsSignFlip, TotalCases</td>
+          <td>Click a study row to navigate to the Study Detail screen.</td>
+          <td>tradition-historical</td>
+          <td>conc-05-real-data-generalizes</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">screen-02-study-detail</td>
+          <td>Study Detail</td>
+          <td>/study/:studyId</td>
+          <td>TreatmentRankings</td>
+          <td>Show one study's complete geometry: pooled rates, per-stratum rates, allocation fractions, AllocationDistortion, DistortionType, and PolicyImplication — the full causal picture for this study.</td>
+          <td>PooledRateA, PooledRateB, PooledWinner, PerStratumWinner, IsReversal, IsSignFlip, WeightedStratumGapSum, SignedPooledGap, AllocationDistortion, DistortionType, PolicyImplication, ConfoundersInStudy, IsParadoxExplained</td>
+          <td>Expand strata panel to see per-stratum breakdown; navigate to Strata Detail.</td>
+          <td>tradition-historical</td>
+          <td>conc-01-paradox-is-derived</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">screen-03-strata-detail</td>
+          <td>Strata Detail</td>
+          <td>/study/:studyId/strata</td>
+          <td>StratumSummaries</td>
+          <td>Show every (stratum, treatment) cell for a study: StratumSuccessRate, AllocationBias, StratumGap, WeightedStratumGap — the leaf-level evidence for why the pooled conclusion is or isn't misleading.</td>
+          <td>StratumLabel, TreatmentLabel, StratumSuccessRate, StratumRateA, StratumRateB, StratumWinner, AllocationBias, AllocationFractionA, AllocationFractionB, StratumGap, WeightedStratumGap, StratumFraction</td>
+          <td>Hover a cell for the raw Successes/Cases count from CaseCells.</td>
+          <td>tradition-epidemiology</td>
+          <td>conc-02-reversal-from-allocation</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-uicomponents" data-entity="UI Component" data-links="" data-rules="1">
   <header class="entity-head">
@@ -18374,6 +19831,52 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Plain-English description of the visual output: shape, color coding, interactivity.</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Component Name</th>
+        <th>Used on Screens</th>
+        <th>Primary Entity</th>
+        <th>Description</th>
+        <th>Required Fields</th>
+        <th>Visual Spec</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">comp-01-distortion-badge</td>
+          <td>DistortionBadge</td>
+          <td>screen-01-study-list, screen-02-study-detail, screen-05-distortion-plane</td>
+          <td>TreatmentRankings</td>
+          <td>A colored pill/chip that shows DistortionType (A/B/C/D) and PolicyImplication for one study. Color-coded: A=red (stratify-immediately), B=orange (investigate-confounder), C=yellow (check-allocation-bias), D=green (pooled-analysis-trustworthy).</td>
+          <td>DistortionType, PolicyImplication</td>
+          <td>Pill shape, 2–3 chars for the type letter, tooltip on hover showing PolicyImplication text. Consistent color across all screens.</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">comp-02-rate-comparison-bar</td>
+          <td>RateComparisonBar</td>
+          <td>screen-02-study-detail, screen-03-strata-detail</td>
+          <td>TreatmentRankings</td>
+          <td>A side-by-side horizontal bar chart comparing PooledRateA vs PooledRateB (or StratumRateA vs StratumRateB for strata). The bar for the loser under equal-weight allocation is visually distinguished from the bar for the pooled loser.</td>
+          <td>PooledRateA, PooledRateB, PooledWinner, WeightedStratumGapSum, SignedPooledGap, IsSignFlip</td>
+          <td>Two horizontal bars, labeled A and B. Arrow or bracket showing the gap. IsSignFlip=TRUE triggers a 'reversal' annotation. Width proportional to rate (0–1 scale).</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">comp-03-allocation-heatmap</td>
+          <td>AllocationHeatmap</td>
+          <td>screen-03-strata-detail</td>
+          <td>StratumSummaries</td>
+          <td>A grid of (Stratum × Treatment) cells where cell color encodes AllocationBias magnitude and sign. Positive bias (A over-allocated here) in one color; negative (B over-allocated) in another. Cell text shows AllocationFractionA and AllocationFractionB.</td>
+          <td>StratumLabel, TreatmentLabel, AllocationBias, AllocationFractionA, AllocationFractionB, StratumSuccessRate</td>
+          <td>Matrix layout: rows=strata, cols=treatments. Diverging color scale centered at 0. Tooltip shows raw Cases and Successes from CaseCells.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-instrumentspec" data-entity="Instrument Spec" data-links="" data-rules="1">
   <header class="entity-head">
@@ -18483,6 +19986,56 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What a researcher must supply or verify to satisfy this component when hydrating a new study.</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Component Type</th>
+        <th>Field Name</th>
+        <th>Data Type</th>
+        <th>Source Table</th>
+        <th>Formula</th>
+        <th>Natural Language</th>
+        <th>Adapter Note</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">input-study</td>
+          <td>input</td>
+          <td>Study</td>
+          <td>string</td>
+          <td>CaseCells</td>
+          <td>—</td>
+          <td>A unique identifier for the study being classified (e.g. 'kidney-1986').</td>
+          <td>Assign a slug that is stable and unique. All rows for a study share this value.</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">input-stratum</td>
+          <td>input</td>
+          <td>StratumLabel</td>
+          <td>string</td>
+          <td>CaseCells</td>
+          <td>—</td>
+          <td>The label of the subgroup (stratum) for this cell — the variable being stratified on (e.g. 'large', 'high-risk', 'male').</td>
+          <td>Must be consistent across the A and B cells within the same stratum. At least 2 strata required.</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">input-treatment</td>
+          <td>input</td>
+          <td>TreatmentLabel</td>
+          <td>string</td>
+          <td>CaseCells</td>
+          <td>—</td>
+          <td>Which treatment (exposure, group, class) this cell belongs to — 'A' or 'B'.</td>
+          <td>Exactly two treatment labels per study. Encode the group you want to investigate as 'A'; comparator as 'B'.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-allocationsweep" data-entity="Allocation Sweep" data-links="" data-rules="16">
   <header class="entity-head">
@@ -19353,6 +20906,96 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Study ID</th>
+        <th>Alloc Fraction a</th>
+        <th class="sample-derived">Is Original<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">N Sweep Stratum Total<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">N Sweep a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">N Sweep B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">N Fixed a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">N Fixed B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sweep Rate a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sweep Rate B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Fixed Rate a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Fixed Rate B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sweep Pooled Rate a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sweep Pooled Rate B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sweep Pooled Gap<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sweep Corrected Gap<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Allocation Distortion Witness<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">kidney-1986-f005</td>
+          <td>kidney-1986</td>
+          <td>0.05</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-1986-f015</td>
+          <td>kidney-1986</td>
+          <td>0.15</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-1986-f025</td>
+          <td>kidney-1986</td>
+          <td>0.25</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-sweepstudysummary" data-entity="Sweep Study Summary" data-links="" data-rules="4">
   <header class="entity-head">
@@ -19599,6 +21242,72 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Distortion Type Label<span class="sample-fx">ƒ</span></th>
+        <th>Corrected Gap Constant</th>
+        <th>Sweep Corrected Gap Max</th>
+        <th>Sweep Corrected Gap Min</th>
+        <th>Sweep Corrected Gap Range</th>
+        <th>Sweep Pooled Gap Max</th>
+        <th>Sweep Pooled Gap Min</th>
+        <th>Sweep Pooled Gap Range</th>
+        <th>Pooled Gap Crosses Zero</th>
+        <th class="sample-derived">Invariant Witness<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sweep Stratum Label<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">kidney-1986</td>
+          <td class="sample-derived">—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">PASS: CorrectedGap invariant across allocation sweep</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">balanced-synthetic</td>
+          <td class="sample-derived">—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">PASS: CorrectedGap invariant across allocation sweep</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-balanced</td>
+          <td class="sample-derived">—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">PASS: CorrectedGap invariant across allocation sweep</td>
+          <td class="sample-derived">—</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-researchtraditions" data-entity="Research Tradition" data-links="" data-rules="8">
   <header class="entity-head">
@@ -20036,6 +21745,92 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Name</th>
+        <th>Era</th>
+        <th>Core Concern</th>
+        <th>Primary Venue</th>
+        <th>Key Claim</th>
+        <th>Open Question</th>
+        <th>Verified by Deep Research</th>
+        <th>Illustrated by Study</th>
+        <th>Supporting Conclusion</th>
+        <th class="sample-derived">Illustrated by Study Title<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Illustrated by Study Source<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Illustrated by Study Distortion Type<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Supporting Conclusion Title<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Supporting Conclusion Category<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Researcher Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Loop Count<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>Historical Statistical Origins</td>
+          <td>1899–1972</td>
+          <td>Documenting that aggregate and partial associations can differ or reverse</td>
+          <td>Biometrika; Journal of the Royal Statistical Society</td>
+          <td>The reversal is a well-defined mathematical property of weighted averages, not a logical paradox — formalised by Blyth (1972)</td>
+          <td>Whether &quot;disappearing association&quot; (Pearson/Yule) and &quot;sign reversal&quot; (Cohen/Nagel) are the same phenomenon or two distinct effects</td>
+          <td>true</td>
+          <td>kidney-1986</td>
+          <td>conc-01-paradox-is-derived</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">5</td>
+          <td class="sample-derived">97</td>
+          <td class="sample-derived">29</td>
+        </tr>
+        <tr>
+          <td>Philosophy of Science / Probabilistic Causality</td>
+          <td>1956–present</td>
+          <td>Whether probabilistic associations alone can ground causal claims — the paradox is the stress test</td>
+          <td>Philosophy of Science; Nous; Cambridge studies in probability/induction</td>
+          <td>Cartwright (1979): causes must raise probabilities relative to ALL background contexts, not just the aggregate. Statistical accounts of causation fail without this constraint.</td>
+          <td>Whether the probabilistic causality framework is ultimately reducible to a causal graph account (Pearl) or remains genuinely distinct</td>
+          <td>true</td>
+          <td>berkeley-1973</td>
+          <td>conc-09-causal-vs-geometric</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">4</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+        </tr>
+        <tr>
+          <td>Causal Graphical / DAG Tradition</td>
+          <td>1988–present</td>
+          <td>Identifying the structural (graph) conditions under which stratification resolves or worsens the paradox</td>
+          <td>JMLR; UAI; Artificial Intelligence; MIT Press books</td>
+          <td>The paradox is a confounding problem solvable via the back-door criterion; a DAG over observed variables determines which table (pooled or stratified) is the correct one</td>
+          <td>Dong, Cai &amp; Zhao (2024): confounding is not the universal source — inter-unit causation and accidental associations also produce the paradox, so DAG adjustment alone is insufficient</td>
+          <td>true</td>
+          <td>birth-weight-paradox</td>
+          <td>conc-09-causal-vs-geometric</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">65</td>
+          <td class="sample-derived">38</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-researchers" data-entity="Researcher" data-links="" data-rules="7">
   <header class="entity-head">
@@ -20444,6 +22239,96 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Name</th>
+        <th>Tradition ID</th>
+        <th>Active Period</th>
+        <th>Affiliation</th>
+        <th>Key Contribution</th>
+        <th>Signature Work</th>
+        <th>Relation to Hannan Pearl</th>
+        <th>Verified by Deep Research</th>
+        <th>Confidence Level</th>
+        <th>Canonical Study ID</th>
+        <th>Illustrates Conclusion</th>
+        <th class="sample-derived">Tradition Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Tradition Era<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Canonical Study Title<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Canonical Study Distortion Type<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Canonical Study Policy Implication<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Illustrates Conclusion Title<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Tradition Key Claim Summary<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>Karl Pearson</td>
+          <td>tradition-historical</td>
+          <td>1899</td>
+          <td>University College London</td>
+          <td>First (1899) observed that marginal and partial associations between continuous variables can differ, producing spurious correlations — the pre-Simpson precursor.</td>
+          <td>Pearson et al. (1899) — early work on genetic inheritance and spurious correlation</td>
+          <td>Predates both; Pearl's DAG tradition explicitly cites Pearson as the origin point of the confusion his framework resolves</td>
+          <td>true</td>
+          <td>high</td>
+          <td>kidney-1986</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td>G. Udny Yule</td>
+          <td>tradition-historical</td>
+          <td>1903</td>
+          <td>University of Cambridge</td>
+          <td>Extended Pearson's observation (1903) to categorical data; the phenomenon is sometimes called the Yule–Simpson effect.</td>
+          <td>Yule (1903) — Notes on the theory of association of attributes in statistics</td>
+          <td>Provides the categorical-data framing that Hannan's aggregation bias literature builds on; Pearl's back-door criterion addresses exactly what Yule's correlations could not distinguish</td>
+          <td>true</td>
+          <td>high</td>
+          <td>kidney-1986</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td>Cohen &amp; Nagel</td>
+          <td>tradition-historical</td>
+          <td>1934</td>
+          <td>Columbia University</td>
+          <td>First documented sign reversal specifically (association flipping direction, not merely disappearing), predating Simpson's 1951 paper.</td>
+          <td>Cohen &amp; Nagel (1934) — An Introduction to Logic and Scientific Method</td>
+          <td>Provided the logical/philosophical framing that the philosophy-of-science tradition (Cartwright, Eells) built on</td>
+          <td>true</td>
+          <td>high</td>
+          <td>berkeley-1973</td>
+          <td>conc-03-binary-excludes-partial</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-syntheticphase" data-entity="Synthetic Phase" data-links="" data-rules="19">
   <header class="entity-head">
@@ -21603,6 +23488,116 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Param Stratum Fraction</th>
+        <th>Param Stratum Gap1</th>
+        <th>Param Stratum Gap2</th>
+        <th>Param Allocation Bias</th>
+        <th class="sample-derived">Phase S1 Total<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase NA1<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase NB1<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase NA2<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase NB2<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Rate A1<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Rate B1<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Rate A2<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Rate B2<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Pooled Rate a<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Pooled Rate B<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Signed Pooled Gap<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Corrected Gap<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Strata Won by Loser<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Reversal Intensity<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase is Sign Flip<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Allocation Distortion<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Distortion Type<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">phase-w30-g104-g200-b00</td>
+          <td>0.3</td>
+          <td>0.04</td>
+          <td>-0.08</td>
+          <td>0.0</td>
+          <td class="sample-derived">60.0</td>
+          <td class="sample-derived">30.0</td>
+          <td class="sample-derived">30.0</td>
+          <td class="sample-derived">70.0</td>
+          <td class="sample-derived">70.0</td>
+          <td class="sample-derived">0.47000000000000003</td>
+          <td class="sample-derived">0.43</td>
+          <td class="sample-derived">0.71</td>
+          <td class="sample-derived">0.79</td>
+          <td class="sample-derived">0.638</td>
+          <td class="sample-derived">0.682</td>
+          <td class="sample-derived">-0.04400000000000004</td>
+          <td class="sample-derived">-0.044</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">4.163336342344337e-17</td>
+          <td class="sample-derived">D</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">phase-w30-g104-g200-b30</td>
+          <td>0.3</td>
+          <td>0.04</td>
+          <td>-0.08</td>
+          <td>0.3</td>
+          <td class="sample-derived">60.0</td>
+          <td class="sample-derived">39.0</td>
+          <td class="sample-derived">21.0</td>
+          <td class="sample-derived">61.0</td>
+          <td class="sample-derived">79.0</td>
+          <td class="sample-derived">0.47000000000000003</td>
+          <td class="sample-derived">0.43</td>
+          <td class="sample-derived">0.71</td>
+          <td class="sample-derived">0.79</td>
+          <td class="sample-derived">0.6164000000000001</td>
+          <td class="sample-derived">0.7143999999999999</td>
+          <td class="sample-derived">-0.09799999999999986</td>
+          <td class="sample-derived">-0.044</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0.05399999999999987</td>
+          <td class="sample-derived">C+</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">phase-w30-g104-g200-b60</td>
+          <td>0.3</td>
+          <td>0.04</td>
+          <td>-0.08</td>
+          <td>0.6</td>
+          <td class="sample-derived">60.0</td>
+          <td class="sample-derived">48.0</td>
+          <td class="sample-derived">12.0</td>
+          <td class="sample-derived">52.0</td>
+          <td class="sample-derived">88.0</td>
+          <td class="sample-derived">0.47000000000000003</td>
+          <td class="sample-derived">0.43</td>
+          <td class="sample-derived">0.71</td>
+          <td class="sample-derived">0.79</td>
+          <td class="sample-derived">0.5948</td>
+          <td class="sample-derived">0.7468</td>
+          <td class="sample-derived">-0.15200000000000002</td>
+          <td class="sample-derived">-0.044</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0.10800000000000003</td>
+          <td class="sample-derived">C+</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-phasediagramsummary" data-entity="Phase Diagram Summary" data-links="" data-rules="5">
   <header class="entity-head">
@@ -21969,6 +23964,40 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Point Count<span class="sample-fx">ƒ</span></th>
+        <th>Phase Type a Count</th>
+        <th>Phase Type B Count</th>
+        <th>Phase Type C Plus Count</th>
+        <th>Phase Type C Minus Count</th>
+        <th>Phase Type D Count</th>
+        <th class="sample-derived">All Five Types Present<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Taxonomy Witness<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Phase Witness Note<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">phase-diagram-v1</td>
+          <td class="sample-derived">0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">A:0 B:0 C+:0 C-:0 D:0</td>
+          <td class="sample-derived">FAIL: missing distortion type in grid</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-ingestionprotocol" data-entity="Ingestion Protocol" data-links="" data-rules="1">
   <header class="entity-head">
@@ -22069,6 +24098,52 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Display order in the ingestion checklist.</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Rule Type</th>
+        <th>Target Table</th>
+        <th>Field Name</th>
+        <th>Requirement Statement</th>
+        <th>Mechanical Check</th>
+        <th>Sort Order</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">ingest-input-study</td>
+          <td>required-input</td>
+          <td>CaseCells</td>
+          <td>Study</td>
+          <td>Every cell row must name its parent study with a stable unique slug.</td>
+          <td>Non-empty string; identical across all cells in the study; matches Studies.StudyId.</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">ingest-input-stratum</td>
+          <td>required-input</td>
+          <td>CaseCells</td>
+          <td>StratumLabel</td>
+          <td>Every cell must name its stratum — the subgroup being stratified on.</td>
+          <td>Non-empty string; consistent label for both A and B cells within the same stratum.</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">ingest-input-treatment</td>
+          <td>required-input</td>
+          <td>CaseCells</td>
+          <td>TreatmentLabel</td>
+          <td>Every cell must be labeled A or B — exactly two treatments per study.</td>
+          <td>Value in {A, B}; both labels appear.</td>
+          <td>3</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-ingestionsummary" data-entity="Ingestion Summary" data-links="" data-rules="13">
   <header class="entity-head">
@@ -22741,6 +24816,46 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Protocol Item Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Corpus Cell Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Valid Cell Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">All Cells Valid<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Structural Compliant Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">All Studies Structural<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Real Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Real Fully Compliant Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">All Real Studies Compliant<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Ingestion Contract Passes<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Ingestion Witness Note<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">ingestion-v1</td>
+          <td class="sample-derived">17</td>
+          <td class="sample-derived">1524</td>
+          <td class="sample-derived">1524</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">242</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">233</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">FAIL: ingestion contract violated</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-candidatestudycatalog" data-entity="Candidate Study Catalog" data-links="" data-rules="9">
   <header class="entity-head">
@@ -23274,7 +25389,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <div class="view-body"><p class="rt-headline">A candidate study catalog is flagged expected sign flip if all of the following:</p><ol class="rt-priority"><ul class="rt-group"><li>the <a class="ref" href="#en-f-candidatestudycatalog-expecteddistortiontype">expected distortion type</a> is “A”</li><li>the <a class="ref" href="#en-f-candidatestudycatalog-expecteddistortiontype">expected distortion type</a> is “B”</li></ul></ol></div>
+        <div class="view-body"><p class="rt-headline">A candidate study catalog is flagged expected sign flip if any of the following:</p><ol class="rt-priority"><ul class="rt-group"><li>the <a class="ref" href="#en-f-candidatestudycatalog-expecteddistortiontype">expected distortion type</a> is “A”</li><li>the <a class="ref" href="#en-f-candidatestudycatalog-expecteddistortiontype">expected distortion type</a> is “B”</li></ul></ol></div>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
@@ -23492,7 +25607,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <div class="view-body"><p class="rt-headline">A candidate study catalog is considered data-ready if all of the following:</p><ol class="rt-priority"><ul class="rt-group"><li>the <a class="ref" href="#en-f-candidatestudycatalog-dataacquisitionstatus">data acquisition status</a> is “downloaded”</li><li>the <a class="ref" href="#en-f-candidatestudycatalog-dataacquisitionstatus">data acquisition status</a> is “manual_only”</li></ul></ol></div>
+        <div class="view-body"><p class="rt-headline">A candidate study catalog is considered data-ready if any of the following:</p><ol class="rt-priority"><ul class="rt-group"><li>the <a class="ref" href="#en-f-candidatestudycatalog-dataacquisitionstatus">data acquisition status</a> is “downloaded”</li><li>the <a class="ref" href="#en-f-candidatestudycatalog-dataacquisitionstatus">data acquisition status</a> is “manual_only”</li></ul></ol></div>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
@@ -23527,6 +25642,128 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Proposed Study ID</th>
+        <th>Title</th>
+        <th>Citation</th>
+        <th>Source URL</th>
+        <th>Domain</th>
+        <th>Stratum Variable Name</th>
+        <th>Expected Distortion Type</th>
+        <th>Ingestion Status</th>
+        <th>Priority</th>
+        <th>Stratum Count Estimate</th>
+        <th>Data Source Note</th>
+        <th>Linked Study ID</th>
+        <th>Publication Year</th>
+        <th class="sample-derived">Is Ready to Encode<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Imported<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Observed Distortion Type<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type Prediction Match<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Expected Sign Flip<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Observed Sign Flip Type<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sign Flip Prediction Match<span class="sample-fx">ƒ</span></th>
+        <th>Data Acquisition Status</th>
+        <th>Reversal Mechanism</th>
+        <th>Paradox Confirmation</th>
+        <th>Expansion Wave</th>
+        <th class="sample-derived">Is Data Ready<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">cand-kidney-1986</td>
+          <td>kidney-1986</td>
+          <td>Kidney Stone Treatment (Charig 1986)</td>
+          <td>Charig CR et al. BMJ 1986;292:879.</td>
+          <td>https://www.bmj.com/content/292/6524/879</td>
+          <td>medicine</td>
+          <td>stone_size</td>
+          <td>A</td>
+          <td>imported</td>
+          <td>0</td>
+          <td>2</td>
+          <td>Already in corpus.</td>
+          <td>kidney-1986</td>
+          <td>1986</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">false</td>
+          <td>manual_only</td>
+          <td>Encoded in prior import wave.</td>
+          <td>confirmed</td>
+          <td>—</td>
+          <td class="sample-derived">true</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">cand-berkeley-1973</td>
+          <td>berkeley-1973</td>
+          <td>UC Berkeley Admissions (Bickel 1975)</td>
+          <td>Bickel PJ et al. Science 1975;187:398-404.</td>
+          <td>https://www.science.org/doi/10.1126/science.187.4175.398</td>
+          <td>social-science</td>
+          <td>department</td>
+          <td>B</td>
+          <td>imported</td>
+          <td>0</td>
+          <td>2</td>
+          <td>Already in corpus.</td>
+          <td>berkeley-1973</td>
+          <td>1975</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">false</td>
+          <td>manual_only</td>
+          <td>Encoded in prior import wave.</td>
+          <td>confirmed</td>
+          <td>—</td>
+          <td class="sample-derived">true</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">cand-reintjes-2000</td>
+          <td>reintjes-2000</td>
+          <td>Antibiotic Prophylaxis UTI (Reintjes 2000)</td>
+          <td>Reintjes R et al. Epidemiology 2000;11(1):81-83.</td>
+          <td>https://pubmed.ncbi.nlm.nih.gov/10615849/</td>
+          <td>epidemiology</td>
+          <td>hospital_incidence_level</td>
+          <td>A</td>
+          <td>imported</td>
+          <td>0</td>
+          <td>2</td>
+          <td>Already in corpus.</td>
+          <td>reintjes-2000</td>
+          <td>2000</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">false</td>
+          <td>manual_only</td>
+          <td>Encoded in prior import wave.</td>
+          <td>confirmed</td>
+          <td>—</td>
+          <td class="sample-derived">true</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-corpuscatalogsummary" data-entity="Corpus Catalog Summary" data-links="" data-rules="19">
   <header class="entity-head">
@@ -24452,6 +26689,58 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Total Catalog Entries<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Imported Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Candidate Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Blocked Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Ready to Encode Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">High Priority Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Import Session Ready<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type Prediction Match Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type Prediction Mismatch Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sign Flip Prediction Eligible Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sign Flip Prediction Match Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Type Prediction Match Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sign Flip Prediction Match Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Catalog Witness Note<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Catalog Prediction Witness Note<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Data Ready Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Encode Pipeline Ready Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Expansion Candidate Count<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">catalog-v1</td>
+          <td class="sample-derived">237</td>
+          <td class="sample-derived">235</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">235</td>
+          <td class="sample-derived">159</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">BUILDING: 0 candidates — 0 data-ready, 0 encode-ready</td>
+          <td class="sample-derived">exact=0/235 (0%); flipPred=0/159 (0%)</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">130</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-domainexpansiontargets" data-entity="Domain Expansion Target" data-links="" data-rules="6">
   <header class="entity-head">
@@ -24828,6 +27117,60 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Domain</th>
+        <th>Legacy Domain Alias</th>
+        <th>Target Min Count</th>
+        <th class="sample-derived">Current Imported Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Candidate Queued Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Projected Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Gap Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Under Represented<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">domain-target-economics</td>
+          <td>economics</td>
+          <td>economics</td>
+          <td>25</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">25</td>
+          <td class="sample-derived">true</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">domain-target-criminal-justice</td>
+          <td>criminal-justice</td>
+          <td>legal</td>
+          <td>15</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">15</td>
+          <td class="sample-derived">true</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">domain-target-higher-education</td>
+          <td>higher-education</td>
+          <td>education</td>
+          <td>15</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">15</td>
+          <td class="sample-derived">true</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-studyimporttemplate" data-entity="Study Import Template" data-links="" data-rules="1">
   <header class="entity-head">
@@ -24919,6 +27262,48 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">How to verify step complete.</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Sort Order</th>
+        <th>Target Table</th>
+        <th>Row Description</th>
+        <th>Required Fields</th>
+        <th>Mechanical Check</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">import-step-studies</td>
+          <td>1</td>
+          <td>Studies</td>
+          <td>One Studies row with StudyId, Title, Source, SourceUrl, Domain, PublicationYear, IsSynthetic=FALSE.</td>
+          <td>StudyId, Title, Source, SourceUrl</td>
+          <td>StudyId unique; Source is citation string.</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">import-step-stratum-var</td>
+          <td>2</td>
+          <td>StratumVariables</td>
+          <td>One StratumVariables row naming the confounder before classification.</td>
+          <td>VariableName, CausalRole, MechanismNote</td>
+          <td>CausalRole in {confounder, mediator, contested, unknown}.</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">import-step-treatments</td>
+          <td>3</td>
+          <td>Treatments</td>
+          <td>Two Treatments rows (A and B) with human-readable descriptions.</td>
+          <td>TreatmentId, Study, TreatmentLabel, Description</td>
+          <td>Exactly two rows per study.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-sweepstudyconfig" data-entity="Sweep Study Config" data-links="" data-rules="1">
   <header class="entity-head">
@@ -25064,6 +27449,72 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Allocation-free gap: sum_s (n_s/N)*(rate_As-rate_Bs). Invariant under within-stratum reallocation.</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Study ID</th>
+        <th>Sweep Stratum Label</th>
+        <th>N Sweep Stratum Total</th>
+        <th>Sweep Rate a</th>
+        <th>Sweep Rate B</th>
+        <th>N Fixed a</th>
+        <th>N Fixed B</th>
+        <th>Fixed Rate a</th>
+        <th>Fixed Rate B</th>
+        <th>Original Alloc Fraction a</th>
+        <th>Sweep Corrected Gap</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">kidney-1986</td>
+          <td>kidney-1986</td>
+          <td>large</td>
+          <td>343.0</td>
+          <td>0.730038</td>
+          <td>0.6875</td>
+          <td>87.0</td>
+          <td>270.0</td>
+          <td>0.931034</td>
+          <td>0.866667</td>
+          <td>0.766764</td>
+          <td>0.053671</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">balanced-synthetic</td>
+          <td>balanced-synthetic</td>
+          <td>easy</td>
+          <td>200.0</td>
+          <td>0.6</td>
+          <td>0.5</td>
+          <td>100.0</td>
+          <td>100.0</td>
+          <td>0.6</td>
+          <td>0.5</td>
+          <td>0.5</td>
+          <td>0.1</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">kidney-balanced</td>
+          <td>kidney-balanced</td>
+          <td>small</td>
+          <td>350.0</td>
+          <td>0.931429</td>
+          <td>0.868571</td>
+          <td>175.0</td>
+          <td>175.0</td>
+          <td>0.731429</td>
+          <td>0.685714</td>
+          <td>0.5</td>
+          <td>0.054286</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-substrateconformancefields" data-entity="Substrate Conformance Field" data-links="" data-rules="1">
   <header class="entity-head">
@@ -25173,6 +27624,56 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">TRUE when reason.py diffs this field between substrates.</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Source Table</th>
+        <th>Field Name</th>
+        <th>Pg Column</th>
+        <th>Owl Local Name</th>
+        <th>Data Type</th>
+        <th>Assert From Postgres</th>
+        <th>In Compare Set</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">tr-pooled-rate-a</td>
+          <td>TreatmentRankings</td>
+          <td>PooledRateA</td>
+          <td>pooled_rate_a</td>
+          <td>pooledRateA</td>
+          <td>float</td>
+          <td>false</td>
+          <td>true</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">tr-pooled-rate-b</td>
+          <td>TreatmentRankings</td>
+          <td>PooledRateB</td>
+          <td>pooled_rate_b</td>
+          <td>pooledRateB</td>
+          <td>float</td>
+          <td>false</td>
+          <td>true</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">tr-pooled-winner</td>
+          <td>TreatmentRankings</td>
+          <td>PooledWinner</td>
+          <td>pooled_winner</td>
+          <td>pooledWinner</td>
+          <td>str</td>
+          <td>true</td>
+          <td>true</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-discoveryhypotheses" data-entity="Discovery Hypothesis" data-links="" data-rules="1">
   <header class="entity-head">
@@ -25264,6 +27765,48 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">consistency-check (definition-linked regression) | corpus-hypothesis (contingent corpus pattern)</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Statement</th>
+        <th>Expected Outcome</th>
+        <th>Registered in Loop</th>
+        <th>Tradition ID</th>
+        <th>Epistemic Tier</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">H-latent-d</td>
+          <td>More than half of Type-D (SAFE) studies would flip their pooled winner under counterfactual allocation reweighting.</td>
+          <td>LatentTypeDFraction &gt; 0.5</td>
+          <td>loop-61</td>
+          <td>tradition-historical</td>
+          <td>corpus-hypothesis</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">H-purity</td>
+          <td>Every sign-flip study has SignalPurity strictly below 0.5.</td>
+          <td>SignFlipSignalPurityMax &lt; 0.5</td>
+          <td>loop-61</td>
+          <td>tradition-dag</td>
+          <td>consistency-check</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">H-small-effect</td>
+          <td>Allocation-stable Type-D studies carry larger observed pooled gaps than latent Type-D studies.</td>
+          <td>AvgPooledGapStableD &gt; AvgPooledGapLatentD</td>
+          <td>loop-61</td>
+          <td>tradition-epidemiology</td>
+          <td>corpus-hypothesis</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-discoveryfindings" data-entity="Discovery Finding" data-links="" data-rules="5">
   <header class="entity-head">
@@ -25517,6 +28060,52 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">LoopId where this finding was witnessed.</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Hypothesis ID</th>
+        <th class="sample-derived">Hypothesis Statement<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Observed Metric<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Confirmed<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Evidence<span class="sample-fx">ƒ</span></th>
+        <th>Witnessed in Loop</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">find-H-latent-d</td>
+          <td>H-latent-d</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">FAIL: </td>
+          <td>loop-61</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">find-H-purity</td>
+          <td>H-purity</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">SignFlipSignalPurityMax=0.4827 (&lt;0.5); melanoma-altman-1991 near-miss: purity=0.479, is_sign_flip=FALSE</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">FAIL: </td>
+          <td>loop-64</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">find-H-small-effect</td>
+          <td>H-small-effect</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">FAIL: </td>
+          <td>loop-61</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-corpusdomains" data-entity="Corpus Domain" data-links="" data-rules="1">
   <header class="entity-head">
@@ -25599,6 +28188,44 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Section heading in corpus-expansion-plan.md.</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Display Name</th>
+        <th>Expansion Target</th>
+        <th>Legacy Studies Domain</th>
+        <th>Plan Source Section</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">economics</td>
+          <td>Economics</td>
+          <td>25</td>
+          <td>economics</td>
+          <td>Domain 1: Economics</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">criminal-justice</td>
+          <td>Criminal Justice</td>
+          <td>15</td>
+          <td>legal</td>
+          <td>Domain 2: Criminal Justice</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">higher-education</td>
+          <td>Higher Education</td>
+          <td>15</td>
+          <td>education</td>
+          <td>Domain 3: Higher Education</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-confounderidentities" data-entity="Confounder Identity" data-links="" data-rules="2">
   <header class="entity-head">
@@ -25726,6 +28353,48 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Display Name</th>
+        <th>Mechanism Class</th>
+        <th>Description</th>
+        <th>Policy Default</th>
+        <th class="sample-derived">Study Count<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">id-age-composition</td>
+          <td>Age Composition</td>
+          <td>demographic-composition</td>
+          <td>Age or cohort stratification shifts treatment exposure and baseline outcome rates independently — classic demographic confounding (CFR by age, trial subgroups, school entry age).</td>
+          <td>stratify-by-age</td>
+          <td class="sample-derived">35</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">id-disease-severity</td>
+          <td>Disease Severity / Case Mix</td>
+          <td>severity-case-mix</td>
+          <td>Illness severity, stage, or case-mix drives both treatment selection and prognosis — dominant in medicine and epidemiology reversals.</td>
+          <td>stratify-by-severity</td>
+          <td class="sample-derived">23</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">id-institutional-unit</td>
+          <td>Institutional Unit</td>
+          <td>organizational-unit</td>
+          <td>School, department, hospital, or center choice correlates with both treatment exposure and outcomes — admissions and quality comparisons.</td>
+          <td>investigate-unit-choice</td>
+          <td class="sample-derived">34</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-stratumvariableidentitymaps" data-entity="Stratum Variable Identity Map" data-links="en-t-stratumvariables en-t-confounderidentities" data-rules="1">
   <header class="entity-head">
@@ -25811,6 +28480,32 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Lowercase normalized variable token for dedup audit.</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Variable Name Normalized</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">map-kidney-1986-stone-size</td>
+          <td>stone_size</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">map-berkeley-1973-department</td>
+          <td>department</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">map-kidney-balanced-stone-size</td>
+          <td>stone_size</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-identityclustersummaries" data-entity="Identity Cluster Summary" data-links="en-t-confounderidentities" data-rules="3">
   <header class="entity-head">
@@ -26035,6 +28730,64 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Display Name<span class="sample-fx">ƒ</span></th>
+        <th>Study Count</th>
+        <th>Manifest Flip Count</th>
+        <th>Latent Flip Count</th>
+        <th>Type D Count</th>
+        <th>Avg Allocation Distortion</th>
+        <th>Latent Fraction Among Type D</th>
+        <th>Domain Count</th>
+        <th class="sample-derived">Manifest Flip Rate<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">cluster-id-age-composition</td>
+          <td class="sample-derived">—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">cluster-id-disease-severity</td>
+          <td class="sample-derived">—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">cluster-id-institutional-unit</td>
+          <td class="sample-derived">—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-identitydomaincells" data-entity="Identity Domain Cell" data-links="en-t-confounderidentities" data-rules="3">
   <header class="entity-head">
@@ -26250,6 +29003,60 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Domain</th>
+        <th>Study Count</th>
+        <th>Manifest Flip Count</th>
+        <th>Latent Flip Count</th>
+        <th>Type D Count</th>
+        <th>Latent Fraction Among Type D</th>
+        <th class="sample-derived">Manifest Flip Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Identity Display Name<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">cell-id-disease-severity-x-medicine</td>
+          <td>medicine</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">cell-id-disease-severity-x-epidemiology</td>
+          <td>epidemiology</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">cell-id-disease-severity-x-education</td>
+          <td>education</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-confounderdistortiontimeline" data-entity="Confounder Distortion Timeline" data-links="en-t-confounderidentities" data-rules="12">
   <header class="entity-head">
@@ -26936,6 +29743,96 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Valid Time Decade</th>
+        <th>Study Count</th>
+        <th>Type D Count</th>
+        <th>Sign Flip Count</th>
+        <th>Sum Signal Purity</th>
+        <th>Sum Allocation Distortion</th>
+        <th class="sample-derived">Type D Fraction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sign Flip Fraction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Mean Signal Purity<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Mean Allocation Distortion<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Identity Display Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Mechanism Class<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Identity Earliest Decade<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Identity Latest Decade<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Identity Earliest Type D Fraction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Identity Latest Type D Fraction<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Drift Direction<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">id-age-composition-x-1900</td>
+          <td>1900</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">1900</td>
+          <td class="sample-derived">2020</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">id-age-composition-x-1950</td>
+          <td>1950</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">1900</td>
+          <td class="sample-derived">2020</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">id-age-composition-x-1960</td>
+          <td>1960</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">1900</td>
+          <td class="sample-derived">2020</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-corpusbalance" data-entity="Corpus Balance" data-links="" data-rules="5">
   <header class="entity-head">
@@ -27170,6 +30067,30 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Total Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Simpson Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Control Study Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Control Fraction<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">corpus-balance</td>
+          <td class="sample-derived">299</td>
+          <td class="sample-derived">242</td>
+          <td class="sample-derived">57</td>
+          <td class="sample-derived">0.19063545150501673</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <footer class="doc-footer">
   <p class="doc-footer-soon"><b>RuleSpeak&#174;</b> — the declarative business-rule notation created by <b>Ronald G. Ross</b>, following the conventions of <b>SBVR</b> — is coming soon. Until then this page shows the regular documentation. <a href="https://www.RonRoss.info" target="_blank" rel="noopener">www.RonRoss.info</a></p>

@@ -31,14 +31,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? OrganizationScope
         {
-            get => F.AsString(F.Memo(this, "OrganizationScope", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.DomainRole), __r => F.Of(__r.Organization), () => F.Of(new Role().Organization)))); set { }
+            get => F.AsString(F.Memo(this, "OrganizationScope", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.DomainRole), __r => F.Of(__r.Organization)))); set { }
         }
 
         // Formula RoleLabel (rulebook: =INDEX(Roles!{{Label}}, MATCH({{DomainRole}}, Roles!{{RoleId}}, 0)))
         [NotMapped]
         public string? RoleLabel
         {
-            get => F.AsString(F.Memo(this, "RoleLabel", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.DomainRole), __r => F.Of(__r.Label), () => F.Of(new Role().Label)))); set { }
+            get => F.AsString(F.Memo(this, "RoleLabel", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.DomainRole), __r => F.Of(__r.Label)))); set { }
         }
 
         // Formula PolicyCount (rulebook: =COUNTIFS(AccessPolicies!{{Principal}}, {{AccessPrincipalId}}))

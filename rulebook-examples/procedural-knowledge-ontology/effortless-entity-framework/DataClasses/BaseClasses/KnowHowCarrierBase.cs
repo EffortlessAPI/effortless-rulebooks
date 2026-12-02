@@ -36,28 +36,28 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), () => F.Of(new EvaluationContext().AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
         }
 
         // Formula HolderIsStillEngaged (rulebook: =INDEX(Agents!{{IsStillEngaged}}, MATCH({{HolderAgent}}, Agents!{{AgentId}}, 0)))
         [NotMapped]
         public bool? HolderIsStillEngaged
         {
-            get => F.AsBool(F.Memo(this, "HolderIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.HolderAgent), __r => F.Of(__r.IsStillEngaged), () => F.Of(new Agent().IsStillEngaged)))); set { }
+            get => F.AsBool(F.Memo(this, "HolderIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.HolderAgent), __r => F.Of(__r.IsStillEngaged)))); set { }
         }
 
         // Formula HolderServiceStartedAt (rulebook: =INDEX(Agents!{{ServiceStartedAt}}, MATCH({{HolderAgent}}, Agents!{{AgentId}}, 0)))
         [NotMapped]
         public DateTimeOffset? HolderServiceStartedAt
         {
-            get => F.AsDateTime(F.Memo(this, "HolderServiceStartedAt", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.HolderAgent), __r => F.Of(__r.ServiceStartedAt), () => F.Of(new Agent().ServiceStartedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "HolderServiceStartedAt", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.HolderAgent), __r => F.Of(__r.ServiceStartedAt)))); set { }
         }
 
         // Formula HolderDepartureAt (rulebook: =INDEX(Agents!{{DepartureAt}}, MATCH({{HolderAgent}}, Agents!{{AgentId}}, 0)))
         [NotMapped]
         public DateTimeOffset? HolderDepartureAt
         {
-            get => F.AsDateTime(F.Memo(this, "HolderDepartureAt", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.HolderAgent), __r => F.Of(__r.DepartureAt), () => F.Of(new Agent().DepartureAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "HolderDepartureAt", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.HolderAgent), __r => F.Of(__r.DepartureAt)))); set { }
         }
 
         // Formula DaysUntilHolderDeparture (rulebook: =IF({{HolderDepartureAt}} = "", 99999, DATETIME_DIFF({{HolderDepartureAt}}, {{AsOfInstant}}, "days")))
@@ -197,7 +197,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? DependencyCommunity
         {
-            get => F.AsString(F.Memo(this, "DependencyCommunity", () => F.Lookup<KnowHowCarrier>(this, "KnowHowCarriers", "KnowHowCarrierId", __c => __c.KnowHowCarriers, __r => F.Of(__r.KnowHowCarrierId), F.Of(this.BuildsOnKnowHow), __r => F.Of(__r.CommunityOfPractice), () => F.Of(new KnowHowCarrier().CommunityOfPractice)))); set { }
+            get => F.AsString(F.Memo(this, "DependencyCommunity", () => F.Lookup<KnowHowCarrier>(this, "KnowHowCarriers", "KnowHowCarrierId", __c => __c.KnowHowCarriers, __r => F.Of(__r.KnowHowCarrierId), F.Of(this.BuildsOnKnowHow), __r => F.Of(__r.CommunityOfPractice)))); set { }
         }
 
         // Formula BuildsOnSameCommunityKnowHow (rulebook: =AND({{BuildsOnKnowHow}} <> "", {{CommunityOfPractice}} <> "", {{DependencyCommunity}} = {{CommunityOfPractice}}))

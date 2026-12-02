@@ -1,0 +1,45 @@
+{
+  "generator": "rulebook-to-owl",
+  "ontology": {
+    "iri": "https://example.org/a1-effortless-init-sample",
+    "versionIri": null,
+    "namespace": "https://example.org/a1-effortless-init-sample#",
+    "dataNamespace": "https://example.org/a1-effortless-init-sample#",
+    "prefix": "a1-effortless-init-sample",
+    "placeholder": true
+  },
+  "prefixes": {
+    "a1-effortless-init-sample": "https://example.org/a1-effortless-init-sample#",
+    "a1-effortless-init-sample-shapes": "https://example.org/a1-effortless-init-sample/shapes#",
+    "erb": "https://effortlessapi.com/ns/erb#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "dcterms": "http://purl.org/dc/terms/"
+  },
+  "keyProperty": "https://effortlessapi.com/ns/erb#key",
+  "derivedProperty": "https://effortlessapi.com/ns/erb#derived",
+  "tables": {
+    "HelloWhos": {
+      "class": "https://example.org/a1-effortless-init-sample#HelloWhos",
+      "keyField": "HelloWhoId",
+      "fields": {
+        "HelloWhoId": "https://example.org/a1-effortless-init-sample#helloWhoId",
+        "Name": "https://example.org/a1-effortless-init-sample#name",
+        "Introduction": "https://example.org/a1-effortless-init-sample#introduction"
+      }
+    }
+  },
+  "junctions": {},
+  "conclusionsFromAbsence": {
+    "derivedFields": 1,
+    "fromAbsence": 0,
+    "neverFromAbsence": 1,
+    "tablesCountedWithoutBeingDeclaredComplete": [],
+    "tablesDeclaredComplete": [],
+    "fields": []
+  },
+  "closures": []
+}

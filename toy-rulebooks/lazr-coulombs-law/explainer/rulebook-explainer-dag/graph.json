@@ -164,7 +164,8 @@
         "DomainQuestion": "For each pair of charges, what is the electrostatic force magnitude between them?",
         "MockDataNote": "Hydrogen atom: proton at origin, electron 1 Bohr radius away. ForceMagnitude = k·|q₁|·|q₂|/r² ≈ 8.24×10⁻⁸ N.",
         "NextSuggestion": "Ask: what is the direction of the force — and decompose it into X/Y/Z components? That requires ForceComponents.",
-        "CommitDate": "2026-06-30"
+        "CommitDate": "2026-06-30",
+        "Name": "loop-01"
       },
       {
         "LoopId": "loop-02",
@@ -172,7 +173,8 @@
         "Status": "planned",
         "NewConcept": "ForceComponents",
         "DomainQuestion": "In what direction does each charge push/pull its partner? What are the X, Y, Z force components?",
-        "NextSuggestion": "Ask: what is the electric field at an arbitrary observation point due to a source charge? That requires ElectricFieldPoints."
+        "NextSuggestion": "Ask: what is the electric field at an arbitrary observation point due to a source charge? That requires ElectricFieldPoints.",
+        "Name": "loop-02"
       },
       {
         "LoopId": "loop-03",
@@ -180,7 +182,8 @@
         "Status": "planned",
         "NewConcept": "ElectricFieldPoints",
         "DomainQuestion": "At any point in space, what is the total electric field due to all charges in the system?",
-        "NextSuggestion": "Ask: which charge dominates the field at each observation point? Add FieldDominantCharge as a derived fact."
+        "NextSuggestion": "Ask: which charge dominates the field at each observation point? Add FieldDominantCharge as a derived fact.",
+        "Name": "loop-03"
       },
       {
         "LoopId": "loop-04",
@@ -188,7 +191,8 @@
         "Status": "planned",
         "NewConcept": "SystemSummary",
         "DomainQuestion": "Across all interactions in this system, what is the total attractive force? Total repulsive force? Which pair has the strongest interaction?",
-        "NextSuggestion": "Add InvariantChecks: Coulomb symmetry (F₁₂ = F₂₁), superposition compliance, sign consistency."
+        "NextSuggestion": "Add InvariantChecks: Coulomb symmetry (F₁₂ = F₂₁), superposition compliance, sign consistency.",
+        "Name": "loop-04"
       }
     ]
   },
@@ -342,42 +346,48 @@
         "Name": "Proton",
         "CanonicalCharge": 1.602e-19,
         "CanonicalMass": 1.67262192e-27,
-        "Description": "Positively charged baryon; nucleus constituent"
+        "Description": "Positively charged baryon; nucleus constituent",
+        "ChargeSign": "positive"
       },
       {
         "ParticleId": "particle_electron",
         "Name": "Electron",
         "CanonicalCharge": -1.602e-19,
         "CanonicalMass": 9.1093837015e-31,
-        "Description": "Negatively charged lepton; orbital particle"
+        "Description": "Negatively charged lepton; orbital particle",
+        "ChargeSign": "negative"
       },
       {
         "ParticleId": "particle_neutron",
         "Name": "Neutron",
         "CanonicalCharge": 0.0,
         "CanonicalMass": 1.67492749e-27,
-        "Description": "Neutral baryon; nucleus constituent"
+        "Description": "Neutral baryon; nucleus constituent",
+        "ChargeSign": "neutral"
       },
       {
         "ParticleId": "particle_alpha",
         "Name": "Alpha",
         "CanonicalCharge": 3.204e-19,
         "CanonicalMass": 6.6446573e-27,
-        "Description": "Helium-4 nucleus: 2 protons + 2 neutrons; charge = +2e"
+        "Description": "Helium-4 nucleus: 2 protons + 2 neutrons; charge = +2e",
+        "ChargeSign": "positive"
       },
       {
         "ParticleId": "particle_pos_ion",
         "Name": "Cation",
         "CanonicalCharge": 1.602e-19,
         "CanonicalMass": 1.67262192e-27,
-        "Description": "Generic positive ion (1 missing electron)"
+        "Description": "Generic positive ion (1 missing electron)",
+        "ChargeSign": "positive"
       },
       {
         "ParticleId": "particle_neg_ion",
         "Name": "Anion",
         "CanonicalCharge": -1.602e-19,
         "CanonicalMass": 9.1093837015e-31,
-        "Description": "Generic negative ion (1 extra electron)"
+        "Description": "Generic negative ion (1 extra electron)",
+        "ChargeSign": "negative"
       }
     ]
   },
@@ -498,7 +508,12 @@
         "PositionX": 0,
         "PositionY": 0,
         "PositionZ": 0,
-        "Mass": 1.67262192e-27
+        "Mass": 1.67262192e-27,
+        "ChargeSign": "positive",
+        "ChargeMagnitude": 1.602e-19,
+        "SystemName": "Hydrogen Atom",
+        "ParticleName": "Proton",
+        "InteractionCount": 1
       },
       {
         "ChargeId": "charge_h_electron",
@@ -509,7 +524,12 @@
         "PositionX": 5.292e-11,
         "PositionY": 0,
         "PositionZ": 0,
-        "Mass": 9.1093837015e-31
+        "Mass": 9.1093837015e-31,
+        "ChargeSign": "negative",
+        "ChargeMagnitude": 1.602e-19,
+        "SystemName": "Hydrogen Atom",
+        "ParticleName": "Electron",
+        "InteractionCount": 0
       },
       {
         "ChargeId": "charge_nacl_na",
@@ -520,7 +540,12 @@
         "PositionX": 0,
         "PositionY": 0,
         "PositionZ": 0,
-        "Mass": 3.8175e-26
+        "Mass": 3.8175e-26,
+        "ChargeSign": "positive",
+        "ChargeMagnitude": 1.602e-19,
+        "SystemName": "NaCl Ion Pair",
+        "ParticleName": "Cation",
+        "InteractionCount": 1
       },
       {
         "ChargeId": "charge_nacl_cl",
@@ -531,7 +556,12 @@
         "PositionX": 2.82e-10,
         "PositionY": 0,
         "PositionZ": 0,
-        "Mass": 5.887e-26
+        "Mass": 5.887e-26,
+        "ChargeSign": "negative",
+        "ChargeMagnitude": 1.602e-19,
+        "SystemName": "NaCl Ion Pair",
+        "ParticleName": "Anion",
+        "InteractionCount": 0
       },
       {
         "ChargeId": "charge_tri_a",
@@ -542,7 +572,12 @@
         "PositionX": 0,
         "PositionY": 0,
         "PositionZ": 0,
-        "Mass": 1.67262192e-27
+        "Mass": 1.67262192e-27,
+        "ChargeSign": "positive",
+        "ChargeMagnitude": 1.602e-19,
+        "SystemName": "Charge Triangle",
+        "ParticleName": "Proton",
+        "InteractionCount": 2
       },
       {
         "ChargeId": "charge_tri_b",
@@ -553,7 +588,12 @@
         "PositionX": 1e-10,
         "PositionY": 0,
         "PositionZ": 0,
-        "Mass": 1.67262192e-27
+        "Mass": 1.67262192e-27,
+        "ChargeSign": "positive",
+        "ChargeMagnitude": 1.602e-19,
+        "SystemName": "Charge Triangle",
+        "ParticleName": "Proton",
+        "InteractionCount": 1
       },
       {
         "ChargeId": "charge_tri_c",
@@ -564,7 +604,12 @@
         "PositionX": 5e-11,
         "PositionY": 8.66e-11,
         "PositionZ": 0,
-        "Mass": 9.1093837015e-31
+        "Mass": 9.1093837015e-31,
+        "ChargeSign": "negative",
+        "ChargeMagnitude": 1.602e-19,
+        "SystemName": "Charge Triangle",
+        "ParticleName": "Electron",
+        "InteractionCount": 0
       }
     ]
   },
@@ -661,19 +706,40 @@
         "SystemId": "sys_hydrogen",
         "Name": "Hydrogen Atom",
         "Description": "Ground-state hydrogen: proton at origin, electron at 1 Bohr radius. The canonical Coulomb's Law demonstration.",
-        "IsSynthetic": false
+        "IsSynthetic": false,
+        "ChargeCount": 2,
+        "InteractionCount": 1,
+        "AttractiveCount": 1,
+        "RepulsiveCount": 0,
+        "TotalCharge": 0.0,
+        "IsNeutral": true,
+        "MaxForceMagnitude": 8.238441158776435e-08
       },
       {
         "SystemId": "sys_nacl",
         "Name": "NaCl Ion Pair",
         "Description": "Sodium chloride: Na⁺ and Cl⁻ separated by the equilibrium bond length (282 pm). Ionic bond model.",
-        "IsSynthetic": false
+        "IsSynthetic": false,
+        "ChargeCount": 2,
+        "InteractionCount": 1,
+        "AttractiveCount": 1,
+        "RepulsiveCount": 0,
+        "TotalCharge": 0.0,
+        "IsNeutral": true,
+        "MaxForceMagnitude": 2.901258985966501e-09
       },
       {
         "SystemId": "sys_triangle",
         "Name": "Charge Triangle",
         "Description": "Two positive charges and one negative charge in an equilateral triangle. Tests superposition and mixed attractive/repulsive interactions.",
-        "IsSynthetic": true
+        "IsSynthetic": true,
+        "ChargeCount": 3,
+        "InteractionCount": 3,
+        "AttractiveCount": 2,
+        "RepulsiveCount": 1,
+        "TotalCharge": 1.602e-19,
+        "IsNeutral": false,
+        "MaxForceMagnitude": 2.3072987171435544e-08
       }
     ]
   },
@@ -906,7 +972,20 @@
         "X2": 5.292e-11,
         "Y2": 0,
         "Z2": 0,
-        "CoulombK": 8990000000
+        "CoulombK": 8990000000,
+        "Name": "int_h_p_e",
+        "DeltaX": 5.292e-11,
+        "DeltaY": 0,
+        "DeltaZ": 0,
+        "DistanceSquared": 2.8005264e-21,
+        "DistanceMeters": 5.292e-11,
+        "DistancePicometers": 52.92,
+        "ChargeProduct": -2.566404e-38,
+        "ForceMagnitude": 8.238441158776435e-08,
+        "IsAttractive": true,
+        "IsRepulsive": false,
+        "InteractionType": "attractive",
+        "ForceInAttoNewtons": 82384411587.76436
       },
       {
         "InteractionId": "int_nacl",
@@ -923,7 +1002,20 @@
         "X2": 2.82e-10,
         "Y2": 0,
         "Z2": 0,
-        "CoulombK": 8990000000
+        "CoulombK": 8990000000,
+        "Name": "int_nacl",
+        "DeltaX": 2.82e-10,
+        "DeltaY": 0,
+        "DeltaZ": 0,
+        "DistanceSquared": 7.9524e-20,
+        "DistanceMeters": 2.82e-10,
+        "DistancePicometers": 282.0,
+        "ChargeProduct": -2.566404e-38,
+        "ForceMagnitude": 2.901258985966501e-09,
+        "IsAttractive": true,
+        "IsRepulsive": false,
+        "InteractionType": "attractive",
+        "ForceInAttoNewtons": 2901258985.9665008
       },
       {
         "InteractionId": "int_tri_ab",
@@ -940,7 +1032,20 @@
         "X2": 1e-10,
         "Y2": 0,
         "Z2": 0,
-        "CoulombK": 8990000000
+        "CoulombK": 8990000000,
+        "Name": "int_tri_ab",
+        "DeltaX": 1e-10,
+        "DeltaY": 0,
+        "DeltaZ": 0,
+        "DistanceSquared": 1e-20,
+        "DistanceMeters": 1e-10,
+        "DistancePicometers": 100.0,
+        "ChargeProduct": 2.566404e-38,
+        "ForceMagnitude": 2.307197196e-08,
+        "IsAttractive": false,
+        "IsRepulsive": true,
+        "InteractionType": "repulsive",
+        "ForceInAttoNewtons": 23071971960.0
       },
       {
         "InteractionId": "int_tri_ac",
@@ -957,7 +1062,20 @@
         "X2": 5e-11,
         "Y2": 8.66e-11,
         "Z2": 0,
-        "CoulombK": 8990000000
+        "CoulombK": 8990000000,
+        "Name": "int_tri_ac",
+        "DeltaX": 5e-11,
+        "DeltaY": 8.66e-11,
+        "DeltaZ": 0,
+        "DistanceSquared": 9.99956e-21,
+        "DistanceMeters": 9.999779997579947e-11,
+        "DistancePicometers": 99.99779997579947,
+        "ChargeProduct": -2.566404e-38,
+        "ForceMagnitude": 2.3072987171435544e-08,
+        "IsAttractive": true,
+        "IsRepulsive": false,
+        "InteractionType": "attractive",
+        "ForceInAttoNewtons": 23072987171.435543
       },
       {
         "InteractionId": "int_tri_bc",
@@ -974,7 +1092,20 @@
         "X2": 5e-11,
         "Y2": 8.66e-11,
         "Z2": 0,
-        "CoulombK": 8990000000
+        "CoulombK": 8990000000,
+        "Name": "int_tri_bc",
+        "DeltaX": -5e-11,
+        "DeltaY": 8.66e-11,
+        "DeltaZ": 0,
+        "DistanceSquared": 9.99956e-21,
+        "DistanceMeters": 9.999779997579947e-11,
+        "DistancePicometers": 99.99779997579947,
+        "ChargeProduct": -2.566404e-38,
+        "ForceMagnitude": 2.3072987171435544e-08,
+        "IsAttractive": true,
+        "IsRepulsive": false,
+        "InteractionType": "attractive",
+        "ForceInAttoNewtons": 23072987171.435543
       }
     ]
   },
@@ -1114,52 +1245,97 @@
       {
         "ForceVectorId": "fv_h_p_e",
         "InteractionId": "int_h_p_e",
-        "ForceMagnitudeRaw": 8.24e-8,
+        "ForceMagnitudeRaw": 8.24e-08,
         "DX": 5.292e-11,
         "DY": 0,
         "DZ": 0,
         "DistRaw": 5.292e-11,
-        "IsAttractiveRaw": true
+        "IsAttractiveRaw": true,
+        "Name": "fv_h_p_e",
+        "UnitX": 1.0,
+        "UnitY": 0.0,
+        "UnitZ": 0.0,
+        "SignFactor": -1,
+        "FX": -8.24e-08,
+        "FY": 0.0,
+        "FZ": 0.0,
+        "ForceDirDescription": "towards"
       },
       {
         "ForceVectorId": "fv_nacl",
         "InteractionId": "int_nacl",
-        "ForceMagnitudeRaw": 2.89e-9,
+        "ForceMagnitudeRaw": 2.89e-09,
         "DX": 2.82e-10,
         "DY": 0,
         "DZ": 0,
         "DistRaw": 2.82e-10,
-        "IsAttractiveRaw": true
+        "IsAttractiveRaw": true,
+        "Name": "fv_nacl",
+        "UnitX": 1.0,
+        "UnitY": 0.0,
+        "UnitZ": 0.0,
+        "SignFactor": -1,
+        "FX": -2.89e-09,
+        "FY": 0.0,
+        "FZ": 0.0,
+        "ForceDirDescription": "towards"
       },
       {
         "ForceVectorId": "fv_tri_ab",
         "InteractionId": "int_tri_ab",
-        "ForceMagnitudeRaw": 2.31e-8,
+        "ForceMagnitudeRaw": 2.31e-08,
         "DX": 1e-10,
         "DY": 0,
         "DZ": 0,
         "DistRaw": 1e-10,
-        "IsAttractiveRaw": false
+        "IsAttractiveRaw": false,
+        "Name": "fv_tri_ab",
+        "UnitX": 1.0,
+        "UnitY": 0.0,
+        "UnitZ": 0.0,
+        "SignFactor": 1,
+        "FX": 2.31e-08,
+        "FY": 0.0,
+        "FZ": 0.0,
+        "ForceDirDescription": "away-from"
       },
       {
         "ForceVectorId": "fv_tri_ac",
         "InteractionId": "int_tri_ac",
-        "ForceMagnitudeRaw": 2.31e-8,
+        "ForceMagnitudeRaw": 2.31e-08,
         "DX": 5e-11,
         "DY": 8.66e-11,
         "DZ": 0,
         "DistRaw": 1e-10,
-        "IsAttractiveRaw": true
+        "IsAttractiveRaw": true,
+        "Name": "fv_tri_ac",
+        "UnitX": 0.5,
+        "UnitY": 0.866,
+        "UnitZ": 0.0,
+        "SignFactor": -1,
+        "FX": -1.155e-08,
+        "FY": -2.00046e-08,
+        "FZ": 0.0,
+        "ForceDirDescription": "towards"
       },
       {
         "ForceVectorId": "fv_tri_bc",
         "InteractionId": "int_tri_bc",
-        "ForceMagnitudeRaw": 2.31e-8,
+        "ForceMagnitudeRaw": 2.31e-08,
         "DX": -5e-11,
         "DY": 8.66e-11,
         "DZ": 0,
         "DistRaw": 1e-10,
-        "IsAttractiveRaw": true
+        "IsAttractiveRaw": true,
+        "Name": "fv_tri_bc",
+        "UnitX": -0.5,
+        "UnitY": 0.866,
+        "UnitZ": 0.0,
+        "SignFactor": -1,
+        "FX": 1.155e-08,
+        "FY": -2.00046e-08,
+        "FZ": 0.0,
+        "ForceDirDescription": "towards"
       }
     ]
   },
@@ -1360,7 +1536,18 @@
         "SourceQ": 1.602e-19,
         "SrcX": 0,
         "SrcY": 0,
-        "SrcZ": 0
+        "SrcZ": 0,
+        "Name": "efp_h_mid_proton",
+        "dX": 2.646e-11,
+        "dY": 0,
+        "dZ": 0,
+        "DistanceSquared": 7.001316e-22,
+        "Distance": 2.646e-11,
+        "EFieldMagnitude": 2057038990955.4146,
+        "QSign": 1,
+        "EX": 2057038990955.4146,
+        "EY": 0.0,
+        "EZ": 0.0
       },
       {
         "FieldPointId": "efp_h_mid_electron",
@@ -1375,7 +1562,18 @@
         "SourceQ": -1.602e-19,
         "SrcX": 5.292e-11,
         "SrcY": 0,
-        "SrcZ": 0
+        "SrcZ": 0,
+        "Name": "efp_h_mid_electron",
+        "dX": -2.646e-11,
+        "dY": 0,
+        "dZ": 0,
+        "DistanceSquared": 7.001316e-22,
+        "Distance": 2.646e-11,
+        "EFieldMagnitude": 2057038990955.4146,
+        "QSign": -1,
+        "EX": 2057038990955.4146,
+        "EY": 0.0,
+        "EZ": 0.0
       },
       {
         "FieldPointId": "efp_nacl_mid_na",
@@ -1390,7 +1588,18 @@
         "SourceQ": 1.602e-19,
         "SrcX": 0,
         "SrcY": 0,
-        "SrcZ": 0
+        "SrcZ": 0,
+        "Name": "efp_nacl_mid_na",
+        "dX": 1.41e-10,
+        "dY": 0,
+        "dZ": 0,
+        "DistanceSquared": 1.9881e-20,
+        "Distance": 1.41e-10,
+        "EFieldMagnitude": 72440923494.79402,
+        "QSign": 1,
+        "EX": 72440923494.79402,
+        "EY": 0.0,
+        "EZ": 0.0
       },
       {
         "FieldPointId": "efp_nacl_mid_cl",
@@ -1405,7 +1614,18 @@
         "SourceQ": -1.602e-19,
         "SrcX": 2.82e-10,
         "SrcY": 0,
-        "SrcZ": 0
+        "SrcZ": 0,
+        "Name": "efp_nacl_mid_cl",
+        "dX": -1.41e-10,
+        "dY": 0,
+        "dZ": 0,
+        "DistanceSquared": 1.9881e-20,
+        "Distance": 1.41e-10,
+        "EFieldMagnitude": 72440923494.79402,
+        "QSign": -1,
+        "EX": 72440923494.79402,
+        "EY": 0.0,
+        "EZ": 0.0
       },
       {
         "FieldPointId": "efp_tri_cen_a",
@@ -1420,7 +1640,18 @@
         "SourceQ": 1.602e-19,
         "SrcX": 0,
         "SrcY": 0,
-        "SrcZ": 0
+        "SrcZ": 0,
+        "Name": "efp_tri_cen_a",
+        "dX": 5e-11,
+        "dY": 2.887e-11,
+        "dZ": 0,
+        "DistanceSquared": 3.3334769e-21,
+        "Distance": 5.773627022938008e-11,
+        "EFieldMagnitude": 432040792003.08844,
+        "QSign": 1,
+        "EX": 374150244107.07184,
+        "EY": 216034350947.4233,
+        "EZ": 0.0
       },
       {
         "FieldPointId": "efp_tri_cen_b",
@@ -1435,7 +1666,18 @@
         "SourceQ": 1.602e-19,
         "SrcX": 1e-10,
         "SrcY": 0,
-        "SrcZ": 0
+        "SrcZ": 0,
+        "Name": "efp_tri_cen_b",
+        "dX": -5e-11,
+        "dY": 2.887e-11,
+        "dZ": 0,
+        "DistanceSquared": 3.3334769e-21,
+        "Distance": 5.773627022938008e-11,
+        "EFieldMagnitude": 432040792003.08844,
+        "QSign": 1,
+        "EX": -374150244107.07184,
+        "EY": 216034350947.4233,
+        "EZ": 0.0
       },
       {
         "FieldPointId": "efp_tri_cen_c",
@@ -1450,7 +1692,18 @@
         "SourceQ": -1.602e-19,
         "SrcX": 5e-11,
         "SrcY": 8.66e-11,
-        "SrcZ": 0
+        "SrcZ": 0,
+        "Name": "efp_tri_cen_c",
+        "dX": 0.0,
+        "dY": -5.773e-11,
+        "dZ": 0,
+        "DistanceSquared": 3.3327529e-21,
+        "Distance": 5.773e-11,
+        "EFieldMagnitude": 432134647606.1877,
+        "QSign": -1,
+        "EX": 0.0,
+        "EY": 432134647606.1877,
+        "EZ": 0.0
       }
     ]
   },
@@ -1507,56 +1760,64 @@
         "AlgebraicStatement": "F(q1→q2) = F(q2→q1)",
         "NaturalLanguage": "Newton's 3rd law: the magnitude of the force each charge exerts on the other must be equal.",
         "PhysicsLaw": "Newton's Third Law",
-        "Severity": "critical"
+        "Severity": "critical",
+        "Name": "inv-force-symmetry"
       },
       {
         "InvariantId": "inv-distance-positive",
         "AlgebraicStatement": "DistanceMeters > 0 for all interactions",
         "NaturalLanguage": "No two distinct charges can occupy the same position (would produce infinite force).",
         "PhysicsLaw": "Coulomb's Law regularity",
-        "Severity": "critical"
+        "Severity": "critical",
+        "Name": "inv-distance-positive"
       },
       {
         "InvariantId": "inv-attractive-negative",
         "AlgebraicStatement": "IsAttractive ↔ ChargeProduct < 0",
         "NaturalLanguage": "A pair is attractive if and only if their charges have opposite signs.",
         "PhysicsLaw": "Coulomb's Law sign convention",
-        "Severity": "critical"
+        "Severity": "critical",
+        "Name": "inv-attractive-negative"
       },
       {
         "InvariantId": "inv-repulsive-positive",
         "AlgebraicStatement": "IsRepulsive ↔ ChargeProduct > 0",
         "NaturalLanguage": "A pair is repulsive if and only if their charges have the same sign.",
         "PhysicsLaw": "Coulomb's Law sign convention",
-        "Severity": "critical"
+        "Severity": "critical",
+        "Name": "inv-repulsive-positive"
       },
       {
         "InvariantId": "inv-unit-vector-length",
         "AlgebraicStatement": "UnitX² + UnitY² + UnitZ² = 1 (within floating point)",
         "NaturalLanguage": "The displacement unit vector must have magnitude 1 for all non-zero separations.",
         "PhysicsLaw": "Vector normalization",
-        "Severity": "warning"
+        "Severity": "warning",
+        "Name": "inv-unit-vector-length"
       },
       {
         "InvariantId": "inv-field-superposition",
         "AlgebraicStatement": "E_total = Σ E_i (vector sum over all source charges)",
         "NaturalLanguage": "Electric fields obey the superposition principle: total field at a point is the vector sum of individual fields.",
         "PhysicsLaw": "Superposition Principle",
-        "Severity": "informational"
+        "Severity": "informational",
+        "Name": "inv-field-superposition"
       },
       {
         "InvariantId": "inv-force-inverse-sq",
         "AlgebraicStatement": "F ∝ 1/r²: doubling distance quarters the force",
         "NaturalLanguage": "Coulomb's Law is an inverse-square law: force falls off with the square of distance.",
         "PhysicsLaw": "Coulomb's Law",
-        "Severity": "informational"
+        "Severity": "informational",
+        "Name": "inv-force-inverse-sq"
       },
       {
         "InvariantId": "inv-neutral-system",
         "AlgebraicStatement": "TotalCharge = Σ q_i for IsNeutral systems ≈ 0",
         "NaturalLanguage": "Electrically neutral systems have zero net charge.",
         "PhysicsLaw": "Charge conservation",
-        "Severity": "informational"
+        "Severity": "informational",
+        "Name": "inv-neutral-system"
       }
     ]
   },
@@ -1685,15 +1946,54 @@
     "data": [
       {
         "SummaryId": "ss_hydrogen",
-        "SystemId": "sys_hydrogen"
+        "SystemId": "sys_hydrogen",
+        "Name": "ss_hydrogen",
+        "SystemName": "Hydrogen Atom",
+        "ChargeCount": 2,
+        "InteractionCount": 1,
+        "AttractiveCount": 1,
+        "RepulsiveCount": 0,
+        "TotalCharge": 0.0,
+        "IsNeutral": true,
+        "MaxForceMagnitude": 8.238441158776435e-08,
+        "MinDistanceMeters": 5.292e-11,
+        "AllAttractive": true,
+        "AllRepulsive": false,
+        "HasMixedInteractions": false
       },
       {
         "SummaryId": "ss_nacl",
-        "SystemId": "sys_nacl"
+        "SystemId": "sys_nacl",
+        "Name": "ss_nacl",
+        "SystemName": "NaCl Ion Pair",
+        "ChargeCount": 2,
+        "InteractionCount": 1,
+        "AttractiveCount": 1,
+        "RepulsiveCount": 0,
+        "TotalCharge": 0.0,
+        "IsNeutral": true,
+        "MaxForceMagnitude": 2.901258985966501e-09,
+        "MinDistanceMeters": 2.82e-10,
+        "AllAttractive": true,
+        "AllRepulsive": false,
+        "HasMixedInteractions": false
       },
       {
         "SummaryId": "ss_triangle",
-        "SystemId": "sys_triangle"
+        "SystemId": "sys_triangle",
+        "Name": "ss_triangle",
+        "SystemName": "Charge Triangle",
+        "ChargeCount": 3,
+        "InteractionCount": 3,
+        "AttractiveCount": 2,
+        "RepulsiveCount": 1,
+        "TotalCharge": 1.602e-19,
+        "IsNeutral": false,
+        "MaxForceMagnitude": 2.3072987171435544e-08,
+        "MinDistanceMeters": 9.999779997579947e-11,
+        "AllAttractive": false,
+        "AllRepulsive": false,
+        "HasMixedInteractions": true
       }
     ]
   }

@@ -48,7 +48,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AuthorizedAt
         {
-            get => F.AsDateTime(F.Memo(this, "AuthorizedAt", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.AuthorizingStepExecution), __r => F.Of(__r.EndedAt), () => F.Of(new StepExecution().EndedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AuthorizedAt", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.AuthorizingStepExecution), __r => F.Of(__r.EndedAt)))); set { }
         }
 
         // Formula WasApprovedBeforeSending (rulebook: ={{AuthorizedAt}} <= {{SentAt}})

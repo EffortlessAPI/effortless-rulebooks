@@ -468,7 +468,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rosters_total_touchdowns(p_roster_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT calc_players_total_touchdowns(erb_r1.player)))::integer)::numeric), 0) FROM roster_assignments erb_r1 WHERE roster = p_roster_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (SELECT calc_players_total_touchdowns(player_id) FROM players WHERE player_id = erb_r1.player)))::integer)::numeric), 0) FROM roster_assignments erb_r1 WHERE roster = p_roster_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_rosters_total_interceptions
@@ -499,7 +499,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_roster_assignments_player_name(p_assignment_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_players_name((SELECT player FROM roster_assignments WHERE assignment_id = p_assignment_id));
+  SELECT (SELECT calc_players_name(player_id) FROM players WHERE player_id = (SELECT player FROM roster_assignments WHERE assignment_id = p_assignment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_roster_assignments_position
@@ -609,7 +609,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_roster_assignments_total_touchdowns(p_assignment_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_players_total_touchdowns((SELECT player FROM roster_assignments WHERE assignment_id = p_assignment_id));
+  SELECT (SELECT calc_players_total_touchdowns(player_id) FROM players WHERE player_id = (SELECT player FROM roster_assignments WHERE assignment_id = p_assignment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_roster_assignments_projected_score
@@ -620,7 +620,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_roster_assignments_projected_score(p_assignment_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_players_projected_score((SELECT player FROM roster_assignments WHERE assignment_id = p_assignment_id));
+  SELECT (SELECT calc_players_projected_score(player_id) FROM players WHERE player_id = (SELECT player FROM roster_assignments WHERE assignment_id = p_assignment_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_rosters_owner
@@ -731,7 +731,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_matchups_team1_score(p_matchup_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_rosters_projected_score((SELECT team1 FROM matchups WHERE matchup_id = p_matchup_id));
+  SELECT (SELECT calc_rosters_projected_score(roster_id) FROM rosters WHERE roster_id = (SELECT team1 FROM matchups WHERE matchup_id = p_matchup_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_matchups_team2_score
@@ -742,7 +742,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_matchups_team2_score(p_matchup_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_rosters_projected_score((SELECT team2 FROM matchups WHERE matchup_id = p_matchup_id));
+  SELECT (SELECT calc_rosters_projected_score(roster_id) FROM rosters WHERE roster_id = (SELECT team2 FROM matchups WHERE matchup_id = p_matchup_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_matchups_name
@@ -803,7 +803,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_standings_name(p_standing_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_rosters_name((SELECT standing_id FROM standings WHERE standing_id = p_standing_id));
+  SELECT (SELECT calc_rosters_name(roster_id) FROM rosters WHERE roster_id = (SELECT standing_id FROM standings WHERE standing_id = p_standing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_standings_owner

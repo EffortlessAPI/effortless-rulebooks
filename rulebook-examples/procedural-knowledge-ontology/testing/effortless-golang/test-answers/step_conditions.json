@@ -16,7 +16,7 @@
     "machine_expression": null,
     "is_machine_parseable": false,
     "enforces_requirement": null,
-    "enforced_requirement_is_computed": false,
+    "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null
   },
   {
@@ -36,7 +36,7 @@
     "machine_expression": null,
     "is_machine_parseable": false,
     "enforces_requirement": null,
-    "enforced_requirement_is_computed": false,
+    "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null
   },
   {
@@ -56,7 +56,7 @@
     "machine_expression": "lockstation.available_padlocks \u003e= crew.size",
     "is_machine_parseable": true,
     "enforces_requirement": null,
-    "enforced_requirement_is_computed": false,
+    "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null
   },
   {
@@ -136,7 +136,7 @@
     "machine_expression": null,
     "is_machine_parseable": false,
     "enforces_requirement": null,
-    "enforced_requirement_is_computed": false,
+    "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null
   }
 ]

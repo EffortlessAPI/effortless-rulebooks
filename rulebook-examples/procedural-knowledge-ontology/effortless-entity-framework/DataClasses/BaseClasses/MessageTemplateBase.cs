@@ -31,14 +31,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? PolicyMaxMessageLength
         {
-            get => F.AsInt(F.Memo(this, "PolicyMaxMessageLength", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.CommunicationPolicy), __r => F.Of(__r.MaxMessageLength), () => F.Of(new CommunicationPolicy().MaxMessageLength))))); set { }
+            get => F.AsInt(F.Memo(this, "PolicyMaxMessageLength", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.CommunicationPolicy), __r => F.Of(__r.MaxMessageLength))))); set { }
         }
 
         // Formula PolicyMaxSegments (rulebook: =INDEX(CommunicationPolicies!{{MaxSegments}}, MATCH({{CommunicationPolicy}}, CommunicationPolicies!{{CommunicationPolicyId}}, 0)))
         [NotMapped]
         public int? PolicyMaxSegments
         {
-            get => F.AsInt(F.Memo(this, "PolicyMaxSegments", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.CommunicationPolicy), __r => F.Of(__r.MaxSegments), () => F.Of(new CommunicationPolicy().MaxSegments))))); set { }
+            get => F.AsInt(F.Memo(this, "PolicyMaxSegments", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.CommunicationPolicy), __r => F.Of(__r.MaxSegments))))); set { }
         }
 
         // Formula BodyTemplateLength (rulebook: =LEN({{BodyTemplate}}))
@@ -81,7 +81,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? LastApprovedBodyHash
         {
-            get => F.AsString(F.Memo(this, "LastApprovedBodyHash", () => F.Lookup<TemplateApproval>(this, "TemplateApprovals", "TemplateApprovalId", __c => __c.TemplateApprovals, __r => F.Of(__r.TemplateApprovalId), F.Of(this.LastValidApproval), __r => F.Of(__r.ApprovedBodyHash), () => F.Of(new TemplateApproval().ApprovedBodyHash)))); set { }
+            get => F.AsString(F.Memo(this, "LastApprovedBodyHash", () => F.Lookup<TemplateApproval>(this, "TemplateApprovals", "TemplateApprovalId", __c => __c.TemplateApprovals, __r => F.Of(__r.TemplateApprovalId), F.Of(this.LastValidApproval), __r => F.Of(__r.ApprovedBodyHash)))); set { }
         }
 
         public string? LastValidApproval { get; set; }
@@ -131,7 +131,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? LastApprovalAt
         {
-            get => F.AsDateTime(F.Memo(this, "LastApprovalAt", () => F.Lookup<TemplateApproval>(this, "TemplateApprovals", "TemplateApprovalId", __c => __c.TemplateApprovals, __r => F.Of(__r.TemplateApprovalId), F.Of(this.LastValidApproval), __r => F.Of(__r.DecidedAt), () => F.Of(new TemplateApproval().DecidedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "LastApprovalAt", () => F.Lookup<TemplateApproval>(this, "TemplateApprovals", "TemplateApprovalId", __c => __c.TemplateApprovals, __r => F.Of(__r.TemplateApprovalId), F.Of(this.LastValidApproval), __r => F.Of(__r.DecidedAt)))); set { }
         }
 
         public string? SemanticTypeIri { get; set; }

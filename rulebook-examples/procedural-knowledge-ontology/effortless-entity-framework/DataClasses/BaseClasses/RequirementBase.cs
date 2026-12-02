@@ -104,7 +104,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? NamedWitnessFieldExists
         {
-            get => F.AsBool(F.Memo(this, "NamedWitnessFieldExists", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.WitnessFieldName), __r => F.Of(__r.IsDerived), () => F.Of(new RulebookField().IsDerived)))); set { }
+            get => F.AsBool(F.Memo(this, "NamedWitnessFieldExists", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.WitnessFieldName), __r => F.Of(__r.IsDerived)))); set { }
         }
 
         // Formula DerivedHasComputedWitness (rulebook: =AND({{ClaimsAWitnessField}}, {{NamedWitnessFieldExists}}))
@@ -196,7 +196,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? AccountableAgent
         {
-            get => F.AsString(F.Memo(this, "AccountableAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AccountableRole), __r => F.Of(__r.CurrentAgent), () => F.Of(new Role().CurrentAgent)))); set { }
+            get => F.AsString(F.Memo(this, "AccountableAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AccountableRole), __r => F.Of(__r.CurrentAgent)))); set { }
         }
 
         // Formula HasNamedOwner (rulebook: ={{AccountableRole}} <> "")

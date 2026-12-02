@@ -939,6 +939,13 @@
         "ValueType": "object",
         "StringValue": null,
         "JsonValue": "{\"tool_version\": \"effortless-demo-app-1.0.0\", \"table_count\": 6, \"field_type_mapping\": \"raw, calculated, lookup, relationship, aggregation\", \"export_mode\": \"manual_design\", \"type_inference\": {\"priority\": \"declared_datatype\", \"error_value_handling\": \"NULL\"}}"
+      },
+      {
+        "MetaKey": "answer-key-as-of",
+        "Name": "answer-key-as-of",
+        "ValueType": "string",
+        "StringValue": "2026-12-02T09:01:15Z",
+        "JsonValue": null
       }
     ]
   }

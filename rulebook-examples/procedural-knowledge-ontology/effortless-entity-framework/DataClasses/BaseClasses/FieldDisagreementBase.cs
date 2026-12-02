@@ -44,14 +44,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? Formula
         {
-            get => F.AsString(F.Memo(this, "Formula", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.RulebookField), __r => F.Of(__r.Formula), () => F.Of(new RulebookField().Formula)))); set { }
+            get => F.AsString(F.Memo(this, "Formula", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.RulebookField), __r => F.Of(__r.Formula)))); set { }
         }
 
         // Formula SubstrateLabel (rulebook: =INDEX(ConformanceSubstrates!{{Label}}, MATCH({{Substrate}}, ConformanceSubstrates!{{ConformanceSubstrateId}}, 0)))
         [NotMapped]
         public string? SubstrateLabel
         {
-            get => F.AsString(F.Memo(this, "SubstrateLabel", () => F.Lookup<ConformanceSubstrate>(this, "ConformanceSubstrates", "ConformanceSubstrateId", __c => __c.ConformanceSubstrates, __r => F.Of(__r.ConformanceSubstrateId), F.Of(this.Substrate), __r => F.Of(__r.Label), () => F.Of(new ConformanceSubstrate().Label)))); set { }
+            get => F.AsString(F.Memo(this, "SubstrateLabel", () => F.Lookup<ConformanceSubstrate>(this, "ConformanceSubstrates", "ConformanceSubstrateId", __c => __c.ConformanceSubstrates, __r => F.Of(__r.ConformanceSubstrateId), F.Of(this.Substrate), __r => F.Of(__r.Label)))); set { }
         }
 
         public string? SemanticTypeIri { get; set; }

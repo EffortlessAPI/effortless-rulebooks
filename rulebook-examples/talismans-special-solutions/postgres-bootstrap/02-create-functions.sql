@@ -573,7 +573,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_workflow_steps_parent_path(p_workflow_step_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_workflows_relative_path((SELECT workflow FROM workflow_steps WHERE workflow_step_id = p_workflow_step_id));
+  SELECT (SELECT calc_workflows_relative_path(workflow_id) FROM workflows WHERE workflow_id = (SELECT workflow FROM workflow_steps WHERE workflow_step_id = p_workflow_step_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_workflow_steps_executing_human_agent
@@ -935,7 +935,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_approval_gates_parent_path(p_approval_gate_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_workflow_steps_relative_path((SELECT workflow_step FROM approval_gates WHERE approval_gate_id = p_approval_gate_id));
+  SELECT (SELECT calc_workflow_steps_relative_path(workflow_step_id) FROM workflow_steps WHERE workflow_step_id = (SELECT workflow_step FROM approval_gates WHERE approval_gate_id = p_approval_gate_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_approval_gates_gate_role
@@ -1007,7 +1007,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_precedence_parent_path(p_step_precedence_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_workflow_steps_relative_path((SELECT from_step FROM step_precedence WHERE step_precedence_id = p_step_precedence_id));
+  SELECT (SELECT calc_workflow_steps_relative_path(workflow_step_id) FROM workflow_steps WHERE workflow_step_id = (SELECT from_step FROM step_precedence WHERE step_precedence_id = p_step_precedence_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_precedence_relative_path
@@ -1313,7 +1313,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_role_assignments_parent_path(p_role_assignment_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_roles_relative_path((SELECT role FROM role_assignments WHERE role_assignment_id = p_role_assignment_id));
+  SELECT (SELECT calc_roles_relative_path(role_id) FROM roles WHERE role_id = (SELECT role FROM role_assignments WHERE role_assignment_id = p_role_assignment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_role_assignments_relative_path
@@ -1604,7 +1604,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_workflow_artifacts_parent_path(p_artifact_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_workflow_steps_relative_path((SELECT produced_by_step FROM workflow_artifacts WHERE artifact_id = p_artifact_id));
+  SELECT (SELECT calc_workflow_steps_relative_path(workflow_step_id) FROM workflow_steps WHERE workflow_step_id = (SELECT produced_by_step FROM workflow_artifacts WHERE artifact_id = p_artifact_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_workflow_artifacts_produced_by_workflow

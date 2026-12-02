@@ -30,14 +30,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? FromOrganization
         {
-            get => F.AsString(F.Memo(this, "FromOrganization", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.FromAgent), __r => F.Of(__r.Organization), () => F.Of(new Agent().Organization)))); set { }
+            get => F.AsString(F.Memo(this, "FromOrganization", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.FromAgent), __r => F.Of(__r.Organization)))); set { }
         }
 
         // Formula RecipientRoleCount (rulebook: =INDEX(Agents!{{CountOfCurrentRoleAssignments}}, MATCH({{RecipientAgent}}, Agents!{{AgentId}}, 0)))
         [NotMapped]
         public int? RecipientRoleCount
         {
-            get => F.AsInt(F.Memo(this, "RecipientRoleCount", () => F.Integer(F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.RecipientAgent), __r => F.Of(__r.CountOfCurrentRoleAssignments), () => F.Of(new Agent().CountOfCurrentRoleAssignments))))); set { }
+            get => F.AsInt(F.Memo(this, "RecipientRoleCount", () => F.Integer(F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.RecipientAgent), __r => F.Of(__r.CountOfCurrentRoleAssignments))))); set { }
         }
 
         // Formula IsTraditionalChannel (rulebook: =OR({{Channel}} = "Document", {{Channel}} = "TrainingProgram", {{Channel}} = "Mentoring"))
@@ -66,7 +66,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? KnowHowTopic
         {
-            get => F.AsString(F.Memo(this, "KnowHowTopic", () => F.Lookup<KnowHowCarrier>(this, "KnowHowCarriers", "KnowHowCarrierId", __c => __c.KnowHowCarriers, __r => F.Of(__r.KnowHowCarrierId), F.Of(this.KnowHow), __r => F.Of(__r.Topic), () => F.Of(new KnowHowCarrier().Topic)))); set { }
+            get => F.AsString(F.Memo(this, "KnowHowTopic", () => F.Lookup<KnowHowCarrier>(this, "KnowHowCarriers", "KnowHowCarrierId", __c => __c.KnowHowCarriers, __r => F.Of(__r.KnowHowCarrierId), F.Of(this.KnowHow), __r => F.Of(__r.Topic)))); set { }
         }
 
 

@@ -284,11 +284,11 @@ WITH RECURSIVE acc AS (
       'name', CONCAT(LOWER((SELECT NULLIF(t.state::text,''))), '-us')
     ))
     FROM jurisdictions t
-    WHERE NOT (a.settled ? t.jurisdiction_id) AND NOT (NULLIF(t.parent_jurisdiction,'') IS NULL) AND (NULLIF(t.parent_jurisdiction,'') IS NULL OR a.settled ? t.parent_jurisdiction)
+    WHERE NOT (a.settled ? t.jurisdiction_id) AND NOT (NULLIF(t.parent_jurisdiction,'') IS NULL) AND (NULLIF(t.parent_jurisdiction,'') IS NULL OR a.settled ? t.parent_jurisdiction OR NOT EXISTS (SELECT 1 FROM jurisdictions erb_drv WHERE erb_drv.jurisdiction_id = t.parent_jurisdiction))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM jurisdictions t
-    WHERE NOT (a.settled ? t.jurisdiction_id) AND NOT (NULLIF(t.parent_jurisdiction,'') IS NULL) AND (NULLIF(t.parent_jurisdiction,'') IS NULL OR a.settled ? t.parent_jurisdiction))
+    WHERE NOT (a.settled ? t.jurisdiction_id) AND NOT (NULLIF(t.parent_jurisdiction,'') IS NULL) AND (NULLIF(t.parent_jurisdiction,'') IS NULL OR a.settled ? t.parent_jurisdiction OR NOT EXISTS (SELECT 1 FROM jurisdictions erb_drv WHERE erb_drv.jurisdiction_id = t.parent_jurisdiction)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT

@@ -38,28 +38,28 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public decimal? BaselineAccessScore
         {
-            get => F.AsDecimal(F.Memo(this, "BaselineAccessScore", () => F.Lookup<KnowledgeOutcomeMeasurement>(this, "KnowledgeOutcomeMeasurements", "KnowledgeOutcomeMeasurementId", __c => __c.KnowledgeOutcomeMeasurements, __r => F.Of(__r.KnowledgeOutcomeMeasurementId), F.Of(this.ComparisonBaseline), __r => F.Of(__r.KnowledgeAccessScore), () => F.Of(new KnowledgeOutcomeMeasurement().KnowledgeAccessScore)))); set { }
+            get => F.AsDecimal(F.Memo(this, "BaselineAccessScore", () => F.Lookup<KnowledgeOutcomeMeasurement>(this, "KnowledgeOutcomeMeasurements", "KnowledgeOutcomeMeasurementId", __c => __c.KnowledgeOutcomeMeasurements, __r => F.Of(__r.KnowledgeOutcomeMeasurementId), F.Of(this.ComparisonBaseline), __r => F.Of(__r.KnowledgeAccessScore)))); set { }
         }
 
         // Formula BaselineErrorRate (rulebook: =INDEX(KnowledgeOutcomeMeasurements!{{ErrorRatePercent}}, MATCH({{ComparisonBaseline}}, KnowledgeOutcomeMeasurements!{{KnowledgeOutcomeMeasurementId}}, 0)))
         [NotMapped]
         public decimal? BaselineErrorRate
         {
-            get => F.AsDecimal(F.Memo(this, "BaselineErrorRate", () => F.Lookup<KnowledgeOutcomeMeasurement>(this, "KnowledgeOutcomeMeasurements", "KnowledgeOutcomeMeasurementId", __c => __c.KnowledgeOutcomeMeasurements, __r => F.Of(__r.KnowledgeOutcomeMeasurementId), F.Of(this.ComparisonBaseline), __r => F.Of(__r.ErrorRatePercent), () => F.Of(new KnowledgeOutcomeMeasurement().ErrorRatePercent)))); set { }
+            get => F.AsDecimal(F.Memo(this, "BaselineErrorRate", () => F.Lookup<KnowledgeOutcomeMeasurement>(this, "KnowledgeOutcomeMeasurements", "KnowledgeOutcomeMeasurementId", __c => __c.KnowledgeOutcomeMeasurements, __r => F.Of(__r.KnowledgeOutcomeMeasurementId), F.Of(this.ComparisonBaseline), __r => F.Of(__r.ErrorRatePercent)))); set { }
         }
 
         // Formula BaselineMinutesPerRun (rulebook: =INDEX(KnowledgeOutcomeMeasurements!{{MinutesPerRun}}, MATCH({{ComparisonBaseline}}, KnowledgeOutcomeMeasurements!{{KnowledgeOutcomeMeasurementId}}, 0)))
         [NotMapped]
         public decimal? BaselineMinutesPerRun
         {
-            get => F.AsDecimal(F.Memo(this, "BaselineMinutesPerRun", () => F.Lookup<KnowledgeOutcomeMeasurement>(this, "KnowledgeOutcomeMeasurements", "KnowledgeOutcomeMeasurementId", __c => __c.KnowledgeOutcomeMeasurements, __r => F.Of(__r.KnowledgeOutcomeMeasurementId), F.Of(this.ComparisonBaseline), __r => F.Of(__r.MinutesPerRun), () => F.Of(new KnowledgeOutcomeMeasurement().MinutesPerRun)))); set { }
+            get => F.AsDecimal(F.Memo(this, "BaselineMinutesPerRun", () => F.Lookup<KnowledgeOutcomeMeasurement>(this, "KnowledgeOutcomeMeasurements", "KnowledgeOutcomeMeasurementId", __c => __c.KnowledgeOutcomeMeasurements, __r => F.Of(__r.KnowledgeOutcomeMeasurementId), F.Of(this.ComparisonBaseline), __r => F.Of(__r.MinutesPerRun)))); set { }
         }
 
         // Formula BaselineSatisfaction (rulebook: =INDEX(KnowledgeOutcomeMeasurements!{{SatisfactionScore}}, MATCH({{ComparisonBaseline}}, KnowledgeOutcomeMeasurements!{{KnowledgeOutcomeMeasurementId}}, 0)))
         [NotMapped]
         public decimal? BaselineSatisfaction
         {
-            get => F.AsDecimal(F.Memo(this, "BaselineSatisfaction", () => F.Lookup<KnowledgeOutcomeMeasurement>(this, "KnowledgeOutcomeMeasurements", "KnowledgeOutcomeMeasurementId", __c => __c.KnowledgeOutcomeMeasurements, __r => F.Of(__r.KnowledgeOutcomeMeasurementId), F.Of(this.ComparisonBaseline), __r => F.Of(__r.SatisfactionScore), () => F.Of(new KnowledgeOutcomeMeasurement().SatisfactionScore)))); set { }
+            get => F.AsDecimal(F.Memo(this, "BaselineSatisfaction", () => F.Lookup<KnowledgeOutcomeMeasurement>(this, "KnowledgeOutcomeMeasurements", "KnowledgeOutcomeMeasurementId", __c => __c.KnowledgeOutcomeMeasurements, __r => F.Of(__r.KnowledgeOutcomeMeasurementId), F.Of(this.ComparisonBaseline), __r => F.Of(__r.SatisfactionScore)))); set { }
         }
 
         // Formula HigherAccessFewerErrors (rulebook: =AND({{ComparisonBaseline}} <> "", {{KnowledgeAccessScore}} > {{BaselineAccessScore}}, {{ErrorRatePercent}} < {{BaselineErrorRate}}))

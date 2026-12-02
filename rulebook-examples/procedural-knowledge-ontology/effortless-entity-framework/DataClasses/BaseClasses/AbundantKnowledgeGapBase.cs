@@ -31,7 +31,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? RepresentingTableRowCount
         {
-            get => F.AsInt(F.Memo(this, "RepresentingTableRowCount", () => F.Integer(F.Lookup<RulebookTable>(this, "RulebookTables", "RulebookTableId", __c => __c.RulebookTables, __r => F.Of(__r.RulebookTableId), F.Of(this.RepresentedByTable), __r => F.Of(__r.MeasuredRowCount), () => F.Of(new RulebookTable().MeasuredRowCount))))); set { }
+            get => F.AsInt(F.Memo(this, "RepresentingTableRowCount", () => F.Integer(F.Lookup<RulebookTable>(this, "RulebookTables", "RulebookTableId", __c => __c.RulebookTables, __r => F.Of(__r.RulebookTableId), F.Of(this.RepresentedByTable), __r => F.Of(__r.MeasuredRowCount))))); set { }
         }
 
         public string? SemanticTypeIri { get; set; }

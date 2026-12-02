@@ -20,7 +20,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ParentPath
         {
-            get => F.AsString(F.Memo(this, "ParentPath", () => F.Lookup<WorkflowStep>(this, "WorkflowSteps", "WorkflowStepId", __c => __c.WorkflowSteps, __r => F.Of(__r.WorkflowStepId), F.Of(this.ProducedByStep), __r => F.Of(__r.RelativePath), () => F.Of(new WorkflowStep().RelativePath)))); set { }
+            get => F.AsString(F.Memo(this, "ParentPath", () => F.Lookup<WorkflowStep>(this, "WorkflowSteps", "WorkflowStepId", __c => __c.WorkflowSteps, __r => F.Of(__r.WorkflowStepId), F.Of(this.ProducedByStep), __r => F.Of(__r.RelativePath)))); set { }
         }
 
         // Formula RelativePath (rulebook: ={{ParentPath}} & "/artifacts/" & {{ArtifactId}})
@@ -58,7 +58,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ProducedByWorkflow
         {
-            get => F.AsString(F.Memo(this, "ProducedByWorkflow", () => F.Lookup<WorkflowStep>(this, "WorkflowSteps", "WorkflowStepId", __c => __c.WorkflowSteps, __r => F.Of(__r.WorkflowStepId), F.Of(this.ProducedByStep), __r => F.Of(__r.Workflow), () => F.Of(new WorkflowStep().Workflow)))); set { }
+            get => F.AsString(F.Memo(this, "ProducedByWorkflow", () => F.Lookup<WorkflowStep>(this, "WorkflowSteps", "WorkflowStepId", __c => __c.WorkflowSteps, __r => F.Of(__r.WorkflowStepId), F.Of(this.ProducedByStep), __r => F.Of(__r.Workflow)))); set { }
         }
 
         // Formula HasProducingWorkflow (rulebook: =NOT(ISBLANK({{ProducedByWorkflow}})))

@@ -31,7 +31,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), () => F.Of(new EvaluationContext().AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
         }
 
         // Formula IsOverdue (rulebook: ={{NextReviewDue}} < {{AsOfInstant}})
@@ -52,7 +52,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? PromisedCadenceDays
         {
-            get => F.AsInt(F.Memo(this, "PromisedCadenceDays", () => F.Integer(F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.StewardReviewCadenceDays), () => F.Of(new ProcedureVersion().StewardReviewCadenceDays))))); set { }
+            get => F.AsInt(F.Memo(this, "PromisedCadenceDays", () => F.Integer(F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.StewardReviewCadenceDays))))); set { }
         }
 
         // Formula DaysSinceReviewed (rulebook: =DATETIME_DIFF({{AsOfInstant}}, {{ReviewedAt}}, "days"))
@@ -95,7 +95,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? VersionModifiedAt
         {
-            get => F.AsDateTime(F.Memo(this, "VersionModifiedAt", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.ModifiedAt), () => F.Of(new ProcedureVersion().ModifiedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "VersionModifiedAt", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.ModifiedAt)))); set { }
         }
 
         // Formula ReviewDidNotRefreshModified (rulebook: =AND({{VersionModifiedAt}} <> "", {{ReviewedAt}} > {{VersionModifiedAt}}))

@@ -9,7 +9,7 @@
     "status": "Open",
     "owner_role": "vp-engineering",
     "identified_at": "2026-06-10 14:00:00",
-    "resolution_plan": "",
+    "resolution_plan": null,
     "evaluation_context": "eval-current",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeGap",
     "name": "Medium: Retraining and evaluating the change-risk classifier can onl",

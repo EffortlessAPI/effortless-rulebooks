@@ -9,7 +9,7 @@
     "escalate_to_role": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FailureMode",
     "name": "deploy-02: The classifier cannot score the change.",
-    "escalation_role_has_no_holder": true,
+    "escalation_role_has_no_holder": false,
     "escalates_to_vacant_role": false,
     "has_no_response": true
   },
@@ -37,7 +37,7 @@
     "escalate_to_role": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FailureMode",
     "name": "loto-04b: The pneumatic line re-pressurizes after ",
-    "escalation_role_has_no_holder": true,
+    "escalation_role_has_no_holder": false,
     "escalates_to_vacant_role": false,
     "has_no_response": false
   },

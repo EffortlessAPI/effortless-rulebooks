@@ -1063,7 +1063,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_point_sets_unit_distance_pair_count(p_point_set_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM point_pairs erb_r1 WHERE point_set = (SELECT (SELECT NULLIF(point_set_id, '') FROM point_sets WHERE point_set_id = p_point_set_id)) AND ((SELECT (COALESCE(calc_point_pairs_distance_from_unit(erb_r1.point_pair_id), '') <= COALESCE(erb_r1.tolerance, ''))::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM point_pairs erb_r1 WHERE point_set = (SELECT (SELECT NULLIF(point_set_id, '') FROM point_sets WHERE point_set_id = p_point_set_id)) AND ((SELECT (COALESCE(calc_point_pairs_distance_from_unit(erb_r1.point_pair_id), 0) <= COALESCE(erb_r1.tolerance, 0))::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_point_sets_max_possible_edges
@@ -1266,7 +1266,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_point_pairs_is_unit_distance(p_point_pair_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (COALESCE(calc_point_pairs_distance_from_unit(p_point_pair_id), '') <= COALESCE((SELECT tolerance FROM point_pairs WHERE point_pair_id = p_point_pair_id), ''))::boolean;
+  SELECT (COALESCE(calc_point_pairs_distance_from_unit(p_point_pair_id), 0) <= COALESCE((SELECT tolerance FROM point_pairs WHERE point_pair_id = p_point_pair_id), 0))::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_unit_distance_graphs_vertex_count
@@ -1276,7 +1276,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_unit_distance_graphs_vertex_count(p_unit_distance_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_point_sets_point_count((SELECT point_set FROM unit_distance_graphs WHERE unit_distance_graph_id = p_unit_distance_graph_id));
+  SELECT (SELECT calc_point_sets_point_count(point_set_id) FROM point_sets WHERE point_set_id = (SELECT point_set FROM unit_distance_graphs WHERE unit_distance_graph_id = p_unit_distance_graph_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_unit_distance_graphs_edge_count
@@ -1286,7 +1286,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_unit_distance_graphs_edge_count(p_unit_distance_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_point_sets_unit_distance_pair_count((SELECT point_set FROM unit_distance_graphs WHERE unit_distance_graph_id = p_unit_distance_graph_id));
+  SELECT (SELECT calc_point_sets_unit_distance_pair_count(point_set_id) FROM point_sets WHERE point_set_id = (SELECT point_set FROM unit_distance_graphs WHERE unit_distance_graph_id = p_unit_distance_graph_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_unit_distance_graphs_name
@@ -1550,7 +1550,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_minkowski_lattices_dimension(p_minkowski_lattice_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_number_fields_ambient_lattice_dimension((SELECT number_field FROM minkowski_lattices WHERE minkowski_lattice_id = p_minkowski_lattice_id));
+  SELECT (SELECT calc_number_fields_ambient_lattice_dimension(number_field_id) FROM number_fields WHERE number_field_id = (SELECT number_field FROM minkowski_lattices WHERE minkowski_lattice_id = p_minkowski_lattice_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_minkowski_lattices_field_discriminant
@@ -1582,7 +1582,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_minkowski_lattices_source_field_satisfies_golod_shafarevic(p_minkowski_lattice_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_number_fields_satisfies_golod_shafarevich((SELECT number_field FROM minkowski_lattices WHERE minkowski_lattice_id = p_minkowski_lattice_id));
+  SELECT (SELECT calc_number_fields_satisfies_golod_shafarevich(number_field_id) FROM number_fields WHERE number_field_id = (SELECT number_field FROM minkowski_lattices WHERE minkowski_lattice_id = p_minkowski_lattice_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_minkowski_lattices_source_field_is_algebraic_source_candid
@@ -1592,7 +1592,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_minkowski_lattices_source_field_is_algebraic_source_candid(p_minkowski_lattice_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_number_fields_is_algebraic_source_candidate((SELECT number_field FROM minkowski_lattices WHERE minkowski_lattice_id = p_minkowski_lattice_id));
+  SELECT (SELECT calc_number_fields_is_algebraic_source_candidate(number_field_id) FROM number_fields WHERE number_field_id = (SELECT number_field FROM minkowski_lattices WHERE minkowski_lattice_id = p_minkowski_lattice_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_short_vectors_coords_json
@@ -1721,7 +1721,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_minkowski_lattices_short_vector_count(p_minkowski_lattice_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM short_vectors erb_r1 WHERE minkowski_lattice = (SELECT (SELECT NULLIF(minkowski_lattice_id, '') FROM minkowski_lattices WHERE minkowski_lattice_id = p_minkowski_lattice_id)) AND ((SELECT (COALESCE(erb_r1.norm_squared, '') <= COALESCE(calc_short_vectors_threshold_squared(erb_r1.short_vector_id), ''))::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM short_vectors erb_r1 WHERE minkowski_lattice = (SELECT (SELECT NULLIF(minkowski_lattice_id, '') FROM minkowski_lattices WHERE minkowski_lattice_id = p_minkowski_lattice_id)) AND ((SELECT (COALESCE(erb_r1.norm_squared, 0) <= COALESCE(calc_short_vectors_threshold_squared(erb_r1.short_vector_id), 0))::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_minkowski_lattices_projection_count
@@ -1813,7 +1813,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_short_vectors_is_short(p_short_vector_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (COALESCE((SELECT norm_squared FROM short_vectors WHERE short_vector_id = p_short_vector_id), '') <= COALESCE(calc_short_vectors_threshold_squared(p_short_vector_id), ''))::boolean;
+  SELECT (COALESCE((SELECT norm_squared FROM short_vectors WHERE short_vector_id = p_short_vector_id), 0) <= COALESCE(calc_short_vectors_threshold_squared(p_short_vector_id), 0))::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_construction_families_source_field_satisfies_golod_shafare
@@ -1824,7 +1824,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_construction_families_source_field_satisfies_golod_shafare(p_construction_family_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_number_fields_satisfies_golod_shafarevich((SELECT source_number_field FROM construction_families WHERE construction_family_id = p_construction_family_id));
+  SELECT (SELECT calc_number_fields_satisfies_golod_shafarevich(number_field_id) FROM number_fields WHERE number_field_id = (SELECT source_number_field FROM construction_families WHERE construction_family_id = p_construction_family_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_construction_families_source_lattice_is_load_bearing
@@ -1834,7 +1834,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_construction_families_source_lattice_is_load_bearing(p_construction_family_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_minkowski_lattices_is_load_bearing_for_unit_distance_const((SELECT source_minkowski_lattice FROM construction_families WHERE construction_family_id = p_construction_family_id));
+  SELECT (SELECT calc_minkowski_lattices_is_load_bearing_for_unit_distance_const(minkowski_lattice_id) FROM minkowski_lattices WHERE minkowski_lattice_id = (SELECT source_minkowski_lattice FROM construction_families WHERE construction_family_id = p_construction_family_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_construction_instances_param_n
@@ -1880,7 +1880,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_construction_instances_point_count(p_construction_instance_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_point_sets_point_count((SELECT point_set FROM construction_instances WHERE construction_instance_id = p_construction_instance_id));
+  SELECT (SELECT calc_point_sets_point_count(point_set_id) FROM point_sets WHERE point_set_id = (SELECT point_set FROM construction_instances WHERE construction_instance_id = p_construction_instance_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_construction_instances_edge_count
@@ -1890,7 +1890,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_construction_instances_edge_count(p_construction_instance_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_point_sets_unit_distance_pair_count((SELECT point_set FROM construction_instances WHERE construction_instance_id = p_construction_instance_id));
+  SELECT (SELECT calc_point_sets_unit_distance_pair_count(point_set_id) FROM point_sets WHERE point_set_id = (SELECT point_set FROM construction_instances WHERE construction_instance_id = p_construction_instance_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_construction_instances_density_exponent_estimate
@@ -1900,7 +1900,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_construction_instances_density_exponent_estimate(p_construction_instance_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_point_sets_density_exponent_estimate((SELECT point_set FROM construction_instances WHERE construction_instance_id = p_construction_instance_id));
+  SELECT (SELECT calc_point_sets_density_exponent_estimate(point_set_id) FROM point_sets WHERE point_set_id = (SELECT point_set FROM construction_instances WHERE construction_instance_id = p_construction_instance_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_construction_instances_family_is_algebraic
@@ -1911,7 +1911,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_construction_instances_family_is_algebraic(p_construction_instance_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_construction_families_is_algebraic_construction((SELECT construction_family FROM construction_instances WHERE construction_instance_id = p_construction_instance_id));
+  SELECT (SELECT calc_construction_families_is_algebraic_construction(construction_family_id) FROM construction_families WHERE construction_family_id = (SELECT construction_family FROM construction_instances WHERE construction_instance_id = p_construction_instance_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_construction_families_display_name
@@ -2011,7 +2011,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_growth_sequences_max_edge_count(p_growth_sequence_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(MAX((((SELECT calc_point_sets_unit_distance_pair_count(erb_r1.point_set)))::integer)::numeric), 0) FROM construction_instances erb_r1 WHERE construction_family = (SELECT (SELECT NULLIF(construction_family, '') FROM growth_sequences WHERE growth_sequence_id = p_growth_sequence_id))))::integer;
+  SELECT ((SELECT COALESCE(MAX((((SELECT (SELECT calc_point_sets_unit_distance_pair_count(point_set_id) FROM point_sets WHERE point_set_id = erb_r1.point_set)))::integer)::numeric), 0) FROM construction_instances erb_r1 WHERE construction_family = (SELECT (SELECT NULLIF(construction_family, '') FROM growth_sequences WHERE growth_sequence_id = p_growth_sequence_id))))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_growth_sequences_max_observed_density_exponent_estimate
@@ -2020,7 +2020,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_growth_sequences_max_observed_density_exponent_estimate(p_growth_sequence_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COALESCE(MAX((((SELECT calc_point_sets_density_exponent_estimate(erb_r1.point_set)))::numeric)::numeric), 0) FROM construction_instances erb_r1 WHERE construction_family = (SELECT (SELECT NULLIF(construction_family, '') FROM growth_sequences WHERE growth_sequence_id = p_growth_sequence_id))))::numeric;
+  SELECT ((SELECT COALESCE(MAX((((SELECT (SELECT calc_point_sets_density_exponent_estimate(point_set_id) FROM point_sets WHERE point_set_id = erb_r1.point_set)))::numeric)::numeric), 0) FROM construction_instances erb_r1 WHERE construction_family = (SELECT (SELECT NULLIF(construction_family, '') FROM growth_sequences WHERE growth_sequence_id = p_growth_sequence_id))))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- get_asymptotic_lower_bounds_display_name
@@ -2182,7 +2182,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_asymptotic_lower_bounds_witnessed_by_max_density_exponent(p_asymptotic_lower_bound_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_growth_sequences_max_observed_density_exponent_estimate((SELECT growth_sequence FROM asymptotic_lower_bounds WHERE asymptotic_lower_bound_id = p_asymptotic_lower_bound_id));
+  SELECT (SELECT calc_growth_sequences_max_observed_density_exponent_estimate(growth_sequence_id) FROM growth_sequences WHERE growth_sequence_id = (SELECT growth_sequence FROM asymptotic_lower_bounds WHERE asymptotic_lower_bound_id = p_asymptotic_lower_bound_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_asymptotic_lower_bounds_witness_source_family
@@ -2204,7 +2204,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_asymptotic_lower_bounds_witness_family_is_algebraic(p_asymptotic_lower_bound_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_construction_families_is_algebraic_construction(calc_asymptotic_lower_bounds_witness_source_family(p_asymptotic_lower_bound_id));
+  SELECT (SELECT calc_construction_families_is_algebraic_construction(construction_family_id) FROM construction_families WHERE construction_family_id = calc_asymptotic_lower_bounds_witness_source_family(p_asymptotic_lower_bound_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_asymptotic_functions_display_name
@@ -2257,7 +2257,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_asymptotic_lower_bounds_witness_consistent(p_asymptotic_lower_bound_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (COALESCE(calc_asymptotic_lower_bounds_witnessed_by_max_density_exponent(p_asymptotic_lower_bound_id), '') >= COALESCE((SELECT exponent FROM asymptotic_lower_bounds WHERE asymptotic_lower_bound_id = p_asymptotic_lower_bound_id), ''))::boolean;
+  SELECT (COALESCE(calc_asymptotic_lower_bounds_witnessed_by_max_density_exponent(p_asymptotic_lower_bound_id), 0) >= COALESCE((SELECT exponent FROM asymptotic_lower_bounds WHERE asymptotic_lower_bound_id = p_asymptotic_lower_bound_id), 0))::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_asymptotic_lower_bounds_is_algebraically_anchored
@@ -2352,7 +2352,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_theorems_anchored_bound_is_superlinear(p_theorem_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_asymptotic_lower_bounds_is_superlinear((SELECT anchored_lower_bound FROM theorems WHERE theorem_id = p_theorem_id));
+  SELECT (SELECT calc_asymptotic_lower_bounds_is_superlinear(asymptotic_lower_bound_id) FROM asymptotic_lower_bounds WHERE asymptotic_lower_bound_id = (SELECT anchored_lower_bound FROM theorems WHERE theorem_id = p_theorem_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_theorems_anchored_bound_witness_consistent
@@ -2363,7 +2363,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_theorems_anchored_bound_witness_consistent(p_theorem_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_asymptotic_lower_bounds_witness_consistent((SELECT anchored_lower_bound FROM theorems WHERE theorem_id = p_theorem_id));
+  SELECT (SELECT calc_asymptotic_lower_bounds_witness_consistent(asymptotic_lower_bound_id) FROM asymptotic_lower_bounds WHERE asymptotic_lower_bound_id = (SELECT anchored_lower_bound FROM theorems WHERE theorem_id = p_theorem_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_theorems_anchored_bound_is_algebraically_anchored
@@ -2374,7 +2374,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_theorems_anchored_bound_is_algebraically_anchored(p_theorem_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_asymptotic_lower_bounds_is_algebraically_anchored((SELECT anchored_lower_bound FROM theorems WHERE theorem_id = p_theorem_id));
+  SELECT (SELECT calc_asymptotic_lower_bounds_is_algebraically_anchored(asymptotic_lower_bound_id) FROM asymptotic_lower_bounds WHERE asymptotic_lower_bound_id = (SELECT anchored_lower_bound FROM theorems WHERE theorem_id = p_theorem_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_theorems_applies_to_function
@@ -2396,7 +2396,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_theorems_anchored_bound_all_obligations_satisfied(p_theorem_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_asymptotic_lower_bounds_all_obligations_satisfied((SELECT anchored_lower_bound FROM theorems WHERE theorem_id = p_theorem_id));
+  SELECT (SELECT calc_asymptotic_lower_bounds_all_obligations_satisfied(asymptotic_lower_bound_id) FROM asymptotic_lower_bounds WHERE asymptotic_lower_bound_id = (SELECT anchored_lower_bound FROM theorems WHERE theorem_id = p_theorem_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_theorems_anchored_bound_open_obligation_count
@@ -2406,7 +2406,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_theorems_anchored_bound_open_obligation_count(p_theorem_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_asymptotic_lower_bounds_open_obligation_count((SELECT anchored_lower_bound FROM theorems WHERE theorem_id = p_theorem_id));
+  SELECT (SELECT calc_asymptotic_lower_bounds_open_obligation_count(asymptotic_lower_bound_id) FROM asymptotic_lower_bounds WHERE asymptotic_lower_bound_id = (SELECT anchored_lower_bound FROM theorems WHERE theorem_id = p_theorem_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_theorems_anchored_bound_is_currently_valid
@@ -2428,7 +2428,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_theorems_anchored_bound_is_auditable_via_its_pathway(p_theorem_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_asymptotic_lower_bounds_is_auditable_via_its_pathway((SELECT anchored_lower_bound FROM theorems WHERE theorem_id = p_theorem_id));
+  SELECT (SELECT calc_asymptotic_lower_bounds_is_auditable_via_its_pathway(asymptotic_lower_bound_id) FROM asymptotic_lower_bounds WHERE asymptotic_lower_bound_id = (SELECT anchored_lower_bound FROM theorems WHERE theorem_id = p_theorem_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_theorems_name
@@ -2561,7 +2561,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_minkowski_embeddings_ambient_dimension(p_minkowski_embedding_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_number_fields_ambient_lattice_dimension((SELECT number_field FROM minkowski_embeddings WHERE minkowski_embedding_id = p_minkowski_embedding_id));
+  SELECT (SELECT calc_number_fields_ambient_lattice_dimension(number_field_id) FROM number_fields WHERE number_field_id = (SELECT number_field FROM minkowski_embeddings WHERE minkowski_embedding_id = p_minkowski_embedding_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_minkowski_embeddings_target_lattice_dimension
@@ -2571,7 +2571,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_minkowski_embeddings_target_lattice_dimension(p_minkowski_embedding_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_minkowski_lattices_dimension((SELECT target_lattice FROM minkowski_embeddings WHERE minkowski_embedding_id = p_minkowski_embedding_id));
+  SELECT (SELECT calc_minkowski_lattices_dimension(minkowski_lattice_id) FROM minkowski_lattices WHERE minkowski_lattice_id = (SELECT target_lattice FROM minkowski_embeddings WHERE minkowski_embedding_id = p_minkowski_embedding_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_minkowski_embeddings_name
@@ -2599,7 +2599,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_gram_matrices_dimension(p_gram_matrix_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_minkowski_lattices_dimension((SELECT minkowski_lattice FROM gram_matrices WHERE gram_matrix_id = p_gram_matrix_id));
+  SELECT (SELECT calc_minkowski_lattices_dimension(minkowski_lattice_id) FROM minkowski_lattices WHERE minkowski_lattice_id = (SELECT minkowski_lattice FROM gram_matrices WHERE gram_matrix_id = p_gram_matrix_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_gram_matrices_lattice_determinant
@@ -2638,7 +2638,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_planar_projections_source_lattice_is_load_bearing(p_planar_projection_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_minkowski_lattices_is_load_bearing_for_unit_distance_const((SELECT source_lattice FROM planar_projections WHERE planar_projection_id = p_planar_projection_id));
+  SELECT (SELECT calc_minkowski_lattices_is_load_bearing_for_unit_distance_const(minkowski_lattice_id) FROM minkowski_lattices WHERE minkowski_lattice_id = (SELECT source_lattice FROM planar_projections WHERE planar_projection_id = p_planar_projection_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_projected_short_vectors_projected_x
@@ -2707,7 +2707,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_planar_projections_unit_distance_vector_count(p_planar_projection_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM projected_short_vectors erb_r1 WHERE planar_projection = (SELECT (SELECT NULLIF(planar_projection_id, '') FROM planar_projections WHERE planar_projection_id = p_planar_projection_id)) AND ((SELECT (COALESCE(calc_projected_short_vectors_distance_squared_from_unit(erb_r1.projected_short_vector_id), '') <= COALESCE(erb_r1.unit_tolerance, ''))::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM projected_short_vectors erb_r1 WHERE planar_projection = (SELECT (SELECT NULLIF(planar_projection_id, '') FROM planar_projections WHERE planar_projection_id = p_planar_projection_id)) AND ((SELECT (COALESCE(calc_projected_short_vectors_distance_squared_from_unit(erb_r1.projected_short_vector_id), 0) <= COALESCE(erb_r1.unit_tolerance, 0))::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_planar_projections_unit_distance_vector_yield
@@ -2737,7 +2737,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_projected_short_vectors_source_is_short(p_projected_short_vector_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_short_vectors_is_short((SELECT short_vector FROM projected_short_vectors WHERE projected_short_vector_id = p_projected_short_vector_id));
+  SELECT (SELECT calc_short_vectors_is_short(short_vector_id) FROM short_vectors WHERE short_vector_id = (SELECT short_vector FROM projected_short_vectors WHERE projected_short_vector_id = p_projected_short_vector_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_projected_short_vectors_name
@@ -2793,7 +2793,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_projected_short_vectors_projects_to_unit_distance_vector(p_projected_short_vector_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (COALESCE(calc_projected_short_vectors_distance_squared_from_unit(p_projected_short_vector_id), '') <= COALESCE((SELECT unit_tolerance FROM projected_short_vectors WHERE projected_short_vector_id = p_projected_short_vector_id), ''))::boolean;
+  SELECT (COALESCE(calc_projected_short_vectors_distance_squared_from_unit(p_projected_short_vector_id), 0) <= COALESCE((SELECT unit_tolerance FROM projected_short_vectors WHERE projected_short_vector_id = p_projected_short_vector_id), 0))::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_projected_short_vectors_is_valid_witness
@@ -2941,7 +2941,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_golod_shafarevich_criteria_relation_count_exceeds_threshol(p_golod_shafarevich_criterion_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (COALESCE((SELECT relation_count_r FROM golod_shafarevich_criteria WHERE golod_shafarevich_criterion_id = p_golod_shafarevich_criterion_id), '') > COALESCE(calc_golod_shafarevich_criteria_criterion_threshold(p_golod_shafarevich_criterion_id), ''))::boolean;
+  SELECT (COALESCE((SELECT relation_count_r FROM golod_shafarevich_criteria WHERE golod_shafarevich_criterion_id = p_golod_shafarevich_criterion_id), 0) > COALESCE(calc_golod_shafarevich_criteria_criterion_threshold(p_golod_shafarevich_criterion_id), 0))::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_golod_shafarevich_criteria_satisfies_golod_shafarevich_tow

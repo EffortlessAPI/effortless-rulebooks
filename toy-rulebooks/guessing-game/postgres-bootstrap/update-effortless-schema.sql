@@ -324,6 +324,26 @@ RETURNS TEXT AS $$
   WITH __erb_dedup_v1 AS (SELECT calc_形状_边的数量(p_形状id) AS val) SELECT (CASE WHEN ((SELECT val FROM __erb_dedup_v1))::text = (0)::text THEN '空' WHEN ((SELECT val FROM __erb_dedup_v1))::text = (1)::text THEN '点' WHEN ((SELECT val FROM __erb_dedup_v1))::text = (2)::text THEN '线' WHEN ((SELECT val FROM __erb_dedup_v1))::text = (3)::text THEN '三角形' WHEN ((SELECT val FROM __erb_dedup_v1))::text = (4)::text THEN '正方形' ELSE '--' END)::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_形状_边标签
+-- Field: 形状.边标签
+-- Type: aggregation | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_形状_边标签(p_形状id TEXT)
+RETURNS TEXT AS $$
+  SELECT (((SELECT COALESCE(string_agg(标签::text, ', ' ORDER BY 边id::text COLLATE "C"), '') FROM 边 WHERE 形状 = p_形状id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_形状_边长
+-- Field: 形状.边长
+-- Type: aggregation | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_形状_边长(p_形状id TEXT)
+RETURNS TEXT AS $$
+  SELECT (((SELECT COALESCE(string_agg(长度::text, ', ' ORDER BY 边id::text COLLATE "C"), '') FROM 边 WHERE 形状 = p_形状id)))::text;
+$$ LANGUAGE sql STABLE;
+
 -- calc_形状_边的数量
 -- Field: 形状.边的数量
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -331,6 +351,16 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_形状_边的数量(p_形状id TEXT)
 RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM 边 WHERE 形状 = (SELECT NULLIF(形状id, '') FROM 形状 WHERE 形状id = p_形状id)))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_形状_边角
+-- Field: 形状.边角
+-- Type: aggregation | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_形状_边角(p_形状id TEXT)
+RETURNS TEXT AS $$
+  SELECT (((SELECT COALESCE(string_agg(角度::text, ', ' ORDER BY 边id::text COLLATE "C"), '') FROM 边 WHERE 形状 = p_形状id)))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_形状_角度总和
@@ -376,7 +406,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_边_形状的最大边长(p_边id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_形状_最大边长((SELECT 形状 FROM 边 WHERE 边id = p_边id));
+  SELECT (SELECT calc_形状_最大边长(形状id) FROM 形状 WHERE 形状id = (SELECT 形状 FROM 边 WHERE 边id = p_边id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_边_边的数量
@@ -386,7 +416,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_边_边的数量(p_边id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_形状_边的数量((SELECT 形状 FROM 边 WHERE 边id = p_边id));
+  SELECT (SELECT calc_形状_边的数量(形状id) FROM 形状 WHERE 形状id = (SELECT 形状 FROM 边 WHERE 边id = p_边id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_边_形状类型
@@ -396,7 +426,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_边_形状类型(p_边id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_形状_边的类型((SELECT 形状 FROM 边 WHERE 边id = p_边id));
+  SELECT (SELECT calc_形状_边的类型(形状id) FROM 形状 WHERE 形状id = (SELECT 形状 FROM 边 WHERE 边id = p_边id));
 $$ LANGUAGE sql STABLE;
 
 -- get_形状_名称
@@ -489,7 +519,10 @@ SELECT
   t.名称,
   calc_形状_edges(t.形状id) AS edges,
   calc_形状_边的类型(t.形状id) AS 边的类型,
+  calc_形状_边标签(t.形状id) AS 边标签,                                                   -- The 标签 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.
+  calc_形状_边长(t.形状id) AS 边长,                                                     -- The 长度 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.
   calc_形状_边的数量(t.形状id) AS 边的数量,
+  calc_形状_边角(t.形状id) AS 边角,                                                     -- The 角度 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.
   calc_形状_角度总和(t.形状id) AS 角度总和,
   calc_形状_最大边长(t.形状id) AS 最大边长,
   calc_形状_非斜边角度总和(t.形状id) AS 非斜边角度总和,

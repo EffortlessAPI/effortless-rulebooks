@@ -2169,7 +2169,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": "representative-example",
         "Name": "audit-c-0002-2026-05-25t14-30-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 4475
+        "EntryAgeHours": 4579
       },
       {
         "AuditLogEntrieId": "audit-0002-scheduled",
@@ -2187,7 +2187,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": "manager-example",
         "Name": "audit-c-0002-2026-05-26t09-10-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 4456
+        "EntryAgeHours": 4560
       },
       {
         "AuditLogEntrieId": "audit-0003-dismissed",
@@ -2205,7 +2205,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": "manager-example",
         "Name": "audit-c-0003-2026-04-15t15-00-00-review-decision",
         "IsOverrideAction": false,
-        "EntryAgeHours": 5434
+        "EntryAgeHours": 5538
       },
       {
         "AuditLogEntrieId": "audit-0003-notowed-override",
@@ -2223,7 +2223,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": "admin-example",
         "Name": "audit-c-0003-2026-04-15t15-05-00-override",
         "IsOverrideAction": true,
-        "EntryAgeHours": 5434
+        "EntryAgeHours": 5538
       },
       {
         "AuditLogEntrieId": "audit-0005-paid",
@@ -2241,7 +2241,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": "representative-example",
         "Name": "audit-c-0005-2026-05-18t19-22-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 4638
+        "EntryAgeHours": 4742
       },
       {
         "AuditLogEntrieId": "audit-0004-late",
@@ -2258,7 +2258,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": null,
         "Name": "audit-c-0004-2026-03-01t00-00-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 6529
+        "EntryAgeHours": 6633
       },
       {
         "AuditLogEntrieId": "audit-0001-overdue",
@@ -2275,7 +2275,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": null,
         "Name": "audit-c-0001-2026-05-22t00-00-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 4561
+        "EntryAgeHours": 4665
       }
     ]
   },
@@ -8435,7 +8435,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-06T12:00:00Z",
         "ModifiedBy": "admin-example",
         "Name": "wq-citations-tc-2026-0001",
-        "DueInDays": -189,
+        "DueInDays": -194,
         "IsOverdue": true,
         "UrgencyBucket": "urgent",
         "IsUrgent": true
@@ -8453,7 +8453,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-06T12:00:00Z",
         "ModifiedBy": "admin-example",
         "Name": "wq-citations-tc-2026-0006",
-        "DueInDays": -156,
+        "DueInDays": -161,
         "IsOverdue": true,
         "UrgencyBucket": "urgent",
         "IsUrgent": true
@@ -8471,7 +8471,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-06T12:00:00Z",
         "ModifiedBy": "admin-example",
         "Name": "wq-citations-tc-2026-0002",
-        "DueInDays": -160,
+        "DueInDays": -165,
         "IsOverdue": true,
         "UrgencyBucket": "urgent",
         "IsUrgent": true
@@ -8489,7 +8489,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-06T12:00:00Z",
         "ModifiedBy": "admin-example",
         "Name": "wq-citations-tc-2026-0004",
-        "DueInDays": -226,
+        "DueInDays": -231,
         "IsOverdue": true,
         "UrgencyBucket": "urgent",
         "IsUrgent": true
@@ -48730,6 +48730,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValueType": "object",
         "StringValue": null,
         "JsonValue": "{\"version\": \"1\", \"claim-ref-source\": \"folder-slug\", \"manifest-filename\": \"claim-datapoints.json\", \"minimum-import-fields\": [\"client-name\", \"claim-number\"], \"llm\": {\"use-llm-parameter\": \"optional-on-transitions\", \"default\": false, \"fail-loud-without-key\": true, \"lazy-enrich-default\": true, \"rep-initiated-claim-update\": \"allowed-gated\"}, \"stale\": {\"definition\": \"per-file local.mtime < remote.mtime OR local missing\", \"computed-in\": \"rulebook-views\", \"workbench-window-days-default\": 14}, \"cache\": {\"layout\": \"{sftp-local-dir}/{claim-ref}/\", \"pull-granularity\": \"per-file\"}, \"sftp\": {\"remote-dir-poc\": \"/Examples\", \"remote-dir-production\": \"/LiveClaims\", \"port\": 8000}}"
+      },
+      {
+        "MetaKey": "answer-key-as-of",
+        "Name": "answer-key-as-of",
+        "ValueType": "string",
+        "StringValue": "2026-12-02T09:00:48Z",
+        "JsonValue": null
       }
     ]
   },
@@ -76599,4 +76606,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "BuildPhases": "build phase"
     }
   }
-}, stamp: "00af172fffa3cb40" };
+}, stamp: "33edad7b2134ccb7" };

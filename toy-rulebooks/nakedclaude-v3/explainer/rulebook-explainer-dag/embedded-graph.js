@@ -136,7 +136,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "datatype": "string",
         "type": "calculated",
         "nullable": true,
-        "formula": "=\"Unable to generate formula\""
+        "formula": "=AVERAGEIFS(Orders!{{OrderTotal}}, Orders!{{Customer}}, Customers!{{CustomerId}})"
       },
       {
         "name": "LifetimeMarginPercent",
@@ -157,14 +157,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "datatype": "string",
         "type": "calculated",
         "nullable": true,
-        "formula": "=\"Unable to generate formula\""
+        "formula": "=DATETIME_DIFF(TODAY(), MAXIFS(Orders!{{OrderDate}}, Orders!{{Customer}}, Customers!{{CustomerId}}), \"days\")"
       },
       {
         "name": "CountOfMultiplePaymentOrders",
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=COUNTIFS(Orders!{{Customer}}, Customers!{{CustomerId}})"
+        "formula": "=COUNTIFS(Orders!{{Customer}}, Customers!{{CustomerId}}, Orders!{{IsMultiPaymentOrder}}, TRUE())"
       },
       {
         "name": "HasMultiPaymentOrders",
@@ -181,7 +181,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "CustomerId": "bobby",
         "IsStopped": true,
         "StatusDisplayName": "Pending",
-        "AverageOrderValue": "Unable to generate formula",
+        "AverageOrderValue": "145.63",
         "CountOfMultiplePaymentOrders": 0,
         "Email": "bob@launchpad.example",
         "Name": "Bobby",
@@ -189,11 +189,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "CreatedAt": "2025-08-14T09:30:00Z",
         "ShippingAddress": "742 Evergreen Terrace\nSpringfield, OR 97477",
         "Notes": "A customer currently in launch.",
-        "StatusIsBlocking": "True",
+        "StatusIsBlocking": true,
         "Phone": "+1-415-555-0101",
-        "CustomerSinceDays": 285,
+        "CustomerSinceDays": 475,
         "BillingAddress": "742 Evergreen Terrace\nSpringfield, OR 97477",
-        "DaysSinceLastOrder": "Unable to generate formula",
+        "DaysSinceLastOrder": "285",
         "Orders": "bobby-1001, bobby-1042",
         "Status": "pending",
         "StatusDescription": "This status shows the customer or request is pending further action or review.",
@@ -204,7 +204,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "CustomerId": "alice-johnson",
         "IsStopped": true,
         "StatusDisplayName": "New",
-        "AverageOrderValue": "Unable to generate formula",
+        "AverageOrderValue": "4770.44",
         "CountOfMultiplePaymentOrders": 1,
         "Email": "alice.johnson@northwind.example",
         "Name": "Alice Johnson",
@@ -213,11 +213,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ShippingAddress": "500 Pine St, Suite 200\nSeattle, WA 98101",
         "Notes": "Initial mock entry for Alice.",
         "HasMultiPaymentOrders": true,
-        "StatusIsBlocking": "",
+        "StatusIsBlocking": false,
         "Phone": "+1-206-555-0142",
-        "CustomerSinceDays": 266,
+        "CustomerSinceDays": 456,
         "BillingAddress": "500 Pine St, Suite 200\nSeattle, WA 98101",
-        "DaysSinceLastOrder": "Unable to generate formula",
+        "DaysSinceLastOrder": "423",
         "Orders": "alice-johnson-1010",
         "Status": "new",
         "StatusDescription": "This status indicates a newly created customer or request that has not yet been processed.",
@@ -226,7 +226,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "CustomerId": "brian-lee",
         "StatusDisplayName": "New",
-        "AverageOrderValue": "Unable to generate formula",
+        "AverageOrderValue": "649.51",
         "CountOfMultiplePaymentOrders": 0,
         "Email": "brian.lee@contoso.example",
         "Name": "Brian Lee",
@@ -234,11 +234,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "CreatedAt": "2025-10-11T11:00:00Z",
         "ShippingAddress": "90 Industrial Way (Loading Dock B)\nAustin, TX 78701",
         "Notes": "Initial mock entry for Brian.",
-        "StatusIsBlocking": "",
+        "StatusIsBlocking": false,
         "Phone": "+1-512-555-0177",
-        "CustomerSinceDays": 227,
+        "CustomerSinceDays": 417,
         "BillingAddress": "88 Industrial Way\nAustin, TX 78701",
-        "DaysSinceLastOrder": "Unable to generate formula",
+        "DaysSinceLastOrder": "385",
         "Orders": "brian-lee-1018",
         "Status": "new",
         "StatusDescription": "This status indicates a newly created customer or request that has not yet been processed.",
@@ -249,7 +249,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "CustomerId": "carla-smith",
         "StatusDisplayName": "Delayed",
-        "AverageOrderValue": "Unable to generate formula",
+        "AverageOrderValue": "221.70",
         "CountOfMultiplePaymentOrders": 0,
         "Email": "carla.smith@bluewave.example",
         "Name": "Carla Smith",
@@ -257,11 +257,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "CreatedAt": "2025-11-22T16:45:00Z",
         "ShippingAddress": "1200 Ocean Dr\nMiami, FL 33139",
         "Notes": "Initial mock entry for Carla.",
-        "StatusIsBlocking": "True",
+        "StatusIsBlocking": true,
         "Phone": "+1-305-555-0188",
-        "CustomerSinceDays": 185,
+        "CustomerSinceDays": 375,
         "BillingAddress": "1200 Ocean Dr\nMiami, FL 33139",
-        "DaysSinceLastOrder": "Unable to generate formula",
+        "DaysSinceLastOrder": "308",
         "Orders": "carla-smith-1024, carla-smith-1037",
         "Status": "delayed",
         "StatusDescription": "This status is used when the customer or request has been delayed and is not progressing as scheduled.",
@@ -273,7 +273,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "CustomerId": "caroline",
         "IsStopped": true,
         "StatusDisplayName": "Processing",
-        "AverageOrderValue": "Unable to generate formula",
+        "AverageOrderValue": "126.82",
         "CountOfMultiplePaymentOrders": 1,
         "Email": "caroline@solo.example",
         "Name": "Caroline",
@@ -281,11 +281,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "CreatedAt": "2026-01-08T08:20:00Z",
         "ShippingAddress": "23 Hudson Lane\nBrooklyn, NY 11201",
         "HasMultiPaymentOrders": true,
-        "StatusIsBlocking": "",
+        "StatusIsBlocking": false,
         "Phone": "+1-718-555-0199",
-        "CustomerSinceDays": 138,
+        "CustomerSinceDays": 328,
         "BillingAddress": "23 Hudson Lane\nBrooklyn, NY 11201",
-        "DaysSinceLastOrder": "Unable to generate formula",
+        "DaysSinceLastOrder": "265",
         "Orders": "caroline-1045",
         "Status": "processing",
         "StatusDescription": "This status means the customer or request is currently being processed.",
@@ -782,7 +782,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "datatype": "datetime",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=SUMIFS(Payments!{{PaymentDate}}, Payments!{{Order}}, Orders!{{OrderId}})"
+        "formula": "=MAXIFS(Payments!{{PaymentDate}}, Payments!{{Order}}, Orders!{{OrderId}})"
       },
       {
         "name": "PaymentStatusLabel",
@@ -797,19 +797,19 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "data": [
       {
         "OrderId": "bobby-1042",
-        "OrderTotal": 134.52915000000002,
+        "OrderTotal": 134.52915,
         "TotalPaid": 0,
         "ShippingAddress": "742 Evergreen Terrace\nSpringfield, OR 97477",
         "AmountDue": 134.53,
         "ItemCount": 2,
-        "TaxAmount": 10.539150000000001,
+        "TaxAmount": 10.53915,
         "OrderDate": "2026-02-20T13:15:00Z",
         "OrderStatus": "Pending",
         "PaymentCount": 1,
-        "SubTotal": 123.99000000000001,
+        "SubTotal": 123.99,
         "TotalQuantity": 2,
         "Notes": "Awaiting payment confirmation. Customer is on-hold.",
-        "LastPaymentDate": "2026-02-20",
+        "LastPaymentDate": "2026-02-20T07:20:00-06:00",
         "PaymentStatusLabel": "Unpaid",
         "Name": "bobby-1042",
         "OrderLineItems": "bobby-1042-line-1, bobby-1042-line-2",
@@ -837,7 +837,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SubTotal": 116.48,
         "TotalQuantity": 4,
         "Notes": "First-time customer. Marketing wants white-glove handling.",
-        "LastPaymentDate": "2026-03-12",
+        "LastPaymentDate": "2026-03-12T06:30:00-05:00",
         "PaymentStatusLabel": "Paid",
         "Name": "caroline-1045",
         "OrderLineItems": "caroline-1045-line-1, caroline-1045-line-2, caroline-1045-line-3",
@@ -850,7 +850,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "OrderId": "alice-johnson-1010",
         "OrderTotal": 4770.440325,
-        "TotalPaid": 4770.4400000000005,
+        "TotalPaid": 4770.44,
         "ShippingAddress": "500 Pine St, Suite 200\nSeattle, WA 98101",
         "AmountDue": 0,
         "ItemCount": 4,
@@ -863,7 +863,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SubTotal": 4332.825,
         "TotalQuantity": 250,
         "Notes": "Bulk order for Q4 inventory.",
-        "LastPaymentDate": "2025-10-12",
+        "LastPaymentDate": "2025-10-12T06:30:00-05:00",
         "PaymentStatusLabel": "Paid",
         "Name": "alice-johnson-1010",
         "OrderLineItems": "alice-johnson-1010-line-1, alice-johnson-1010-line-2, alice-johnson-1010-line-3, alice-johnson-1010-line-4",
@@ -875,7 +875,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       },
       {
         "OrderId": "bobby-1001",
-        "OrderTotal": 156.73909999999998,
+        "OrderTotal": 156.7391,
         "TotalPaid": 156.74,
         "ShippingAddress": "742 Evergreen Terrace\nSpringfield, OR 97477",
         "AmountDue": 0,
@@ -885,10 +885,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "IsPaidInFull": true,
         "OrderStatus": "Delivered",
         "PaymentCount": 1,
-        "SubTotal": 144.45999999999998,
+        "SubTotal": 144.46,
         "TotalQuantity": 7,
         "Notes": "Customer requested gift wrap.",
-        "LastPaymentDate": "2025-09-15",
+        "LastPaymentDate": "2025-09-15T05:35:00-05:00",
         "PaymentStatusLabel": "Paid",
         "Name": "bobby-1001",
         "OrderLineItems": "bobby-1001-line-1, bobby-1001-line-2, bobby-1001-line-3",
@@ -906,14 +906,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ShippingAddress": "1200 Ocean Dr\nMiami, FL 33139",
         "AmountDue": 239.68,
         "ItemCount": 2,
-        "TaxAmount": 15.680000000000001,
+        "TaxAmount": 15.68,
         "OrderDate": "2025-12-01T11:20:00Z",
         "OrderStatus": "Returned",
         "PaymentCount": 1,
         "SubTotal": 224,
         "TotalQuantity": 4,
         "Notes": "Customer reported damaged shipment; full return processed.",
-        "LastPaymentDate": "2025-12-01",
+        "LastPaymentDate": "2025-12-01T05:25:00-06:00",
         "PaymentStatusLabel": "Unpaid",
         "Name": "carla-smith-1024",
         "OrderLineItems": "carla-smith-1024-line-1, carla-smith-1024-line-2",
@@ -932,7 +932,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ShippingAddress": "1200 Ocean Dr\nMiami, FL 33139",
         "AmountDue": 0,
         "ItemCount": 2,
-        "TaxAmount": 13.328000000000001,
+        "TaxAmount": 13.328,
         "OrderDate": "2026-01-28T14:00:00Z",
         "IsPaidInFull": true,
         "OrderStatus": "Processing",
@@ -940,7 +940,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SubTotal": 190.4,
         "TotalQuantity": 4,
         "Notes": "Replacement order following 1024.",
-        "LastPaymentDate": "2026-01-28",
+        "LastPaymentDate": "2026-01-28T08:05:00-06:00",
         "PaymentStatusLabel": "Paid",
         "Name": "carla-smith-1037",
         "OrderLineItems": "carla-smith-1037-line-1, carla-smith-1037-line-2",
@@ -958,7 +958,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ShippingAddress": "90 Industrial Way (Loading Dock B)\nAustin, TX 78701",
         "AmountDue": 0,
         "ItemCount": 2,
-        "TaxAmount": 49.500989999999994,
+        "TaxAmount": 49.50099,
         "OrderDate": "2025-11-12T15:45:00Z",
         "IsPaidInFull": true,
         "OrderStatus": "Delivered",
@@ -966,7 +966,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SubTotal": 600.012,
         "TotalQuantity": 36,
         "Notes": "Deliver to loading dock B between 8am-4pm.",
-        "LastPaymentDate": "2025-11-15",
+        "LastPaymentDate": "2025-11-15T03:00:00-06:00",
         "PaymentStatusLabel": "Paid",
         "Name": "brian-lee-1018",
         "OrderLineItems": "brian-lee-1018-line-1, brian-lee-1018-line-2",
@@ -1140,7 +1140,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Quantity": 25,
         "Notes": "Bulk pricing tier 1.",
         "UnitPrice": 35.99,
-        "DiscountAmount": 89.97500000000001,
+        "DiscountAmount": 89.975,
         "SubTotal": 809.775,
         "LineNumber": "2",
         "DiscountPercent": 0.1,
@@ -1154,7 +1154,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Quantity": 24,
         "Notes": "Volume discount.",
         "UnitPrice": 11.4,
-        "DiscountAmount": 13.680000000000001,
+        "DiscountAmount": 13.68,
         "SubTotal": 259.92,
         "LineNumber": "2",
         "DiscountPercent": 0.05,
@@ -1182,7 +1182,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Quantity": 12,
         "Notes": "Volume discount.",
         "UnitPrice": 31.49,
-        "DiscountAmount": 37.788000000000004,
+        "DiscountAmount": 37.788,
         "SubTotal": 340.092,
         "LineNumber": "1",
         "DiscountPercent": 0.1,
@@ -1248,11 +1248,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "OrderLineItemId": "alice-johnson-1010-line-1",
         "Name": "alice-johnson-1010-line-1",
         "Order": "alice-johnson-1010",
-        "PreDiscount": 899.4999999999999,
+        "PreDiscount": 899.5,
         "Quantity": 50,
         "Notes": "Bulk pricing tier 1.",
         "UnitPrice": 17.99,
-        "DiscountAmount": 89.94999999999999,
+        "DiscountAmount": 89.95,
         "SubTotal": 809.55,
         "LineNumber": "1",
         "DiscountPercent": 0.1,
@@ -1468,16 +1468,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "caroline-1045-pmt-1",
         "PaymentStatus": "Failed",
-        "OrderAmountDue": "0",
+        "OrderAmountDue": 0.0,
         "Name": "caroline-1045-pmt-1",
-        "OrderIsPaidInFull": "True",
-        "OrderDate": "2026-03-12",
+        "OrderIsPaidInFull": true,
+        "OrderDate": "2026-03-12T05:00:00-05:00",
         "PaymentDate": "2026-03-12T10:05:00Z",
         "Amount": 126.82,
         "Notes": "Card declined; customer to retry.",
         "TransactionId": "ch_failed_9981",
         "PaymentMethod": "CreditCard",
-        "OrderTotal": "126.8176",
+        "OrderTotal": 126.8176,
         "PaymentNumber": "1",
         "OrderNumber": "1045",
         "OrderStatus": "New",
@@ -1488,17 +1488,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "caroline-1045-pmt-2",
         "PaymentStatus": "Completed",
-        "OrderAmountDue": "0",
+        "OrderAmountDue": 0.0,
         "Name": "caroline-1045-pmt-2",
-        "OrderIsPaidInFull": "True",
-        "OrderDate": "2026-03-12",
+        "OrderIsPaidInFull": true,
+        "OrderDate": "2026-03-12T05:00:00-05:00",
         "PaymentDate": "2026-03-12T11:30:00Z",
         "Amount": 126.82,
         "Notes": "Customer paid in cash at pickup.",
         "TransactionId": "CASH-NY-20260312-001",
         "PaymentMethod": "Cash",
         "IsCompleted": true,
-        "OrderTotal": "126.8176",
+        "OrderTotal": 126.8176,
         "PaymentNumber": "2",
         "OrderNumber": "1045",
         "OrderStatus": "New",
@@ -1508,17 +1508,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "alice-johnson-1010-pmt-2",
         "PaymentStatus": "Completed",
-        "OrderAmountDue": "0",
+        "OrderAmountDue": 0.0,
         "Name": "alice-johnson-1010-pmt-2",
-        "OrderIsPaidInFull": "True",
-        "OrderDate": "2025-10-05",
+        "OrderIsPaidInFull": true,
+        "OrderDate": "2025-10-05T04:00:00-05:00",
         "PaymentDate": "2025-10-12T11:30:00Z",
         "Amount": 3270.44,
         "Notes": "Final balance.",
         "TransactionId": "wire_NWT_20251012_b",
         "PaymentMethod": "BankTransfer",
         "IsCompleted": true,
-        "OrderTotal": "4770.440325",
+        "OrderTotal": 4770.440325,
         "PaymentNumber": "2",
         "OrderNumber": "1010",
         "OrderStatus": "Shipped",
@@ -1528,15 +1528,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "carla-smith-1024-pmt-1",
         "PaymentStatus": "Refunded",
-        "OrderAmountDue": "239.68",
+        "OrderAmountDue": 239.68,
         "Name": "carla-smith-1024-pmt-1",
-        "OrderDate": "2025-12-01",
+        "OrderDate": "2025-12-01T05:20:00-06:00",
         "PaymentDate": "2025-12-01T11:25:00Z",
         "Amount": 239.68,
         "Notes": "Refunded in full on 2025-12-08 due to damaged shipment.",
         "TransactionId": "ch_3PrB9y3lM8No0OcS",
         "PaymentMethod": "CreditCard",
-        "OrderTotal": "239.68",
+        "OrderTotal": 239.68,
         "PaymentNumber": "1",
         "OrderNumber": "1024",
         "OrderStatus": "Returned",
@@ -1548,17 +1548,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "brian-lee-1018-pmt-1",
         "PaymentStatus": "Completed",
-        "OrderAmountDue": "0",
+        "OrderAmountDue": 0.0,
         "Name": "brian-lee-1018-pmt-1",
-        "OrderIsPaidInFull": "True",
-        "OrderDate": "2025-11-12",
+        "OrderIsPaidInFull": true,
+        "OrderDate": "2025-11-12T09:45:00-06:00",
         "PaymentDate": "2025-11-15T09:00:00Z",
         "Amount": 649.51,
         "Notes": "Net-30 paid early.",
         "TransactionId": "CHK-4471",
         "PaymentMethod": "Check",
         "IsCompleted": true,
-        "OrderTotal": "649.51299",
+        "OrderTotal": 649.51299,
         "PaymentNumber": "1",
         "OrderNumber": "1018",
         "OrderStatus": "Delivered",
@@ -1568,17 +1568,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "alice-johnson-1010-pmt-1",
         "PaymentStatus": "Completed",
-        "OrderAmountDue": "0",
+        "OrderAmountDue": 0.0,
         "Name": "alice-johnson-1010-pmt-1",
-        "OrderIsPaidInFull": "True",
-        "OrderDate": "2025-10-05",
+        "OrderIsPaidInFull": true,
+        "OrderDate": "2025-10-05T04:00:00-05:00",
         "PaymentDate": "2025-10-05T09:05:00Z",
         "Amount": 1500,
         "Notes": "Deposit payment.",
         "TransactionId": "wire_NWT_20251005_a",
         "PaymentMethod": "BankTransfer",
         "IsCompleted": true,
-        "OrderTotal": "4770.440325",
+        "OrderTotal": 4770.440325,
         "PaymentNumber": "1",
         "OrderNumber": "1010",
         "OrderStatus": "Shipped",
@@ -1588,17 +1588,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "bobby-1001-pmt-1",
         "PaymentStatus": "Completed",
-        "OrderAmountDue": "0",
+        "OrderAmountDue": 0.0,
         "Name": "bobby-1001-pmt-1",
-        "OrderIsPaidInFull": "True",
-        "OrderDate": "2025-09-15",
+        "OrderIsPaidInFull": true,
+        "OrderDate": "2025-09-15T05:30:00-05:00",
         "PaymentDate": "2025-09-15T10:35:00Z",
         "Amount": 156.74,
         "Notes": "Visa ending 4242. Authorized at checkout.",
         "TransactionId": "ch_3PqA8x2jK7Lm9NbR",
         "PaymentMethod": "CreditCard",
         "IsCompleted": true,
-        "OrderTotal": "156.73909999999998",
+        "OrderTotal": 156.7391,
         "PaymentNumber": "1",
         "OrderNumber": "1001",
         "OrderStatus": "Delivered",
@@ -1608,17 +1608,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "carla-smith-1037-pmt-1",
         "PaymentStatus": "Completed",
-        "OrderAmountDue": "0",
+        "OrderAmountDue": 0.0,
         "Name": "carla-smith-1037-pmt-1",
-        "OrderIsPaidInFull": "True",
-        "OrderDate": "2026-01-28",
+        "OrderIsPaidInFull": true,
+        "OrderDate": "2026-01-28T08:00:00-06:00",
         "PaymentDate": "2026-01-28T14:05:00Z",
         "Amount": 203.73,
         "Notes": "Charged to card on file.",
         "TransactionId": "ch_3PsC0z4mN9Op1PdT",
         "PaymentMethod": "CreditCard",
         "IsCompleted": true,
-        "OrderTotal": "203.728",
+        "OrderTotal": 203.728,
         "PaymentNumber": "1",
         "OrderNumber": "1037",
         "OrderStatus": "Processing",
@@ -1628,15 +1628,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "bobby-1042-pmt-1",
         "PaymentStatus": "Pending",
-        "OrderAmountDue": "134.53",
+        "OrderAmountDue": 134.53,
         "Name": "bobby-1042-pmt-1",
-        "OrderDate": "2026-02-20",
+        "OrderDate": "2026-02-20T07:15:00-06:00",
         "PaymentDate": "2026-02-20T13:20:00Z",
         "Amount": 134.53,
         "Notes": "ACH initiated; awaiting clearance.",
         "TransactionId": "ach_pending_8821",
         "PaymentMethod": "BankTransfer",
-        "OrderTotal": "134.52915000000002",
+        "OrderTotal": 134.52915,
         "PaymentNumber": "1",
         "OrderNumber": "1042",
         "OrderStatus": "Pending",
@@ -1800,7 +1800,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       },
       {
         "ERBCustomizationId": "calc-customers-days-since-last-order",
-        "SQLCode": "-- FunctionOverride: calc_customers_days_since_last_order\n-- Errors in this file are non-fatal (runs without ON_ERROR_STOP).\n\nCREATE OR REPLACE FUNCTION public.calc_customers_days_since_last_order(p_customer_id text)\n RETURNS TEXT\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\nAS $function$\nDECLARE\n  v_last timestamptz;\nBEGIN\n  SELECT MAX(order_date::timestamptz)\n    INTO v_last\n    FROM orders\n   WHERE customer = p_customer_id;\n  IF v_last IS NULL THEN\n    RETURN NULL;\n  END IF;\n  RETURN (CURRENT_DATE - v_last::date)::text;\nEND;\n$function$;\n",
+        "SQLCode": "-- FunctionOverride: calc_customers_days_since_last_order\n-- Errors in this file are non-fatal (runs without ON_ERROR_STOP).\n\nCREATE OR REPLACE FUNCTION public.calc_customers_days_since_last_order(p_customer_id text)\n RETURNS TEXT\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\nAS $function$\nDECLARE\n  v_last timestamptz;\nBEGIN\n  SELECT MAX(order_date::timestamptz)\n    INTO v_last\n    FROM orders\n   WHERE customer = p_customer_id;\n  IF v_last IS NULL THEN\n    RETURN NULL;\n  END IF;\n  -- The clock is the real one unless a run pins it (erb.now), as in every generated function.\n  RETURN (COALESCE(NULLIF(current_setting('erb.now', true), '')::timestamptz::date, CURRENT_DATE) - v_last::date)::text;\nEND;\n$function$;\n",
         "Name": "calc_customers_days_since_last_order",
         "SQLTarget": "Postgres",
         "CustomizationType": "FunctionOverride",
@@ -1943,6 +1943,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValueType": "object",
         "StringValue": null,
         "JsonValue": "{\"primary\": \"#3a2b5f\", \"accent\": \"#c89bff\", \"ink\": \"#1a0f2e\"}"
+      },
+      {
+        "MetaKey": "answer-key-as-of",
+        "Name": "answer-key-as-of",
+        "ValueType": "string",
+        "StringValue": "2026-12-02T09:01:49Z",
+        "JsonValue": null
       }
     ]
   }
@@ -2098,9 +2105,25 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "A customer's average order value is computed as “Unable to generate formula”.",
+        "rule": "A customer's average order value is the average order total across the orders related to the customer.",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null
       },
       "Customers.LifetimeMarginPercent": {
@@ -2148,16 +2171,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "A customer's days since last order is computed as “Unable to generate formula”.",
-        "mechanical": false,
-        "refs": [],
+        "rule": "A customer's days since last order is computed as the number of days from the largest order date across the orders related to the customer to today's date.",
+        "mechanical": true,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null
       },
       "Customers.CountOfMultiplePaymentOrders": {
         "table": "Customers",
         "field": "CountOfMultiplePaymentOrders",
         "kind": "rollup",
-        "rule": "A customer's count of multiple payment orders is the number of orders related to the customer.",
+        "rule": "A customer's count of multiple payment orders is the number of the customer's orders that are multi payment orders.",
         "mechanical": false,
         "refs": [
           {
@@ -2169,6 +2208,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Customers",
             "field": "CustomerId",
             "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
           }
         ],
         "structure": null
@@ -2464,7 +2508,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "An order's last payment date is the total payment date across the payments related to the order.",
+        "rule": "An order's last payment date is the largest payment date across the payments related to the order.",
         "mechanical": false,
         "refs": [
           {
@@ -3007,11 +3051,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "حقل «average order value» في سجل «customer» يُحسب على النحو الآتي: «Unable to generate formula».",
+        "rule": "حقل «average order value» في سجل «customer» هو متوسط قيم حقل «order total» عبر سجلات «orders» المرتبطة بسجل «customer».",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "متوسط «order total» في جميع سجلات «orders» التي يتحقق فيها أنّ حقل «customer» يساوي customer ID"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -3060,19 +3120,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "حقل «days since last order» في سجل «customer» يُحسب على النحو الآتي: «Unable to generate formula».",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "حقل «count of multiple payment orders» في سجل «customer» هو عدد سجلات «orders» المرتبطة بسجل «customer».",
-        "mechanical": false,
+        "rule": "حقل «days since last order» في سجل «customer» يُحسب على النحو الآتي: عدد الأيام من أكبر قيم حقل «order date» عبر سجلات «orders» المرتبطة بسجل «customer» إلى تاريخ اليوم.",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -3085,7 +3140,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «orders» التي يتحقق فيها أنّ حقل «customer» يساوي customer ID"
+        "plain": "Datetime_diff(اليوم, أكبر قيم «order date» في جميع سجلات «orders» التي يتحقق فيها أنّ حقل «customer» يساوي customer ID, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "حقل «count of multiple payment orders» في سجل «customer» هو عدد سجلات «orders» المرتبطة بسجل «customer» التي تُصنّف على أنها «multi payment order».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «orders» التي يتحقق فيها أنّ حقل «customer» يساوي customer ID وحقل «is multi payment order» يساوي true()"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -3392,7 +3473,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "حقل «last payment date» في سجل «order» هو مجموع قيم حقل «payment date» عبر سجلات «payments» المرتبطة بسجل «order».",
+        "rule": "حقل «last payment date» في سجل «order» هو أكبر قيم حقل «payment date» عبر سجلات «payments» المرتبطة بسجل «order».",
         "mechanical": false,
         "refs": [
           {
@@ -3412,7 +3493,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "مجموع «payment date» في جميع سجلات «payments» التي يتحقق فيها أنّ حقل «order» يساوي order ID"
+        "plain": "أكبر قيم «payment date» في جميع سجلات «payments» التي يتحقق فيها أنّ حقل «order» يساوي order ID"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -3950,11 +4031,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "Ein Customer: Average Order Value wird berechnet als „Unable to generate formula“.",
+        "rule": "Ein Customer: Average Order Value ist der Durchschnitt von Order Total über die mit dem Customer verbundenen Orders.",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "Durchschnitt von Order Total über alle Orders, deren Customer ist Customer ID"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -4003,19 +4100,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "Ein Customer: Days Since Last Order wird berechnet als „Unable to generate formula“.",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "Ein Customer: Count of Multiple Payment Orders ist die Anzahl der mit dem Customer verbundenen Orders.",
-        "mechanical": false,
+        "rule": "Ein Customer: Days Since Last Order wird berechnet als die Anzahl der Tage von der größte Wert von Order Date über die mit dem Customer verbundenen Orders bis das heutige Datum.",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -4028,7 +4120,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Orders, deren Customer ist Customer ID"
+        "plain": "Datetime_diff(heute, größter Wert von Order Date über alle Orders, deren Customer ist Customer ID, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "Ein Customer: Count of Multiple Payment Orders ist die Anzahl der Orders des Customer, die multi payment order sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Orders, deren Customer ist Customer ID und Is Multi Payment Order ist true()"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -4335,7 +4453,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Ein Order: Last Payment Date ist die Gesamtsumme von Payment Date über die mit dem Order verbundenen Payments.",
+        "rule": "Ein Order: Last Payment Date ist der größte Wert von Payment Date über die mit dem Order verbundenen Payments.",
         "mechanical": false,
         "refs": [
           {
@@ -4355,7 +4473,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Summe von Payment Date über alle Payments, deren Order ist Order ID"
+        "plain": "Größter Wert von Payment Date über alle Payments, deren Order ist Order ID"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -4893,11 +5011,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "Un customer: average order value se calcula como «Unable to generate formula».",
+        "rule": "Un customer: average order value es el promedio de order total entre los orders relacionados con el customer.",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "Promedio de order total entre todos los orders cuyo customer es customer ID"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -4946,19 +5080,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "Un customer: days since last order se calcula como «Unable to generate formula».",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "Un customer: count of multiple payment orders es el número de orders relacionados con el customer.",
-        "mechanical": false,
+        "rule": "Un customer: days since last order se calcula como el número de días desde el mayor valor de order date entre los orders relacionados con el customer hasta la fecha de hoy.",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -4971,7 +5100,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Recuento de orders cuyo customer es customer ID"
+        "plain": "Datetime_diff(hoy, mayor valor de order date entre todos los orders cuyo customer es customer ID, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "Un customer: count of multiple payment orders es el número de orders del customer que son multi payment order.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de orders cuyo customer es customer ID y is multi payment order es true()"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -5278,7 +5433,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Un order: last payment date es el total de payment date entre los payments relacionados con el order.",
+        "rule": "Un order: last payment date es el mayor valor de payment date entre los payments relacionados con el order.",
         "mechanical": false,
         "refs": [
           {
@@ -5298,7 +5453,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Suma de payment date entre todos los payments cuyo order es order ID"
+        "plain": "Mayor valor de payment date entre todos los payments cuyo order es order ID"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -5836,11 +5991,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "Un customer : average order value est calculé comme « Unable to generate formula ».",
+        "rule": "Un customer : average order value est la moyenne de order total sur les orders liés à le customer.",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "Moyenne de order total sur tous les orders dont customer est customer ID"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -5889,19 +6060,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "Un customer : days since last order est calculé comme « Unable to generate formula ».",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "Un customer : count of multiple payment orders est le nombre de orders liés à le customer.",
-        "mechanical": false,
+        "rule": "Un customer : days since last order est calculé comme le nombre de jours de la plus grande valeur de order date sur les orders liés à le customer à la date du jour.",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -5914,7 +6080,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Décompte des orders dont customer est customer ID"
+        "plain": "Datetime_diff(aujourd'hui, plus grande valeur de order date sur tous les orders dont customer est customer ID, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "Un customer : count of multiple payment orders est le nombre de orders du customer qui sont multi payment order.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des orders dont customer est customer ID et is multi payment order est true()"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -6221,7 +6413,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Un order : last payment date est le total de payment date sur les payments liés à l'order.",
+        "rule": "Un order : last payment date est la plus grande valeur de payment date sur les payments liés à l'order.",
         "mechanical": false,
         "refs": [
           {
@@ -6241,7 +6433,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Somme de payment date sur tous les payments dont order est order ID"
+        "plain": "Plus grande valeur de payment date sur tous les payments dont order est order ID"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -6779,11 +6971,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "customer का “average order value” “Unable to generate formula” के रूप में गणना किया जाता है।",
+        "rule": "customer का “average order value” customer से संबंधित “orders” पर औसत “order total” है।",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "उन सभी “orders” पर औसत order total, जिनका customer customer ID है"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -6832,19 +7040,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "customer का “days since last order” “Unable to generate formula” के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "customer का “count of multiple payment orders” customer से संबंधित “orders” की संख्या है।",
-        "mechanical": false,
+        "rule": "customer का “days since last order” customer से संबंधित “orders” पर अधिकतम “order date” से आज की तारीख तक दिनों की संख्या के रूप में गणना किया जाता है।",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -6857,7 +7060,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "उन “orders” की संख्या, जिनका customer customer ID है"
+        "plain": "Datetime_diff(आज, उन सभी “orders” पर अधिकतम order date, जिनका customer customer ID है, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "customer का “count of multiple payment orders” customer के उन “orders” की संख्या, जो “multi payment order” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “orders” की संख्या, जिनका customer customer ID है और is multi payment order true() है"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -7164,7 +7393,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "order का “last payment date” order से संबंधित “payments” पर कुल “payment date” है।",
+        "rule": "order का “last payment date” order से संबंधित “payments” पर अधिकतम “payment date” है।",
         "mechanical": false,
         "refs": [
           {
@@ -7184,7 +7413,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "उन सभी “payments” पर योग payment date, जिनका order order ID है"
+        "plain": "उन सभी “payments” पर अधिकतम payment date, जिनका order order ID है"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -7722,11 +7951,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "Untuk setiap customer, average order value dihitung sebagai “Unable to generate formula”.",
+        "rule": "Untuk setiap customer, average order value adalah nilai rata-rata order total pada seluruh orders yang terkait dengan customer tersebut.",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "Rata-rata order total pada semua orders dengan syarat customer adalah customer ID"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -7775,19 +8020,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "Untuk setiap customer, days since last order dihitung sebagai “Unable to generate formula”.",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "Untuk setiap customer, count of multiple payment orders adalah jumlah orders yang terkait dengan customer tersebut.",
-        "mechanical": false,
+        "rule": "Untuk setiap customer, days since last order dihitung sebagai jumlah hari dari nilai maksimum order date pada seluruh orders yang terkait dengan customer tersebut hingga tanggal hari ini.",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -7800,7 +8040,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Jumlah orders dengan syarat customer adalah customer ID"
+        "plain": "Datetime_diff(hari ini, nilai maksimum order date pada semua orders dengan syarat customer adalah customer ID, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "Untuk setiap customer, count of multiple payment orders adalah jumlah orders dari customer tersebut yang tergolong “multi payment order”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah orders dengan syarat customer adalah customer ID dan is multi payment order adalah true()"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -8107,7 +8373,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Untuk setiap order, last payment date adalah nilai total payment date pada seluruh payments yang terkait dengan order tersebut.",
+        "rule": "Untuk setiap order, last payment date adalah nilai maksimum payment date pada seluruh payments yang terkait dengan order tersebut.",
         "mechanical": false,
         "refs": [
           {
@@ -8127,7 +8393,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Total payment date pada semua payments dengan syarat order adalah order ID"
+        "plain": "Nilai maksimum payment date pada semua payments dengan syarat order adalah order ID"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -8665,11 +8931,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "Un customer: average order value è calcolato come «Unable to generate formula».",
+        "rule": "Un customer: average order value è la media di order total tra i orders collegati a il customer.",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "Media di order total su tutti i orders il cui customer è customer ID"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -8718,19 +9000,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "Un customer: days since last order è calcolato come «Unable to generate formula».",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "Un customer: count of multiple payment orders è il numero di orders collegati a il customer.",
-        "mechanical": false,
+        "rule": "Un customer: days since last order è calcolato come il numero di giorni da il valore massimo di order date tra i orders collegati a il customer a la data odierna.",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -8743,7 +9020,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei orders il cui customer è customer ID"
+        "plain": "Datetime_diff(oggi, valore massimo di order date su tutti i orders il cui customer è customer ID, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "Un customer: count of multiple payment orders è il numero di orders del customer che sono multi payment order.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei orders il cui customer è customer ID e is multi payment order è true()"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -9050,7 +9353,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Un order: last payment date è il totale di payment date tra i payments collegati a l'order.",
+        "rule": "Un order: last payment date è il valore massimo di payment date tra i payments collegati a l'order.",
         "mechanical": false,
         "refs": [
           {
@@ -9070,7 +9373,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Somma di payment date su tutti i payments il cui order è order ID"
+        "plain": "Valore massimo di payment date su tutti i payments il cui order è order ID"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -9608,11 +9911,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "customerの「average order value」は 「Unable to generate formula」 として計算されます。",
+        "rule": "customerの「average order value」は customerに関連する「orders」全体での「order total」の平均 です。",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "Customer が customer ID であるすべての「orders」にわたる order total の平均"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -9661,19 +9980,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "customerの「days since last order」は 「Unable to generate formula」 として計算されます。",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "customerの「count of multiple payment orders」は customerに関連する「orders」の件数 です。",
-        "mechanical": false,
+        "rule": "customerの「days since last order」は customerに関連する「orders」全体での「order date」の最大値 から 今日の日付 までの日数 として計算されます。",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -9686,7 +10000,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Customer が customer ID である「orders」の件数"
+        "plain": "Datetime_diff(今日, customer が customer ID であるすべての「orders」にわたる order date の最大, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "customerの「count of multiple payment orders」は customerの「orders」のうち、「Multi Payment Order」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "Customer が customer IDおよびis multi payment order が true() である「orders」の件数"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -9993,7 +10333,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "orderの「last payment date」は orderに関連する「payments」全体での「payment date」の合計 です。",
+        "rule": "orderの「last payment date」は orderに関連する「payments」全体での「payment date」の最大値 です。",
         "mechanical": false,
         "refs": [
           {
@@ -10013,7 +10353,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Order が order ID であるすべての「payments」にわたる payment date の合計"
+        "plain": "Order が order ID であるすべての「payments」にわたる payment date の最大"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -10551,11 +10891,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "‘customer’ 레코드의 ‘average order value’ 값은 다음과 같이 계산됩니다: “Unable to generate formula”.",
+        "rule": "‘customer’ 레코드의 ‘average order value’ 값은 해당 ‘customer’ 레코드에 연결된 모든 ‘orders’ 레코드의 평균 ‘order total’입니다.",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "조건(customer 값이 customer ID임)에 맞는 모든 orders 레코드의 order total 평균"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -10604,19 +10960,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "‘customer’ 레코드의 ‘days since last order’ 값은 다음과 같이 계산됩니다: “Unable to generate formula”.",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "‘customer’ 레코드의 ‘count of multiple payment orders’ 값은 해당 ‘customer’ 레코드에 연결된 ‘orders’ 레코드의 개수입니다.",
-        "mechanical": false,
+        "rule": "‘customer’ 레코드의 ‘days since last order’ 값은 다음과 같이 계산됩니다: 해당 ‘customer’ 레코드에 연결된 모든 ‘orders’ 레코드의 최대 ‘order date’부터 오늘 날짜까지의 기간(일 단위).",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -10629,7 +10980,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "조건(customer 값이 customer ID임)에 맞는 orders 레코드의 개수"
+        "plain": "Datetime_diff(오늘, 조건(customer 값이 customer ID임)에 맞는 모든 orders 레코드의 order date 최댓값, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "‘customer’ 레코드의 ‘count of multiple payment orders’ 값은 해당 ‘customer’ 레코드에 연결된 ‘orders’ 레코드 중 ‘multi payment order’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(customer 값이 customer ID임 및 is multi payment order 값이 true()임)에 맞는 orders 레코드의 개수"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -10936,7 +11313,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "‘order’ 레코드의 ‘last payment date’ 값은 해당 ‘order’ 레코드에 연결된 모든 ‘payments’ 레코드의 총 ‘payment date’입니다.",
+        "rule": "‘order’ 레코드의 ‘last payment date’ 값은 해당 ‘order’ 레코드에 연결된 모든 ‘payments’ 레코드의 최대 ‘payment date’입니다.",
         "mechanical": false,
         "refs": [
           {
@@ -10956,7 +11333,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "조건(order 값이 order ID임)에 맞는 모든 payments 레코드의 payment date 합계"
+        "plain": "조건(order 값이 order ID임)에 맞는 모든 payments 레코드의 payment date 최댓값"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -11494,11 +11871,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "Een customer: average order value wordt berekend als ‘Unable to generate formula’.",
+        "rule": "Een customer: average order value is het gemiddelde van order total over de orders gekoppeld aan de customer.",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "Gemiddelde van order total over alle orders waarvan customer is customer ID"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -11547,19 +11940,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "Een customer: days since last order wordt berekend als ‘Unable to generate formula’.",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "Een customer: count of multiple payment orders is het aantal orders dat is gekoppeld aan de customer.",
-        "mechanical": false,
+        "rule": "Een customer: days since last order wordt berekend als het aantal dagen van de hoogste waarde van order date over de orders gekoppeld aan de customer tot de datum van vandaag.",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -11572,7 +11960,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Aantal orders waarvan customer is customer ID"
+        "plain": "Datetime_diff(vandaag, hoogste waarde van order date over alle orders waarvan customer is customer ID, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "Een customer: count of multiple payment orders is het aantal orders van de customer dat multi payment order zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal orders waarvan customer is customer ID en is multi payment order is true()"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -11879,7 +12293,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Een order: last payment date is het totaal van payment date over de payments gekoppeld aan de order.",
+        "rule": "Een order: last payment date is de hoogste waarde van payment date over de payments gekoppeld aan de order.",
         "mechanical": false,
         "refs": [
           {
@@ -11899,7 +12313,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Som van payment date over alle payments waarvan order is order ID"
+        "plain": "Hoogste waarde van payment date over alle payments waarvan order is order ID"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -12437,11 +12851,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "Um customer: average order value é calculado como “Unable to generate formula”.",
+        "rule": "Um customer: average order value é a média de order total entre os orders relacionados a o customer.",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "Média de order total entre todos os orders cujo customer é customer ID"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -12490,19 +12920,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "Um customer: days since last order é calculado como “Unable to generate formula”.",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "Um customer: count of multiple payment orders é o número de orders relacionados a o customer.",
-        "mechanical": false,
+        "rule": "Um customer: days since last order é calculado como o número de dias de o maior valor de order date entre os orders relacionados a o customer até a data de hoje.",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -12515,7 +12940,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Contagem de orders cujo customer é customer ID"
+        "plain": "Datetime_diff(hoje, maior valor de order date entre todos os orders cujo customer é customer ID, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "Um customer: count of multiple payment orders é o número de orders do customer que são multi payment order.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de orders cujo customer é customer ID e is multi payment order é true()"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -12822,7 +13273,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Um order: last payment date é o total de payment date entre os payments relacionados a o order.",
+        "rule": "Um order: last payment date é o maior valor de payment date entre os payments relacionados a o order.",
         "mechanical": false,
         "refs": [
           {
@@ -12842,7 +13293,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Soma de payment date entre todos os payments cujo order é order ID"
+        "plain": "Maior valor de payment date entre todos os payments cujo order é order ID"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -13380,11 +13831,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "Customer: «average order value» вычисляется как «Unable to generate formula».",
+        "rule": "Customer: «average order value» — это среднее «order total» по записям «orders», связанным с customer.",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "Среднее order total по всем «orders», у которых customer равно customer ID"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -13433,19 +13900,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "Customer: «days since last order» вычисляется как «Unable to generate formula».",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "Customer: «count of multiple payment orders» — это число записей «orders», связанных с customer.",
-        "mechanical": false,
+        "rule": "Customer: «days since last order» вычисляется как число дней от наибольшее значение «order date» по записям «orders», связанным с customer до сегодняшняя дата.",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -13458,7 +13920,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Число «orders», у которых customer равно customer ID"
+        "plain": "Datetime_diff(сегодня, наибольшее order date по всем «orders», у которых customer равно customer ID, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "Customer: «count of multiple payment orders» — это число записей «orders» (customer), которые являются «multi payment order».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «orders», у которых customer равно customer ID и is multi payment order равно true()"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -13765,7 +14253,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Order: «last payment date» — это сумма «payment date» по записям «payments», связанным с order.",
+        "rule": "Order: «last payment date» — это наибольшее значение «payment date» по записям «payments», связанным с order.",
         "mechanical": false,
         "refs": [
           {
@@ -13785,7 +14273,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Сумма payment date по всем «payments», у которых order равно order ID"
+        "plain": "Наибольшее payment date по всем «payments», у которых order равно order ID"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -14323,11 +14811,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "“customer” kaydının “average order value” alanı, “Unable to generate formula” olarak hesaplanır.",
+        "rule": "“customer” kaydının “average order value” alanı, “customer” kaydıyla ilişkili “orders” kayıtları üzerinden hesaplanan ortalama “order total” değeri olarak belirlenir.",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "Customer değeri customer ID olan tüm orders kayıtlarındaki order total değerlerinin ortalaması"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -14376,19 +14880,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "“customer” kaydının “days since last order” alanı, “Unable to generate formula” olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "“customer” kaydının “count of multiple payment orders” alanı, “customer” kaydıyla ilişkili “orders” kayıtlarının sayısı olarak belirlenir.",
-        "mechanical": false,
+        "rule": "“customer” kaydının “days since last order” alanı, “customer” kaydıyla ilişkili “orders” kayıtları üzerinden hesaplanan en büyük “order date” değeri ile bugünün tarihi arasındaki gün sayısı olarak hesaplanır.",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -14401,7 +14900,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Customer değeri customer ID olan orders kayıtlarının sayısı"
+        "plain": "Datetime_diff(bugün, customer değeri customer ID olan tüm orders kayıtlarındaki order date değerlerinin en büyüğü, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "“customer” kaydının “count of multiple payment orders” alanı, “customer” kaydıyla ilişkili, “multi payment order” olan “orders” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "Customer değeri customer ID ve is multi payment order değeri true() olan orders kayıtlarının sayısı"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -14708,7 +15233,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "“order” kaydının “last payment date” alanı, “order” kaydıyla ilişkili “payments” kayıtları üzerinden hesaplanan toplam “payment date” değeri olarak belirlenir.",
+        "rule": "“order” kaydının “last payment date” alanı, “order” kaydıyla ilişkili “payments” kayıtları üzerinden hesaplanan en büyük “payment date” değeri olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
@@ -14728,7 +15253,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Order değeri order ID olan tüm payments kayıtlarındaki payment date değerlerinin toplamı"
+        "plain": "Order değeri order ID olan tüm payments kayıtlarındaki payment date değerlerinin en büyüğü"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -15266,11 +15791,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "Trường “average order value” của mỗi customer được tính bằng “Unable to generate formula”.",
+        "rule": "Trường “average order value” của mỗi customer là giá trị trung bình của trường “order total” trên các orders liên quan đến customer đó.",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "Giá trị trung bình của order total trên tất cả orders có customer là customer ID"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -15319,19 +15860,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "Trường “days since last order” của mỗi customer được tính bằng “Unable to generate formula”.",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "Trường “count of multiple payment orders” của mỗi customer là số lượng orders liên quan đến customer đó.",
-        "mechanical": false,
+        "rule": "Trường “days since last order” của mỗi customer được tính bằng số ngày tính từ giá trị lớn nhất của trường “order date” trên các orders liên quan đến customer đó đến ngày hôm nay.",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -15344,7 +15880,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Số lượng orders có customer là customer ID"
+        "plain": "Datetime_diff(hôm nay, giá trị lớn nhất của order date trên tất cả orders có customer là customer ID, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "Trường “count of multiple payment orders” của mỗi customer là số lượng orders liên quan đến customer đó, chỉ tính các bản ghi là “multi payment order”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng orders có customer là customer ID và is multi payment order là true()"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -15651,7 +16213,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Trường “last payment date” của mỗi order là giá trị tổng cộng của trường “payment date” trên các payments liên quan đến order đó.",
+        "rule": "Trường “last payment date” của mỗi order là giá trị lớn nhất của trường “payment date” trên các payments liên quan đến order đó.",
         "mechanical": false,
         "refs": [
           {
@@ -15671,7 +16233,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Tổng payment date trên tất cả payments có order là order ID"
+        "plain": "Giá trị lớn nhất của payment date trên tất cả payments có order là order ID"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -16209,11 +16771,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "AverageOrderValue",
         "kind": "formula",
-        "rule": "customer的“average order value”按 “Unable to generate formula” 计算。",
+        "rule": "customer的“average order value”为 与customer相关的所有“orders”的“order total”的平均值。",
         "mechanical": false,
-        "refs": [],
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderTotal",
+            "label": "order total"
+          },
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          }
+        ],
         "structure": null,
-        "plain": "\"Unable to generate formula\""
+        "plain": "所有customer为customer ID的“orders”的order total的平均值"
       },
       "Customers.LifetimeMarginPercent": {
         "table": "Customers",
@@ -16262,19 +16840,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Customers",
         "field": "DaysSinceLastOrder",
         "kind": "formula",
-        "rule": "customer的“days since last order”按 “Unable to generate formula” 计算。",
-        "mechanical": false,
-        "refs": [],
-        "structure": null,
-        "plain": "\"Unable to generate formula\""
-      },
-      "Customers.CountOfMultiplePaymentOrders": {
-        "table": "Customers",
-        "field": "CountOfMultiplePaymentOrders",
-        "kind": "rollup",
-        "rule": "customer的“count of multiple payment orders”为 与customer相关的“orders”的数量。",
-        "mechanical": false,
+        "rule": "customer的“days since last order”按 从与customer相关的所有“orders”的“order date”的最大值到今天的日期的天数 计算。",
+        "mechanical": true,
         "refs": [
+          {
+            "table": "Orders",
+            "field": "OrderDate",
+            "label": "order date"
+          },
           {
             "table": "Orders",
             "field": "Customer",
@@ -16287,7 +16860,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Customer为customer ID的“orders”的数量"
+        "plain": "Datetime_diff(今天, 所有customer为customer ID的“orders”的order date的最大值, \"days\")"
+      },
+      "Customers.CountOfMultiplePaymentOrders": {
+        "table": "Customers",
+        "field": "CountOfMultiplePaymentOrders",
+        "kind": "rollup",
+        "rule": "customer的“count of multiple payment orders”为 customer的“orders”中是“Multi Payment Order”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Orders",
+            "field": "Customer",
+            "label": "customer"
+          },
+          {
+            "table": "Customers",
+            "field": "CustomerId",
+            "label": "customer ID"
+          },
+          {
+            "table": "Orders",
+            "field": "IsMultiPaymentOrder",
+            "label": "is multi payment order"
+          }
+        ],
+        "structure": null,
+        "plain": "Customer为customer ID且is multi payment order为true()的“orders”的数量"
       },
       "Customers.HasMultiPaymentOrders": {
         "table": "Customers",
@@ -16594,7 +17193,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Orders",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "order的“last payment date”为 与order相关的所有“payments”的“payment date”的总和。",
+        "rule": "order的“last payment date”为 与order相关的所有“payments”的“payment date”的最大值。",
         "mechanical": false,
         "refs": [
           {
@@ -16614,7 +17213,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "所有order为order ID的“payments”的payment date的总和"
+        "plain": "所有order为order ID的“payments”的payment date的最大值"
       },
       "Orders.PaymentStatusLabel": {
         "table": "Orders",
@@ -17014,4 +17613,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBCustomizations": "ERB customization"
     }
   }
-}, stamp: "2fa8cf9f334bc161" };
+}, stamp: "1620085d4aaa5caa" };

@@ -48,6 +48,15 @@ VALUES ('wwr-principal-architect', 'Principal Architect', 'weworkremotely', 'htt
 INSERT INTO search_urls (search_url_id, name, job_board, url, is_enabled)
 VALUES ('li-staff-platform-architect', 'Staff Platform Architect - Remote', 'linkedin', 'https://www.linkedin.com/jobs/search/?keywords=staff+platform+architect&f_WT=2', TRUE) ON CONFLICT (search_url_id) DO UPDATE SET name = EXCLUDED.name, job_board = EXCLUDED.job_board, url = EXCLUDED.url, is_enabled = EXCLUDED.is_enabled;
 
+INSERT INTO search_urls (search_url_id, name, job_board, url, is_enabled)
+VALUES ('su-zr-staff', 'Staff Engineer - Remote', 'ziprecruiter', 'https://www.ziprecruiter.com/jobs/staff+engineer+remote', TRUE) ON CONFLICT (search_url_id) DO UPDATE SET name = EXCLUDED.name, job_board = EXCLUDED.job_board, url = EXCLUDED.url, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO search_urls (search_url_id, name, job_board, url, is_enabled)
+VALUES ('su-zr-platform', 'Platform Architect', 'ziprecruiter', 'https://www.ziprecruiter.com/jobs/platform+architect', TRUE) ON CONFLICT (search_url_id) DO UPDATE SET name = EXCLUDED.name, job_board = EXCLUDED.job_board, url = EXCLUDED.url, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO search_urls (search_url_id, name, job_board, url, is_enabled)
+VALUES ('su-wwr-senior', 'Senior Engineer - Remote', 'weworkremotely', 'https://weworkremotely.com/remote-jobs/search?term=senior+engineer', TRUE) ON CONFLICT (search_url_id) DO UPDATE SET name = EXCLUDED.name, job_board = EXCLUDED.job_board, url = EXCLUDED.url, is_enabled = EXCLUDED.is_enabled;
+
 -- ----------------------------------------------------------------------------
 -- RoleArchetypes: Table: RoleArchetypes - Target role descriptions that define ideal job types for semantic matching.
 -- ----------------------------------------------------------------------------
@@ -129,4 +138,89 @@ VALUES ('resume-platform-2026q1-earlier-roles', 'Earlier Roles', 'resume-platfor
 Full-stack development, API design, early DevOps adoption.
 ### Junior Developer — Agency LLC (2011-2014)
 Web application development, client projects, learned software engineering fundamentals.', 'resume-earlier-roles') ON CONFLICT (resume_section_id) DO UPDATE SET name = EXCLUDED.name, resume = EXCLUDED.resume, section_order = EXCLUDED.section_order, content = EXCLUDED.content, chroma_doc_id = EXCLUDED.chroma_doc_id;
+
+INSERT INTO resume_sections (resume_section_id, name, resume, section_order, content, chroma_doc_id)
+VALUES ('rs-summary', 'Summary', 'resume-platform-2026q1', 1, '## Summary
+Senior platform engineer with 15+ years building distributed systems, data pipelines, and AI/ML infrastructure. Track record of cross-team technical leadership at scale.', 'resume-summary') ON CONFLICT (resume_section_id) DO UPDATE SET name = EXCLUDED.name, resume = EXCLUDED.resume, section_order = EXCLUDED.section_order, content = EXCLUDED.content, chroma_doc_id = EXCLUDED.chroma_doc_id;
+
+INSERT INTO resume_sections (resume_section_id, name, resume, section_order, content, chroma_doc_id)
+VALUES ('rs-core-strengths', 'Core Strengths', 'resume-platform-2026q1', 2, '## Core Strengths
+- Distributed systems architecture (Kubernetes, gRPC, service mesh)
+- ML/AI platform engineering (model serving, training pipelines, vector stores)
+- Technical strategy and mentorship across 50+ engineer orgs
+- Data infrastructure (Kafka, Spark, Flink, dbt)', 'resume-core-strengths') ON CONFLICT (resume_section_id) DO UPDATE SET name = EXCLUDED.name, resume = EXCLUDED.resume, section_order = EXCLUDED.section_order, content = EXCLUDED.content, chroma_doc_id = EXCLUDED.chroma_doc_id;
+
+INSERT INTO resume_sections (resume_section_id, name, resume, section_order, content, chroma_doc_id)
+VALUES ('rs-experience', 'Experience', 'resume-platform-2026q1', 3, '## Experience
+### Staff Platform Engineer — CloudScale Inc (2022-2026)
+Led platform architecture for ML serving infrastructure. Designed multi-region Kubernetes deployment strategy. Reduced model inference latency 40%.
+### Senior Engineer — DataForge (2018-2022)
+Built real-time data pipelines processing 2M events/sec. Migrated monolith to event-driven microservices.', 'resume-experience') ON CONFLICT (resume_section_id) DO UPDATE SET name = EXCLUDED.name, resume = EXCLUDED.resume, section_order = EXCLUDED.section_order, content = EXCLUDED.content, chroma_doc_id = EXCLUDED.chroma_doc_id;
+
+INSERT INTO resume_sections (resume_section_id, name, resume, section_order, content, chroma_doc_id)
+VALUES ('rs-earlier-roles', 'Earlier Roles', 'resume-platform-2026q1', 4, '## Earlier Roles
+### Software Engineer — StartupCo (2014-2018)
+Full-stack development, API design, early DevOps adoption.
+### Junior Developer — Agency LLC (2011-2014)
+Web application development, client projects, learned software engineering fundamentals.', 'resume-earlier-roles') ON CONFLICT (resume_section_id) DO UPDATE SET name = EXCLUDED.name, resume = EXCLUDED.resume, section_order = EXCLUDED.section_order, content = EXCLUDED.content, chroma_doc_id = EXCLUDED.chroma_doc_id;
+
+-- ----------------------------------------------------------------------------
+-- SearchRuns: Table: SearchRuns - Individual pipeline execution runs that crawl boards, score listings, and produce ranked results. Each run scores against a specific resume.
+-- ----------------------------------------------------------------------------
+INSERT INTO search_runs (search_run_id, name, resume, run_date, archetype_weight, fit_weight, history_weight, comp_weight, negative_weight, culture_weight, base_salary, min_score_threshold, disqualify_on_llm_flag, total_found, total_scored, total_excluded, total_deduplicated, failed_listings)
+VALUES ('run-2026-04-01', '2026-04-01 Morning Run', 'resume-platform-2026q1', '2026-04-01T08:00:00Z', 0.25, 0.25, 0.15, 0.15, 0.1, 0.1, 220000, 0.45, TRUE, 6, 6, 1, 1, 0) ON CONFLICT (search_run_id) DO UPDATE SET name = EXCLUDED.name, resume = EXCLUDED.resume, run_date = EXCLUDED.run_date, archetype_weight = EXCLUDED.archetype_weight, fit_weight = EXCLUDED.fit_weight, history_weight = EXCLUDED.history_weight, comp_weight = EXCLUDED.comp_weight, negative_weight = EXCLUDED.negative_weight, culture_weight = EXCLUDED.culture_weight, base_salary = EXCLUDED.base_salary, min_score_threshold = EXCLUDED.min_score_threshold, disqualify_on_llm_flag = EXCLUDED.disqualify_on_llm_flag, total_found = EXCLUDED.total_found, total_scored = EXCLUDED.total_scored, total_excluded = EXCLUDED.total_excluded, total_deduplicated = EXCLUDED.total_deduplicated, failed_listings = EXCLUDED.failed_listings;
+
+-- ----------------------------------------------------------------------------
+-- JobListings: Table: JobListings - Individual job postings scraped from job boards, normalized to a common data contract.
+-- ----------------------------------------------------------------------------
+INSERT INTO job_listings (job_listing_id, name, job_board, external_id, company, location, url, full_text, posted_at, comp_min, comp_max, comp_source, comp_text)
+VALUES ('ziprecruiter-a1', 'Staff Platform Engineer', 'ziprecruiter', 'a1', 'Acme Cloud', 'Remote', 'https://ziprecruiter.com/jobs/a1', 'Staff Platform Engineer at Acme Cloud. Build distributed systems, design platform architecture, mentor teams. Kubernetes, Go, gRPC. Direct hire, full-time with equity.', '2026-03-28', 200000, 240000, 'employer', '$200,000 - $240,000/year') ON CONFLICT (job_listing_id) DO UPDATE SET name = EXCLUDED.name, job_board = EXCLUDED.job_board, external_id = EXCLUDED.external_id, company = EXCLUDED.company, location = EXCLUDED.location, url = EXCLUDED.url, full_text = EXCLUDED.full_text, posted_at = EXCLUDED.posted_at, comp_min = EXCLUDED.comp_min, comp_max = EXCLUDED.comp_max, comp_source = EXCLUDED.comp_source, comp_text = EXCLUDED.comp_text;
+
+INSERT INTO job_listings (job_listing_id, name, job_board, external_id, company, location, url, full_text, posted_at, comp_min, comp_max, comp_source, comp_text)
+VALUES ('ziprecruiter-b2', 'Principal ML Engineer', 'ziprecruiter', 'b2', 'TechVentures Staffing', 'New York, NY', 'https://ziprecruiter.com/jobs/b2', 'Principal ML Engineer. Build training pipelines, model serving infrastructure. W2 through TechVentures Staffing on behalf of unnamed Fortune 500 client. 6-month contract-to-hire.', '2026-03-29', 190000, 230000, 'employer', '$190,000 - $230,000/year') ON CONFLICT (job_listing_id) DO UPDATE SET name = EXCLUDED.name, job_board = EXCLUDED.job_board, external_id = EXCLUDED.external_id, company = EXCLUDED.company, location = EXCLUDED.location, url = EXCLUDED.url, full_text = EXCLUDED.full_text, posted_at = EXCLUDED.posted_at, comp_min = EXCLUDED.comp_min, comp_max = EXCLUDED.comp_max, comp_source = EXCLUDED.comp_source, comp_text = EXCLUDED.comp_text;
+
+INSERT INTO job_listings (job_listing_id, name, job_board, external_id, company, location, url, full_text, posted_at, comp_min, comp_max, comp_source, comp_text)
+VALUES ('ziprecruiter-c3', 'Junior Frontend Developer', 'ziprecruiter', 'c3', 'SmallShop Inc', 'Austin, TX', 'https://ziprecruiter.com/jobs/c3', 'Junior Frontend Developer. Build landing pages with WordPress and React. Entry-level, 0-2 years experience. Basic CRUD applications.', '2026-03-30', 55000, 75000, 'employer', '$55,000 - $75,000/year') ON CONFLICT (job_listing_id) DO UPDATE SET name = EXCLUDED.name, job_board = EXCLUDED.job_board, external_id = EXCLUDED.external_id, company = EXCLUDED.company, location = EXCLUDED.location, url = EXCLUDED.url, full_text = EXCLUDED.full_text, posted_at = EXCLUDED.posted_at, comp_min = EXCLUDED.comp_min, comp_max = EXCLUDED.comp_max, comp_source = EXCLUDED.comp_source, comp_text = EXCLUDED.comp_text;
+
+INSERT INTO job_listings (job_listing_id, name, job_board, external_id, company, location, url, full_text, posted_at, comp_min, comp_max, comp_source, comp_text)
+VALUES ('ziprecruiter-d4', 'AI Infrastructure Lead', 'ziprecruiter', 'd4', 'DeepTech AI', 'San Francisco, CA (Hybrid)', 'https://ziprecruiter.com/jobs/d4', 'AI Infrastructure Lead at DeepTech AI. Own ML training pipelines, GPU cluster orchestration, model serving platform. Cross-team leadership, distributed systems at scale.', '2026-03-30', NULL, NULL, NULL, NULL) ON CONFLICT (job_listing_id) DO UPDATE SET name = EXCLUDED.name, job_board = EXCLUDED.job_board, external_id = EXCLUDED.external_id, company = EXCLUDED.company, location = EXCLUDED.location, url = EXCLUDED.url, full_text = EXCLUDED.full_text, posted_at = EXCLUDED.posted_at, comp_min = EXCLUDED.comp_min, comp_max = EXCLUDED.comp_max, comp_source = EXCLUDED.comp_source, comp_text = EXCLUDED.comp_text;
+
+INSERT INTO job_listings (job_listing_id, name, job_board, external_id, company, location, url, full_text, posted_at, comp_min, comp_max, comp_source, comp_text)
+VALUES ('weworkremotely-e5', 'Staff Platform Engineer', 'weworkremotely', 'e5', 'Acme Cloud', 'Remote', 'https://weworkremotely.com/jobs/e5', 'Staff Platform Engineer at Acme Cloud. Build distributed systems, design platform architecture, mentor teams. Kubernetes, Go, gRPC. Direct hire, full-time with equity.', '2026-03-27', 200000, 240000, 'estimated', '$200,000 - $240,000/year') ON CONFLICT (job_listing_id) DO UPDATE SET name = EXCLUDED.name, job_board = EXCLUDED.job_board, external_id = EXCLUDED.external_id, company = EXCLUDED.company, location = EXCLUDED.location, url = EXCLUDED.url, full_text = EXCLUDED.full_text, posted_at = EXCLUDED.posted_at, comp_min = EXCLUDED.comp_min, comp_max = EXCLUDED.comp_max, comp_source = EXCLUDED.comp_source, comp_text = EXCLUDED.comp_text;
+
+INSERT INTO job_listings (job_listing_id, name, job_board, external_id, company, location, url, full_text, posted_at, comp_min, comp_max, comp_source, comp_text)
+VALUES ('ziprecruiter-f6', 'Senior Data Engineer', 'ziprecruiter', 'f6', 'AdTrack Global', 'Remote', 'https://ziprecruiter.com/jobs/f6', 'Senior Data Engineer at AdTrack Global. Adtech real-time bidding platform. 24/7 on-call rotation, pager duty primary. Surveillance-grade user tracking. Kafka, Spark, Flink.', '2026-03-31', 180000, 210000, 'employer', '$180,000 - $210,000/year') ON CONFLICT (job_listing_id) DO UPDATE SET name = EXCLUDED.name, job_board = EXCLUDED.job_board, external_id = EXCLUDED.external_id, company = EXCLUDED.company, location = EXCLUDED.location, url = EXCLUDED.url, full_text = EXCLUDED.full_text, posted_at = EXCLUDED.posted_at, comp_min = EXCLUDED.comp_min, comp_max = EXCLUDED.comp_max, comp_source = EXCLUDED.comp_source, comp_text = EXCLUDED.comp_text;
+
+-- ----------------------------------------------------------------------------
+-- ScoreResults: Table: ScoreResults - Component and final scores for a job listing within a specific search run.
+-- ----------------------------------------------------------------------------
+INSERT INTO score_results (score_result_id, job_listing, search_run, fit_score, archetype_score, history_score, comp_score, negative_score, culture_score, is_disqualified, disqualifier_reason, duplicate_boards)
+VALUES ('sr-a1', 'ziprecruiter-a1', 'run-2026-04-01', 0.88, 0.92, 0.75, 0.95, 0.05, 0.85, FALSE, NULL, NULL) ON CONFLICT (score_result_id) DO UPDATE SET job_listing = EXCLUDED.job_listing, search_run = EXCLUDED.search_run, fit_score = EXCLUDED.fit_score, archetype_score = EXCLUDED.archetype_score, history_score = EXCLUDED.history_score, comp_score = EXCLUDED.comp_score, negative_score = EXCLUDED.negative_score, culture_score = EXCLUDED.culture_score, is_disqualified = EXCLUDED.is_disqualified, disqualifier_reason = EXCLUDED.disqualifier_reason, duplicate_boards = EXCLUDED.duplicate_boards;
+
+INSERT INTO score_results (score_result_id, job_listing, search_run, fit_score, archetype_score, history_score, comp_score, negative_score, culture_score, is_disqualified, disqualifier_reason, duplicate_boards)
+VALUES ('sr-b2', 'ziprecruiter-b2', 'run-2026-04-01', 0.82, 0.78, 0.65, 0.85, 0.15, 0.6, TRUE, 'Staffing agency (W2 through third party). Contract-to-hire, not direct employment.', NULL) ON CONFLICT (score_result_id) DO UPDATE SET job_listing = EXCLUDED.job_listing, search_run = EXCLUDED.search_run, fit_score = EXCLUDED.fit_score, archetype_score = EXCLUDED.archetype_score, history_score = EXCLUDED.history_score, comp_score = EXCLUDED.comp_score, negative_score = EXCLUDED.negative_score, culture_score = EXCLUDED.culture_score, is_disqualified = EXCLUDED.is_disqualified, disqualifier_reason = EXCLUDED.disqualifier_reason, duplicate_boards = EXCLUDED.duplicate_boards;
+
+INSERT INTO score_results (score_result_id, job_listing, search_run, fit_score, archetype_score, history_score, comp_score, negative_score, culture_score, is_disqualified, disqualifier_reason, duplicate_boards)
+VALUES ('sr-c3', 'ziprecruiter-c3', 'run-2026-04-01', 0.15, 0.1, 0.05, 0.0, 0.8, 0.1, FALSE, NULL, NULL) ON CONFLICT (score_result_id) DO UPDATE SET job_listing = EXCLUDED.job_listing, search_run = EXCLUDED.search_run, fit_score = EXCLUDED.fit_score, archetype_score = EXCLUDED.archetype_score, history_score = EXCLUDED.history_score, comp_score = EXCLUDED.comp_score, negative_score = EXCLUDED.negative_score, culture_score = EXCLUDED.culture_score, is_disqualified = EXCLUDED.is_disqualified, disqualifier_reason = EXCLUDED.disqualifier_reason, duplicate_boards = EXCLUDED.duplicate_boards;
+
+INSERT INTO score_results (score_result_id, job_listing, search_run, fit_score, archetype_score, history_score, comp_score, negative_score, culture_score, is_disqualified, disqualifier_reason, duplicate_boards)
+VALUES ('sr-d4', 'ziprecruiter-d4', 'run-2026-04-01', 0.9, 0.85, 0.7, 0.5, 0.08, 0.82, FALSE, NULL, NULL) ON CONFLICT (score_result_id) DO UPDATE SET job_listing = EXCLUDED.job_listing, search_run = EXCLUDED.search_run, fit_score = EXCLUDED.fit_score, archetype_score = EXCLUDED.archetype_score, history_score = EXCLUDED.history_score, comp_score = EXCLUDED.comp_score, negative_score = EXCLUDED.negative_score, culture_score = EXCLUDED.culture_score, is_disqualified = EXCLUDED.is_disqualified, disqualifier_reason = EXCLUDED.disqualifier_reason, duplicate_boards = EXCLUDED.duplicate_boards;
+
+INSERT INTO score_results (score_result_id, job_listing, search_run, fit_score, archetype_score, history_score, comp_score, negative_score, culture_score, is_disqualified, disqualifier_reason, duplicate_boards)
+VALUES ('sr-e5', 'weworkremotely-e5', 'run-2026-04-01', 0.87, 0.91, 0.74, 0.9, 0.05, 0.84, FALSE, NULL, 'ziprecruiter') ON CONFLICT (score_result_id) DO UPDATE SET job_listing = EXCLUDED.job_listing, search_run = EXCLUDED.search_run, fit_score = EXCLUDED.fit_score, archetype_score = EXCLUDED.archetype_score, history_score = EXCLUDED.history_score, comp_score = EXCLUDED.comp_score, negative_score = EXCLUDED.negative_score, culture_score = EXCLUDED.culture_score, is_disqualified = EXCLUDED.is_disqualified, disqualifier_reason = EXCLUDED.disqualifier_reason, duplicate_boards = EXCLUDED.duplicate_boards;
+
+INSERT INTO score_results (score_result_id, job_listing, search_run, fit_score, archetype_score, history_score, comp_score, negative_score, culture_score, is_disqualified, disqualifier_reason, duplicate_boards)
+VALUES ('sr-f6', 'ziprecruiter-f6', 'run-2026-04-01', 0.65, 0.55, 0.4, 0.8, 0.75, 0.2, FALSE, NULL, NULL) ON CONFLICT (score_result_id) DO UPDATE SET job_listing = EXCLUDED.job_listing, search_run = EXCLUDED.search_run, fit_score = EXCLUDED.fit_score, archetype_score = EXCLUDED.archetype_score, history_score = EXCLUDED.history_score, comp_score = EXCLUDED.comp_score, negative_score = EXCLUDED.negative_score, culture_score = EXCLUDED.culture_score, is_disqualified = EXCLUDED.is_disqualified, disqualifier_reason = EXCLUDED.disqualifier_reason, duplicate_boards = EXCLUDED.duplicate_boards;
+
+-- ----------------------------------------------------------------------------
+-- Decisions: Table: Decisions - Operator verdicts on reviewed job listings, used as training signal for future scoring.
+-- ----------------------------------------------------------------------------
+INSERT INTO decisions (decision_id, job_listing, verdict, reason, recorded_at)
+VALUES ('dec-a1-yes', 'ziprecruiter-a1', 'yes', 'Perfect archetype match. Direct hire, strong comp, platform scope.', '2026-04-01T09:15:00Z') ON CONFLICT (decision_id) DO UPDATE SET job_listing = EXCLUDED.job_listing, verdict = EXCLUDED.verdict, reason = EXCLUDED.reason, recorded_at = EXCLUDED.recorded_at;
+
+INSERT INTO decisions (decision_id, job_listing, verdict, reason, recorded_at)
+VALUES ('dec-b2-no', 'ziprecruiter-b2', 'no', 'Staffing agency. Contract-to-hire is a dealbreaker.', '2026-04-01T09:20:00Z') ON CONFLICT (decision_id) DO UPDATE SET job_listing = EXCLUDED.job_listing, verdict = EXCLUDED.verdict, reason = EXCLUDED.reason, recorded_at = EXCLUDED.recorded_at;
+
+INSERT INTO decisions (decision_id, job_listing, verdict, reason, recorded_at)
+VALUES ('dec-d4-maybe', 'ziprecruiter-d4', 'maybe', 'Great role but hybrid in SF. Need to check if fully remote is negotiable.', '2026-04-01T09:25:00Z') ON CONFLICT (decision_id) DO UPDATE SET job_listing = EXCLUDED.job_listing, verdict = EXCLUDED.verdict, reason = EXCLUDED.reason, recorded_at = EXCLUDED.recorded_at;
 

@@ -4,7 +4,7 @@
     "field": "CustomerSinceDays",
     "formula": "=IF({{CreatedAt}}, DATETIME_DIFF(NOW(), {{CreatedAt}}, 'days'), BLANK())",
     "record_id": "bob",
-    "error": "drift: stored=285 python-recompute=474",
+    "error": "drift: stored=475 python-recompute=474",
     "severity": "drift"
   },
   {
@@ -12,7 +12,7 @@
     "field": "CustomerSinceDays",
     "formula": "=IF({{CreatedAt}}, DATETIME_DIFF(NOW(), {{CreatedAt}}, 'days'), BLANK())",
     "record_id": "alice-johnson",
-    "error": "drift: stored=266 python-recompute=455",
+    "error": "drift: stored=456 python-recompute=455",
     "severity": "drift"
   },
   {
@@ -20,7 +20,7 @@
     "field": "CustomerSinceDays",
     "formula": "=IF({{CreatedAt}}, DATETIME_DIFF(NOW(), {{CreatedAt}}, 'days'), BLANK())",
     "record_id": "brian-lee",
-    "error": "drift: stored=227 python-recompute=416",
+    "error": "drift: stored=417 python-recompute=416",
     "severity": "drift"
   },
   {
@@ -28,39 +28,7 @@
     "field": "CustomerSinceDays",
     "formula": "=IF({{CreatedAt}}, DATETIME_DIFF(NOW(), {{CreatedAt}}, 'days'), BLANK())",
     "record_id": "carla-smith",
-    "error": "drift: stored=185 python-recompute=374",
-    "severity": "drift"
-  },
-  {
-    "entity": "Clients",
-    "field": "CustomerSinceDays",
-    "formula": "=IF({{CreatedAt}}, DATETIME_DIFF(NOW(), {{CreatedAt}}, 'days'), BLANK())",
-    "record_id": "caroline",
-    "error": "drift: stored=138 python-recompute=327",
-    "severity": "drift"
-  },
-  {
-    "entity": "ClientApprovals",
-    "field": "Name",
-    "formula": "= {{Client}} & \"-\" & IF({{IsApproved}}, \"APVD\", \"PEND\")",
-    "record_id": "alice-johnson-apvd",
-    "error": "drift: stored='Alice Johnson-APVD' python-recompute='alice-johnson-APVD'",
-    "severity": "drift"
-  },
-  {
-    "entity": "ClientApprovals",
-    "field": "Name",
-    "formula": "= {{Client}} & \"-\" & IF({{IsApproved}}, \"APVD\", \"PEND\")",
-    "record_id": "brian-lee-apvd",
-    "error": "drift: stored='Brian Lee-APVD' python-recompute='brian-lee-APVD'",
-    "severity": "drift"
-  },
-  {
-    "entity": "ClientApprovals",
-    "field": "Name",
-    "formula": "= {{Client}} & \"-\" & IF({{IsApproved}}, \"APVD\", \"PEND\")",
-    "record_id": "brian-lee-pend",
-    "error": "drift: stored='Brian Lee-PEND' python-recompute='brian-lee-PEND'",
+    "error": "drift: stored=375 python-recompute=374",
     "severity": "drift"
   },
   {
@@ -89,18 +57,18 @@
   },
   {
     "entity": "Products",
-    "field": "Name",
-    "formula": "=LOWER(SUBSTITUTE({{SKU}}, \" \", \"-\"))",
-    "record_id": "cable-usb-c",
-    "error": "drift: stored='cable-usb-c' python-recompute=''",
+    "field": "Margin",
+    "formula": "=1 - ({{Cost}} / {{UnitPrice}})",
+    "record_id": "hub-7port",
+    "error": "drift: stored=0.6627607887967991 python-recompute=0.662760788796799",
     "severity": "drift"
   },
   {
     "entity": "Products",
-    "field": "HasBeenOrderedByVIPCustomers",
-    "formula": "=IF(AND({{CountOfVIPOrders}} > 0, {{StockQuantity}} > 250), TRUE(), FALSE())",
+    "field": "Name",
+    "formula": "=LOWER(SUBSTITUTE({{SKU}}, \" \", \"-\"))",
     "record_id": "cable-usb-c",
-    "error": "drift: stored=True python-recompute=False",
+    "error": "drift: stored='cable-usb-c' python-recompute=''",
     "severity": "drift"
   },
   {
@@ -113,6 +81,14 @@
   },
   {
     "entity": "Products",
+    "field": "Margin",
+    "formula": "=1 - ({{Cost}} / {{UnitPrice}})",
+    "record_id": "stand-alu",
+    "error": "drift: stored=0.5833333333333334 python-recompute=0.5833333333333333",
+    "severity": "drift"
+  },
+  {
+    "entity": "Products",
     "field": "Name",
     "formula": "=LOWER(SUBSTITUTE({{SKU}}, \" \", \"-\"))",
     "record_id": "widget-002",
@@ -121,10 +97,26 @@
   },
   {
     "entity": "Products",
+    "field": "Profit",
+    "formula": "={{UnitPrice}} - {{Cost}}",
+    "record_id": "widget-002",
+    "error": "drift: stored=25.79 python-recompute=25.790000000000003",
+    "severity": "drift"
+  },
+  {
+    "entity": "Products",
     "field": "Name",
     "formula": "=LOWER(SUBSTITUTE({{SKU}}, \" \", \"-\"))",
     "record_id": "widget-001",
     "error": "drift: stored='widget-001' python-recompute=''",
+    "severity": "drift"
+  },
+  {
+    "entity": "Products",
+    "field": "Profit",
+    "formula": "={{UnitPrice}} - {{Cost}}",
+    "record_id": "widget-001",
+    "error": "drift: stored=12.49 python-recompute=12.489999999999998",
     "severity": "drift"
   },
   {
@@ -157,6 +149,14 @@
     "formula": "=LOWER(SUBSTITUTE({{Client}} & \"-\" & {{invoiceNumber}}, \" \", \"-\"))",
     "record_id": "caroline-1045",
     "error": "drift: stored='caroline-1045' python-recompute='caroline-'",
+    "severity": "drift"
+  },
+  {
+    "entity": "Invoices",
+    "field": "InvoiceTotal",
+    "formula": "={{SubTotal}} + {{TaxAmount}}",
+    "record_id": "caroline-1045",
+    "error": "drift: stored=102.96832 python-recompute=102.96831999999999",
     "severity": "drift"
   },
   {
@@ -197,6 +197,54 @@
     "formula": "=LOWER(SUBSTITUTE({{Client}} & \"-\" & {{invoiceNumber}}, \" \", \"-\"))",
     "record_id": "brian-lee-1018",
     "error": "drift: stored='brian-lee-1018' python-recompute='brian-lee-'",
+    "severity": "drift"
+  },
+  {
+    "entity": "InvoiceLineItems",
+    "field": "DiscountAmount",
+    "formula": "={{PreDiscount}} * {{DiscountPercent}}",
+    "record_id": "caroline-1045-line-3",
+    "error": "drift: stored=1.8 python-recompute=1.7999999999999998",
+    "severity": "drift"
+  },
+  {
+    "entity": "InvoiceLineItems",
+    "field": "DiscountAmount",
+    "formula": "={{PreDiscount}} * {{DiscountPercent}}",
+    "record_id": "alice-johnson-1010-line-2",
+    "error": "drift: stored=49.9875 python-recompute=49.987500000000004",
+    "severity": "drift"
+  },
+  {
+    "entity": "InvoiceLineItems",
+    "field": "DiscountAmount",
+    "formula": "={{PreDiscount}} * {{DiscountPercent}}",
+    "record_id": "bob-1001-line-2",
+    "error": "drift: stored=1.2 python-recompute=1.2000000000000002",
+    "severity": "drift"
+  },
+  {
+    "entity": "InvoiceLineItems",
+    "field": "PreDiscount",
+    "formula": "={{Quantity}} * {{UnitPrice}}",
+    "record_id": "alice-johnson-1010-line-1",
+    "error": "drift: stored=999.5 python-recompute=999.4999999999999",
+    "severity": "drift"
+  },
+  {
+    "entity": "InvoiceLineItems",
+    "field": "DiscountAmount",
+    "formula": "={{PreDiscount}} * {{DiscountPercent}}",
+    "record_id": "bob-1001-line-1",
+    "error": "drift: stored=3.998 python-recompute=3.9979999999999998",
+    "severity": "drift"
+  },
+  {
+    "entity": "InvoiceLineItems",
+    "field": "SubTotal",
+    "formula": "={{PreDiscount}} - {{DiscountAmount}}",
+    "record_id": "bob-1001-line-1",
+    "error": "drift: stored=75.962 python-recompute=75.96199999999999",
     "severity": "drift"
   }
 ]

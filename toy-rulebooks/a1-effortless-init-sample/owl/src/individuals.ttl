@@ -1,18 +1,19 @@
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix effortless-ntwf: <https://w3id.org/effortless-ntwf#> .
+@prefix a1-effortless-init-sample: <https://example.org/a1-effortless-init-sample#> .
+@prefix erb: <https://effortlessapi.com/ns/erb#> .
 
 # === Individuals: HelloWhos ===
 
-effortless-ntwf:world a effortless-ntwf:HelloWhos ;
-    effortless-ntwf:helloWhoId "world" ;
-    effortless-ntwf:name "World" .
+a1-effortless-init-sample:world a a1-effortless-init-sample:HelloWhos ;
+    erb:key "world" ;
+    a1-effortless-init-sample:helloWhoId "world" ;
+    a1-effortless-init-sample:name "World" .
 
-effortless-ntwf:bob a effortless-ntwf:HelloWhos ;
-    effortless-ntwf:helloWhoId "bob" ;
-    effortless-ntwf:name "Bob" .
+a1-effortless-init-sample:bob a a1-effortless-init-sample:HelloWhos ;
+    erb:key "bob" ;
+    a1-effortless-init-sample:helloWhoId "bob" ;
+    a1-effortless-init-sample:name "Bob" .
 
-effortless-ntwf:everyone a effortless-ntwf:HelloWhos ;
-    effortless-ntwf:helloWhoId "everyone" ;
-    effortless-ntwf:name "Everyone" .
+a1-effortless-init-sample:everyone a a1-effortless-init-sample:HelloWhos ;
+    erb:key "everyone" ;
+    a1-effortless-init-sample:helloWhoId "everyone" ;
+    a1-effortless-init-sample:name "Everyone" .

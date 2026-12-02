@@ -30,7 +30,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ModelCurrentRelease
         {
-            get => F.AsString(F.Memo(this, "ModelCurrentRelease", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.CurrentRelease), () => F.Of(new GovernedModel().CurrentRelease)))); set { }
+            get => F.AsString(F.Memo(this, "ModelCurrentRelease", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.CurrentRelease)))); set { }
         }
 
         // Formula IsBehindCurrentRelease (rulebook: =AND({{DocumentedRelease}} <> "", {{ModelCurrentRelease}} <> "", {{DocumentedRelease}} <> {{ModelCurrentRelease}}))

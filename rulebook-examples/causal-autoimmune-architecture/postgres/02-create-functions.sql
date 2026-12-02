@@ -479,7 +479,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_disease_stages_parent_path(p_disease_stage_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_autoimmune_diseases_relative_path((SELECT autoimmune_disease FROM disease_stages WHERE disease_stage_id = p_disease_stage_id));
+  SELECT (SELECT calc_autoimmune_diseases_relative_path(autoimmune_disease_id) FROM autoimmune_diseases WHERE autoimmune_disease_id = (SELECT autoimmune_disease FROM disease_stages WHERE disease_stage_id = p_disease_stage_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_disease_stages_autoimmune_disease_disease_label
@@ -930,7 +930,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_reachable_states_ahead(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_machine_states_reachable_state_count(calc_individuals_current_progression_state_id(p_individual_id));
+  SELECT (SELECT calc_machine_states_reachable_state_count(machine_state_id) FROM machine_states WHERE machine_state_id = calc_individuals_current_progression_state_id(p_individual_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_environmental_exposures_exposure_label
@@ -1513,7 +1513,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_genomic_variants_parent_path(p_genomic_variant_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_individuals_relative_path((SELECT individual FROM genomic_variants WHERE genomic_variant_id = p_genomic_variant_id));
+  SELECT (SELECT calc_individuals_relative_path(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM genomic_variants WHERE genomic_variant_id = p_genomic_variant_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_genomic_variants_variant_type_label
@@ -1615,7 +1615,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_omics_assays_parent_path(p_omics_assay_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_individuals_relative_path((SELECT individual FROM omics_assays WHERE omics_assay_id = p_omics_assay_id));
+  SELECT (SELECT calc_individuals_relative_path(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM omics_assays WHERE omics_assay_id = p_omics_assay_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_omics_assays_modality_label
@@ -1804,7 +1804,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_evidence_items_parent_path(p_evidence_item_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_causal_mechanisms_relative_path((SELECT causal_mechanism FROM evidence_items WHERE evidence_item_id = p_evidence_item_id));
+  SELECT (SELECT calc_causal_mechanisms_relative_path(causal_mechanism_id) FROM causal_mechanisms WHERE causal_mechanism_id = (SELECT causal_mechanism FROM evidence_items WHERE evidence_item_id = p_evidence_item_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_evidence_items_assay_is_high_quality
@@ -1815,7 +1815,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_evidence_items_assay_is_high_quality(p_evidence_item_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_omics_assays_is_high_quality_assay((SELECT omics_assay FROM evidence_items WHERE evidence_item_id = p_evidence_item_id));
+  SELECT (SELECT calc_omics_assays_is_high_quality_assay(omics_assay_id) FROM omics_assays WHERE omics_assay_id = (SELECT omics_assay FROM evidence_items WHERE evidence_item_id = p_evidence_item_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_evidence_items_name
@@ -1876,7 +1876,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_cohort_replications_parent_path(p_cohort_replication_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_causal_mechanisms_relative_path((SELECT causal_mechanism FROM cohort_replications WHERE cohort_replication_id = p_cohort_replication_id));
+  SELECT (SELECT calc_causal_mechanisms_relative_path(causal_mechanism_id) FROM causal_mechanisms WHERE causal_mechanism_id = (SELECT causal_mechanism FROM cohort_replications WHERE cohort_replication_id = p_cohort_replication_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_cohort_replications_mechanism_primary_ancestry
@@ -1887,7 +1887,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_cohort_replications_mechanism_primary_ancestry(p_cohort_replication_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_causal_mechanisms_individual_ancestry_label((SELECT causal_mechanism FROM cohort_replications WHERE cohort_replication_id = p_cohort_replication_id));
+  SELECT (SELECT calc_causal_mechanisms_individual_ancestry_label(causal_mechanism_id) FROM causal_mechanisms WHERE causal_mechanism_id = (SELECT causal_mechanism FROM cohort_replications WHERE cohort_replication_id = p_cohort_replication_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_cohort_replications_name
@@ -1948,7 +1948,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_negative_control_tests_parent_path(p_negative_control_test_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_causal_mechanisms_relative_path((SELECT causal_mechanism FROM negative_control_tests WHERE negative_control_test_id = p_negative_control_test_id));
+  SELECT (SELECT calc_causal_mechanisms_relative_path(causal_mechanism_id) FROM causal_mechanisms WHERE causal_mechanism_id = (SELECT causal_mechanism FROM negative_control_tests WHERE negative_control_test_id = p_negative_control_test_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_negative_control_tests_name
@@ -1989,7 +1989,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_environmental_exposures_parent_path(p_environmental_exposure_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_individuals_relative_path((SELECT individual FROM environmental_exposures WHERE environmental_exposure_id = p_environmental_exposure_id));
+  SELECT (SELECT calc_individuals_relative_path(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM environmental_exposures WHERE environmental_exposure_id = p_environmental_exposure_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_environmental_exposures_individual_ancestry_label
@@ -2041,7 +2041,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_treatments_parent_path(p_treatment_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_individuals_relative_path((SELECT individual FROM treatments WHERE treatment_id = p_treatment_id));
+  SELECT (SELECT calc_individuals_relative_path(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM treatments WHERE treatment_id = p_treatment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_treatments_autoimmune_disease_label
@@ -2123,7 +2123,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_clinical_phenotypes_parent_path(p_clinical_phenotype_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_individuals_relative_path((SELECT individual FROM clinical_phenotypes WHERE clinical_phenotype_id = p_clinical_phenotype_id));
+  SELECT (SELECT calc_individuals_relative_path(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM clinical_phenotypes WHERE clinical_phenotype_id = p_clinical_phenotype_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_clinical_phenotypes_name
@@ -2184,7 +2184,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_causal_mechanisms_parent_path(p_causal_mechanism_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_individuals_relative_path((SELECT individual FROM causal_mechanisms WHERE causal_mechanism_id = p_causal_mechanism_id));
+  SELECT (SELECT calc_individuals_relative_path(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM causal_mechanisms WHERE causal_mechanism_id = p_causal_mechanism_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_causal_mechanisms_individual_ancestry_label
@@ -2460,7 +2460,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_epistatic_interactions_parent_path(p_epistatic_interaction_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_individuals_relative_path((SELECT individual FROM epistatic_interactions WHERE epistatic_interaction_id = p_epistatic_interaction_id));
+  SELECT (SELECT calc_individuals_relative_path(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM epistatic_interactions WHERE epistatic_interaction_id = p_epistatic_interaction_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_epistatic_interactions_name
@@ -2501,7 +2501,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_counterfactual_trajectories_parent_path(p_counterfactual_trajectory_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_individuals_relative_path((SELECT individual FROM counterfactual_trajectories WHERE counterfactual_trajectory_id = p_counterfactual_trajectory_id));
+  SELECT (SELECT calc_individuals_relative_path(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM counterfactual_trajectories WHERE counterfactual_trajectory_id = p_counterfactual_trajectory_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_counterfactual_trajectories_autoimmune_disease_label
@@ -2553,7 +2553,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individual_predictions_parent_path(p_individual_prediction_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_individuals_relative_path((SELECT individual FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id));
+  SELECT (SELECT calc_individuals_relative_path(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_individual_predictions_individual_ancestry_label
@@ -2586,7 +2586,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individual_predictions_individual_target_pathway(p_individual_prediction_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_individuals_target_pathway((SELECT individual FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id));
+  SELECT (SELECT calc_individuals_target_pathway(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_individual_predictions_individual_progression_state_key
@@ -2597,7 +2597,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individual_predictions_individual_progression_state_key(p_individual_prediction_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_individuals_nephritis_progression_state_key((SELECT individual FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id));
+  SELECT (SELECT calc_individuals_nephritis_progression_state_key(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_individual_predictions_individual_is_disease_progressing
@@ -2608,7 +2608,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individual_predictions_individual_is_disease_progressing(p_individual_prediction_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_individuals_is_disease_progressing((SELECT individual FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id));
+  SELECT (SELECT calc_individuals_is_disease_progressing(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_calibration_bins_bin_label
@@ -3033,7 +3033,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_calibration_bins_parent_path(p_calibration_bin_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_individual_predictions_relative_path((SELECT individual_prediction FROM calibration_bins WHERE calibration_bin_id = p_calibration_bin_id));
+  SELECT (SELECT calc_individual_predictions_relative_path(individual_prediction_id) FROM individual_predictions WHERE individual_prediction_id = (SELECT individual_prediction FROM calibration_bins WHERE calibration_bin_id = p_calibration_bin_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_calibration_bins_name
@@ -3084,7 +3084,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_intervention_targets_parent_path(p_intervention_target_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_causal_mechanisms_relative_path((SELECT causal_mechanism FROM intervention_targets WHERE intervention_target_id = p_intervention_target_id));
+  SELECT (SELECT calc_causal_mechanisms_relative_path(causal_mechanism_id) FROM causal_mechanisms WHERE causal_mechanism_id = (SELECT causal_mechanism FROM intervention_targets WHERE intervention_target_id = p_intervention_target_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_intervention_targets_causal_mechanism_label

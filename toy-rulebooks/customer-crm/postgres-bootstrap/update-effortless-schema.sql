@@ -509,7 +509,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_orders_customer_full_name(p_orders_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_customers_full_name((SELECT customer FROM orders WHERE orders_id = p_orders_id));
+  SELECT (SELECT calc_customers_full_name(customers_id) FROM customers WHERE customers_id = (SELECT customer FROM orders WHERE orders_id = p_orders_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_orders_customer_email
@@ -681,7 +681,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_payments_order_amount_paid(p_payments_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_orders_amount_paid((SELECT order_id FROM payments WHERE payments_id = p_payments_id));
+  SELECT (SELECT calc_orders_amount_paid(orders_id) FROM orders WHERE orders_id = (SELECT order_id FROM payments WHERE payments_id = p_payments_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_payments_order_balance
@@ -692,7 +692,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_payments_order_balance(p_payments_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_orders_balance((SELECT order_id FROM payments WHERE payments_id = p_payments_id));
+  SELECT (SELECT calc_orders_balance(orders_id) FROM orders WHERE orders_id = (SELECT order_id FROM payments WHERE payments_id = p_payments_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_payments_order_is_paid
@@ -703,7 +703,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_payments_order_is_paid(p_payments_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_orders_is_paid((SELECT order_id FROM payments WHERE payments_id = p_payments_id));
+  SELECT (SELECT calc_orders_is_paid(orders_id) FROM orders WHERE orders_id = (SELECT order_id FROM payments WHERE payments_id = p_payments_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_payments_order_customer
@@ -725,7 +725,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_payments_customer_full_name(p_payments_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_orders_customer_full_name((SELECT order_id FROM payments WHERE payments_id = p_payments_id));
+  SELECT (SELECT calc_orders_customer_full_name(orders_id) FROM orders WHERE orders_id = (SELECT order_id FROM payments WHERE payments_id = p_payments_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_payments_customer_email
@@ -736,7 +736,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_payments_customer_email(p_payments_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_orders_customer_email((SELECT order_id FROM payments WHERE payments_id = p_payments_id));
+  SELECT (SELECT calc_orders_customer_email(orders_id) FROM orders WHERE orders_id = (SELECT order_id FROM payments WHERE payments_id = p_payments_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_orders_order_number
@@ -985,7 +985,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_order_lines_fcs_meets_fifth_gen_spec(p_order_lines_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_flight_control_systems_meets_fifth_gen_spec((SELECT fcs_id FROM order_lines WHERE order_lines_id = p_order_lines_id));
+  SELECT (SELECT calc_flight_control_systems_meets_fifth_gen_spec(flight_control_systems_id) FROM flight_control_systems WHERE flight_control_systems_id = (SELECT fcs_id FROM order_lines WHERE order_lines_id = p_order_lines_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_order_lines_order_number

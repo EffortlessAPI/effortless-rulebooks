@@ -34,42 +34,42 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? SourceMaterialKind
         {
-            get => F.AsString(F.Memo(this, "SourceMaterialKind", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.MaterialKind), () => F.Of(new CollectedSourceMaterial().MaterialKind)))); set { }
+            get => F.AsString(F.Memo(this, "SourceMaterialKind", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.MaterialKind)))); set { }
         }
 
         // Formula SourceCollectedAt (rulebook: =INDEX(CollectedSourceMaterials!{{CollectedAt}}, MATCH({{SourceMaterial}}, CollectedSourceMaterials!{{CollectedSourceMaterialId}}, 0)))
         [NotMapped]
         public DateTimeOffset? SourceCollectedAt
         {
-            get => F.AsDateTime(F.Memo(this, "SourceCollectedAt", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.CollectedAt), () => F.Of(new CollectedSourceMaterial().CollectedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "SourceCollectedAt", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.CollectedAt)))); set { }
         }
 
         // Formula SourceRevisedAt (rulebook: =INDEX(CollectedSourceMaterials!{{SourceDocumentRevisedAt}}, MATCH({{SourceMaterial}}, CollectedSourceMaterials!{{CollectedSourceMaterialId}}, 0)))
         [NotMapped]
         public DateTimeOffset? SourceRevisedAt
         {
-            get => F.AsDateTime(F.Memo(this, "SourceRevisedAt", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.SourceDocumentRevisedAt), () => F.Of(new CollectedSourceMaterial().SourceDocumentRevisedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "SourceRevisedAt", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.SourceDocumentRevisedAt)))); set { }
         }
 
         // Formula SourceIsDocument (rulebook: =INDEX(CollectedSourceMaterials!{{IsDocumentSource}}, MATCH({{SourceMaterial}}, CollectedSourceMaterials!{{CollectedSourceMaterialId}}, 0)))
         [NotMapped]
         public bool? SourceIsDocument
         {
-            get => F.AsBool(F.Memo(this, "SourceIsDocument", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.IsDocumentSource), () => F.Of(new CollectedSourceMaterial().IsDocumentSource)))); set { }
+            get => F.AsBool(F.Memo(this, "SourceIsDocument", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.IsDocumentSource)))); set { }
         }
 
         // Formula SourceIsPeopleCapture (rulebook: =INDEX(CollectedSourceMaterials!{{IsPeopleCapture}}, MATCH({{SourceMaterial}}, CollectedSourceMaterials!{{CollectedSourceMaterialId}}, 0)))
         [NotMapped]
         public bool? SourceIsPeopleCapture
         {
-            get => F.AsBool(F.Memo(this, "SourceIsPeopleCapture", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.IsPeopleCapture), () => F.Of(new CollectedSourceMaterial().IsPeopleCapture)))); set { }
+            get => F.AsBool(F.Memo(this, "SourceIsPeopleCapture", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.IsPeopleCapture)))); set { }
         }
 
         // Formula SourceIsPracticeEvidence (rulebook: =INDEX(CollectedSourceMaterials!{{IsPracticeEvidence}}, MATCH({{SourceMaterial}}, CollectedSourceMaterials!{{CollectedSourceMaterialId}}, 0)))
         [NotMapped]
         public bool? SourceIsPracticeEvidence
         {
-            get => F.AsBool(F.Memo(this, "SourceIsPracticeEvidence", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.IsPracticeEvidence), () => F.Of(new CollectedSourceMaterial().IsPracticeEvidence)))); set { }
+            get => F.AsBool(F.Memo(this, "SourceIsPracticeEvidence", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.IsPracticeEvidence)))); set { }
         }
 
         // Formula IsSourceChangedSinceTaken (rulebook: =AND({{SourceRevisedAt}} <> "", {{SourceRevisedAt}} > {{SourceCollectedAt}}))
@@ -83,7 +83,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? ModeledDurationMinutes
         {
-            get => F.AsInt(F.Memo(this, "ModeledDurationMinutes", () => F.Integer(F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.ExpectedDurationMinutes), () => F.Of(new Step().ExpectedDurationMinutes))))); set { }
+            get => F.AsInt(F.Memo(this, "ModeledDurationMinutes", () => F.Integer(F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.ExpectedDurationMinutes))))); set { }
         }
 
         // Formula IsUnfaithfulToSource (rulebook: =AND({{Step}} <> "", {{SourceStatedDurationMinutes}} > 0, {{ModeledDurationMinutes}} <> {{SourceStatedDurationMinutes}}))
@@ -97,7 +97,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? DerivedByAgentKind
         {
-            get => F.AsString(F.Memo(this, "DerivedByAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.DerivedByAgent), __r => F.Of(__r.AgentKind), () => F.Of(new Agent().AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "DerivedByAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.DerivedByAgent), __r => F.Of(__r.AgentKind)))); set { }
         }
 
         // Formula IsMachineDerived (rulebook: =AND({{DerivedByAgent}} <> "", {{DerivedByAgentKind}} <> "Human"))
@@ -146,14 +146,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? StepElicitedValidationCount
         {
-            get => F.AsInt(F.Memo(this, "StepElicitedValidationCount", () => F.Integer(F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.ElicitedValidationCount), () => F.Of(new Step().ElicitedValidationCount))))); set { }
+            get => F.AsInt(F.Memo(this, "StepElicitedValidationCount", () => F.Integer(F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.ElicitedValidationCount))))); set { }
         }
 
         // Formula StepElicitedExtensionCount (rulebook: =INDEX(Steps!{{ElicitedExtensionCount}}, MATCH({{Step}}, Steps!{{StepId}}, 0)))
         [NotMapped]
         public int? StepElicitedExtensionCount
         {
-            get => F.AsInt(F.Memo(this, "StepElicitedExtensionCount", () => F.Integer(F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.ElicitedExtensionCount), () => F.Of(new Step().ElicitedExtensionCount))))); set { }
+            get => F.AsInt(F.Memo(this, "StepElicitedExtensionCount", () => F.Integer(F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.ElicitedExtensionCount))))); set { }
         }
 
         // Formula IsDocumentStartNeverValidated (rulebook: =AND({{IsDocumentOrigin}}, {{Step}} <> "", {{StepElicitedValidationCount}} = 0))
@@ -174,7 +174,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? ContradictedDocumentRevisedAt
         {
-            get => F.AsDateTime(F.Memo(this, "ContradictedDocumentRevisedAt", () => F.Lookup<Resource>(this, "Resources", "ResourceId", __c => __c.Resources, __r => F.Of(__r.ResourceId), F.Of(this.ContradictedDocument), __r => F.Of(__r.ModifiedAt), () => F.Of(new Resource().ModifiedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "ContradictedDocumentRevisedAt", () => F.Lookup<Resource>(this, "Resources", "ResourceId", __c => __c.Resources, __r => F.Of(__r.ResourceId), F.Of(this.ContradictedDocument), __r => F.Of(__r.ModifiedAt)))); set { }
         }
 
         // Formula IsDocumentTrailingPractice (rulebook: =AND({{TraceRole}} = "Contradicts", {{ContradictedDocument}} <> "", {{SourceIsPracticeEvidence}}, {{SourceCollectedAt}} > {{ContradictedDocumentRevisedAt}}))

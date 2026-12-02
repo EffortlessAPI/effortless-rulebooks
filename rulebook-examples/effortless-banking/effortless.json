@@ -14,8 +14,8 @@
       "RelativePath": "/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/effortless-banking-rulebook.json -p mode=drop-all -p stage=dev -p drop_all=true -p pk_type=string -p database=erb_effortless_banking",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.01.1303",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-01-1303-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.02.0230",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-02-0230-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,
@@ -55,8 +55,8 @@
       "RelativePath": "/rulespeak",
       "CommandLine": "rulebook-to-rulespeak -i ../effortless-rulebook/effortless-banking-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.01.2346",
-      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-01-2346-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.02.0300",
+      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-02-0300-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,
@@ -82,8 +82,8 @@
       "RelativePath": "/cobol",
       "CommandLine": "rulebook-to-cobol -i ../effortless-rulebook/effortless-banking-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.23.1806",
-      "LastUrl": "https://effortless-rulebook-to-cobol-v2026-11-23-1806-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.02.0240",
+      "LastUrl": "https://effortless-rulebook-to-cobol-v2026-12-02-0240-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     }
   ],
   "ShowHidden": false,

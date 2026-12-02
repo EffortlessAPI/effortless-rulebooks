@@ -587,7 +587,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_clients_billing_address_state_tax_rate(p_client_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_addresses_state_tax_rate((SELECT addresses FROM clients WHERE client_id = p_client_id));
+  SELECT (SELECT calc_addresses_state_tax_rate(addresse_id) FROM addresses WHERE addresse_id = (SELECT addresses FROM clients WHERE client_id = p_client_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_clients_billing_address
@@ -598,7 +598,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_clients_billing_address(p_client_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_addresses_name((SELECT addresses FROM clients WHERE client_id = p_client_id));
+  SELECT (SELECT calc_addresses_name(addresse_id) FROM addresses WHERE addresse_id = (SELECT addresses FROM clients WHERE client_id = p_client_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_clients_shipping_address
@@ -609,7 +609,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_clients_shipping_address(p_client_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_addresses_name((SELECT addresses FROM clients WHERE client_id = p_client_id));
+  SELECT (SELECT calc_addresses_name(addresse_id) FROM addresses WHERE addresse_id = (SELECT addresses FROM clients WHERE client_id = p_client_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_client_categories_name
@@ -772,7 +772,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_clients_count_of_big_invoices(p_client_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM invoices WHERE client = (SELECT NULLIF(client_id, '') FROM clients WHERE client_id = p_client_id)))::integer;
+  SELECT ((SELECT COUNT(*) FROM invoices erb_r1 WHERE client = (SELECT (SELECT NULLIF(client_id, '') FROM clients WHERE client_id = p_client_id)) AND ((SELECT (COALESCE((calc_invoices_sub_total(erb_r1.invoice_id))::NUMERIC, 0) > 350)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_clients_average_order_value
@@ -808,7 +808,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_clients_last_invoice(p_client_id TEXT)
 RETURNS TIMESTAMPTZ AS $$
-  SELECT ((SELECT COALESCE(SUM((order_date)::numeric), 0) FROM invoices WHERE client = p_client_id))::timestamptz;
+  SELECT ((SELECT MAX(order_date) FROM invoices WHERE client = p_client_id))::timestamptz;
 $$ LANGUAGE sql STABLE;
 
 -- calc_clients_customer_since_days
@@ -1177,7 +1177,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_products_count_of_vip_orders(p_product_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM invoice_line_items WHERE product = (SELECT NULLIF(product_id, '') FROM products WHERE product_id = p_product_id)))::integer;
+  SELECT ((SELECT COUNT(*) FROM invoice_line_items erb_r1 WHERE product = (SELECT (SELECT NULLIF(product_id, '') FROM products WHERE product_id = p_product_id)) AND ((SELECT (SELECT calc_invoices_client_is_vip(invoice_id) FROM invoices WHERE invoice_id = erb_r1.invoice)))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_products_has_been_ordered_by_vip_customers
@@ -1196,7 +1196,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_invoices_client_is_vip(p_invoice_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_clients_is_vip((SELECT client FROM invoices WHERE invoice_id = p_invoice_id));
+  SELECT (SELECT calc_clients_is_vip(client_id) FROM clients WHERE client_id = (SELECT client FROM invoices WHERE invoice_id = p_invoice_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_invoices_client_hast_recent_invoices
@@ -1206,7 +1206,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_invoices_client_hast_recent_invoices(p_invoice_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_clients_has_recent_invoices((SELECT client FROM invoices WHERE invoice_id = p_invoice_id));
+  SELECT (SELECT calc_clients_has_recent_invoices(client_id) FROM clients WHERE client_id = (SELECT client FROM invoices WHERE invoice_id = p_invoice_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_invoices_client_email
@@ -1246,7 +1246,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_invoices_client_category_name(p_invoice_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_clients_category_name((SELECT client FROM invoices WHERE invoice_id = p_invoice_id));
+  SELECT (SELECT calc_clients_category_name(client_id) FROM clients WHERE client_id = (SELECT client FROM invoices WHERE invoice_id = p_invoice_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_invoices_client_category_discount
@@ -1256,7 +1256,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_invoices_client_category_discount(p_invoice_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_clients_category_discount((SELECT client FROM invoices WHERE invoice_id = p_invoice_id));
+  SELECT (SELECT calc_clients_category_discount(client_id) FROM clients WHERE client_id = (SELECT client FROM invoices WHERE invoice_id = p_invoice_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_invoices_tax_rate
@@ -1267,7 +1267,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_invoices_tax_rate(p_invoice_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_clients_billing_address_state_tax_rate((SELECT client FROM invoices WHERE invoice_id = p_invoice_id));
+  SELECT (SELECT calc_clients_billing_address_state_tax_rate(client_id) FROM clients WHERE client_id = (SELECT client FROM invoices WHERE invoice_id = p_invoice_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_payments_payment_number
@@ -1430,7 +1430,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_invoices_last_payment_date(p_invoice_id TEXT)
 RETURNS TIMESTAMPTZ AS $$
-  SELECT ((SELECT COALESCE(SUM((payment_date)::numeric), 0) FROM payments WHERE invoice = p_invoice_id))::timestamptz;
+  SELECT ((SELECT MAX(payment_date) FROM payments WHERE invoice = p_invoice_id))::timestamptz;
 $$ LANGUAGE sql STABLE;
 
 -- calc_invoices_payment_status_label
@@ -1449,7 +1449,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_invoice_line_items_client_is_vip(p_invoice_line_item_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_invoices_client_is_vip((SELECT invoice FROM invoice_line_items WHERE invoice_line_item_id = p_invoice_line_item_id));
+  SELECT (SELECT calc_invoices_client_is_vip(invoice_id) FROM invoices WHERE invoice_id = (SELECT invoice FROM invoice_line_items WHERE invoice_line_item_id = p_invoice_line_item_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_invoice_line_items_client_hast_recent_invoices
@@ -1459,7 +1459,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_invoice_line_items_client_hast_recent_invoices(p_invoice_line_item_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_invoices_client_hast_recent_invoices((SELECT invoice FROM invoice_line_items WHERE invoice_line_item_id = p_invoice_line_item_id));
+  SELECT (SELECT calc_invoices_client_hast_recent_invoices(invoice_id) FROM invoices WHERE invoice_id = (SELECT invoice FROM invoice_line_items WHERE invoice_line_item_id = p_invoice_line_item_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_invoice_line_items_invoice_number
@@ -1479,7 +1479,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_invoice_line_items_invoice_total(p_invoice_line_item_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_invoices_invoice_total((SELECT invoice FROM invoice_line_items WHERE invoice_line_item_id = p_invoice_line_item_id));
+  SELECT (SELECT calc_invoices_invoice_total(invoice_id) FROM invoices WHERE invoice_id = (SELECT invoice FROM invoice_line_items WHERE invoice_line_item_id = p_invoice_line_item_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_invoice_line_items_invoice_total_paid
@@ -1489,7 +1489,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_invoice_line_items_invoice_total_paid(p_invoice_line_item_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_invoices_total_paid((SELECT invoice FROM invoice_line_items WHERE invoice_line_item_id = p_invoice_line_item_id));
+  SELECT (SELECT calc_invoices_total_paid(invoice_id) FROM invoices WHERE invoice_id = (SELECT invoice FROM invoice_line_items WHERE invoice_line_item_id = p_invoice_line_item_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_invoice_line_items_product_sku
@@ -1531,7 +1531,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_invoice_line_items_discount_percent(p_invoice_line_item_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_invoices_client_category_discount((SELECT invoice FROM invoice_line_items WHERE invoice_line_item_id = p_invoice_line_item_id));
+  SELECT (SELECT calc_invoices_client_category_discount(invoice_id) FROM invoices WHERE invoice_id = (SELECT invoice FROM invoice_line_items WHERE invoice_line_item_id = p_invoice_line_item_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_products_sku
@@ -1671,7 +1671,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_payments_invoice_total(p_payment_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_invoices_invoice_total((SELECT invoice FROM payments WHERE payment_id = p_payment_id));
+  SELECT (SELECT calc_invoices_invoice_total(invoice_id) FROM invoices WHERE invoice_id = (SELECT invoice FROM payments WHERE payment_id = p_payment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_payments_order_amount_due
@@ -1681,7 +1681,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_payments_order_amount_due(p_payment_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_invoices_amount_due((SELECT invoice FROM payments WHERE payment_id = p_payment_id));
+  SELECT (SELECT calc_invoices_amount_due(invoice_id) FROM invoices WHERE invoice_id = (SELECT invoice FROM payments WHERE payment_id = p_payment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_payments_order_is_paid_in_full
@@ -1691,7 +1691,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_payments_order_is_paid_in_full(p_payment_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_invoices_is_paid_in_full((SELECT invoice FROM payments WHERE payment_id = p_payment_id));
+  SELECT (SELECT calc_invoices_is_paid_in_full(invoice_id) FROM invoices WHERE invoice_id = (SELECT invoice FROM payments WHERE payment_id = p_payment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_payments_name

@@ -34,7 +34,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? VersionModifiedAt
         {
-            get => F.AsDateTime(F.Memo(this, "VersionModifiedAt", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.ModifiedAt), () => F.Of(new ProcedureVersion().ModifiedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "VersionModifiedAt", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.ModifiedAt)))); set { }
         }
 
         // Formula OpenCount (rulebook: =COUNTIFS(KnowledgeSearchEvents!{{OpenedProjection}}, {{KnowledgeProjectionId}}))

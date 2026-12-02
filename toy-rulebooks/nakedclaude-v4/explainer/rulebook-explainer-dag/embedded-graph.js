@@ -191,7 +191,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=COUNTIFS(Invoices!{{Client}}, Clients!{{ClientId}})"
+        "formula": "=COUNTIFS(Invoices!{{Client}}, Clients!{{ClientId}}, Invoices!{{IsBigOrder}}, TRUE())"
       },
       {
         "name": "Email",
@@ -282,7 +282,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "datatype": "datetime",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=SUMIFS(Invoices!{{OrderDate}}, Invoices!{{Client}}, Clients!{{ClientId}})"
+        "formula": "=MAXIFS(Invoices!{{OrderDate}}, Invoices!{{Client}}, Clients!{{ClientId}})"
       },
       {
         "name": "CustomerSinceDays",
@@ -955,7 +955,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=COUNTIFS(InvoiceLineItems!{{Product}}, Products!{{ProductId}})"
+        "formula": "=COUNTIFS(InvoiceLineItems!{{Product}}, Products!{{ProductId}}, InvoiceLineItems!{{ClientIsVIP}}, TRUE())"
       },
       {
         "name": "HasBeenOrderedByVIPCustomers",
@@ -1344,7 +1344,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "datatype": "datetime",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=SUMIFS(Payments!{{PaymentDate}}, Payments!{{Invoice}}, Invoices!{{InvoiceId}})"
+        "formula": "=MAXIFS(Payments!{{PaymentDate}}, Payments!{{Invoice}}, Invoices!{{InvoiceId}})"
       },
       {
         "name": "PaymentStatusLabel",
@@ -3746,7 +3746,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "A client's count of big invoices is the number of invoices related to the client.",
+        "rule": "A client's count of big invoices is the number of the client's invoices that are big orders.",
         "mechanical": false,
         "refs": [
           {
@@ -3758,6 +3758,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null
@@ -3944,7 +3949,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "A client's last invoice is the total order date across the invoices related to the client.",
+        "rule": "A client's last invoice is the largest order date across the invoices related to the client.",
         "mechanical": false,
         "refs": [
           {
@@ -4406,7 +4411,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "A product's count of VIP orders is the number of invoice line items related to the product.",
+        "rule": "A product's count of VIP orders is the number of the product's invoice line items that are client is VIP.",
         "mechanical": false,
         "refs": [
           {
@@ -4418,6 +4423,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null
@@ -4914,7 +4924,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "An invoice's last payment date is the total payment date across the payments related to the invoice.",
+        "rule": "An invoice's last payment date is the largest payment date across the payments related to the invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -5883,7 +5893,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "حقل «count of big invoices» في سجل «client» هو عدد سجلات «invoices» المرتبطة بسجل «client».",
+        "rule": "حقل «count of big invoices» في سجل «client» هو عدد سجلات «invoices» المرتبطة بسجل «client» التي تُصنّف على أنها «big order».",
         "mechanical": false,
         "refs": [
           {
@@ -5895,10 +5905,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «invoices» التي يتحقق فيها أنّ حقل «client» يساوي client ID"
+        "plain": "عدد سجلات «invoices» التي يتحقق فيها أنّ حقل «client» يساوي client ID وحقل «is big order» يساوي true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -6088,7 +6103,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "حقل «last invoice» في سجل «client» هو مجموع قيم حقل «order date» عبر سجلات «invoices» المرتبطة بسجل «client».",
+        "rule": "حقل «last invoice» في سجل «client» هو أكبر قيم حقل «order date» عبر سجلات «invoices» المرتبطة بسجل «client».",
         "mechanical": false,
         "refs": [
           {
@@ -6108,7 +6123,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "مجموع «order date» في جميع سجلات «invoices» التي يتحقق فيها أنّ حقل «client» يساوي client ID"
+        "plain": "أكبر قيم «order date» في جميع سجلات «invoices» التي يتحقق فيها أنّ حقل «client» يساوي client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -6571,7 +6586,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "حقل «count of VIP orders» في سجل «product» هو عدد سجلات «invoice line items» المرتبطة بسجل «product».",
+        "rule": "حقل «count of VIP orders» في سجل «product» هو عدد سجلات «invoice line items» المرتبطة بسجل «product» التي تحمل علامة «client is VIP».",
         "mechanical": false,
         "refs": [
           {
@@ -6583,10 +6598,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «invoice line items» التي يتحقق فيها أنّ حقل «product» يساوي product ID"
+        "plain": "عدد سجلات «invoice line items» التي يتحقق فيها أنّ حقل «product» يساوي product ID وحقل «client is VIP» يساوي true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -7100,7 +7120,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "حقل «last payment date» في سجل «invoice» هو مجموع قيم حقل «payment date» عبر سجلات «payments» المرتبطة بسجل «invoice».",
+        "rule": "حقل «last payment date» في سجل «invoice» هو أكبر قيم حقل «payment date» عبر سجلات «payments» المرتبطة بسجل «invoice».",
         "mechanical": false,
         "refs": [
           {
@@ -7120,7 +7140,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "مجموع «payment date» في جميع سجلات «payments» التي يتحقق فيها أنّ حقل «invoice» يساوي invoice ID"
+        "plain": "أكبر قيم «payment date» في جميع سجلات «payments» التي يتحقق فيها أنّ حقل «invoice» يساوي invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -8100,7 +8120,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Ein Client: Count of Big Invoices ist die Anzahl der mit dem Client verbundenen Invoices.",
+        "rule": "Ein Client: Count of Big Invoices ist die Anzahl der Invoices des Client, die big order sind.",
         "mechanical": false,
         "refs": [
           {
@@ -8112,10 +8132,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Invoices, deren Client ist Client ID"
+        "plain": "Anzahl der Invoices, deren Client ist Client ID und Is Big Order ist true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -8305,7 +8330,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Ein Client: Last Invoice ist die Gesamtsumme von Order Date über die mit dem Client verbundenen Invoices.",
+        "rule": "Ein Client: Last Invoice ist der größte Wert von Order Date über die mit dem Client verbundenen Invoices.",
         "mechanical": false,
         "refs": [
           {
@@ -8325,7 +8350,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Summe von Order Date über alle Invoices, deren Client ist Client ID"
+        "plain": "Größter Wert von Order Date über alle Invoices, deren Client ist Client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -8788,7 +8813,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Ein Product: Count of VIP Orders ist die Anzahl der mit dem Product verbundenen Invoice Line Items.",
+        "rule": "Ein Product: Count of VIP Orders ist die Anzahl der Invoice Line Items des Product, die Client is VIP sind.",
         "mechanical": false,
         "refs": [
           {
@@ -8800,10 +8825,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Invoice Line Items, deren Product ist Product ID"
+        "plain": "Anzahl der Invoice Line Items, deren Product ist Product ID und Client is VIP ist true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -9317,7 +9347,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Eine Invoice: Last Payment Date ist die Gesamtsumme von Payment Date über die mit der Invoice verbundenen Payments.",
+        "rule": "Eine Invoice: Last Payment Date ist der größte Wert von Payment Date über die mit der Invoice verbundenen Payments.",
         "mechanical": false,
         "refs": [
           {
@@ -9337,7 +9367,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Summe von Payment Date über alle Payments, deren Invoice ist Invoice ID"
+        "plain": "Größter Wert von Payment Date über alle Payments, deren Invoice ist Invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -10317,7 +10347,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Un client: count of big invoices es el número de invoices relacionados con el client.",
+        "rule": "Un client: count of big invoices es el número de invoices del client que son big order.",
         "mechanical": false,
         "refs": [
           {
@@ -10329,10 +10359,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Recuento de invoices cuyo client es client ID"
+        "plain": "Recuento de invoices cuyo client es client ID y is big order es true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -10522,7 +10557,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Un client: last invoice es el total de order date entre los invoices relacionados con el client.",
+        "rule": "Un client: last invoice es el mayor valor de order date entre los invoices relacionados con el client.",
         "mechanical": false,
         "refs": [
           {
@@ -10542,7 +10577,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Suma de order date entre todos los invoices cuyo client es client ID"
+        "plain": "Mayor valor de order date entre todos los invoices cuyo client es client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -11005,7 +11040,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Un product: count of VIP orders es el número de invoice line items relacionados con el product.",
+        "rule": "Un product: count of VIP orders es el número de invoice line items del product que son client is VIP.",
         "mechanical": false,
         "refs": [
           {
@@ -11017,10 +11052,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Recuento de invoice line items cuyo product es product ID"
+        "plain": "Recuento de invoice line items cuyo product es product ID y client is VIP es true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -11534,7 +11574,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Un invoice: last payment date es el total de payment date entre los payments relacionados con el invoice.",
+        "rule": "Un invoice: last payment date es el mayor valor de payment date entre los payments relacionados con el invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -11554,7 +11594,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Suma de payment date entre todos los payments cuyo invoice es invoice ID"
+        "plain": "Mayor valor de payment date entre todos los payments cuyo invoice es invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -12534,7 +12574,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Un client : count of big invoices est le nombre de invoices liés à le client.",
+        "rule": "Un client : count of big invoices est le nombre de invoices du client qui sont big order.",
         "mechanical": false,
         "refs": [
           {
@@ -12546,10 +12586,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Décompte des invoices dont client est client ID"
+        "plain": "Décompte des invoices dont client est client ID et is big order est true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -12739,7 +12784,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Un client : last invoice est le total de order date sur les invoices liés à le client.",
+        "rule": "Un client : last invoice est la plus grande valeur de order date sur les invoices liés à le client.",
         "mechanical": false,
         "refs": [
           {
@@ -12759,7 +12804,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Somme de order date sur tous les invoices dont client est client ID"
+        "plain": "Plus grande valeur de order date sur tous les invoices dont client est client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -13222,7 +13267,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Un product : count of VIP orders est le nombre de invoice line items liés à le product.",
+        "rule": "Un product : count of VIP orders est le nombre de invoice line items du product qui sont client is VIP.",
         "mechanical": false,
         "refs": [
           {
@@ -13234,10 +13279,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Décompte des invoice line items dont product est product ID"
+        "plain": "Décompte des invoice line items dont product est product ID et client is VIP est true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -13751,7 +13801,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Un invoice : last payment date est le total de payment date sur les payments liés à l'invoice.",
+        "rule": "Un invoice : last payment date est la plus grande valeur de payment date sur les payments liés à l'invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -13771,7 +13821,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Somme de payment date sur tous les payments dont invoice est invoice ID"
+        "plain": "Plus grande valeur de payment date sur tous les payments dont invoice est invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -14751,7 +14801,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "client का “count of big invoices” client से संबंधित “invoices” की संख्या है।",
+        "rule": "client का “count of big invoices” client के उन “invoices” की संख्या, जो “big order” हैं है।",
         "mechanical": false,
         "refs": [
           {
@@ -14763,10 +14813,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "उन “invoices” की संख्या, जिनका client client ID है"
+        "plain": "उन “invoices” की संख्या, जिनका client client ID है और is big order true() है"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -14956,7 +15011,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "client का “last invoice” client से संबंधित “invoices” पर कुल “order date” है।",
+        "rule": "client का “last invoice” client से संबंधित “invoices” पर अधिकतम “order date” है।",
         "mechanical": false,
         "refs": [
           {
@@ -14976,7 +15031,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "उन सभी “invoices” पर योग order date, जिनका client client ID है"
+        "plain": "उन सभी “invoices” पर अधिकतम order date, जिनका client client ID है"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -15439,7 +15494,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "product का “count of VIP orders” product से संबंधित “invoice line items” की संख्या है।",
+        "rule": "product का “count of VIP orders” product के उन “invoice line items” की संख्या, जो “client is VIP” हैं है।",
         "mechanical": false,
         "refs": [
           {
@@ -15451,10 +15506,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "उन “invoice line items” की संख्या, जिनका product product ID है"
+        "plain": "उन “invoice line items” की संख्या, जिनका product product ID है और client is VIP true() है"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -15968,7 +16028,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "invoice का “last payment date” invoice से संबंधित “payments” पर कुल “payment date” है।",
+        "rule": "invoice का “last payment date” invoice से संबंधित “payments” पर अधिकतम “payment date” है।",
         "mechanical": false,
         "refs": [
           {
@@ -15988,7 +16048,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "उन सभी “payments” पर योग payment date, जिनका invoice invoice ID है"
+        "plain": "उन सभी “payments” पर अधिकतम payment date, जिनका invoice invoice ID है"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -16968,7 +17028,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Untuk setiap client, count of big invoices adalah jumlah invoices yang terkait dengan client tersebut.",
+        "rule": "Untuk setiap client, count of big invoices adalah jumlah invoices dari client tersebut yang tergolong “big order”.",
         "mechanical": false,
         "refs": [
           {
@@ -16980,10 +17040,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Jumlah invoices dengan syarat client adalah client ID"
+        "plain": "Jumlah invoices dengan syarat client adalah client ID dan is big order adalah true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -17173,7 +17238,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Untuk setiap client, last invoice adalah nilai total order date pada seluruh invoices yang terkait dengan client tersebut.",
+        "rule": "Untuk setiap client, last invoice adalah nilai maksimum order date pada seluruh invoices yang terkait dengan client tersebut.",
         "mechanical": false,
         "refs": [
           {
@@ -17193,7 +17258,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Total order date pada semua invoices dengan syarat client adalah client ID"
+        "plain": "Nilai maksimum order date pada semua invoices dengan syarat client adalah client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -17656,7 +17721,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Untuk setiap product, count of VIP orders adalah jumlah invoice line items yang terkait dengan product tersebut.",
+        "rule": "Untuk setiap product, count of VIP orders adalah jumlah invoice line items dari product tersebut yang tergolong “client is VIP”.",
         "mechanical": false,
         "refs": [
           {
@@ -17668,10 +17733,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Jumlah invoice line items dengan syarat product adalah product ID"
+        "plain": "Jumlah invoice line items dengan syarat product adalah product ID dan client is VIP adalah true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -18185,7 +18255,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Untuk setiap invoice, last payment date adalah nilai total payment date pada seluruh payments yang terkait dengan invoice tersebut.",
+        "rule": "Untuk setiap invoice, last payment date adalah nilai maksimum payment date pada seluruh payments yang terkait dengan invoice tersebut.",
         "mechanical": false,
         "refs": [
           {
@@ -18205,7 +18275,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Total payment date pada semua payments dengan syarat invoice adalah invoice ID"
+        "plain": "Nilai maksimum payment date pada semua payments dengan syarat invoice adalah invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -19185,7 +19255,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Un client: count of big invoices è il numero di invoices collegati a il client.",
+        "rule": "Un client: count of big invoices è il numero di invoices del client che sono big order.",
         "mechanical": false,
         "refs": [
           {
@@ -19197,10 +19267,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei invoices il cui client è client ID"
+        "plain": "Conteggio dei invoices il cui client è client ID e is big order è true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -19390,7 +19465,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Un client: last invoice è il totale di order date tra i invoices collegati a il client.",
+        "rule": "Un client: last invoice è il valore massimo di order date tra i invoices collegati a il client.",
         "mechanical": false,
         "refs": [
           {
@@ -19410,7 +19485,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Somma di order date su tutti i invoices il cui client è client ID"
+        "plain": "Valore massimo di order date su tutti i invoices il cui client è client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -19873,7 +19948,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Un product: count of VIP orders è il numero di invoice line items collegati a il product.",
+        "rule": "Un product: count of VIP orders è il numero di invoice line items del product che sono client is VIP.",
         "mechanical": false,
         "refs": [
           {
@@ -19885,10 +19960,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei invoice line items il cui product è product ID"
+        "plain": "Conteggio dei invoice line items il cui product è product ID e client is VIP è true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -20402,7 +20482,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Un invoice: last payment date è il totale di payment date tra i payments collegati a l'invoice.",
+        "rule": "Un invoice: last payment date è il valore massimo di payment date tra i payments collegati a l'invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -20422,7 +20502,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Somma di payment date su tutti i payments il cui invoice è invoice ID"
+        "plain": "Valore massimo di payment date su tutti i payments il cui invoice è invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -21402,7 +21482,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "clientの「count of big invoices」は clientに関連する「invoices」の件数 です。",
+        "rule": "clientの「count of big invoices」は clientの「invoices」のうち、「Big Order」であるものの件数 です。",
         "mechanical": false,
         "refs": [
           {
@@ -21414,10 +21494,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Client が client ID である「invoices」の件数"
+        "plain": "Client が client IDおよびis big order が true() である「invoices」の件数"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -21607,7 +21692,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "clientの「last invoice」は clientに関連する「invoices」全体での「order date」の合計 です。",
+        "rule": "clientの「last invoice」は clientに関連する「invoices」全体での「order date」の最大値 です。",
         "mechanical": false,
         "refs": [
           {
@@ -21627,7 +21712,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Client が client ID であるすべての「invoices」にわたる order date の合計"
+        "plain": "Client が client ID であるすべての「invoices」にわたる order date の最大"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -22090,7 +22175,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "productの「count of VIP orders」は productに関連する「invoice line items」の件数 です。",
+        "rule": "productの「count of VIP orders」は productの「invoice line items」のうち、「Client is VIP」であるものの件数 です。",
         "mechanical": false,
         "refs": [
           {
@@ -22102,10 +22187,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Product が product ID である「invoice line items」の件数"
+        "plain": "Product が product IDおよびclient is VIP が true() である「invoice line items」の件数"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -22619,7 +22709,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "invoiceの「last payment date」は invoiceに関連する「payments」全体での「payment date」の合計 です。",
+        "rule": "invoiceの「last payment date」は invoiceに関連する「payments」全体での「payment date」の最大値 です。",
         "mechanical": false,
         "refs": [
           {
@@ -22639,7 +22729,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Invoice が invoice ID であるすべての「payments」にわたる payment date の合計"
+        "plain": "Invoice が invoice ID であるすべての「payments」にわたる payment date の最大"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -23619,7 +23709,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "‘client’ 레코드의 ‘count of big invoices’ 값은 해당 ‘client’ 레코드에 연결된 ‘invoices’ 레코드의 개수입니다.",
+        "rule": "‘client’ 레코드의 ‘count of big invoices’ 값은 해당 ‘client’ 레코드에 연결된 ‘invoices’ 레코드 중 ‘big order’에 해당하는 것의 개수입니다.",
         "mechanical": false,
         "refs": [
           {
@@ -23631,10 +23721,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "조건(client 값이 client ID임)에 맞는 invoices 레코드의 개수"
+        "plain": "조건(client 값이 client ID임 및 is big order 값이 true()임)에 맞는 invoices 레코드의 개수"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -23824,7 +23919,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "‘client’ 레코드의 ‘last invoice’ 값은 해당 ‘client’ 레코드에 연결된 모든 ‘invoices’ 레코드의 총 ‘order date’입니다.",
+        "rule": "‘client’ 레코드의 ‘last invoice’ 값은 해당 ‘client’ 레코드에 연결된 모든 ‘invoices’ 레코드의 최대 ‘order date’입니다.",
         "mechanical": false,
         "refs": [
           {
@@ -23844,7 +23939,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "조건(client 값이 client ID임)에 맞는 모든 invoices 레코드의 order date 합계"
+        "plain": "조건(client 값이 client ID임)에 맞는 모든 invoices 레코드의 order date 최댓값"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -24307,7 +24402,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "‘product’ 레코드의 ‘count of VIP orders’ 값은 해당 ‘product’ 레코드에 연결된 ‘invoice line items’ 레코드의 개수입니다.",
+        "rule": "‘product’ 레코드의 ‘count of VIP orders’ 값은 해당 ‘product’ 레코드에 연결된 ‘invoice line items’ 레코드 중 ‘client is VIP’에 해당하는 것의 개수입니다.",
         "mechanical": false,
         "refs": [
           {
@@ -24319,10 +24414,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "조건(product 값이 product ID임)에 맞는 invoice line items 레코드의 개수"
+        "plain": "조건(product 값이 product ID임 및 client is VIP 값이 true()임)에 맞는 invoice line items 레코드의 개수"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -24836,7 +24936,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "‘invoice’ 레코드의 ‘last payment date’ 값은 해당 ‘invoice’ 레코드에 연결된 모든 ‘payments’ 레코드의 총 ‘payment date’입니다.",
+        "rule": "‘invoice’ 레코드의 ‘last payment date’ 값은 해당 ‘invoice’ 레코드에 연결된 모든 ‘payments’ 레코드의 최대 ‘payment date’입니다.",
         "mechanical": false,
         "refs": [
           {
@@ -24856,7 +24956,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "조건(invoice 값이 invoice ID임)에 맞는 모든 payments 레코드의 payment date 합계"
+        "plain": "조건(invoice 값이 invoice ID임)에 맞는 모든 payments 레코드의 payment date 최댓값"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -25836,7 +25936,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Een client: count of big invoices is het aantal invoices dat is gekoppeld aan de client.",
+        "rule": "Een client: count of big invoices is het aantal invoices van de client dat big order zijn.",
         "mechanical": false,
         "refs": [
           {
@@ -25848,10 +25948,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Aantal invoices waarvan client is client ID"
+        "plain": "Aantal invoices waarvan client is client ID en is big order is true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -26041,7 +26146,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Een client: last invoice is het totaal van order date over de invoices gekoppeld aan de client.",
+        "rule": "Een client: last invoice is de hoogste waarde van order date over de invoices gekoppeld aan de client.",
         "mechanical": false,
         "refs": [
           {
@@ -26061,7 +26166,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Som van order date over alle invoices waarvan client is client ID"
+        "plain": "Hoogste waarde van order date over alle invoices waarvan client is client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -26524,7 +26629,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Een product: count of VIP orders is het aantal invoice line items dat is gekoppeld aan de product.",
+        "rule": "Een product: count of VIP orders is het aantal invoice line items van de product dat client is VIP zijn.",
         "mechanical": false,
         "refs": [
           {
@@ -26536,10 +26641,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Aantal invoice line items waarvan product is product ID"
+        "plain": "Aantal invoice line items waarvan product is product ID en client is VIP is true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -27053,7 +27163,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Een invoice: last payment date is het totaal van payment date over de payments gekoppeld aan de invoice.",
+        "rule": "Een invoice: last payment date is de hoogste waarde van payment date over de payments gekoppeld aan de invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -27073,7 +27183,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Som van payment date over alle payments waarvan invoice is invoice ID"
+        "plain": "Hoogste waarde van payment date over alle payments waarvan invoice is invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -28053,7 +28163,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Um client: count of big invoices é o número de invoices relacionados a o client.",
+        "rule": "Um client: count of big invoices é o número de invoices do client que são big order.",
         "mechanical": false,
         "refs": [
           {
@@ -28065,10 +28175,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Contagem de invoices cujo client é client ID"
+        "plain": "Contagem de invoices cujo client é client ID e is big order é true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -28258,7 +28373,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Um client: last invoice é o total de order date entre os invoices relacionados a o client.",
+        "rule": "Um client: last invoice é o maior valor de order date entre os invoices relacionados a o client.",
         "mechanical": false,
         "refs": [
           {
@@ -28278,7 +28393,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Soma de order date entre todos os invoices cujo client é client ID"
+        "plain": "Maior valor de order date entre todos os invoices cujo client é client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -28741,7 +28856,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Um product: count of VIP orders é o número de invoice line items relacionados a o product.",
+        "rule": "Um product: count of VIP orders é o número de invoice line items do product que são client is VIP.",
         "mechanical": false,
         "refs": [
           {
@@ -28753,10 +28868,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Contagem de invoice line items cujo product é product ID"
+        "plain": "Contagem de invoice line items cujo product é product ID e client is VIP é true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -29270,7 +29390,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Uma invoice: last payment date é o total de payment date entre os payments relacionados a a invoice.",
+        "rule": "Uma invoice: last payment date é o maior valor de payment date entre os payments relacionados a a invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -29290,7 +29410,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Soma de payment date entre todos os payments cujo invoice é invoice ID"
+        "plain": "Maior valor de payment date entre todos os payments cujo invoice é invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -30270,7 +30390,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Client: «count of big invoices» — это число записей «invoices», связанных с client.",
+        "rule": "Client: «count of big invoices» — это число записей «invoices» (client), которые являются «big order».",
         "mechanical": false,
         "refs": [
           {
@@ -30282,10 +30402,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Число «invoices», у которых client равно client ID"
+        "plain": "Число «invoices», у которых client равно client ID и is big order равно true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -30475,7 +30600,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Client: «last invoice» — это сумма «order date» по записям «invoices», связанным с client.",
+        "rule": "Client: «last invoice» — это наибольшее значение «order date» по записям «invoices», связанным с client.",
         "mechanical": false,
         "refs": [
           {
@@ -30495,7 +30620,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Сумма order date по всем «invoices», у которых client равно client ID"
+        "plain": "Наибольшее order date по всем «invoices», у которых client равно client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -30958,7 +31083,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Product: «count of VIP orders» — это число записей «invoice line items», связанных с product.",
+        "rule": "Product: «count of VIP orders» — это число записей «invoice line items» (product), которые являются «client is VIP».",
         "mechanical": false,
         "refs": [
           {
@@ -30970,10 +31095,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Число «invoice line items», у которых product равно product ID"
+        "plain": "Число «invoice line items», у которых product равно product ID и client is VIP равно true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -31487,7 +31617,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Invoice: «last payment date» — это сумма «payment date» по записям «payments», связанным с invoice.",
+        "rule": "Invoice: «last payment date» — это наибольшее значение «payment date» по записям «payments», связанным с invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -31507,7 +31637,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Сумма payment date по всем «payments», у которых invoice равно invoice ID"
+        "plain": "Наибольшее payment date по всем «payments», у которых invoice равно invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -32487,7 +32617,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "“client” kaydının “count of big invoices” alanı, “client” kaydıyla ilişkili “invoices” kayıtlarının sayısı olarak belirlenir.",
+        "rule": "“client” kaydının “count of big invoices” alanı, “client” kaydıyla ilişkili, “big order” olan “invoices” kayıtlarının sayısı olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
@@ -32499,10 +32629,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Client değeri client ID olan invoices kayıtlarının sayısı"
+        "plain": "Client değeri client ID ve is big order değeri true() olan invoices kayıtlarının sayısı"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -32692,7 +32827,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "“client” kaydının “last invoice” alanı, “client” kaydıyla ilişkili “invoices” kayıtları üzerinden hesaplanan toplam “order date” değeri olarak belirlenir.",
+        "rule": "“client” kaydının “last invoice” alanı, “client” kaydıyla ilişkili “invoices” kayıtları üzerinden hesaplanan en büyük “order date” değeri olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
@@ -32712,7 +32847,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Client değeri client ID olan tüm invoices kayıtlarındaki order date değerlerinin toplamı"
+        "plain": "Client değeri client ID olan tüm invoices kayıtlarındaki order date değerlerinin en büyüğü"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -33175,7 +33310,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "“product” kaydının “count of VIP orders” alanı, “product” kaydıyla ilişkili “invoice line items” kayıtlarının sayısı olarak belirlenir.",
+        "rule": "“product” kaydının “count of VIP orders” alanı, “product” kaydıyla ilişkili, “client is VIP” olarak işaretli olan “invoice line items” kayıtlarının sayısı olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
@@ -33187,10 +33322,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Product değeri product ID olan invoice line items kayıtlarının sayısı"
+        "plain": "Product değeri product ID ve client is VIP değeri true() olan invoice line items kayıtlarının sayısı"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -33704,7 +33844,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "“invoice” kaydının “last payment date” alanı, “invoice” kaydıyla ilişkili “payments” kayıtları üzerinden hesaplanan toplam “payment date” değeri olarak belirlenir.",
+        "rule": "“invoice” kaydının “last payment date” alanı, “invoice” kaydıyla ilişkili “payments” kayıtları üzerinden hesaplanan en büyük “payment date” değeri olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
@@ -33724,7 +33864,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Invoice değeri invoice ID olan tüm payments kayıtlarındaki payment date değerlerinin toplamı"
+        "plain": "Invoice değeri invoice ID olan tüm payments kayıtlarındaki payment date değerlerinin en büyüğü"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -34704,7 +34844,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Trường “count of big invoices” của mỗi client là số lượng invoices liên quan đến client đó.",
+        "rule": "Trường “count of big invoices” của mỗi client là số lượng invoices liên quan đến client đó, chỉ tính các bản ghi là “big order”.",
         "mechanical": false,
         "refs": [
           {
@@ -34716,10 +34856,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Số lượng invoices có client là client ID"
+        "plain": "Số lượng invoices có client là client ID và is big order là true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -34909,7 +35054,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Trường “last invoice” của mỗi client là giá trị tổng cộng của trường “order date” trên các invoices liên quan đến client đó.",
+        "rule": "Trường “last invoice” của mỗi client là giá trị lớn nhất của trường “order date” trên các invoices liên quan đến client đó.",
         "mechanical": false,
         "refs": [
           {
@@ -34929,7 +35074,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Tổng order date trên tất cả invoices có client là client ID"
+        "plain": "Giá trị lớn nhất của order date trên tất cả invoices có client là client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -35392,7 +35537,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Trường “count of VIP orders” của mỗi product là số lượng invoice line items liên quan đến product đó.",
+        "rule": "Trường “count of VIP orders” của mỗi product là số lượng invoice line items liên quan đến product đó, chỉ tính các bản ghi là “client is VIP”.",
         "mechanical": false,
         "refs": [
           {
@@ -35404,10 +35549,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Số lượng invoice line items có product là product ID"
+        "plain": "Số lượng invoice line items có product là product ID và client is VIP là true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -35921,7 +36071,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Trường “last payment date” của mỗi invoice là giá trị tổng cộng của trường “payment date” trên các payments liên quan đến invoice đó.",
+        "rule": "Trường “last payment date” của mỗi invoice là giá trị lớn nhất của trường “payment date” trên các payments liên quan đến invoice đó.",
         "mechanical": false,
         "refs": [
           {
@@ -35941,7 +36091,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Tổng payment date trên tất cả payments có invoice là invoice ID"
+        "plain": "Giá trị lớn nhất của payment date trên tất cả payments có invoice là invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -36921,7 +37071,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "client的“count of big invoices”为 与client相关的“invoices”的数量。",
+        "rule": "client的“count of big invoices”为 client的“invoices”中是“Big Order”的数量。",
         "mechanical": false,
         "refs": [
           {
@@ -36933,10 +37083,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Client为client ID的“invoices”的数量"
+        "plain": "Client为client ID且is big order为true()的“invoices”的数量"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -37126,7 +37281,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "client的“last invoice”为 与client相关的所有“invoices”的“order date”的总和。",
+        "rule": "client的“last invoice”为 与client相关的所有“invoices”的“order date”的最大值。",
         "mechanical": false,
         "refs": [
           {
@@ -37146,7 +37301,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "所有client为client ID的“invoices”的order date的总和"
+        "plain": "所有client为client ID的“invoices”的order date的最大值"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -37609,7 +37764,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "product的“count of VIP orders”为 与product相关的“invoice line items”的数量。",
+        "rule": "product的“count of VIP orders”为 product的“invoice line items”中是“Client is VIP”的数量。",
         "mechanical": false,
         "refs": [
           {
@@ -37621,10 +37776,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Product为product ID的“invoice line items”的数量"
+        "plain": "Product为product ID且client is VIP为true()的“invoice line items”的数量"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -38138,7 +38298,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "invoice的“last payment date”为 与invoice相关的所有“payments”的“payment date”的总和。",
+        "rule": "invoice的“last payment date”为 与invoice相关的所有“payments”的“payment date”的最大值。",
         "mechanical": false,
         "refs": [
           {
@@ -38158,7 +38318,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "所有invoice为invoice ID的“payments”的payment date的总和"
+        "plain": "所有invoice为invoice ID的“payments”的payment date的最大值"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -38981,4 +39141,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBCustomizations": "ERB customization"
     }
   }
-}, stamp: "c8107fa14ee19a7b" };
+}, stamp: "1f06a5525829cad4" };

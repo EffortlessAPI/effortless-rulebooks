@@ -5,17 +5,17 @@
 | Metric | Value |
 |--------|-------|
 | Total Fields Tested | 276656 |
-| Passed | 276650 |
-| Failed | 6 |
+| Passed | 276656 |
+| Failed | 0 |
 | Score | 100.0% |
-| Duration | 17s |
+| Duration | 56s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
 | Scalar (calculated) | 173757 | 173757 | 100.0% |
-| Lookup (INDEX/MATCH) | 79087 | 79093 | 100.0% |
+| Lookup (INDEX/MATCH) | 79093 | 79093 | 100.0% |
 | Aggregation (COUNTIFS/SUMIFS) | 23806 | 23806 | 100.0% |
 
 ## Results by Entity
@@ -67,17 +67,8 @@
 
 ### procedure_types
 
-- Fields: 147/153 (96.1%)
+- Fields: 153/153 (100.0%)
 - Computed columns: name, narrower_type_count, has_narrower_types, is_detached_from_taxonomy, broader_is_detached, is_unreachable_by_navigation, member_count, members_lacking_distinction_count, is_arbitrary_grouping
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| domain-customer-service | broader_is_detached | True | None |
-| domain-finance | broader_is_detached | True | None |
-| domain-human-resources | broader_is_detached | True | None |
-| domain-operations | broader_is_detached | True | None |
-| domain-technology | broader_is_detached | True | None |
-| group-metrology | broader_is_detached | True | None |
 
 ### procedures
 

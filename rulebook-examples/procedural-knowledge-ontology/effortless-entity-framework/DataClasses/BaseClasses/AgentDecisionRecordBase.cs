@@ -47,7 +47,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? DecidingAgentKind
         {
-            get => F.AsString(F.Memo(this, "DecidingAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.DecidingAgent), __r => F.Of(__r.AgentKind), () => F.Of(new Agent().AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "DecidingAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.DecidingAgent), __r => F.Of(__r.AgentKind)))); set { }
         }
 
         // Formula DecidingAgentWhenOverridden (rulebook: =IF({{WasOverridden}}, {{DecidingAgent}}, ""))
@@ -75,7 +75,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? StepOfDecision
         {
-            get => F.AsString(F.Memo(this, "StepOfDecision", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step), () => F.Of(new StepExecution().Step)))); set { }
+            get => F.AsString(F.Memo(this, "StepOfDecision", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step)))); set { }
         }
 
         // Formula BoundaryMatchKey (rulebook: ={{StepOfDecision}} & "|" & {{DecidingAgentKind}} & "|" & {{DecisionKind}})
@@ -103,7 +103,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ReviewerAgentKind
         {
-            get => F.AsString(F.Memo(this, "ReviewerAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.ReviewedByAgent), __r => F.Of(__r.AgentKind), () => F.Of(new Agent().AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "ReviewerAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.ReviewedByAgent), __r => F.Of(__r.AgentKind)))); set { }
         }
 
         // Formula HasHumanConfirmation (rulebook: =AND({{ReviewerAgentKind}} = "Human", {{HumanDisposition}} <> "", {{HumanDisposition}} <> "NotReviewed"))

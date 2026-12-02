@@ -16,7 +16,8 @@
     "is_machine_parseable": false,
     "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null,
-    "machine_expression": null
+    "machine_expression": null,
+    "enforces_requirement": null
   },
   {
     "step_condition_id": "cond-loto03-pre-notified",
@@ -35,7 +36,8 @@
     "is_machine_parseable": false,
     "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null,
-    "machine_expression": null
+    "machine_expression": null,
+    "enforces_requirement": null
   },
   {
     "step_condition_id": "cond-loto05-inv-inventory",
@@ -54,7 +56,8 @@
     "safety_critical_step_key": "loto-05",
     "is_machine_parseable": true,
     "enforced_requirement_is_computed": null,
-    "enforced_requirement_statement": null
+    "enforced_requirement_statement": null,
+    "enforces_requirement": null
   },
   {
     "step_condition_id": "cond-loto06-post-zero",
@@ -72,8 +75,8 @@
     "safety_critical_step_key": "loto-06",
     "is_machine_parseable": false,
     "enforces_requirement": "req-loto-zero-energy",
-    "enforced_requirement_is_computed": null,
-    "enforced_requirement_statement": null,
+    "enforced_requirement_is_computed": false,
+    "enforced_requirement_statement": "No maintenance starts until zero energy is verified at every isolation point.",
     "machine_expression": null
   },
   {
@@ -92,8 +95,8 @@
     "safety_critical_step_key": "loto-07",
     "is_machine_parseable": false,
     "enforces_requirement": "req-loto-personal-lock",
-    "enforced_requirement_is_computed": null,
-    "enforced_requirement_statement": null,
+    "enforced_requirement_is_computed": false,
+    "enforced_requirement_statement": "Every person working on the machine applies and removes their own lock.",
     "machine_expression": null
   },
   {
@@ -112,8 +115,8 @@
     "safety_critical_step_key": "loto-07",
     "is_machine_parseable": false,
     "enforces_requirement": "req-loto-zero-energy",
-    "enforced_requirement_is_computed": null,
-    "enforced_requirement_statement": null,
+    "enforced_requirement_is_computed": false,
+    "enforced_requirement_statement": "No maintenance starts until zero energy is verified at every isolation point.",
     "machine_expression": null
   },
   {
@@ -133,6 +136,7 @@
     "is_machine_parseable": false,
     "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null,
-    "machine_expression": null
+    "machine_expression": null,
+    "enforces_requirement": null
   }
 ]

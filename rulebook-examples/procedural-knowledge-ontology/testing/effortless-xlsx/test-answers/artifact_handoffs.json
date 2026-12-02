@@ -6,9 +6,9 @@
     "to_step": "deploy-02",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff",
     "name": "deploy-01 -> deploy-02",
-    "declared_source_step": null,
+    "declared_source_step": "deploy-01",
     "declared_consumer_step": "deploy-02",
-    "disagrees_with_declared_variable": true,
+    "disagrees_with_declared_variable": false,
     "handoff_closure": null
   },
   {
@@ -18,9 +18,9 @@
     "to_step": "deploy-03",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff",
     "name": "deploy-02 -> deploy-03",
-    "declared_source_step": null,
+    "declared_source_step": "deploy-02",
     "declared_consumer_step": "deploy-03",
-    "disagrees_with_declared_variable": true,
+    "disagrees_with_declared_variable": false,
     "handoff_closure": null
   },
   {
@@ -30,9 +30,9 @@
     "to_step": "deploy-04",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff",
     "name": "deploy-03 -> deploy-04",
-    "declared_source_step": null,
+    "declared_source_step": "deploy-03",
     "declared_consumer_step": "deploy-04",
-    "disagrees_with_declared_variable": true,
+    "disagrees_with_declared_variable": false,
     "handoff_closure": null
   },
   {
@@ -42,9 +42,9 @@
     "to_step": "deploy-04",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff",
     "name": "deploy-01 -> deploy-04",
-    "declared_source_step": null,
+    "declared_source_step": "deploy-01",
     "declared_consumer_step": "deploy-04",
-    "disagrees_with_declared_variable": true,
+    "disagrees_with_declared_variable": false,
     "handoff_closure": null
   },
   {
@@ -54,9 +54,9 @@
     "to_step": "deploy-05",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff",
     "name": "deploy-04 -> deploy-05",
-    "declared_source_step": null,
+    "declared_source_step": "deploy-04",
     "declared_consumer_step": "deploy-05",
-    "disagrees_with_declared_variable": true,
+    "disagrees_with_declared_variable": false,
     "handoff_closure": null
   },
   {
@@ -66,7 +66,7 @@
     "to_step": "deploy-05",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff",
     "name": "deploy-03 -> deploy-05",
-    "declared_source_step": null,
+    "declared_source_step": "deploy-04",
     "declared_consumer_step": "deploy-05",
     "disagrees_with_declared_variable": true,
     "handoff_closure": null
@@ -78,9 +78,9 @@
     "to_step": "deploy-05",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff",
     "name": "deploy-02 -> deploy-05",
-    "declared_source_step": null,
+    "declared_source_step": "deploy-02",
     "declared_consumer_step": "deploy-05",
-    "disagrees_with_declared_variable": true,
+    "disagrees_with_declared_variable": false,
     "handoff_closure": null
   },
   {
@@ -90,9 +90,9 @@
     "to_step": "loto-03",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff",
     "name": "loto-01 -> loto-03",
-    "declared_source_step": null,
+    "declared_source_step": "loto-01",
     "declared_consumer_step": "loto-03",
-    "disagrees_with_declared_variable": true,
+    "disagrees_with_declared_variable": false,
     "handoff_closure": null
   },
   {
@@ -102,9 +102,9 @@
     "to_step": "loto-05",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff",
     "name": "loto-04 -> loto-05",
-    "declared_source_step": null,
+    "declared_source_step": "loto-04",
     "declared_consumer_step": "loto-05",
-    "disagrees_with_declared_variable": true,
+    "disagrees_with_declared_variable": false,
     "handoff_closure": null
   },
   {
@@ -114,9 +114,9 @@
     "to_step": "loto-06",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff",
     "name": "loto-04 -> loto-06",
-    "declared_source_step": null,
+    "declared_source_step": "loto-04",
     "declared_consumer_step": "loto-06",
-    "disagrees_with_declared_variable": true,
+    "disagrees_with_declared_variable": false,
     "handoff_closure": null
   },
   {
@@ -126,9 +126,9 @@
     "to_step": "loto-07",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff",
     "name": "loto-06 -> loto-07",
-    "declared_source_step": null,
+    "declared_source_step": "loto-06",
     "declared_consumer_step": "loto-07",
-    "disagrees_with_declared_variable": true,
+    "disagrees_with_declared_variable": false,
     "handoff_closure": null
   },
   {
@@ -138,9 +138,9 @@
     "to_step": "loto-08",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff",
     "name": "loto-07 -> loto-08",
-    "declared_source_step": null,
+    "declared_source_step": "loto-07",
     "declared_consumer_step": "loto-08",
-    "disagrees_with_declared_variable": true,
+    "disagrees_with_declared_variable": false,
     "handoff_closure": null
   }
 ]

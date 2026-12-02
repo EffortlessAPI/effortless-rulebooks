@@ -14,7 +14,7 @@
     "invariant_step_key": "",
     "safety_critical_step_key": "",
     "is_machine_parseable": false,
-    "enforced_requirement_is_computed": false,
+    "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null
   },
   {
@@ -32,7 +32,7 @@
     "invariant_step_key": "",
     "safety_critical_step_key": "",
     "is_machine_parseable": false,
-    "enforced_requirement_is_computed": false,
+    "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null
   },
   {
@@ -51,7 +51,7 @@
     "invariant_step_key": "loto-05",
     "safety_critical_step_key": "loto-05",
     "is_machine_parseable": true,
-    "enforced_requirement_is_computed": false,
+    "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null
   },
   {
@@ -126,7 +126,7 @@
     "invariant_step_key": "",
     "safety_critical_step_key": "loto-08",
     "is_machine_parseable": false,
-    "enforced_requirement_is_computed": false,
+    "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null
   }
 ]

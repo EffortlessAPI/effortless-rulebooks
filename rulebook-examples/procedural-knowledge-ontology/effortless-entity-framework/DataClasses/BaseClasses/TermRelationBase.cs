@@ -29,7 +29,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? FromTermGrandparent
         {
-            get => F.AsString(F.Memo(this, "FromTermGrandparent", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.FromTerm), __r => F.Of(__r.BroaderTermParent), () => F.Of(new VocabularyTerm().BroaderTermParent)))); set { }
+            get => F.AsString(F.Memo(this, "FromTermGrandparent", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.FromTerm), __r => F.Of(__r.BroaderTermParent)))); set { }
         }
 
         // Formula AssertsIndirectLinkAsDirect (rulebook: =AND({{RelationKind}} = "broader", {{ToTerm}} = {{FromTermGrandparent}}))

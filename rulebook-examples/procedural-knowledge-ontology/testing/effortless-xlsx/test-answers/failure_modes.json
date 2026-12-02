@@ -4,7 +4,7 @@
     "step": "deploy-02",
     "procedure_target": null,
     "description": "The classifier cannot score the change.",
-    "response": "",
+    "response": null,
     "requires_escalation": false,
     "escalate_to_role": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FailureMode",

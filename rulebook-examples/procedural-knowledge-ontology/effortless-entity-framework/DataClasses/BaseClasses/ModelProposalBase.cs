@@ -34,28 +34,28 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ProposerKind
         {
-            get => F.AsString(F.Memo(this, "ProposerKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.ProposedByAgent), __r => F.Of(__r.AgentKind), () => F.Of(new Agent().AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "ProposerKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.ProposedByAgent), __r => F.Of(__r.AgentKind)))); set { }
         }
 
         // Formula ReviewerKind (rulebook: =INDEX(Agents!{{AgentKind}}, MATCH({{ReviewedByAgent}}, Agents!{{AgentId}}, 0)))
         [NotMapped]
         public string? ReviewerKind
         {
-            get => F.AsString(F.Memo(this, "ReviewerKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.ReviewedByAgent), __r => F.Of(__r.AgentKind), () => F.Of(new Agent().AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "ReviewerKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.ReviewedByAgent), __r => F.Of(__r.AgentKind)))); set { }
         }
 
         // Formula CommitterKind (rulebook: =INDEX(Agents!{{AgentKind}}, MATCH({{CommittedByAgent}}, Agents!{{AgentId}}, 0)))
         [NotMapped]
         public string? CommitterKind
         {
-            get => F.AsString(F.Memo(this, "CommitterKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CommittedByAgent), __r => F.Of(__r.AgentKind), () => F.Of(new Agent().AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "CommitterKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CommittedByAgent), __r => F.Of(__r.AgentKind)))); set { }
         }
 
         // Formula ModelStewardAgent (rulebook: =INDEX(GovernedModels!{{CurrentStewardAgent}}, MATCH({{GovernedModel}}, GovernedModels!{{GovernedModelId}}, 0)))
         [NotMapped]
         public string? ModelStewardAgent
         {
-            get => F.AsString(F.Memo(this, "ModelStewardAgent", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.CurrentStewardAgent), () => F.Of(new GovernedModel().CurrentStewardAgent)))); set { }
+            get => F.AsString(F.Memo(this, "ModelStewardAgent", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.CurrentStewardAgent)))); set { }
         }
 
         // Formula IsAiCandidate (rulebook: ={{ProposerKind}} = "AIAgent")

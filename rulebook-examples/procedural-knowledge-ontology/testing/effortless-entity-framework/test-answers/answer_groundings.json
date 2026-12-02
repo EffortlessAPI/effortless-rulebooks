@@ -9,8 +9,8 @@
     "semantic_type_iri": "http://www.w3.org/ns/prov#Derivation",
     "name": "ans-0301-risk \u003C- seg-deploy-03-gate",
     "is_from_own_knowledge": true,
-    "assertion_is_stale": false,
-    "assertion_presents_deprecated": false,
+    "assertion_is_stale": null,
+    "assertion_presents_deprecated": null,
     "grounds_on_stale_assertion": false
   },
   {
@@ -37,8 +37,8 @@
     "semantic_type_iri": "http://www.w3.org/ns/prov#Derivation",
     "name": "ans-0708-late \u003C- seg-loto2-06-verify",
     "is_from_own_knowledge": true,
-    "assertion_is_stale": false,
-    "assertion_presents_deprecated": false,
+    "assertion_is_stale": null,
+    "assertion_presents_deprecated": null,
     "grounds_on_stale_assertion": false
   },
   {
@@ -51,8 +51,8 @@
     "semantic_type_iri": "http://www.w3.org/ns/prov#Derivation",
     "name": "ans-0709-hiss \u003C- seg-loto2-04b-bleed",
     "is_from_own_knowledge": true,
-    "assertion_is_stale": false,
-    "assertion_presents_deprecated": false,
+    "assertion_is_stale": null,
+    "assertion_presents_deprecated": null,
     "grounds_on_stale_assertion": false
   },
   {
@@ -65,8 +65,8 @@
     "semantic_type_iri": "http://www.w3.org/ns/prov#Derivation",
     "name": "ans-0709-skipverify \u003C- seg-loto2-06-verify",
     "is_from_own_knowledge": true,
-    "assertion_is_stale": false,
-    "assertion_presents_deprecated": false,
+    "assertion_is_stale": null,
+    "assertion_presents_deprecated": null,
     "grounds_on_stale_assertion": false
   },
   {
@@ -93,8 +93,8 @@
     "semantic_type_iri": "http://www.w3.org/ns/prov#Derivation",
     "name": "ans-0712-doc \u003C- seg-deploy-03-gate",
     "is_from_own_knowledge": true,
-    "assertion_is_stale": false,
-    "assertion_presents_deprecated": false,
+    "assertion_is_stale": null,
+    "assertion_presents_deprecated": null,
     "grounds_on_stale_assertion": false
   },
   {
@@ -107,8 +107,8 @@
     "semantic_type_iri": "http://www.w3.org/ns/prov#Derivation",
     "name": "ans-0714-deploy \u003C- https://forum.example.org/threads/hotfix-approvals",
     "is_from_own_knowledge": false,
-    "assertion_is_stale": false,
-    "assertion_presents_deprecated": false,
+    "assertion_is_stale": null,
+    "assertion_presents_deprecated": null,
     "grounds_on_stale_assertion": false
   },
   {
@@ -121,8 +121,8 @@
     "semantic_type_iri": "http://www.w3.org/ns/prov#Derivation",
     "name": "ans-0714-gauge \u003C- seg-loto2-dp-zero",
     "is_from_own_knowledge": true,
-    "assertion_is_stale": false,
-    "assertion_presents_deprecated": false,
+    "assertion_is_stale": null,
+    "assertion_presents_deprecated": null,
     "grounds_on_stale_assertion": false
   },
   {
@@ -163,8 +163,8 @@
     "semantic_type_iri": "http://www.w3.org/ns/prov#Derivation",
     "name": "ans-0716-next \u003C- seg-loto2-05-locks",
     "is_from_own_knowledge": true,
-    "assertion_is_stale": false,
-    "assertion_presents_deprecated": false,
+    "assertion_is_stale": null,
+    "assertion_presents_deprecated": null,
     "grounds_on_stale_assertion": false
   },
   {

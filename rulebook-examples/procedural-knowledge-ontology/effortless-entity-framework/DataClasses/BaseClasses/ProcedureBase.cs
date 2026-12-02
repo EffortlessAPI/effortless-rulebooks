@@ -131,14 +131,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ProcedureTypeRank
         {
-            get => F.AsString(F.Memo(this, "ProcedureTypeRank", () => F.Lookup<ProcedureType>(this, "ProcedureTypes", "ProcedureTypeId", __c => __c.ProcedureTypes, __r => F.Of(__r.ProcedureTypeId), F.Of(this.ProcedureType), __r => F.Of(__r.TaxonomyRank), () => F.Of(new ProcedureType().TaxonomyRank)))); set { }
+            get => F.AsString(F.Memo(this, "ProcedureTypeRank", () => F.Lookup<ProcedureType>(this, "ProcedureTypes", "ProcedureTypeId", __c => __c.ProcedureTypes, __r => F.Of(__r.ProcedureTypeId), F.Of(this.ProcedureType), __r => F.Of(__r.TaxonomyRank)))); set { }
         }
 
         // Formula ProcedureTypeDefinition (rulebook: =INDEX(ProcedureTypes!{{Definition}}, MATCH({{ProcedureType}}, ProcedureTypes!{{ProcedureTypeId}}, 0)))
         [NotMapped]
         public string? ProcedureTypeDefinition
         {
-            get => F.AsString(F.Memo(this, "ProcedureTypeDefinition", () => F.Lookup<ProcedureType>(this, "ProcedureTypes", "ProcedureTypeId", __c => __c.ProcedureTypes, __r => F.Of(__r.ProcedureTypeId), F.Of(this.ProcedureType), __r => F.Of(__r.Definition), () => F.Of(new ProcedureType().Definition)))); set { }
+            get => F.AsString(F.Memo(this, "ProcedureTypeDefinition", () => F.Lookup<ProcedureType>(this, "ProcedureTypes", "ProcedureTypeId", __c => __c.ProcedureTypes, __r => F.Of(__r.ProcedureTypeId), F.Of(this.ProcedureType), __r => F.Of(__r.Definition)))); set { }
         }
 
         // Formula HasStepAndCategoryResolutions (rulebook: =AND({{SpecifiedStepTotal}} > 0, {{ProcedureTypeRank}} = "ProcessType"))
@@ -215,14 +215,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? TypeDistinguishingFacet
         {
-            get => F.AsString(F.Memo(this, "TypeDistinguishingFacet", () => F.Lookup<ProcedureType>(this, "ProcedureTypes", "ProcedureTypeId", __c => __c.ProcedureTypes, __r => F.Of(__r.ProcedureTypeId), F.Of(this.ProcedureType), __r => F.Of(__r.DistinguishingFacet), () => F.Of(new ProcedureType().DistinguishingFacet)))); set { }
+            get => F.AsString(F.Memo(this, "TypeDistinguishingFacet", () => F.Lookup<ProcedureType>(this, "ProcedureTypes", "ProcedureTypeId", __c => __c.ProcedureTypes, __r => F.Of(__r.ProcedureTypeId), F.Of(this.ProcedureType), __r => F.Of(__r.DistinguishingFacet)))); set { }
         }
 
         // Formula TypeDistinguishingValue (rulebook: =INDEX(ProcedureTypes!{{DistinguishingValue}}, MATCH({{ProcedureType}}, ProcedureTypes!{{ProcedureTypeId}}, 0)))
         [NotMapped]
         public string? TypeDistinguishingValue
         {
-            get => F.AsString(F.Memo(this, "TypeDistinguishingValue", () => F.Lookup<ProcedureType>(this, "ProcedureTypes", "ProcedureTypeId", __c => __c.ProcedureTypes, __r => F.Of(__r.ProcedureTypeId), F.Of(this.ProcedureType), __r => F.Of(__r.DistinguishingValue), () => F.Of(new ProcedureType().DistinguishingValue)))); set { }
+            get => F.AsString(F.Memo(this, "TypeDistinguishingValue", () => F.Lookup<ProcedureType>(this, "ProcedureTypes", "ProcedureTypeId", __c => __c.ProcedureTypes, __r => F.Of(__r.ProcedureTypeId), F.Of(this.ProcedureType), __r => F.Of(__r.DistinguishingValue)))); set { }
         }
 
         // Formula MatchingDistinctionCount (rulebook: =COUNTIFS(ProcedureFacetAssignments!{{Procedure}}, {{ProcedureId}}, ProcedureFacetAssignments!{{Facet}}, {{TypeDistinguishingFacet}}, ProcedureFacetAssignments!{{FacetValue}}, {{TypeDistinguishingValue}}))

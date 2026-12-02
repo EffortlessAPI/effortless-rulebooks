@@ -29,21 +29,21 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ExpectedHandling
         {
-            get => F.AsString(F.Memo(this, "ExpectedHandling", () => F.Lookup<Exception>(this, "Exceptions", "ExceptionId", __c => __c.Exceptions, __r => F.Of(__r.ExceptionId), F.Of(this.Exception), __r => F.Of(__r.Handling), () => F.Of(new Exception().Handling)))); set { }
+            get => F.AsString(F.Memo(this, "ExpectedHandling", () => F.Lookup<Exception>(this, "Exceptions", "ExceptionId", __c => __c.Exceptions, __r => F.Of(__r.ExceptionId), F.Of(this.Exception), __r => F.Of(__r.Handling)))); set { }
         }
 
         // Formula RequiredApprovalRole (rulebook: =INDEX(Exceptions!{{ApprovalRole}}, MATCH({{Exception}}, Exceptions!{{ExceptionId}}, 0)))
         [NotMapped]
         public string? RequiredApprovalRole
         {
-            get => F.AsString(F.Memo(this, "RequiredApprovalRole", () => F.Lookup<Exception>(this, "Exceptions", "ExceptionId", __c => __c.Exceptions, __r => F.Of(__r.ExceptionId), F.Of(this.Exception), __r => F.Of(__r.ApprovalRole), () => F.Of(new Exception().ApprovalRole)))); set { }
+            get => F.AsString(F.Memo(this, "RequiredApprovalRole", () => F.Lookup<Exception>(this, "Exceptions", "ExceptionId", __c => __c.Exceptions, __r => F.Of(__r.ExceptionId), F.Of(this.Exception), __r => F.Of(__r.ApprovalRole)))); set { }
         }
 
         // Formula RequiredApprovalRoleHolder (rulebook: =INDEX(Roles!{{CurrentAgent}}, MATCH({{RequiredApprovalRole}}, Roles!{{RoleId}}, 0)))
         [NotMapped]
         public string? RequiredApprovalRoleHolder
         {
-            get => F.AsString(F.Memo(this, "RequiredApprovalRoleHolder", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.RequiredApprovalRole), __r => F.Of(__r.CurrentAgent), () => F.Of(new Role().CurrentAgent)))); set { }
+            get => F.AsString(F.Memo(this, "RequiredApprovalRoleHolder", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.RequiredApprovalRole), __r => F.Of(__r.CurrentAgent)))); set { }
         }
 
         // Formula ApprovalRoleMatches (rulebook: ={{ApprovedByAgent}} = {{RequiredApprovalRoleHolder}})
@@ -71,7 +71,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? InvokerAgentKind
         {
-            get => F.AsString(F.Memo(this, "InvokerAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.InvokedByAgent), __r => F.Of(__r.AgentKind), () => F.Of(new Agent().AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "InvokerAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.InvokedByAgent), __r => F.Of(__r.AgentKind)))); set { }
         }
 
         // Formula InvokerAlsoPreparedKey (rulebook: ={{ParentProcedureExecution}} & "|" & {{ApprovedByAgent}})
@@ -85,7 +85,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ParentProcedureExecution
         {
-            get => F.AsString(F.Memo(this, "ParentProcedureExecution", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ProcedureExecution), () => F.Of(new StepExecution().ProcedureExecution)))); set { }
+            get => F.AsString(F.Memo(this, "ParentProcedureExecution", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ProcedureExecution)))); set { }
         }
 
         // Formula ApproverPreparedCount (rulebook: =COUNTIFS(StepExecutions!{{PreparerAgentKey}}, {{InvokerAlsoPreparedKey}}))

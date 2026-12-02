@@ -1098,4 +1098,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Speakers": "speaker"
     }
   }
-} };
+}, stamp: "f87fc8359d2b5d43" };

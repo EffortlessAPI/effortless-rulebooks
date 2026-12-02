@@ -19,8 +19,8 @@
       "RelativePath": "/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/traffic-ticket-contest-rulebook.json -p mode=drop-all -p stage=dev -p drop_all=true -p database=erb_traffic_ticket_contest",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.01.1303",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-01-1303-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.02.0230",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-02-0230-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Generate Postgres schema + seed data from the rulebook."
     },
     {
@@ -44,8 +44,8 @@
       "RelativePath": "/rulespeak",
       "CommandLine": "rulebook-to-rulespeak -i ../effortless-rulebook/traffic-ticket-contest-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.01.2346",
-      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-01-2346-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.02.0300",
+      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-02-0300-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,
@@ -61,7 +61,9 @@
       "Name": "rulebooktopython",
       "RelativePath": "/effortless-python",
       "CommandLine": "rulebook-to-python -i ../effortless-rulebook/traffic-ticket-contest-rulebook.json",
-      "IsDisabled": false
+      "IsDisabled": false,
+      "LastVersionUsed": "v2026.12.02.0233",
+      "LastUrl": "https://effortless-rulebook-to-python-v2026-12-02-0233-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,

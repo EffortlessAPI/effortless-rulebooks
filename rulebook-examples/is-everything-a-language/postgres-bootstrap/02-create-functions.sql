@@ -208,7 +208,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_language_candidates_hockett_assessed_count(p_language_candidate_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM hockett_assessments WHERE language_candidate = (SELECT NULLIF(name, '') FROM language_candidates WHERE language_candidate_id = p_language_candidate_id)))::integer;
+  SELECT ((SELECT COUNT(*) FROM hockett_assessments WHERE language_candidate = (SELECT NULLIF(language_candidate_id, '') FROM language_candidates WHERE language_candidate_id = p_language_candidate_id)))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_language_candidates_hockett_yes_count
@@ -218,7 +218,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_language_candidates_hockett_yes_count(p_language_candidate_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN COALESCE(NULLIF(erb_r1.verdict, ''), '') = 'Yes' THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM hockett_assessments erb_r1 WHERE language_candidate = (SELECT (SELECT NULLIF(name, '') FROM language_candidates WHERE language_candidate_id = p_language_candidate_id))))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN COALESCE(NULLIF(erb_r1.verdict, ''), '') = 'Yes' THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM hockett_assessments erb_r1 WHERE language_candidate = p_language_candidate_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_language_candidates_is_hockett_assessed
@@ -258,7 +258,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_hockett_features_assessment_count(p_hockett_feature_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM hockett_assessments WHERE hockett_feature = (SELECT NULLIF(name, '') FROM hockett_features WHERE hockett_feature_id = p_hockett_feature_id)))::integer;
+  SELECT ((SELECT COUNT(*) FROM hockett_assessments WHERE hockett_feature = (SELECT NULLIF(hockett_feature_id, '') FROM hockett_features WHERE hockett_feature_id = p_hockett_feature_id)))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_hockett_features_yes_count
@@ -268,7 +268,29 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_hockett_features_yes_count(p_hockett_feature_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN COALESCE(NULLIF(erb_r1.verdict, ''), '') = 'Yes' THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM hockett_assessments erb_r1 WHERE hockett_feature = (SELECT (SELECT NULLIF(name, '') FROM hockett_features WHERE hockett_feature_id = p_hockett_feature_id))))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN COALESCE(NULLIF(erb_r1.verdict, ''), '') = 'Yes' THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM hockett_assessments erb_r1 WHERE hockett_feature = p_hockett_feature_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_hockett_assessments_language_candidate_name
+-- Field: HockettAssessments.LanguageCandidateName
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related LanguageCandidates
+
+
+CREATE OR REPLACE FUNCTION calc_hockett_assessments_language_candidate_name(p_hockett_assessment_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT name::text FROM language_candidates WHERE language_candidate_id = (SELECT language_candidate FROM hockett_assessments WHERE hockett_assessment_id = p_hockett_assessment_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_hockett_assessments_hockett_feature_name
+-- Field: HockettAssessments.HockettFeatureName
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related HockettFeatures
+
+
+CREATE OR REPLACE FUNCTION calc_hockett_assessments_hockett_feature_name(p_hockett_assessment_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT name::text FROM hockett_features WHERE hockett_feature_id = (SELECT hockett_feature FROM hockett_assessments WHERE hockett_assessment_id = p_hockett_assessment_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_language_candidates_name
@@ -467,7 +489,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_hockett_assessments_name(p_hockett_assessment_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (CONCAT((SELECT NULLIF(language_candidate, '') FROM hockett_assessments WHERE hockett_assessment_id = p_hockett_assessment_id), ' / ', (SELECT NULLIF(hockett_feature, '') FROM hockett_assessments WHERE hockett_assessment_id = p_hockett_assessment_id)))::text;
+  SELECT (CONCAT(calc_hockett_assessments_language_candidate_name(p_hockett_assessment_id), ' / ', calc_hockett_assessments_hockett_feature_name(p_hockett_assessment_id)))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_hockett_assessments_is_yes_flag

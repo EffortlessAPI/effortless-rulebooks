@@ -2025,7 +2025,9 @@
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Vocal-Auditory Channel"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--broadcast-transmission-and-directional-reception",
@@ -2036,7 +2038,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Broadcast Transmission And Directional Reception"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--rapid-fading",
@@ -2047,7 +2051,9 @@
         "VerbatimAssessment": "?",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Rapid Fading"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--interchangeability",
@@ -2058,7 +2064,9 @@
         "VerbatimAssessment": "Limited",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Interchangeability"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--total-feedback",
@@ -2069,7 +2077,9 @@
         "VerbatimAssessment": "?",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Total Feedback"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--specialization",
@@ -2080,7 +2090,9 @@
         "VerbatimAssessment": "?",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Specialization"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--semanticity",
@@ -2091,7 +2103,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Semanticity"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--arbitrariness",
@@ -2102,7 +2116,9 @@
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Arbitrariness"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--discreteness",
@@ -2113,7 +2129,9 @@
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Discreteness"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--displacement",
@@ -2124,7 +2142,9 @@
         "VerbatimAssessment": "Yes, always",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Displacement"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--productivity",
@@ -2135,7 +2155,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Productivity"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--traditional-transmission",
@@ -2146,7 +2168,9 @@
         "VerbatimAssessment": "Probably not",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Traditional Transmission"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--duality-of-patterning",
@@ -2157,7 +2181,9 @@
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Duality Of Patterning"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--vocal-auditory-channel",
@@ -2168,7 +2194,9 @@
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Vocal-Auditory Channel"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--broadcast-transmission-and-directional-reception",
@@ -2179,7 +2207,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Broadcast Transmission And Directional Reception"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--rapid-fading",
@@ -2190,7 +2220,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Rapid Fading"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--interchangeability",
@@ -2201,7 +2233,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Interchangeability"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--total-feedback",
@@ -2212,7 +2246,9 @@
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Total Feedback"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--specialization",
@@ -2223,7 +2259,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Specialization"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--semanticity",
@@ -2234,7 +2272,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Semanticity"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--arbitrariness",
@@ -2245,7 +2285,9 @@
         "VerbatimAssessment": "Largely yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Arbitrariness"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--discreteness",
@@ -2256,7 +2298,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Discreteness"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--displacement",
@@ -2267,7 +2311,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Displacement"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--productivity",
@@ -2278,7 +2324,9 @@
         "VerbatimAssessment": "Debatable",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Productivity"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--traditional-transmission",
@@ -2289,7 +2337,9 @@
         "VerbatimAssessment": "Limited",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Traditional Transmission"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--duality-of-patterning",
@@ -2300,7 +2350,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Duality Of Patterning"
       },
       {
         "HockettAssessmentId": "sign-language--vocal-auditory-channel",
@@ -2311,7 +2363,9 @@
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Vocal-Auditory Channel"
       },
       {
         "HockettAssessmentId": "sign-language--broadcast-transmission-and-directional-reception",
@@ -2322,7 +2376,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Broadcast Transmission And Directional Reception"
       },
       {
         "HockettAssessmentId": "sign-language--rapid-fading",
@@ -2333,7 +2389,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Rapid Fading"
       },
       {
         "HockettAssessmentId": "sign-language--interchangeability",
@@ -2344,7 +2402,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Interchangeability"
       },
       {
         "HockettAssessmentId": "sign-language--total-feedback",
@@ -2355,7 +2415,9 @@
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Total Feedback"
       },
       {
         "HockettAssessmentId": "sign-language--specialization",
@@ -2366,7 +2428,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Specialization"
       },
       {
         "HockettAssessmentId": "sign-language--semanticity",
@@ -2377,7 +2441,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Semanticity"
       },
       {
         "HockettAssessmentId": "sign-language--arbitrariness",
@@ -2388,7 +2454,9 @@
         "VerbatimAssessment": "Largely yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Arbitrariness"
       },
       {
         "HockettAssessmentId": "sign-language--discreteness",
@@ -2399,7 +2467,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Discreteness"
       },
       {
         "HockettAssessmentId": "sign-language--displacement",
@@ -2410,7 +2480,9 @@
         "VerbatimAssessment": "Yes, often",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Displacement"
       },
       {
         "HockettAssessmentId": "sign-language--productivity",
@@ -2421,7 +2493,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Productivity"
       },
       {
         "HockettAssessmentId": "sign-language--traditional-transmission",
@@ -2432,7 +2506,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Traditional Transmission"
       },
       {
         "HockettAssessmentId": "sign-language--duality-of-patterning",
@@ -2443,7 +2519,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Duality Of Patterning"
       },
       {
         "HockettAssessmentId": "spoken-words--vocal-auditory-channel",
@@ -2454,7 +2532,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Vocal-Auditory Channel"
       },
       {
         "HockettAssessmentId": "spoken-words--broadcast-transmission-and-directional-reception",
@@ -2465,7 +2545,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Broadcast Transmission And Directional Reception"
       },
       {
         "HockettAssessmentId": "spoken-words--rapid-fading",
@@ -2476,7 +2558,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Rapid Fading"
       },
       {
         "HockettAssessmentId": "spoken-words--interchangeability",
@@ -2487,7 +2571,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Interchangeability"
       },
       {
         "HockettAssessmentId": "spoken-words--total-feedback",
@@ -2498,7 +2584,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Total Feedback"
       },
       {
         "HockettAssessmentId": "spoken-words--specialization",
@@ -2509,7 +2597,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Specialization"
       },
       {
         "HockettAssessmentId": "spoken-words--semanticity",
@@ -2520,7 +2610,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Semanticity"
       },
       {
         "HockettAssessmentId": "spoken-words--arbitrariness",
@@ -2531,7 +2623,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Arbitrariness"
       },
       {
         "HockettAssessmentId": "spoken-words--discreteness",
@@ -2542,7 +2636,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Discreteness"
       },
       {
         "HockettAssessmentId": "spoken-words--displacement",
@@ -2553,7 +2649,9 @@
         "VerbatimAssessment": "Yes, often",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Displacement"
       },
       {
         "HockettAssessmentId": "spoken-words--productivity",
@@ -2564,7 +2662,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Productivity"
       },
       {
         "HockettAssessmentId": "spoken-words--traditional-transmission",
@@ -2575,7 +2675,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Traditional Transmission"
       },
       {
         "HockettAssessmentId": "spoken-words--duality-of-patterning",
@@ -2586,7 +2688,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Duality Of Patterning"
       },
       {
         "HockettAssessmentId": "english--vocal-auditory-channel",
@@ -2597,7 +2701,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Vocal-Auditory Channel"
       },
       {
         "HockettAssessmentId": "english--broadcast-transmission-and-directional-reception",
@@ -2608,7 +2714,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Broadcast Transmission And Directional Reception"
       },
       {
         "HockettAssessmentId": "english--rapid-fading",
@@ -2619,7 +2727,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Rapid Fading"
       },
       {
         "HockettAssessmentId": "english--interchangeability",
@@ -2630,7 +2740,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Interchangeability"
       },
       {
         "HockettAssessmentId": "english--total-feedback",
@@ -2641,7 +2753,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Total Feedback"
       },
       {
         "HockettAssessmentId": "english--specialization",
@@ -2652,7 +2766,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Specialization"
       },
       {
         "HockettAssessmentId": "english--semanticity",
@@ -2663,7 +2779,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Semanticity"
       },
       {
         "HockettAssessmentId": "english--arbitrariness",
@@ -2674,7 +2792,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Arbitrariness"
       },
       {
         "HockettAssessmentId": "english--discreteness",
@@ -2685,7 +2805,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Discreteness"
       },
       {
         "HockettAssessmentId": "english--displacement",
@@ -2696,7 +2818,9 @@
         "VerbatimAssessment": "Yes, often",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Displacement"
       },
       {
         "HockettAssessmentId": "english--productivity",
@@ -2707,7 +2831,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Productivity"
       },
       {
         "HockettAssessmentId": "english--traditional-transmission",
@@ -2718,7 +2844,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Traditional Transmission"
       },
       {
         "HockettAssessmentId": "english--duality-of-patterning",
@@ -2729,7 +2857,9 @@
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Duality Of Patterning"
       }
     ]
   },

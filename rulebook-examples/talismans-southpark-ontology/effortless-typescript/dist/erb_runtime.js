@@ -1193,7 +1193,6 @@ class Dataset {
     byFile = new Map();
     rows = new Map();
     closures = new Map();
-    blank = new Map();
     constructor(specs) {
         this.specs = specs;
         for (const spec of specs)
@@ -1248,50 +1247,19 @@ class Dataset {
                     continue;
                 index.set(lookupKey(pk), target.get(t, lookup.ret));
             }
-            const noMatch = this.blankJoinValue(lookup.target, lookup.ret);
+            // A lookup whose link is empty, or names no row, is BLANK (docs/ERB-BUILD-PARAMETERS.md, fixed
+            // rules, 2026-12-02). Until then it rendered "the blank-join value": the target field's formula
+            // on an all-NULL row, as a LEFT JOIN evaluates a calculated column.
             const get = this.accessor(owner);
             for (const r of rows) {
                 const key = get(r, lookup.key);
                 const found = key.k !== KNull ? index.get(lookupKey(key)) : undefined;
-                this.set(owner, r, lookup.field, found ?? noMatch);
+                this.set(owner, r, lookup.field, found ?? Null);
             }
         }
         catch (e) {
             failAll(errorText(e));
         }
-    }
-    /** What a lookup renders when nothing matches: the joined table's field
-     *  evaluated against an all-NULL row, as a LEFT JOIN evaluates a calculated
-     *  column — a formula built on literal text still yields text. */
-    blankJoinValue(file, field) {
-        const cacheKey = `${file}.${field}`;
-        const cached = this.blank.get(cacheKey);
-        if (cached)
-            return cached;
-        const spec = this.byFile.get(file);
-        if (!spec) {
-            this.blank.set(cacheKey, Null);
-            return Null;
-        }
-        const lookup = spec.lookups.find(l => l.field === field);
-        if (lookup) {
-            if (lookup.error)
-                return Null;
-            const v = this.blankJoinValue(lookup.target, lookup.ret);
-            this.blank.set(cacheKey, v);
-            return v;
-        }
-        let result;
-        try {
-            const blank = newRow(spec);
-            spec.compute(blank);
-            result = this.accessor(spec)(blank, field);
-        }
-        catch {
-            result = Null;
-        }
-        this.blank.set(cacheKey, result);
-        return result;
     }
     // ───────────── aggregations ─────────────
     /**
@@ -1580,7 +1548,6 @@ export function erbCompute(specs, closures, calculatedFieldCount, input) {
         passes++;
         if (passes > maxPasses)
             fail(`the dataset did not settle within ${maxPasses} passes — the field dependencies are cyclic.`);
-        d.blank = new Map();
         // A filtered closure's filter may be a derived field, so it is re-read from
         // the current rows on every pass and settles with them.
         for (const c of closures) {

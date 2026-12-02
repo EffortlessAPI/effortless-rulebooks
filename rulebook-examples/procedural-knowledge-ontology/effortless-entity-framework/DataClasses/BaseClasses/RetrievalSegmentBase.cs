@@ -33,7 +33,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? AuthorAgentKind
         {
-            get => F.AsString(F.Memo(this, "AuthorAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.AuthoredByAgent), __r => F.Of(__r.AgentKind), () => F.Of(new Agent().AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "AuthorAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.AuthoredByAgent), __r => F.Of(__r.AgentKind)))); set { }
         }
 
         // Formula RelatedFromCount (rulebook: =COUNTIFS(RetrievalSegments!{{RelatedSegment}}, RetrievalSegments!{{RetrievalSegmentId}}))
@@ -54,7 +54,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? ContradictedIsIndexed
         {
-            get => F.AsBool(F.Memo(this, "ContradictedIsIndexed", () => F.Lookup<RetrievalSegment>(this, "RetrievalSegments", "RetrievalSegmentId", __c => __c.RetrievalSegments, __r => F.Of(__r.RetrievalSegmentId), F.Of(this.ContradictsSegment), __r => F.Of(__r.IsIndexed), () => F.Of(new RetrievalSegment().IsIndexed)))); set { }
+            get => F.AsBool(F.Memo(this, "ContradictedIsIndexed", () => F.Lookup<RetrievalSegment>(this, "RetrievalSegments", "RetrievalSegmentId", __c => __c.RetrievalSegments, __r => F.Of(__r.RetrievalSegmentId), F.Of(this.ContradictsSegment), __r => F.Of(__r.IsIndexed)))); set { }
         }
 
         // Formula IsInconsistentGrounding (rulebook: =AND({{IsIndexed}}, {{ContradictsSegment}} <> "", {{ContradictedIsIndexed}}))

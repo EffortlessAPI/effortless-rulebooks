@@ -2,7 +2,7 @@
 
 ## Configuration
 
-- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/acme-llc/effortless-rulebook/acme-llc-rulebook.json`
+- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/turek-hitchens/effortless-rulebook/effortless-rulebook.json`
 - **Substrates Tested:** 0
 - **Computed Columns Tested:** 0
 

@@ -31,7 +31,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ModelDomainOwner
         {
-            get => F.AsString(F.Memo(this, "ModelDomainOwner", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.DomainOwningOrganization), () => F.Of(new GovernedModel().DomainOwningOrganization)))); set { }
+            get => F.AsString(F.Memo(this, "ModelDomainOwner", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.DomainOwningOrganization)))); set { }
         }
 
         // Formula ConceptCount (rulebook: =COUNTIFS(ExpansionConceptFits!{{ModelExpansionRequest}}, {{ModelExpansionRequestId}}))

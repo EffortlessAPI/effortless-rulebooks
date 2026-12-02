@@ -30,7 +30,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? RequirementIsBlocking
         {
-            get => F.AsBool(F.Memo(this, "RequirementIsBlocking", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.IsBlocking), () => F.Of(new Requirement().IsBlocking)))); set { }
+            get => F.AsBool(F.Memo(this, "RequirementIsBlocking", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.IsBlocking)))); set { }
         }
 
         // Formula IsFullySatisfied (rulebook: ={{SatisfactionLevel}} = "Satisfied")
@@ -72,7 +72,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? EvaluatorAgentKind
         {
-            get => F.AsString(F.Memo(this, "EvaluatorAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.EvaluatedByAgent), __r => F.Of(__r.AgentKind), () => F.Of(new Agent().AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "EvaluatorAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.EvaluatedByAgent), __r => F.Of(__r.AgentKind)))); set { }
         }
 
         // Formula NonHumanEvaluatedHumanControl (rulebook: =AND({{RequirementIsBlocking}}, {{EvaluatorAgentKind}} <> "Human"))
@@ -86,7 +86,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? RequirementHasComputedWitness
         {
-            get => F.AsBool(F.Memo(this, "RequirementHasComputedWitness", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.HasComputedWitness), () => F.Of(new Requirement().HasComputedWitness)))); set { }
+            get => F.AsBool(F.Memo(this, "RequirementHasComputedWitness", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.HasComputedWitness)))); set { }
         }
 
         // Formula IsAssertedOnly (rulebook: =AND({{RequirementIsBlocking}}, {{IsFullySatisfied}}, NOT({{RequirementHasComputedWitness}})))
@@ -107,7 +107,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ParentProcedureExecution
         {
-            get => F.AsString(F.Memo(this, "ParentProcedureExecution", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ProcedureExecution), () => F.Of(new StepExecution().ProcedureExecution)))); set { }
+            get => F.AsString(F.Memo(this, "ParentProcedureExecution", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ProcedureExecution)))); set { }
         }
 
         // Formula StepExecutionWhenScored (rulebook: =IF({{SatisfactionLevel}} <> "", {{StepExecution}}, ""))
@@ -128,7 +128,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? RequirementIsApprovalType
         {
-            get => F.AsString(F.Memo(this, "RequirementIsApprovalType", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.RequirementType), () => F.Of(new Requirement().RequirementType)))); set { }
+            get => F.AsString(F.Memo(this, "RequirementIsApprovalType", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.RequirementType)))); set { }
         }
 
         // Formula IsInvalidApproval (rulebook: =AND({{RequirementIsApprovalType}} = "Approval", OR(NOT({{IsFullySatisfied}}), NOT({{IsHumanEvaluated}}))))
@@ -142,7 +142,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ProcedureExecutionOfSatisfaction
         {
-            get => F.AsString(F.Memo(this, "ProcedureExecutionOfSatisfaction", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ProcedureExecution), () => F.Of(new StepExecution().ProcedureExecution)))); set { }
+            get => F.AsString(F.Memo(this, "ProcedureExecutionOfSatisfaction", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ProcedureExecution)))); set { }
         }
 
         // Formula RunWhenInvalidApproval (rulebook: =IF({{IsInvalidApproval}}, {{ProcedureExecutionOfSatisfaction}}, ""))
@@ -156,7 +156,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? RequirementIsUnfalsified
         {
-            get => F.AsBool(F.Memo(this, "RequirementIsUnfalsified", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.IsUnfalsifiedControl), () => F.Of(new Requirement().IsUnfalsifiedControl)))); set { }
+            get => F.AsBool(F.Memo(this, "RequirementIsUnfalsified", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.IsUnfalsifiedControl)))); set { }
         }
 
         // Formula IsClearanceByUnfalsifiedControl (rulebook: =AND({{IsFullySatisfied}}, {{RequirementIsBlocking}}, {{RequirementIsUnfalsified}}))
@@ -177,21 +177,21 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? SpecStepOfExecution
         {
-            get => F.AsString(F.Memo(this, "SpecStepOfExecution", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step), () => F.Of(new StepExecution().Step)))); set { }
+            get => F.AsString(F.Memo(this, "SpecStepOfExecution", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step)))); set { }
         }
 
         // Formula BindingKey (rulebook: =INDEX(StepRequirements!{{StepRequirementId}}, MATCH({{RequirementSatisfactionId}}, StepRequirements!{{StepRequirementId}}, 0)))
         [NotMapped]
         public string? BindingKey
         {
-            get => F.AsString(F.Memo(this, "BindingKey", () => F.Lookup<StepRequirement>(this, "StepRequirements", "StepRequirementId", __c => __c.StepRequirements, __r => F.Of(__r.StepRequirementId), F.Of(this.RequirementSatisfactionId), __r => F.Of(__r.StepRequirementId), () => F.Of(new StepRequirement().StepRequirementId)))); set { }
+            get => F.AsString(F.Memo(this, "BindingKey", () => F.Lookup<StepRequirement>(this, "StepRequirements", "StepRequirementId", __c => __c.StepRequirements, __r => F.Of(__r.StepRequirementId), F.Of(this.RequirementSatisfactionId), __r => F.Of(__r.StepRequirementId)))); set { }
         }
 
         // Formula ScoredStepExecutorAgent (rulebook: =INDEX(StepExecutions!{{ExecutedByAgent}}, MATCH({{StepExecution}}, StepExecutions!{{StepExecutionId}}, 0)))
         [NotMapped]
         public string? ScoredStepExecutorAgent
         {
-            get => F.AsString(F.Memo(this, "ScoredStepExecutorAgent", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ExecutedByAgent), () => F.Of(new StepExecution().ExecutedByAgent)))); set { }
+            get => F.AsString(F.Memo(this, "ScoredStepExecutorAgent", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ExecutedByAgent)))); set { }
         }
 
         // Formula EvaluatorIsStepExecutor (rulebook: ={{EvaluatedByAgent}} = {{ScoredStepExecutorAgent}})
@@ -205,7 +205,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? RunOwnerAgent
         {
-            get => F.AsString(F.Memo(this, "RunOwnerAgent", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.ParentProcedureExecution), __r => F.Of(__r.ExecutedByAgent), () => F.Of(new ProcedureExecution().ExecutedByAgent)))); set { }
+            get => F.AsString(F.Memo(this, "RunOwnerAgent", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.ParentProcedureExecution), __r => F.Of(__r.ExecutedByAgent)))); set { }
         }
 
         // Formula EvaluatorOwnsTheRun (rulebook: ={{EvaluatedByAgent}} = {{RunOwnerAgent}})
@@ -261,7 +261,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? StepExecutorAgent
         {
-            get => F.AsString(F.Memo(this, "StepExecutorAgent", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ExecutedByAgent), () => F.Of(new StepExecution().ExecutedByAgent)))); set { }
+            get => F.AsString(F.Memo(this, "StepExecutorAgent", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ExecutedByAgent)))); set { }
         }
 
         // Formula WasScoredAfterAttestation (rulebook: =DATETIME_DIFF({{EvaluatedAt}}, {{AttestationInstantForRun}}, "minutes") > 0)
@@ -275,7 +275,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AttestationInstantForRun
         {
-            get => F.AsDateTime(F.Memo(this, "AttestationInstantForRun", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.ParentProcedureExecution), __r => F.Of(__r.LatestAttestationInstant), () => F.Of(new ProcedureExecution().LatestAttestationInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AttestationInstantForRun", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.ParentProcedureExecution), __r => F.Of(__r.LatestAttestationInstant)))); set { }
         }
 
         // Formula PostAttestationScoreExecutionKey (rulebook: =IF({{WasScoredAfterAttestation}}, {{ParentProcedureExecution}}, ""))

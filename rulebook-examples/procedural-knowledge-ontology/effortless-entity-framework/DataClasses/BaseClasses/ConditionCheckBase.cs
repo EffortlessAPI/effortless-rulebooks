@@ -29,7 +29,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ConditionKind
         {
-            get => F.AsString(F.Memo(this, "ConditionKind", () => F.Lookup<StepCondition>(this, "StepConditions", "StepConditionId", __c => __c.StepConditions, __r => F.Of(__r.StepConditionId), F.Of(this.StepCondition), __r => F.Of(__r.ConditionKind), () => F.Of(new StepCondition().ConditionKind)))); set { }
+            get => F.AsString(F.Memo(this, "ConditionKind", () => F.Lookup<StepCondition>(this, "StepConditions", "StepConditionId", __c => __c.StepConditions, __r => F.Of(__r.StepConditionId), F.Of(this.StepCondition), __r => F.Of(__r.ConditionKind)))); set { }
         }
 
         // Formula IsFailedPrecondition (rulebook: =AND({{ConditionKind}} = "Precondition", {{Held}} = FALSE))
@@ -65,7 +65,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? EnforcedRequirement
         {
-            get => F.AsString(F.Memo(this, "EnforcedRequirement", () => F.Lookup<StepCondition>(this, "StepConditions", "StepConditionId", __c => __c.StepConditions, __r => F.Of(__r.StepConditionId), F.Of(this.StepCondition), __r => F.Of(__r.EnforcesRequirement), () => F.Of(new StepCondition().EnforcesRequirement)))); set { }
+            get => F.AsString(F.Memo(this, "EnforcedRequirement", () => F.Lookup<StepCondition>(this, "StepConditions", "StepConditionId", __c => __c.StepConditions, __r => F.Of(__r.StepConditionId), F.Of(this.StepCondition), __r => F.Of(__r.EnforcesRequirement)))); set { }
         }
 
         // Formula FailedCheckRequirementKey (rulebook: =IF({{Held}} = FALSE, {{EnforcedRequirement}}, ""))
@@ -79,14 +79,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? EnforcedRequirementIsComputed
         {
-            get => F.AsBool(F.Memo(this, "EnforcedRequirementIsComputed", () => F.Lookup<StepCondition>(this, "StepConditions", "StepConditionId", __c => __c.StepConditions, __r => F.Of(__r.StepConditionId), F.Of(this.StepCondition), __r => F.Of(__r.EnforcedRequirementIsComputed), () => F.Of(new StepCondition().EnforcedRequirementIsComputed)))); set { }
+            get => F.AsBool(F.Memo(this, "EnforcedRequirementIsComputed", () => F.Lookup<StepCondition>(this, "StepConditions", "StepConditionId", __c => __c.StepConditions, __r => F.Of(__r.StepConditionId), F.Of(this.StepCondition), __r => F.Of(__r.EnforcedRequirementIsComputed)))); set { }
         }
 
         // Formula EnforcedRequirementStatement (rulebook: =INDEX(StepConditions!{{EnforcedRequirementStatement}}, MATCH({{StepCondition}}, StepConditions!{{StepConditionId}}, 0)))
         [NotMapped]
         public string? EnforcedRequirementStatement
         {
-            get => F.AsString(F.Memo(this, "EnforcedRequirementStatement", () => F.Lookup<StepCondition>(this, "StepConditions", "StepConditionId", __c => __c.StepConditions, __r => F.Of(__r.StepConditionId), F.Of(this.StepCondition), __r => F.Of(__r.EnforcedRequirementStatement), () => F.Of(new StepCondition().EnforcedRequirementStatement)))); set { }
+            get => F.AsString(F.Memo(this, "EnforcedRequirementStatement", () => F.Lookup<StepCondition>(this, "StepConditions", "StepConditionId", __c => __c.StepConditions, __r => F.Of(__r.StepConditionId), F.Of(this.StepCondition), __r => F.Of(__r.EnforcedRequirementStatement)))); set { }
         }
 
         // Formula IsScoredBreach (rulebook: =AND({{Held}} = FALSE, {{EnforcedRequirementIsComputed}}))

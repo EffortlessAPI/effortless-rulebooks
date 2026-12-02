@@ -30,6 +30,8 @@
     "primary_key": "hockett_assessment_id",
     "computed_columns": [
       "name",
+      "language_candidate_name",
+      "hockett_feature_name",
       "is_yes_flag"
     ],
     "record_count": 65

@@ -16,7 +16,7 @@
     "family": "Causal",
     "inverse_label": "is enabled by",
     "is_defined": true,
-    "realized_by": "",
+    "realized_by": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RelationType",
     "name": "enables",
     "usage_count": 2
@@ -38,7 +38,7 @@
     "family": "Temporal",
     "inverse_label": "overlaps",
     "is_defined": true,
-    "realized_by": "",
+    "realized_by": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RelationType",
     "name": "overlaps",
     "usage_count": 1
@@ -82,7 +82,7 @@
     "family": "Causal",
     "inverse_label": "is prevented by",
     "is_defined": true,
-    "realized_by": "",
+    "realized_by": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RelationType",
     "name": "prevents",
     "usage_count": 1

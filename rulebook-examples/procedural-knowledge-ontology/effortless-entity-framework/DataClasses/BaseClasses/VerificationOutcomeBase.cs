@@ -30,14 +30,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ExpectedSignalValue
         {
-            get => F.AsString(F.Memo(this, "ExpectedSignalValue", () => F.Lookup<StepVerification>(this, "StepVerifications", "StepVerificationId", __c => __c.StepVerifications, __r => F.Of(__r.StepVerificationId), F.Of(this.StepVerification), __r => F.Of(__r.ExpectedSignalValue), () => F.Of(new StepVerification().ExpectedSignalValue)))); set { }
+            get => F.AsString(F.Memo(this, "ExpectedSignalValue", () => F.Lookup<StepVerification>(this, "StepVerifications", "StepVerificationId", __c => __c.StepVerifications, __r => F.Of(__r.StepVerificationId), F.Of(this.StepVerification), __r => F.Of(__r.ExpectedSignalValue)))); set { }
         }
 
         // Formula SignalIdentifier (rulebook: =INDEX(StepVerifications!{{SignalIdentifier}}, MATCH({{StepVerification}}, StepVerifications!{{StepVerificationId}}, 0)))
         [NotMapped]
         public string? SignalIdentifier
         {
-            get => F.AsString(F.Memo(this, "SignalIdentifier", () => F.Lookup<StepVerification>(this, "StepVerifications", "StepVerificationId", __c => __c.StepVerifications, __r => F.Of(__r.StepVerificationId), F.Of(this.StepVerification), __r => F.Of(__r.SignalIdentifier), () => F.Of(new StepVerification().SignalIdentifier)))); set { }
+            get => F.AsString(F.Memo(this, "SignalIdentifier", () => F.Lookup<StepVerification>(this, "StepVerifications", "StepVerificationId", __c => __c.StepVerifications, __r => F.Of(__r.StepVerificationId), F.Of(this.StepVerification), __r => F.Of(__r.SignalIdentifier)))); set { }
         }
 
         // Formula SignalMatchesExpected (rulebook: ={{ObservedSignalValue}} = {{ExpectedSignalValue}})
@@ -72,7 +72,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? StepExecutorAgent
         {
-            get => F.AsString(F.Memo(this, "StepExecutorAgent", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ExecutedByAgent), () => F.Of(new StepExecution().ExecutedByAgent)))); set { }
+            get => F.AsString(F.Memo(this, "StepExecutorAgent", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ExecutedByAgent)))); set { }
         }
 
         // Formula SelfWitnessedStepKey (rulebook: =IF({{IsSelfWitnessed}}, {{StepExecution}}, ""))
@@ -114,7 +114,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? ObserverIsNonHuman
         {
-            get => F.AsBool(F.Memo(this, "ObserverIsNonHuman", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.ObservedByAgent), __r => F.Of(__r.IsNonHuman), () => F.Of(new Agent().IsNonHuman)))); set { }
+            get => F.AsBool(F.Memo(this, "ObserverIsNonHuman", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.ObservedByAgent), __r => F.Of(__r.IsNonHuman)))); set { }
         }
 
         // Formula ObserverIsIndependentOfExecutor (rulebook: =NOT({{IsSelfWitnessed}}))
@@ -142,7 +142,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ParentProcedureExecutionOfOutcome
         {
-            get => F.AsString(F.Memo(this, "ParentProcedureExecutionOfOutcome", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ProcedureExecution), () => F.Of(new StepExecution().ProcedureExecution)))); set { }
+            get => F.AsString(F.Memo(this, "ParentProcedureExecutionOfOutcome", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ProcedureExecution)))); set { }
         }
 
         public string? SemanticTypeIri { get; set; }

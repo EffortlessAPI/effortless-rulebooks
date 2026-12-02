@@ -967,7 +967,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ratings_series_name(p_rating_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_series_name((SELECT series FROM ratings WHERE rating_id = p_rating_id));
+  SELECT (SELECT calc_series_name(serie_id) FROM series WHERE serie_id = (SELECT series FROM ratings WHERE rating_id = p_rating_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ratings_episode_name
@@ -977,7 +977,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ratings_episode_name(p_rating_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_episodes_name((SELECT episode FROM ratings WHERE rating_id = p_rating_id));
+  SELECT (SELECT calc_episodes_name(episode_id) FROM episodes WHERE episode_id = (SELECT episode FROM ratings WHERE rating_id = p_rating_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ratings_episode_season_title
@@ -987,7 +987,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ratings_episode_season_title(p_rating_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_episodes_season_title((SELECT episode FROM ratings WHERE rating_id = p_rating_id));
+  SELECT (SELECT calc_episodes_season_title(episode_id) FROM episodes WHERE episode_id = (SELECT episode FROM ratings WHERE rating_id = p_rating_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ratings_name

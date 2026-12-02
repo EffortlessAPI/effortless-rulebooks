@@ -943,15 +943,15 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.Formulas
         };
 
         /// <summary>
-        /// INDEX(Target!Return, MATCH(key, Target!Match, 0)). No match — or no context to look
-        /// in — renders <paramref name="blank"/>: the target field evaluated on an all-NULL row,
-        /// as a LEFT JOIN evaluates a calculated column (literal text in its formula survives).
+        /// INDEX(Target!Return, MATCH(key, Target!Match, 0)). A key that is blank, or that no row has (or no
+        /// context to look in), is BLANK: docs/ERB-BUILD-PARAMETERS.md, fixed rules (2026-12-02). It is never
+        /// the target field evaluated on an empty row, and never the CLR default of the field's type.
         /// </summary>
         public static V Lookup<T>(SoAEntityBase entity, string table, string matchColumn, Func<SoAEFContext, DbSet<T>> set,
-                                  Func<T, V> match, V key, Func<T, V> ret, Func<V> blank) where T : class
+                                  Func<T, V> match, V key, Func<T, V> ret) where T : class
         {
             var context = entity.SoAContext;
-            if (context == null || key.K == VK.Null) return blank();
+            if (context == null || key.K == VK.Null) return Null;
             var indexName = table + "." + matchColumn;
             Dictionary<string, T> index = null;
             var snapshot = context.ComputedSnapshot;
@@ -966,7 +966,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.Formulas
                 }
                 if (snapshot != null) snapshot.Indexes[indexName] = index;
             }
-            return index.TryGetValue(LookupKey(key), out var found) ? ret(found) : blank();
+            return index.TryGetValue(LookupKey(key), out var found) ? ret(found) : Null;
         }
 
         // ───────────────────────────── aggregations ─────────────────────────────

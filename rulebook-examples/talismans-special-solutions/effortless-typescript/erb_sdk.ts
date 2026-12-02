@@ -2564,7 +2564,7 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeConformanceTests(row as ConformanceTestsRow),
     lookups: [],
     aggregations: [] },
-  { name: "__meta__", file: "__meta__", rulebookRows: 14, fields: __meta__FieldTypes,
+  { name: "__meta__", file: "__meta__", rulebookRows: 15, fields: __meta__FieldTypes,
     columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
     stored: ["meta_key", "value_type", "string_value", "json_value"],
     compute: (row: any) => compute__meta__(row as __meta__Row),
