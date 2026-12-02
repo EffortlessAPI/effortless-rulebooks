@@ -480,10 +480,11 @@ store and no rule engine. Its README maps each fact and rule to its field.
 ## Folders
 
 - `talismans-southpark-sdlaf/` the SDLAF model, a project of its own (see above).
-- `ontology/` the ontology as OWL (a build output; never name a step's folder after a conformance substrate, such as
-  `owl`, `python` or `xlsx`: the harness takes the folder's name for the substrate to grade, and on 2026-12-01 a folder
-  named `owl` had the open-source owl substrate graded against this project at 74.8%). `tools/` this project's own scripts: `sync-candidates.mjs`,
-  `set-rounds.py`, `publish-namespace.py`.
+- `ontology/` the ontology as OWL (a build output of `oss-ontology-rulebook-to-owl`, which no conformance substrate
+  grades). It was `owl/` for a few hours on 2026-12-01 and the open-source owl substrate was graded against this
+  project at 74.8%, because the harness then took a step's folder name for the substrate; since 2026-12-02 a step is
+  graded as the tool it names (root CLAUDE.md), so a folder's name decides nothing. `tools/` this project's own
+  scripts: `sync-candidates.mjs`, `set-rounds.py`, `publish-namespace.py`.
 - `app/` the server, the page and the admin. `testing/` the tests. `effortless-*/`,
   `postgres-bootstrap/`, `rulespeak/`, `explainer/`, `concept-rulebook/` are build outputs;
   never edit them.

@@ -110,11 +110,23 @@ fact, with only the axioms of the rules that are switched on. HermiT is the answ
 rule itself: what it cannot attribute (a fact that may follow from a self link) it lists as such. The South Park app's
 "Ask HermiT" and `testing/app/owl-reasoner.test.mjs` there are its two callers.
 
-**A build step's folder name is the substrate the harness grades.** `get_active_project_substrates`
-(`orchestration/shared.py`) takes the last segment of each step's `RelativePath`, so a step that writes into `/owl`,
-`/python`, `/xlsx`, `/uml` or `/csv` has that open-source substrate run and graded against the project, whatever tool
-the step names. The South Park ontology's OWL step writes into `/ontology` for that reason (2026-12-01: as `/owl` it
-scored 74.8% on a substrate the project never asked for, and rewrote the shared `execution-substrates/owl/` copy).
+**A build step is graded as the tool it names, never as its folder's name (2026-12-02).** `graded_steps` in
+`scripts/erb_project.py` is the one reader of a project's steps, and `get_active_project_substrates`
+(`orchestration/shared.py`), the menu and every grader ask it. A step whose `CommandLine` names a commercial catalog
+tool is graded by that tool's grader, which reads the folder the step writes (`rulebook-to-postgres` by
+`effortless-postgres`, `-owl`, `-xlsx`, `-python`, `-typescript`, `-entity-framework` likewise, `rulebook-to-go` by
+`effortless-golang`, `rulebook-to-cobol` by `effortless-cobol`); a step that names a repo-local route
+(`http://127.0.0.1:4242/oss-rulebook-to-<x>`) by the open-source substrate `<x>`; an `-exec` step, an editor,
+documentation or an explainer by nothing. When a project names one tool in several
+folders, the graded step is the one that reads the project's own rulebook and does not write inside another step's
+folder (South Park's explainer and concept rulebook carry TypeScript of their own); steps still several after that
+are refused by name. Until this date the harness took the last segment of `RelativePath`, so
+`rulebook-to-owl` writing into `/owl` was graded by the open-source `owl` substrate, which regenerates a copy of its
+own and never reads the project's output: nine steps in six projects (finding `cr-26-03`), and South Park had to rename
+a folder to get out of it. Owner: "use commercial tools, do not update the oss tools". A grader gets its folder from
+`python3 scripts/erb_project.py <slug> --output-dir <substrate>` (`--substrates` lists a project's), never from its own
+name; `effortless-xlsx` reads the workbook the step writes (its `-o`, or the rulebook's Name as the tool spells a file),
+never the first `*.xlsx` by alphabet. Test: `scripts/tests/test_step_is_graded_as_its_tool.py`.
 
 ## Consistency governance
 

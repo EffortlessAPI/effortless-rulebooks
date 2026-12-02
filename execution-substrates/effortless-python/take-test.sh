@@ -8,7 +8,7 @@ set -o pipefail  # Catch errors in pipes
 # licensed counterpart to the open-source `python` substrate, mirroring how
 # effortless-golang relates to golang and effortless-postgres to postgres.
 #
-# The generated program is read from $ERB_DOMAIN_DIR/effortless-python/ and run
+# The generated program is read from the folder the project's rulebook-to-python step writes and run
 # there: erb_sdk.py (every formula compiled), erb_runtime.py (the tool's
 # runtime) and main.py (the runner). It computes every field over the whole
 # dataset on its own — it parses no formula, reads no rulebook, and reads no
@@ -29,7 +29,11 @@ if [ -z "$ERB_DOMAIN_DIR" ] || [ ! -d "$ERB_DOMAIN_DIR" ]; then
     exit 1
 fi
 
-PY_OUT_DIR="$ERB_DOMAIN_DIR/effortless-python"
+# The folder this project's rulebook-to-python step writes to, whatever the project calls it: read off its
+# effortless.json by the one resolver every runner uses (scripts/erb_project.py graded_steps). A grader that
+# built the path from its own name read only projects that named their folder after it
+# (scripts/tests/test_step_is_graded_as_its_tool.py).
+PY_OUT_DIR="$(python3 "$PROJECT_ROOT/scripts/erb_project.py" "$(basename "$ERB_DOMAIN_DIR")" --output-dir effortless-python)"
 
 {
     echo "=== Effortless Python Substrate Test Run ==="
@@ -39,8 +43,7 @@ PY_OUT_DIR="$ERB_DOMAIN_DIR/effortless-python"
 
     if [[ ! -f "$PY_OUT_DIR/erb_sdk.py" ]]; then
         echo "FATAL: $PY_OUT_DIR/erb_sdk.py not found." >&2
-        echo "  Register rulebook-to-python in this project's effortless.json with" >&2
-        echo "  RelativePath /effortless-python and run \`effortless build\`." >&2
+        echo "  Run \`effortless build\` in the project: its rulebook-to-python step writes it." >&2
         exit 1
     fi
 
