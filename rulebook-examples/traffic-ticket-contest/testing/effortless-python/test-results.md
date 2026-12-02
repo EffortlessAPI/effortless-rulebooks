@@ -5,16 +5,16 @@
 | Metric | Value |
 |--------|-------|
 | Total Fields Tested | 23685 |
-| Passed | 23017 |
-| Failed | 668 |
-| Score | 97.2% |
+| Passed | 23479 |
+| Failed | 206 |
+| Score | 99.1% |
 | Duration | 2s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
-| Scalar (calculated) | 20994 | 21468 | 97.8% |
+| Scalar (calculated) | 21456 | 21468 | 99.9% |
 | Lookup (INDEX/MATCH) | 1897 | 1897 | 100.0% |
 | Aggregation (COUNTIFS/SUMIFS) | 126 | 320 | 39.4% |
 
@@ -52,43 +52,13 @@
 
 ### platform_naviation
 
-- Fields: 778/880 (88.4%)
+- Fields: 880/880 (100.0%)
 - Computed columns: name, package_is_active, package_is_licensed, admin_can_create, admin_can_read, admin_can_update, admin_can_delete, manager_can_create, manager_can_read, manager_can_update, manager_can_delete, representative_can_create, representative_can_read, representative_can_update, representative_can_delete, external_llm_can_create, external_llm_can_read, external_llm_can_update, external_llm_can_delete, depth, full_path, handler_base_name
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| nav-admin-audit-log | manager_can_create | False | True |
-| nav-admin-audit-log | manager_can_update | False | True |
-| nav-admin-audit-log | manager_can_delete | False | True |
-| nav-admin-explainer-dag | representative_can_create | False | True |
-| nav-admin-explainer-dag | representative_can_update | False | True |
-| nav-admin-explainer-dag | representative_can_delete | False | True |
-| nav-admin-explainer-dag | external_llm_can_create | False | True |
-| nav-admin-explainer-dag | external_llm_can_update | False | True |
-| nav-admin-explainer-dag | external_llm_can_delete | False | True |
-| nav-admin-versions | manager_can_create | False | True |
-| nav-admin-versions | manager_can_update | False | True |
-| nav-admin-versions | manager_can_delete | False | True |
-| nav-assistant | representative_can_update | False | True |
-| nav-assistant | representative_can_delete | False | True |
-| nav-assistant | external_llm_can_create | False | True |
-| nav-assistant | external_llm_can_update | False | True |
-| nav-assistant | external_llm_can_delete | False | True |
-| nav-case-events | representative_can_create | False | True |
-| nav-case-events | representative_can_update | False | True |
-| nav-case-events | representative_can_delete | False | True |
-| ... | ... | (82 more) | ... |
 
 ### jurisdictions
 
-- Fields: 18/21 (85.7%)
+- Fields: 21/21 (100.0%)
 - Computed columns: name, parent_jurisdiction_name, is_root_jurisdiction, child_jurisdiction_count, relative_path, rule_count, source_document_count
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| j-ca-la | is_root_jurisdiction | 1 | True |
-| j-ny-nyc | is_root_jurisdiction | 1 | True |
-| j-tx-aus | is_root_jurisdiction | 1 | True |
 
 ### jurisdiction_source_documents
 
@@ -197,32 +167,8 @@
 
 ### erb_tables
 
-- Fields: 729/1045 (69.8%)
+- Fields: 1045/1045 (100.0%)
 - Computed columns: name, package_is_active, package_is_licensed, admin_can_create, admin_can_read, admin_can_update, admin_can_delete, manager_can_create, manager_can_read, manager_can_update, manager_can_delete, representative_can_create, representative_can_read, representative_can_update, representative_can_delete, external_llm_can_create, external_llm_can_read, external_llm_can_update, external_llm_can_delete
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| APIEndpoints | representative_can_create | False | True |
-| APIEndpoints | representative_can_update | False | True |
-| APIEndpoints | representative_can_delete | False | True |
-| APIEndpoints | external_llm_can_create | False | True |
-| APIEndpoints | external_llm_can_update | False | True |
-| APIEndpoints | external_llm_can_delete | False | True |
-| AiModels | representative_can_create | False | True |
-| AiModels | representative_can_update | False | True |
-| AiModels | representative_can_delete | False | True |
-| AiModels | external_llm_can_create | False | True |
-| AiModels | external_llm_can_update | False | True |
-| AiModels | external_llm_can_delete | False | True |
-| AppUsers | representative_can_create | False | True |
-| AppUsers | representative_can_update | False | True |
-| AppUsers | representative_can_delete | False | True |
-| AppUsers | external_llm_can_create | False | True |
-| AppUsers | external_llm_can_update | False | True |
-| AppUsers | external_llm_can_delete | False | True |
-| AssistantTurns | representative_can_update | False | True |
-| AssistantTurns | representative_can_delete | False | True |
-| ... | ... | (296 more) | ... |
 
 ### erb_fields
 
@@ -251,32 +197,8 @@
 
 ### citations
 
-- Fields: 271/312 (86.9%)
+- Fields: 312/312 (100.0%)
 - Computed columns: name, driver_label, violation_label, jurisdiction_label, base_fine_usd, violation_points, days_to_respond, days_to_pay_after_ruling, late_penalty_pct, days_late_to_collections, response_due_date, days_until_response_due, is_response_overdue, count_of_hearings, latest_hearing_outcome, contest_status, is_dismissed, is_guilty, amount_due_usd, payment_due_date, is_payment_late, collections_deadline, is_in_collections, payment_status, effective_points, citation_status
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| c-0001 | is_response_overdue | True | False |
-| c-0001 | is_guilty | True | False |
-| c-0001 | payment_due_date | 2026-06-21 | 30 |
-| c-0001 | collections_deadline | 2026-08-20 | None |
-| c-0001 | payment_status | Due | Pending |
-| c-0001 | effective_points | 1 | 0 |
-| c-0001 | citation_status | Adjudicated | Issued |
-| c-0002 | payment_due_date | 2026-07-10 | 30 |
-| c-0002 | collections_deadline | 2026-09-08 | None |
-| c-0003 | payment_due_date | 2026-04-05 | 21 |
-| c-0003 | collections_deadline | 2026-05-20 | None |
-| c-0004 | payment_due_date | 2026-03-08 | 21 |
-| c-0004 | collections_deadline | 2026-04-22 | None |
-| c-0005 | payment_due_date | 2026-07-14 | 30 |
-| c-0005 | collections_deadline | 2026-10-12 | None |
-| c-0006 | payment_due_date | 2026-07-24 | 30 |
-| c-0006 | collections_deadline | 2026-10-22 | None |
-| c-0007 | payment_due_date | 2026-05-23 | 30 |
-| c-0007 | collections_deadline | 2026-07-22 | None |
-| c-0008 | is_response_overdue | True | False |
-| ... | ... | (21 more) | ... |
 
 ### hearings
 

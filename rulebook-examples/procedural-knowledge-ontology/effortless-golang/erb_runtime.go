@@ -813,6 +813,9 @@ func pyEqual(a, b Value) bool {
 	if aNum && bNum {
 		return an == bn
 	}
+	if at, bt, ok := instants(a, b); ok {
+		return at.Equal(bt)
+	}
 	if a.K != b.K {
 		return false
 	}
@@ -891,7 +894,8 @@ func erbNe(a, b Value) Value {
 }
 
 // erbCmp is an ordered comparison: numbers and numeric strings as numbers,
-// two strings as strings, two booleans as booleans; NULL makes it NULL and
+// two strings as strings, two booleans as booleans, a computed date against
+// another or against a stored date as instants; NULL makes it NULL and
 // anything else cannot be ordered and is FALSE.
 func erbCmp(a Value, op string, b Value) Value {
 	a, b, ok := coercedPair(a, b)
@@ -901,9 +905,12 @@ func erbCmp(a Value, op string, b Value) Value {
 	var c int
 	an, aok := toNumber(a)
 	bn, bok := toNumber(b)
+	at, bt, dated := instants(a, b)
 	switch {
 	case aok && bok:
 		c = cmpFloat(an.N, bn.N)
+	case dated:
+		c = at.Compare(bt)
 	case a.K == KStr && b.K == KStr:
 		c = strings.Compare(a.S, b.S)
 	case a.K == KBool && b.K == KBool:
@@ -1066,6 +1073,17 @@ func erbFind(needle, haystack Value) Value {
 	return vI(utf8.RuneCountInString(h[:i]) + 1)
 }
 
+// erbNotFound is ISERROR(FIND(...)) / ISERROR(SEARCH(...)): the text is not
+// there. FIND gives 0 for that and raises nothing, so the oracle reads this
+// ISERROR as `position = 0`: TRUE when absent, FALSE when found, NULL when the
+// position is NULL (a blank text).
+func erbNotFound(position Value) Value {
+	if position.K == KNull {
+		return Null
+	}
+	return vB(position.K == KNum && position.N == 0)
+}
+
 func erbCast(v Value) Value {
 	if !truthy(v) {
 		return vS("")
@@ -1130,8 +1148,12 @@ func wallClock(t time.Time) time.Time {
 
 var datePrefix = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}`)
 
-// dateOrNone is erb_date_or_none: only text that starts YYYY-MM-DD is a date.
+// dateOrNone is erb_date_or_none: a date another formula computed (DATEVALUE(...),
+// a date plus days) and text that starts YYYY-MM-DD are dates.
 func dateOrNone(v Value) (time.Time, bool) {
+	if v.K == KTime {
+		return wallClock(v.T), true
+	}
 	if v.K != KStr {
 		return time.Time{}, false
 	}
@@ -1146,6 +1168,66 @@ func dateOrNone(v Value) (time.Time, bool) {
 		return t, true
 	}
 	return time.Time{}, false
+}
+
+var dateValuePrefix = regexp.MustCompile(`^\s*(\d{4}-\d{2}-\d{2})`)
+
+// erbDatevalue is DATEVALUE(text): (text)::date — the date as written; any time
+// or offset after it is ignored, as the date cast ignores them. Of a date or a
+// timestamp a formula computed it is the calendar date in erbTimezone.
+func erbDatevalue(v Value) Value {
+	if isBlank(v) {
+		return Null
+	}
+	if v.K == KTime {
+		t := inZone(v)
+		return vT(time.Date(t.Year(), t.Month(), t.Day(), 0, 0, 0, 0, time.UTC))
+	}
+	found := dateValuePrefix.FindStringSubmatch(pyStr(v))
+	if found == nil {
+		panic(fmt.Sprintf("DATEVALUE: invalid input syntax for type date: %s", pyRepr(v)))
+	}
+	t, err := time.Parse("2006-01-02", found[1])
+	if err != nil {
+		panic(fmt.Sprintf("DATEVALUE: invalid input syntax for type date: %s", pyRepr(v)))
+	}
+	return vT(t)
+}
+
+// instants is (a, b) as instants when one is a date or timestamp a formula
+// computed and the other is one too, or text that starts YYYY-MM-DD (a stored
+// date). A reading with no time is its midnight and one with no offset is in
+// erbTimezone, as the oracle compares a date with a timestamptz.
+func instants(a, b Value) (time.Time, time.Time, bool) {
+	if a.K != KTime && b.K != KTime {
+		return time.Time{}, time.Time{}, false
+	}
+	for _, v := range []Value{a, b} {
+		if v.K == KTime {
+			continue
+		}
+		if v.K == KStr {
+			if _, ok := dateOrNone(v); ok {
+				continue
+			}
+		}
+		return time.Time{}, time.Time{}, false
+	}
+	return inZone(a), inZone(b), true
+}
+
+// erbWhen is a comparison operand read from a field declared a date or a
+// datetime: the instant its text names. A stored date is written YYYY-MM-DD and
+// a computed one as a full timestamp; as text the two never match. Anything
+// that is not a whole ISO date or timestamp is left as it is.
+func erbWhen(v Value) Value {
+	if v.K != KStr {
+		return v
+	}
+	if _, _, ok := parseISO(v.S); !ok {
+		return v
+	}
+	return vTZ(inZone(v))
 }
 
 // wallIn reinterprets t's wall-clock reading in loc.
