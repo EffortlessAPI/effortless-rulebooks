@@ -100,12 +100,12 @@
     {
       "IsSSoTTranspiler": false,
       "Name": "rulebooktorulespeak",
-      "RelativePath": "/rulespeak",
-      "CommandLine": "rulebook-to-documentation -i ../effortless-rulebook/effortless-rulebook.json -p languages=all -p rulespeak=true",
+      "RelativePath": "/app/public/rulespeak",
+      "CommandLine": "rulebook-to-documentation -i ../../../effortless-rulebook/effortless-rulebook.json -p languages=all -p rulespeak=true",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.11.24.1604",
       "LastUrl": "https://effortless-rulebook-to-documenta-v2026-11-24-1604-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
-      "Description": "Every rule in plain language, in 16 languages (documentation.html and documentation.<language>.md). The step keeps its name, which the canonical project shape looks for; it names rulebook-to-documentation itself because rulebook-to-rulespeak, which only forwards to it, cannot hand back all 16 languages of this rulebook (root finding cr-29-03)."
+      "Description": "Every rule in plain language, in 16 languages (documentation.html and documentation.<language>.md). The step keeps its name, which the canonical project shape looks for; it names rulebook-to-documentation itself, the tool rulebook-to-rulespeak forwards to. It writes inside the app's folder because the 28 MB page is not committed: a published stage has only what is committed and what the steps inside the app's folder make at publish, and from the project root the page was missing there (404, found 2026-12-02)."
     },
     {
       "IsSSoTTranspiler": false,

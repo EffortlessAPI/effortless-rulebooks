@@ -407,7 +407,11 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **Loading the database**: the build's last step (`init-db`, `scripts/reset-project-db.py`) drops, creates and
   loads `erb_talismans_southpark_ontology`; `python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db`
   does the same without a build. (Until 2026-11-26 the step failed on most builds; this note said so until 2026-12-01.)
-- **The documentation step calls `rulebook-to-documentation` itself** and writes `rulespeak/documentation.*`: the
+- **The documentation step writes inside the app's folder** (`app/public/rulespeak/`, served at `/rulespeak/`): the
+  28 MB page is not committed, and a published stage has only what is committed plus what the steps inside the app's
+  folder make at publish. Written to the project root it answered 404 on the published site (2026-12-02). Anything
+  generated, not committed and served by the app goes inside `app/`.
+- **The documentation step calls `rulebook-to-documentation` itself** and writes `documentation.*` there: the
   forwarding `rulebook-to-rulespeak` answered "no files" for all 16 languages of this rulebook (root finding `cr-29-03`:
   it ran out of memory; fixed and published as v2026.12.01.2346, which hands back all 16). The step stays as it is: it
   is the same tool, called directly. It keeps the name `rulebooktorulespeak`, which the canonical project shape looks for.
@@ -486,7 +490,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
   graded as the tool it names (root CLAUDE.md), so a folder's name decides nothing. `tools/` this project's own
   scripts: `sync-candidates.mjs`, `set-rounds.py`, `publish-namespace.py`.
 - `app/` the server, the page and the admin. `testing/` the tests. `effortless-*/`,
-  `postgres-bootstrap/`, `rulespeak/`, `explainer/`, `concept-rulebook/` are build outputs;
+  `postgres-bootstrap/`, `app/public/rulespeak/`, `explainer/`, `concept-rulebook/` are build outputs;
   never edit them.
 - `bootstrap/` is the earlier chat session's output (a first rulebook read off a
   screenshot, its workbook, docs and OWL). It is history, not input to the build.
