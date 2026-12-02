@@ -1295,10 +1295,12 @@ def grade_substrate(substrate_name: str, all_answer_keys: dict, rulebook: dict) 
     1. The denominator is every (record x computed field) pair in the answer
        keys. We iterate over the answer keys, not over what the substrate
        happened to submit.
-    2. Missing entity files, missing records, or null actuals where the
-       answer key has a real value all count as FAILURES (not skips).
-       Previously an entity where every actual was None was silently
-       dropped from the totals — that is the cheat we are eliminating.
+    2. A missing entity file or a missing record FAILS every field of that
+       record, whatever the answer key expects there (a substrate cannot be
+       right about a row it never produced); a null actual where the answer
+       key has a real value fails. Previously an entity where every actual
+       was None was silently dropped from the totals, and later a missing
+       record still passed wherever the expected value was blank, 0 or FALSE.
     3. The result breaks scores out by field class:
        scalar (calculated) vs lookup vs aggregation. Reports can present
        these independently so a substrate that does scalar math natively
@@ -1387,9 +1389,14 @@ def grade_substrate(substrate_name: str, all_answer_keys: dict, rulebook: dict) 
                 expected_val = expected_record.get(col)
                 actual_val = actual_record.get(col)
 
-                # If the expected value is null/empty, the substrate isn't on
-                # the hook for it. Compare normally — compare_values will pass.
-                passed = compare_values(expected_val, actual_val, col_datatypes.get(col))
+                # A record the substrate gave no answer for is wrong in every field: it cannot be
+                # right about a row it never produced. Until 2026-12-02 its absent values were
+                # compared like blanks, so a field whose expected value is blank, 0 or FALSE passed
+                # for a row (or a whole table) that was not there, and a substrate missing most of
+                # its tables still scored well. (Reported with tests by Andrey Ekhmenin, pull
+                # request #8: orchestration/tests/test_missing_record_grading.py.)
+                # For a record that IS there, a blank expected value is compared as any other.
+                passed = record_present and compare_values(expected_val, actual_val, col_datatypes.get(col))
 
                 if passed:
                     entity_result["fields_passed"] += 1
