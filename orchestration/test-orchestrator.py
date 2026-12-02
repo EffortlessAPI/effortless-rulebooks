@@ -1337,6 +1337,24 @@ def grade_substrate(substrate_name: str, all_answer_keys: dict, rulebook: dict) 
 # was: the harness itself could not run. (scripts/run-conformance.py records a run that exits 0 or 2.)
 EXIT_NOT_GREEN = 2
 
+# Exit code of a run that graded nothing because the rulebook has nothing derived: no calculated, lookup
+# or aggregation field on any graded table that has a row. Such a run is neither a failure nor a pass, and
+# is not recorded (scripts/tests/test_nothing_to_grade.py).
+EXIT_NOTHING_TO_GRADE = 3
+
+
+def derived_fields_to_grade(rulebook: dict) -> list:
+    """Every derived field a substrate can be graded on, as Table.Field: the calculated, lookup and
+    aggregation fields of each graded table that has at least one row. The grader's denominator is every
+    (record x derived field) pair of the answer keys, so when this is empty there is nothing to grade."""
+    fields = []
+    for entity in discover_entities(rulebook):
+        if entity in NON_GRADED_ENTITIES or not rulebook[entity].get("data"):
+            continue
+        fields += [f"{entity}.{field['name']}" for field in get_entity_schema(rulebook, entity)
+                   if field.get("type") in ("calculated", "lookup", "aggregation")]
+    return fields
+
 
 def not_green_substrates(all_grades: dict) -> list:
     """The substrates of a run that did not finish green, each with why: its script failed, it was
@@ -2261,6 +2279,15 @@ def main():
     entities = discover_entities(rulebook)
     print(f"Discovered {len(entities)} entities in rulebook: {', '.join(entities)}", flush=True)
     print(flush=True)
+
+    # A rulebook with nothing derived has nothing a substrate could get right or wrong. Until 2026-12-01
+    # every substrate was then "graded" on 0 of 0 and scored 0.0, and the run was recorded as a failing
+    # one (rulebook-examples/effortless-rulebooks, effortless-postgres 0.0). It is said here and the run
+    # stops: a skip with its reason, not a failure and not a pass.
+    if not derived_fields_to_grade(rulebook):
+        print("NOTHING TO GRADE: this rulebook has no calculated, lookup or aggregation field on a table that has a row.", flush=True)
+        print("No substrate was run, and no result is recorded.", flush=True)
+        sys.exit(EXIT_NOTHING_TO_GRADE)
 
     # Step 1: Generate answer keys directly from rulebook (no database needed)
     # The rulebook contains all data including expected computed field values.
