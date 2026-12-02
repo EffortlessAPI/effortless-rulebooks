@@ -40,6 +40,12 @@ class TheWorkbookGraderReadsEverySheet(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             domain, testing = Path(tmp) / "domain", Path(tmp) / "testing"
             (domain / "effortless-xlsx").mkdir(parents=True)
+            # The grader reads the workbook of the project's own rulebook-to-xlsx step (erb_project.graded_steps).
+            (domain / "effortless-rulebook").mkdir()
+            (domain / "effortless-rulebook" / "domain-rulebook.json").write_text('{"Name": "Domain"}', encoding="utf-8")
+            (domain / "effortless.json").write_text(json.dumps({"ProjectTranspilers": [
+                {"Name": "rulebooktoxlsx", "RelativePath": "/effortless-xlsx",
+                 "CommandLine": "rulebook-to-xlsx -i ../effortless-rulebook/domain-rulebook.json -o rulebook.xlsx"}]}), encoding="utf-8")
             (testing / "blank-tests").mkdir(parents=True)
             (testing / "effortless-xlsx").mkdir()
             workbook = openpyxl.Workbook()

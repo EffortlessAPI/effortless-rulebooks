@@ -10,7 +10,7 @@ set -o pipefail
 # rebuilds just this substrate, without rebuilding every other one.
 #
 # Structure:
-#   <domain>/effortless-golang/                  - commercial transpiler output
+#   <domain>/<the folder its rulebook-to-go step writes>/                  - commercial transpiler output
 #   execution-substrates/effortless-golang/      - this test runner
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,7 +25,12 @@ if [ -z "$ERB_DOMAIN_DIR" ] || [ ! -d "$ERB_DOMAIN_DIR" ]; then
     exit 1
 fi
 
-GO_OUT_DIR="$ERB_DOMAIN_DIR/effortless-golang"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+# The folder this project's rulebook-to-go step writes to, whatever the project calls it: read off its
+# effortless.json by the one resolver every runner uses (scripts/erb_project.py graded_steps). A grader that
+# built the path from its own name read only projects that named their folder after it
+# (scripts/tests/test_step_is_graded_as_its_tool.py).
+GO_OUT_DIR="$(python3 "$PROJECT_ROOT/scripts/erb_project.py" "$(basename "$ERB_DOMAIN_DIR")" --output-dir effortless-golang)"
 
 echo "=== Effortless-Golang Substrate: Regenerating from rulebook ==="
 echo "  Output dir: $GO_OUT_DIR"
