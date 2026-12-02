@@ -31,6 +31,16 @@ south-park-ontology-in-sdlaf:AncestryPaths a owl:Class ;
     rdfs:label "AncestryPaths" ;
     rdfs:comment "Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those." .
 
+# === Class: ERBFields ===
+south-park-ontology-in-sdlaf:ERBFields a owl:Class ;
+    rdfs:label "ERBFields" ;
+    rdfs:comment "The Schema module's row per field, with what each field is in the ontology, where the structure does not say it." .
+
+# === Class: ERBTables ===
+south-park-ontology-in-sdlaf:ERBTables a owl:Class ;
+    rdfs:label "ERBTables" ;
+    rdfs:comment "The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts)." .
+
 # === Class: Enrollments ===
 south-park-ontology-in-sdlaf:Enrollments a owl:Class ;
     rdfs:label "Enrollments" ;
@@ -101,6 +111,21 @@ south-park-ontology-in-sdlaf:RoleRecords a owl:Class ;
     rdfs:label "RoleRecords" ;
     rdfs:comment "Every role stated for an individual; the latest one stated is in effect, like a grade level." .
 
+# === Class: Vocabularies ===
+south-park-ontology-in-sdlaf:Vocabularies a owl:Class ;
+    rdfs:label "Vocabularies" ;
+    rdfs:comment "The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none." .
+
+# === Class: VocabularyLinks ===
+south-park-ontology-in-sdlaf:VocabularyLinks a owl:Class ;
+    rdfs:label "VocabularyLinks" ;
+    rdfs:comment "How this ontology's terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation 'is'); every other term is written in this ontology's own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary's term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL." .
+
+# === Class: WorldCases ===
+south-park-ontology-in-sdlaf:WorldCases a owl:Class ;
+    rdfs:label "WorldCases" ;
+    rdfs:comment "Cases that show the town read in the open world (OWL 2 RL) and in the closed world (SHACL over the rows in hand), each on a copy of the town with its Edits made." .
+
 south-park-ontology-in-sdlaf:age a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:integer ;
@@ -138,6 +163,12 @@ south-park-ontology-in-sdlaf:ancestryPathId a owl:DatatypeProperty ;
 south-park-ontology-in-sdlaf:chainIsOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "ChainIsOn" .
+
+south-park-ontology-in-sdlaf:chainOf a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
+    rdfs:range xsd:string ;
+    rdfs:label "ChainOf" ;
+    rdfs:comment "The two properties whose chain gives this one (owl:propertyChainAxiom), comma-separated." .
 
 south-park-ontology-in-sdlaf:child a owl:ObjectProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Parenthoods ;
@@ -186,6 +217,12 @@ south-park-ontology-in-sdlaf:classes a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Classes" ;
     rdfs:comment "What this individual is known to be." .
+
+south-park-ontology-in-sdlaf:closedWorldSays a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:WorldCases ;
+    rdfs:range xsd:string ;
+    rdfs:label "ClosedWorldSays" ;
+    rdfs:comment "What the closed-world reading (SHACL, or a query over the rows in hand) answers, in plain words." .
 
 south-park-ontology-in-sdlaf:countField a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
@@ -445,6 +482,12 @@ south-park-ontology-in-sdlaf:disjointIsOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "DisjointIsOn" .
 
+south-park-ontology-in-sdlaf:disjointWith a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
+    rdfs:range xsd:string ;
+    rdfs:label "DisjointWith" ;
+    rdfs:comment "A property that never links the same pair (owl:propertyDisjointWith)." .
+
 south-park-ontology-in-sdlaf:displayName a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Portraits ;
     rdfs:range xsd:string ;
@@ -452,14 +495,36 @@ south-park-ontology-in-sdlaf:displayName a owl:DatatypeProperty ;
     rdfs:comment "The name on the portrait's Fandom page." .
 
 south-park-ontology-in-sdlaf:domainClass a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:OtherProperties ;
     rdfs:range xsd:string ;
-    rdfs:label "DomainClass" ;
-    rdfs:comment "The class of what the property is about, if her ontology says one." .
+    rdfs:label "DomainClass" .
 
 south-park-ontology-in-sdlaf:domainRangeIsOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "DomainRangeIsOn" .
+
+south-park-ontology-in-sdlaf:eRBFieldId a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:string ;
+    rdfs:label "ERBFieldId" ;
+    rdfs:comment "The field this row is about, as Table.Field." .
+
+south-park-ontology-in-sdlaf:eRBTable a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:string ;
+    rdfs:label "ERBTable" ;
+    rdfs:comment "The table of the field." .
+
+south-park-ontology-in-sdlaf:eRBTableId a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
+    rdfs:range xsd:string ;
+    rdfs:label "ERBTableId" ;
+    rdfs:comment "The table this row is about, by name." .
+
+south-park-ontology-in-sdlaf:edits a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:WorldCases ;
+    rdfs:range xsd:string ;
+    rdfs:label "Edits" ;
+    rdfs:comment "The change made to a copy of the town before both readings are taken, as JSON: [{op: insert | patch | remove, table, key, values}]. Empty: the town as it is." .
 
 south-park-ontology-in-sdlaf:endField a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
@@ -478,6 +543,12 @@ south-park-ontology-in-sdlaf:factPatternId a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "FactPatternId" ;
     rdfs:comment "Key of the pattern." .
+
+south-park-ontology-in-sdlaf:fieldName a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:string ;
+    rdfs:label "FieldName" ;
+    rdfs:comment "The field this row is about." .
 
 south-park-ontology-in-sdlaf:firesInRound1Unit a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
@@ -721,6 +792,12 @@ south-park-ontology-in-sdlaf:holdsUnit a owl:DatatypeProperty ;
     rdfs:label "HoldsUnit" ;
     rdfs:comment "1 when the path holds." .
 
+south-park-ontology-in-sdlaf:homepage a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Vocabularies ;
+    rdfs:range xsd:string ;
+    rdfs:label "Homepage" ;
+    rdfs:comment "Where the vocabulary is described." .
+
 south-park-ontology-in-sdlaf:image a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Portraits ;
     rdfs:range xsd:string ;
@@ -754,6 +831,18 @@ south-park-ontology-in-sdlaf:individualLatestSeq a owl:DatatypeProperty ;
 south-park-ontology-in-sdlaf:inverseIsOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "InverseIsOn" .
+
+south-park-ontology-in-sdlaf:inverseLabel a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
+    rdfs:range xsd:string ;
+    rdfs:label "InverseLabel" ;
+    rdfs:comment "The property read from the other end (owl:inverseOf)." .
+
+south-park-ontology-in-sdlaf:inverseStatedField a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
+    rdfs:range xsd:string ;
+    rdfs:label "InverseStatedField" ;
+    rdfs:comment "A yes/no field: the row is stated as the inverse property when it is TRUE." .
 
 south-park-ontology-in-sdlaf:isAddition a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
@@ -903,6 +992,18 @@ south-park-ontology-in-sdlaf:isStatedAsParentOf a owl:DatatypeProperty ;
     rdfs:label "IsStatedAsParentOf" ;
     rdfs:comment "Stated from the parent's end (her isParentOf)." .
 
+south-park-ontology-in-sdlaf:isSymmetric a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsSymmetric" ;
+    rdfs:comment "The relationship holds both ways (owl:SymmetricProperty)." .
+
+south-park-ontology-in-sdlaf:isTransitive a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsTransitive" ;
+    rdfs:comment "The relationship carries through (owl:TransitiveProperty)." .
+
 south-park-ontology-in-sdlaf:keyIsCanonical a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "KeyIsCanonical" .
@@ -941,6 +1042,12 @@ south-park-ontology-in-sdlaf:latestRoleSeq a owl:DatatypeProperty ;
     rdfs:label "LatestRoleSeq" ;
     rdfs:comment "When the latest hasRole record was stated." .
 
+south-park-ontology-in-sdlaf:lesson a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:WorldCases ;
+    rdfs:range xsd:string ;
+    rdfs:label "Lesson" ;
+    rdfs:comment "Why the two differ, or why they agree." .
+
 # south-park-ontology-in-sdlaf:lineage holds the edges whose transitive closure the rulebook counts
 south-park-ontology-in-sdlaf:lineage a owl:ObjectProperty , owl:TransitiveProperty ;
     rdfs:label "Lineage" .
@@ -950,6 +1057,12 @@ south-park-ontology-in-sdlaf:links a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "Links" ;
     rdfs:comment "The two parenthoods meet in one person, and lead from one person to another." .
+
+south-park-ontology-in-sdlaf:localName a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:VocabularyLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "LocalName" ;
+    rdfs:comment "The outside term's name within its vocabulary." .
 
 south-park-ontology-in-sdlaf:lower a owl:ObjectProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
@@ -1049,6 +1162,12 @@ south-park-ontology-in-sdlaf:name a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Name" .
 
+south-park-ontology-in-sdlaf:namespace a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Vocabularies ;
+    rdfs:range xsd:string ;
+    rdfs:label "Namespace" ;
+    rdfs:comment "The IRI every term of the vocabulary starts with." .
+
 south-park-ontology-in-sdlaf:objectClass a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
     rdfs:range xsd:string ;
@@ -1056,16 +1175,28 @@ south-park-ontology-in-sdlaf:objectClass a owl:DatatypeProperty ;
     rdfs:comment "For isA: the class." .
 
 south-park-ontology-in-sdlaf:objectField a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
     rdfs:range xsd:string ;
-    rdfs:label "ObjectField" ;
-    rdfs:comment "The field holding the fact's object or value." .
+    rdfs:label "ObjectField" .
 
 south-park-ontology-in-sdlaf:objectText a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:OtherFacts ;
     rdfs:range xsd:string ;
     rdfs:label "ObjectText" ;
     rdfs:comment "The object's key, or the value." .
+
+south-park-ontology-in-sdlaf:ontologyLabel a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "OntologyLabel" .
+
+south-park-ontology-in-sdlaf:ontologyRole a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "OntologyRole" .
+
+south-park-ontology-in-sdlaf:openWorldSays a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:WorldCases ;
+    rdfs:range xsd:string ;
+    rdfs:label "OpenWorldSays" ;
+    rdfs:comment "What the open-world reading (OWL 2 RL over the town as an ontology) answers, in plain words." .
 
 south-park-ontology-in-sdlaf:otherFactId a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:OtherFacts ;
@@ -1231,9 +1362,11 @@ south-park-ontology-in-sdlaf:portraitWidth a owl:DatatypeProperty ;
     rdfs:label "PortraitWidth" ;
     rdfs:comment "The picture's width." .
 
-south-park-ontology-in-sdlaf:property a owl:DatatypeProperty ;
-    rdfs:range xsd:string ;
-    rdfs:label "Property" .
+south-park-ontology-in-sdlaf:property a owl:ObjectProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:VocabularyLinks ;
+    rdfs:range south-park-ontology-in-sdlaf:Properties ;
+    rdfs:label "Property" ;
+    rdfs:comment "The property of this ontology the link is about; blank when it is about a thing." .
 
 south-park-ontology-in-sdlaf:propertyField a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
@@ -1247,11 +1380,27 @@ south-park-ontology-in-sdlaf:propertyKind a owl:DatatypeProperty ;
     rdfs:label "PropertyKind" ;
     rdfs:comment "datatype (its value is a value, such as a colour) or object (its value is another individual)." .
 
-south-park-ontology-in-sdlaf:rangeClass a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:OtherProperties ;
+south-park-ontology-in-sdlaf:property_FactPatterns a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
     rdfs:range xsd:string ;
-    rdfs:label "RangeClass" ;
-    rdfs:comment "The class of the individual an object property points at, if her ontology says one." .
+    rdfs:label "Property" ;
+    rdfs:comment "Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)." .
+
+south-park-ontology-in-sdlaf:property_OtherFacts a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:OtherFacts ;
+    rdfs:range xsd:string ;
+    rdfs:label "Property" ;
+    rdfs:comment "The property's key in her ontology." .
+
+south-park-ontology-in-sdlaf:question a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:WorldCases ;
+    rdfs:range xsd:string ;
+    rdfs:label "Question" ;
+    rdfs:comment "What is asked of the town." .
+
+south-park-ontology-in-sdlaf:rangeClass a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "RangeClass" .
 
 south-park-ontology-in-sdlaf:reasoning a owl:ObjectProperty ;
     rdfs:range south-park-ontology-in-sdlaf:Reasoning ;
@@ -1274,6 +1423,12 @@ south-park-ontology-in-sdlaf:recordedDescendantCount a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "RecordedDescendantCount" ;
     rdfs:comment "Everybody below this individual in the family tree as recorded, at any depth: the closure of the parenthood rows (Parenthoods.LineageClosure), whatever the rule switches say. With Inverse, Subproperty and Transitive on and no ancestor stated outright it equals DescendantCount, which is the same answer reached in rounds: a test holds the two to each other." .
+
+south-park-ontology-in-sdlaf:relation a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:VocabularyLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "Relation" ;
+    rdfs:comment "'is' when the term IS the outside term: it is written with that IRI and no other. Otherwise the predicate that links it to the outside term: rdfs:subClassOf, owl:equivalentClass, rdfs:subPropertyOf or owl:equivalentProperty." .
 
 south-park-ontology-in-sdlaf:reverseIsStated a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
@@ -1373,6 +1528,12 @@ south-park-ontology-in-sdlaf:statedFactCount a owl:DatatypeProperty ;
     rdfs:label "StatedFactCount" ;
     rdfs:comment "Facts stated on this row itself." .
 
+south-park-ontology-in-sdlaf:statedField a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
+    rdfs:range xsd:string ;
+    rdfs:label "StatedField" ;
+    rdfs:comment "A yes/no field: a row is a stated fact only when it is TRUE." .
+
 south-park-ontology-in-sdlaf:statedFriendCount a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:integer ;
@@ -1407,6 +1568,12 @@ south-park-ontology-in-sdlaf:studentLabel a owl:DatatypeProperty ;
     rdfs:label "StudentLabel" ;
     rdfs:comment "The student's name." .
 
+south-park-ontology-in-sdlaf:subPropertyOf a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
+    rdfs:range xsd:string ;
+    rdfs:label "SubPropertyOf" ;
+    rdfs:comment "The broader property (rdfs:subPropertyOf)." .
+
 south-park-ontology-in-sdlaf:subject a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:OtherFacts ;
     rdfs:range xsd:string ;
@@ -1414,10 +1581,8 @@ south-park-ontology-in-sdlaf:subject a owl:DatatypeProperty ;
     rdfs:comment "The subject's key in her ontology." .
 
 south-park-ontology-in-sdlaf:subjectField a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
     rdfs:range xsd:string ;
-    rdfs:label "SubjectField" ;
-    rdfs:comment "The field holding the fact's subject. Blank: the row itself is the subject." .
+    rdfs:label "SubjectField" .
 
 south-park-ontology-in-sdlaf:subpropertyIsOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
@@ -1434,10 +1599,8 @@ south-park-ontology-in-sdlaf:symmetricIsOn a owl:DatatypeProperty ;
     rdfs:label "SymmetricIsOn" .
 
 south-park-ontology-in-sdlaf:tableName a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
     rdfs:range xsd:string ;
-    rdfs:label "TableName" ;
-    rdfs:comment "The table of this model that holds it." .
+    rdfs:label "TableName" .
 
 south-park-ontology-in-sdlaf:text a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:PageTexts ;
@@ -1445,9 +1608,27 @@ south-park-ontology-in-sdlaf:text a owl:DatatypeProperty ;
     rdfs:label "Text" ;
     rdfs:comment "The words." .
 
+south-park-ontology-in-sdlaf:thing a owl:ObjectProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:VocabularyLinks ;
+    rdfs:range south-park-ontology-in-sdlaf:Things ;
+    rdfs:label "Thing" ;
+    rdfs:comment "The class or individual of this ontology the link is about; blank when it is about a property." .
+
+south-park-ontology-in-sdlaf:title a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:WorldCases ;
+    rdfs:range xsd:string ;
+    rdfs:label "Title" ;
+    rdfs:comment "The case in a few words." .
+
 south-park-ontology-in-sdlaf:transitiveIsOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "TransitiveIsOn" .
+
+south-park-ontology-in-sdlaf:typeOf a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:string ;
+    rdfs:label "TypeOf" ;
+    rdfs:comment "For a type field: the class a TRUE value says the individual belongs to." .
 
 south-park-ontology-in-sdlaf:upper a owl:ObjectProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
@@ -1507,11 +1688,33 @@ south-park-ontology-in-sdlaf:upperLink a owl:ObjectProperty ;
     rdfs:label "UpperLink" ;
     rdfs:comment "The parenthood nearer the grandparent." .
 
+south-park-ontology-in-sdlaf:valueField a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "ValueField" .
+
 south-park-ontology-in-sdlaf:valueIsIndividual a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:OtherProperties ;
     rdfs:range xsd:boolean ;
     rdfs:label "ValueIsIndividual" ;
     rdfs:comment "Its values are individuals of the town (an object property), not values such as a colour." .
+
+south-park-ontology-in-sdlaf:vocabulary a owl:ObjectProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:VocabularyLinks ;
+    rdfs:range south-park-ontology-in-sdlaf:Vocabularies ;
+    rdfs:label "Vocabulary" ;
+    rdfs:comment "The outside vocabulary." .
+
+south-park-ontology-in-sdlaf:vocabularyId a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Vocabularies ;
+    rdfs:range xsd:string ;
+    rdfs:label "VocabularyId" ;
+    rdfs:comment "Key of the vocabulary; also the prefix its terms are written with." .
+
+south-park-ontology-in-sdlaf:vocabularyLinkId a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:VocabularyLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "VocabularyLinkId" ;
+    rdfs:comment "Key: term~prefix:name." .
 
 south-park-ontology-in-sdlaf:whole a owl:ObjectProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
@@ -1543,6 +1746,12 @@ south-park-ontology-in-sdlaf:wording a owl:DatatypeProperty ;
     rdfs:label "Wording" ;
     rdfs:comment "The fact in words, between subject and object." .
 
+south-park-ontology-in-sdlaf:worldCaseId a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:WorldCases ;
+    rdfs:range xsd:string ;
+    rdfs:label "WorldCaseId" ;
+    rdfs:comment "The case, by a short name." .
+
 # === What the schema says about each table's rows ===
 south-park-ontology-in-sdlaf:Ancestries
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:reasoning ; owl:someValuesFrom south-park-ontology-in-sdlaf:Reasoning ] ;
@@ -1565,6 +1774,16 @@ south-park-ontology-in-sdlaf:AncestryPaths
     owl:hasKey ( erb:key ) .
 
 [] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Randy-then-Randy-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Randy-then-Randy-isAncestorOf-Stan south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Randy-then-Randy-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Randy-then-Randy-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Randy-then-Randy-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Randy south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Stan south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Sharon-then-Sharon-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Stan-then-Stan-isAncestorOf-Randy south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Stan-then-Stan-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Stan-then-Stan-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Stan-then-Stan-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Stan-then-Stan-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Randy south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Stan south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Shelly-then-Shelly-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Randy south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Stan south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Marvin-isAncestorOf-Kyle-then-Kyle-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Marvin-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Randy south-park-ontology-in-sdlaf:Marvin-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Marvin-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Stan south-park-ontology-in-sdlaf:Marvin-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Marvin-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Randy-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Randy-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Stan south-park-ontology-in-sdlaf:Randy-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Randy-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Randy-isAncestorOf-Marvin-then-Marvin-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Randy-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Randy-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Stan south-park-ontology-in-sdlaf:Randy-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Randy-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Randy-isAncestorOf-Sharon-then-Sharon-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Randy-isAncestorOf-Stan-then-Stan-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Randy-isAncestorOf-Stan-then-Stan-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Randy-isAncestorOf-Stan-then-Stan-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Randy-isAncestorOf-Stan-then-Stan-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Randy-isAncestorOf-Stan-then-Stan-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Randy-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Randy-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Randy-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Stan south-park-ontology-in-sdlaf:Randy-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Randy-isAncestorOf-Shelly-then-Shelly-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Randy-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Randy-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Randy-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Stan south-park-ontology-in-sdlaf:Randy-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Randy-isAncestorOf-Kyle-then-Kyle-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Randy-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Randy-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Randy-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Stan south-park-ontology-in-sdlaf:Randy-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Randy-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Randy south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Stan south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Marvin-then-Marvin-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Randy-then-Randy-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Randy-then-Randy-isAncestorOf-Stan south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Randy-then-Randy-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Randy-then-Randy-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Randy-then-Randy-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Stan-then-Stan-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Stan-then-Stan-isAncestorOf-Randy south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Stan-then-Stan-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Stan-then-Stan-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Stan-then-Stan-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Randy south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Stan south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Shelly-then-Shelly-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Randy south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Stan south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Sharon-isAncestorOf-Kyle-then-Kyle-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Sharon-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Sharon-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Randy south-park-ontology-in-sdlaf:Sharon-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Stan south-park-ontology-in-sdlaf:Sharon-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Sharon-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Stan-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Randy south-park-ontology-in-sdlaf:Stan-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Stan-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Stan-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Stan-isAncestorOf-Marvin-then-Marvin-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Stan-isAncestorOf-Randy-then-Randy-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Stan-isAncestorOf-Randy-then-Randy-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Stan-isAncestorOf-Randy-then-Randy-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Stan-isAncestorOf-Randy-then-Randy-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Stan-isAncestorOf-Randy-then-Randy-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Stan-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Stan-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Randy south-park-ontology-in-sdlaf:Stan-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Stan-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Stan-isAncestorOf-Sharon-then-Sharon-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Stan-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Stan-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Randy south-park-ontology-in-sdlaf:Stan-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Stan-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Stan-isAncestorOf-Shelly-then-Shelly-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Stan-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Stan-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Randy south-park-ontology-in-sdlaf:Stan-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Stan-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Stan-isAncestorOf-Kyle-then-Kyle-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Stan-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Stan-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Randy south-park-ontology-in-sdlaf:Stan-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Stan-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Stan-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Randy south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Stan south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Marvin-then-Marvin-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Randy-then-Randy-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Randy-then-Randy-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Randy-then-Randy-isAncestorOf-Stan south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Randy-then-Randy-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Randy-then-Randy-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Randy south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Stan south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Sharon-then-Sharon-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Stan-then-Stan-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Stan-then-Stan-isAncestorOf-Randy south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Stan-then-Stan-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Stan-then-Stan-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Stan-then-Stan-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Randy south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Stan south-park-ontology-in-sdlaf:Shelly-isAncestorOf-Kyle-then-Kyle-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Shelly-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Shelly-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Randy south-park-ontology-in-sdlaf:Shelly-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Shelly-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Stan south-park-ontology-in-sdlaf:Shelly-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Kyle south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Randy south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Stan south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Marvin-then-Marvin-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Randy-then-Randy-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Randy-then-Randy-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Randy-then-Randy-isAncestorOf-Stan south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Randy-then-Randy-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Randy-then-Randy-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Randy south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Stan south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Sharon-then-Sharon-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Stan-then-Stan-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Stan-then-Stan-isAncestorOf-Randy south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Stan-then-Stan-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Stan-then-Stan-isAncestorOf-Shelly south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Stan-then-Stan-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Randy south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Stan south-park-ontology-in-sdlaf:Kyle-isAncestorOf-Shelly-then-Shelly-isAncestorOf-SouthParkElementary south-park-ontology-in-sdlaf:Kyle-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Marvin south-park-ontology-in-sdlaf:Kyle-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Randy south-park-ontology-in-sdlaf:Kyle-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Sharon south-park-ontology-in-sdlaf:Kyle-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Stan south-park-ontology-in-sdlaf:Kyle-isAncestorOf-SouthParkElementary-then-SouthParkElementary-isAncestorOf-Shelly south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Randy south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Sharon south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Stan south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Shelly south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Marvin-then-Marvin-isAncestorOf-Kyle south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Randy-then-Randy-isAncestorOf-Marvin south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Randy-then-Randy-isAncestorOf-Sharon south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Randy-then-Randy-isAncestorOf-Stan south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Randy-then-Randy-isAncestorOf-Shelly south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Randy-then-Randy-isAncestorOf-Kyle south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Marvin south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Randy south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Stan south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Shelly south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Sharon-then-Sharon-isAncestorOf-Kyle south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Stan-then-Stan-isAncestorOf-Marvin south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Stan-then-Stan-isAncestorOf-Randy south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Stan-then-Stan-isAncestorOf-Sharon south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Stan-then-Stan-isAncestorOf-Shelly south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Stan-then-Stan-isAncestorOf-Kyle south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Marvin south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Randy south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Sharon south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Stan south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Shelly-then-Shelly-isAncestorOf-Kyle south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Marvin south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Randy south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Sharon south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Stan south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-Kyle-then-Kyle-isAncestorOf-Shelly ) .
+
+south-park-ontology-in-sdlaf:ERBFields
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Individuals.Label south-park-ontology-in-sdlaf:Individuals.IsAssertedPerson south-park-ontology-in-sdlaf:Individuals.IsAssertedSchool south-park-ontology-in-sdlaf:Individuals.Age south-park-ontology-in-sdlaf:Individuals.Portrait south-park-ontology-in-sdlaf:Individuals.SortOrder south-park-ontology-in-sdlaf:Individuals.Reasoning ) .
+
+south-park-ontology-in-sdlaf:ERBTables
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Individuals south-park-ontology-in-sdlaf:Parenthoods south-park-ontology-in-sdlaf:Marriages south-park-ontology-in-sdlaf:Friendships south-park-ontology-in-sdlaf:Enrollments south-park-ontology-in-sdlaf:Grandparenthoods south-park-ontology-in-sdlaf:Ancestries south-park-ontology-in-sdlaf:GradeLevelRecords south-park-ontology-in-sdlaf:RoleRecords south-park-ontology-in-sdlaf:Reasoning south-park-ontology-in-sdlaf:Portraits south-park-ontology-in-sdlaf:AncestryPaths south-park-ontology-in-sdlaf:OtherFacts south-park-ontology-in-sdlaf:OtherProperties south-park-ontology-in-sdlaf:FactPatterns south-park-ontology-in-sdlaf:PageTexts south-park-ontology-in-sdlaf:WorldCases ) .
 
 south-park-ontology-in-sdlaf:Enrollments
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:reasoning ; owl:someValuesFrom south-park-ontology-in-sdlaf:Reasoning ] ;
@@ -1629,7 +1848,7 @@ south-park-ontology-in-sdlaf:OtherProperties
 south-park-ontology-in-sdlaf:PageTexts
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:title south-park-ontology-in-sdlaf:lede south-park-ontology-in-sdlaf:engine-label south-park-ontology-in-sdlaf:engine-ms south-park-ontology-in-sdlaf:compare south-park-ontology-in-sdlaf:compare-running south-park-ontology-in-sdlaf:compare-agree south-park-ontology-in-sdlaf:compare-differ south-park-ontology-in-sdlaf:save-clean south-park-ontology-in-sdlaf:save-dirty south-park-ontology-in-sdlaf:saved-model south-park-ontology-in-sdlaf:version-label south-park-ontology-in-sdlaf:world-title south-park-ontology-in-sdlaf:rules-title south-park-ontology-in-sdlaf:rules-hint south-park-ontology-in-sdlaf:inferences-title south-park-ontology-in-sdlaf:inferences-hint south-park-ontology-in-sdlaf:none-concluded south-park-ontology-in-sdlaf:contradiction south-park-ontology-in-sdlaf:concluded-tag south-park-ontology-in-sdlaf:class-stated south-park-ontology-in-sdlaf:class-concluded south-park-ontology-in-sdlaf:class-off south-park-ontology-in-sdlaf:record-current south-park-ontology-in-sdlaf:record-replaced south-park-ontology-in-sdlaf:record-off south-park-ontology-in-sdlaf:tools-title south-park-ontology-in-sdlaf:tool-editor south-park-ontology-in-sdlaf:tool-docs south-park-ontology-in-sdlaf:tool-explainer south-park-ontology-in-sdlaf:tool-file south-park-ontology-in-sdlaf:tab-people south-park-ontology-in-sdlaf:tab-relationships south-park-ontology-in-sdlaf:tab-model south-park-ontology-in-sdlaf:new-person-label south-park-ontology-in-sdlaf:new-person-button south-park-ontology-in-sdlaf:already-here south-park-ontology-in-sdlaf:name-label south-park-ontology-in-sdlaf:add-fact-what south-park-ontology-in-sdlaf:add-fact-placeholder south-park-ontology-in-sdlaf:add-fact-button south-park-ontology-in-sdlaf:same-person south-park-ontology-in-sdlaf:not-a-number south-park-ontology-in-sdlaf:details-button south-park-ontology-in-sdlaf:details-title south-park-ontology-in-sdlaf:details-hint south-park-ontology-in-sdlaf:detail-raw south-park-ontology-in-sdlaf:detail-relationship south-park-ontology-in-sdlaf:detail-lookup south-park-ontology-in-sdlaf:detail-aggregation south-park-ontology-in-sdlaf:detail-calculated south-park-ontology-in-sdlaf:remove south-park-ontology-in-sdlaf:remove-person south-park-ontology-in-sdlaf:close south-park-ontology-in-sdlaf:add-row south-park-ontology-in-sdlaf:relationships-hint south-park-ontology-in-sdlaf:model-hint south-park-ontology-in-sdlaf:kind-raw south-park-ontology-in-sdlaf:kind-relationship south-park-ontology-in-sdlaf:kind-lookup south-park-ontology-in-sdlaf:kind-aggregation south-park-ontology-in-sdlaf:kind-calculated south-park-ontology-in-sdlaf:kind-closure south-park-ontology-in-sdlaf:value-yes south-park-ontology-in-sdlaf:value-no south-park-ontology-in-sdlaf:export-button south-park-ontology-in-sdlaf:export-running south-park-ontology-in-sdlaf:export-done south-park-ontology-in-sdlaf:import-button south-park-ontology-in-sdlaf:import-running south-park-ontology-in-sdlaf:imported-model south-park-ontology-in-sdlaf:import-stale south-park-ontology-in-sdlaf:import-schema south-park-ontology-in-sdlaf:aria-views south-park-ontology-in-sdlaf:aria-tabs south-park-ontology-in-sdlaf:aria-town south-park-ontology-in-sdlaf:aria-graph south-park-ontology-in-sdlaf:key-stated south-park-ontology-in-sdlaf:key-concluded south-park-ontology-in-sdlaf:key-contradiction south-park-ontology-in-sdlaf:key-help south-park-ontology-in-sdlaf:stated-tag south-park-ontology-in-sdlaf:concluded-by south-park-ontology-in-sdlaf:rule-effects south-park-ontology-in-sdlaf:show-in-graph south-park-ontology-in-sdlaf:numbers-title south-park-ontology-in-sdlaf:add-fact-title south-park-ontology-in-sdlaf:add-fact-who south-park-ontology-in-sdlaf:add-fact-whom south-park-ontology-in-sdlaf:add-fact-value south-park-ontology-in-sdlaf:group-Parenthoods south-park-ontology-in-sdlaf:group-Grandparenthoods south-park-ontology-in-sdlaf:group-Marriages south-park-ontology-in-sdlaf:group-Friendships south-park-ontology-in-sdlaf:group-Enrollments south-park-ontology-in-sdlaf:group-GradeLevelRecords south-park-ontology-in-sdlaf:group-RoleRecords south-park-ontology-in-sdlaf:group-Individuals south-park-ontology-in-sdlaf:stat-ChildCount south-park-ontology-in-sdlaf:stat-ParentCount south-park-ontology-in-sdlaf:stat-GrandchildCount south-park-ontology-in-sdlaf:stat-GrandparentCount south-park-ontology-in-sdlaf:stat-DescendantCount south-park-ontology-in-sdlaf:stat-AncestorCount south-park-ontology-in-sdlaf:stat-SpouseCount south-park-ontology-in-sdlaf:stat-FriendCount south-park-ontology-in-sdlaf:stat-SchoolCount south-park-ontology-in-sdlaf:stat-StudentCount south-park-ontology-in-sdlaf:record-tag-current south-park-ontology-in-sdlaf:record-tag-replaced south-park-ontology-in-sdlaf:record-tag-off south-park-ontology-in-sdlaf:record-on south-park-ontology-in-sdlaf:pairs-none south-park-ontology-in-sdlaf:pair-from south-park-ontology-in-sdlaf:no-rows south-park-ontology-in-sdlaf:model-index south-park-ontology-in-sdlaf:credits-summary south-park-ontology-in-sdlaf:credits-note south-park-ontology-in-sdlaf:reset-button south-park-ontology-in-sdlaf:reset-confirm south-park-ontology-in-sdlaf:detail-other south-park-ontology-in-sdlaf:detail-other-rule south-park-ontology-in-sdlaf:rules-added-title south-park-ontology-in-sdlaf:incomplete-note south-park-ontology-in-sdlaf:group-Ancestries south-park-ontology-in-sdlaf:grid-candidates ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:title south-park-ontology-in-sdlaf:lede south-park-ontology-in-sdlaf:engine-label south-park-ontology-in-sdlaf:engine-ms south-park-ontology-in-sdlaf:compare south-park-ontology-in-sdlaf:compare-running south-park-ontology-in-sdlaf:compare-agree south-park-ontology-in-sdlaf:compare-differ south-park-ontology-in-sdlaf:save-clean south-park-ontology-in-sdlaf:save-dirty south-park-ontology-in-sdlaf:saved-model south-park-ontology-in-sdlaf:version-label south-park-ontology-in-sdlaf:world-title south-park-ontology-in-sdlaf:rules-title south-park-ontology-in-sdlaf:rules-hint south-park-ontology-in-sdlaf:inferences-title south-park-ontology-in-sdlaf:inferences-hint south-park-ontology-in-sdlaf:none-concluded south-park-ontology-in-sdlaf:contradiction south-park-ontology-in-sdlaf:concluded-tag south-park-ontology-in-sdlaf:class-stated south-park-ontology-in-sdlaf:class-concluded south-park-ontology-in-sdlaf:class-off south-park-ontology-in-sdlaf:record-current south-park-ontology-in-sdlaf:record-replaced south-park-ontology-in-sdlaf:record-off south-park-ontology-in-sdlaf:tools-title south-park-ontology-in-sdlaf:tool-editor south-park-ontology-in-sdlaf:tool-docs south-park-ontology-in-sdlaf:tool-explainer south-park-ontology-in-sdlaf:tool-file south-park-ontology-in-sdlaf:tab-people south-park-ontology-in-sdlaf:tab-relationships south-park-ontology-in-sdlaf:tab-model south-park-ontology-in-sdlaf:new-person-label south-park-ontology-in-sdlaf:new-person-button south-park-ontology-in-sdlaf:already-here south-park-ontology-in-sdlaf:name-label south-park-ontology-in-sdlaf:add-fact-what south-park-ontology-in-sdlaf:add-fact-placeholder south-park-ontology-in-sdlaf:add-fact-button south-park-ontology-in-sdlaf:same-person south-park-ontology-in-sdlaf:not-a-number south-park-ontology-in-sdlaf:details-button south-park-ontology-in-sdlaf:details-title south-park-ontology-in-sdlaf:details-hint south-park-ontology-in-sdlaf:detail-raw south-park-ontology-in-sdlaf:detail-relationship south-park-ontology-in-sdlaf:detail-lookup south-park-ontology-in-sdlaf:detail-aggregation south-park-ontology-in-sdlaf:detail-calculated south-park-ontology-in-sdlaf:remove south-park-ontology-in-sdlaf:remove-person south-park-ontology-in-sdlaf:close south-park-ontology-in-sdlaf:add-row south-park-ontology-in-sdlaf:relationships-hint south-park-ontology-in-sdlaf:model-hint south-park-ontology-in-sdlaf:kind-raw south-park-ontology-in-sdlaf:kind-relationship south-park-ontology-in-sdlaf:kind-lookup south-park-ontology-in-sdlaf:kind-aggregation south-park-ontology-in-sdlaf:kind-calculated south-park-ontology-in-sdlaf:kind-closure south-park-ontology-in-sdlaf:value-yes south-park-ontology-in-sdlaf:value-no south-park-ontology-in-sdlaf:export-button south-park-ontology-in-sdlaf:export-running south-park-ontology-in-sdlaf:export-done south-park-ontology-in-sdlaf:import-button south-park-ontology-in-sdlaf:import-running south-park-ontology-in-sdlaf:imported-model south-park-ontology-in-sdlaf:import-stale south-park-ontology-in-sdlaf:import-schema south-park-ontology-in-sdlaf:aria-views south-park-ontology-in-sdlaf:aria-tabs south-park-ontology-in-sdlaf:aria-town south-park-ontology-in-sdlaf:aria-graph south-park-ontology-in-sdlaf:key-stated south-park-ontology-in-sdlaf:key-concluded south-park-ontology-in-sdlaf:key-contradiction south-park-ontology-in-sdlaf:key-help south-park-ontology-in-sdlaf:stated-tag south-park-ontology-in-sdlaf:concluded-by south-park-ontology-in-sdlaf:rule-effects south-park-ontology-in-sdlaf:show-in-graph south-park-ontology-in-sdlaf:numbers-title south-park-ontology-in-sdlaf:add-fact-title south-park-ontology-in-sdlaf:add-fact-who south-park-ontology-in-sdlaf:add-fact-whom south-park-ontology-in-sdlaf:add-fact-value south-park-ontology-in-sdlaf:group-Parenthoods south-park-ontology-in-sdlaf:group-Grandparenthoods south-park-ontology-in-sdlaf:group-Marriages south-park-ontology-in-sdlaf:group-Friendships south-park-ontology-in-sdlaf:group-Enrollments south-park-ontology-in-sdlaf:group-GradeLevelRecords south-park-ontology-in-sdlaf:group-RoleRecords south-park-ontology-in-sdlaf:group-Individuals south-park-ontology-in-sdlaf:stat-ChildCount south-park-ontology-in-sdlaf:stat-ParentCount south-park-ontology-in-sdlaf:stat-GrandchildCount south-park-ontology-in-sdlaf:stat-GrandparentCount south-park-ontology-in-sdlaf:stat-DescendantCount south-park-ontology-in-sdlaf:stat-AncestorCount south-park-ontology-in-sdlaf:stat-SpouseCount south-park-ontology-in-sdlaf:stat-FriendCount south-park-ontology-in-sdlaf:stat-SchoolCount south-park-ontology-in-sdlaf:stat-StudentCount south-park-ontology-in-sdlaf:record-tag-current south-park-ontology-in-sdlaf:record-tag-replaced south-park-ontology-in-sdlaf:record-tag-off south-park-ontology-in-sdlaf:record-on south-park-ontology-in-sdlaf:pairs-none south-park-ontology-in-sdlaf:pair-from south-park-ontology-in-sdlaf:no-rows south-park-ontology-in-sdlaf:model-index south-park-ontology-in-sdlaf:credits-summary south-park-ontology-in-sdlaf:credits-note south-park-ontology-in-sdlaf:reset-button south-park-ontology-in-sdlaf:reset-confirm south-park-ontology-in-sdlaf:detail-other south-park-ontology-in-sdlaf:detail-other-rule south-park-ontology-in-sdlaf:rules-added-title south-park-ontology-in-sdlaf:incomplete-note south-park-ontology-in-sdlaf:group-Ancestries south-park-ontology-in-sdlaf:grid-candidates south-park-ontology-in-sdlaf:tab-ontology south-park-ontology-in-sdlaf:ontology-hint south-park-ontology-in-sdlaf:ontology-download-owl south-park-ontology-in-sdlaf:ontology-download-shacl south-park-ontology-in-sdlaf:ontology-terms-title south-park-ontology-in-sdlaf:ontology-terms-hint south-park-ontology-in-sdlaf:ontology-worlds-title south-park-ontology-in-sdlaf:ontology-worlds-hint south-park-ontology-in-sdlaf:cases-title south-park-ontology-in-sdlaf:cases-hint south-park-ontology-in-sdlaf:onto-links south-park-ontology-in-sdlaf:onto-holds south-park-ontology-in-sdlaf:onto-functional south-park-ontology-in-sdlaf:onto-one-current south-park-ontology-in-sdlaf:onto-symmetric south-park-ontology-in-sdlaf:onto-transitive south-park-ontology-in-sdlaf:onto-inverse south-park-ontology-in-sdlaf:onto-subproperty south-park-ontology-in-sdlaf:onto-chain south-park-ontology-in-sdlaf:onto-disjoint south-park-ontology-in-sdlaf:onto-domain south-park-ontology-in-sdlaf:onto-range south-park-ontology-in-sdlaf:onto-from south-park-ontology-in-sdlaf:onto-edit-hint south-park-ontology-in-sdlaf:world-open south-park-ontology-in-sdlaf:world-closed south-park-ontology-in-sdlaf:world-closed-after south-park-ontology-in-sdlaf:world-consistent south-park-ontology-in-sdlaf:world-inconsistent south-park-ontology-in-sdlaf:world-concluded south-park-ontology-in-sdlaf:world-no-violations south-park-ontology-in-sdlaf:case-ask south-park-ontology-in-sdlaf:case-asking south-park-ontology-in-sdlaf:case-nothing south-park-ontology-in-sdlaf:case-edits south-park-ontology-in-sdlaf:case-as-is south-park-ontology-in-sdlaf:case-added south-park-ontology-in-sdlaf:case-gone south-park-ontology-in-sdlaf:case-violations-now ) .
 
 south-park-ontology-in-sdlaf:Parenthoods
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:reasoning ; owl:someValuesFrom south-park-ontology-in-sdlaf:Reasoning ] ;
@@ -1654,3 +1873,22 @@ south-park-ontology-in-sdlaf:RoleRecords
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:individual ; owl:someValuesFrom south-park-ontology-in-sdlaf:Individuals ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:individual ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
+
+south-park-ontology-in-sdlaf:Vocabularies
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:explainer south-park-ontology-in-sdlaf:schema south-park-ontology-in-sdlaf:foaf south-park-ontology-in-sdlaf:rel ) .
+
+south-park-ontology-in-sdlaf:VocabularyLinks
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:thing ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:property ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:vocabulary ; owl:someValuesFrom south-park-ontology-in-sdlaf:Vocabularies ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:vocabulary ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Person-explainer-Person south-park-ontology-in-sdlaf:School-explainer-School south-park-ontology-in-sdlaf:Stan-explainer-Stan south-park-ontology-in-sdlaf:SouthParkElementary-explainer-SouthParkElementary south-park-ontology-in-sdlaf:hasRole-explainer-hasRole south-park-ontology-in-sdlaf:hasGradeLevel-explainer-hasGradeLevel south-park-ontology-in-sdlaf:attends-explainer-attends south-park-ontology-in-sdlaf:Person-schema-Person south-park-ontology-in-sdlaf:Person-foaf-Person south-park-ontology-in-sdlaf:School-schema-School south-park-ontology-in-sdlaf:isParentOf-schema-children south-park-ontology-in-sdlaf:isChildOf-schema-parent south-park-ontology-in-sdlaf:isSpouseOf-schema-spouse south-park-ontology-in-sdlaf:isSpouseOf-rel-spouseOf south-park-ontology-in-sdlaf:isFriendOf-foaf-knows south-park-ontology-in-sdlaf:isFriendOf-rel-friendOf south-park-ontology-in-sdlaf:isAncestorOf-rel-ancestorOf south-park-ontology-in-sdlaf:hasAge-foaf-age ) .
+
+south-park-ontology-in-sdlaf:WorldCases
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:school-by-range south-park-ontology-in-sdlaf:only-child south-park-ontology-in-sdlaf:two-grades south-park-ontology-in-sdlaf:adding-never-retracts south-park-ontology-in-sdlaf:disjoint-contradiction ) .

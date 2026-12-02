@@ -156,9 +156,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Portrait Crop ƒ | Portrait Width ƒ | Portrait Height ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Is Asserted Person | Is Asserted School | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Person Evidence ƒ | Is Person by Domain ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Is Parent of Fact Count ƒ | Is Child of Fact Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Recorded Descendant Count ƒ | Recorded Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Is Spouse of Fact Count ƒ | Spouse Stated Only by Other Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Is Friend of Fact Count ƒ | Friend Stated Only by Other Count ƒ | Friend Count ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | 48 -5 280 280 | 375 | 536 | false | false | false | false | — | false | 0 | 0 | — | — | — | — | — | 0 | — | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | 0 -10 428 428 | 428 | 1057 | false | false | false | false | — | false | 0 | 0 | — | — | — | — | — | 0 | — | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| Sharon | Sharon | 3 | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | 20 -10 390 390 | 439 | 1049 | false | false | false | false | — | false | 0 | 0 | — | — | — | — | — | 0 | — | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | 48 -5 280 280 | 375 | 536 | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | 0 -10 428 428 | 428 | 1057 | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Sharon | Sharon | 3 | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | 20 -10 390 390 | 439 | 1049 | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 _ƒ marks a computed column._
 
@@ -314,9 +314,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | false | — | 0 | Marvin\|isGrandparentOf\|Stan | — | — |
-| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | false | — | 0 | Marvin\|isGrandparentOf\|Shelly | — | — |
-| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | false | — | 0 | — | — | — |
+| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | false | — | 0 | Marvin\|isGrandparentOf\|Stan | 0 | — |
+| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | false | — | 0 | Marvin\|isGrandparentOf\|Shelly | 0 | — |
+| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | false | — | 0 | — | 0 | — |
 
 _ƒ marks a computed column._
 
@@ -550,6 +550,120 @@ _ƒ marks a computed column._
 
 </details>
 
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **ERB Table** | The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts). | — |
+| Table Name | A defined attribute. | _The table this row is about._ |
+| Ontology Role | A defined attribute. | _What the table is in the ontology: class, individuals, relationship, records, property or none (rulebook-to-ontology)._ |
+| Ontology Label | A defined attribute. | _The class or property the table is in the ontology, and so its IRI._ |
+| Subject Field | A defined attribute. | _For a relationship or records table: the field naming who the fact is about._ |
+| Object Field | A defined attribute. | _For a relationship table: the field naming the other individual._ |
+| Value Field | A defined attribute. | _For a records table: the field holding the value._ |
+| Stated Field | A defined attribute. | _A yes/no field: a row is a stated fact only when it is TRUE._ |
+| Inverse Label | A defined attribute. | _The property read from the other end (owl:inverseOf)._ |
+| Inverse Stated Field | A defined attribute. | _A yes/no field: the row is stated as the inverse property when it is TRUE._ |
+| Is Symmetric | True when an empty string. | _The relationship holds both ways (owl:SymmetricProperty)._ |
+| Is Transitive | True when an empty string. | _The relationship carries through (owl:TransitiveProperty)._ |
+| Sub Property of | A defined attribute. | _The broader property (rdfs:subPropertyOf)._ |
+| Disjoint With | A defined attribute. | _A property that never links the same pair (owl:propertyDisjointWith)._ |
+| Chain of | A defined attribute. | _The two properties whose chain gives this one (owl:propertyChainAxiom), comma-separated._ |
+| Domain Class | A defined attribute. | _The class of what the property is said of (rdfs:domain)._ |
+| Range Class | A defined attribute. | _The class of what the property links to (rdfs:range)._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Table Name | Ontology Role | Ontology Label | Subject Field | Object Field | Value Field | Stated Field | Inverse Label | Inverse Stated Field | Is Symmetric | Is Transitive | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Parenthoods | relationship | isParentOf | Parent | Child | — | IsStatedAsParentOf | isChildOf | IsStatedAsChildOf | — | — | isAncestorOf | isSpouseOf | — | — | — |
+| Marriages | relationship | isSpouseOf | PartnerA | PartnerB | — | — | — | — | true | — | — | — | — | — | — |
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **ERB Field** | The Schema module's row per field, with what each field is in the ontology, where the structure does not say it. | — |
+| ERB Table | A defined attribute. | _The table of the field._ |
+| Field Name | A defined attribute. | _The field this row is about._ |
+| Ontology Role | A defined attribute. | _What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology)._ |
+| Ontology Label | A defined attribute. | _The property the field is in the ontology, and so its IRI._ |
+| Type of | A defined attribute. | _For a type field: the class a TRUE value says the individual belongs to._ |
+| Value Field | A defined attribute. | _For a seeAlso link: the field of the linked row holding the page._ |
+
+<details open>
+<summary>Example data</summary>
+
+| ERB Table | Field Name | Ontology Role | Ontology Label | Type of | Value Field |
+|---|---|---|---|---|---|
+| Individuals | Label | label | — | — | — |
+| Individuals | IsAssertedPerson | type | — | Person | — |
+| Individuals | IsAssertedSchool | type | — | School | — |
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Vocabulary** | The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none. | — |
+| Label | A defined attribute. | _The vocabulary's name._ |
+| Namespace | A defined attribute. | _The IRI every term of the vocabulary starts with._ |
+| Homepage | A defined attribute. | _Where the vocabulary is described._ |
+| Sort Order | A defined attribute. | _Position in the list._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Label | Namespace | Homepage | Sort Order |
+|---|---|---|---|
+| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 |
+| Schema.org | https://schema.org/ | https://schema.org/ | 2 |
+| FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 |
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Vocabulary Link** | How this ontology's terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation 'is'); every other term is written in this ontology's own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary's term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL. | — |
+| Thing | A defined attribute. | _The class or individual of this ontology the link is about; blank when it is about a property._ |
+| Property | A defined attribute. | _The property of this ontology the link is about; blank when it is about a thing._ |
+| Relation | A defined attribute. | _'is' when the term IS the outside term: it is written with that IRI and no other. Otherwise the predicate that links it to the outside term: rdfs:subClassOf, owl:equivalentClass, rdfs:subPropertyOf or owl:equivalentProperty._ |
+| Vocabulary | A defined attribute. | _The outside vocabulary._ |
+| Local Name | A defined attribute. | _The outside term's name within its vocabulary._ |
+| Sort Order | A defined attribute. | _Position in the list._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Relation | Local Name | Sort Order |
+|---|---|---|
+| is | Person | 1 |
+| is | School | 2 |
+| is | Stan | 3 |
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **World Case** | Cases that show the town read in the open world (OWL 2 RL) and in the closed world (SHACL over the rows in hand), each on a copy of the town with its Edits made. | — |
+| Title | A defined attribute. | _The case in a few words._ |
+| Question | A defined attribute. | _What is asked of the town._ |
+| Edits | A defined attribute. | _The change made to a copy of the town before both readings are taken, as JSON: [{op: insert \| patch \| remove, table, key, values}]. Empty: the town as it is._ |
+| Open World Says | A defined attribute. | _What the open-world reading (OWL 2 RL over the town as an ontology) answers, in plain words._ |
+| Closed World Says | A defined attribute. | _What the closed-world reading (SHACL, or a query over the rows in hand) answers, in plain words._ |
+| Lesson | A defined attribute. | _Why the two differ, or why they agree._ |
+| Sort Order | A defined attribute. | _The order the cases are shown in._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Title | Question | Edits | Open World Says | Closed World Says | Lesson | Sort Order |
+|---|---|---|---|---|---|---|
+| A school nobody said was a school | Is South Park Elementary a school? | — | Yes. attends has the range School, so whatever Stan attends is a school. | Not as stated: the shapes check that what a person attends is a School, and nothing states it of South Park Elementary. | The same range is a conclusion in the open world and a check in the closed one. After the conclusion is added, the check passes. | 1 |
+| Absence is not a no | Is Kyle an only child? | — | Not known. Nothing states or concludes a sibling of Kyle, and nothing follows from a fact being absent. | Yes, of the rows in hand: Kyle has no parent row, so a count of his siblings is 0. | A count over the rows in hand answers for the data, not for the world. The ontology never turns "not stated" into "false". | 2 |
+| Two current grades | What if Stan is put in grade 5 while grade 4 stays switched on? | [{"op": "insert", "table": "GradeLevelRecords", "values": {"GradeLevelRecordId": "Stan\|hasGradeLevel\|case-5", "Individual": "Stan", "GradeLevel": 5, "StatedSeq": 99, "IsOn": true}}] | Stan has grade 4 and grade 5: both are stated, and "one current grade" is the page's policy, not an axiom. | A violation: the shapes allow one grade level per person (sh:maxCount 1). | One value in effect is a rule about the data you keep, so it is a check, never an OWL axiom. | 3 |
+
+</details>
+
 ## 2 Fact Types
 
 - an **individual** may reference one **portrait**
@@ -562,6 +676,9 @@ _ƒ marks a computed column._
 - an **ancestry path** references exactly one **ancestry**
 - a **grade level record** references exactly one **individual**
 - a **role record** references exactly one **individual**
+- a **vocabulary link** may reference one **thing**
+- a **vocabulary link** may reference one **property**
+- a **vocabulary link** references exactly one **vocabulary**
 
 ## 2b Reachability Rules
 
@@ -629,6 +746,9 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - An other property **must** have a label; a property kind; and a sort order, and record whether it has a one current value.
 - A fact pattern **must** have a kind; a table name; and a sort order, and record whether it is an addition.
 - A page text **must** have a text.
+- A vocabulary **must** have a label; a namespace; and a sort order.
+- A vocabulary link **must** reference exactly one vocabulary.
+- A vocabulary link **must** have a relation; a local name; and a sort order.
 
 ## 4 Definitional Rules
 

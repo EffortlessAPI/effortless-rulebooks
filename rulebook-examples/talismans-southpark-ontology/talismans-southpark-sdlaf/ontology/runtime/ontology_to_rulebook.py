@@ -1,0 +1,416 @@
+#!/usr/bin/env python3
+"""ontology-to-rulebook: an ontology in, a rulebook out; rulebook-to-ontology gives the ontology back.
+
+The input is either one of rulebook-to-ontology's own forms, or any OWL / RDF / SHACL in Turtle:
+
+* an ontology-form rulebook (``.json``): its concept form (``ontology_form.extract``), exactly;
+* a concept-form rulebook (``.json``): itself;
+* Turtle (``.ttl``): a domain model in the vocabulary ``domain_ontology`` reads, so that rulebook-to-ontology writes
+  the same ontology back:
+
+  - every individual is a row of ``Individuals`` (role individuals), its classes yes/no columns ``Is<Class>``
+    (role type), its rdfs:label the ``Label`` column, its rdfs:seeAlso the ``SeeAlso`` column;
+  - a datatype property with one value per individual is a column; one with several values is a records table;
+  - an object property is a relationship table (``<property>Links``: Subject, Object); an inverse pair shares one
+    table, a row stated as either property or both (``IsStated``, ``IsStatedAsInverse``);
+  - symmetric, transitive, functional, subproperty, disjoint, chain, domain and range are the table's ERBTables row;
+  - a term in another namespace keeps its IRI (``Vocabularies``, ``VocabularyLinks`` relation ``is``), and a link
+    from one of this ontology's terms to an outside term is a ``VocabularyLinks`` row with that relation;
+  - everything else (subclass and disjoint classes, restrictions, class expressions, SHACL shapes, owl:sameAs,
+    annotations the model has no place for) is kept as it is, as ``ERBOntologyAxioms`` rows: a plain triple as
+    Subject, Predicate, Object, and anything with a blank node as the Turtle of that axiom. Nothing is dropped.
+
+Usage: python3 ontology_to_rulebook.py <ontology.ttl | ontology.json> <out.json>
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ontology_form as of  # noqa: E402
+import rulebook_layout  # noqa: E402
+
+OntologyFormError = of.OntologyFormError
+ERB_NS = "https://effortlessapi.com/ns/erb#"
+FROM_XSD = {"integer": "integer", "int": "integer", "long": "integer", "decimal": "decimal", "double": "number",
+            "float": "float", "boolean": "boolean", "dateTime": "datetime", "dateTimeStamp": "datetime",
+            "date": "date", "string": "string"}
+
+
+def _field(name, datatype, typ="raw", description=None, **more):
+    out = {"name": name, "datatype": datatype, "type": typ, "nullable": True}
+    if description:
+        out["Description"] = description
+    out.update(more)
+    return out
+
+
+def from_turtle(turtle: str) -> dict:
+    from rdflib import BNode, Graph, Literal, OWL, RDF, RDFS, URIRef
+    from rdflib.collection import Collection
+
+    g = Graph().parse(data=turtle, format="turtle")
+    consumed = set()
+
+    def take(*triples):
+        consumed.update(triples)
+
+    ontologies = list(g.subjects(RDF.type, OWL.Ontology))
+    meta, onto_iri = [], None
+    if ontologies:
+        onto_iri = ontologies[0]
+        for t in g.triples((onto_iri, None, None)):
+            take(t)
+        title = g.value(onto_iri, RDFS.label)
+        meta.append(("model_iri", str(onto_iri)))
+        if title is not None:
+            meta.append(("model_title", str(title)))
+        comment = g.value(onto_iri, RDFS.comment)
+        if comment is not None:
+            meta.append(("model_comment", str(comment)))
+        for n, source in enumerate(sorted(g.objects(onto_iri, URIRef("http://purl.org/dc/terms/source")), key=str), 1):
+            meta.append((f"model_source_{n}", str(source)))
+        take((URIRef("http://purl.org/dc/terms/source"), RDF.type, OWL.AnnotationProperty))
+
+    # The ontology's own namespace: the one most of its declared terms are in.
+    declared = set(g.subjects(RDF.type, OWL.Class)) | set(g.subjects(RDF.type, OWL.ObjectProperty)) \
+        | set(g.subjects(RDF.type, OWL.DatatypeProperty)) | set(g.subjects(RDF.type, OWL.NamedIndividual))
+    declared = {t for t in declared if isinstance(t, URIRef) and not str(t).startswith(ERB_NS)}
+
+    def split(iri: str):
+        at = max(iri.rfind("#"), iri.rfind("/"))
+        return iri[:at + 1], iri[at + 1:]
+
+    counts = {}
+    for t in declared:
+        counts[split(str(t))[0]] = counts.get(split(str(t))[0], 0) + 1
+    if not counts:
+        raise OntologyFormError("The file declares no class, property or individual: there is nothing to read")
+    namespace = max(counts, key=lambda ns: (counts[ns], ns))
+    if onto_iri is not None and str(onto_iri).rstrip("#/") + "#" in counts:
+        namespace = str(onto_iri).rstrip("#/") + "#"
+    meta.insert(0, ("model_namespace", namespace))
+    prefixes = {str(ns): p for p, ns in g.namespaces()}
+    if prefixes.get(namespace):
+        meta.append(("model_prefix", prefixes[namespace]))
+
+    # Every term's id in the rulebook: its local name, and its IRI kept when it is not in the namespace.
+    ids, vocabularies, links = {}, {}, []
+
+    def term_id(node, kind: str) -> str:
+        if node in ids:
+            return ids[node]
+        ns, local = split(str(node))
+        if not local or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.\-]*", local):
+            raise OntologyFormError(f"<{node}> has no local name a rulebook can use as an id")
+        if local in ids.values():
+            raise OntologyFormError(f"Two terms are both named {local!r}: <{node}> and another")
+        ids[node] = local
+        if ns != namespace:
+            vid = prefixes.get(ns) or f"ns{len(vocabularies) + 1}"
+            vocabularies.setdefault(ns, vid)
+            links.append({"Thing" if kind != "property" else "Property": local, "Relation": "is",
+                          "Vocabulary": vocabularies[ns], "LocalName": local})
+        return local
+
+    # An outside term the file only links to (schema:Person, as what Person is a kind of) is not one of the
+    # ontology's own: it is declared only so the link is OWL 2 DL, and nothing is said of it.
+    link_predicates = {RDFS.subClassOf, OWL.equivalentClass, RDFS.subPropertyOf, OWL.equivalentProperty}
+
+    def outside(node) -> bool:
+        if split(str(node))[0] == namespace:
+            return False
+        said = [p for p in g.predicates(node, None) if p != RDF.type]
+        used = any(True for _ in g.triples((None, node, None))) or any(True for _ in g.subjects(RDF.type, node))
+        linked = any(p in link_predicates for _, p in g.subject_predicates(node))
+        return linked and not said and not used and not any(True for _ in g.subjects(RDFS.domain, node)) \
+            and not any(True for _ in g.subjects(RDFS.range, node))
+
+    classes = sorted({c for c in g.subjects(RDF.type, OWL.Class) if isinstance(c, URIRef) and not outside(c)}, key=str)
+    obj_props = sorted({p for p in g.subjects(RDF.type, OWL.ObjectProperty) if isinstance(p, URIRef) and not outside(p)}, key=str)
+    data_props = sorted({p for p in g.subjects(RDF.type, OWL.DatatypeProperty) if isinstance(p, URIRef) and not outside(p)}, key=str)
+    individuals = sorted({i for i in g.subjects(RDF.type, OWL.NamedIndividual) if isinstance(i, URIRef)}, key=str)
+    for c in classes:
+        term_id(c, "class")
+        take((c, RDF.type, OWL.Class))
+    for i in individuals:
+        term_id(i, "individual")
+        take((i, RDF.type, OWL.NamedIndividual))
+    for p in obj_props + data_props:
+        term_id(p, "property")
+
+    # ---- Individuals: the one table of every individual, its classes as yes/no columns.
+    schema = [_field("IndividualId", "string", description="The individual."),
+              _field("Label", "string", description="Its rdfs:label.")]
+    erb_fields = [("Individuals", "Label", "label", None, None)]
+    rows = {i: {"IndividualId": ids[i], "Label": None} for i in individuals}
+    for i in individuals:
+        label = g.value(i, RDFS.label)
+        if label is not None:
+            rows[i]["Label"] = str(label)
+            take((i, RDFS.label, label))
+    def label_of(term) -> str:
+        """The term's rdfs:label as the file says it; empty when it says none (so none is written back)."""
+        label = g.value(term, RDFS.label)
+        if label is None:
+            return ""
+        take((term, RDFS.label, label))
+        return str(label)
+
+    for c in classes:
+        column = f"Is{ids[c][:1].upper()}{ids[c][1:]}"
+        schema.append(_field(column, "boolean", description=f"Stated to be a {ids[c]} (rdf:type)."))
+        erb_fields.append(("Individuals", column, "type", None, ids[c], {"RdfsLabel": label_of(c)}))
+        for i in individuals:
+            if (i, RDF.type, c) in g:
+                rows[i][column] = True
+                take((i, RDF.type, c))
+    if any((i, RDFS.seeAlso, None) in g for i in individuals):
+        schema.append(_field("SeeAlso", "string", description="A page about it (rdfs:seeAlso)."))
+        erb_fields.append(("Individuals", "SeeAlso", "seeAlso", None, None))
+        for i in individuals:
+            for page in g.objects(i, RDFS.seeAlso):
+                if rows[i].get("SeeAlso") is None and isinstance(page, URIRef):
+                    rows[i]["SeeAlso"] = str(page)
+                    take((i, RDFS.seeAlso, page))
+
+    tables, erb_tables = {}, []
+
+    def axioms_row(p) -> dict:
+        row = {}
+        kinds = set(g.objects(p, RDF.type))
+        for flag, owl in (("IsSymmetric", OWL.SymmetricProperty), ("IsTransitive", OWL.TransitiveProperty),
+                          ("IsFunctional", OWL.FunctionalProperty)):
+            if owl in kinds:
+                row[flag] = True
+                take((p, RDF.type, owl))
+        for key, pred in (("SubPropertyOf", RDFS.subPropertyOf), ("DisjointWith", OWL.propertyDisjointWith)):
+            named = [o for o in g.objects(p, pred) if o in ids and (o in obj_props or o in data_props)]
+            if named:
+                row[key] = ", ".join(ids[o] for o in sorted(named, key=str))
+                for o in named:
+                    take((p, pred, o))
+        for key, pred in (("DomainClass", RDFS.domain), ("RangeClass", RDFS.range)):
+            named = [o for o in g.objects(p, pred) if o in classes]
+            if len(named) == 1:
+                row[key] = ids[named[0]]
+                take((p, pred, named[0]))
+        for chain in g.objects(p, OWL.propertyChainAxiom):
+            steps = list(Collection(g, chain))
+            if len(steps) == 2 and all(s in ids for s in steps) and "ChainOf" not in row:
+                row["ChainOf"] = ", ".join(ids[s] for s in steps)
+                take((p, OWL.propertyChainAxiom, chain))
+                node = chain
+                while node != RDF.nil:
+                    for t in list(g.triples((node, None, None))):
+                        take(t)
+                    node = g.value(node, RDF.rest)
+        return row
+
+    # ---- Datatype properties: a column, or a records table when an individual has several values.
+    for p in data_props:
+        pid = ids[p]
+        take((p, RDF.type, OWL.DatatypeProperty))
+        rng = g.value(p, RDFS.range)
+        own = g.value(p, URIRef(ERB_NS + "datatype"))
+        if own is not None:
+            take((p, URIRef(ERB_NS + "datatype"), own))
+            datatype = FROM_XSD.get(str(own).split(":")[-1], "string")
+        else:
+            datatype = FROM_XSD.get(split(str(rng))[1], "string") if rng is not None else "string"
+        if rng is not None:
+            take((p, RDFS.range, rng))
+        facts = [(s, o) for s, o in g.subject_objects(p) if s in rows]
+        several = len({s for s, _ in facts}) < len(facts)
+        axioms = axioms_row(p)
+        axioms["RdfsLabel"] = label_of(p)
+        axioms.setdefault("IsFunctional", False)   # one cell would make it functional; the file did not say so
+        if not several:
+            column = f"{pid[:1].upper()}{pid[1:]}" if pid != "Label" else "LabelValue"
+            schema.append(_field(column, datatype, description=f"{pid}."))
+            erb_fields.append(("Individuals", column, "property", pid, None, axioms))
+            for s, o in facts:
+                rows[s][column] = _value(o, datatype)
+                take((s, p, o))
+        else:
+            name = f"{pid[:1].upper()}{pid[1:]}Values"
+            tables[name] = {"Description": f"The values of {pid}, one row each.",
+                            "schema": [_field(f"{name}Id", "string"), _field("Individual", "string", "relationship", RelatedTo="Individuals"),
+                                       _field("Value", datatype)], "data": []}
+            for n, (s, o) in enumerate(sorted(facts, key=str), 1):
+                tables[name]["data"].append({f"{name}Id": f"{ids[s]}|{pid}|{n}", "Individual": ids[s], "Value": _value(o, datatype)})
+                take((s, p, o))
+            erb_tables.append({"TableName": name, "OntologyRole": "records", "OntologyLabel": pid, "SubjectField": "Individual",
+                               "ValueField": "Value", **axioms})
+
+    # ---- Object properties: a relationship table; an inverse pair shares one.
+    # Of an inverse pair, the table is named for the one the file says more about (its axioms are the table's
+    # row); what the file says of the other is kept as it is.
+    said_of = lambda p: sum(1 for pred in g.predicates(p, None) if pred in (RDFS.subPropertyOf, OWL.propertyDisjointWith,
+                                                                         OWL.propertyChainAxiom, RDFS.domain, RDFS.range))
+    done = set()
+    for p in sorted(obj_props, key=lambda p: (-said_of(p), str(p))):
+        if p in done:
+            continue
+        pid = ids[p]
+        take((p, RDF.type, OWL.ObjectProperty))
+        inverse = next((q for q in g.objects(p, OWL.inverseOf) if q in obj_props), None)
+        name = f"{pid[:1].upper()}{pid[1:]}Links"
+        spec = {"TableName": name, "OntologyRole": "relationship", "OntologyLabel": pid, "SubjectField": "Subject",
+                "ObjectField": "Object", "StatedField": "IsStated", **axioms_row(p)}
+        spec["RdfsLabel"] = label_of(p)
+        pairs = {}
+        for s, o in g.subject_objects(p):
+            if s in rows and o in rows:
+                pairs.setdefault((s, o), {})["IsStated"] = True
+                take((s, p, o))
+        if inverse is not None:
+            done.add(inverse)
+            take((p, OWL.inverseOf, inverse), (inverse, OWL.inverseOf, p), (inverse, RDF.type, OWL.ObjectProperty))
+            spec.update({"InverseLabel": ids[inverse], "InverseStatedField": "IsStatedAsInverse"})
+            spec["InverseRdfsLabel"] = label_of(inverse)
+            for s, o in g.subject_objects(inverse):
+                if s in rows and o in rows:
+                    pairs.setdefault((o, s), {})["IsStatedAsInverse"] = True
+                    take((s, inverse, o))
+        if not pairs and spec.get("ChainOf"):
+            spec["OntologyRole"] = "property"
+        cols = [_field(f"{name}Id", "string"), _field("Subject", "string", "relationship", RelatedTo="Individuals"),
+                _field("Object", "string", "relationship", RelatedTo="Individuals"), _field("IsStated", "boolean")]
+        if inverse is not None:
+            cols.append(_field("IsStatedAsInverse", "boolean"))
+        tables[name] = {"Description": f"{pid}: one row per pair it links.", "schema": cols,
+                        "data": [{f"{name}Id": f"{ids[s]}|{pid}|{ids[o]}", "Subject": ids[s], "Object": ids[o],
+                                  "IsStated": flags.get("IsStated", False),
+                                  **({"IsStatedAsInverse": flags.get("IsStatedAsInverse", False)} if inverse is not None else {})}
+                                 for (s, o), flags in sorted(pairs.items(), key=str)]}
+        erb_tables.append(spec)
+        done.add(p)
+
+    # ---- Links from this ontology's terms to outside terms.
+    for s, pred, o in g:
+        if (s, pred, o) in consumed or s not in ids or not isinstance(o, URIRef) or o in ids:
+            continue
+        if pred in (RDFS.subClassOf, OWL.equivalentClass, RDFS.subPropertyOf, OWL.equivalentProperty):
+            ns, local = split(str(o))
+            vid = vocabularies.setdefault(ns, prefixes.get(ns) or f"ns{len(vocabularies) + 1}")
+            links.append({"Thing" if s not in obj_props + data_props else "Property": ids[s],
+                          "Relation": g.namespace_manager.normalizeUri(pred), "Vocabulary": vid, "LocalName": local})
+            take((s, pred, o))
+            for t in list(g.triples((o, RDF.type, None))):
+                take(t)
+
+    # ---- Everything else, kept as it is.
+    axioms = []
+
+    def show(node) -> str:
+        if isinstance(node, Literal):
+            return node.n3(g.namespace_manager)
+        if node in ids:
+            return "{" + ids[node] + "}"
+        return f"<{node}>"
+
+    leftovers = [t for t in g if t not in consumed and not str(t[1]).startswith(ERB_NS)
+                 and not (str(t[0]).startswith(ERB_NS))]
+    plain = [t for t in leftovers if not isinstance(t[0], BNode) and not isinstance(t[2], BNode)]
+    for n, (s, pred, o) in enumerate(sorted(plain, key=str), 1):
+        row = {"ERBOntologyAxiomId": f"kept-{n}", "Subject": show(s), "Predicate": f"<{pred}>"}
+        if isinstance(o, Literal):
+            row.update({"Object": str(o), "ObjectIsLiteral": True, "Datatype": g.namespace_manager.normalizeUri(o.datatype) if o.datatype else None})
+        else:
+            row["Object"] = show(o)
+        axioms.append(row)
+    blank = [t for t in leftovers if isinstance(t[0], BNode) or isinstance(t[2], BNode)]
+    if blank:
+        # As N-Triples (which is Turtle): full IRIs, so it needs no prefix the written ontology may not declare.
+        sub = Graph()
+        for t in blank:
+            sub.add(t)
+        body = "\n".join(sorted(line for line in sub.serialize(format="nt").splitlines() if line.strip()))
+        axioms.append({"ERBOntologyAxiomId": "kept-turtle", "Turtle": body})
+
+    rulebook = {"Name": str(g.value(onto_iri, RDFS.label)) if onto_iri is not None and g.value(onto_iri, RDFS.label) else "An ontology",
+                "Description": "Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the ontology back from it."}
+    rulebook["__meta__"] = {"schema": [_field("MetaKey", "string"), _field("ValueType", "string"), _field("StringValue", "string")],
+                            "data": [{"MetaKey": k, "ValueType": "string", "StringValue": v} for k, v in meta]}
+    rulebook["Individuals"] = {"Description": "Every individual of the ontology.", "schema": schema,
+                               "data": [{f["name"]: rows[i].get(f["name"]) for f in schema} for i in individuals]}
+    rulebook.update(tables)
+    tcols = ["TableName", "OntologyRole", "OntologyLabel", "RdfsLabel", "SubjectField", "ObjectField", "ValueField",
+             "StatedField", "InverseLabel", "InverseRdfsLabel", "InverseStatedField", "IsSymmetric", "IsTransitive",
+             "IsFunctional", "SubPropertyOf", "DisjointWith", "ChainOf", "DomainClass", "RangeClass"]
+    rulebook["ERBTables"] = {"schema": [_field(c, "boolean" if c.startswith("Is") else "string") for c in tcols],
+                             "data": [{"TableName": "Individuals", "OntologyRole": "individuals"}]
+                             + [{c: spec.get(c) for c in tcols} for spec in erb_tables]}
+    fcols = ["ERBFieldId", "ERBTable", "FieldName", "OntologyRole", "OntologyLabel", "TypeOf", "RdfsLabel", "IsFunctional",
+             "IsSymmetric", "IsTransitive", "SubPropertyOf", "DisjointWith", "DomainClass", "RangeClass"]
+    frows = []
+    for entry in erb_fields:
+        table, column, role, label, type_of = entry[:5]
+        extra = entry[5] if len(entry) > 5 else {}
+        frows.append({"ERBFieldId": f"{table}.{column}", "ERBTable": table, "FieldName": column, "OntologyRole": role,
+                      "OntologyLabel": label, "TypeOf": type_of, **{k: extra.get(k) for k in fcols[6:]}})
+    rulebook["ERBFields"] = {"schema": [_field(c, "boolean" if c.startswith("Is") else "string") for c in fcols],
+                             "data": [{c: r.get(c) for c in fcols} for r in frows]}
+    if axioms:
+        acols = ["ERBOntologyAxiomId", "Subject", "Predicate", "Object", "ObjectIsLiteral", "Datatype", "Turtle"]
+        rulebook["ERBOntologyAxioms"] = {"Description": "What the ontology says that the tables above do not hold, kept as it is.",
+                                         "schema": [_field(c, "boolean" if c.startswith("Object") and c.endswith("Literal") else "string") for c in acols],
+                                         "data": [{c: a.get(c) for c in acols} for a in axioms]}
+    if vocabularies:
+        rulebook["Vocabularies"] = {"schema": [_field("VocabularyId", "string"), _field("Label", "string"), _field("Namespace", "string")],
+                                    "data": [{"VocabularyId": vid, "Label": vid, "Namespace": ns} for ns, vid in sorted(vocabularies.items(), key=lambda x: x[1])]}
+        lcols = ["VocabularyLinkId", "Thing", "Property", "Relation", "Vocabulary", "LocalName"]
+        rulebook["VocabularyLinks"] = {"schema": [_field(c, "string") for c in lcols],
+                                       "data": [{"VocabularyLinkId": f"{l.get('Thing') or l.get('Property')}~{l['Vocabulary']}:{l['LocalName']}~{l['Relation']}",
+                                                 **{c: l.get(c) for c in lcols[1:]}} for l in links]}
+    return rulebook
+
+
+def _value(literal, datatype):
+    text = str(literal)
+    if datatype == "integer":
+        return int(text)
+    if datatype in ("number", "decimal", "float"):
+        return float(text)
+    if datatype == "boolean":
+        return text in ("true", "1")
+    if datatype == "date" and text.endswith("T00:00:00"):
+        return text[:10]
+    return text
+
+
+def to_rulebook(path: Path) -> dict:
+    text = path.read_text(encoding="utf-8")
+    if path.suffix == ".json":
+        rulebook = json.loads(text)
+        if all(of.is_table(rulebook.get(n)) for n in ("Things", "Properties", "Statements")) and of._form_marker(rulebook) is None:
+            statements = rulebook["Statements"]["data"]
+            if statements and all("IsInEffect" not in r for r in statements):
+                # An ontology nothing has built (rulebook-to-ontology's own output): its facts in effect are those
+                # it states, as rulebook-to-ontology writes them.
+                rulebook = {**rulebook, "Statements": {**rulebook["Statements"],
+                            "data": [{**r, "IsInEffect": r.get("IsStated") is True} for r in statements]}}
+            return of.extract(rulebook)
+        return rulebook
+    return from_turtle(text)
+
+
+def main(argv: list) -> int:
+    if len(argv) != 2:
+        raise SystemExit(__doc__)
+    rulebook = to_rulebook(Path(argv[0]))
+    Path(argv[1]).write_text(rulebook_layout.format_document(rulebook), encoding="utf-8")
+    print(f"wrote {argv[1]}")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except OntologyFormError as error:
+        print(f"ontology-to-rulebook: {error}", file=sys.stderr)
+        sys.exit(1)

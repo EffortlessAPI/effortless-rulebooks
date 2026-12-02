@@ -11,6 +11,15 @@
   "ProjectTranspilers": [
     {
       "IsSSoTTranspiler": false,
+      "Name": "rulebooktoontologyruntime",
+      "RelativePath": "/orchestration/rulebook-to-ontology",
+      "CommandLine": "rulebook-to-ontology -i ../../toy-rulebooks/a1-effortless-init-sample/effortless-rulebook/effortless-rulebook.json -p runtime=true",
+      "IsDisabled": false,
+      "LastVersionUsed": "v2026.12.02.1724",
+      "Description": "rulebook-to-ontology's own Python (runtime/), which orchestration/ontology_form.py, orchestration/ontology_owl.py and scripts/rulebook_layout.py load: the platform runs the catalog tool's mapping, never a copy of its own. The hello-world toy is its input, so its three forms are written beside it."
+    },
+    {
+      "IsSSoTTranspiler": false,
       "Name": "rulebooktorulespeak",
       "RelativePath": "/rulespeak",
       "CommandLine": "rulebook-to-rulespeak -i ../effortless-rulebook/effortless-rulebook.json",

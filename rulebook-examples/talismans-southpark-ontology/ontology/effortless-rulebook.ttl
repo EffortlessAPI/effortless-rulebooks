@@ -1,5 +1,5 @@
 # Talisman's South Park ontology explainer, with a rulebook underneath
-# Generated from the rulebook by orchestration/ontology_owl.py (oss-ontology-rulebook-to-owl).
+# Generated from the rulebook by rulebook-to-ontology.
 # Change the rulebook, not this file.
 
 @prefix southpark: <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#> .
@@ -15,7 +15,7 @@
 
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark> a owl:Ontology ;
     rdfs:label "Talisman's South Park ontology explainer, with a rulebook underneath" ;
-    rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool oss-ontology-rulebook-to-owl: every class, property, axiom and fact here is a row of that rulebook. The rulebook is a rebuild of https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/, the work of Jessica Talisman, Intentional Arrangement: this file was written from the rebuild and is not the author's own." ;
+    rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook. The rulebook is a rebuild of https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/, the work of Jessica Talisman, Intentional Arrangement: this file was written from the rebuild and is not the author's own." ;
     dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> .
 
 dcterms:source a owl:AnnotationProperty .

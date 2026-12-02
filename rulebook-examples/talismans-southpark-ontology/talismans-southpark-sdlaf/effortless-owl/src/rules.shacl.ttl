@@ -1711,16 +1711,17 @@ south-park-ontology-in-sdlaf-shapes:Grandparenthoods_Links a sh:NodeShape ;
         rdfs:label "rule_Grandparenthoods_Links" ;
         sh:construct """
             PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this south-park-ontology-in-sdlaf:links ?_result .
             }
             WHERE {
     $this a south-park-ontology-in-sdlaf:Grandparenthoods .
-    OPTIONAL { $this south-park-ontology-in-sdlaf:grandchild ?grandchild . }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:grandparent ?grandparent . }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:lowerParent ?lower_parent . }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:upperChild ?upper_child . }
-                BIND((COALESCE(COALESCE((?upper_child = ?lower_parent), ((!BOUND(?upper_child) || STR(?upper_child) = "") && (!BOUND(?lower_parent) || STR(?lower_parent) = ""))), false) && COALESCE(COALESCE((?grandparent != ?grandchild), !((!BOUND(?grandparent) || STR(?grandparent) = "") && (!BOUND(?grandchild) || STR(?grandchild) = ""))), false)) AS ?_result)
+    OPTIONAL { $this south-park-ontology-in-sdlaf:grandchild ?grandchild . OPTIONAL { ?grandchild erb:key ?grandchild__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:grandparent ?grandparent . OPTIONAL { ?grandparent erb:key ?grandparent__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:lowerParent ?lower_parent . OPTIONAL { ?lower_parent erb:key ?lower_parent__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:upperChild ?upper_child . OPTIONAL { ?upper_child erb:key ?upper_child__key . } }
+                BIND((COALESCE((COALESCE(?upper_child__key, COALESCE(IF(isIRI(?upper_child), REPLACE(STR(?upper_child), "^.*[#/]", ""), STR(?upper_child)), "")) = COALESCE(?lower_parent__key, COALESCE(IF(isIRI(?lower_parent), REPLACE(STR(?lower_parent), "^.*[#/]", ""), STR(?lower_parent)), ""))), false) && COALESCE((COALESCE(?grandparent__key, COALESCE(IF(isIRI(?grandparent), REPLACE(STR(?grandparent), "^.*[#/]", ""), STR(?grandparent)), "")) != COALESCE(?grandchild__key, COALESCE(IF(isIRI(?grandchild), REPLACE(STR(?grandchild), "^.*[#/]", ""), STR(?grandchild)), ""))), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -1828,6 +1829,7 @@ south-park-ontology-in-sdlaf-shapes:Grandparenthoods_FirstHoldingPath a sh:NodeS
                     OPTIONAL { ?child south-park-ontology-in-sdlaf:holdsUnit ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
                     OPTIONAL { ?child south-park-ontology-in-sdlaf:pathNumber ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
                     FILTER(?c2 = 1)
                         } GROUP BY $this ?child
@@ -2114,6 +2116,7 @@ south-park-ontology-in-sdlaf-shapes:Individuals_LatestGradeLevelSeq a sh:NodeSha
                     ?child south-park-ontology-in-sdlaf:individual $this .
                     OPTIONAL { ?child south-park-ontology-in-sdlaf:statedSeq ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                         } GROUP BY $this ?child
                     } GROUP BY $this
                 }
@@ -2245,6 +2248,7 @@ south-park-ontology-in-sdlaf-shapes:Individuals_LatestRoleSeq a sh:NodeShape ;
                     ?child south-park-ontology-in-sdlaf:individual $this .
                     OPTIONAL { ?child south-park-ontology-in-sdlaf:statedSeq ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                         } GROUP BY $this ?child
                     } GROUP BY $this
                 }
@@ -2857,7 +2861,7 @@ south-park-ontology-in-sdlaf-shapes:Individuals_IsSpouseOfFactCount a sh:NodeSha
     $this a south-park-ontology-in-sdlaf:Individuals .
     OPTIONAL { $this south-park-ontology-in-sdlaf:mirroredSpouseCount ?mirrored_spouse_count . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:statedSpouseCount ?stated_spouse_count . }
-                BIND(ROUND((?stated_spouse_count + ?mirrored_spouse_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?stated_spouse_count, 0) + COALESCE(?mirrored_spouse_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -2903,7 +2907,7 @@ south-park-ontology-in-sdlaf-shapes:Individuals_SpouseCount a sh:NodeShape ;
     $this a south-park-ontology-in-sdlaf:Individuals .
     OPTIONAL { $this south-park-ontology-in-sdlaf:spouseStatedOnlyByOtherCount ?spouse_stated_only_by_other_count . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:statedSpouseCount ?stated_spouse_count . }
-                BIND(ROUND((?stated_spouse_count + ?spouse_stated_only_by_other_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?stated_spouse_count, 0) + COALESCE(?spouse_stated_only_by_other_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -2973,7 +2977,7 @@ south-park-ontology-in-sdlaf-shapes:Individuals_IsFriendOfFactCount a sh:NodeSha
     $this a south-park-ontology-in-sdlaf:Individuals .
     OPTIONAL { $this south-park-ontology-in-sdlaf:mirroredFriendCount ?mirrored_friend_count . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:statedFriendCount ?stated_friend_count . }
-                BIND(ROUND((?stated_friend_count + ?mirrored_friend_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?stated_friend_count, 0) + COALESCE(?mirrored_friend_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -3019,7 +3023,7 @@ south-park-ontology-in-sdlaf-shapes:Individuals_FriendCount a sh:NodeShape ;
     $this a south-park-ontology-in-sdlaf:Individuals .
     OPTIONAL { $this south-park-ontology-in-sdlaf:friendStatedOnlyByOtherCount ?friend_stated_only_by_other_count . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:statedFriendCount ?stated_friend_count . }
-                BIND(ROUND((?stated_friend_count + ?friend_stated_only_by_other_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?stated_friend_count, 0) + COALESCE(?friend_stated_only_by_other_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -3280,7 +3284,7 @@ south-park-ontology-in-sdlaf-shapes:OtherFacts_Name a sh:NodeShape ;
             WHERE {
     $this a south-park-ontology-in-sdlaf:OtherFacts .
     OPTIONAL { $this south-park-ontology-in-sdlaf:objectText ?object_text . OPTIONAL { ?object_text erb:key ?object_text__key . } }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:property ?property . OPTIONAL { ?property erb:key ?property__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:property_OtherFacts ?property . OPTIONAL { ?property erb:key ?property__key . } }
     OPTIONAL { $this south-park-ontology-in-sdlaf:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
                 BIND(CONCAT(COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), ""), " ", COALESCE(COALESCE(?property__key, IF(isIRI(?property), REPLACE(STR(?property), "^.*[#/]", ""), STR(?property))), ""), " ", COALESCE(COALESCE(?object_text__key, IF(isIRI(?object_text), REPLACE(STR(?object_text), "^.*[#/]", ""), STR(?object_text))), "")) AS ?_result)
             }
@@ -3343,7 +3347,7 @@ south-park-ontology-in-sdlaf-shapes:OtherProperties_CountOfStatedFacts a sh:Node
                     SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
                         $this a south-park-ontology-in-sdlaf:OtherProperties .
                     ?child a south-park-ontology-in-sdlaf:OtherFacts .
-                    ?child south-park-ontology-in-sdlaf:property ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    ?child south-park-ontology-in-sdlaf:property_OtherFacts ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
                     $this south-park-ontology-in-sdlaf:otherPropertyId ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
                     } GROUP BY $this
@@ -4122,7 +4126,7 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfStatedFacts a sh:NodeShape 
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfStatedIndividualFacts ?count_of_stated_individual_facts . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfStatedMarriages ?count_of_stated_marriages . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfStatedParentOf ?count_of_stated_parent_of . }
-                BIND(ROUND((((((((((?count_of_stated_parent_of + ?count_of_stated_child_of) + ?count_of_stated_marriages) + ?count_of_stated_friendships) + ?count_of_stated_enrollments) + ?count_of_stated_ancestries) + ?count_of_stated_individual_facts) + ?count_of_current_grade_levels) + ?count_of_current_roles) + ?count_of_other_facts)) AS ?_result)
+                BIND(ROUND((((((((((COALESCE(?count_of_stated_parent_of, 0) + COALESCE(?count_of_stated_child_of, 0)) + COALESCE(?count_of_stated_marriages, 0)) + COALESCE(?count_of_stated_friendships, 0)) + COALESCE(?count_of_stated_enrollments, 0)) + COALESCE(?count_of_stated_ancestries, 0)) + COALESCE(?count_of_stated_individual_facts, 0)) + COALESCE(?count_of_current_grade_levels, 0)) + COALESCE(?count_of_current_roles, 0)) + COALESCE(?count_of_other_facts, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -4391,7 +4395,7 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfConclusions a sh:NodeShape 
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfParentOfConclusions ?count_of_parent_of_conclusions . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfPersonConclusions ?count_of_person_conclusions . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfSchoolConclusions ?count_of_school_conclusions . }
-                BIND(ROUND(((((((((?count_of_child_of_conclusions + ?count_of_parent_of_conclusions) + ?count_of_mirrored_marriages) + ?count_of_mirrored_friendships) + ?count_of_grandparent_conclusions) + ?count_of_ancestors_from_parenthoods) + ?count_of_ancestors_through_others) + ?count_of_person_conclusions) + ?count_of_school_conclusions)) AS ?_result)
+                BIND(ROUND(((((((((COALESCE(?count_of_child_of_conclusions, 0) + COALESCE(?count_of_parent_of_conclusions, 0)) + COALESCE(?count_of_mirrored_marriages, 0)) + COALESCE(?count_of_mirrored_friendships, 0)) + COALESCE(?count_of_grandparent_conclusions, 0)) + COALESCE(?count_of_ancestors_from_parenthoods, 0)) + COALESCE(?count_of_ancestors_through_others, 0)) + COALESCE(?count_of_person_conclusions, 0)) + COALESCE(?count_of_school_conclusions, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -4656,5 +4660,11 @@ south-park-ontology-in-sdlaf-shapes:ParenthoodsCardinality a sh:NodeShape ;
 south-park-ontology-in-sdlaf-shapes:RoleRecordsCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:RoleRecords ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:individual ; sh:maxCount 1 ] .
+
+south-park-ontology-in-sdlaf-shapes:VocabularyLinksCardinality a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:VocabularyLinks ;
+    sh:property [ sh:path south-park-ontology-in-sdlaf:property ; sh:maxCount 1 ] ;
+    sh:property [ sh:path south-park-ontology-in-sdlaf:thing ; sh:maxCount 1 ] ;
+    sh:property [ sh:path south-park-ontology-in-sdlaf:vocabulary ; sh:maxCount 1 ] .
 
 # Generated 213 SHACL rules

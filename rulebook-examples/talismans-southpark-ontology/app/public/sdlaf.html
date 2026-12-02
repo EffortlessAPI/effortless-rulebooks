@@ -71,6 +71,31 @@
   </main>
 </div>
 
+<section id="tab-ontology" class="tab" hidden>
+  <p class="hint" data-text="ontology-hint"></p>
+  <p class="downloads">
+    <a href="/api/sdlaf/ontology.ttl" data-kind="download" data-text="ontology-download-owl"></a>
+    <a href="/api/sdlaf/shapes.ttl" data-kind="download" data-text="ontology-download-shacl"></a>
+  </p>
+  <div class="ontology-grid">
+    <section class="card">
+      <h2 data-text="ontology-terms-title"></h2>
+      <p class="hint" data-text="ontology-terms-hint"></p>
+      <div id="ontology-terms"></div>
+    </section>
+    <section class="card">
+      <h2 data-text="ontology-worlds-title"></h2>
+      <p class="hint" data-text="ontology-worlds-hint"></p>
+      <div id="ontology-worlds"></div>
+    </section>
+  </div>
+  <section class="card">
+    <h2 data-text="cases-title"></h2>
+    <p class="hint" data-text="cases-hint"></p>
+    <div id="world-cases"></div>
+  </section>
+</section>
+
 <section id="tab-model" class="tab" hidden>
   <p class="hint" data-text="model-hint"></p>
   <nav id="model-index" class="model-index"></nav>

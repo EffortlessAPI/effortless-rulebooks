@@ -251,6 +251,28 @@ them there. See "Two forms of one rulebook" in the README.
   covers it on each engine, through Excel and through the file;
   `python3 ../../scripts/tests/test_ontology_form.py` covers the mapping.
 
+## The town model is the whole truth; her ontology is one projection of it (2026-12-02)
+
+Owner, 2026-12-02: "the town model is the whole truth". Tab 4's town model (`talismans-southpark-sdlaf/`) says what
+each of its tables and fields is in the ontology, in its own `ERBTables` and `ERBFields` rows (Parenthoods is the
+property isParentOf with the inverse isChildOf, a subproperty of isAncestorOf and disjoint with isSpouseOf; Marriages
+and Friendships are symmetric; Grandparenthoods is the chain; Ancestries is transitive; the grade and role records
+state their rows switched on). Its build step `rulebooktoontology` runs the catalog tool `rulebook-to-ontology`,
+which writes `talismans-southpark-sdlaf/ontology/` (OWL, SHACL, both forms, and the tool's runtime).
+`testing/ontology/test_town_is_her_ontology.py` holds that the town's OWL contains every triple of her ontology's
+(`ontology/effortless-rulebook.ttl`); what the town says beyond it is named in the test (today: `hasAge` is
+functional, one cell). A change to what the town says in the ontology is a row of ERBTables or ERBFields, never code.
+
+Tab 4's "The town as an ontology" (`app/lib/town-ontology.mjs`, `/api/sdlaf/ontology*`) runs that runtime over the
+LIVE rows: the properties with their axioms and where each came from, the open-world reading (OWL 2 RL, owlrl) and
+the closed-world one (SHACL over the rows in hand, before and after the conclusions), and the `WorldCases` rows of
+the town: each makes its `Edits` on a copy and asks both readings. Its words are the town's `PageTexts`.
+`node --test testing/app/town-ontology.test.mjs` holds it.
+
+Not done yet (the flip): the app still keeps her ontology rulebook as the store of facts and re-makes the town from
+it (`town.level()`); the town is the source for the OWL, not yet for her page. Subclass reasoning in her explainer
+(tab 1) is not built.
+
 ## Four tabs, four sides of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-29)
 
 The app is four tabs, ordered from her page to the model, with the same header on every page

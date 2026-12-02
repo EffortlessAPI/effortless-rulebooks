@@ -1,0 +1,453 @@
+#!/usr/bin/env python3
+"""A domain model's ontology: what an ordinary rulebook MEANS, read through its ERBTables and ERBFields rows.
+
+``ontology_form.inject`` writes any rulebook into the ontology model faithfully: every table a class, every row
+an individual, every field a property named ``Table.Field``. That is exact and gives the rulebook back, but a
+relationship kept as a table of its own (``Parenthoods``: Parent, Child) comes out as a class of relationship
+records, not as the property an ontologist would write (``isParentOf``).
+
+This module reads the same rulebook as a model of a domain. What each table and field is in the ontology is
+inferred from the structure where the structure says it, and said by rows of the rulebook's own ``ERBTables``
+and ``ERBFields`` (the platform's Schema module) where it does not; a said thing always wins over an inferred
+one. The result is the ontology form (the South Park model: Things, Properties, PropertyAxioms, Statements),
+which ``ontology_owl.to_owl`` writes as OWL, plus what that model has no table for yet (class axioms, the
+ontology-only axioms of ``ERBOntologyAxioms`` and where each axiom came from), which is handed to ``to_owl``
+as further triples.
+
+``ERBTables`` columns (one row per table, matched on ``TableName``; every column is optional):
+
+  OntologyRole       class (each row an individual of the table's class; the default)
+                     individuals (each row an individual whose classes are said by its type fields)
+                     relationship (each row one fact: SubjectField -> the property -> ObjectField)
+                     records (each row one value of a property over time; only the rows in effect are facts)
+                     property (the table only declares a property: its rows are derived, never stated)
+                     none (machinery: left out; ERB* tables and __meta__ always are)
+  OntologyLabel      the class's or the property's name, and so its IRI's local name
+  SubjectField, ObjectField, ValueField    which fields a relationship or a record reads
+  StatedField        a yes/no field: a row is a stated fact only when it is TRUE
+  InverseLabel       the property read from the other end (owl:inverseOf)
+  InverseStatedField a yes/no field: the row is (also) stated as that inverse property
+  InEffectField      a records table's computed yes/no field saying which rows are in effect; the rulebook must
+                     then carry its computed values. Without it, every row whose StatedField is TRUE is a fact.
+  IsSymmetric, IsTransitive, IsFunctional, SubPropertyOf, DisjointWith, ChainOf ("first, second"),
+  DomainClass, RangeClass                 the property's axioms
+  SubClassOf, DisjointClasses             a class's axioms (comma-separated class names)
+  RdfsLabel, InverseRdfsLabel             the rdfs:label of the class or property (and of its inverse); empty: none
+
+``ERBFields`` columns (one row per field, matched on ``ERBTable`` and ``FieldName``):
+
+  OntologyRole       property (the default for a stated field), type (a yes/no field: TRUE states that the row is
+                     of the class TypeOf), label (the individual's rdfs:label), seeAlso (a page about it: the
+                     field's text, or for a link the ValueField of the row it names), none
+  OntologyLabel, TypeOf, ValueField, RdfsLabel (of the property, or of a type field's class; empty: none), InverseOf, IsSymmetric, IsTransitive, IsFunctional, SubPropertyOf, DisjointWith,
+  DomainClass, RangeClass
+
+``ERBOntologyAxioms`` (optional): Subject, Predicate, Object (CURIEs with the ontology's prefixes or full IRIs),
+ObjectIsLiteral, Datatype: axioms that belong to the ontology alone, written as they are; or Turtle: an axiom with
+blank nodes (a restriction, a class expression, a SHACL shape), written as that Turtle.
+
+Inferred from the structure:
+
+* a stated field with one cell per row is functional (owl:FunctionalProperty, sh:maxCount 1): the row can hold one
+  value; a records table's property likewise (one value in effect);
+* a link's range is the class of the table it names;
+* calculated, lookup and aggregation fields are derived, so they state nothing.
+"""
+from __future__ import annotations
+
+import re
+
+import ontology_form as of
+
+OntologyFormError = of.OntologyFormError
+
+ROLES_OF_TABLES = ("class", "individuals", "relationship", "records", "property", "none")
+ROLES_OF_FIELDS = ("property", "type", "label", "seeAlso", "none")
+TYPE_PROPERTY = "isA"
+
+
+def has_declarations(rulebook: dict) -> bool:
+    """A rulebook is read as a domain model when its ERBTables or ERBFields say what anything is in the ontology."""
+    for name in ("ERBTables", "ERBFields"):
+        table = rulebook.get(name)
+        if of.is_table(table) and any(f.get("name") == "OntologyRole" for f in table["schema"]):
+            return True
+    return False
+
+
+def _words(name: str) -> str:
+    """isParentOf -> is parent of; GradeLevel -> grade level."""
+    spaced = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", name).replace("_", " ")
+    return spaced[:1] + spaced[1:].lower() if spaced else spaced
+
+
+def _list(value) -> list:
+    if value in (None, ""):
+        return []
+    if not isinstance(value, str):
+        raise OntologyFormError(f"{value!r} is not a list of names")
+    return [part.strip() for part in value.split(",") if part.strip()]
+
+
+def _yes(value) -> bool:
+    return value is True
+
+
+class _Declarations:
+    def __init__(self, rulebook: dict):
+        self.tables, self.fields = {}, {}
+        if of.is_table(rulebook.get("ERBTables")):
+            for row in rulebook["ERBTables"]["data"]:
+                name = row.get("TableName") or row.get("ERBTableId")
+                self.tables[name] = row
+        if of.is_table(rulebook.get("ERBFields")):
+            for row in rulebook["ERBFields"]["data"]:
+                self.fields[(row.get("ERBTable"), row.get("FieldName"))] = row
+
+    def table(self, name: str, key: str):
+        value = self.tables.get(name, {}).get(key)
+        return None if value == "" else value
+
+    def field(self, table: str, field: str, key: str):
+        value = self.fields.get((table, field), {}).get(key)
+        return None if value == "" else value
+
+
+def build(rulebook: dict, template: dict | None = None) -> tuple:
+    """(the ontology-form rulebook, further triples) for a rulebook read as a domain model.
+
+    Further triples are (subject, predicate, object) in Turtle terms, with ``{Name}`` standing for the term of
+    a class or property of this ontology (``ontology_owl.to_owl`` resolves them)."""
+    template = template if template is not None else of.load_template()
+    said = _Declarations(rulebook)
+    model = {name: of._model_schema(template, name, with_carriers=True) for name in of.MODEL_TABLES}
+    graph_id = "rulebook"
+    graph = of._stored_row(model["Graphs"], template["Graphs"]["data"][0])
+    graph.update({"GraphId": graph_id, "Label": rulebook.get("Name") if isinstance(rulebook.get("Name"), str) else "Rulebook",
+                  "Description": rulebook.get("Description")})
+    model["Graphs"]["data"].append(graph)
+    for name in ("Rules", "FiringKinds"):
+        model[name]["data"] = [of._stored_row(template[name], r) for r in template[name]["data"]]
+
+    tables = [(name, t) for name, t in rulebook.items() if of.is_table(t)]
+    roles = {}
+    for name, table in tables:
+        role = said.table(name, "OntologyRole")
+        if name == of.META_TABLE or name.startswith("ERB") or name in ("Vocabularies", "VocabularyLinks"):
+            role = "none"       # the ontology's bookkeeping and its links to other vocabularies, not the domain
+        elif role is None:
+            role = "class"
+        if role not in ROLES_OF_TABLES:
+            raise OntologyFormError(f"ERBTables {name}: OntologyRole {role!r} is not one of {', '.join(ROLES_OF_TABLES)}")
+        roles[name] = role
+
+    things, properties, axioms, statements, extra = [], {}, [], [], []
+    thing_ids, sort = {}, [0]
+
+    def next_sort() -> int:
+        sort[0] += 1
+        return sort[0]
+
+    def add_class(cid: str, source: str):
+        if cid not in thing_ids:
+            thing_ids[cid] = "class"
+            things.append({"ThingId": cid, "Label": cid, "Kind": "class", "SortOrder": None, "Portrait": None,
+                           "Description": None, "Carry": None})
+            extra.append((f"{{{cid}}}", "erb:derivedFrom", source))
+        elif thing_ids[cid] != "class":
+            raise OntologyFormError(f"{cid} is both an individual and a class")
+
+    def add_property(pid: str, kind: str, source: str, **values):
+        if pid in properties:
+            p = properties[pid]
+            for k, v in values.items():
+                if v not in (None, False) and p.get(k) not in (None, False) and p.get(k) != v:
+                    raise OntologyFormError(f"The property {pid} is said to have {k} {p[k]!r} and {v!r}")
+                if v not in (None, False):
+                    p[k] = v
+            return p
+        properties[pid] = {"PropertyId": pid, "Label": _words(pid), "PropertyKind": kind, "Datatype": None,
+                           "IsUserAddable": True, "HasOneCurrentValue": False, "IsSymmetric": False,
+                           "IsTransitive": False, "DomainClass": None, "RangeClass": None, "SortOrder": None,
+                           "ValueNodeLabel": None, "CurrentValueWording": None, "InputName": None,
+                           "RecordKind": None, "RecordOrder": None, "Description": None, "FieldType": None,
+                           "Formula": None, "Carry": None}
+        properties[pid].update({k: v for k, v in values.items() if v is not None})
+        extra.append((f"{{{pid}}}", "erb:derivedFrom", source))
+        return properties[pid]
+
+    def state(subject, pid, obj, value):
+        seq = next_sort()
+        statements.append({"StatementId": of.statement_id(subject, pid, obj, value), "Graph": graph_id,
+                           "Subject": subject, "Property": pid, "ObjectThing": obj,
+                           "ObjectValue": None if obj is not None else value, "IsListed": True, "IsBuiltIn": True,
+                           "IsDetail": False, "IsStated": True, "ActivationSeq": seq, "SortOrder": seq})
+
+    add_property(TYPE_PROPERTY, "type", "the class of each individual", IsUserAddable=True)
+    extra.pop()     # the class membership is rdf:type itself, which no annotation is about
+
+    def key_of(name: str, table: dict) -> str:
+        if not table["schema"]:
+            raise OntologyFormError(f"Table {name} has no fields")
+        return table["schema"][0]["name"]
+
+    def axioms_of(pid: str, getter, source: str):
+        if getter("IsSymmetric") is True:
+            properties[pid]["IsSymmetric"] = True
+        if getter("IsTransitive") is True:
+            properties[pid]["IsTransitive"] = True
+        if getter("IsFunctional") is True:
+            properties[pid]["HasOneCurrentValue"] = True
+        elif getter("IsFunctional") is False:
+            properties[pid]["HasOneCurrentValue"] = False
+        for k in ("DomainClass", "RangeClass"):
+            if getter(k):
+                add_class(getter(k), source)
+                properties[pid][k] = getter(k)
+        for broader in _list(getter("SubPropertyOf")):
+            axioms.append(("subproperty", pid, broader, None))
+        for other in _list(getter("DisjointWith")):
+            axioms.append(("disjoint", pid, other, None))
+        chain = _list(getter("ChainOf"))
+        if chain:
+            if len(chain) != 2:
+                raise OntologyFormError(f"{source}: ChainOf names {len(chain)} properties; a chain has two links")
+            axioms.append(("chain", pid, chain[0], chain[1]))
+        inverse = getter("InverseOf") or getter("InverseLabel")
+        if inverse:
+            axioms.append(("inverse", pid, inverse, None))
+            axioms.append(("inverse", inverse, pid, None))
+
+    # Pass 1: the individuals of class and individuals tables, so a link can point forward.
+    individual_tables = [(n, t) for n, t in tables if roles[n] in ("class", "individuals")]
+    for name, table in individual_tables:
+        if roles[name] == "class":
+            add_class(said.table(name, "OntologyLabel") or name, f"ERBTables {name}: a table of individuals")
+            for sup in _list(said.table(name, "SubClassOf")):
+                add_class(sup, f"ERBTables {name}: SubClassOf")
+                extra.append((f"{{{said.table(name, 'OntologyLabel') or name}}}", "rdfs:subClassOf", f"{{{sup}}}"))
+            for other in _list(said.table(name, "DisjointClasses")):
+                add_class(other, f"ERBTables {name}: DisjointClasses")
+                extra.append((f"{{{said.table(name, 'OntologyLabel') or name}}}", "owl:disjointWith", f"{{{other}}}"))
+        key = key_of(name, table)
+        for row in table["data"]:
+            tid = row.get(key)
+            if not isinstance(tid, str) or not tid:
+                raise OntologyFormError(f"Table {name}: a row has no {key}")
+            if tid in thing_ids:
+                raise OntologyFormError(f"{tid} is a row of two tables, or a row and a class")
+            thing_ids[tid] = "individual"
+            things.append({"ThingId": tid, "Label": tid, "Kind": "individual", "SortOrder": None,
+                           "Portrait": None, "Description": None, "Carry": None})
+
+    def target(value, where: str):
+        if value in (None, ""):
+            return None
+        if value not in thing_ids or thing_ids[value] != "individual":
+            raise OntologyFormError(f"{where} names {value!r}, which is no individual of the rulebook")
+        return value
+
+    # Pass 2: what each table says.
+    by_id = {t["ThingId"]: t for t in things}
+    for name, table in tables:
+        role, schema = roles[name], table["schema"]
+        fields = {f["name"]: f for f in schema}
+        label = said.table(name, "OntologyLabel")
+        get_t = lambda k, n=name: said.table(n, k)  # noqa: E731
+        if role in ("class", "individuals"):
+            key = key_of(name, table)
+            class_id = (label or name) if role == "class" else None
+            for field in schema[1:]:
+                fname, ftype = field["name"], field.get("type")
+                frole = said.field(name, fname, "OntologyRole")
+                if frole is None:
+                    frole = "property" if ftype in of.STATED_TYPES else "none"
+                if frole not in ROLES_OF_FIELDS:
+                    raise OntologyFormError(f"ERBFields {name}.{fname}: OntologyRole {frole!r} is not one of {', '.join(ROLES_OF_FIELDS)}")
+                if frole == "none":
+                    continue
+                source = f"ERBFields {name}.{fname}" if (name, fname) in said.fields else f"the field {name}.{fname}"
+                if frole == "label":
+                    # The label is this field's text; where it is blank, the individual has no label.
+                    for row in table["data"]:
+                        by_id[row[key]]["Label"] = row[fname] if isinstance(row.get(fname), str) and row[fname] else None
+                    continue
+                if frole == "seeAlso":
+                    # A page about the individual (rdfs:seeAlso): the field's own text, or, for a link, the
+                    # ValueField of the row it names.
+                    value_field = said.field(name, fname, "ValueField")
+                    linked = field.get("RelatedTo") or field.get("formula")
+                    rows_of = {}
+                    if ftype == "relationship":
+                        if not value_field or not of.is_table(rulebook.get(linked)):
+                            raise OntologyFormError(f"ERBFields {name}.{fname} is a seeAlso link and names no ValueField of {linked!r}")
+                        lkey = rulebook[linked]["schema"][0]["name"]
+                        rows_of = {r.get(lkey): r for r in rulebook[linked]["data"]}
+                    for row in table["data"]:
+                        page = rows_of.get(row.get(fname), {}).get(value_field) if ftype == "relationship" else row.get(fname)
+                        if isinstance(page, str) and page:
+                            extra.append((f"{{{row[key]}}}", "rdfs:seeAlso", f"<{page}>"))
+                    continue
+                if frole == "type":
+                    cls = said.field(name, fname, "TypeOf")
+                    if not cls:
+                        raise OntologyFormError(f"ERBFields {name}.{fname} is a type field and names no class (TypeOf)")
+                    add_class(cls, source)
+                    for row in table["data"]:
+                        if row.get(fname) is True:
+                            state(row[key], TYPE_PROPERTY, cls, None)
+                    continue
+                pid = said.field(name, fname, "OntologyLabel") or f"{name}.{fname}"
+                related = field.get("RelatedTo") or (field.get("formula") if ftype == "relationship" else None)
+                if ftype == "relationship" and related in roles and roles[related] in ("class", "individuals"):
+                    rng = (said.table(related, "OntologyLabel") or related) if roles[related] == "class" else None
+                    add_property(pid, "object", source, RangeClass=rng, DomainClass=class_id,
+                                 HasOneCurrentValue=of.one_value(field))
+                    for row in table["data"]:
+                        obj = target(row.get(fname), f"{name} {row[key]} {fname}")
+                        if obj is not None:
+                            state(row[key], pid, obj, None)
+                elif ftype == "relationship":
+                    continue        # a link to machinery says nothing about the domain
+                else:
+                    add_property(pid, "datatype", source, Datatype=of.to_xsd(field.get("datatype")),
+                                 DomainClass=class_id, HasOneCurrentValue=True,
+                                 Carry=of._dumps({"required": True}) if field.get("nullable") is False else None)
+                    for row in table["data"]:
+                        value = row.get(fname)
+                        if value is None or value == "":
+                            continue
+                        text, carried = of.encode_literal(value, field.get("datatype"))
+                        state(row[key], pid, None, text)
+                axioms_of(pid, lambda k, t=name, f=fname: said.field(t, f, k), source)
+            if role == "class":
+                for row in table["data"]:
+                    state(row[key], TYPE_PROPERTY, class_id, None)
+        elif role in ("relationship", "records", "property"):
+            if not label:
+                raise OntologyFormError(f"ERBTables {name} is a {role} and names no property (OntologyLabel)")
+            source = f"ERBTables {name}: a {role} table"
+            if role == "relationship":
+                links = [f["name"] for f in schema if f.get("type") == "relationship"
+                         and roles.get(f.get("RelatedTo") or f.get("formula")) in ("class", "individuals")]
+                subject_field = get_t("SubjectField") or (links[0] if len(links) >= 2 else None)
+                object_field = get_t("ObjectField") or (links[1] if len(links) >= 2 else None)
+                if subject_field not in fields or object_field not in fields:
+                    raise OntologyFormError(f"ERBTables {name}: a relationship needs SubjectField and ObjectField (two links)")
+                rng_table = fields[object_field].get("RelatedTo") or fields[object_field].get("formula")
+                add_property(label, "object", source)
+                inverse = get_t("InverseLabel")
+                if inverse:
+                    add_property(inverse, "object", source)
+                stated_field, inverse_stated = get_t("StatedField"), get_t("InverseStatedField")
+                for row in table["data"]:
+                    subject = target(row.get(subject_field), f"{name} {subject_field}")
+                    obj = target(row.get(object_field), f"{name} {object_field}")
+                    if subject is None or obj is None:
+                        continue
+                    if stated_field is None or row.get(stated_field) is True:
+                        state(subject, label, obj, None)
+                    if inverse and inverse_stated and row.get(inverse_stated) is True:
+                        state(obj, inverse, subject, None)
+                del rng_table
+            elif role == "records":
+                subject_field, value_field = get_t("SubjectField"), get_t("ValueField")
+                in_effect = get_t("InEffectField")
+                if subject_field not in fields or value_field not in fields:
+                    raise OntologyFormError(f"ERBTables {name}: a records table needs SubjectField and ValueField")
+                # One value in effect is the page's policy over a record of values, not an axiom: it is checked
+                # (SHACL sh:maxCount 1), and OWL is not told the property is functional (RecordKind says so).
+                add_property(label, "datatype", source, Datatype=of.to_xsd(fields[value_field].get("datatype")),
+                             HasOneCurrentValue=True, RecordKind=name)
+                stated_field = get_t("StatedField")
+                for row in table["data"]:
+                    if stated_field is not None and row.get(stated_field) is not True:
+                        continue
+                    if in_effect is not None:
+                        if in_effect not in row:
+                            raise OntologyFormError(
+                                f"{name}: its rows carry no {in_effect} value: build the rulebook first "
+                                f"(its computed values say which records are in effect)")
+                        if row[in_effect] is not True:
+                            continue
+                    subject = target(row.get(subject_field), f"{name} {subject_field}")
+                    value = row.get(value_field)
+                    if subject is None or value in (None, ""):
+                        continue
+                    text, _ = of.encode_literal(value, fields[value_field].get("datatype"))
+                    state(subject, label, None, text)
+            else:
+                add_property(label, "object", source, IsUserAddable=False)
+            axioms_of(label, get_t, source)
+
+    # Ontology-only axioms.
+    if of.is_table(rulebook.get("ERBOntologyAxioms")):
+        for row in rulebook["ERBOntologyAxioms"]["data"]:
+            if row.get("Turtle"):
+                extra.append(("#turtle", row["Turtle"], None))     # an axiom with blank nodes, written as it is
+                continue
+            subject, predicate, obj = row.get("Subject"), row.get("Predicate"), row.get("Object")
+            if not subject or not predicate or obj in (None, ""):
+                raise OntologyFormError(f"ERBOntologyAxioms {row.get('ERBOntologyAxiomId')}: Subject, Predicate and Object are needed")
+            if row.get("ObjectIsLiteral") is True:
+                obj = ("literal", str(obj), row.get("Datatype"))
+            extra.append((subject, predicate, obj))
+
+    # rdfs:label as said: an RdfsLabel column (InverseRdfsLabel for a relationship's inverse) holds the label, and
+    # an empty one says the term has none. Without the column a class is labelled with its name and a property in
+    # words (isParentOf: "is parent of").
+    said_labels = {}
+    for name, row in said.tables.items():
+        target = row.get("OntologyLabel") or name
+        if "RdfsLabel" in row and row["RdfsLabel"] is not None:
+            said_labels[target] = row["RdfsLabel"]
+        if "InverseRdfsLabel" in row and row["InverseRdfsLabel"] is not None and row.get("InverseLabel"):
+            said_labels[row["InverseLabel"]] = row["InverseRdfsLabel"]
+    for (tname, fname), row in said.fields.items():
+        target = row.get("TypeOf") if row.get("OntologyRole") == "type" else (row.get("OntologyLabel") or f"{tname}.{fname}")
+        if "RdfsLabel" in row and row["RdfsLabel"] is not None and target:
+            said_labels[target] = row["RdfsLabel"]
+    for t in things:
+        if t["Kind"] == "class" and t["ThingId"] in said_labels:
+            t["Label"] = said_labels[t["ThingId"]] or None
+    for pid, p in properties.items():
+        if pid in said_labels:
+            p["Label"] = said_labels[pid] or None
+
+    # The axioms, as PropertyAxioms rows; each names properties that exist.
+    seen = set()
+    for kind, pid, first, second in axioms:
+        for named in (pid, first, second):
+            if named is not None and named not in properties:
+                raise OntologyFormError(f"An axiom ({kind} of {pid}) names {named!r}, which is no property of the ontology")
+        # The ids the ontology form gives its axioms (inverse:P, chain:P, subproperty:P~Q, disjoint:P~Q).
+        aid = f"{kind}:{pid}" + (f"~{first}" if kind in ("subproperty", "disjoint") else "")
+        if aid in seen:
+            continue
+        seen.add(aid)
+        model["PropertyAxioms"]["data"].append({"PropertyAxiomId": aid, "Kind": kind, "Property": pid,
+                                                "First": first, "Second": second})
+
+    order = 0
+    for t in things:
+        order += 1
+        t["SortOrder"] = order
+    for p in properties.values():
+        order += 1
+        p["SortOrder"] = order
+    model["Things"]["data"] = [of._stored_row(model["Things"], t) for t in things]
+    model["Properties"]["data"] = [of._stored_row(model["Properties"], p) for p in properties.values()]
+    model["Statements"]["data"] = [of._stored_row(model["Statements"], s) for s in statements]
+
+    out = {"$schema": template.get("$schema"), "Name": graph["Label"],
+           "Description": "This rulebook read as a domain model, in the ontology form (rulebook-to-ontology, "
+                          "domain_ontology.py): what each table and field is comes from its structure and from "
+                          "the rulebook's ERBTables and ERBFields rows."}
+    if of.is_table(rulebook.get(of.META_TABLE)):
+        out[of.META_TABLE] = rulebook[of.META_TABLE]
+    for name in of.MODEL_TABLES:
+        out[name] = model[name]
+    for name in ("Vocabularies", "VocabularyLinks"):
+        if of.is_table(rulebook.get(name)):
+            out[name] = rulebook[name]
+    return out, extra

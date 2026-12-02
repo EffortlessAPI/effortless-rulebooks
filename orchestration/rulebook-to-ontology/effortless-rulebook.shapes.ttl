@@ -1,0 +1,39 @@
+# a1-effortless-init-sample: the checks over the data it holds (SHACL)
+# Generated from the rulebook by rulebook-to-ontology. Change the rulebook, not this file.
+@prefix : <urn:effortless:a1-effortless-init-sample#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+<urn:effortless:a1-effortless-init-sample#shape-HelloWhos_HelloWhoId> a sh:NodeShape ;
+    sh:targetClass :HelloWhos ;
+    sh:property [
+        sh:path <urn:effortless:a1-effortless-init-sample#HelloWhos.HelloWhoId> ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:minCount 1 ;
+        sh:message "HelloWhoId: datatype, maxCount, minCount"
+    ] .
+
+<urn:effortless:a1-effortless-init-sample#shape-HelloWhos_Name> a sh:NodeShape ;
+    sh:targetClass :HelloWhos ;
+    sh:property [
+        sh:path <urn:effortless:a1-effortless-init-sample#HelloWhos.Name> ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:minCount 1 ;
+        sh:message "Name: datatype, maxCount, minCount"
+    ] .
+
+<urn:effortless:a1-effortless-init-sample#shape-HelloWhos_Introduction> a sh:NodeShape ;
+    sh:targetClass :HelloWhos ;
+    sh:property [
+        sh:path <urn:effortless:a1-effortless-init-sample#HelloWhos.Introduction> ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:minCount 1 ;
+        sh:message "Introduction: datatype, maxCount, minCount"
+    ] .

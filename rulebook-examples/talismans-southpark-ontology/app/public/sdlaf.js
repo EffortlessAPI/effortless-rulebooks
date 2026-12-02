@@ -16,7 +16,9 @@
   let V = null;                                  // the view the server last gave
   let F = null;                                  // its facts, read off the rows through the patterns (readFacts)
   let G = null;                                  // the graph as last drawn: where everybody stands
+  const TABS = ['people', 'relationships', 'ontology', 'model'];
   let tab = localStorage.getItem('southpark.town-tab') || 'people';
+  if (!TABS.includes(tab)) tab = 'people';
   let selected = null;                           // the individual picked in the graph or on a card
   let lightKey = '';                             // what the pointer is on: 'rule:<id>', 'fact:<id>' or 'who:<id>'
   let drag = null;
@@ -760,14 +762,71 @@
     document.title = T('title');
     document.body.dataset.tab = tab;
     H.timing(V.ms);
-    $('tabs').innerHTML = ['people', 'relationships', 'model'].map((k) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${esc(T(`tab-${k}`))}</button>`).join('');
-    for (const k of ['people', 'relationships', 'model']) $(`tab-${k}`).hidden = k !== tab;
+    $('tabs').innerHTML = TABS.map((k) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${esc(T(`tab-${k}`))}</button>`).join('');
+    for (const k of TABS) $(`tab-${k}`).hidden = k !== tab;
     renderWorld();
     drawGraph();
     renderPeople();
     renderRelationships();
     renderGrids();
+    if (tab === 'ontology') renderOntology().catch((e) => { console.error(e); say(e.message, true); });
     explain().catch((e) => { console.error(e); say(e.message, true); });
+  }
+
+  // ---- the town as an ontology (tab "ontology"): rulebook-to-ontology over the live rows, and its two readings.
+  // Everything shown is the tool's: the properties and their axioms (from what ERBTables and ERBFields say), where
+  // each came from, what OWL 2 RL concludes, and what the SHACL checks find over the rows in hand.
+  const chip = (text, kind = '') => `<span class="chip ${kind}">${esc(text)}</span>`;
+  async function renderOntology() {
+    const O = await api('GET', '/api/sdlaf/ontology');
+    const label = (id) => (O.properties.find((p) => p.PropertyId === id) || {}).Label || id;
+    const axiomsOf = (id) => O.axioms.filter((a) => a.Property === id);
+    const props = O.properties.filter((p) => p.PropertyKind !== 'type');
+    $('ontology-terms').innerHTML = `<ul class="rows terms">${props.map((p) => {
+      const chips = [chip(T(p.PropertyKind === 'object' ? 'onto-links' : 'onto-holds'))];
+      if (p.HasOneCurrentValue && !p.RecordKind) chips.push(chip(T('onto-functional'), 'fx'));
+      if (p.HasOneCurrentValue && p.RecordKind) chips.push(chip(T('onto-one-current'), 'check'));
+      if (p.IsSymmetric) chips.push(chip(T('onto-symmetric')));
+      if (p.IsTransitive) chips.push(chip(T('onto-transitive')));
+      for (const a of axiomsOf(p.PropertyId)) chips.push(chip(T(`onto-${a.Kind}`, { first: label(a.First), second: label(a.Second) })));
+      if (p.DomainClass) chips.push(chip(T('onto-domain', { class: p.DomainClass })));
+      if (p.RangeClass) chips.push(chip(T('onto-range', { class: p.RangeClass })));
+      const from = Object.entries(O.from).filter(([term]) => term.endsWith(`:${p.PropertyId}`)).flatMap(([, f]) => f);
+      return `<li><b>${esc(p.PropertyId)}</b> ${chips.join(' ')}${from.length ? `<div class="hint">${esc(T('onto-from', { from: from.join('; ') }))}</div>` : ''}</li>`;
+    }).join('')}</ul><p class="hint">${esc(T('onto-edit-hint'))}</p>`;
+    const r = O.reading;
+    const fact = (c) => `<li>${esc(c.subject)} <i>${esc(c.property)}</i> ${esc(c.object)}</li>`;
+    const violation = (v) => `<li class="bad">${esc(v.focus)} <i>${esc(v.path)}</i>: ${esc(v.message)}</li>`;
+    $('ontology-worlds').innerHTML =
+      `<h3>${esc(T('world-open'))}</h3><p>${esc(T(r.consistent ? 'world-consistent' : 'world-inconsistent', { count: r.concluded_count }))}</p>` +
+      (r.contradictions.length ? `<ul class="rows">${r.contradictions.map((c) => `<li class="bad">${esc(c)}</li>`).join('')}</ul>` : '') +
+      `<details><summary>${esc(T('world-concluded', { count: r.concluded_count }))}</summary><ul class="rows">${r.concluded.map(fact).join('')}</ul></details>` +
+      `<h3>${esc(T('world-closed'))}</h3>${r.closed.length ? `<ul class="rows">${r.closed.map(violation).join('')}</ul>` : `<p>${esc(T('world-no-violations'))}</p>`}` +
+      `<h3>${esc(T('world-closed-after'))}</h3>${r.closed_after_reasoning.length ? `<ul class="rows">${r.closed_after_reasoning.map(violation).join('')}</ul>` : `<p>${esc(T('world-no-violations'))}</p>`}`;
+    const cases = V.tables.WorldCases ? [...V.tables.WorldCases.rows].sort((a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0)) : [];
+    $('world-cases').innerHTML = cases.map((c) => `<article class="world-case" data-case-id="${esc(c.WorldCaseId)}">
+      <h3>${esc(c.Title)}</h3><p class="question">${esc(c.Question)}</p>
+      <button type="button" data-ask-case="${esc(c.WorldCaseId)}">${esc(T('case-ask'))}</button>
+      <div class="case-answer" hidden></div></article>`).join('');
+  }
+  async function askCase(id) {
+    const box = document.querySelector(`[data-case-id="${CSS.escape(id)}"] .case-answer`);
+    box.hidden = false;
+    box.textContent = T('case-asking');
+    const A = await api('POST', '/api/sdlaf/ontology/case', { case: id });
+    const list = (items, show) => (items.length ? `<ul class="rows">${items.map((x) => `<li>${esc(show(x))}</li>`).join('')}</ul>` : `<p class="hint">${esc(T('case-nothing'))}</p>`);
+    const fact = (c) => `${c.subject} ${c.property} ${c.object}`;
+    const violation = (v) => `${v.focus} ${v.path}: ${v.message}`;
+    box.innerHTML =
+      (A.edits.length ? `<p class="hint">${esc(T('case-edits', { count: A.edits.length }))}</p><pre>${esc(JSON.stringify(A.edits, null, 1))}</pre>` : `<p class="hint">${esc(T('case-as-is'))}</p>`) +
+      `<div class="two-worlds"><section><h4>${esc(T('world-open'))}</h4><p>${esc(A.case.OpenWorldSays)}</p>` +
+      `<p class="hint">${esc(T(A.reading.consistent ? 'world-consistent' : 'world-inconsistent', { count: A.reading.concluded_count }))}</p>` +
+      (A.reading.contradictions.length ? `<ul class="rows">${A.reading.contradictions.map((c) => `<li class="bad">${esc(c)}</li>`).join('')}</ul>` : '') +
+      `<h5>${esc(T('case-added'))}</h5>${list(A.concluded.added, fact)}<h5>${esc(T('case-gone'))}</h5>${list(A.concluded.gone, fact)}</section>` +
+      `<section><h4>${esc(T('world-closed'))}</h4><p>${esc(A.case.ClosedWorldSays)}</p>` +
+      `<h5>${esc(T('case-violations-now'))}</h5>${list(A.reading.closed, violation)}` +
+      `<h5>${esc(T('world-closed-after'))}</h5>${list(A.reading.closed_after_reasoning, violation)}</section></div>` +
+      `<p class="lesson">${esc(A.case.Lesson)}</p>`;
   }
   // The explainer opens every value marked data-er-dag, computing its witness from the model's own rows (the ones
   // on this page, not the rulebook file's) with the model's own generated TypeScript.
@@ -832,6 +891,7 @@
     if (!b || b.closest('#app-header')) return;   // the header's own controls are the header's
     const d = b.dataset, personCard = b.closest('.person');
     if (d.tab) { tab = d.tab; localStorage.setItem('southpark.town-tab', tab); return render(); }
+    if (d.askCase) return askCase(d.askCase).catch((err) => say(err.message, true));
     if (d.select) return select(d.select, 'card');
     if (personCard && d.flag && d.on !== undefined && !d.recordSwitch) return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [d.flag]: d.on === '1' } }]);
     if (d.recordSwitch) return edit([{ op: 'patch', table: d.recordSwitch, key: d.key, values: { [d.flag]: d.on === '1' } }]);
