@@ -5,18 +5,18 @@
 | Metric | Value |
 |--------|-------|
 | Total Fields Tested | 276656 |
-| Passed | 276633 |
-| Failed | 23 |
+| Passed | 276656 |
+| Failed | 0 |
 | Score | 100.0% |
-| Duration | 5m 48s |
+| Duration | 5m 44s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
-| Scalar (calculated) | 173736 | 173757 | 100.0% |
+| Scalar (calculated) | 173757 | 173757 | 100.0% |
 | Lookup (INDEX/MATCH) | 79093 | 79093 | 100.0% |
-| Aggregation (COUNTIFS/SUMIFS) | 23804 | 23806 | 100.0% |
+| Aggregation (COUNTIFS/SUMIFS) | 23806 | 23806 | 100.0% |
 
 ## Results by Entity
 
@@ -692,22 +692,8 @@
 
 ### procedure_lens_views
 
-- Fields: 109/120 (90.8%)
+- Fields: 120/120 (100.0%)
 - Computed columns: name, procedure_current_version, lens_granularity_rank, view_granularity_rank, is_granularity_misfit, is_disconnected_silo, step_level_procedure_key, category_level_procedure_key
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| plv-convmaint-opsmgr | is_disconnected_silo | False | True |
-| plv-convmaint-trainer | is_disconnected_silo | False | True |
-| plv-deploy-ai | is_disconnected_silo | False | True |
-| plv-deploy-infra | is_disconnected_silo | False | True |
-| plv-deploy-pm | is_disconnected_silo | False | True |
-| plv-deploy-support | is_disconnected_silo | False | True |
-| plv-loto-auditor | is_disconnected_silo | False | True |
-| plv-loto-opsmgr | is_disconnected_silo | False | True |
-| plv-loto-strategic | is_disconnected_silo | False | True |
-| plv-loto-trainer | is_disconnected_silo | False | True |
-| plv-press-trainer | is_disconnected_silo | False | True |
 
 ### applicability_scopes
 
@@ -791,17 +777,8 @@
 
 ### consumer_system_syncs
 
-- Fields: 66/72 (91.7%)
+- Fields: 72/72 (100.0%)
 - Computed columns: name, system_audience, loaded_procedure, canonical_version, canonical_version_modified_at, loaded_version_creator, is_behind_canonical_version, predates_version_change, is_ai_fed_from_forked_copy, drops_provenance_in_transit, reaches_humans, reaches_machines
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| sync-copilot-loto2 | is_behind_canonical_version | False | True |
-| sync-copilot-press | is_behind_canonical_version | False | True |
-| sync-copilot-press | predates_version_change | True | False |
-| sync-graph-deploy | is_behind_canonical_version | False | True |
-| sync-graph-loto2 | is_behind_canonical_version | False | True |
-| sync-releasebot-deploy | is_behind_canonical_version | False | True |
 
 ### integration_pathways
 
@@ -815,13 +792,8 @@
 
 ### grounding_snapshots
 
-- Fields: 34/36 (94.4%)
+- Fields: 36/36 (100.0%)
 - Computed columns: name, is_governed, reasoner_run_count, consistent_reasoner_run_count, latest_materialized_at, served_without_consistency_check, served_before_materialization, assertion_count, stale_assignment_assertion_count, serves_stale_role_assignments, deprecated_as_current_count, serves_deprecated_as_current
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| snap-2026-07-15 | latest_materialized_at | 2026-07-15T05:00:00-05:00 | None |
-| snap-2026-07-15 | served_before_materialization | False | True |
 
 ### reasoner_runs
 
@@ -915,12 +887,8 @@
 
 ### governed_models
 
-- Fields: 349/350 (99.7%)
+- Fields: 350/350 (100.0%)
 - Computed columns: name, as_of_instant, days_since_registered, charter_count, current_charter_count, current_steward_role, current_steward_agent, current_authority_role, current_authority_agent, is_ownerless, is_ownerless_past_a_year, governance_lapsed, has_no_current_steward, has_no_current_authority, is_procedure_without_change_authority, last_steward_activity_at, days_since_steward_activity, is_unmaintained, documents_behind_count, is_not_kept_current, open_practice_drift_count, has_open_practice_drift, is_neglected_and_drifting, expert_found_drift_count, cq_review_count, last_cq_review_at, days_since_cq_review, cq_review_overdue, degradation_hidden_until_wrong_answer, baseline_question_count, requirements_spec_incomplete, collection_control_count, stewardship_control_count, retrieval_control_count, use_control_count, continuous_pipeline_stage_count, lacks_lifecycle_stage_control, pipeline_not_continuous, procedure_has_no_explicit_steps, is_unmanageable_undocumented_work, is_without_originating_use_case, pilot_count, is_adopted_without_pilot, requirements_expert_count, implementation_expert_count, publication_expert_count, maintenance_expert_count, experts_not_involved_throughout, real_data_mapping_run_count, is_implemented_without_real_data
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| gm-pko-rulebook | documents_behind_count | 2 | 5 |
 
 ### model_charters
 
@@ -979,14 +947,8 @@
 
 ### model_documents
 
-- Fields: 12/15 (80.0%)
+- Fields: 15/15 (100.0%)
 - Computed columns: name, model_current_release, is_behind_current_release
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| doc-article-coverage | is_behind_current_release | False | True |
-| doc-readme | is_behind_current_release | False | True |
-| doc-witness-loops | is_behind_current_release | False | True |
 
 ### staleness_query_runs
 

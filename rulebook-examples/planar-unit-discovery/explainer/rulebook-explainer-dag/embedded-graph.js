@@ -142,37 +142,43 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "DomainId": "euclidean-geometry",
         "DisplayName": "Euclidean Geometry",
         "RoleInModel": "ambient_space_and_metric",
-        "Description": "Points, configurations, distance, unit-distance predicate."
+        "Description": "Points, configurations, distance, unit-distance predicate.",
+        "Name": "euclidean-geometry"
       },
       {
         "DomainId": "graph-theory",
         "DisplayName": "Graph Theory",
         "RoleInModel": "combinatorial_shadow",
-        "Description": "Unit-distance graphs and edge counts."
+        "Description": "Unit-distance graphs and edge counts.",
+        "Name": "graph-theory"
       },
       {
         "DomainId": "algebraic-number-theory",
         "DisplayName": "Algebraic Number Theory",
         "RoleInModel": "source_of_structured_constructions",
-        "Description": "Number fields, rings of integers, prime ideals."
+        "Description": "Number fields, rings of integers, prime ideals.",
+        "Name": "algebraic-number-theory"
       },
       {
         "DomainId": "lattice-embeddings",
         "DisplayName": "Lattice Embeddings",
         "RoleInModel": "bridge_algebra_to_geometry",
-        "Description": "Minkowski lattices, short vectors, planar projection."
+        "Description": "Minkowski lattices, short vectors, planar projection.",
+        "Name": "lattice-embeddings"
       },
       {
         "DomainId": "asymptotic-combinatorics",
         "DisplayName": "Asymptotic Combinatorics",
         "RoleInModel": "growth_accounting",
-        "Description": "Construction families, growth sequences, lower bounds."
+        "Description": "Construction families, growth sequences, lower bounds.",
+        "Name": "asymptotic-combinatorics"
       },
       {
         "DomainId": "theorem-layer",
         "DisplayName": "Theorem Layer",
         "RoleInModel": "fixed_point_anchor",
-        "Description": "Theorem anchors and their bounds."
+        "Description": "Theorem anchors and their bounds.",
+        "Name": "theorem-layer"
       }
     ]
   },
@@ -221,21 +227,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "DisplayName": "Euclidean Plane R2",
         "Kind": "mathematical_context",
         "AssumptionsJSON": "{\"ambient_space\":\"R^2\",\"metric\":\"standard_euclidean\"}",
-        "Description": "Standard two-dimensional Euclidean geometry."
+        "Description": "Standard two-dimensional Euclidean geometry.",
+        "Name": "euclidean-plane-r2"
       },
       {
         "ContextId": "planar-unit-distance-problem",
         "DisplayName": "Planar Unit Distance Problem",
         "Kind": "problem_context",
         "AssumptionsJSON": "{\"object\":\"finite point sets in R^2\",\"edge_rule\":\"distance equals one\"}",
-        "Description": "Maximize the number of unit-distance pairs among n points in the plane."
+        "Description": "Maximize the number of unit-distance pairs among n points in the plane.",
+        "Name": "planar-unit-distance-problem"
       },
       {
         "ContextId": "superlinear-lower-bound",
         "DisplayName": "Superlinear Lower Bound",
         "Kind": "theorem_context",
         "AssumptionsJSON": "{\"target\":\"U(n) > n^(1+epsilon)\"}",
-        "Description": "The neighborhood anchored by the superlinear lower bound."
+        "Description": "The neighborhood anchored by the superlinear lower bound.",
+        "Name": "superlinear-lower-bound"
       }
     ]
   },
@@ -290,105 +299,120 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "DisplayName": "Triangle A",
         "X": 0,
         "Y": 0,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "triangle-a"
       },
       {
         "PointId": "tri-b",
         "DisplayName": "Triangle B",
         "X": 1,
         "Y": 0,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "triangle-b"
       },
       {
         "PointId": "tri-c",
         "DisplayName": "Triangle C",
         "X": 0.5,
         "Y": 0.8660254037844386,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "triangle-c"
       },
       {
         "PointId": "sq-a",
         "DisplayName": "Square A",
         "X": 0,
         "Y": 0,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "square-a"
       },
       {
         "PointId": "sq-b",
         "DisplayName": "Square B",
         "X": 1,
         "Y": 0,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "square-b"
       },
       {
         "PointId": "sq-c",
         "DisplayName": "Square C",
         "X": 1,
         "Y": 1,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "square-c"
       },
       {
         "PointId": "sq-d",
         "DisplayName": "Square D",
         "X": 0,
         "Y": 1,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "square-d"
       },
       {
         "PointId": "hept-0-center",
         "DisplayName": "Heptagon Center",
         "X": 0,
         "Y": 0,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "heptagon-center"
       },
       {
         "PointId": "hept-1",
         "DisplayName": "Heptagon Vertex 1",
         "X": 1,
         "Y": 0,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "heptagon-vertex-1"
       },
       {
         "PointId": "hept-2",
         "DisplayName": "Heptagon Vertex 2",
         "X": 0.6234898,
         "Y": 0.7818315,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "heptagon-vertex-2"
       },
       {
         "PointId": "hept-3",
         "DisplayName": "Heptagon Vertex 3",
         "X": -0.2225209,
         "Y": 0.9749279,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "heptagon-vertex-3"
       },
       {
         "PointId": "hept-4",
         "DisplayName": "Heptagon Vertex 4",
         "X": -0.9009689,
         "Y": 0.4338837,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "heptagon-vertex-4"
       },
       {
         "PointId": "hept-5",
         "DisplayName": "Heptagon Vertex 5",
         "X": -0.9009689,
         "Y": -0.4338837,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "heptagon-vertex-5"
       },
       {
         "PointId": "hept-6",
         "DisplayName": "Heptagon Vertex 6",
         "X": -0.2225209,
         "Y": -0.9749279,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "heptagon-vertex-6"
       },
       {
         "PointId": "hept-7",
         "DisplayName": "Heptagon Vertex 7",
         "X": 0.6234898,
         "Y": -0.7818315,
-        "Context": "euclidean-plane-r2"
+        "Context": "euclidean-plane-r2",
+        "Name": "heptagon-vertex-7"
       }
     ]
   },
@@ -478,17 +502,35 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PointSetId": "unit-triangle",
         "DisplayName": "Unit Triangle",
-        "Description": "Three vertices of an equilateral triangle with side 1."
+        "Description": "Three vertices of an equilateral triangle with side 1.",
+        "Name": "unit-triangle",
+        "PointCount": 3,
+        "UnitDistancePairCount": 3,
+        "MaxPossibleEdges": 3,
+        "EdgeDensity": 1.0,
+        "DensityExponentEstimate": 1.0
       },
       {
         "PointSetId": "unit-square",
         "DisplayName": "Unit Square",
-        "Description": "Four vertices of an axis-aligned unit square. Note: only 4 of 6 pairs are unit; the diagonals are sqrt(2)."
+        "Description": "Four vertices of an axis-aligned unit square. Note: only 4 of 6 pairs are unit; the diagonals are sqrt(2).",
+        "Name": "unit-square",
+        "PointCount": 4,
+        "UnitDistancePairCount": 4,
+        "MaxPossibleEdges": 6,
+        "EdgeDensity": 0.6666666666666666,
+        "DensityExponentEstimate": 1.0
       },
       {
         "PointSetId": "heptagon-with-center",
         "DisplayName": "Heptagon With Center",
-        "Description": "The σ_1 projection of {0, 1, ζ_7, ζ_7^2, …, ζ_7^6} from Z[ζ_7]'s Minkowski lattice: 7 unit-circle vertices plus the origin. Produces 7 spoke unit-distance pairs (center↔vertex); no vertex-vertex pairs are unit (closest chord is 2sin(π/7) ≈ 0.868). Demonstrates the Q(ζ_7) chain end-to-end but does NOT itself achieve density exponent > 1."
+        "Description": "The σ_1 projection of {0, 1, ζ_7, ζ_7^2, …, ζ_7^6} from Z[ζ_7]'s Minkowski lattice: 7 unit-circle vertices plus the origin. Produces 7 spoke unit-distance pairs (center↔vertex); no vertex-vertex pairs are unit (closest chord is 2sin(π/7) ≈ 0.868). Demonstrates the Q(ζ_7) chain end-to-end but does NOT itself achieve density exponent > 1.",
+        "Name": "heptagon-with-center",
+        "PointCount": 8,
+        "UnitDistancePairCount": 7,
+        "MaxPossibleEdges": 28,
+        "EdgeDensity": 0.25,
+        "DensityExponentEstimate": 0.9357849740192014
       }
     ]
   },
@@ -527,77 +569,92 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PointSetMemberId": "tri-mem-a",
         "PointSet": "unit-triangle",
-        "Point": "tri-a"
+        "Point": "tri-a",
+        "Name": "unit-triangle/tri-a"
       },
       {
         "PointSetMemberId": "tri-mem-b",
         "PointSet": "unit-triangle",
-        "Point": "tri-b"
+        "Point": "tri-b",
+        "Name": "unit-triangle/tri-b"
       },
       {
         "PointSetMemberId": "tri-mem-c",
         "PointSet": "unit-triangle",
-        "Point": "tri-c"
+        "Point": "tri-c",
+        "Name": "unit-triangle/tri-c"
       },
       {
         "PointSetMemberId": "sq-mem-a",
         "PointSet": "unit-square",
-        "Point": "sq-a"
+        "Point": "sq-a",
+        "Name": "unit-square/sq-a"
       },
       {
         "PointSetMemberId": "sq-mem-b",
         "PointSet": "unit-square",
-        "Point": "sq-b"
+        "Point": "sq-b",
+        "Name": "unit-square/sq-b"
       },
       {
         "PointSetMemberId": "sq-mem-c",
         "PointSet": "unit-square",
-        "Point": "sq-c"
+        "Point": "sq-c",
+        "Name": "unit-square/sq-c"
       },
       {
         "PointSetMemberId": "sq-mem-d",
         "PointSet": "unit-square",
-        "Point": "sq-d"
+        "Point": "sq-d",
+        "Name": "unit-square/sq-d"
       },
       {
         "PointSetMemberId": "hept-mem-0",
         "PointSet": "heptagon-with-center",
-        "Point": "hept-0-center"
+        "Point": "hept-0-center",
+        "Name": "heptagon-with-center/hept-0-center"
       },
       {
         "PointSetMemberId": "hept-mem-1",
         "PointSet": "heptagon-with-center",
-        "Point": "hept-1"
+        "Point": "hept-1",
+        "Name": "heptagon-with-center/hept-1"
       },
       {
         "PointSetMemberId": "hept-mem-2",
         "PointSet": "heptagon-with-center",
-        "Point": "hept-2"
+        "Point": "hept-2",
+        "Name": "heptagon-with-center/hept-2"
       },
       {
         "PointSetMemberId": "hept-mem-3",
         "PointSet": "heptagon-with-center",
-        "Point": "hept-3"
+        "Point": "hept-3",
+        "Name": "heptagon-with-center/hept-3"
       },
       {
         "PointSetMemberId": "hept-mem-4",
         "PointSet": "heptagon-with-center",
-        "Point": "hept-4"
+        "Point": "hept-4",
+        "Name": "heptagon-with-center/hept-4"
       },
       {
         "PointSetMemberId": "hept-mem-5",
         "PointSet": "heptagon-with-center",
-        "Point": "hept-5"
+        "Point": "hept-5",
+        "Name": "heptagon-with-center/hept-5"
       },
       {
         "PointSetMemberId": "hept-mem-6",
         "PointSet": "heptagon-with-center",
-        "Point": "hept-6"
+        "Point": "hept-6",
+        "Name": "heptagon-with-center/hept-6"
       },
       {
         "PointSetMemberId": "hept-mem-7",
         "PointSet": "heptagon-with-center",
-        "Point": "hept-7"
+        "Point": "hept-7",
+        "Name": "heptagon-with-center/hept-7"
       }
     ]
   },
@@ -739,112 +796,320 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "PointSet": "unit-triangle",
         "PointA": "tri-a",
         "PointB": "tri-b",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "unit-triangle/tri-a-tri-b",
+        "PointAX": 0,
+        "PointAY": 0,
+        "PointBX": 1,
+        "PointBY": 0,
+        "DeltaX": 1,
+        "DeltaY": 0,
+        "DeltaXSquared": 1.0,
+        "DeltaYSquared": 0.0,
+        "DistanceSquared": 1.0,
+        "Distance": 1.0,
+        "DistanceFromUnit": 0.0,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "tri-ac",
         "PointSet": "unit-triangle",
         "PointA": "tri-a",
         "PointB": "tri-c",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "unit-triangle/tri-a-tri-c",
+        "PointAX": 0,
+        "PointAY": 0,
+        "PointBX": 0.5,
+        "PointBY": 0.8660254037844386,
+        "DeltaX": 0.5,
+        "DeltaY": 0.8660254037844386,
+        "DeltaXSquared": 0.25,
+        "DeltaYSquared": 0.7499999999999999,
+        "DistanceSquared": 0.9999999999999999,
+        "Distance": 1.0,
+        "DistanceFromUnit": 1e-16,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "tri-bc",
         "PointSet": "unit-triangle",
         "PointA": "tri-b",
         "PointB": "tri-c",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "unit-triangle/tri-b-tri-c",
+        "PointAX": 1,
+        "PointAY": 0,
+        "PointBX": 0.5,
+        "PointBY": 0.8660254037844386,
+        "DeltaX": -0.5,
+        "DeltaY": 0.8660254037844386,
+        "DeltaXSquared": 0.25,
+        "DeltaYSquared": 0.7499999999999999,
+        "DistanceSquared": 0.9999999999999999,
+        "Distance": 1.0,
+        "DistanceFromUnit": 1e-16,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "sq-ab",
         "PointSet": "unit-square",
         "PointA": "sq-a",
         "PointB": "sq-b",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "unit-square/sq-a-sq-b",
+        "PointAX": 0,
+        "PointAY": 0,
+        "PointBX": 1,
+        "PointBY": 0,
+        "DeltaX": 1,
+        "DeltaY": 0,
+        "DeltaXSquared": 1.0,
+        "DeltaYSquared": 0.0,
+        "DistanceSquared": 1.0,
+        "Distance": 1.0,
+        "DistanceFromUnit": 0.0,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "sq-bc",
         "PointSet": "unit-square",
         "PointA": "sq-b",
         "PointB": "sq-c",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "unit-square/sq-b-sq-c",
+        "PointAX": 1,
+        "PointAY": 0,
+        "PointBX": 1,
+        "PointBY": 1,
+        "DeltaX": 0,
+        "DeltaY": 1,
+        "DeltaXSquared": 0.0,
+        "DeltaYSquared": 1.0,
+        "DistanceSquared": 1.0,
+        "Distance": 1.0,
+        "DistanceFromUnit": 0.0,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "sq-cd",
         "PointSet": "unit-square",
         "PointA": "sq-c",
         "PointB": "sq-d",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "unit-square/sq-c-sq-d",
+        "PointAX": 1,
+        "PointAY": 1,
+        "PointBX": 0,
+        "PointBY": 1,
+        "DeltaX": -1,
+        "DeltaY": 0,
+        "DeltaXSquared": 1.0,
+        "DeltaYSquared": 0.0,
+        "DistanceSquared": 1.0,
+        "Distance": 1.0,
+        "DistanceFromUnit": 0.0,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "sq-da",
         "PointSet": "unit-square",
         "PointA": "sq-d",
         "PointB": "sq-a",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "unit-square/sq-d-sq-a",
+        "PointAX": 0,
+        "PointAY": 1,
+        "PointBX": 0,
+        "PointBY": 0,
+        "DeltaX": 0,
+        "DeltaY": -1,
+        "DeltaXSquared": 0.0,
+        "DeltaYSquared": 1.0,
+        "DistanceSquared": 1.0,
+        "Distance": 1.0,
+        "DistanceFromUnit": 0.0,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "sq-ac",
         "PointSet": "unit-square",
         "PointA": "sq-a",
         "PointB": "sq-c",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "unit-square/sq-a-sq-c",
+        "PointAX": 0,
+        "PointAY": 0,
+        "PointBX": 1,
+        "PointBY": 1,
+        "DeltaX": 1,
+        "DeltaY": 1,
+        "DeltaXSquared": 1.0,
+        "DeltaYSquared": 1.0,
+        "DistanceSquared": 2.0,
+        "Distance": 1.414213562373095,
+        "DistanceFromUnit": 1.0,
+        "IsUnitDistance": false
       },
       {
         "PointPairId": "sq-bd",
         "PointSet": "unit-square",
         "PointA": "sq-b",
         "PointB": "sq-d",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "unit-square/sq-b-sq-d",
+        "PointAX": 1,
+        "PointAY": 0,
+        "PointBX": 0,
+        "PointBY": 1,
+        "DeltaX": -1,
+        "DeltaY": 1,
+        "DeltaXSquared": 1.0,
+        "DeltaYSquared": 1.0,
+        "DistanceSquared": 2.0,
+        "Distance": 1.414213562373095,
+        "DistanceFromUnit": 1.0,
+        "IsUnitDistance": false
       },
       {
         "PointPairId": "hept-spoke-1",
         "PointSet": "heptagon-with-center",
         "PointA": "hept-0-center",
         "PointB": "hept-1",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "heptagon-with-center/hept-0-center-hept-1",
+        "PointAX": 0,
+        "PointAY": 0,
+        "PointBX": 1,
+        "PointBY": 0,
+        "DeltaX": 1,
+        "DeltaY": 0,
+        "DeltaXSquared": 1.0,
+        "DeltaYSquared": 0.0,
+        "DistanceSquared": 1.0,
+        "Distance": 1.0,
+        "DistanceFromUnit": 0.0,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "hept-spoke-2",
         "PointSet": "heptagon-with-center",
         "PointA": "hept-0-center",
         "PointB": "hept-2",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "heptagon-with-center/hept-0-center-hept-2",
+        "PointAX": 0,
+        "PointAY": 0,
+        "PointBX": 0.6234898,
+        "PointBY": 0.7818315,
+        "DeltaX": 0.6234898,
+        "DeltaY": 0.7818315,
+        "DeltaXSquared": 0.38873953070404,
+        "DeltaYSquared": 0.61126049439225,
+        "DistanceSquared": 1.00000002509629,
+        "Distance": 1.000000012548145,
+        "DistanceFromUnit": 2.509629e-08,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "hept-spoke-3",
         "PointSet": "heptagon-with-center",
         "PointA": "hept-0-center",
         "PointB": "hept-3",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "heptagon-with-center/hept-0-center-hept-3",
+        "PointAX": 0,
+        "PointAY": 0,
+        "PointBX": -0.2225209,
+        "PointBY": 0.9749279,
+        "DeltaX": -0.2225209,
+        "DeltaY": 0.9749279,
+        "DeltaXSquared": 0.04951555093681,
+        "DeltaYSquared": 0.95048441019841,
+        "DistanceSquared": 0.99999996113522,
+        "Distance": 0.9999999805676099,
+        "DistanceFromUnit": 3.886478e-08,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "hept-spoke-4",
         "PointSet": "heptagon-with-center",
         "PointA": "hept-0-center",
         "PointB": "hept-4",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "heptagon-with-center/hept-0-center-hept-4",
+        "PointAX": 0,
+        "PointAY": 0,
+        "PointBX": -0.9009689,
+        "PointBY": 0.4338837,
+        "DeltaX": -0.9009689,
+        "DeltaY": 0.4338837,
+        "DeltaXSquared": 0.81174495876721,
+        "DeltaYSquared": 0.18825506512569,
+        "DistanceSquared": 1.0000000238929,
+        "Distance": 1.0000000119464498,
+        "DistanceFromUnit": 2.38929e-08,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "hept-spoke-5",
         "PointSet": "heptagon-with-center",
         "PointA": "hept-0-center",
         "PointB": "hept-5",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "heptagon-with-center/hept-0-center-hept-5",
+        "PointAX": 0,
+        "PointAY": 0,
+        "PointBX": -0.9009689,
+        "PointBY": -0.4338837,
+        "DeltaX": -0.9009689,
+        "DeltaY": -0.4338837,
+        "DeltaXSquared": 0.81174495876721,
+        "DeltaYSquared": 0.18825506512569,
+        "DistanceSquared": 1.0000000238929,
+        "Distance": 1.0000000119464498,
+        "DistanceFromUnit": 2.38929e-08,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "hept-spoke-6",
         "PointSet": "heptagon-with-center",
         "PointA": "hept-0-center",
         "PointB": "hept-6",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "heptagon-with-center/hept-0-center-hept-6",
+        "PointAX": 0,
+        "PointAY": 0,
+        "PointBX": -0.2225209,
+        "PointBY": -0.9749279,
+        "DeltaX": -0.2225209,
+        "DeltaY": -0.9749279,
+        "DeltaXSquared": 0.04951555093681,
+        "DeltaYSquared": 0.95048441019841,
+        "DistanceSquared": 0.99999996113522,
+        "Distance": 0.9999999805676099,
+        "DistanceFromUnit": 3.886478e-08,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "hept-spoke-7",
         "PointSet": "heptagon-with-center",
         "PointA": "hept-0-center",
         "PointB": "hept-7",
-        "Tolerance": 0.0001
+        "Tolerance": 0.0001,
+        "Name": "heptagon-with-center/hept-0-center-hept-7",
+        "PointAX": 0,
+        "PointAY": 0,
+        "PointBX": 0.6234898,
+        "PointBY": -0.7818315,
+        "DeltaX": 0.6234898,
+        "DeltaY": -0.7818315,
+        "DeltaXSquared": 0.38873953070404,
+        "DeltaYSquared": 0.61126049439225,
+        "DistanceSquared": 1.00000002509629,
+        "Distance": 1.000000012548145,
+        "DistanceFromUnit": 2.509629e-08,
+        "IsUnitDistance": true
       },
       {
         "PointPairId": "hept-chord-12",
@@ -852,7 +1117,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "PointA": "hept-1",
         "PointB": "hept-2",
         "Tolerance": 0.0001,
-        "Description": "Adjacent-vertex chord: length 2sin(π/7) ≈ 0.868 — NOT unit."
+        "Description": "Adjacent-vertex chord: length 2sin(π/7) ≈ 0.868 — NOT unit.",
+        "Name": "heptagon-with-center/hept-1-hept-2",
+        "PointAX": 1,
+        "PointAY": 0,
+        "PointBX": 0.6234898,
+        "PointBY": 0.7818315,
+        "DeltaX": -0.3765102,
+        "DeltaY": 0.7818315,
+        "DeltaXSquared": 0.14175993070404,
+        "DeltaYSquared": 0.61126049439225,
+        "DistanceSquared": 0.75302042509629,
+        "Distance": 0.8677674948373498,
+        "DistanceFromUnit": 0.24697957490371,
+        "IsUnitDistance": false
       },
       {
         "PointPairId": "hept-chord-13",
@@ -860,7 +1138,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "PointA": "hept-1",
         "PointB": "hept-3",
         "Tolerance": 0.0001,
-        "Description": "Two-apart chord: length 2sin(2π/7) ≈ 1.564 — NOT unit."
+        "Description": "Two-apart chord: length 2sin(2π/7) ≈ 1.564 — NOT unit.",
+        "Name": "heptagon-with-center/hept-1-hept-3",
+        "PointAX": 1,
+        "PointAY": 0,
+        "PointBX": -0.2225209,
+        "PointBY": 0.9749279,
+        "DeltaX": -1.2225209,
+        "DeltaY": 0.9749279,
+        "DeltaXSquared": 1.49455735093681,
+        "DeltaYSquared": 0.95048441019841,
+        "DistanceSquared": 2.44504176113522,
+        "Distance": 1.5636629307927012,
+        "DistanceFromUnit": 1.44504176113522,
+        "IsUnitDistance": false
       }
     ]
   },
@@ -929,15 +1220,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "data": [
       {
         "UnitDistanceGraphId": "g-tri",
-        "PointSet": "unit-triangle"
+        "PointSet": "unit-triangle",
+        "Name": "unit-triangle-graph",
+        "VertexCount": 3,
+        "EdgeCount": 3,
+        "MaxPossibleEdges": 3,
+        "EdgeDensity": 1.0,
+        "DensityExponentEstimate": 1.0
       },
       {
         "UnitDistanceGraphId": "g-sq",
-        "PointSet": "unit-square"
+        "PointSet": "unit-square",
+        "Name": "unit-square-graph",
+        "VertexCount": 4,
+        "EdgeCount": 4,
+        "MaxPossibleEdges": 6,
+        "EdgeDensity": 0.6666666666666666,
+        "DensityExponentEstimate": 1.0
       },
       {
         "UnitDistanceGraphId": "g-heptagon-center",
-        "PointSet": "heptagon-with-center"
+        "PointSet": "heptagon-with-center",
+        "Name": "heptagon-with-center-graph",
+        "VertexCount": 8,
+        "EdgeCount": 7,
+        "MaxPossibleEdges": 28,
+        "EdgeDensity": 0.25,
+        "DensityExponentEstimate": 0.9357849740192014
       }
     ]
   },
@@ -1088,7 +1397,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Discriminant": -3,
         "ClassNumber": 1,
         "SignatureRealEmbeddings": 0,
-        "SignatureComplexEmbeddings": 1
+        "SignatureComplexEmbeddings": 1,
+        "Name": "q(sqrt(-3))",
+        "AmbientLatticeDimension": 2,
+        "IsTotallyReal": false,
+        "IsTotallyComplex": true,
+        "IsPID": true,
+        "SmallNormPrimeIdealCount": 2,
+        "GolodShafarevichPassingCount": 1,
+        "SatisfiesGolodShafarevich": true,
+        "IsAlgebraicSourceCandidate": true,
+        "FieldEmbeddingCount": 2,
+        "FieldEmbeddingCountMatchesSignature": false
       },
       {
         "NumberFieldId": "q-zeta-7",
@@ -1098,7 +1418,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Discriminant": -16807,
         "ClassNumber": 1,
         "SignatureRealEmbeddings": 0,
-        "SignatureComplexEmbeddings": 3
+        "SignatureComplexEmbeddings": 3,
+        "Name": "q(zeta_7)",
+        "AmbientLatticeDimension": 6,
+        "IsTotallyReal": false,
+        "IsTotallyComplex": true,
+        "IsPID": true,
+        "SmallNormPrimeIdealCount": 4,
+        "GolodShafarevichPassingCount": 1,
+        "SatisfiesGolodShafarevich": true,
+        "IsAlgebraicSourceCandidate": true,
+        "FieldEmbeddingCount": 4,
+        "FieldEmbeddingCountMatchesSignature": false
       }
     ]
   },
@@ -1163,7 +1494,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "GeneratorDescription": "(2)",
         "Norm": 4,
         "NormThreshold": 10,
-        "SplitsCompletely": false
+        "SplitsCompletely": false,
+        "Name": "q-sqrt-neg3/(2)",
+        "IsSmallNorm": true
       },
       {
         "PrimeIdealId": "q-sqrt-neg3-p3",
@@ -1171,7 +1504,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "GeneratorDescription": "(sqrt(-3))",
         "Norm": 3,
         "NormThreshold": 10,
-        "SplitsCompletely": false
+        "SplitsCompletely": false,
+        "Name": "q-sqrt-neg3/(sqrt(-3))",
+        "IsSmallNorm": true
       },
       {
         "PrimeIdealId": "q-sqrt-neg3-p7",
@@ -1179,7 +1514,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "GeneratorDescription": "(7)",
         "Norm": 49,
         "NormThreshold": 10,
-        "SplitsCompletely": true
+        "SplitsCompletely": true,
+        "Name": "q-sqrt-neg3/(7)",
+        "IsSmallNorm": false
       },
       {
         "PrimeIdealId": "q-sqrt-neg3-p5-pending",
@@ -1187,7 +1524,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "GeneratorDescription": "(5) — splitting behavior named but not yet computed",
         "Norm": 25,
         "NormThreshold": 10,
-        "SplitsCompletely": null
+        "SplitsCompletely": null,
+        "Name": "q-sqrt-neg3/(5) — splitting behavior named but not yet computed",
+        "IsSmallNorm": false
       },
       {
         "PrimeIdealId": "q-zeta-7-p7-ramified",
@@ -1195,7 +1534,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "GeneratorDescription": "(1 - ζ_7) — the unique prime above 7, fully ramified (e=6, f=1)",
         "Norm": 7,
         "NormThreshold": 30,
-        "SplitsCompletely": false
+        "SplitsCompletely": false,
+        "Name": "q-zeta-7/(1 - ζ_7) — the unique prime above 7, fully ramified (e=6, f=1)",
+        "IsSmallNorm": true
       },
       {
         "PrimeIdealId": "q-zeta-7-p2-a",
@@ -1203,7 +1544,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "GeneratorDescription": "one of two primes above 2; ord_7(2)=3 so f=3, e=1, two distinct primes of norm 8",
         "Norm": 8,
         "NormThreshold": 30,
-        "SplitsCompletely": false
+        "SplitsCompletely": false,
+        "Name": "q-zeta-7/one of two primes above 2; ord_7(2)=3 so f=3, e=1, two distinct primes of norm 8",
+        "IsSmallNorm": true
       },
       {
         "PrimeIdealId": "q-zeta-7-p2-b",
@@ -1211,7 +1554,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "GeneratorDescription": "the second prime above 2",
         "Norm": 8,
         "NormThreshold": 30,
-        "SplitsCompletely": false
+        "SplitsCompletely": false,
+        "Name": "q-zeta-7/the second prime above 2",
+        "IsSmallNorm": true
       },
       {
         "PrimeIdealId": "q-zeta-7-p29-witness",
@@ -1219,7 +1564,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "GeneratorDescription": "one of six primes above 29; 29 ≡ 1 (mod 7) so 29 splits completely (e=1, f=1, g=6)",
         "Norm": 29,
         "NormThreshold": 30,
-        "SplitsCompletely": true
+        "SplitsCompletely": true,
+        "Name": "q-zeta-7/one of six primes above 29; 29 ≡ 1 (mod 7) so 29 splits completely (e=1, f=1, g=6)",
+        "IsSmallNorm": true
       }
     ]
   },
@@ -1375,7 +1722,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "NumberField": "q-sqrt-neg3",
         "Determinant": 1.7320508075688772,
         "GramMatrixJSON": "[[1,0],[0,3]]",
-        "ShortVectorThresholdSquared": 4
+        "ShortVectorThresholdSquared": 4,
+        "Name": "q-sqrt-neg3-lattice",
+        "Dimension": 2,
+        "FieldDiscriminant": -3,
+        "DeterminantSquared": 2.9999999999999996,
+        "AbsoluteFieldDiscriminant": 3,
+        "DeterminantSquaredEqualsDiscriminant": true,
+        "ShortVectorCount": 3,
+        "SourceFieldDegree": 2,
+        "SourceFieldSatisfiesGolodShafarevich": true,
+        "SourceFieldIsAlgebraicSourceCandidate": true,
+        "ProjectionCount": 3,
+        "HasAnyPlanarProjection": true,
+        "IsLoadBearingForUnitDistanceConstruction": true
       },
       {
         "MinkowskiLatticeId": "lat-q-zeta-7",
@@ -1383,7 +1743,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Determinant": 129.64181424216494,
         "GramMatrixJSON": "[[2,-1,0,0,0,-1],[-1,2,-1,0,0,0],[0,-1,2,-1,0,0],[0,0,-1,2,-1,0],[0,0,0,-1,2,-1],[-1,0,0,0,-1,2]]",
         "ShortVectorThresholdSquared": 4,
-        "Description": "Minkowski lattice of Z[ζ_7] under the canonical embedding into R^6. Determinant sqrt(16807) ≈ 129.642 (= sqrt of |disc(K)|). The Gram matrix is stylized as the cyclotomic-like circulant pattern; the real Z[ζ_7] Gram on the power basis is integral but the entries are not as clean."
+        "Description": "Minkowski lattice of Z[ζ_7] under the canonical embedding into R^6. Determinant sqrt(16807) ≈ 129.642 (= sqrt of |disc(K)|). The Gram matrix is stylized as the cyclotomic-like circulant pattern; the real Z[ζ_7] Gram on the power basis is integral but the entries are not as clean.",
+        "Name": "q-zeta-7-lattice",
+        "Dimension": 6,
+        "FieldDiscriminant": -16807,
+        "DeterminantSquared": 16807.0,
+        "AbsoluteFieldDiscriminant": 16807,
+        "DeterminantSquaredEqualsDiscriminant": true,
+        "ShortVectorCount": 4,
+        "SourceFieldDegree": 6,
+        "SourceFieldSatisfiesGolodShafarevich": true,
+        "SourceFieldIsAlgebraicSourceCandidate": true,
+        "ProjectionCount": 2,
+        "HasAnyPlanarProjection": true,
+        "IsLoadBearingForUnitDistanceConstruction": true
       }
     ]
   },
@@ -1446,62 +1819,92 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ShortVectorId": "lat-q-sqrt-neg3-v1",
         "MinkowskiLattice": "lat-q-sqrt-neg3",
         "CoordsJSON": "[1,0]",
-        "NormSquared": 1
+        "NormSquared": 1,
+        "Name": "lat-q-sqrt-neg3/[1,0]",
+        "ThresholdSquared": 4,
+        "IsShort": true
       },
       {
         "ShortVectorId": "lat-q-sqrt-neg3-v2",
         "MinkowskiLattice": "lat-q-sqrt-neg3",
         "CoordsJSON": "[0,1]",
-        "NormSquared": 3
+        "NormSquared": 3,
+        "Name": "lat-q-sqrt-neg3/[0,1]",
+        "ThresholdSquared": 4,
+        "IsShort": true
       },
       {
         "ShortVectorId": "lat-q-sqrt-neg3-v3",
         "MinkowskiLattice": "lat-q-sqrt-neg3",
         "CoordsJSON": "[2,0]",
-        "NormSquared": 4
+        "NormSquared": 4,
+        "Name": "lat-q-sqrt-neg3/[2,0]",
+        "ThresholdSquared": 4,
+        "IsShort": true
       },
       {
         "ShortVectorId": "lat-q-sqrt-neg3-v4",
         "MinkowskiLattice": "lat-q-sqrt-neg3",
         "CoordsJSON": "[3,0]",
-        "NormSquared": 9
+        "NormSquared": 9,
+        "Name": "lat-q-sqrt-neg3/[3,0]",
+        "ThresholdSquared": 4,
+        "IsShort": false
       },
       {
         "ShortVectorId": "lat-q-zeta-7-v-zeta0",
         "MinkowskiLattice": "lat-q-zeta-7",
         "CoordsJSON": "[1,0,1,0,1,0]",
-        "NormSquared": 3
+        "NormSquared": 3,
+        "Name": "lat-q-zeta-7/[1,0,1,0,1,0]",
+        "ThresholdSquared": 4,
+        "IsShort": true
       },
       {
         "ShortVectorId": "lat-q-zeta-7-v-zeta1",
         "MinkowskiLattice": "lat-q-zeta-7",
         "CoordsJSON": "[0.6234898,0.7818315,-0.2225209,0.9749279,-0.9009689,0.4338837]",
-        "NormSquared": 3
+        "NormSquared": 3,
+        "Name": "lat-q-zeta-7/[0.6234898,0.7818315,-0.2225209,0.9749279,-0.9009689,0.4338837]",
+        "ThresholdSquared": 4,
+        "IsShort": true
       },
       {
         "ShortVectorId": "lat-q-zeta-7-v-zeta2",
         "MinkowskiLattice": "lat-q-zeta-7",
         "CoordsJSON": "[-0.2225209,0.9749279,-0.9009689,-0.4338837,0.6234898,-0.7818315]",
-        "NormSquared": 3
+        "NormSquared": 3,
+        "Name": "lat-q-zeta-7/[-0.2225209,0.9749279,-0.9009689,-0.4338837,0.6234898,-0.7818315]",
+        "ThresholdSquared": 4,
+        "IsShort": true
       },
       {
         "ShortVectorId": "lat-q-zeta-7-v-zeta3",
         "MinkowskiLattice": "lat-q-zeta-7",
         "CoordsJSON": "[-0.9009689,0.4338837,0.6234898,-0.7818315,-0.2225209,-0.9749279]",
-        "NormSquared": 3
+        "NormSquared": 3,
+        "Name": "lat-q-zeta-7/[-0.9009689,0.4338837,0.6234898,-0.7818315,-0.2225209,-0.9749279]",
+        "ThresholdSquared": 4,
+        "IsShort": true
       },
       {
         "ShortVectorId": "lat-q-zeta-7-v-difference-small",
         "MinkowskiLattice": "lat-q-zeta-7",
         "CoordsJSON": "[0.3765102,-0.7818315,1.2225209,-0.9749279,1.9009689,-0.4338837]",
         "NormSquared": 6,
-        "Description": "Image of (1 - ζ_7) under Minkowski; just above the short-vector threshold (squared norm 6 > 4)."
+        "Description": "Image of (1 - ζ_7) under Minkowski; just above the short-vector threshold (squared norm 6 > 4).",
+        "Name": "lat-q-zeta-7/[0.3765102,-0.7818315,1.2225209,-0.9749279,1.9009689,-0.4338837]",
+        "ThresholdSquared": 4,
+        "IsShort": false
       },
       {
         "ShortVectorId": "lat-q-zeta-7-v-large",
         "MinkowskiLattice": "lat-q-zeta-7",
         "CoordsJSON": "[2,0,2,0,2,0]",
-        "NormSquared": 12
+        "NormSquared": 12,
+        "Name": "lat-q-zeta-7/[2,0,2,0,2,0]",
+        "ThresholdSquared": 4,
+        "IsShort": false
       }
     ]
   },
@@ -1598,14 +2001,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "DisplayName": "Sqrt Lattice Projection",
         "DescriptionOfNthMember": "Project the first n short vectors of the Minkowski lattice of Q(sqrt(-3)) into R^2 via the embedding's first two real coordinates.",
         "SourceNumberField": "q-sqrt-neg3",
-        "SourceMinkowskiLattice": "lat-q-sqrt-neg3"
+        "SourceMinkowskiLattice": "lat-q-sqrt-neg3",
+        "Name": "sqrt-lattice-projection",
+        "InstanceCount": 2,
+        "SourceFieldSatisfiesGolodShafarevich": true,
+        "SourceLatticeIsLoadBearing": true,
+        "IsAlgebraicConstruction": true
       },
       {
         "ConstructionFamilyId": "zeta7-sigma1-projection",
         "DisplayName": "Q(ζ_7) σ_1 Projection",
         "DescriptionOfNthMember": "Project the n smallest elements of Z[ζ_7] under σ_1 into R^2. The n=8 instance is the heptagon-with-center; larger n loads additional non-unit lattice elements (sums and differences). Sawin-style higher n configurations involve restricting to elements with controlled multi-σ norms — not loaded here.",
         "SourceNumberField": "q-zeta-7",
-        "SourceMinkowskiLattice": "lat-q-zeta-7"
+        "SourceMinkowskiLattice": "lat-q-zeta-7",
+        "Name": "q(ζ_7)-σ_1-projection",
+        "InstanceCount": 1,
+        "SourceFieldSatisfiesGolodShafarevich": true,
+        "SourceLatticeIsLoadBearing": true,
+        "IsAlgebraicConstruction": true
       },
       {
         "ConstructionFamilyId": "non-algebraic-baseline",
@@ -1613,7 +2026,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "DescriptionOfNthMember": "A purely geometric family (unit triangle, unit square, etc.) with no algebraic source. Used as a contrast — IsAlgebraicConstruction is FALSE for this family.",
         "SourceNumberField": null,
         "SourceMinkowskiLattice": null,
-        "Description": "Coverage row: a non-algebraic family. Its instances point at PointSets that aren't projections of any lattice."
+        "Description": "Coverage row: a non-algebraic family. Its instances point at PointSets that aren't projections of any lattice.",
+        "Name": "non-algebraic-baseline",
+        "InstanceCount": 2,
+        "SourceFieldSatisfiesGolodShafarevich": null,
+        "SourceLatticeIsLoadBearing": null,
+        "IsAlgebraicConstruction": false
       }
     ]
   },
@@ -1710,31 +2128,71 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ConstructionInstanceId": "sqrt-lat-n3",
         "ConstructionFamily": "sqrt-lattice-projection",
         "ParamN": 3,
-        "PointSet": "unit-triangle"
+        "PointSet": "unit-triangle",
+        "Name": "sqrt-lattice-projection-n3",
+        "PointCount": 3,
+        "EdgeCount": 3,
+        "DensityExponentEstimate": 1.0,
+        "ParamNMatchesPointCount": true,
+        "FamilyIsAlgebraic": true,
+        "IsExplicitSuperlinear": false,
+        "IsAlgebraicSuperlinearWitness": false
       },
       {
         "ConstructionInstanceId": "sqrt-lat-n4",
         "ConstructionFamily": "sqrt-lattice-projection",
         "ParamN": 4,
-        "PointSet": "unit-square"
+        "PointSet": "unit-square",
+        "Name": "sqrt-lattice-projection-n4",
+        "PointCount": 4,
+        "EdgeCount": 4,
+        "DensityExponentEstimate": 1.0,
+        "ParamNMatchesPointCount": true,
+        "FamilyIsAlgebraic": true,
+        "IsExplicitSuperlinear": false,
+        "IsAlgebraicSuperlinearWitness": false
       },
       {
         "ConstructionInstanceId": "zeta7-n8-heptagon",
         "ConstructionFamily": "zeta7-sigma1-projection",
         "ParamN": 8,
-        "PointSet": "heptagon-with-center"
+        "PointSet": "heptagon-with-center",
+        "Name": "zeta7-sigma1-projection-n8",
+        "PointCount": 8,
+        "EdgeCount": 7,
+        "DensityExponentEstimate": 0.9357849740192014,
+        "ParamNMatchesPointCount": true,
+        "FamilyIsAlgebraic": true,
+        "IsExplicitSuperlinear": false,
+        "IsAlgebraicSuperlinearWitness": false
       },
       {
         "ConstructionInstanceId": "non-algebraic-tri",
         "ConstructionFamily": "non-algebraic-baseline",
         "ParamN": 3,
-        "PointSet": "unit-triangle"
+        "PointSet": "unit-triangle",
+        "Name": "non-algebraic-baseline-n3",
+        "PointCount": 3,
+        "EdgeCount": 3,
+        "DensityExponentEstimate": 1.0,
+        "ParamNMatchesPointCount": true,
+        "FamilyIsAlgebraic": false,
+        "IsExplicitSuperlinear": false,
+        "IsAlgebraicSuperlinearWitness": false
       },
       {
         "ConstructionInstanceId": "non-algebraic-sq",
         "ConstructionFamily": "non-algebraic-baseline",
         "ParamN": 4,
-        "PointSet": "unit-square"
+        "PointSet": "unit-square",
+        "Name": "non-algebraic-baseline-n4",
+        "PointCount": 4,
+        "EdgeCount": 4,
+        "DensityExponentEstimate": 1.0,
+        "ParamNMatchesPointCount": true,
+        "FamilyIsAlgebraic": false,
+        "IsExplicitSuperlinear": false,
+        "IsAlgebraicSuperlinearWitness": false
       }
     ]
   },
@@ -1794,15 +2252,30 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "data": [
       {
         "GrowthSequenceId": "sqrt-lat-growth",
-        "ConstructionFamily": "sqrt-lattice-projection"
+        "ConstructionFamily": "sqrt-lattice-projection",
+        "Name": "sqrt-lattice-projection-growth",
+        "ObservedInstanceCount": 2,
+        "MaxParamN": 4,
+        "MaxEdgeCount": 4,
+        "MaxObservedDensityExponentEstimate": 1.0
       },
       {
         "GrowthSequenceId": "zeta7-sigma1-growth",
-        "ConstructionFamily": "zeta7-sigma1-projection"
+        "ConstructionFamily": "zeta7-sigma1-projection",
+        "Name": "zeta7-sigma1-projection-growth",
+        "ObservedInstanceCount": 1,
+        "MaxParamN": 8,
+        "MaxEdgeCount": 7,
+        "MaxObservedDensityExponentEstimate": 0.9357849740192014
       },
       {
         "GrowthSequenceId": "non-algebraic-growth",
-        "ConstructionFamily": "non-algebraic-baseline"
+        "ConstructionFamily": "non-algebraic-baseline",
+        "Name": "non-algebraic-baseline-growth",
+        "ObservedInstanceCount": 2,
+        "MaxParamN": 4,
+        "MaxEdgeCount": 4,
+        "MaxObservedDensityExponentEstimate": 1.0
       }
     ]
   },
@@ -1884,7 +2357,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "AsymptoticFunctionId": "u-n",
         "DisplayName": "U(n)",
-        "DefinitionText": "U(n) = max over P ⊂ R^2 with |P|=n of e(G(P)) — the maximum number of unit-distance pairs among n planar points."
+        "DefinitionText": "U(n) = max over P ⊂ R^2 with |P|=n of e(G(P)) — the maximum number of unit-distance pairs among n planar points.",
+        "Name": "u(n)",
+        "LowerBoundCount": 5,
+        "BestKnownLowerBoundExponent": 1.5,
+        "BestKnownCurrentLowerBoundExponent": 1.014,
+        "RetractedLowerBoundCount": 1,
+        "MaxOverclaimedExponent": 1.5
       }
     ]
   },
@@ -2106,7 +2585,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "ProofPathway": "combinatorial-pigeonhole"
+        "ProofPathway": "combinatorial-pigeonhole",
+        "Name": "erdős-sqrt(log-n)-bound",
+        "IsSuperlinear": false,
+        "ExceedsTrivialLinearBound": true,
+        "WitnessedByMaxDensityExponent": 1.0,
+        "WitnessConsistent": true,
+        "WitnessSourceFamily": "sqrt-lattice-projection",
+        "WitnessFamilyIsAlgebraic": true,
+        "IsAlgebraicallyAnchored": false,
+        "ObligationCount": 3,
+        "SatisfiedObligationCount": 3,
+        "OpenObligationCount": 0,
+        "AllObligationsSatisfied": true,
+        "IsAlgebraicTowerProof": false,
+        "IsCombinatorialProof": true,
+        "IsAuditableViaItsPathway": true
       },
       {
         "AsymptoticLowerBoundId": "sawin-n1014",
@@ -2123,7 +2617,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "ProofPathway": "algebraic-tower"
+        "ProofPathway": "algebraic-tower",
+        "Name": "sawin-n^1.014-bound-(companion-to-openai-2026)",
+        "IsSuperlinear": true,
+        "ExceedsTrivialLinearBound": true,
+        "WitnessedByMaxDensityExponent": 0.9357849740192014,
+        "WitnessConsistent": false,
+        "WitnessSourceFamily": "zeta7-sigma1-projection",
+        "WitnessFamilyIsAlgebraic": true,
+        "IsAlgebraicallyAnchored": false,
+        "ObligationCount": 5,
+        "SatisfiedObligationCount": 3,
+        "OpenObligationCount": 1,
+        "AllObligationsSatisfied": false,
+        "IsAlgebraicTowerProof": true,
+        "IsCombinatorialProof": false,
+        "IsAuditableViaItsPathway": false
       },
       {
         "AsymptoticLowerBoundId": "zeta7-witness-bound",
@@ -2140,7 +2649,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "ProofPathway": "witness-only"
+        "ProofPathway": "witness-only",
+        "Name": "q(ζ_7)-σ_1-finite-witness-(under-claim)",
+        "IsSuperlinear": false,
+        "ExceedsTrivialLinearBound": false,
+        "WitnessedByMaxDensityExponent": 0.9357849740192014,
+        "WitnessConsistent": true,
+        "WitnessSourceFamily": "zeta7-sigma1-projection",
+        "WitnessFamilyIsAlgebraic": true,
+        "IsAlgebraicallyAnchored": false,
+        "ObligationCount": 1,
+        "SatisfiedObligationCount": 1,
+        "OpenObligationCount": 0,
+        "AllObligationsSatisfied": true,
+        "IsAlgebraicTowerProof": false,
+        "IsCombinatorialProof": false,
+        "IsAuditableViaItsPathway": true
       },
       {
         "AsymptoticLowerBoundId": "hypothetical-retracted-overclaim",
@@ -2157,7 +2681,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": false,
-        "ProofPathway": "other"
+        "ProofPathway": "other",
+        "Name": "hypothetical-retracted-overclaim",
+        "IsSuperlinear": true,
+        "ExceedsTrivialLinearBound": true,
+        "WitnessedByMaxDensityExponent": null,
+        "WitnessConsistent": false,
+        "WitnessSourceFamily": null,
+        "WitnessFamilyIsAlgebraic": null,
+        "IsAlgebraicallyAnchored": false,
+        "ObligationCount": 0,
+        "SatisfiedObligationCount": 0,
+        "OpenObligationCount": 0,
+        "AllObligationsSatisfied": true,
+        "IsAlgebraicTowerProof": false,
+        "IsCombinatorialProof": false,
+        "IsAuditableViaItsPathway": false
       },
       {
         "AsymptoticLowerBoundId": "pending-bound-unevaluated",
@@ -2174,7 +2713,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": null,
-        "ProofPathway": "other"
+        "ProofPathway": "other",
+        "Name": "pending-bound-(awaiting-curation)",
+        "IsSuperlinear": true,
+        "ExceedsTrivialLinearBound": true,
+        "WitnessedByMaxDensityExponent": null,
+        "WitnessConsistent": false,
+        "WitnessSourceFamily": null,
+        "WitnessFamilyIsAlgebraic": null,
+        "IsAlgebraicallyAnchored": false,
+        "ObligationCount": 0,
+        "SatisfiedObligationCount": 0,
+        "OpenObligationCount": 0,
+        "AllObligationsSatisfied": true,
+        "IsAlgebraicTowerProof": false,
+        "IsCombinatorialProof": false,
+        "IsAuditableViaItsPathway": false
       }
     ]
   },
@@ -2401,7 +2955,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "superlinear-unit-distance-theorem-(autonomous-ai-proof,-2026)",
+        "AnchoredBoundExponent": 1.014,
+        "AnchoredBoundIsSuperlinear": true,
+        "AnchorMatchesBoundExponent": true,
+        "AnchoredBoundWitnessConsistent": false,
+        "AnchoredBoundIsAlgebraicallyAnchored": false,
+        "AlgebraicChainClosed": false,
+        "AppliesToFunction": "U(n)",
+        "IsUnitDistanceTheorem": true,
+        "AnchoredBoundAllObligationsSatisfied": false,
+        "AnchoredBoundOpenObligationCount": 1,
+        "FullyAuditedAndClosed": false,
+        "AnchoredBoundIsCurrentlyValid": true,
+        "IsHistoricallyAnchored": true,
+        "AnchoredBoundIsAuditableViaItsPathway": false,
+        "IsAuditedAndClosed": false
       },
       {
         "TheoremId": "thm-erdos-unit-distance-baseline",
@@ -2417,7 +2987,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "erdős-unit-distance-lower-bound",
+        "AnchoredBoundExponent": 1,
+        "AnchoredBoundIsSuperlinear": false,
+        "AnchorMatchesBoundExponent": true,
+        "AnchoredBoundWitnessConsistent": true,
+        "AnchoredBoundIsAlgebraicallyAnchored": false,
+        "AlgebraicChainClosed": false,
+        "AppliesToFunction": "U(n)",
+        "IsUnitDistanceTheorem": true,
+        "AnchoredBoundAllObligationsSatisfied": true,
+        "AnchoredBoundOpenObligationCount": 0,
+        "FullyAuditedAndClosed": false,
+        "AnchoredBoundIsCurrentlyValid": true,
+        "IsHistoricallyAnchored": true,
+        "AnchoredBoundIsAuditableViaItsPathway": true,
+        "IsAuditedAndClosed": true
       },
       {
         "TheoremId": "thm-szemeredi-trotter",
@@ -2433,7 +3019,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "szemerédi–trotter-theorem",
+        "AnchoredBoundExponent": null,
+        "AnchoredBoundIsSuperlinear": null,
+        "AnchorMatchesBoundExponent": true,
+        "AnchoredBoundWitnessConsistent": null,
+        "AnchoredBoundIsAlgebraicallyAnchored": null,
+        "AlgebraicChainClosed": false,
+        "AppliesToFunction": "U(n)",
+        "IsUnitDistanceTheorem": true,
+        "AnchoredBoundAllObligationsSatisfied": null,
+        "AnchoredBoundOpenObligationCount": null,
+        "FullyAuditedAndClosed": false,
+        "AnchoredBoundIsCurrentlyValid": null,
+        "IsHistoricallyAnchored": false,
+        "AnchoredBoundIsAuditableViaItsPathway": null,
+        "IsAuditedAndClosed": false
       },
       {
         "TheoremId": "thm-spencer-szemeredi-trotter",
@@ -2449,7 +3051,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "spencer–szemerédi–trotter-u(n)-bound",
+        "AnchoredBoundExponent": null,
+        "AnchoredBoundIsSuperlinear": null,
+        "AnchorMatchesBoundExponent": true,
+        "AnchoredBoundWitnessConsistent": null,
+        "AnchoredBoundIsAlgebraicallyAnchored": null,
+        "AlgebraicChainClosed": false,
+        "AppliesToFunction": "U(n)",
+        "IsUnitDistanceTheorem": true,
+        "AnchoredBoundAllObligationsSatisfied": null,
+        "AnchoredBoundOpenObligationCount": null,
+        "FullyAuditedAndClosed": false,
+        "AnchoredBoundIsCurrentlyValid": null,
+        "IsHistoricallyAnchored": false,
+        "AnchoredBoundIsAuditableViaItsPathway": null,
+        "IsAuditedAndClosed": false
       },
       {
         "TheoremId": "thm-future-conjectural-improvement",
@@ -2465,7 +3083,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": null
+        "IsCurrentlyValid": null,
+        "Name": "conjectural-improvement-slot",
+        "AnchoredBoundExponent": null,
+        "AnchoredBoundIsSuperlinear": null,
+        "AnchorMatchesBoundExponent": true,
+        "AnchoredBoundWitnessConsistent": null,
+        "AnchoredBoundIsAlgebraicallyAnchored": null,
+        "AlgebraicChainClosed": false,
+        "AppliesToFunction": "U(n)",
+        "IsUnitDistanceTheorem": true,
+        "AnchoredBoundAllObligationsSatisfied": null,
+        "AnchoredBoundOpenObligationCount": null,
+        "FullyAuditedAndClosed": false,
+        "AnchoredBoundIsCurrentlyValid": null,
+        "IsHistoricallyAnchored": false,
+        "AnchoredBoundIsAuditableViaItsPathway": null,
+        "IsAuditedAndClosed": false
       },
       {
         "TheoremId": "thm-hypothetical-retracted",
@@ -2481,7 +3115,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": "2025-08-01",
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": false
+        "IsCurrentlyValid": false,
+        "Name": "hypothetical-retracted-theorem",
+        "AnchoredBoundExponent": 1.5,
+        "AnchoredBoundIsSuperlinear": true,
+        "AnchorMatchesBoundExponent": true,
+        "AnchoredBoundWitnessConsistent": false,
+        "AnchoredBoundIsAlgebraicallyAnchored": false,
+        "AlgebraicChainClosed": false,
+        "AppliesToFunction": "U(n)",
+        "IsUnitDistanceTheorem": true,
+        "AnchoredBoundAllObligationsSatisfied": true,
+        "AnchoredBoundOpenObligationCount": 0,
+        "FullyAuditedAndClosed": false,
+        "AnchoredBoundIsCurrentlyValid": false,
+        "IsHistoricallyAnchored": false,
+        "AnchoredBoundIsAuditableViaItsPathway": false,
+        "IsAuditedAndClosed": false
       }
     ]
   },
@@ -2565,7 +3215,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "MetricKind": "euclidean",
         "DefinitionText": "d(x,y) = sqrt((x1-y1)^2 + (x2-y2)^2)",
         "SatisfiesTriangleInequality": true,
-        "Description": "Standard 2D Euclidean distance — the metric used by every PointPair row."
+        "Description": "Standard 2D Euclidean distance — the metric used by every PointPair row.",
+        "Name": "euclidean-metric-on-r2",
+        "IsEuclidean": true,
+        "IsLatticeGram": false
       },
       {
         "MetricId": "m-gram-lat-q-sqrt-neg3",
@@ -2574,7 +3227,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "MetricKind": "lattice-gram",
         "DefinitionText": "d(v,w)^2 = (v-w)^T G (v-w) for Gram matrix G of the lattice",
         "SatisfiesTriangleInequality": true,
-        "Description": "The intrinsic lattice metric — equals the Euclidean metric only when the embedding is isometric."
+        "Description": "The intrinsic lattice metric — equals the Euclidean metric only when the embedding is isometric.",
+        "Name": "gram-metric-on-q-sqrt-neg3-lattice",
+        "IsEuclidean": false,
+        "IsLatticeGram": true
       },
       {
         "MetricId": "m-taxicab-r2",
@@ -2583,7 +3239,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "MetricKind": "taxicab",
         "DefinitionText": "d(x,y) = |x1-y1| + |x2-y2|",
         "SatisfiesTriangleInequality": true,
-        "Description": "L1 metric — included to show the Metrics table is general."
+        "Description": "L1 metric — included to show the Metrics table is general.",
+        "Name": "taxicab-metric-on-r2",
+        "IsEuclidean": false,
+        "IsLatticeGram": false
       },
       {
         "MetricId": "m-cosine-similarity-test",
@@ -2592,7 +3251,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "MetricKind": "cosine-similarity",
         "DefinitionText": "1 - <x,y>/(|x||y|)",
         "SatisfiesTriangleInequality": false,
-        "Description": "Not a true metric — coverage row for SatisfiesTriangleInequality=false."
+        "Description": "Not a true metric — coverage row for SatisfiesTriangleInequality=false.",
+        "Name": "cosine-similarity",
+        "IsEuclidean": false,
+        "IsLatticeGram": false
       },
       {
         "MetricId": "m-experimental-affine",
@@ -2601,7 +3263,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "MetricKind": "experimental",
         "DefinitionText": "Under evaluation",
         "SatisfiesTriangleInequality": null,
-        "Description": "Unevaluated — coverage row for SatisfiesTriangleInequality=null."
+        "Description": "Unevaluated — coverage row for SatisfiesTriangleInequality=null.",
+        "Name": "experimental-affine-quasi-metric",
+        "IsEuclidean": false,
+        "IsLatticeGram": false
       }
     ]
   },
@@ -2685,7 +3350,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "IndexInSignature": 1,
         "TargetSpaceDim": 2,
         "HasConjugatePairInField": true,
-        "Description": "The single complex embedding pair of Q(sqrt(-3))."
+        "Description": "The single complex embedding pair of Q(sqrt(-3)).",
+        "Name": "q-sqrt-neg3/complex-1",
+        "IsRealEmbedding": false,
+        "IsComplexEmbedding": true
       },
       {
         "FieldEmbeddingId": "emb-q-zeta-7-c1",
@@ -2693,7 +3361,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "EmbeddingType": "complex",
         "IndexInSignature": 1,
         "TargetSpaceDim": 2,
-        "HasConjugatePairInField": true
+        "HasConjugatePairInField": true,
+        "Name": "q-zeta-7/complex-1",
+        "IsRealEmbedding": false,
+        "IsComplexEmbedding": true
       },
       {
         "FieldEmbeddingId": "emb-q-zeta-7-c2",
@@ -2701,7 +3372,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "EmbeddingType": "complex",
         "IndexInSignature": 2,
         "TargetSpaceDim": 2,
-        "HasConjugatePairInField": true
+        "HasConjugatePairInField": true,
+        "Name": "q-zeta-7/complex-2",
+        "IsRealEmbedding": false,
+        "IsComplexEmbedding": true
       },
       {
         "FieldEmbeddingId": "emb-q-zeta-7-c3",
@@ -2709,7 +3383,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "EmbeddingType": "complex",
         "IndexInSignature": 3,
         "TargetSpaceDim": 2,
-        "HasConjugatePairInField": true
+        "HasConjugatePairInField": true,
+        "Name": "q-zeta-7/complex-3",
+        "IsRealEmbedding": false,
+        "IsComplexEmbedding": true
       },
       {
         "FieldEmbeddingId": "emb-coverage-real-null",
@@ -2718,7 +3395,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "IndexInSignature": 0,
         "TargetSpaceDim": 1,
         "HasConjugatePairInField": null,
-        "Description": "Coverage row: real embedding — conjugate-pair concept doesn't apply, so HasConjugatePairInField is null."
+        "Description": "Coverage row: real embedding — conjugate-pair concept doesn't apply, so HasConjugatePairInField is null.",
+        "Name": "q-sqrt-neg3/real-0",
+        "IsRealEmbedding": true,
+        "IsComplexEmbedding": false
       },
       {
         "FieldEmbeddingId": "emb-coverage-broken-pair",
@@ -2727,7 +3407,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "IndexInSignature": 99,
         "TargetSpaceDim": 2,
         "HasConjugatePairInField": false,
-        "Description": "Coverage row: hypothetical complex embedding whose conjugate is NOT in K — for nullable-bool data coverage."
+        "Description": "Coverage row: hypothetical complex embedding whose conjugate is NOT in K — for nullable-bool data coverage.",
+        "Name": "q-zeta-7/complex-99",
+        "IsRealEmbedding": false,
+        "IsComplexEmbedding": true
       }
     ]
   },
@@ -2813,7 +3496,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TargetLattice": "lat-q-sqrt-neg3",
         "IsCanonical": true,
         "PreservesAdditiveStructure": true,
-        "Description": "Canonical Minkowski embedding of Q(sqrt(-3)) into R^2."
+        "Description": "Canonical Minkowski embedding of Q(sqrt(-3)) into R^2.",
+        "Name": "q-sqrt-neg3-minkowski-embedding",
+        "AmbientDimension": 2,
+        "TargetLatticeDimension": 2,
+        "DimensionMatch": true
       },
       {
         "MinkowskiEmbeddingId": "minkowski-q-zeta-7",
@@ -2821,7 +3508,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TargetLattice": "lat-q-zeta-7",
         "IsCanonical": true,
         "PreservesAdditiveStructure": true,
-        "Description": "Canonical embedding of Q(ζ_7) into R^6 (signature (0,3) means 3 complex pairs ⇒ ambient R^6)."
+        "Description": "Canonical embedding of Q(ζ_7) into R^6 (signature (0,3) means 3 complex pairs ⇒ ambient R^6).",
+        "Name": "q-zeta-7-minkowski-embedding",
+        "AmbientDimension": 6,
+        "TargetLatticeDimension": 6,
+        "DimensionMatch": true
       },
       {
         "MinkowskiEmbeddingId": "minkowski-degenerate-test",
@@ -2829,7 +3520,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TargetLattice": null,
         "IsCanonical": false,
         "PreservesAdditiveStructure": false,
-        "Description": "Coverage row: hypothetical non-additive map."
+        "Description": "Coverage row: hypothetical non-additive map.",
+        "Name": "q-sqrt-neg3-minkowski-embedding",
+        "AmbientDimension": 2,
+        "TargetLatticeDimension": null,
+        "DimensionMatch": false
       },
       {
         "MinkowskiEmbeddingId": "minkowski-unknown-test",
@@ -2837,7 +3532,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TargetLattice": null,
         "IsCanonical": false,
         "PreservesAdditiveStructure": null,
-        "Description": "Coverage row: unevaluated additivity."
+        "Description": "Coverage row: unevaluated additivity.",
+        "Name": "q-sqrt-neg3-minkowski-embedding",
+        "AmbientDimension": 2,
+        "TargetLatticeDimension": null,
+        "DimensionMatch": false
       }
     ]
   },
@@ -2928,7 +3627,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "IsSymmetric": true,
         "IsPositiveDefinite": true,
         "IsDiagonal": true,
-        "RankDeficient": false
+        "RankDeficient": false,
+        "Name": "lat-q-sqrt-neg3-gram",
+        "Dimension": 2,
+        "LatticeDeterminant": 1.7320508075688772,
+        "EncodesValidLatticeMetric": true
       },
       {
         "GramMatrixId": "gram-test-singular",
@@ -2938,7 +3641,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "IsPositiveDefinite": false,
         "IsDiagonal": null,
         "RankDeficient": true,
-        "Description": "Coverage row: singular Gram-like matrix."
+        "Description": "Coverage row: singular Gram-like matrix.",
+        "Name": "lat-q-sqrt-neg3-gram",
+        "Dimension": 2,
+        "LatticeDeterminant": 1.7320508075688772,
+        "EncodesValidLatticeMetric": false
       },
       {
         "GramMatrixId": "gram-test-unverified",
@@ -2948,7 +3655,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "IsPositiveDefinite": null,
         "IsDiagonal": null,
         "RankDeficient": null,
-        "Description": "Coverage row: unverified."
+        "Description": "Coverage row: unverified.",
+        "Name": "lat-q-sqrt-neg3-gram",
+        "Dimension": 2,
+        "LatticeDeterminant": 1.7320508075688772,
+        "EncodesValidLatticeMetric": false
       },
       {
         "GramMatrixId": "gram-test-nondiagonal-pd",
@@ -2958,7 +3669,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "IsPositiveDefinite": true,
         "IsDiagonal": false,
         "RankDeficient": false,
-        "Description": "Coverage row: non-diagonal but still positive-definite."
+        "Description": "Coverage row: non-diagonal but still positive-definite.",
+        "Name": "lat-q-sqrt-neg3-gram",
+        "Dimension": 2,
+        "LatticeDeterminant": 1.7320508075688772,
+        "EncodesValidLatticeMetric": true
       },
       {
         "GramMatrixId": "gram-lat-q-zeta-7",
@@ -2968,7 +3683,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "IsPositiveDefinite": true,
         "IsDiagonal": false,
         "RankDeficient": false,
-        "Description": "Stylized circulant-pattern Gram for Z[ζ_7]; det = 16807 = |disc(K)|. Real entries on the power basis of Z[ζ_7] are integer but messier — this entry is a clean stand-in."
+        "Description": "Stylized circulant-pattern Gram for Z[ζ_7]; det = 16807 = |disc(K)|. Real entries on the power basis of Z[ζ_7] are integer but messier — this entry is a clean stand-in.",
+        "Name": "lat-q-zeta-7-gram",
+        "Dimension": 6,
+        "LatticeDeterminant": 129.64181424216494,
+        "EncodesValidLatticeMetric": true
       }
     ]
   },
@@ -3097,7 +3816,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ScalingFactor": 1,
         "RotationDegrees": 0,
         "IsIsometric": true,
-        "PreservesUnitDistance": true
+        "PreservesUnitDistance": true,
+        "Name": "first-two-coords-of-lat-q-sqrt-neg3",
+        "IsScalingPreserving": true,
+        "ProjectedShortVectorCount": 4,
+        "UnitDistanceVectorCount": 1,
+        "UnitDistanceVectorYield": 0.25,
+        "SourceLatticeIsLoadBearing": true
       },
       {
         "PlanarProjectionId": "proj-q-sqrt-neg3-rotated-scaled",
@@ -3109,7 +3834,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RotationDegrees": 45,
         "IsIsometric": false,
         "PreservesUnitDistance": false,
-        "Description": "Coverage row: scaling by 2 destroys unit-distance preservation."
+        "Description": "Coverage row: scaling by 2 destroys unit-distance preservation.",
+        "Name": "rotated-scaled-of-lat-q-sqrt-neg3",
+        "IsScalingPreserving": false,
+        "ProjectedShortVectorCount": 1,
+        "UnitDistanceVectorCount": 0,
+        "UnitDistanceVectorYield": 0.0,
+        "SourceLatticeIsLoadBearing": true
       },
       {
         "PlanarProjectionId": "proj-q-sqrt-neg3-unverified",
@@ -3121,7 +3852,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RotationDegrees": 0,
         "IsIsometric": null,
         "PreservesUnitDistance": null,
-        "Description": "Coverage row: properties not yet evaluated."
+        "Description": "Coverage row: properties not yet evaluated.",
+        "Name": "unverified-affine-of-lat-q-sqrt-neg3",
+        "IsScalingPreserving": true,
+        "ProjectedShortVectorCount": 0,
+        "UnitDistanceVectorCount": 0,
+        "UnitDistanceVectorYield": null,
+        "SourceLatticeIsLoadBearing": true
       },
       {
         "PlanarProjectionId": "proj-q-zeta-7-sigma1",
@@ -3133,7 +3870,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RotationDegrees": 0,
         "IsIsometric": false,
         "PreservesUnitDistance": null,
-        "Description": "Pick out the first complex embedding σ_1: ζ_7 ↦ e^(2πi/7) and read off (Re, Im) ∈ R^2. NOT isometric (the R^2 image is a 2D shadow of a 6D lattice); whether it preserves unit distance depends on which lattice points get sampled — captured row-by-row in ProjectedShortVectors."
+        "Description": "Pick out the first complex embedding σ_1: ζ_7 ↦ e^(2πi/7) and read off (Re, Im) ∈ R^2. NOT isometric (the R^2 image is a 2D shadow of a 6D lattice); whether it preserves unit distance depends on which lattice points get sampled — captured row-by-row in ProjectedShortVectors.",
+        "Name": "σ1-projection-of-lat-q-zeta-7",
+        "IsScalingPreserving": true,
+        "ProjectedShortVectorCount": 6,
+        "UnitDistanceVectorCount": 4,
+        "UnitDistanceVectorYield": 0.6666666666666666,
+        "SourceLatticeIsLoadBearing": true
       },
       {
         "PlanarProjectionId": "proj-q-zeta-7-sigma1-scaled",
@@ -3145,7 +3888,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RotationDegrees": 0,
         "IsIsometric": false,
         "PreservesUnitDistance": null,
-        "Description": "σ1 followed by scaling by 1/sqrt(3) so that the powers of ζ_7 (which have squared L2-norm 3 in R^6) land near the unit circle in R^2."
+        "Description": "σ1 followed by scaling by 1/sqrt(3) so that the powers of ζ_7 (which have squared L2-norm 3 in R^6) land near the unit circle in R^2.",
+        "Name": "scaled-σ1-projection-of-lat-q-zeta-7",
+        "IsScalingPreserving": false,
+        "ProjectedShortVectorCount": 0,
+        "UnitDistanceVectorCount": 0,
+        "UnitDistanceVectorYield": null,
+        "SourceLatticeIsLoadBearing": true
       }
     ]
   },
@@ -3274,7 +4023,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "PlanarProjection": "proj-q-sqrt-neg3-first-two",
         "ProjectedX": 1,
         "ProjectedY": 0,
-        "UnitTolerance": 0.0001
+        "UnitTolerance": 0.0001,
+        "Name": "lat-q-sqrt-neg3-v1/proj-q-sqrt-neg3-first-two",
+        "ProjectedXSquared": 1.0,
+        "ProjectedYSquared": 0.0,
+        "ProjectedNormSquared": 1.0,
+        "SourceNormSquared": 1,
+        "SourceIsShort": true,
+        "DistanceSquaredFromUnit": 0.0,
+        "ProjectsToUnitDistanceVector": true,
+        "IsValidWitness": true,
+        "NormPreservedUnderProjection": true
       },
       {
         "ProjectedShortVectorId": "psv-v2-first-two",
@@ -3282,7 +4041,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "PlanarProjection": "proj-q-sqrt-neg3-first-two",
         "ProjectedX": 0,
         "ProjectedY": 1.7320508075688772,
-        "UnitTolerance": 0.0001
+        "UnitTolerance": 0.0001,
+        "Name": "lat-q-sqrt-neg3-v2/proj-q-sqrt-neg3-first-two",
+        "ProjectedXSquared": 0.0,
+        "ProjectedYSquared": 2.9999999999999996,
+        "ProjectedNormSquared": 2.9999999999999996,
+        "SourceNormSquared": 3,
+        "SourceIsShort": true,
+        "DistanceSquaredFromUnit": 1.9999999999999998,
+        "ProjectsToUnitDistanceVector": false,
+        "IsValidWitness": false,
+        "NormPreservedUnderProjection": true
       },
       {
         "ProjectedShortVectorId": "psv-v3-first-two",
@@ -3290,7 +4059,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "PlanarProjection": "proj-q-sqrt-neg3-first-two",
         "ProjectedX": 2,
         "ProjectedY": 0,
-        "UnitTolerance": 0.0001
+        "UnitTolerance": 0.0001,
+        "Name": "lat-q-sqrt-neg3-v3/proj-q-sqrt-neg3-first-two",
+        "ProjectedXSquared": 4.0,
+        "ProjectedYSquared": 0.0,
+        "ProjectedNormSquared": 4.0,
+        "SourceNormSquared": 4,
+        "SourceIsShort": true,
+        "DistanceSquaredFromUnit": 3.0,
+        "ProjectsToUnitDistanceVector": false,
+        "IsValidWitness": false,
+        "NormPreservedUnderProjection": true
       },
       {
         "ProjectedShortVectorId": "psv-v4-first-two",
@@ -3298,7 +4077,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "PlanarProjection": "proj-q-sqrt-neg3-first-two",
         "ProjectedX": 3,
         "ProjectedY": 0,
-        "UnitTolerance": 0.0001
+        "UnitTolerance": 0.0001,
+        "Name": "lat-q-sqrt-neg3-v4/proj-q-sqrt-neg3-first-two",
+        "ProjectedXSquared": 9.0,
+        "ProjectedYSquared": 0.0,
+        "ProjectedNormSquared": 9.0,
+        "SourceNormSquared": 9,
+        "SourceIsShort": false,
+        "DistanceSquaredFromUnit": 8.0,
+        "ProjectsToUnitDistanceVector": false,
+        "IsValidWitness": false,
+        "NormPreservedUnderProjection": true
       },
       {
         "ProjectedShortVectorId": "psv-v1-rotated",
@@ -3307,7 +4096,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ProjectedX": 1.4142135,
         "ProjectedY": 1.4142135,
         "UnitTolerance": 0.0001,
-        "Description": "v1 under rotation-and-scale: squared norm becomes ≈4, no longer a unit-distance witness."
+        "Description": "v1 under rotation-and-scale: squared norm becomes ≈4, no longer a unit-distance witness.",
+        "Name": "lat-q-sqrt-neg3-v1/proj-q-sqrt-neg3-rotated-scaled",
+        "ProjectedXSquared": 1.99999982358225,
+        "ProjectedYSquared": 1.99999982358225,
+        "ProjectedNormSquared": 3.9999996471645,
+        "SourceNormSquared": 1,
+        "SourceIsShort": true,
+        "DistanceSquaredFromUnit": 2.9999996471645,
+        "ProjectsToUnitDistanceVector": false,
+        "IsValidWitness": false,
+        "NormPreservedUnderProjection": false
       },
       {
         "ProjectedShortVectorId": "psv-zeta7-zeta0-sigma1",
@@ -3316,7 +4115,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ProjectedX": 1,
         "ProjectedY": 0,
         "UnitTolerance": 0.0001,
-        "Description": "1 under σ_1: (1,0). Squared norm 1 — solves the target equation."
+        "Description": "1 under σ_1: (1,0). Squared norm 1 — solves the target equation.",
+        "Name": "lat-q-zeta-7-v-zeta0/proj-q-zeta-7-sigma1",
+        "ProjectedXSquared": 1.0,
+        "ProjectedYSquared": 0.0,
+        "ProjectedNormSquared": 1.0,
+        "SourceNormSquared": 3,
+        "SourceIsShort": true,
+        "DistanceSquaredFromUnit": 0.0,
+        "ProjectsToUnitDistanceVector": true,
+        "IsValidWitness": true,
+        "NormPreservedUnderProjection": false
       },
       {
         "ProjectedShortVectorId": "psv-zeta7-zeta1-sigma1",
@@ -3325,7 +4134,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ProjectedX": 0.6234898,
         "ProjectedY": 0.7818315,
         "UnitTolerance": 0.0001,
-        "Description": "ζ_7 under σ_1: (cos(2π/7), sin(2π/7)). On the unit circle — solves the target equation."
+        "Description": "ζ_7 under σ_1: (cos(2π/7), sin(2π/7)). On the unit circle — solves the target equation.",
+        "Name": "lat-q-zeta-7-v-zeta1/proj-q-zeta-7-sigma1",
+        "ProjectedXSquared": 0.38873953070404,
+        "ProjectedYSquared": 0.61126049439225,
+        "ProjectedNormSquared": 1.00000002509629,
+        "SourceNormSquared": 3,
+        "SourceIsShort": true,
+        "DistanceSquaredFromUnit": 2.509629e-08,
+        "ProjectsToUnitDistanceVector": true,
+        "IsValidWitness": true,
+        "NormPreservedUnderProjection": false
       },
       {
         "ProjectedShortVectorId": "psv-zeta7-zeta2-sigma1",
@@ -3334,7 +4153,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ProjectedX": -0.2225209,
         "ProjectedY": 0.9749279,
         "UnitTolerance": 0.0001,
-        "Description": "ζ_7^2 under σ_1: (cos(4π/7), sin(4π/7))."
+        "Description": "ζ_7^2 under σ_1: (cos(4π/7), sin(4π/7)).",
+        "Name": "lat-q-zeta-7-v-zeta2/proj-q-zeta-7-sigma1",
+        "ProjectedXSquared": 0.04951555093681,
+        "ProjectedYSquared": 0.95048441019841,
+        "ProjectedNormSquared": 0.99999996113522,
+        "SourceNormSquared": 3,
+        "SourceIsShort": true,
+        "DistanceSquaredFromUnit": 3.886478e-08,
+        "ProjectsToUnitDistanceVector": true,
+        "IsValidWitness": true,
+        "NormPreservedUnderProjection": false
       },
       {
         "ProjectedShortVectorId": "psv-zeta7-zeta3-sigma1",
@@ -3343,7 +4172,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ProjectedX": -0.9009689,
         "ProjectedY": 0.4338837,
         "UnitTolerance": 0.0001,
-        "Description": "ζ_7^3 under σ_1: (cos(6π/7), sin(6π/7))."
+        "Description": "ζ_7^3 under σ_1: (cos(6π/7), sin(6π/7)).",
+        "Name": "lat-q-zeta-7-v-zeta3/proj-q-zeta-7-sigma1",
+        "ProjectedXSquared": 0.81174495876721,
+        "ProjectedYSquared": 0.18825506512569,
+        "ProjectedNormSquared": 1.0000000238929,
+        "SourceNormSquared": 3,
+        "SourceIsShort": true,
+        "DistanceSquaredFromUnit": 2.38929e-08,
+        "ProjectsToUnitDistanceVector": true,
+        "IsValidWitness": true,
+        "NormPreservedUnderProjection": false
       },
       {
         "ProjectedShortVectorId": "psv-zeta7-diff-sigma1",
@@ -3352,7 +4191,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ProjectedX": 0.3765102,
         "ProjectedY": -0.7818315,
         "UnitTolerance": 0.0001,
-        "Description": "(1 - ζ_7) under σ_1: squared norm = 2 - 2cos(2π/7) ≈ 0.7530, near but not at the unit circle. Does NOT solve the target equation."
+        "Description": "(1 - ζ_7) under σ_1: squared norm = 2 - 2cos(2π/7) ≈ 0.7530, near but not at the unit circle. Does NOT solve the target equation.",
+        "Name": "lat-q-zeta-7-v-difference-small/proj-q-zeta-7-sigma1",
+        "ProjectedXSquared": 0.14175993070404,
+        "ProjectedYSquared": 0.61126049439225,
+        "ProjectedNormSquared": 0.75302042509629,
+        "SourceNormSquared": 6,
+        "SourceIsShort": false,
+        "DistanceSquaredFromUnit": 0.24697957490371,
+        "ProjectsToUnitDistanceVector": false,
+        "IsValidWitness": false,
+        "NormPreservedUnderProjection": false
       },
       {
         "ProjectedShortVectorId": "psv-zeta7-large-sigma1",
@@ -3361,7 +4210,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ProjectedX": 2,
         "ProjectedY": 0,
         "UnitTolerance": 0.0001,
-        "Description": "2·1 under σ_1: distance 2 from origin. Source vector is long; projection is also long. Both predicates FALSE."
+        "Description": "2·1 under σ_1: distance 2 from origin. Source vector is long; projection is also long. Both predicates FALSE.",
+        "Name": "lat-q-zeta-7-v-large/proj-q-zeta-7-sigma1",
+        "ProjectedXSquared": 4.0,
+        "ProjectedYSquared": 0.0,
+        "ProjectedNormSquared": 4.0,
+        "SourceNormSquared": 12,
+        "SourceIsShort": false,
+        "DistanceSquaredFromUnit": 3.0,
+        "ProjectsToUnitDistanceVector": false,
+        "IsValidWitness": false,
+        "NormPreservedUnderProjection": false
       }
     ]
   },
@@ -3460,7 +4319,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RelationCount_r": 1,
         "PassesCriterion": false,
         "SourceReference": "src-golod-shafarevich-1964",
-        "Description": "Q(sqrt(-3)): d=2, r=1, threshold=1; 1 is not > 1 — fails GS."
+        "Description": "Q(sqrt(-3)): d=2, r=1, threshold=1; 1 is not > 1 — fails GS.",
+        "Name": "q-sqrt-neg3-gs",
+        "FieldDegree": 2,
+        "CriterionThreshold": 1.0,
+        "RelationCountExceedsThreshold": false,
+        "SatisfiesGolodShafarevichTower": false
       },
       {
         "GolodShafarevichCriterionId": "gs-q-zeta-7",
@@ -3469,7 +4333,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RelationCount_r": 5,
         "PassesCriterion": true,
         "SourceReference": "src-golod-shafarevich-1964",
-        "Description": "Q(ζ_7) demonstration values: d=3, r=5, threshold=2.25; 5>2.25 — satisfies GS. Demonstration only; not a rigorous certificate."
+        "Description": "Q(ζ_7) demonstration values: d=3, r=5, threshold=2.25; 5>2.25 — satisfies GS. Demonstration only; not a rigorous certificate.",
+        "Name": "q-zeta-7-gs",
+        "FieldDegree": 6,
+        "CriterionThreshold": 2.25,
+        "RelationCountExceedsThreshold": true,
+        "SatisfiesGolodShafarevichTower": true
       },
       {
         "GolodShafarevichCriterionId": "gs-unknown-test",
@@ -3478,7 +4347,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RelationCount_r": 3,
         "PassesCriterion": null,
         "SourceReference": null,
-        "Description": "Coverage row: PassesCriterion unevaluated."
+        "Description": "Coverage row: PassesCriterion unevaluated.",
+        "Name": "q-sqrt-neg3-gs",
+        "FieldDegree": 2,
+        "CriterionThreshold": 2.25,
+        "RelationCountExceedsThreshold": true,
+        "SatisfiesGolodShafarevichTower": true
       }
     ]
   },
@@ -3571,7 +4445,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ToConceptTable": "UnitDistanceGraphs",
         "IsLoadBearing": true,
         "IsClosed": true,
-        "Description": "The unit-distance predicate over PointPairs induces the edge set of the UnitDistanceGraph."
+        "Description": "The unit-distance predicate over PointPairs induces the edge set of the UnitDistanceGraph.",
+        "Name": "metric-to-graph",
+        "IsAnalogy": false
       },
       {
         "SemanticBridgeId": "bridge-field-to-lattice",
@@ -3583,7 +4459,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ToConceptTable": "MinkowskiLattices",
         "IsLoadBearing": true,
         "IsClosed": true,
-        "Description": "Canonical Minkowski embedding O_K ↪ R^d. Both loaded fields (Q(sqrt(-3)) → lat-q-sqrt-neg3, Q(ζ_7) → lat-q-zeta-7) have witnesses."
+        "Description": "Canonical Minkowski embedding O_K ↪ R^d. Both loaded fields (Q(sqrt(-3)) → lat-q-sqrt-neg3, Q(ζ_7) → lat-q-zeta-7) have witnesses.",
+        "Name": "field-to-lattice",
+        "IsAnalogy": false
       },
       {
         "SemanticBridgeId": "bridge-lattice-to-plane",
@@ -3595,7 +4473,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ToConceptTable": "PlanarProjections",
         "IsLoadBearing": true,
         "IsClosed": true,
-        "Description": "Projection π: lattice → R^2. The critical algebraic-to-geometric bridge."
+        "Description": "Projection π: lattice → R^2. The critical algebraic-to-geometric bridge.",
+        "Name": "lattice-to-plane",
+        "IsAnalogy": false
       },
       {
         "SemanticBridgeId": "bridge-local-to-asymptotic",
@@ -3607,7 +4487,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ToConceptTable": "GrowthSequences",
         "IsLoadBearing": true,
         "IsClosed": true,
-        "Description": "Finite-n edge counts aggregate into a growth sequence."
+        "Description": "Finite-n edge counts aggregate into a growth sequence.",
+        "Name": "local-to-asymptotic",
+        "IsAnalogy": false
       },
       {
         "SemanticBridgeId": "bridge-asymptotic-to-theorem",
@@ -3619,7 +4501,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ToConceptTable": "Theorems",
         "IsLoadBearing": true,
         "IsClosed": true,
-        "Description": "A theorem anchors a specific lower bound."
+        "Description": "A theorem anchors a specific lower bound.",
+        "Name": "asymptotic-to-theorem",
+        "IsAnalogy": false
       },
       {
         "SemanticBridgeId": "bridge-graph-count-analogy",
@@ -3631,7 +4515,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ToConceptTable": "AsymptoticFunctions",
         "IsLoadBearing": false,
         "IsClosed": true,
-        "Description": "Conceptual analogy. Not load-bearing."
+        "Description": "Conceptual analogy. Not load-bearing.",
+        "Name": "graph-counting-analogy-to-asymptotic",
+        "IsAnalogy": true
       },
       {
         "SemanticBridgeId": "bridge-experimental-future",
@@ -3643,7 +4529,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ToConceptTable": "NumberFields",
         "IsLoadBearing": null,
         "IsClosed": null,
-        "Description": "Coverage row: hypothetical reverse bridge."
+        "Description": "Coverage row: hypothetical reverse bridge.",
+        "Name": "future-bridge-slot",
+        "IsAnalogy": false
       },
       {
         "SemanticBridgeId": "bridge-partial-incomplete",
@@ -3655,7 +4543,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ToConceptTable": "PlanarProjections",
         "IsLoadBearing": false,
         "IsClosed": false,
-        "Description": "Coverage row: bridge whose source has rows without corresponding target witnesses (q-zeta-7's MinkowskiEmbedding has no PlanarProjection)."
+        "Description": "Coverage row: bridge whose source has rows without corresponding target witnesses (q-zeta-7's MinkowskiEmbedding has no PlanarProjection).",
+        "Name": "partial-lattice-to-plane-(incomplete-loading)",
+        "IsAnalogy": false
       }
     ]
   },
@@ -3744,7 +4634,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "EndConcept": "UnitDistanceGraphs",
         "IsFullSpine": false,
         "EndsAtTheoremAnchor": false,
-        "Description": "Points → PointSets → PointPairs → UnitDistanceGraphs."
+        "Description": "Points → PointSets → PointPairs → UnitDistanceGraphs.",
+        "Name": "geometry-to-graph",
+        "StepCount": 3,
+        "ValidatedStepCount": 2,
+        "AllStepsValidated": false
       },
       {
         "SemanticRouteId": "rte-field-to-lattice-to-plane",
@@ -3753,7 +4647,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "EndConcept": "PlanarProjections",
         "IsFullSpine": false,
         "EndsAtTheoremAnchor": false,
-        "Description": "NumberFields → FieldEmbeddings → MinkowskiEmbeddings → MinkowskiLattices → PlanarProjections."
+        "Description": "NumberFields → FieldEmbeddings → MinkowskiEmbeddings → MinkowskiLattices → PlanarProjections.",
+        "Name": "field-to-lattice-to-plane",
+        "StepCount": 0,
+        "ValidatedStepCount": 0,
+        "AllStepsValidated": true
       },
       {
         "SemanticRouteId": "rte-local-to-asymptotic",
@@ -3762,7 +4660,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "EndConcept": "AsymptoticLowerBounds",
         "IsFullSpine": false,
         "EndsAtTheoremAnchor": true,
-        "Description": "ConstructionInstances → GrowthSequences → AsymptoticLowerBounds."
+        "Description": "ConstructionInstances → GrowthSequences → AsymptoticLowerBounds.",
+        "Name": "local-to-asymptotic",
+        "StepCount": 0,
+        "ValidatedStepCount": 0,
+        "AllStepsValidated": true
       },
       {
         "SemanticRouteId": "rte-full-semantic-spine",
@@ -3771,7 +4673,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "EndConcept": "Theorems",
         "IsFullSpine": true,
         "EndsAtTheoremAnchor": true,
-        "Description": "End-to-end inference chain: algebra → lattice → projection → planar geometry → growth → bound → theorem."
+        "Description": "End-to-end inference chain: algebra → lattice → projection → planar geometry → growth → bound → theorem.",
+        "Name": "full-semantic-spine",
+        "StepCount": 11,
+        "ValidatedStepCount": 11,
+        "AllStepsValidated": true
       },
       {
         "SemanticRouteId": "rte-experimental-shortcut",
@@ -3780,7 +4686,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "EndConcept": "AsymptoticLowerBounds",
         "IsFullSpine": null,
         "EndsAtTheoremAnchor": null,
-        "Description": "Coverage row: hypothetical bypass route, not yet classified."
+        "Description": "Coverage row: hypothetical bypass route, not yet classified.",
+        "Name": "experimental-shortcut",
+        "StepCount": 1,
+        "ValidatedStepCount": 0,
+        "AllStepsValidated": false
       }
     ]
   },
@@ -3860,7 +4770,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "FromConcept": "NumberFields",
         "ToConcept": "FieldEmbeddings",
         "BridgeUsed": null,
-        "IsValidated": true
+        "IsValidated": true,
+        "Name": "rte-full-semantic-spine-1",
+        "BridgeIsLoadBearing": null
       },
       {
         "SemanticRouteStepId": "spine-2",
@@ -3869,7 +4781,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "FromConcept": "FieldEmbeddings",
         "ToConcept": "MinkowskiEmbeddings",
         "BridgeUsed": null,
-        "IsValidated": true
+        "IsValidated": true,
+        "Name": "rte-full-semantic-spine-2",
+        "BridgeIsLoadBearing": null
       },
       {
         "SemanticRouteStepId": "spine-3",
@@ -3878,7 +4792,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "FromConcept": "MinkowskiEmbeddings",
         "ToConcept": "MinkowskiLattices",
         "BridgeUsed": "bridge-field-to-lattice",
-        "IsValidated": true
+        "IsValidated": true,
+        "Name": "rte-full-semantic-spine-3",
+        "BridgeIsLoadBearing": true
       },
       {
         "SemanticRouteStepId": "spine-4",
@@ -3887,7 +4803,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "FromConcept": "MinkowskiLattices",
         "ToConcept": "GramMatrices",
         "BridgeUsed": null,
-        "IsValidated": true
+        "IsValidated": true,
+        "Name": "rte-full-semantic-spine-4",
+        "BridgeIsLoadBearing": null
       },
       {
         "SemanticRouteStepId": "spine-5",
@@ -3896,7 +4814,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "FromConcept": "MinkowskiLattices",
         "ToConcept": "ShortVectors",
         "BridgeUsed": null,
-        "IsValidated": true
+        "IsValidated": true,
+        "Name": "rte-full-semantic-spine-5",
+        "BridgeIsLoadBearing": null
       },
       {
         "SemanticRouteStepId": "spine-6",
@@ -3905,7 +4825,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "FromConcept": "ShortVectors",
         "ToConcept": "PlanarProjections",
         "BridgeUsed": "bridge-lattice-to-plane",
-        "IsValidated": true
+        "IsValidated": true,
+        "Name": "rte-full-semantic-spine-6",
+        "BridgeIsLoadBearing": true
       },
       {
         "SemanticRouteStepId": "spine-7",
@@ -3914,7 +4836,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "FromConcept": "PlanarProjections",
         "ToConcept": "ProjectedShortVectors",
         "BridgeUsed": null,
-        "IsValidated": true
+        "IsValidated": true,
+        "Name": "rte-full-semantic-spine-7",
+        "BridgeIsLoadBearing": null
       },
       {
         "SemanticRouteStepId": "spine-8",
@@ -3923,7 +4847,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "FromConcept": "ProjectedShortVectors",
         "ToConcept": "ConstructionInstances",
         "BridgeUsed": null,
-        "IsValidated": true
+        "IsValidated": true,
+        "Name": "rte-full-semantic-spine-8",
+        "BridgeIsLoadBearing": null
       },
       {
         "SemanticRouteStepId": "spine-9",
@@ -3932,7 +4858,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "FromConcept": "ConstructionInstances",
         "ToConcept": "GrowthSequences",
         "BridgeUsed": "bridge-local-to-asymptotic",
-        "IsValidated": true
+        "IsValidated": true,
+        "Name": "rte-full-semantic-spine-9",
+        "BridgeIsLoadBearing": true
       },
       {
         "SemanticRouteStepId": "spine-10",
@@ -3941,7 +4869,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "FromConcept": "GrowthSequences",
         "ToConcept": "AsymptoticLowerBounds",
         "BridgeUsed": null,
-        "IsValidated": true
+        "IsValidated": true,
+        "Name": "rte-full-semantic-spine-10",
+        "BridgeIsLoadBearing": null
       },
       {
         "SemanticRouteStepId": "spine-11",
@@ -3950,7 +4880,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "FromConcept": "AsymptoticLowerBounds",
         "ToConcept": "Theorems",
         "BridgeUsed": "bridge-asymptotic-to-theorem",
-        "IsValidated": true
+        "IsValidated": true,
+        "Name": "rte-full-semantic-spine-11",
+        "BridgeIsLoadBearing": true
       },
       {
         "SemanticRouteStepId": "geo-1",
@@ -3959,7 +4891,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "FromConcept": "Points",
         "ToConcept": "PointSets",
         "BridgeUsed": null,
-        "IsValidated": true
+        "IsValidated": true,
+        "Name": "rte-geometry-to-graph-1",
+        "BridgeIsLoadBearing": null
       },
       {
         "SemanticRouteStepId": "geo-2",
@@ -3968,7 +4902,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "FromConcept": "PointSets",
         "ToConcept": "PointPairs",
         "BridgeUsed": null,
-        "IsValidated": true
+        "IsValidated": true,
+        "Name": "rte-geometry-to-graph-2",
+        "BridgeIsLoadBearing": null
       },
       {
         "SemanticRouteStepId": "geo-3",
@@ -3978,7 +4914,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ToConcept": "UnitDistanceGraphs",
         "BridgeUsed": "bridge-metric-to-graph",
         "IsValidated": null,
-        "Description": "Coverage row: not yet validated."
+        "Description": "Coverage row: not yet validated.",
+        "Name": "rte-geometry-to-graph-3",
+        "BridgeIsLoadBearing": true
       },
       {
         "SemanticRouteStepId": "experimental-1",
@@ -3988,7 +4926,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ToConcept": "AsymptoticLowerBounds",
         "BridgeUsed": null,
         "IsValidated": false,
-        "Description": "Coverage row: marked invalid — shortcut bypasses load-bearing bridges."
+        "Description": "Coverage row: marked invalid — shortcut bypasses load-bearing bridges.",
+        "Name": "rte-experimental-shortcut-1",
+        "BridgeIsLoadBearing": null
       }
     ]
   },
@@ -4115,7 +5055,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-28",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "sawin-2026",
+        "LemmaCount": 3,
+        "OutboundCitationCount": 6,
+        "InboundCitationCount": 1
       },
       {
         "SourceReferenceId": "src-openai-2026",
@@ -4130,7 +5074,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-28",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "The primary discovery announcement. Sawin's companion paper (src-sawin-2026) makes the exponent explicit; this announcement is the first-mover record."
+        "Description": "The primary discovery announcement. Sawin's companion paper (src-sawin-2026) makes the exponent explicit; this announcement is the first-mover record.",
+        "Name": "openai-2026-05-20",
+        "LemmaCount": 0,
+        "OutboundCitationCount": 2,
+        "InboundCitationCount": 1
       },
       {
         "SourceReferenceId": "src-erdos-1946",
@@ -4144,7 +5092,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "erdős-1946",
+        "LemmaCount": 4,
+        "OutboundCitationCount": 0,
+        "InboundCitationCount": 2
       },
       {
         "SourceReferenceId": "src-szemeredi-trotter-1983",
@@ -4158,7 +5110,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "szemerédi-trotter-1983",
+        "LemmaCount": 0,
+        "OutboundCitationCount": 0,
+        "InboundCitationCount": 2
       },
       {
         "SourceReferenceId": "src-spencer-st-1984",
@@ -4172,7 +5128,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "spencer-szemerédi-trotter-1984",
+        "LemmaCount": 2,
+        "OutboundCitationCount": 1,
+        "InboundCitationCount": 1
       },
       {
         "SourceReferenceId": "src-golod-shafarevich-1964",
@@ -4186,7 +5146,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "golod-shafarevich-1964",
+        "LemmaCount": 0,
+        "OutboundCitationCount": 0,
+        "InboundCitationCount": 2
       },
       {
         "SourceReferenceId": "src-folklore-construction",
@@ -4201,7 +5165,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": null,
-        "Description": "Coverage row: nullable booleans null; ValidFrom is a placeholder since folklore predates exact dating."
+        "Description": "Coverage row: nullable booleans null; ValidFrom is a placeholder since folklore predates exact dating.",
+        "Name": "folklore-construction",
+        "LemmaCount": 0,
+        "OutboundCitationCount": 0,
+        "InboundCitationCount": 1
       },
       {
         "SourceReferenceId": "src-experimental-preprint",
@@ -4216,7 +5184,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": false,
-        "Description": "Coverage row: retracted/withdrawn source. IsCurrentlyValid=false."
+        "Description": "Coverage row: retracted/withdrawn source. IsCurrentlyValid=false.",
+        "Name": "experimental-preprint",
+        "LemmaCount": 1,
+        "OutboundCitationCount": 1,
+        "InboundCitationCount": 0
       }
     ]
   },
@@ -4336,7 +5308,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "short-vector-counting-for-gs-fields",
+        "ObligationCount": 1
       },
       {
         "LemmaId": "lemma-density-margin",
@@ -4351,7 +5325,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "edge-density-margin-over-linear",
+        "ObligationCount": 2
       },
       {
         "LemmaId": "lemma-anchor-explicit-bound",
@@ -4366,7 +5342,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "explicit-n^1.014-anchor",
+        "ObligationCount": 1
       },
       {
         "LemmaId": "lemma-spencer-auxiliary",
@@ -4382,7 +5360,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": null,
-        "Description": "Named but not extracted as data yet; coverage row for IsCurrentlyValid=null."
+        "Description": "Named but not extracted as data yet; coverage row for IsCurrentlyValid=null.",
+        "Name": "spencer-1984-auxiliary-count",
+        "ObligationCount": 1
       },
       {
         "LemmaId": "lemma-future-improvement",
@@ -4398,7 +5378,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": false,
-        "Description": "Inherits retraction from src-experimental-preprint."
+        "Description": "Inherits retraction from src-experimental-preprint.",
+        "Name": "future-improvement-lemma-slot",
+        "ObligationCount": 1
       },
       {
         "LemmaId": "lemma-erdos-context",
@@ -4414,7 +5396,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Updated in Loop 5 with real proof content. IsLoadBearing flipped from false to true; this IS what supports the Erdős bound."
+        "Description": "Updated in Loop 5 with real proof content. IsLoadBearing flipped from false to true; this IS what supports the Erdős bound.",
+        "Name": "erdős-1946-main-theorem",
+        "ObligationCount": 1
       },
       {
         "LemmaId": "lemma-erdos-grid-construction",
@@ -4430,7 +5414,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-28",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "NEW in Loop 5. The 'grid → distance histogram' step of Erdős's proof. The integer-distance restriction is what makes pigeonhole work — distances on a real-coordinate point set don't concentrate, integer-grid distances do."
+        "Description": "NEW in Loop 5. The 'grid → distance histogram' step of Erdős's proof. The integer-distance restriction is what makes pigeonhole work — distances on a real-coordinate point set don't concentrate, integer-grid distances do.",
+        "Name": "integer-grid-pigeonhole-construction",
+        "ObligationCount": 1
       },
       {
         "LemmaId": "lemma-erdos-divisor-function",
@@ -4446,7 +5432,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-28",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "NEW in Loop 5. The number-theoretic supporting lemma — Erdős's bound rides on this multiplicative structure of r₂(k). Cited in 1946 to Landau; FeedsObject is the grid-construction lemma above (lemma chain: divisor-function → grid-construction → main-theorem)."
+        "Description": "NEW in Loop 5. The number-theoretic supporting lemma — Erdős's bound rides on this multiplicative structure of r₂(k). Cited in 1946 to Landau; FeedsObject is the grid-construction lemma above (lemma chain: divisor-function → grid-construction → main-theorem).",
+        "Name": "sum-of-two-squares-representation-count-r₂(k)",
+        "ObligationCount": 1
       },
       {
         "LemmaId": "lemma-spencer-st-crossing-inequality",
@@ -4462,7 +5450,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-28",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "NEW in Loop 5. The crossing-number-inequality lemma that powers the upper-bound side of the sandwich on U(n). Real content from training, not placeholder."
+        "Description": "NEW in Loop 5. The crossing-number-inequality lemma that powers the upper-bound side of the sandwich on U(n). Real content from training, not placeholder.",
+        "Name": "crossing-number-inequality-(acns-1982)",
+        "ObligationCount": 0
       },
       {
         "LemmaId": "lemma-historical-background-context",
@@ -4478,7 +5468,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-28",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Coverage row for IsLoadBearing=FALSE — historical context that is loaded but doesn't underwrite any specific bound."
+        "Description": "Coverage row for IsLoadBearing=FALSE — historical context that is loaded but doesn't underwrite any specific bound.",
+        "Name": "historical-context-(background,-not-load-bearing)",
+        "ObligationCount": 0
       }
     ]
   },
@@ -4548,7 +5540,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RuleStatement": "Every named mathematical object in the source papers must appear as a row in the rulebook before the rulebook can claim to mirror the result.",
         "RuleKind": "load",
         "AppliesToScope": "all-tables",
-        "IsBindingOnAgents": true
+        "IsBindingOnAgents": true,
+        "Name": "load-what-is-named",
+        "IsRejectionRule": false
       },
       {
         "MirrorContractId": "mirror-describe",
@@ -4556,7 +5550,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RuleStatement": "The rulebook describes what the paper proves; it does not attempt to derive new mathematical content. Calculated fields surface relationships already present in the data.",
         "RuleKind": "describe",
         "AppliesToScope": "all-tables",
-        "IsBindingOnAgents": true
+        "IsBindingOnAgents": true,
+        "Name": "describe,-do-not-derive",
+        "IsRejectionRule": false
       },
       {
         "MirrorContractId": "mirror-no-invent",
@@ -4564,7 +5560,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RuleStatement": "Modeler-added objects are allowed only with OriginatedHere=true. Speculative intermediates that are not in the source are rejected.",
         "RuleKind": "reject",
         "AppliesToScope": "math-content-tables",
-        "IsBindingOnAgents": true
+        "IsBindingOnAgents": true,
+        "Name": "no-invented-intermediates",
+        "IsRejectionRule": true
       },
       {
         "MirrorContractId": "mirror-no-epistemic",
@@ -4572,7 +5570,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RuleStatement": "Columns that track the modeler's certainty (GapStatus, candidate, partial_candidate, …) are rejected at the storage layer. Curation notes live in commit messages, not in row data.",
         "RuleKind": "reject",
         "AppliesToScope": "all-tables",
-        "IsBindingOnAgents": true
+        "IsBindingOnAgents": true,
+        "Name": "no-epistemic-state-columns",
+        "IsRejectionRule": true
       },
       {
         "MirrorContractId": "mirror-gate-substrate",
@@ -4580,7 +5580,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RuleStatement": "A rulebook is only valid when it compiles to at least two structurally-different substrates and produces field-for-field identical outputs against the same input data, gated by an answer-key.",
         "RuleKind": "gate",
         "AppliesToScope": "release",
-        "IsBindingOnAgents": true
+        "IsBindingOnAgents": true,
+        "Name": "gate-on-multi-substrate-parity",
+        "IsRejectionRule": false
       },
       {
         "MirrorContractId": "mirror-experimental-augment",
@@ -4589,7 +5591,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RuleKind": "describe",
         "AppliesToScope": "coverage-rows",
         "IsBindingOnAgents": null,
-        "Description": "Coverage row: rule not yet binding."
+        "Description": "Coverage row: rule not yet binding.",
+        "Name": "experimental-augment-policy-(under-discussion)",
+        "IsRejectionRule": false
       },
       {
         "MirrorContractId": "mirror-deprecated-aggregation",
@@ -4598,7 +5602,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RuleKind": "describe",
         "AppliesToScope": "historic",
         "IsBindingOnAgents": false,
-        "Description": "Coverage row: deprecated rule retained for audit."
+        "Description": "Coverage row: deprecated rule retained for audit.",
+        "Name": "deprecated:-ad-hoc-aggregations",
+        "IsRejectionRule": false
       }
     ]
   },
@@ -4757,7 +5763,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "The most famous open question about U(n). Still open as of every loaded source."
+        "Description": "The most famous open question about U(n). Still open as of every loaded source.",
+        "Name": "erdős-polynomial-improvement-conjecture",
+        "IsStillOpen": true
       },
       {
         "ConjectureId": "conj-erdos-43-tightness",
@@ -4777,7 +5785,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Folklore-strength: would mean ST is the right shape."
+        "Description": "Folklore-strength: would mean ST is the right shape.",
+        "Name": "erdős-4/3-tightness-conjecture",
+        "IsStillOpen": true
       },
       {
         "ConjectureId": "conj-sawin-resolved",
@@ -4797,7 +5807,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": false,
-        "Description": "Open for 80 years; resolved 2026-05-20. ValidTo marks the resolution moment. The proposition itself is now TRUE as a theorem (RelatedTheorem). The pre-resolution proposer is Erdős (1946 framing); the resolver is OpenAI's autonomous model."
+        "Description": "Open for 80 years; resolved 2026-05-20. ValidTo marks the resolution moment. The proposition itself is now TRUE as a theorem (RelatedTheorem). The pre-resolution proposer is Erdős (1946 framing); the resolver is OpenAI's autonomous model.",
+        "Name": "polynomial-superlinear-improvement-conjecture-(resolved-by-openai-+-sawin-2026)",
+        "IsStillOpen": false
       },
       {
         "ConjectureId": "conj-future-improvement-slot",
@@ -4817,7 +5829,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": null,
-        "Description": "Coverage row: IsResolved=null, IsCurrentlyValid=null."
+        "Description": "Coverage row: IsResolved=null, IsCurrentlyValid=null.",
+        "Name": "future-improvement-slot",
+        "IsStillOpen": true
       },
       {
         "ConjectureId": "conj-withdrawn-example",
@@ -4837,7 +5851,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": false,
-        "Description": "Coverage row. ValidTo marks the withdrawal date."
+        "Description": "Coverage row. ValidTo marks the withdrawal date.",
+        "Name": "hypothetical-withdrawn-bound",
+        "IsStillOpen": false
       }
     ]
   },
@@ -4967,7 +5983,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "sawin-n1014/lemma-short-vector-counting",
+        "IsNecessary": true,
+        "IsLemmaLoaded": true,
+        "IsLemmaLoadBearing": true,
+        "BoundClaimedExponent": 1.014,
+        "IsCurrentlyOpen": false
       },
       {
         "ProofObligationId": "po-sawin-density",
@@ -4979,7 +6001,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "sawin-n1014/lemma-density-margin",
+        "IsNecessary": true,
+        "IsLemmaLoaded": true,
+        "IsLemmaLoadBearing": true,
+        "BoundClaimedExponent": 1.014,
+        "IsCurrentlyOpen": false
       },
       {
         "ProofObligationId": "po-sawin-anchor",
@@ -4991,7 +6019,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "sawin-n1014/lemma-anchor-explicit-bound",
+        "IsNecessary": false,
+        "IsLemmaLoaded": true,
+        "IsLemmaLoadBearing": true,
+        "BoundClaimedExponent": 1.014,
+        "IsCurrentlyOpen": false
       },
       {
         "ProofObligationId": "po-erdos-context",
@@ -5003,7 +6037,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "erdos-sqrt-bound/lemma-erdos-context",
+        "IsNecessary": false,
+        "IsLemmaLoaded": true,
+        "IsLemmaLoadBearing": true,
+        "BoundClaimedExponent": 1,
+        "IsCurrentlyOpen": false
       },
       {
         "ProofObligationId": "po-sawin-spencer-aux",
@@ -5016,7 +6056,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Open obligation: Spencer auxiliary lemma is named but not yet loaded."
+        "Description": "Open obligation: Spencer auxiliary lemma is named but not yet loaded.",
+        "Name": "sawin-n1014/lemma-spencer-auxiliary",
+        "IsNecessary": false,
+        "IsLemmaLoaded": false,
+        "IsLemmaLoadBearing": null,
+        "BoundClaimedExponent": 1.014,
+        "IsCurrentlyOpen": true
       },
       {
         "ProofObligationId": "po-future-gap",
@@ -5029,7 +6075,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": false,
-        "Description": "Coverage row: IsSatisfied=null, IsCurrentlyValid=false (the required lemma was retracted)."
+        "Description": "Coverage row: IsSatisfied=null, IsCurrentlyValid=false (the required lemma was retracted).",
+        "Name": "sawin-n1014/lemma-future-improvement",
+        "IsNecessary": false,
+        "IsLemmaLoaded": null,
+        "IsLemmaLoadBearing": null,
+        "BoundClaimedExponent": 1.014,
+        "IsCurrentlyOpen": true
       },
       {
         "ProofObligationId": "po-zeta7-witness",
@@ -5042,7 +6094,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": null,
-        "Description": "Coverage row: IsCurrentlyValid=null (newly added, not yet curator-validated)."
+        "Description": "Coverage row: IsCurrentlyValid=null (newly added, not yet curator-validated).",
+        "Name": "zeta7-witness-bound/lemma-density-margin",
+        "IsNecessary": false,
+        "IsLemmaLoaded": true,
+        "IsLemmaLoadBearing": true,
+        "BoundClaimedExponent": 0.9,
+        "IsCurrentlyOpen": false
       },
       {
         "ProofObligationId": "po-erdos-grid",
@@ -5055,7 +6113,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-28",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "NEW in Loop 5. Erdős's bound depends on the integer-grid construction lemma being loaded — which it now is."
+        "Description": "NEW in Loop 5. Erdős's bound depends on the integer-grid construction lemma being loaded — which it now is.",
+        "Name": "erdos-sqrt-bound/lemma-erdos-grid-construction",
+        "IsNecessary": true,
+        "IsLemmaLoaded": true,
+        "IsLemmaLoadBearing": true,
+        "BoundClaimedExponent": 1,
+        "IsCurrentlyOpen": false
       },
       {
         "ProofObligationId": "po-erdos-divisor",
@@ -5068,7 +6132,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-28",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "NEW in Loop 5. Erdős's bound also depends on the r₂(k) divisor-function structure lemma."
+        "Description": "NEW in Loop 5. Erdős's bound also depends on the r₂(k) divisor-function structure lemma.",
+        "Name": "erdos-sqrt-bound/lemma-erdos-divisor-function",
+        "IsNecessary": true,
+        "IsLemmaLoaded": true,
+        "IsLemmaLoadBearing": true,
+        "BoundClaimedExponent": 1,
+        "IsCurrentlyOpen": false
       }
     ]
   },
@@ -5190,7 +6260,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Sawin's n^1.014 explicit-exponent bound improves on Erdős's existential n^{1+c/loglogn}."
+        "Description": "Sawin's n^1.014 explicit-exponent bound improves on Erdős's existential n^{1+c/loglogn}.",
+        "Name": "src-sawin-2026-cites-src-erdos-1946",
+        "IsDependency": false,
+        "IsImprovement": true,
+        "CitingYear": 2026,
+        "CitedYear": 1946
       },
       {
         "CitationLinkId": "cite-sawin-depends-gs",
@@ -5203,7 +6278,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Sawin's construction depends on number fields satisfying the Golod–Shafarevich criterion."
+        "Description": "Sawin's construction depends on number fields satisfying the Golod–Shafarevich criterion.",
+        "Name": "src-sawin-2026-cites-src-golod-shafarevich-1964",
+        "IsDependency": true,
+        "IsImprovement": false,
+        "CitingYear": 2026,
+        "CitedYear": 1964
       },
       {
         "CitationLinkId": "cite-sawin-context-st",
@@ -5216,7 +6296,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Szemerédi–Trotter is the upper-bound side; Sawin cites it for context, not as a dependency."
+        "Description": "Szemerédi–Trotter is the upper-bound side; Sawin cites it for context, not as a dependency.",
+        "Name": "src-sawin-2026-cites-src-szemeredi-trotter-1983",
+        "IsDependency": false,
+        "IsImprovement": false,
+        "CitingYear": 2026,
+        "CitedYear": 1983
       },
       {
         "CitationLinkId": "cite-sawin-context-spencer-st",
@@ -5229,7 +6314,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Spencer–Szemerédi–Trotter's n^{4/3} upper bound — Sawin's lower bound is far below this ceiling."
+        "Description": "Spencer–Szemerédi–Trotter's n^{4/3} upper bound — Sawin's lower bound is far below this ceiling.",
+        "Name": "src-sawin-2026-cites-src-spencer-st-1984",
+        "IsDependency": false,
+        "IsImprovement": false,
+        "CitingYear": 2026,
+        "CitedYear": 1984
       },
       {
         "CitationLinkId": "cite-spencer-extends-st",
@@ -5242,7 +6332,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Spencer-S-T extends the original ST incidence bound to specifically unit distances."
+        "Description": "Spencer-S-T extends the original ST incidence bound to specifically unit distances.",
+        "Name": "src-spencer-st-1984-cites-src-szemeredi-trotter-1983",
+        "IsDependency": false,
+        "IsImprovement": false,
+        "CitingYear": 1984,
+        "CitedYear": 1983
       },
       {
         "CitationLinkId": "cite-unclassified-folklore",
@@ -5255,7 +6350,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": null,
-        "Description": "Coverage row: IsLoadBearing=null, IsCurrentlyValid=null."
+        "Description": "Coverage row: IsLoadBearing=null, IsCurrentlyValid=null.",
+        "Name": "src-sawin-2026-cites-src-folklore-construction",
+        "IsDependency": false,
+        "IsImprovement": false,
+        "CitingYear": 2026,
+        "CitedYear": null
       },
       {
         "CitationLinkId": "cite-experimental-disagrees",
@@ -5268,7 +6368,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": false,
-        "Description": "Coverage row: citing source was retracted, so the citation is no longer current."
+        "Description": "Coverage row: citing source was retracted, so the citation is no longer current.",
+        "Name": "src-experimental-preprint-cites-src-sawin-2026",
+        "IsDependency": false,
+        "IsImprovement": false,
+        "CitingYear": 2026,
+        "CitedYear": 2026
       },
       {
         "CitationLinkId": "cite-sawin-refines-openai",
@@ -5281,7 +6386,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-28",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Sawin's companion paper makes the OpenAI model's inexplicit superlinear exponent explicit at n^{1.014}. Companion paper; same publication day."
+        "Description": "Sawin's companion paper makes the OpenAI model's inexplicit superlinear exponent explicit at n^{1.014}. Companion paper; same publication day.",
+        "Name": "src-sawin-2026-cites-src-openai-2026",
+        "IsDependency": false,
+        "IsImprovement": false,
+        "CitingYear": 2026,
+        "CitedYear": 2026
       },
       {
         "CitationLinkId": "cite-openai-improves-erdos",
@@ -5294,7 +6404,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-28",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "OpenAI's autonomous proof refutes the central conjecture from Erdős 1946 that square-grid constructions are optimal."
+        "Description": "OpenAI's autonomous proof refutes the central conjecture from Erdős 1946 that square-grid constructions are optimal.",
+        "Name": "src-openai-2026-cites-src-erdos-1946",
+        "IsDependency": false,
+        "IsImprovement": true,
+        "CitingYear": 2026,
+        "CitedYear": 1946
       },
       {
         "CitationLinkId": "cite-openai-depends-gs",
@@ -5307,7 +6422,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-28",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "The reasoning model autonomously connected the unit-distance problem to algebraic number theory via the Golod–Shafarevich criterion — making the cited dependency explicit."
+        "Description": "The reasoning model autonomously connected the unit-distance problem to algebraic number theory via the Golod–Shafarevich criterion — making the cited dependency explicit.",
+        "Name": "src-openai-2026-cites-src-golod-shafarevich-1964",
+        "IsDependency": true,
+        "IsImprovement": false,
+        "CitingYear": 2026,
+        "CitedYear": 1964
       }
     ]
   },
@@ -5454,7 +6574,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Triangle A↔B is a unit-distance pair: ΔX²+ΔY² = 1."
+        "Description": "Triangle A↔B is a unit-distance pair: ΔX²+ΔY² = 1.",
+        "Name": "PointPairs/tri-ab/DistanceSquared",
+        "IsBlocking": true
       },
       {
         "AnswerKeyId": "ak-tri-ab-is-unit",
@@ -5472,7 +6594,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "PointPairs/tri-ab/IsUnitDistance",
+        "IsBlocking": true
       },
       {
         "AnswerKeyId": "ak-sq-ac-distance-squared",
@@ -5491,7 +6615,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Diagonal of the unit square: sqrt(2), so squared = 2."
+        "Description": "Diagonal of the unit square: sqrt(2), so squared = 2.",
+        "Name": "PointPairs/sq-ac/DistanceSquared",
+        "IsBlocking": true
       },
       {
         "AnswerKeyId": "ak-heptagon-point-count",
@@ -5509,7 +6635,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValidTo": null,
         "TxFrom": "2026-05-27",
         "TxTo": null,
-        "IsCurrentlyValid": true
+        "IsCurrentlyValid": true,
+        "Name": "PointSets/heptagon-with-center/PointCount",
+        "IsBlocking": true
       },
       {
         "AnswerKeyId": "ak-heptagon-edge-count",
@@ -5528,7 +6656,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "7 spoke pairs (center→each vertex); chord pairs are not unit."
+        "Description": "7 spoke pairs (center→each vertex); chord pairs are not unit.",
+        "Name": "PointSets/heptagon-with-center/UnitDistancePairCount",
+        "IsBlocking": true
       },
       {
         "AnswerKeyId": "ak-q-sqrt-neg3-gs-pass",
@@ -5547,7 +6677,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Q(sqrt(-3)) does NOT satisfy GS (d=2, r=1, threshold=1, 1 is not > 1)."
+        "Description": "Q(sqrt(-3)) does NOT satisfy GS (d=2, r=1, threshold=1, 1 is not > 1).",
+        "Name": "NumberFields/q-sqrt-neg3/SatisfiesGolodShafarevich",
+        "IsBlocking": true
       },
       {
         "AnswerKeyId": "ak-q-zeta-7-gs-pass",
@@ -5566,7 +6698,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Q(ζ_7) demonstration values satisfy GS."
+        "Description": "Q(ζ_7) demonstration values satisfy GS.",
+        "Name": "NumberFields/q-zeta-7/SatisfiesGolodShafarevich",
+        "IsBlocking": true
       },
       {
         "AnswerKeyId": "ak-q-zeta-7-small-prime-count",
@@ -5585,7 +6719,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Norms ≤ 30 in the loaded Q(ζ_7) primes: 7, 8, 8, 29 → 4 primes."
+        "Description": "Norms ≤ 30 in the loaded Q(ζ_7) primes: 7, 8, 8, 29 → 4 primes.",
+        "Name": "NumberFields/q-zeta-7/SmallNormPrimeIdealCount",
+        "IsBlocking": true
       },
       {
         "AnswerKeyId": "ak-lat-q-zeta-7-disc-identity",
@@ -5604,7 +6740,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Classical identity det² = |disc(K)|: 129.642² ≈ 16807 = |disc(Q(ζ_7))|."
+        "Description": "Classical identity det² = |disc(K)|: 129.642² ≈ 16807 = |disc(Q(ζ_7))|.",
+        "Name": "MinkowskiLattices/lat-q-zeta-7/DeterminantSquaredEqualsDiscriminant",
+        "IsBlocking": true
       },
       {
         "AnswerKeyId": "ak-sawin-witness-consistent",
@@ -5623,7 +6761,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Honest finding: the n^1.014 bound is NOT finite-sample witnessed by the loaded sqrt-lattice instances (which max out at exponent 1). Marked 'info' rather than 'blocking' because this reflects what's loaded, not a substrate bug."
+        "Description": "Honest finding: the n^1.014 bound is NOT finite-sample witnessed by the loaded sqrt-lattice instances (which max out at exponent 1). Marked 'info' rather than 'blocking' because this reflects what's loaded, not a substrate bug.",
+        "Name": "AsymptoticLowerBounds/sawin-n1014/WitnessConsistent",
+        "IsBlocking": false
       },
       {
         "AnswerKeyId": "ak-zeta7-witness-consistent",
@@ -5642,7 +6782,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "The deliberately-under-claimed Q(ζ_7) bound (exponent 0.9) IS witnessed by the heptagon-with-center instance (log7/log8 ≈ 0.937)."
+        "Description": "The deliberately-under-claimed Q(ζ_7) bound (exponent 0.9) IS witnessed by the heptagon-with-center instance (log7/log8 ≈ 0.937).",
+        "Name": "AsymptoticLowerBounds/zeta7-witness-bound/WitnessConsistent",
+        "IsBlocking": true
       },
       {
         "AnswerKeyId": "ak-thm-sawin-chain-not-closed",
@@ -5661,7 +6803,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": true,
-        "Description": "Honest: the Sawin theorem row's chain is NOT closed because the Sawin bound's WitnessConsistent is FALSE under the loaded data."
+        "Description": "Honest: the Sawin theorem row's chain is NOT closed because the Sawin bound's WitnessConsistent is FALSE under the loaded data.",
+        "Name": "Theorems/thm-superlinear-unit-distance/AlgebraicChainClosed",
+        "IsBlocking": false
       },
       {
         "AnswerKeyId": "ak-coverage-warning",
@@ -5680,7 +6824,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": null,
-        "Description": "Coverage row: IsCurrentlyMatched=null and IsCurrentlyValid=null."
+        "Description": "Coverage row: IsCurrentlyMatched=null and IsCurrentlyValid=null.",
+        "Name": "Theorems/thm-future-conjectural-improvement/IsProven",
+        "IsBlocking": false
       },
       {
         "AnswerKeyId": "ak-coverage-unmatched",
@@ -5699,7 +6845,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "TxFrom": "2026-05-27",
         "TxTo": null,
         "IsCurrentlyValid": false,
-        "Description": "Coverage row: this expected-value pin was retired (superseded by a later one); IsCurrentlyValid=false."
+        "Description": "Coverage row: this expected-value pin was retired (superseded by a later one); IsCurrentlyValid=false.",
+        "Name": "Conjectures/conj-future-improvement-slot/IsResolved",
+        "IsBlocking": false
       }
     ]
   },
@@ -5801,7 +6949,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SnapshotDate": "1946-01-01",
         "Description": "Erdős's original 'On sets of distances of n points' establishes U(n) ≥ n^{1+c/loglogn}. The starting line of the lower-bound program.",
         "IsHistorical": true,
-        "AnchoringSourceReference": "src-erdos-1946"
+        "AnchoringSourceReference": "src-erdos-1946",
+        "Name": "erdős-1946-publication",
+        "ValidLowerBoundCountAtThisMoment": 1,
+        "BestKnownLowerBoundExponentAtThisMoment": 1,
+        "PendingButValidByDateCount": 0,
+        "BoundsValidatedOrRetractedThisMoment": 5
       },
       {
         "TemporalSnapshotId": "snap-st-1983",
@@ -5809,7 +6962,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SnapshotDate": "1983-01-01",
         "Description": "Szemerédi–Trotter incidence bound published. Sets up the upper-bound side.",
         "IsHistorical": true,
-        "AnchoringSourceReference": "src-szemeredi-trotter-1983"
+        "AnchoringSourceReference": "src-szemeredi-trotter-1983",
+        "Name": "szemerédi–trotter-1983",
+        "ValidLowerBoundCountAtThisMoment": 1,
+        "BestKnownLowerBoundExponentAtThisMoment": 1,
+        "PendingButValidByDateCount": 0,
+        "BoundsValidatedOrRetractedThisMoment": 5
       },
       {
         "TemporalSnapshotId": "snap-spencer-st-1984",
@@ -5817,7 +6975,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SnapshotDate": "1984-01-01",
         "Description": "Specialization of ST to unit distances: U(n) = O(n^{4/3}). The ceiling.",
         "IsHistorical": true,
-        "AnchoringSourceReference": "src-spencer-st-1984"
+        "AnchoringSourceReference": "src-spencer-st-1984",
+        "Name": "spencer–szemerédi–trotter-1984",
+        "ValidLowerBoundCountAtThisMoment": 1,
+        "BestKnownLowerBoundExponentAtThisMoment": 1,
+        "PendingButValidByDateCount": 0,
+        "BoundsValidatedOrRetractedThisMoment": 5
       },
       {
         "TemporalSnapshotId": "snap-openai-2026-may-20",
@@ -5825,7 +6988,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SnapshotDate": "2026-05-20",
         "Description": "OpenAI's reasoning model autonomously proved U(n) grows superlinearly (inexplicit exponent > 1), disproving Erdős's polynomial-improvement conjecture and showing the square-grid was not optimal. First autonomous AI proof of a central open mathematics problem.",
         "IsHistorical": true,
-        "AnchoringSourceReference": "src-openai-2026"
+        "AnchoringSourceReference": "src-openai-2026",
+        "Name": "openai-autonomous-ai-announcement",
+        "ValidLowerBoundCountAtThisMoment": 3,
+        "BestKnownLowerBoundExponentAtThisMoment": 1.05,
+        "PendingButValidByDateCount": 0,
+        "BoundsValidatedOrRetractedThisMoment": 5
       },
       {
         "TemporalSnapshotId": "snap-sawin-2026",
@@ -5833,7 +7001,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SnapshotDate": "2026-05-20",
         "Description": "Sawin's companion paper, posted the same day as the OpenAI announcement, makes the exponent explicit at 1.014 using cyclotomic fields, Golod–Shafarevich tower argument, and Minkowski lattice projection. The structural chain Q(ζ_p) → O_K → Minkowski lattice → short-vector counting → planar projection is what the rulebook's algebraic-tower pathway models.",
         "IsHistorical": true,
-        "AnchoringSourceReference": "src-sawin-2026"
+        "AnchoringSourceReference": "src-sawin-2026",
+        "Name": "sawin-2026-companion-paper-(explicit-n^1.014)",
+        "ValidLowerBoundCountAtThisMoment": 3,
+        "BestKnownLowerBoundExponentAtThisMoment": 1.05,
+        "PendingButValidByDateCount": 0,
+        "BoundsValidatedOrRetractedThisMoment": 5
       },
       {
         "TemporalSnapshotId": "snap-mid-overclaim-2025",
@@ -5841,7 +7014,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SnapshotDate": "2025-07-01",
         "Description": "A moment during the hypothetical-retracted-overclaim's brief validity window (2025-06-15 → 2025-08-01). At this instant the rulebook briefly held an exponent-1.5 claim that was retracted shortly after — useful for proving the bitemporal layer captures transient overclaims.",
         "IsHistorical": true,
-        "AnchoringSourceReference": "src-experimental-preprint"
+        "AnchoringSourceReference": "src-experimental-preprint",
+        "Name": "mid-overclaim-2025-07",
+        "ValidLowerBoundCountAtThisMoment": 2,
+        "BestKnownLowerBoundExponentAtThisMoment": 1.5,
+        "PendingButValidByDateCount": 0,
+        "BoundsValidatedOrRetractedThisMoment": 5
       },
       {
         "TemporalSnapshotId": "snap-now",
@@ -5849,7 +7027,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SnapshotDate": "2026-05-28",
         "Description": "The 'now' anchor — present-day state of the rulebook.",
         "IsHistorical": false,
-        "AnchoringSourceReference": null
+        "AnchoringSourceReference": null,
+        "Name": "current-moment",
+        "ValidLowerBoundCountAtThisMoment": 4,
+        "BestKnownLowerBoundExponentAtThisMoment": 1.05,
+        "PendingButValidByDateCount": 0,
+        "BoundsValidatedOrRetractedThisMoment": 5
       },
       {
         "TemporalSnapshotId": "snap-future-projected",
@@ -5857,7 +7040,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SnapshotDate": "2030-01-01",
         "Description": "Placeholder for the next plausible improvement — for forward-looking 'will the chain still close in 2030' queries.",
         "IsHistorical": null,
-        "AnchoringSourceReference": null
+        "AnchoringSourceReference": null,
+        "Name": "future-improvement-(projected)",
+        "ValidLowerBoundCountAtThisMoment": 4,
+        "BestKnownLowerBoundExponentAtThisMoment": 1.05,
+        "PendingButValidByDateCount": 0,
+        "BoundsValidatedOrRetractedThisMoment": 5
       }
     ]
   },
@@ -5951,246 +7139,526 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "LowerBoundValidityAtSnapshotId": "lbv-erdos-1946",
         "AsymptoticLowerBound": "erdos-sqrt-bound",
         "TemporalSnapshot": "snap-erdos-1946",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "erdos-sqrt-bound-at-snap-erdos-1946",
+        "BoundExponent": 1,
+        "BoundValidFrom": "1946-01-01",
+        "BoundValidTo": null,
+        "SnapshotDate": "1946-01-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-erdos-1983",
         "AsymptoticLowerBound": "erdos-sqrt-bound",
         "TemporalSnapshot": "snap-st-1983",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "erdos-sqrt-bound-at-snap-st-1983",
+        "BoundExponent": 1,
+        "BoundValidFrom": "1946-01-01",
+        "BoundValidTo": null,
+        "SnapshotDate": "1983-01-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-erdos-1984",
         "AsymptoticLowerBound": "erdos-sqrt-bound",
         "TemporalSnapshot": "snap-spencer-st-1984",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "erdos-sqrt-bound-at-snap-spencer-st-1984",
+        "BoundExponent": 1,
+        "BoundValidFrom": "1946-01-01",
+        "BoundValidTo": null,
+        "SnapshotDate": "1984-01-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-erdos-2024",
         "AsymptoticLowerBound": "erdos-sqrt-bound",
         "TemporalSnapshot": "snap-sawin-2026",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "erdos-sqrt-bound-at-snap-sawin-2026",
+        "BoundExponent": 1,
+        "BoundValidFrom": "1946-01-01",
+        "BoundValidTo": null,
+        "SnapshotDate": "2026-05-20",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-erdos-mid-overclaim",
         "AsymptoticLowerBound": "erdos-sqrt-bound",
         "TemporalSnapshot": "snap-mid-overclaim-2025",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "erdos-sqrt-bound-at-snap-mid-overclaim-2025",
+        "BoundExponent": 1,
+        "BoundValidFrom": "1946-01-01",
+        "BoundValidTo": null,
+        "SnapshotDate": "2025-07-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-erdos-now",
         "AsymptoticLowerBound": "erdos-sqrt-bound",
         "TemporalSnapshot": "snap-now",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "erdos-sqrt-bound-at-snap-now",
+        "BoundExponent": 1,
+        "BoundValidFrom": "1946-01-01",
+        "BoundValidTo": null,
+        "SnapshotDate": "2026-05-28",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-erdos-future",
         "AsymptoticLowerBound": "erdos-sqrt-bound",
         "TemporalSnapshot": "snap-future-projected",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "erdos-sqrt-bound-at-snap-future-projected",
+        "BoundExponent": 1,
+        "BoundValidFrom": "1946-01-01",
+        "BoundValidTo": null,
+        "SnapshotDate": "2030-01-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-sawin-1946",
         "AsymptoticLowerBound": "sawin-n1014",
         "TemporalSnapshot": "snap-erdos-1946",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "sawin-n1014-at-snap-erdos-1946",
+        "BoundExponent": 1.014,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "1946-01-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-sawin-1983",
         "AsymptoticLowerBound": "sawin-n1014",
         "TemporalSnapshot": "snap-st-1983",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "sawin-n1014-at-snap-st-1983",
+        "BoundExponent": 1.014,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "1983-01-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-sawin-1984",
         "AsymptoticLowerBound": "sawin-n1014",
         "TemporalSnapshot": "snap-spencer-st-1984",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "sawin-n1014-at-snap-spencer-st-1984",
+        "BoundExponent": 1.014,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "1984-01-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-sawin-2024",
         "AsymptoticLowerBound": "sawin-n1014",
         "TemporalSnapshot": "snap-sawin-2026",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "sawin-n1014-at-snap-sawin-2026",
+        "BoundExponent": 1.014,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "2026-05-20",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-sawin-mid-overclaim",
         "AsymptoticLowerBound": "sawin-n1014",
         "TemporalSnapshot": "snap-mid-overclaim-2025",
         "IsValidAtThisSnapshot": false,
-        "Description": "Updated to FALSE in Loop 5.1: Sawin's bound now has ValidFrom=2026-05-20, so it was NOT yet valid at the 2025-07-01 mid-overclaim moment."
+        "Description": "Updated to FALSE in Loop 5.1: Sawin's bound now has ValidFrom=2026-05-20, so it was NOT yet valid at the 2025-07-01 mid-overclaim moment.",
+        "Name": "sawin-n1014-at-snap-mid-overclaim-2025",
+        "BoundExponent": 1.014,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "2025-07-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-sawin-now",
         "AsymptoticLowerBound": "sawin-n1014",
         "TemporalSnapshot": "snap-now",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "sawin-n1014-at-snap-now",
+        "BoundExponent": 1.014,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "2026-05-28",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-sawin-future",
         "AsymptoticLowerBound": "sawin-n1014",
         "TemporalSnapshot": "snap-future-projected",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "sawin-n1014-at-snap-future-projected",
+        "BoundExponent": 1.014,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "2030-01-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-zeta7-1946",
         "AsymptoticLowerBound": "zeta7-witness-bound",
         "TemporalSnapshot": "snap-erdos-1946",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "zeta7-witness-bound-at-snap-erdos-1946",
+        "BoundExponent": 0.9,
+        "BoundValidFrom": "2026-05-27",
+        "BoundValidTo": null,
+        "SnapshotDate": "1946-01-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-zeta7-1983",
         "AsymptoticLowerBound": "zeta7-witness-bound",
         "TemporalSnapshot": "snap-st-1983",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "zeta7-witness-bound-at-snap-st-1983",
+        "BoundExponent": 0.9,
+        "BoundValidFrom": "2026-05-27",
+        "BoundValidTo": null,
+        "SnapshotDate": "1983-01-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-zeta7-1984",
         "AsymptoticLowerBound": "zeta7-witness-bound",
         "TemporalSnapshot": "snap-spencer-st-1984",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "zeta7-witness-bound-at-snap-spencer-st-1984",
+        "BoundExponent": 0.9,
+        "BoundValidFrom": "2026-05-27",
+        "BoundValidTo": null,
+        "SnapshotDate": "1984-01-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-zeta7-2024",
         "AsymptoticLowerBound": "zeta7-witness-bound",
         "TemporalSnapshot": "snap-sawin-2026",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "zeta7-witness-bound-at-snap-sawin-2026",
+        "BoundExponent": 0.9,
+        "BoundValidFrom": "2026-05-27",
+        "BoundValidTo": null,
+        "SnapshotDate": "2026-05-20",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-zeta7-mid-overclaim",
         "AsymptoticLowerBound": "zeta7-witness-bound",
         "TemporalSnapshot": "snap-mid-overclaim-2025",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "zeta7-witness-bound-at-snap-mid-overclaim-2025",
+        "BoundExponent": 0.9,
+        "BoundValidFrom": "2026-05-27",
+        "BoundValidTo": null,
+        "SnapshotDate": "2025-07-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-zeta7-now",
         "AsymptoticLowerBound": "zeta7-witness-bound",
         "TemporalSnapshot": "snap-now",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "zeta7-witness-bound-at-snap-now",
+        "BoundExponent": 0.9,
+        "BoundValidFrom": "2026-05-27",
+        "BoundValidTo": null,
+        "SnapshotDate": "2026-05-28",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-zeta7-future",
         "AsymptoticLowerBound": "zeta7-witness-bound",
         "TemporalSnapshot": "snap-future-projected",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "zeta7-witness-bound-at-snap-future-projected",
+        "BoundExponent": 0.9,
+        "BoundValidFrom": "2026-05-27",
+        "BoundValidTo": null,
+        "SnapshotDate": "2030-01-01",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-retracted-1946",
         "AsymptoticLowerBound": "hypothetical-retracted-overclaim",
         "TemporalSnapshot": "snap-erdos-1946",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "hypothetical-retracted-overclaim-at-snap-erdos-1946",
+        "BoundExponent": 1.5,
+        "BoundValidFrom": "2025-06-15",
+        "BoundValidTo": "2025-08-01",
+        "SnapshotDate": "1946-01-01",
+        "BoundIsCurrentlyValid": false,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-retracted-1983",
         "AsymptoticLowerBound": "hypothetical-retracted-overclaim",
         "TemporalSnapshot": "snap-st-1983",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "hypothetical-retracted-overclaim-at-snap-st-1983",
+        "BoundExponent": 1.5,
+        "BoundValidFrom": "2025-06-15",
+        "BoundValidTo": "2025-08-01",
+        "SnapshotDate": "1983-01-01",
+        "BoundIsCurrentlyValid": false,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-retracted-1984",
         "AsymptoticLowerBound": "hypothetical-retracted-overclaim",
         "TemporalSnapshot": "snap-spencer-st-1984",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "hypothetical-retracted-overclaim-at-snap-spencer-st-1984",
+        "BoundExponent": 1.5,
+        "BoundValidFrom": "2025-06-15",
+        "BoundValidTo": "2025-08-01",
+        "SnapshotDate": "1984-01-01",
+        "BoundIsCurrentlyValid": false,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-retracted-2024",
         "AsymptoticLowerBound": "hypothetical-retracted-overclaim",
         "TemporalSnapshot": "snap-sawin-2026",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "hypothetical-retracted-overclaim-at-snap-sawin-2026",
+        "BoundExponent": 1.5,
+        "BoundValidFrom": "2025-06-15",
+        "BoundValidTo": "2025-08-01",
+        "SnapshotDate": "2026-05-20",
+        "BoundIsCurrentlyValid": false,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-retracted-mid-overclaim",
         "AsymptoticLowerBound": "hypothetical-retracted-overclaim",
         "TemporalSnapshot": "snap-mid-overclaim-2025",
         "IsValidAtThisSnapshot": true,
-        "Description": "The one moment in time where the overclaim was alive — visible HERE only."
+        "Description": "The one moment in time where the overclaim was alive — visible HERE only.",
+        "Name": "hypothetical-retracted-overclaim-at-snap-mid-overclaim-2025",
+        "BoundExponent": 1.5,
+        "BoundValidFrom": "2025-06-15",
+        "BoundValidTo": "2025-08-01",
+        "SnapshotDate": "2025-07-01",
+        "BoundIsCurrentlyValid": false,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-retracted-now",
         "AsymptoticLowerBound": "hypothetical-retracted-overclaim",
         "TemporalSnapshot": "snap-now",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "hypothetical-retracted-overclaim-at-snap-now",
+        "BoundExponent": 1.5,
+        "BoundValidFrom": "2025-06-15",
+        "BoundValidTo": "2025-08-01",
+        "SnapshotDate": "2026-05-28",
+        "BoundIsCurrentlyValid": false,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-retracted-future",
         "AsymptoticLowerBound": "hypothetical-retracted-overclaim",
         "TemporalSnapshot": "snap-future-projected",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "hypothetical-retracted-overclaim-at-snap-future-projected",
+        "BoundExponent": 1.5,
+        "BoundValidFrom": "2025-06-15",
+        "BoundValidTo": "2025-08-01",
+        "SnapshotDate": "2030-01-01",
+        "BoundIsCurrentlyValid": false,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-pending-1946",
         "AsymptoticLowerBound": "pending-bound-unevaluated",
         "TemporalSnapshot": "snap-erdos-1946",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "pending-bound-unevaluated-at-snap-erdos-1946",
+        "BoundExponent": 1.05,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "1946-01-01",
+        "BoundIsCurrentlyValid": null,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-pending-1983",
         "AsymptoticLowerBound": "pending-bound-unevaluated",
         "TemporalSnapshot": "snap-st-1983",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "pending-bound-unevaluated-at-snap-st-1983",
+        "BoundExponent": 1.05,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "1983-01-01",
+        "BoundIsCurrentlyValid": null,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-pending-1984",
         "AsymptoticLowerBound": "pending-bound-unevaluated",
         "TemporalSnapshot": "snap-spencer-st-1984",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "pending-bound-unevaluated-at-snap-spencer-st-1984",
+        "BoundExponent": 1.05,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "1984-01-01",
+        "BoundIsCurrentlyValid": null,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-pending-2024",
         "AsymptoticLowerBound": "pending-bound-unevaluated",
         "TemporalSnapshot": "snap-sawin-2026",
         "IsValidAtThisSnapshot": true,
-        "Description": "Updated in Loop 5.1: snap-sawin-2026's date moved from 2024-01-01 to 2026-05-20, which coincides with pending bound's ValidFrom; pending is now date-valid at this snapshot (but not curator-confirmed)."
+        "Description": "Updated in Loop 5.1: snap-sawin-2026's date moved from 2024-01-01 to 2026-05-20, which coincides with pending bound's ValidFrom; pending is now date-valid at this snapshot (but not curator-confirmed).",
+        "Name": "pending-bound-unevaluated-at-snap-sawin-2026",
+        "BoundExponent": 1.05,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "2026-05-20",
+        "BoundIsCurrentlyValid": null,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-pending-mid-overclaim",
         "AsymptoticLowerBound": "pending-bound-unevaluated",
         "TemporalSnapshot": "snap-mid-overclaim-2025",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "pending-bound-unevaluated-at-snap-mid-overclaim-2025",
+        "BoundExponent": 1.05,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "2025-07-01",
+        "BoundIsCurrentlyValid": null,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-pending-now",
         "AsymptoticLowerBound": "pending-bound-unevaluated",
         "TemporalSnapshot": "snap-now",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "pending-bound-unevaluated-at-snap-now",
+        "BoundExponent": 1.05,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "2026-05-28",
+        "BoundIsCurrentlyValid": null,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-pending-future",
         "AsymptoticLowerBound": "pending-bound-unevaluated",
         "TemporalSnapshot": "snap-future-projected",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "pending-bound-unevaluated-at-snap-future-projected",
+        "BoundExponent": 1.05,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "2030-01-01",
+        "BoundIsCurrentlyValid": null,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-erdos-openai-day",
         "AsymptoticLowerBound": "erdos-sqrt-bound",
         "TemporalSnapshot": "snap-openai-2026-may-20",
-        "IsValidAtThisSnapshot": true
+        "IsValidAtThisSnapshot": true,
+        "Name": "erdos-sqrt-bound-at-snap-openai-2026-may-20",
+        "BoundExponent": 1,
+        "BoundValidFrom": "1946-01-01",
+        "BoundValidTo": null,
+        "SnapshotDate": "2026-05-20",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-sawin-openai-day",
         "AsymptoticLowerBound": "sawin-n1014",
         "TemporalSnapshot": "snap-openai-2026-may-20",
         "IsValidAtThisSnapshot": true,
-        "Description": "Sawin's bound becomes valid on the SAME DAY as OpenAI's announcement (companion paper); the boundary moment when n^1.014 enters the historical record."
+        "Description": "Sawin's bound becomes valid on the SAME DAY as OpenAI's announcement (companion paper); the boundary moment when n^1.014 enters the historical record.",
+        "Name": "sawin-n1014-at-snap-openai-2026-may-20",
+        "BoundExponent": 1.014,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "2026-05-20",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": true
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-zeta7-openai-day",
         "AsymptoticLowerBound": "zeta7-witness-bound",
         "TemporalSnapshot": "snap-openai-2026-may-20",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "zeta7-witness-bound-at-snap-openai-2026-may-20",
+        "BoundExponent": 0.9,
+        "BoundValidFrom": "2026-05-27",
+        "BoundValidTo": null,
+        "SnapshotDate": "2026-05-20",
+        "BoundIsCurrentlyValid": true,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-retracted-openai-day",
         "AsymptoticLowerBound": "hypothetical-retracted-overclaim",
         "TemporalSnapshot": "snap-openai-2026-may-20",
-        "IsValidAtThisSnapshot": false
+        "IsValidAtThisSnapshot": false,
+        "Name": "hypothetical-retracted-overclaim-at-snap-openai-2026-may-20",
+        "BoundExponent": 1.5,
+        "BoundValidFrom": "2025-06-15",
+        "BoundValidTo": "2025-08-01",
+        "SnapshotDate": "2026-05-20",
+        "BoundIsCurrentlyValid": false,
+        "IsCuratorConfirmedAtThisSnapshot": false
       },
       {
         "LowerBoundValidityAtSnapshotId": "lbv-pending-openai-day",
         "AsymptoticLowerBound": "pending-bound-unevaluated",
         "TemporalSnapshot": "snap-openai-2026-may-20",
         "IsValidAtThisSnapshot": true,
-        "Description": "Pending bound's ValidFrom=2026-05-20 coincides with OpenAI announcement day; date-valid (but IsCurrentlyValid=null, so excluded from CuratorConfirmed)."
+        "Description": "Pending bound's ValidFrom=2026-05-20 coincides with OpenAI announcement day; date-valid (but IsCurrentlyValid=null, so excluded from CuratorConfirmed).",
+        "Name": "pending-bound-unevaluated-at-snap-openai-2026-may-20",
+        "BoundExponent": 1.05,
+        "BoundValidFrom": "2026-05-20",
+        "BoundValidTo": null,
+        "SnapshotDate": "2026-05-20",
+        "BoundIsCurrentlyValid": null,
+        "IsCuratorConfirmedAtThisSnapshot": false
       }
     ]
   }
@@ -80516,4 +81984,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "LowerBoundValidityAtSnapshot": "lower bound validity at snapshot"
     }
   }
-}, stamp: "7e51e1a3a3c6fa8e" };
+}, stamp: "f90501ec5d8121e5" };

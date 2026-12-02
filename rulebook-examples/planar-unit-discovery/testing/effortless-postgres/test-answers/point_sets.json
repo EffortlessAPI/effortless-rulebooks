@@ -1,0 +1,41 @@
+[
+  {
+    "point_set_id": "heptagon-with-center",
+    "name": "heptagon-with-center",
+    "display_name": "Heptagon With Center",
+    "description": "The \u03c3_1 projection of {0, 1, \u03b6_7, \u03b6_7^2, \u2026, \u03b6_7^6} from Z[\u03b6_7]'s Minkowski lattice: 7 unit-circle vertices plus the origin. Produces 7 spoke unit-distance pairs (center\u2194vertex); no vertex-vertex pairs are unit (closest chord is 2sin(\u03c0/7) \u2248 0.868). Demonstrates the Q(\u03b6_7) chain end-to-end but does NOT itself achieve density exponent > 1.",
+    "members": null,
+    "pairs": null,
+    "point_count": 8,
+    "unit_distance_pair_count": 7,
+    "max_possible_edges": 28,
+    "edge_density": "0.25000000000000000000",
+    "density_exponent_estimate": "0.93578497401920132026"
+  },
+  {
+    "point_set_id": "unit-square",
+    "name": "unit-square",
+    "display_name": "Unit Square",
+    "description": "Four vertices of an axis-aligned unit square. Note: only 4 of 6 pairs are unit; the diagonals are sqrt(2).",
+    "members": null,
+    "pairs": null,
+    "point_count": 4,
+    "unit_distance_pair_count": 4,
+    "max_possible_edges": 6,
+    "edge_density": "0.66666666666666666667",
+    "density_exponent_estimate": "1.00000000000000000000"
+  },
+  {
+    "point_set_id": "unit-triangle",
+    "name": "unit-triangle",
+    "display_name": "Unit Triangle",
+    "description": "Three vertices of an equilateral triangle with side 1.",
+    "members": null,
+    "pairs": null,
+    "point_count": 3,
+    "unit_distance_pair_count": 3,
+    "max_possible_edges": 3,
+    "edge_density": "1.00000000000000000000",
+    "density_exponent_estimate": "1.00000000000000000000"
+  }
+]

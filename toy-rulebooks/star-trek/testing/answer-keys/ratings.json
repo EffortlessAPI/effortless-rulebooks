@@ -12,7 +12,7 @@
     "users_name": "Alexis Cruz",
     "created_at": "2026-01-13T20:23:19Z",
     "series": "",
-    "series_name": "-",
+    "series_name": null,
     "notes": ""
   },
   {
@@ -28,7 +28,7 @@
     "users_name": "Morgan Lee",
     "created_at": "2026-01-13T20:23:50Z",
     "series": "",
-    "series_name": "-",
+    "series_name": null,
     "notes": ""
   },
   {
@@ -44,7 +44,7 @@
     "users_name": "Jamie Fox",
     "created_at": "2026-01-13T20:23:50Z",
     "series": "",
-    "series_name": "-",
+    "series_name": null,
     "notes": ""
   },
   {
@@ -60,7 +60,7 @@
     "users_name": "Taylor Brooks",
     "created_at": "2026-01-13T20:23:50Z",
     "series": "",
-    "series_name": "-",
+    "series_name": null,
     "notes": ""
   },
   {
@@ -76,7 +76,7 @@
     "users_name": "Robin Singh",
     "created_at": "2026-01-13T20:23:50Z",
     "series": "",
-    "series_name": "-",
+    "series_name": null,
     "notes": ""
   },
   {
@@ -92,7 +92,7 @@
     "users_name": "Jordan Kim",
     "created_at": "2026-01-13T20:23:50Z",
     "series": "",
-    "series_name": "-",
+    "series_name": null,
     "notes": ""
   },
   {
@@ -108,7 +108,7 @@
     "users_name": "Dylan Reed",
     "created_at": "2026-01-13T20:23:50Z",
     "series": "",
-    "series_name": "-",
+    "series_name": null,
     "notes": ""
   },
   {
@@ -124,7 +124,7 @@
     "users_name": "Casey Morgan",
     "created_at": "2026-01-13T20:23:50Z",
     "series": "",
-    "series_name": "-",
+    "series_name": null,
     "notes": ""
   },
   {
@@ -140,7 +140,7 @@
     "users_name": "Sydney Park",
     "created_at": "2026-01-13T20:23:50Z",
     "series": "",
-    "series_name": "-",
+    "series_name": null,
     "notes": ""
   },
   {
@@ -155,7 +155,7 @@
     "users_name": "Alex Mercer",
     "created_at": "2026-01-12T19:46:59Z",
     "episode": "",
-    "episode_name": "-Episode-0",
+    "episode_name": null,
     "episode_season_title": null,
     "notes": ""
   },
@@ -171,7 +171,7 @@
     "users_name": "Drew Patel",
     "created_at": "2026-01-12T19:46:59Z",
     "episode": "",
-    "episode_name": "-Episode-0",
+    "episode_name": null,
     "episode_season_title": null,
     "notes": ""
   },
@@ -187,7 +187,7 @@
     "users_name": "Riley Shaw",
     "created_at": "2026-01-12T19:46:59Z",
     "episode": "",
-    "episode_name": "-Episode-0",
+    "episode_name": null,
     "episode_season_title": null,
     "notes": ""
   },
@@ -203,7 +203,7 @@
     "users_name": "Avery Chen",
     "created_at": "2026-01-12T19:47:21Z",
     "episode": "",
-    "episode_name": "-Episode-0",
+    "episode_name": null,
     "episode_season_title": null,
     "notes": ""
   }

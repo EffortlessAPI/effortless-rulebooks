@@ -1,10 +1,162 @@
 [
   {
+    "entity": "systems",
+    "field": "DataQualityScore",
+    "formula": "={{EmpiricalFitQuality}} * (1 - {{EmpiricalSlopeDeviation}})",
+    "record_id": null,
+    "error": "drift: stored=0.995940107415 python-recompute=0.9959401074149999",
+    "severity": "drift"
+  },
+  {
+    "entity": "systems",
+    "field": "DataQualityScore",
+    "formula": "={{EmpiricalFitQuality}} * (1 - {{EmpiricalSlopeDeviation}})",
+    "record_id": null,
+    "error": "drift: stored=0.976256624845 python-recompute=0.9762566248450001",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.7142857142857143 python-recompute=0.7142857142857142",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.5714285714285714 python-recompute=0.5714285714285713",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.2857142857142857 python-recompute=0.28571428571428564",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.14285714285714285 python-recompute=0.14285714285714288",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.4285714285714286 python-recompute=0.42857142857142855",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.28571428571428575 python-recompute=0.2857142857142857",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.42857142857142855 python-recompute=0.4285714285714286",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.8571428571428571 python-recompute=0.8571428571428572",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.42857142857142855 python-recompute=0.4285714285714286",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.8571428571428571 python-recompute=0.8571428571428572",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.42857142857142855 python-recompute=0.4285714285714286",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.8571428571428571 python-recompute=0.8571428571428572",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.42857142857142855 python-recompute=0.4285714285714286",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.8571428571428571 python-recompute=0.8571428571428572",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.42857142857142855 python-recompute=0.4285714285714286",
+    "severity": "drift"
+  },
+  {
+    "entity": "scales",
+    "field": "LogScaleNormalized",
+    "formula": "=IF({{SystemDeltaLogScale}} = 0, 0, ({{LogScale}} - {{SystemMinLogScale}}) / {{SystemDeltaLogScale}})",
+    "record_id": null,
+    "error": "drift: stored=0.8571428571428571 python-recompute=0.8571428571428572",
+    "severity": "drift"
+  },
+  {
     "entity": "system_stats",
     "field": "SlopeError",
     "formula": "={{EmpiricalLogLogSlope}} - {{TheoreticalLogLogSlope}}",
     "record_id": null,
     "error": "drift: stored=-0.003512802963017496 python-recompute=-0.0035128029630175917",
+    "severity": "drift"
+  },
+  {
+    "entity": "system_stats",
+    "field": "FittedVsEmpiricalDelta",
+    "formula": "={{FittedSlope}} - {{EmpiricalLogLogSlope}}",
+    "record_id": null,
+    "error": "drift: stored=-0.010692197036982504 python-recompute=-0.010692197036982432",
     "severity": "drift"
   },
   {
@@ -25,6 +177,14 @@
   },
   {
     "entity": "system_stats",
+    "field": "FittedVsEmpiricalDelta",
+    "formula": "={{FittedSlope}} - {{EmpiricalLogLogSlope}}",
+    "record_id": null,
+    "error": "drift: stored=-0.010177118450423118 python-recompute=-0.010177118450423128",
+    "severity": "drift"
+  },
+  {
+    "entity": "system_stats",
     "field": "SlopeError",
     "formula": "={{EmpiricalLogLogSlope}} - {{TheoreticalLogLogSlope}}",
     "record_id": null,
@@ -33,10 +193,34 @@
   },
   {
     "entity": "system_stats",
+    "field": "FittedVsEmpiricalDelta",
+    "formula": "={{FittedSlope}} - {{EmpiricalLogLogSlope}}",
+    "record_id": null,
+    "error": "drift: stored=0.04036455230083766 python-recompute=0.040364552300837575",
+    "severity": "drift"
+  },
+  {
+    "entity": "system_stats",
     "field": "SlopeError",
     "formula": "={{EmpiricalLogLogSlope}} - {{TheoreticalLogLogSlope}}",
     "record_id": null,
     "error": "drift: stored=-0.0071835995457703 python-recompute=-0.007183599545770303",
+    "severity": "drift"
+  },
+  {
+    "entity": "system_stats",
+    "field": "FittedVsEmpiricalDelta",
+    "formula": "={{FittedSlope}} - {{EmpiricalLogLogSlope}}",
+    "record_id": null,
+    "error": "drift: stored=0.0050045995457703 python-recompute=0.005004599545770372",
+    "severity": "drift"
+  },
+  {
+    "entity": "system_stats",
+    "field": "QualityWeightedSlope",
+    "formula": "={{R2}} * {{FittedSlope}}",
+    "record_id": null,
+    "error": "drift: stored=-2.497462392585 python-recompute=-2.4974623925849997",
     "severity": "drift"
   },
   {
@@ -65,6 +249,14 @@
   },
   {
     "entity": "system_stats",
+    "field": "FittedVsEmpiricalDelta",
+    "formula": "={{FittedSlope}} - {{EmpiricalLogLogSlope}}",
+    "record_id": null,
+    "error": "drift: stored=0.01925193403063799 python-recompute=0.019251934030637963",
+    "severity": "drift"
+  },
+  {
+    "entity": "system_stats",
     "field": "LogLogArea",
     "formula": "={{DeltaLogScale}} * {{AbsDeltaLogMeasure}}",
     "record_id": null,
@@ -85,6 +277,22 @@
     "formula": "={{EmpiricalLogLogSlope}} - {{TheoreticalLogLogSlope}}",
     "record_id": null,
     "error": "drift: stored=-0.005141898134784226 python-recompute=-0.005141898134784162",
+    "severity": "drift"
+  },
+  {
+    "entity": "system_stats",
+    "field": "FittedVsEmpiricalDelta",
+    "formula": "={{FittedSlope}} - {{EmpiricalLogLogSlope}}",
+    "record_id": null,
+    "error": "drift: stored=0.017186898134784225 python-recompute=0.017186898134784134",
+    "severity": "drift"
+  },
+  {
+    "entity": "system_stats",
+    "field": "QualityWeightedSlope",
+    "formula": "={{R2}} * {{FittedSlope}}",
+    "record_id": null,
+    "error": "drift: stored=-0.976256624845 python-recompute=-0.9762566248450001",
     "severity": "drift"
   },
   {
@@ -113,6 +321,14 @@
   },
   {
     "entity": "system_stats",
+    "field": "FittedVsEmpiricalDelta",
+    "formula": "={{FittedSlope}} - {{EmpiricalLogLogSlope}}",
+    "record_id": null,
+    "error": "drift: stored=0.0016379891934020351 python-recompute=0.0016379891934019675",
+    "severity": "drift"
+  },
+  {
+    "entity": "system_stats",
     "field": "DataDensity",
     "formula": "=IF({{LogLogArea}} = 0, 0, {{PointCount}} / {{LogLogArea}})",
     "record_id": null,
@@ -129,10 +345,26 @@
   },
   {
     "entity": "observed_scales",
-    "field": "ResidualSquared",
-    "formula": "={{Residual}} * {{Residual}}",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
     "record_id": null,
-    "error": "drift: stored=0.24274398904585068 python-recompute=0.24274398904585065",
+    "error": "drift: stored=0.030939886933725045 python-recompute=0.030939886933725014",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=0.9431593484316341 python-recompute=0.9431593484316342",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.00320601833369691 python-recompute=-0.003206018333696825",
     "severity": "drift"
   },
   {
@@ -140,7 +372,23 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=1.9180861369275395 python-recompute=1.9180861369275393",
+    "error": "drift: stored=1.027855355600071e-05 python-recompute=1.0278553556000712e-05",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=1.424568022647451 python-recompute=1.4245680226474513",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.03961815462783957 python-recompute=-0.039618154627839575",
     "severity": "drift"
   },
   {
@@ -148,7 +396,63 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=3.5825362497736286 python-recompute=3.582536249773628",
+    "error": "drift: stored=0.0015695981761154056 python-recompute=0.0015695981761154059",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=1.905976696863268 python-recompute=1.9059766968632683",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.013217797855360088 python-recompute=-0.013217797855360036",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.047777333728431244 python-recompute=-0.047777333728431515",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=2.8687940452949023 python-recompute=2.868794045294902",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.013790049035262781 python-recompute=-0.013790049035262708",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=3.3502027195107194 python-recompute=3.350202719510719",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.06697307103568917 python-recompute=0.06697307103568928",
     "severity": "drift"
   },
   {
@@ -156,7 +460,31 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=5.473765768435779 python-recompute=5.473765768435778",
+    "error": "drift: stored=8.852108738796972e-05 python-recompute=8.85210873879697e-05",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.01998438027238974 python-recompute=-0.019984380272389732",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=0.24146354242788884 python-recompute=0.24146354242788887",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.03393996031751555 python-recompute=0.03393996031751559",
     "severity": "drift"
   },
   {
@@ -164,7 +492,15 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=11.677090383496472 python-recompute=11.677090383496473",
+    "error": "drift: stored=0.0011519209063545301 python-recompute=0.00115192090635453",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.023089935640960006 python-recompute=0.023089935640960013",
     "severity": "drift"
   },
   {
@@ -172,7 +508,39 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=0.07584708932443797 python-recompute=0.07584708932443798",
+    "error": "drift: stored=0.0005331451279036752 python-recompute=0.0005331451279036751",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.014159713950179285 python-recompute=0.014159713950179287",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.05849369001891836 python-recompute=-0.058493690018918354",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=0.7569186272836667 python-recompute=0.7569186272836665",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.0018063608885954062 python-recompute=-0.0018063608885954263",
     "severity": "drift"
   },
   {
@@ -180,7 +548,23 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=0.3243999218731513 python-recompute=0.32439992187315125",
+    "error": "drift: stored=3.262939659847185e-06 python-recompute=3.2629396598471855e-06",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=0.8857823984976111 python-recompute=0.885782398497611",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.01851108659923116 python-recompute=0.018511086599231064",
     "severity": "drift"
   },
   {
@@ -188,7 +572,15 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=0.8177467071885928 python-recompute=0.8177467071885927",
+    "error": "drift: stored=0.0003426603270842354 python-recompute=0.00034266032708423546",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.0103629773595434 python-recompute=0.010362977359543404",
     "severity": "drift"
   },
   {
@@ -196,7 +588,15 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=0.011040760382892468 python-recompute=0.011040760382892466",
+    "error": "drift: stored=0.0001073912997544091 python-recompute=0.00010739129975440908",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.06925760891722636 python-recompute=0.06925760891722638",
     "severity": "drift"
   },
   {
@@ -204,7 +604,39 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=2.3550497926285874 python-recompute=2.355049792628587",
+    "error": "drift: stored=0.004796616392931473 python-recompute=0.004796616392931472",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-0.6966179487687173 python-recompute=-0.6966179487687174",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.054183693840169765 python-recompute=-0.054183693840169855",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-0.987207923153076 python-recompute=-0.9872079231530762",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.016718422361648697 python-recompute=-0.016718422361648666",
     "severity": "drift"
   },
   {
@@ -212,7 +644,39 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=3.582654099000423 python-recompute=3.5826540990004236",
+    "error": "drift: stored=0.00027950564626247516 python-recompute=0.0002795056462624752",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.06133662445869613 python-recompute=-0.06133662445869614",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.03377072337021164 python-recompute=0.03377072337021181",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-1.858977846306152 python-recompute=-1.8589778463061521",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.03381218404597959 python-recompute=-0.03381218404597974",
     "severity": "drift"
   },
   {
@@ -220,7 +684,31 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=4.397031602653447 python-recompute=4.397031602653446",
+    "error": "drift: stored=0.0011432637899591968 python-recompute=0.0011432637899591966",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.052657807682454275 python-recompute=0.05265780768245465",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-0.7911549335205048 python-recompute=-0.7911549335205047",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.023896996241241614 python-recompute=0.02389699624124164",
     "severity": "drift"
   },
   {
@@ -228,7 +716,15 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=0.5886847423180298 python-recompute=0.5886847423180297",
+    "error": "drift: stored=0.0005710664293539159 python-recompute=0.0005710664293539158",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.15676105654928366 python-recompute=-0.15676105654928385",
     "severity": "drift"
   },
   {
@@ -236,7 +732,15 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=2.893900855640719 python-recompute=2.8939008556407195",
+    "error": "drift: stored=0.024574028850447713 python-recompute=0.024574028850447707",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.003413195102466755 python-recompute=-0.0034131951024667373",
     "severity": "drift"
   },
   {
@@ -244,7 +748,15 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=0.0058517807672641454 python-recompute=0.005851780767264145",
+    "error": "drift: stored=1.1649900807503041e-05 python-recompute=1.1649900807503043e-05",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-3.0508477340820193 python-recompute=-3.050847734082019",
     "severity": "drift"
   },
   {
@@ -252,7 +764,39 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=0.13265239465527756 python-recompute=0.1326523946552776",
+    "error": "drift: stored=0.002585492061275743 python-recompute=0.0025854920612757427",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.10510866326650528 python-recompute=0.10510866326650525",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-4.557309601123029 python-recompute=-4.55730960112303",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.05987859240646249 python-recompute=-0.05987859240646287",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.009969152125634491 python-recompute=-0.00996915212563465",
     "severity": "drift"
   },
   {
@@ -260,7 +804,87 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=0.2694970743937195 python-recompute=0.26949707439371945",
+    "error": "drift: stored=0.0014181199221929388 python-recompute=0.0014181199221929386",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-0.3327574630464153 python-recompute=-0.33275746304641535",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.03145730141993299 python-recompute=-0.031457301419933026",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.10754484977999852 python-recompute=0.10754484977999856",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.04557991690744378 python-recompute=-0.045579916907443785",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-1.2145128521856612 python-recompute=-1.2145128521856614",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.0015835685416038675 python-recompute=-0.001583568541603908",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-1.5084313152320765 python-recompute=-1.5084313152320767",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.08130291743255674 python-recompute=0.0813029174325568",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-1.8023497782784919 python-recompute=-1.802349778278492",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.060929654565101354 python-recompute=-0.06092965456510124",
     "severity": "drift"
   },
   {
@@ -268,7 +892,47 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=0.9334927896648024 python-recompute=0.9334927896648025",
+    "error": "drift: stored=0.003712422805422576 python-recompute=0.0037124228054225762",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.011637155984612443 python-recompute=-0.01163715598461268",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.015499914374594546 python-recompute=0.015499914374594526",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.08896044431138181 python-recompute=-0.08896044431138173",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-0.9063292680986257 python-recompute=-0.9063292680986258",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.009105882982066939 python-recompute=0.009105882982066937",
     "severity": "drift"
   },
   {
@@ -276,7 +940,23 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=3.4718102448579424 python-recompute=3.471810244857942",
+    "error": "drift: stored=8.29171048830963e-05 python-recompute=8.291710488309629e-05",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.11701725922525269 python-recompute=0.11701725922525252",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.13150663214293826 python-recompute=-0.13150663214293812",
     "severity": "drift"
   },
   {
@@ -284,7 +964,23 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=7.469708547724237e-05 python-recompute=7.469708547724238e-05",
+    "error": "drift: stored=0.017293994297578084 python-recompute=0.01729399429757808",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-1.7985415361972512 python-recompute=-1.7985415361972514",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.06805448041516758 python-recompute=0.06805448041516748",
     "severity": "drift"
   },
   {
@@ -292,7 +988,23 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=0.4870443428512314 python-recompute=0.4870443428512313",
+    "error": "drift: stored=0.004631412304578427 python-recompute=0.004631412304578428",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-2.0959456255634596 python-recompute=-2.09594562556346",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.011959771746059776 python-recompute=-0.01195977174606",
     "severity": "drift"
   },
   {
@@ -300,7 +1012,7 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=1.1809518781730597 python-recompute=1.18095187817306",
+    "error": "drift: stored=0.00014303614021784968 python-recompute=0.0001430361402178497",
     "severity": "drift"
   },
   {
@@ -308,7 +1020,15 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=2.6655266886087987 python-recompute=2.6655266886087983",
+    "error": "drift: stored=0.005703466143949951 python-recompute=0.005703466143949952",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.13232679345703216 python-recompute=0.1323267934570322",
     "severity": "drift"
   },
   {
@@ -316,7 +1036,23 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=2.9945854502293443 python-recompute=2.9945854502293447",
+    "error": "drift: stored=0.01751038026662005 python-recompute=0.017510380266620048",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-0.7599081847084803 python-recompute=-0.7599081847084804",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.036829316774254335 python-recompute=0.03682931677425427",
     "severity": "drift"
   },
   {
@@ -324,7 +1060,31 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=0.5228430492530418 python-recompute=0.5228430492530419",
+    "error": "drift: stored=0.0013563985740583716 python-recompute=0.0013563985740583718",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.115044463114311 python-recompute=-0.11504446311431105",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-1.5452153694169606 python-recompute=-1.5452153694169608",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=6.02294254708636e-05 python-recompute=6.0229425470792464e-05",
     "severity": "drift"
   },
   {
@@ -332,7 +1092,23 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=1.60682558013575 python-recompute=1.6068255801357503",
+    "error": "drift: stored=3.6275836925503133e-09 python-recompute=3.627583692550313e-09",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-1.9378689617712008 python-recompute=-1.937868961771201",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.013415923163731629 python-recompute=0.013415923163731636",
     "severity": "drift"
   },
   {
@@ -340,7 +1116,31 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=5.507411505500642 python-recompute=5.5074115055006425",
+    "error": "drift: stored=0.0001799869943351509 python-recompute=0.00017998699433515087",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=-0.016264932099215305 python-recompute=-0.016264932099215645",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "PredictedLogMeasure",
+    "formula": "={{FittedSlope}} * {{LogScale}} + {{FittedIntercept}}",
+    "record_id": null,
+    "error": "drift: stored=-2.7231761464796813 python-recompute=-2.723176146479681",
+    "severity": "drift"
+  },
+  {
+    "entity": "observed_scales",
+    "field": "Residual",
+    "formula": "={{LogMeasure}} - {{PredictedLogMeasure}}",
+    "record_id": null,
+    "error": "drift: stored=0.02420614214366236 python-recompute=0.024206142143662568",
     "severity": "drift"
   },
   {
@@ -348,7 +1148,7 @@
     "field": "ResidualSquared",
     "formula": "={{Residual}} * {{Residual}}",
     "record_id": null,
-    "error": "drift: stored=7.2844390843055695 python-recompute=7.284439084305569",
+    "error": "drift: stored=0.0005859373174791871 python-recompute=0.000585937317479187",
     "severity": "drift"
   },
   {

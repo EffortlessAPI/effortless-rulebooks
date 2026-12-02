@@ -961,14 +961,15 @@ effortless-ntwf-shapes:CohortReplications_IsDifferentAncestryReplication a sh:No
         rdfs:label "rule_CohortReplications_IsDifferentAncestryReplication" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:isDifferentAncestryReplication ?_result .
             }
             WHERE {
     $this a effortless-ntwf:CohortReplications .
-    OPTIONAL { $this effortless-ntwf:mechanismPrimaryAncestry ?mechanism_primary_ancestry . }
-    OPTIONAL { $this effortless-ntwf:replicationAncestryLabel ?replication_ancestry_label . }
-                BIND(IF(COALESCE(COALESCE((?replication_ancestry_label = ?mechanism_primary_ancestry), ((!BOUND(?replication_ancestry_label) || STR(?replication_ancestry_label) = "") && (!BOUND(?mechanism_primary_ancestry) || STR(?mechanism_primary_ancestry) = ""))), false), false, true) AS ?_result)
+    OPTIONAL { $this effortless-ntwf:mechanismPrimaryAncestry ?mechanism_primary_ancestry . OPTIONAL { ?mechanism_primary_ancestry erb:key ?mechanism_primary_ancestry__key . } }
+    OPTIONAL { $this effortless-ntwf:replicationAncestryLabel ?replication_ancestry_label . OPTIONAL { ?replication_ancestry_label erb:key ?replication_ancestry_label__key . } }
+                BIND(IF(COALESCE((COALESCE(?replication_ancestry_label__key, COALESCE(IF(isIRI(?replication_ancestry_label), REPLACE(STR(?replication_ancestry_label), "^.*[#/]", ""), STR(?replication_ancestry_label)), "")) = COALESCE(?mechanism_primary_ancestry__key, COALESCE(IF(isIRI(?mechanism_primary_ancestry), REPLACE(STR(?mechanism_primary_ancestry), "^.*[#/]", ""), STR(?mechanism_primary_ancestry)), ""))), false), false, true) AS ?_result)
             }
         """ ;
     ] .
@@ -3177,6 +3178,7 @@ effortless-ntwf-shapes:Individuals_MaxSeverityScore a sh:NodeShape ;
                     $this effortless-ntwf:individualId ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
                     OPTIONAL { ?child effortless-ntwf:severityScore ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -3388,6 +3390,7 @@ effortless-ntwf-shapes:Individuals_MaxProgressionStateOrder a sh:NodeShape ;
                     ?child effortless-ntwf:individual $this .
                     OPTIONAL { ?child effortless-ntwf:progressionStateOrder ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                         } GROUP BY $this ?child
                     } GROUP BY $this
                 }
@@ -3417,6 +3420,7 @@ effortless-ntwf-shapes:Individuals_LatestSledaiScore a sh:NodeShape ;
                     ?child effortless-ntwf:individual $this .
                     OPTIONAL { ?child effortless-ntwf:sledaiScore ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                         } GROUP BY $this ?child
                     } GROUP BY $this
                 }
@@ -3521,6 +3525,7 @@ effortless-ntwf-shapes:Individuals_TargetPathwayCode a sh:NodeShape ;
                     $this effortless-ntwf:individualId ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
                     OPTIONAL { ?child effortless-ntwf:targetPathwayCode ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -5023,14 +5028,15 @@ effortless-ntwf-shapes:StateTransitionRules_IsForwardEdge a sh:NodeShape ;
         rdfs:label "rule_StateTransitionRules_IsForwardEdge" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:isForwardEdge ?_result .
             }
             WHERE {
     $this a effortless-ntwf:StateTransitionRules .
-    OPTIONAL { $this effortless-ntwf:fromStateKey ?from_state_key . }
-    OPTIONAL { $this effortless-ntwf:toStateKey ?to_state_key . }
-                BIND((!(COALESCE(COALESCE((?to_state_key = ?from_state_key), ((!BOUND(?to_state_key) || STR(?to_state_key) = "") && (!BOUND(?from_state_key) || STR(?from_state_key) = ""))), false))) AS ?_result)
+    OPTIONAL { $this effortless-ntwf:fromStateKey ?from_state_key . OPTIONAL { ?from_state_key erb:key ?from_state_key__key . } }
+    OPTIONAL { $this effortless-ntwf:toStateKey ?to_state_key . OPTIONAL { ?to_state_key erb:key ?to_state_key__key . } }
+                BIND((!(COALESCE((COALESCE(?to_state_key__key, COALESCE(IF(isIRI(?to_state_key), REPLACE(STR(?to_state_key), "^.*[#/]", ""), STR(?to_state_key)), "")) = COALESCE(?from_state_key__key, COALESCE(IF(isIRI(?from_state_key), REPLACE(STR(?from_state_key), "^.*[#/]", ""), STR(?from_state_key)), ""))), false))) AS ?_result)
             }
         """ ;
     ] .

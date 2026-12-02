@@ -1,0 +1,32 @@
+[
+  {
+    "unit_distance_graph_id": "g-heptagon-center",
+    "name": "heptagon-with-center-graph",
+    "point_set": "heptagon-with-center",
+    "vertex_count": 8,
+    "edge_count": 7,
+    "max_possible_edges": 28,
+    "edge_density": "0.25000000000000000000",
+    "density_exponent_estimate": "0.93578497401920132026"
+  },
+  {
+    "unit_distance_graph_id": "g-sq",
+    "name": "unit-square-graph",
+    "point_set": "unit-square",
+    "vertex_count": 4,
+    "edge_count": 4,
+    "max_possible_edges": 6,
+    "edge_density": "0.66666666666666666667",
+    "density_exponent_estimate": "1.00000000000000000000"
+  },
+  {
+    "unit_distance_graph_id": "g-tri",
+    "name": "unit-triangle-graph",
+    "point_set": "unit-triangle",
+    "vertex_count": 3,
+    "edge_count": 3,
+    "max_possible_edges": 3,
+    "edge_density": "1.00000000000000000000",
+    "density_exponent_estimate": "1.00000000000000000000"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "semantic_route_id": "rte-experimental-shortcut",
+    "name": "experimental-shortcut",
+    "display_name": "Experimental Shortcut",
+    "start_concept": "NumberFields",
+    "end_concept": "AsymptoticLowerBounds",
+    "steps": null,
+    "step_count": 1,
+    "is_full_spine": null,
+    "ends_at_theorem_anchor": null,
+    "validated_step_count": 0,
+    "all_steps_validated": false,
+    "description": "Coverage row: hypothetical bypass route, not yet classified."
+  },
+  {
+    "semantic_route_id": "rte-field-to-lattice-to-plane",
+    "name": "field-to-lattice-to-plane",
+    "display_name": "Field to Lattice to Plane",
+    "start_concept": "NumberFields",
+    "end_concept": "PlanarProjections",
+    "steps": null,
+    "step_count": 0,
+    "is_full_spine": false,
+    "ends_at_theorem_anchor": false,
+    "validated_step_count": 0,
+    "all_steps_validated": true,
+    "description": "NumberFields \u2192 FieldEmbeddings \u2192 MinkowskiEmbeddings \u2192 MinkowskiLattices \u2192 PlanarProjections."
+  },
+  {
+    "semantic_route_id": "rte-full-semantic-spine",
+    "name": "full-semantic-spine",
+    "display_name": "Full Semantic Spine",
+    "start_concept": "NumberFields",
+    "end_concept": "Theorems",
+    "steps": null,
+    "step_count": 11,
+    "is_full_spine": true,
+    "ends_at_theorem_anchor": true,
+    "validated_step_count": 11,
+    "all_steps_validated": true,
+    "description": "End-to-end inference chain: algebra \u2192 lattice \u2192 projection \u2192 planar geometry \u2192 growth \u2192 bound \u2192 theorem."
+  },
+  {
+    "semantic_route_id": "rte-geometry-to-graph",
+    "name": "geometry-to-graph",
+    "display_name": "Geometry to Graph",
+    "start_concept": "Points",
+    "end_concept": "UnitDistanceGraphs",
+    "steps": null,
+    "step_count": 3,
+    "is_full_spine": false,
+    "ends_at_theorem_anchor": false,
+    "validated_step_count": 2,
+    "all_steps_validated": false,
+    "description": "Points \u2192 PointSets \u2192 PointPairs \u2192 UnitDistanceGraphs."
+  },
+  {
+    "semantic_route_id": "rte-local-to-asymptotic",
+    "name": "local-to-asymptotic",
+    "display_name": "Local to Asymptotic",
+    "start_concept": "ConstructionInstances",
+    "end_concept": "AsymptoticLowerBounds",
+    "steps": null,
+    "step_count": 0,
+    "is_full_spine": false,
+    "ends_at_theorem_anchor": true,
+    "validated_step_count": 0,
+    "all_steps_validated": true,
+    "description": "ConstructionInstances \u2192 GrowthSequences \u2192 AsymptoticLowerBounds."
+  }
+]

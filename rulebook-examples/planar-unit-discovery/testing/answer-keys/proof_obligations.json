@@ -12,6 +12,9 @@
     "is_currently_valid": true,
     "name": "erdos-sqrt-bound/lemma-erdos-context",
     "is_necessary": false,
+    "is_lemma_loaded": true,
+    "is_lemma_load_bearing": true,
+    "bound_claimed_exponent": 1,
     "is_currently_open": false
   },
   {
@@ -28,6 +31,9 @@
     "description": "NEW in Loop 5. Erd\u0151s's bound also depends on the r\u2082(k) divisor-function structure lemma.",
     "name": "erdos-sqrt-bound/lemma-erdos-divisor-function",
     "is_necessary": true,
+    "is_lemma_loaded": true,
+    "is_lemma_load_bearing": true,
+    "bound_claimed_exponent": 1,
     "is_currently_open": false
   },
   {
@@ -44,6 +50,9 @@
     "description": "NEW in Loop 5. Erd\u0151s's bound depends on the integer-grid construction lemma being loaded \u2014 which it now is.",
     "name": "erdos-sqrt-bound/lemma-erdos-grid-construction",
     "is_necessary": true,
+    "is_lemma_loaded": true,
+    "is_lemma_load_bearing": true,
+    "bound_claimed_exponent": 1,
     "is_currently_open": false
   },
   {
@@ -60,6 +69,9 @@
     "description": "Coverage row: IsSatisfied=null, IsCurrentlyValid=false (the required lemma was retracted).",
     "name": "sawin-n1014/lemma-future-improvement",
     "is_necessary": false,
+    "is_lemma_loaded": false,
+    "is_lemma_load_bearing": false,
+    "bound_claimed_exponent": 1.014,
     "is_currently_open": true
   },
   {
@@ -75,6 +87,9 @@
     "is_currently_valid": true,
     "name": "sawin-n1014/lemma-anchor-explicit-bound",
     "is_necessary": false,
+    "is_lemma_loaded": true,
+    "is_lemma_load_bearing": true,
+    "bound_claimed_exponent": 1.014,
     "is_currently_open": false
   },
   {
@@ -90,6 +105,9 @@
     "is_currently_valid": true,
     "name": "sawin-n1014/lemma-density-margin",
     "is_necessary": true,
+    "is_lemma_loaded": true,
+    "is_lemma_load_bearing": true,
+    "bound_claimed_exponent": 1.014,
     "is_currently_open": false
   },
   {
@@ -105,6 +123,9 @@
     "is_currently_valid": true,
     "name": "sawin-n1014/lemma-short-vector-counting",
     "is_necessary": true,
+    "is_lemma_loaded": true,
+    "is_lemma_load_bearing": true,
+    "bound_claimed_exponent": 1.014,
     "is_currently_open": false
   },
   {
@@ -121,6 +142,9 @@
     "description": "Open obligation: Spencer auxiliary lemma is named but not yet loaded.",
     "name": "sawin-n1014/lemma-spencer-auxiliary",
     "is_necessary": false,
+    "is_lemma_loaded": false,
+    "is_lemma_load_bearing": false,
+    "bound_claimed_exponent": 1.014,
     "is_currently_open": true
   },
   {
@@ -137,6 +161,9 @@
     "description": "Coverage row: IsCurrentlyValid=null (newly added, not yet curator-validated).",
     "name": "zeta7-witness-bound/lemma-density-margin",
     "is_necessary": false,
+    "is_lemma_loaded": true,
+    "is_lemma_load_bearing": true,
+    "bound_claimed_exponent": 0.9,
     "is_currently_open": false
   }
 ]

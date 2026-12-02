@@ -1,0 +1,44 @@
+[
+  {
+    "domain_id": "algebraic-number-theory",
+    "name": "algebraic-number-theory",
+    "display_name": "Algebraic Number Theory",
+    "role_in_model": "source_of_structured_constructions",
+    "description": "Number fields, rings of integers, prime ideals."
+  },
+  {
+    "domain_id": "asymptotic-combinatorics",
+    "name": "asymptotic-combinatorics",
+    "display_name": "Asymptotic Combinatorics",
+    "role_in_model": "growth_accounting",
+    "description": "Construction families, growth sequences, lower bounds."
+  },
+  {
+    "domain_id": "euclidean-geometry",
+    "name": "euclidean-geometry",
+    "display_name": "Euclidean Geometry",
+    "role_in_model": "ambient_space_and_metric",
+    "description": "Points, configurations, distance, unit-distance predicate."
+  },
+  {
+    "domain_id": "graph-theory",
+    "name": "graph-theory",
+    "display_name": "Graph Theory",
+    "role_in_model": "combinatorial_shadow",
+    "description": "Unit-distance graphs and edge counts."
+  },
+  {
+    "domain_id": "lattice-embeddings",
+    "name": "lattice-embeddings",
+    "display_name": "Lattice Embeddings",
+    "role_in_model": "bridge_algebra_to_geometry",
+    "description": "Minkowski lattices, short vectors, planar projection."
+  },
+  {
+    "domain_id": "theorem-layer",
+    "name": "theorem-layer",
+    "display_name": "Theorem Layer",
+    "role_in_model": "fixed_point_anchor",
+    "description": "Theorem anchors and their bounds."
+  }
+]

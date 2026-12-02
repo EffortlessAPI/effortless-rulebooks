@@ -1,0 +1,44 @@
+[
+  {
+    "golod_shafarevich_criterion_id": "gs-q-sqrt-neg3",
+    "name": "q-sqrt-neg3-gs",
+    "number_field": "q-sqrt-neg3",
+    "minimal_generator_count_d": 2,
+    "relation_count_r": 1,
+    "field_degree": 2,
+    "criterion_threshold": "1.00000000000000000000",
+    "relation_count_exceeds_threshold": false,
+    "satisfies_golod_shafarevich_tower": false,
+    "passes_criterion": false,
+    "source_reference": "src-golod-shafarevich-1964",
+    "description": "Q(sqrt(-3)): d=2, r=1, threshold=1; 1 is not > 1 \u2014 fails GS."
+  },
+  {
+    "golod_shafarevich_criterion_id": "gs-q-zeta-7",
+    "name": "q-zeta-7-gs",
+    "number_field": "q-zeta-7",
+    "minimal_generator_count_d": 3,
+    "relation_count_r": 5,
+    "field_degree": 6,
+    "criterion_threshold": "2.2500000000000000",
+    "relation_count_exceeds_threshold": true,
+    "satisfies_golod_shafarevich_tower": true,
+    "passes_criterion": true,
+    "source_reference": "src-golod-shafarevich-1964",
+    "description": "Q(\u03b6_7) demonstration values: d=3, r=5, threshold=2.25; 5>2.25 \u2014 satisfies GS. Demonstration only; not a rigorous certificate."
+  },
+  {
+    "golod_shafarevich_criterion_id": "gs-unknown-test",
+    "name": "q-sqrt-neg3-gs",
+    "number_field": "q-sqrt-neg3",
+    "minimal_generator_count_d": 3,
+    "relation_count_r": 3,
+    "field_degree": 2,
+    "criterion_threshold": "2.2500000000000000",
+    "relation_count_exceeds_threshold": true,
+    "satisfies_golod_shafarevich_tower": true,
+    "passes_criterion": null,
+    "source_reference": null,
+    "description": "Coverage row: PassesCriterion unevaluated."
+  }
+]
