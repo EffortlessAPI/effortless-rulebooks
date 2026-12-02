@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PROJECT, committed, committedHub } from '../her-app/lib.mjs';
+import { PROJECT, committed, committedHub, tempDir } from '../her-app/lib.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { syncCandidates } from '../../app/lib/candidates.mjs';
 
@@ -87,7 +87,7 @@ test('the rounds, and what a new name adds, are the rulebook\'s and the generato
   const individuals = rows('Things').filter((t) => t.Kind === 'individual').length;
   assert.deepEqual([number(cast), Number(statements), Number(firings), ORDINALS.indexOf(which)], [individuals, rows('Statements').length, rows('Firings').length, individuals + 1]);
   // One more individual, through the app's own generator, on a copy of the committed rulebook.
-  const copy = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-readme-')), 'effortless-rulebook.json');
+  const copy = path.join(tempDir('southpark-readme-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), copy);
   const ws = new Workspace(copy);
   const before = { s: ws.rows('Statements').length, f: ws.rows('Firings').length };
