@@ -111,6 +111,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
+| **is Ancestor of** | is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 정의된 속성입니다. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
 | **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
 | Display Name | 정의된 속성입니다. | _The name on the portrait's Fandom page._ |
 | Page | 정의된 속성입니다. | _The Fandom page credited for the portrait._ |
@@ -136,7 +142,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
-| **ERB Table** | One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to. | — |
+| **ERB Table** | One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to. | — |
 | Table Name | 정의된 속성입니다. | _The table's name again, as a plain column._ |
 | Description | 정의된 속성입니다. | _What the table holds. Follows the table._ |
 | Is Meta Table | 빈 문자열에 참입니다. | _True for a table that serves the rulebook itself (ERBTables, ERBFields) and not the ontology._ |
@@ -148,12 +154,14 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Portrait | 정의된 속성입니다. | _For a class: The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Is User Addable | 빈 문자열에 참입니다. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | 빈 문자열에 참입니다. | _For a property: The symmetric rule makes this link true in both directions._ |
+| Is Transitive | 빈 문자열에 참입니다. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Value Node Label | 정의된 속성입니다. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | 정의된 속성입니다. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
 | Input Name | 정의된 속성입니다. | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | 정의된 속성입니다. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | 정의된 속성입니다. | _For a property: Position of this property in the current-record summary._ |
 | Inverse of | 정의된 속성입니다. | _The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property._ |
+| Sub Property of | 정의된 속성입니다. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | 정의된 속성입니다. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | 정의된 속성입니다. | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | 정의된 속성입니다. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
@@ -161,11 +169,11 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Is User Addable | Is Symmetric | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Is User Addable | Is Symmetric | Is Transitive | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -181,6 +189,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Label | 정의된 속성입니다. | _For a property: The property's wording on the page._ |
 | Is User Addable | 빈 문자열에 참입니다. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | 빈 문자열에 참입니다. | _For a property: The symmetric rule makes this link true in both directions._ |
+| Is Transitive | 빈 문자열에 참입니다. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Sort Order | 정의된 속성입니다. | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | 정의된 속성입니다. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | 정의된 속성입니다. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
@@ -188,6 +197,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Record Kind | 정의된 속성입니다. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | 정의된 속성입니다. | _For a property: Position of this property in the current-record summary._ |
 | Inverse of | 정의된 속성입니다. | _The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property._ |
+| Sub Property of | 정의된 속성입니다. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | 정의된 속성입니다. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | 정의된 속성입니다. | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | 정의된 속성입니다. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
@@ -195,11 +205,11 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -216,6 +226,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 - **attend** 레코드는 **school** 레코드를 정확히 하나 참조합니다
 - **has age** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is grandparent of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **is ancestor of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **ERB table** 레코드는 **ERB table** 레코드를 하나 참조할 수 있습니다
 - **ERB table** 레코드는 **portrait** 레코드를 하나 참조할 수 있습니다
 - **ERB field** 레코드는 **ERB table** 레코드를 하나 참조할 수 있습니다
@@ -248,6 +259,8 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘has age’ 레코드는 ‘value’ 값을 포함**해야 합니다**.
 - ‘is grandparent of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is grandparent of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘is ancestor of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘is ancestor of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘portrait’ 레코드는 ‘display name’, ‘page’, ‘image’, ‘crop’, ‘width’, ‘height’ 및 ‘sort order’ 값을 포함**해야 합니다**.
 
 ## 4 정의 규칙

@@ -13,25 +13,31 @@ INSERT INTO graphs (graph_id, label, literal_quote, literal_type_marker, built_i
 VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.') ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text;
 
 -- ----------------------------------------------------------------------------
--- Rules: The five rule switches on the page.
+-- Rules: The rule switches: the five of her page, and the two this rebuild added (IsAddition).
 -- ----------------------------------------------------------------------------
-INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order)
-VALUES ('inverse', 'Inverse', 'A parent link also gives a child link between the same two people.', FALSE, 1) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order;
+INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
+VALUES ('inverse', 'Inverse', 'A parent link also gives a child link between the same two people.', FALSE, 1, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
-INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order)
-VALUES ('symmetric', 'Symmetric', 'A friend link or a spouse link is true for both people.', FALSE, 2) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order;
+INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
+VALUES ('symmetric', 'Symmetric', 'A friend link or a spouse link is true for both people.', FALSE, 2, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
-INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order)
-VALUES ('chain', 'Property chain', 'A parent of a parent is a grandparent.', FALSE, 3) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order;
+INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
+VALUES ('chain', 'Property chain', 'A parent of a parent is a grandparent.', FALSE, 3, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
-INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order)
-VALUES ('domain', 'Domain and range', 'An attends, has grade level or has role statement implies that its subject is a Person. The place attended is a School. This rule adds no role or grade value.', FALSE, 4) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order;
+INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
+VALUES ('domain', 'Domain and range', 'An attends, has grade level or has role statement implies that its subject is a Person. The place attended is a School. This rule adds no role or grade value.', FALSE, 4, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
-INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order)
-VALUES ('disjoint', 'Disjoint', 'In this example, no person is both the parent and the spouse of the same person.', FALSE, 5) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order;
+INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
+VALUES ('disjoint', 'Disjoint', 'In this example, no person is both the parent and the spouse of the same person.', FALSE, 5, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
+
+INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
+VALUES ('subproperty', 'Subproperty', 'A parent is also an ancestor.', FALSE, 6, TRUE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
+
+INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
+VALUES ('transitive', 'Transitive', 'An ancestor of an ancestor is an ancestor.', FALSE, 7, TRUE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
 -- ----------------------------------------------------------------------------
--- FiringKinds: The ways a rule can apply. Domain and range belong to one rule but are worded apart; 'disjoint' names the rule the disjointness checks answer to.
+-- FiringKinds: The ways a rule can apply. Domain and range belong to one rule but are worded apart; 'disjoint' names the rule the disjointness checks answer to; 'subproperty' and 'transitive' are the two kinds this rebuild added.
 -- ----------------------------------------------------------------------------
 INSERT INTO firing_kinds (firing_kind_id, rule, wording, sort_order)
 VALUES ('inverse', 'inverse', 'inverse rule', 1) ON CONFLICT (firing_kind_id) DO UPDATE SET rule = EXCLUDED.rule, wording = EXCLUDED.wording, sort_order = EXCLUDED.sort_order;
@@ -50,6 +56,12 @@ VALUES ('range', 'domain', 'range rule', 5) ON CONFLICT (firing_kind_id) DO UPDA
 
 INSERT INTO firing_kinds (firing_kind_id, rule, wording, sort_order)
 VALUES ('disjoint', 'disjoint', 'disjoint rule', 6) ON CONFLICT (firing_kind_id) DO UPDATE SET rule = EXCLUDED.rule, wording = EXCLUDED.wording, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO firing_kinds (firing_kind_id, rule, wording, sort_order)
+VALUES ('subproperty', 'subproperty', 'subproperty rule', 7) ON CONFLICT (firing_kind_id) DO UPDATE SET rule = EXCLUDED.rule, wording = EXCLUDED.wording, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO firing_kinds (firing_kind_id, rule, wording, sort_order)
+VALUES ('transitive', 'transitive', 'transitive rule', 8) ON CONFLICT (firing_kind_id) DO UPDATE SET rule = EXCLUDED.rule, wording = EXCLUDED.wording, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- Things: Every individual and class the page can draw.
@@ -223,40 +235,43 @@ INSERT INTO portrait_aliases (portrait_alias_id, portrait)
 VALUES ('gerald broflovski', 'Gerald') ON CONFLICT (portrait_alias_id) DO UPDATE SET portrait = EXCLUDED.portrait;
 
 -- ----------------------------------------------------------------------------
--- Properties: The ten properties, with what the symmetric, domain and range rules read. Axioms that relate one property to another (inverse, chain, disjoint) are rows of PropertyAxioms.
+-- Properties: The properties, with what the symmetric, transitive, domain and range rules read. Axioms that relate one property to another (inverse, subproperty, chain, disjoint) are rows of PropertyAxioms. Ten are her page's; isAncestorOf was added by this rebuild.
 -- ----------------------------------------------------------------------------
-INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('isParentOf', 'is parent of', 'object', '', TRUE, FALSE, FALSE, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
+VALUES ('isParentOf', 'is parent of', 'object', '', TRUE, FALSE, FALSE, FALSE, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
-INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('isChildOf', 'is child of', 'object', '', TRUE, FALSE, FALSE, NULL, NULL, 2, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
+VALUES ('isChildOf', 'is child of', 'object', '', TRUE, FALSE, FALSE, FALSE, NULL, NULL, 2, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
-INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('isSpouseOf', 'is spouse of', 'object', '', TRUE, FALSE, TRUE, NULL, NULL, 3, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
+VALUES ('isSpouseOf', 'is spouse of', 'object', '', TRUE, FALSE, TRUE, FALSE, NULL, NULL, 3, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
-INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('isFriendOf', 'is friend of', 'object', '', TRUE, FALSE, TRUE, NULL, NULL, 4, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
+VALUES ('isFriendOf', 'is friend of', 'object', '', TRUE, FALSE, TRUE, FALSE, NULL, NULL, 4, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
-INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('attends', 'attends', 'object', '', TRUE, FALSE, FALSE, 'Person', 'School', 5, NULL, NULL, NULL, 'school', 3) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
+VALUES ('attends', 'attends', 'object', '', TRUE, FALSE, FALSE, FALSE, 'Person', 'School', 5, NULL, NULL, NULL, 'school', 3) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
-INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('hasAge', 'has age', 'datatype', 'xsd:integer', TRUE, FALSE, FALSE, NULL, NULL, 6, 'number value', NULL, 'age', NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
+VALUES ('hasAge', 'has age', 'datatype', 'xsd:integer', TRUE, FALSE, FALSE, FALSE, NULL, NULL, 6, 'number value', NULL, 'age', NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
-INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('hasGradeLevel', 'has grade level', 'datatype', 'xsd:integer', TRUE, TRUE, FALSE, 'Person', NULL, 7, 'number value', 'grade level', 'grade level', 'grade', 2) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
+VALUES ('hasGradeLevel', 'has grade level', 'datatype', 'xsd:integer', TRUE, TRUE, FALSE, FALSE, 'Person', NULL, 7, 'number value', 'grade level', 'grade level', 'grade', 2) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
-INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('hasRole', 'has role', 'datatype', 'xsd:string', TRUE, TRUE, FALSE, 'Person', NULL, 8, 'role value', 'role', NULL, 'role', 1) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
+VALUES ('hasRole', 'has role', 'datatype', 'xsd:string', TRUE, TRUE, FALSE, FALSE, 'Person', NULL, 8, 'role value', 'role', NULL, 'role', 1) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
-INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('isGrandparentOf', 'is grandparent of', 'object', '', FALSE, FALSE, FALSE, NULL, NULL, 9, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
+VALUES ('isGrandparentOf', 'is grandparent of', 'object', '', FALSE, FALSE, FALSE, FALSE, NULL, NULL, 9, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
-INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('isA', 'is a', 'type', '', FALSE, FALSE, FALSE, NULL, NULL, 10, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
+VALUES ('isA', 'is a', 'type', '', FALSE, FALSE, FALSE, FALSE, NULL, NULL, 10, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+
+INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
+VALUES ('isAncestorOf', 'is ancestor of', 'object', '', FALSE, FALSE, FALSE, TRUE, NULL, NULL, 11, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
 -- ----------------------------------------------------------------------------
--- PropertyAxioms: Axioms that relate one property to others, as OWL states them: an inverse, a two-link chain, or a disjoint pair. The candidate generator reads these rows.
+-- PropertyAxioms: Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
 -- ----------------------------------------------------------------------------
 INSERT INTO property_axioms (property_axiom_id, kind, property, first, second)
 VALUES ('inverse:isParentOf', 'inverse', 'isParentOf', 'isChildOf', NULL) ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second;
@@ -269,6 +284,9 @@ VALUES ('inverse:isChildOf', 'inverse', 'isChildOf', 'isParentOf', NULL) ON CONF
 
 INSERT INTO property_axioms (property_axiom_id, kind, property, first, second)
 VALUES ('chain:isGrandparentOf', 'chain', 'isGrandparentOf', 'isParentOf', 'isParentOf') ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO property_axioms (property_axiom_id, kind, property, first, second)
+VALUES ('subproperty:isParentOf~isAncestorOf', 'subproperty', 'isParentOf', 'isAncestorOf', NULL) ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second;
 
 -- ----------------------------------------------------------------------------
 -- Statements: Every fact the page can state or conclude about the cast. A listed fact appears in the page's fact list; the rest are candidates that only a rule can make hold.
@@ -1083,8 +1101,134 @@ VALUES ('Stan|hasRole|Student', 'south-park', 'Stan', 'hasRole', NULL, 'Student'
 INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
 VALUES ('Stan|hasGradeLevel|5', 'south-park', 'Stan', 'hasGradeLevel', NULL, '5', FALSE, FALSE, FALSE, FALSE, 0, 100269) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
 
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|isAncestorOf|Randy', 'south-park', 'Marvin', 'isAncestorOf', 'Randy', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100270) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|isAncestorOf|Sharon', 'south-park', 'Marvin', 'isAncestorOf', 'Sharon', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100271) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|isAncestorOf|Stan', 'south-park', 'Marvin', 'isAncestorOf', 'Stan', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100272) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|isAncestorOf|Shelly', 'south-park', 'Marvin', 'isAncestorOf', 'Shelly', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100273) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|isAncestorOf|Kyle', 'south-park', 'Marvin', 'isAncestorOf', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100274) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|isAncestorOf|SouthParkElementary', 'south-park', 'Marvin', 'isAncestorOf', 'SouthParkElementary', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100275) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|isAncestorOf|Marvin', 'south-park', 'Randy', 'isAncestorOf', 'Marvin', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100276) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|isAncestorOf|Sharon', 'south-park', 'Randy', 'isAncestorOf', 'Sharon', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100277) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|isAncestorOf|Stan', 'south-park', 'Randy', 'isAncestorOf', 'Stan', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100278) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|isAncestorOf|Shelly', 'south-park', 'Randy', 'isAncestorOf', 'Shelly', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100279) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|isAncestorOf|Kyle', 'south-park', 'Randy', 'isAncestorOf', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100280) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|isAncestorOf|SouthParkElementary', 'south-park', 'Randy', 'isAncestorOf', 'SouthParkElementary', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100281) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|isAncestorOf|Marvin', 'south-park', 'Sharon', 'isAncestorOf', 'Marvin', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100282) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|isAncestorOf|Randy', 'south-park', 'Sharon', 'isAncestorOf', 'Randy', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100283) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|isAncestorOf|Stan', 'south-park', 'Sharon', 'isAncestorOf', 'Stan', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100284) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|isAncestorOf|Shelly', 'south-park', 'Sharon', 'isAncestorOf', 'Shelly', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100285) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|isAncestorOf|Kyle', 'south-park', 'Sharon', 'isAncestorOf', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100286) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|isAncestorOf|SouthParkElementary', 'south-park', 'Sharon', 'isAncestorOf', 'SouthParkElementary', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100287) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|isAncestorOf|Marvin', 'south-park', 'Stan', 'isAncestorOf', 'Marvin', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100288) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|isAncestorOf|Randy', 'south-park', 'Stan', 'isAncestorOf', 'Randy', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100289) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|isAncestorOf|Sharon', 'south-park', 'Stan', 'isAncestorOf', 'Sharon', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100290) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|isAncestorOf|Shelly', 'south-park', 'Stan', 'isAncestorOf', 'Shelly', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100291) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|isAncestorOf|Kyle', 'south-park', 'Stan', 'isAncestorOf', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100292) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|isAncestorOf|SouthParkElementary', 'south-park', 'Stan', 'isAncestorOf', 'SouthParkElementary', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100293) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|isAncestorOf|Marvin', 'south-park', 'Shelly', 'isAncestorOf', 'Marvin', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100294) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|isAncestorOf|Randy', 'south-park', 'Shelly', 'isAncestorOf', 'Randy', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100295) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|isAncestorOf|Sharon', 'south-park', 'Shelly', 'isAncestorOf', 'Sharon', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100296) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|isAncestorOf|Stan', 'south-park', 'Shelly', 'isAncestorOf', 'Stan', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100297) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|isAncestorOf|Kyle', 'south-park', 'Shelly', 'isAncestorOf', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100298) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|isAncestorOf|SouthParkElementary', 'south-park', 'Shelly', 'isAncestorOf', 'SouthParkElementary', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100299) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|isAncestorOf|Marvin', 'south-park', 'Kyle', 'isAncestorOf', 'Marvin', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100300) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|isAncestorOf|Randy', 'south-park', 'Kyle', 'isAncestorOf', 'Randy', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100301) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|isAncestorOf|Sharon', 'south-park', 'Kyle', 'isAncestorOf', 'Sharon', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100302) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|isAncestorOf|Stan', 'south-park', 'Kyle', 'isAncestorOf', 'Stan', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100303) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|isAncestorOf|Shelly', 'south-park', 'Kyle', 'isAncestorOf', 'Shelly', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100304) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|isAncestorOf|SouthParkElementary', 'south-park', 'Kyle', 'isAncestorOf', 'SouthParkElementary', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100305) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|isAncestorOf|Marvin', 'south-park', 'SouthParkElementary', 'isAncestorOf', 'Marvin', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100306) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|isAncestorOf|Randy', 'south-park', 'SouthParkElementary', 'isAncestorOf', 'Randy', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100307) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|isAncestorOf|Sharon', 'south-park', 'SouthParkElementary', 'isAncestorOf', 'Sharon', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100308) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|isAncestorOf|Stan', 'south-park', 'SouthParkElementary', 'isAncestorOf', 'Stan', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100309) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'SouthParkElementary', 'isAncestorOf', 'Shelly', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100310) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary', 'isAncestorOf', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100311) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
 -- ----------------------------------------------------------------------------
--- Firings: Every way an enabled rule could conclude a candidate fact from the facts that hold.
+-- Firings: Every way a rule could conclude a candidate fact from the facts that hold: one row per rule application, with the round it fires in.
 -- ----------------------------------------------------------------------------
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('inverse:Marvin|isParentOf|Randy>Randy|isChildOf|Marvin', 'inverse', 'inverse', 'Randy|isChildOf|Marvin', 'Marvin|isParentOf|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
@@ -2481,6 +2625,762 @@ VALUES ('chain:SouthParkElementary|isParentOf|Kyle+Kyle|isParentOf|Stan>SouthPar
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('chain:SouthParkElementary|isParentOf|Kyle+Kyle|isParentOf|Shelly>SouthParkElementary|isGrandparentOf|Shelly', 'chain', 'chain', 'SouthParkElementary|isGrandparentOf|Shelly', 'SouthParkElementary|isParentOf|Kyle', 'Kyle|isParentOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Marvin|isParentOf|Randy>Marvin|isAncestorOf|Randy', 'subproperty', 'subproperty', 'Marvin|isAncestorOf|Randy', 'Marvin|isParentOf|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Marvin|isParentOf|Sharon>Marvin|isAncestorOf|Sharon', 'subproperty', 'subproperty', 'Marvin|isAncestorOf|Sharon', 'Marvin|isParentOf|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Marvin|isParentOf|Stan>Marvin|isAncestorOf|Stan', 'subproperty', 'subproperty', 'Marvin|isAncestorOf|Stan', 'Marvin|isParentOf|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Marvin|isParentOf|Shelly>Marvin|isAncestorOf|Shelly', 'subproperty', 'subproperty', 'Marvin|isAncestorOf|Shelly', 'Marvin|isParentOf|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Marvin|isParentOf|Kyle>Marvin|isAncestorOf|Kyle', 'subproperty', 'subproperty', 'Marvin|isAncestorOf|Kyle', 'Marvin|isParentOf|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Marvin|isParentOf|SouthParkElementary>Marvin|isAncestorOf|SouthParkElementary', 'subproperty', 'subproperty', 'Marvin|isAncestorOf|SouthParkElementary', 'Marvin|isParentOf|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Randy|isParentOf|Marvin>Randy|isAncestorOf|Marvin', 'subproperty', 'subproperty', 'Randy|isAncestorOf|Marvin', 'Randy|isParentOf|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Randy|isParentOf|Sharon>Randy|isAncestorOf|Sharon', 'subproperty', 'subproperty', 'Randy|isAncestorOf|Sharon', 'Randy|isParentOf|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Randy|isParentOf|Stan>Randy|isAncestorOf|Stan', 'subproperty', 'subproperty', 'Randy|isAncestorOf|Stan', 'Randy|isParentOf|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Randy|isParentOf|Shelly>Randy|isAncestorOf|Shelly', 'subproperty', 'subproperty', 'Randy|isAncestorOf|Shelly', 'Randy|isParentOf|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Randy|isParentOf|Kyle>Randy|isAncestorOf|Kyle', 'subproperty', 'subproperty', 'Randy|isAncestorOf|Kyle', 'Randy|isParentOf|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Randy|isParentOf|SouthParkElementary>Randy|isAncestorOf|SouthParkElementary', 'subproperty', 'subproperty', 'Randy|isAncestorOf|SouthParkElementary', 'Randy|isParentOf|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Sharon|isParentOf|Marvin>Sharon|isAncestorOf|Marvin', 'subproperty', 'subproperty', 'Sharon|isAncestorOf|Marvin', 'Sharon|isParentOf|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Sharon|isParentOf|Randy>Sharon|isAncestorOf|Randy', 'subproperty', 'subproperty', 'Sharon|isAncestorOf|Randy', 'Sharon|isParentOf|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Sharon|isParentOf|Stan>Sharon|isAncestorOf|Stan', 'subproperty', 'subproperty', 'Sharon|isAncestorOf|Stan', 'Sharon|isParentOf|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Sharon|isParentOf|Shelly>Sharon|isAncestorOf|Shelly', 'subproperty', 'subproperty', 'Sharon|isAncestorOf|Shelly', 'Sharon|isParentOf|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Sharon|isParentOf|Kyle>Sharon|isAncestorOf|Kyle', 'subproperty', 'subproperty', 'Sharon|isAncestorOf|Kyle', 'Sharon|isParentOf|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Sharon|isParentOf|SouthParkElementary>Sharon|isAncestorOf|SouthParkElementary', 'subproperty', 'subproperty', 'Sharon|isAncestorOf|SouthParkElementary', 'Sharon|isParentOf|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Stan|isParentOf|Marvin>Stan|isAncestorOf|Marvin', 'subproperty', 'subproperty', 'Stan|isAncestorOf|Marvin', 'Stan|isParentOf|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Stan|isParentOf|Randy>Stan|isAncestorOf|Randy', 'subproperty', 'subproperty', 'Stan|isAncestorOf|Randy', 'Stan|isParentOf|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Stan|isParentOf|Sharon>Stan|isAncestorOf|Sharon', 'subproperty', 'subproperty', 'Stan|isAncestorOf|Sharon', 'Stan|isParentOf|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Stan|isParentOf|Shelly>Stan|isAncestorOf|Shelly', 'subproperty', 'subproperty', 'Stan|isAncestorOf|Shelly', 'Stan|isParentOf|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Stan|isParentOf|Kyle>Stan|isAncestorOf|Kyle', 'subproperty', 'subproperty', 'Stan|isAncestorOf|Kyle', 'Stan|isParentOf|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Stan|isParentOf|SouthParkElementary>Stan|isAncestorOf|SouthParkElementary', 'subproperty', 'subproperty', 'Stan|isAncestorOf|SouthParkElementary', 'Stan|isParentOf|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Shelly|isParentOf|Marvin>Shelly|isAncestorOf|Marvin', 'subproperty', 'subproperty', 'Shelly|isAncestorOf|Marvin', 'Shelly|isParentOf|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Shelly|isParentOf|Randy>Shelly|isAncestorOf|Randy', 'subproperty', 'subproperty', 'Shelly|isAncestorOf|Randy', 'Shelly|isParentOf|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Shelly|isParentOf|Sharon>Shelly|isAncestorOf|Sharon', 'subproperty', 'subproperty', 'Shelly|isAncestorOf|Sharon', 'Shelly|isParentOf|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Shelly|isParentOf|Stan>Shelly|isAncestorOf|Stan', 'subproperty', 'subproperty', 'Shelly|isAncestorOf|Stan', 'Shelly|isParentOf|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Shelly|isParentOf|Kyle>Shelly|isAncestorOf|Kyle', 'subproperty', 'subproperty', 'Shelly|isAncestorOf|Kyle', 'Shelly|isParentOf|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Shelly|isParentOf|SouthParkElementary>Shelly|isAncestorOf|SouthParkElementary', 'subproperty', 'subproperty', 'Shelly|isAncestorOf|SouthParkElementary', 'Shelly|isParentOf|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Kyle|isParentOf|Marvin>Kyle|isAncestorOf|Marvin', 'subproperty', 'subproperty', 'Kyle|isAncestorOf|Marvin', 'Kyle|isParentOf|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Kyle|isParentOf|Randy>Kyle|isAncestorOf|Randy', 'subproperty', 'subproperty', 'Kyle|isAncestorOf|Randy', 'Kyle|isParentOf|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Kyle|isParentOf|Sharon>Kyle|isAncestorOf|Sharon', 'subproperty', 'subproperty', 'Kyle|isAncestorOf|Sharon', 'Kyle|isParentOf|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Kyle|isParentOf|Stan>Kyle|isAncestorOf|Stan', 'subproperty', 'subproperty', 'Kyle|isAncestorOf|Stan', 'Kyle|isParentOf|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Kyle|isParentOf|Shelly>Kyle|isAncestorOf|Shelly', 'subproperty', 'subproperty', 'Kyle|isAncestorOf|Shelly', 'Kyle|isParentOf|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Kyle|isParentOf|SouthParkElementary>Kyle|isAncestorOf|SouthParkElementary', 'subproperty', 'subproperty', 'Kyle|isAncestorOf|SouthParkElementary', 'Kyle|isParentOf|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:SouthParkElementary|isParentOf|Marvin>SouthParkElementary|isAncestorOf|Marvin', 'subproperty', 'subproperty', 'SouthParkElementary|isAncestorOf|Marvin', 'SouthParkElementary|isParentOf|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:SouthParkElementary|isParentOf|Randy>SouthParkElementary|isAncestorOf|Randy', 'subproperty', 'subproperty', 'SouthParkElementary|isAncestorOf|Randy', 'SouthParkElementary|isParentOf|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:SouthParkElementary|isParentOf|Sharon>SouthParkElementary|isAncestorOf|Sharon', 'subproperty', 'subproperty', 'SouthParkElementary|isAncestorOf|Sharon', 'SouthParkElementary|isParentOf|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:SouthParkElementary|isParentOf|Stan>SouthParkElementary|isAncestorOf|Stan', 'subproperty', 'subproperty', 'SouthParkElementary|isAncestorOf|Stan', 'SouthParkElementary|isParentOf|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:SouthParkElementary|isParentOf|Shelly>SouthParkElementary|isAncestorOf|Shelly', 'subproperty', 'subproperty', 'SouthParkElementary|isAncestorOf|Shelly', 'SouthParkElementary|isParentOf|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:SouthParkElementary|isParentOf|Kyle>SouthParkElementary|isAncestorOf|Kyle', 'subproperty', 'subproperty', 'SouthParkElementary|isAncestorOf|Kyle', 'SouthParkElementary|isParentOf|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Randy+Randy|isAncestorOf|Sharon>Marvin|isAncestorOf|Sharon', 'transitive', 'transitive', 'Marvin|isAncestorOf|Sharon', 'Marvin|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Randy+Randy|isAncestorOf|Stan>Marvin|isAncestorOf|Stan', 'transitive', 'transitive', 'Marvin|isAncestorOf|Stan', 'Marvin|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Randy+Randy|isAncestorOf|Shelly>Marvin|isAncestorOf|Shelly', 'transitive', 'transitive', 'Marvin|isAncestorOf|Shelly', 'Marvin|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Randy+Randy|isAncestorOf|Kyle>Marvin|isAncestorOf|Kyle', 'transitive', 'transitive', 'Marvin|isAncestorOf|Kyle', 'Marvin|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Randy+Randy|isAncestorOf|SouthParkElementary>Marvin|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Marvin|isAncestorOf|SouthParkElementary', 'Marvin|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Sharon+Sharon|isAncestorOf|Randy>Marvin|isAncestorOf|Randy', 'transitive', 'transitive', 'Marvin|isAncestorOf|Randy', 'Marvin|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Sharon+Sharon|isAncestorOf|Stan>Marvin|isAncestorOf|Stan', 'transitive', 'transitive', 'Marvin|isAncestorOf|Stan', 'Marvin|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Sharon+Sharon|isAncestorOf|Shelly>Marvin|isAncestorOf|Shelly', 'transitive', 'transitive', 'Marvin|isAncestorOf|Shelly', 'Marvin|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Sharon+Sharon|isAncestorOf|Kyle>Marvin|isAncestorOf|Kyle', 'transitive', 'transitive', 'Marvin|isAncestorOf|Kyle', 'Marvin|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Sharon+Sharon|isAncestorOf|SouthParkElementary>Marvin|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Marvin|isAncestorOf|SouthParkElementary', 'Marvin|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Stan+Stan|isAncestorOf|Randy>Marvin|isAncestorOf|Randy', 'transitive', 'transitive', 'Marvin|isAncestorOf|Randy', 'Marvin|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Stan+Stan|isAncestorOf|Sharon>Marvin|isAncestorOf|Sharon', 'transitive', 'transitive', 'Marvin|isAncestorOf|Sharon', 'Marvin|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Stan+Stan|isAncestorOf|Shelly>Marvin|isAncestorOf|Shelly', 'transitive', 'transitive', 'Marvin|isAncestorOf|Shelly', 'Marvin|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Stan+Stan|isAncestorOf|Kyle>Marvin|isAncestorOf|Kyle', 'transitive', 'transitive', 'Marvin|isAncestorOf|Kyle', 'Marvin|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Stan+Stan|isAncestorOf|SouthParkElementary>Marvin|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Marvin|isAncestorOf|SouthParkElementary', 'Marvin|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Shelly+Shelly|isAncestorOf|Randy>Marvin|isAncestorOf|Randy', 'transitive', 'transitive', 'Marvin|isAncestorOf|Randy', 'Marvin|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Shelly+Shelly|isAncestorOf|Sharon>Marvin|isAncestorOf|Sharon', 'transitive', 'transitive', 'Marvin|isAncestorOf|Sharon', 'Marvin|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Shelly+Shelly|isAncestorOf|Stan>Marvin|isAncestorOf|Stan', 'transitive', 'transitive', 'Marvin|isAncestorOf|Stan', 'Marvin|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Shelly+Shelly|isAncestorOf|Kyle>Marvin|isAncestorOf|Kyle', 'transitive', 'transitive', 'Marvin|isAncestorOf|Kyle', 'Marvin|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Shelly+Shelly|isAncestorOf|SouthParkElementary>Marvin|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Marvin|isAncestorOf|SouthParkElementary', 'Marvin|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Kyle+Kyle|isAncestorOf|Randy>Marvin|isAncestorOf|Randy', 'transitive', 'transitive', 'Marvin|isAncestorOf|Randy', 'Marvin|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Kyle+Kyle|isAncestorOf|Sharon>Marvin|isAncestorOf|Sharon', 'transitive', 'transitive', 'Marvin|isAncestorOf|Sharon', 'Marvin|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Kyle+Kyle|isAncestorOf|Stan>Marvin|isAncestorOf|Stan', 'transitive', 'transitive', 'Marvin|isAncestorOf|Stan', 'Marvin|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Kyle+Kyle|isAncestorOf|Shelly>Marvin|isAncestorOf|Shelly', 'transitive', 'transitive', 'Marvin|isAncestorOf|Shelly', 'Marvin|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Kyle+Kyle|isAncestorOf|SouthParkElementary>Marvin|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Marvin|isAncestorOf|SouthParkElementary', 'Marvin|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Randy>Marvin|isAncestorOf|Randy', 'transitive', 'transitive', 'Marvin|isAncestorOf|Randy', 'Marvin|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Sharon>Marvin|isAncestorOf|Sharon', 'transitive', 'transitive', 'Marvin|isAncestorOf|Sharon', 'Marvin|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Stan>Marvin|isAncestorOf|Stan', 'transitive', 'transitive', 'Marvin|isAncestorOf|Stan', 'Marvin|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Shelly>Marvin|isAncestorOf|Shelly', 'transitive', 'transitive', 'Marvin|isAncestorOf|Shelly', 'Marvin|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Kyle>Marvin|isAncestorOf|Kyle', 'transitive', 'transitive', 'Marvin|isAncestorOf|Kyle', 'Marvin|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Marvin+Marvin|isAncestorOf|Sharon>Randy|isAncestorOf|Sharon', 'transitive', 'transitive', 'Randy|isAncestorOf|Sharon', 'Randy|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Marvin+Marvin|isAncestorOf|Stan>Randy|isAncestorOf|Stan', 'transitive', 'transitive', 'Randy|isAncestorOf|Stan', 'Randy|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Marvin+Marvin|isAncestorOf|Shelly>Randy|isAncestorOf|Shelly', 'transitive', 'transitive', 'Randy|isAncestorOf|Shelly', 'Randy|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Marvin+Marvin|isAncestorOf|Kyle>Randy|isAncestorOf|Kyle', 'transitive', 'transitive', 'Randy|isAncestorOf|Kyle', 'Randy|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Marvin+Marvin|isAncestorOf|SouthParkElementary>Randy|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Randy|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|Marvin', 'Marvin|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Sharon+Sharon|isAncestorOf|Marvin>Randy|isAncestorOf|Marvin', 'transitive', 'transitive', 'Randy|isAncestorOf|Marvin', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Sharon+Sharon|isAncestorOf|Stan>Randy|isAncestorOf|Stan', 'transitive', 'transitive', 'Randy|isAncestorOf|Stan', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Sharon+Sharon|isAncestorOf|Shelly>Randy|isAncestorOf|Shelly', 'transitive', 'transitive', 'Randy|isAncestorOf|Shelly', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Sharon+Sharon|isAncestorOf|Kyle>Randy|isAncestorOf|Kyle', 'transitive', 'transitive', 'Randy|isAncestorOf|Kyle', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Sharon+Sharon|isAncestorOf|SouthParkElementary>Randy|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Randy|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Stan+Stan|isAncestorOf|Marvin>Randy|isAncestorOf|Marvin', 'transitive', 'transitive', 'Randy|isAncestorOf|Marvin', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Stan+Stan|isAncestorOf|Sharon>Randy|isAncestorOf|Sharon', 'transitive', 'transitive', 'Randy|isAncestorOf|Sharon', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Stan+Stan|isAncestorOf|Shelly>Randy|isAncestorOf|Shelly', 'transitive', 'transitive', 'Randy|isAncestorOf|Shelly', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Stan+Stan|isAncestorOf|Kyle>Randy|isAncestorOf|Kyle', 'transitive', 'transitive', 'Randy|isAncestorOf|Kyle', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Stan+Stan|isAncestorOf|SouthParkElementary>Randy|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Randy|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Shelly+Shelly|isAncestorOf|Marvin>Randy|isAncestorOf|Marvin', 'transitive', 'transitive', 'Randy|isAncestorOf|Marvin', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Shelly+Shelly|isAncestorOf|Sharon>Randy|isAncestorOf|Sharon', 'transitive', 'transitive', 'Randy|isAncestorOf|Sharon', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Shelly+Shelly|isAncestorOf|Stan>Randy|isAncestorOf|Stan', 'transitive', 'transitive', 'Randy|isAncestorOf|Stan', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Shelly+Shelly|isAncestorOf|Kyle>Randy|isAncestorOf|Kyle', 'transitive', 'transitive', 'Randy|isAncestorOf|Kyle', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Shelly+Shelly|isAncestorOf|SouthParkElementary>Randy|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Randy|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Kyle+Kyle|isAncestorOf|Marvin>Randy|isAncestorOf|Marvin', 'transitive', 'transitive', 'Randy|isAncestorOf|Marvin', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Kyle+Kyle|isAncestorOf|Sharon>Randy|isAncestorOf|Sharon', 'transitive', 'transitive', 'Randy|isAncestorOf|Sharon', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Kyle+Kyle|isAncestorOf|Stan>Randy|isAncestorOf|Stan', 'transitive', 'transitive', 'Randy|isAncestorOf|Stan', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Kyle+Kyle|isAncestorOf|Shelly>Randy|isAncestorOf|Shelly', 'transitive', 'transitive', 'Randy|isAncestorOf|Shelly', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Kyle+Kyle|isAncestorOf|SouthParkElementary>Randy|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Randy|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Marvin>Randy|isAncestorOf|Marvin', 'transitive', 'transitive', 'Randy|isAncestorOf|Marvin', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Sharon>Randy|isAncestorOf|Sharon', 'transitive', 'transitive', 'Randy|isAncestorOf|Sharon', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Stan>Randy|isAncestorOf|Stan', 'transitive', 'transitive', 'Randy|isAncestorOf|Stan', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Shelly>Randy|isAncestorOf|Shelly', 'transitive', 'transitive', 'Randy|isAncestorOf|Shelly', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Kyle>Randy|isAncestorOf|Kyle', 'transitive', 'transitive', 'Randy|isAncestorOf|Kyle', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Marvin+Marvin|isAncestorOf|Randy>Sharon|isAncestorOf|Randy', 'transitive', 'transitive', 'Sharon|isAncestorOf|Randy', 'Sharon|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Marvin+Marvin|isAncestorOf|Stan>Sharon|isAncestorOf|Stan', 'transitive', 'transitive', 'Sharon|isAncestorOf|Stan', 'Sharon|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Marvin+Marvin|isAncestorOf|Shelly>Sharon|isAncestorOf|Shelly', 'transitive', 'transitive', 'Sharon|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Marvin+Marvin|isAncestorOf|Kyle>Sharon|isAncestorOf|Kyle', 'transitive', 'transitive', 'Sharon|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Marvin+Marvin|isAncestorOf|SouthParkElementary>Sharon|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Sharon|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|Marvin', 'Marvin|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Randy+Randy|isAncestorOf|Marvin>Sharon|isAncestorOf|Marvin', 'transitive', 'transitive', 'Sharon|isAncestorOf|Marvin', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Randy+Randy|isAncestorOf|Stan>Sharon|isAncestorOf|Stan', 'transitive', 'transitive', 'Sharon|isAncestorOf|Stan', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Randy+Randy|isAncestorOf|Shelly>Sharon|isAncestorOf|Shelly', 'transitive', 'transitive', 'Sharon|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Randy+Randy|isAncestorOf|Kyle>Sharon|isAncestorOf|Kyle', 'transitive', 'transitive', 'Sharon|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Randy+Randy|isAncestorOf|SouthParkElementary>Sharon|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Sharon|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Stan+Stan|isAncestorOf|Marvin>Sharon|isAncestorOf|Marvin', 'transitive', 'transitive', 'Sharon|isAncestorOf|Marvin', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Stan+Stan|isAncestorOf|Randy>Sharon|isAncestorOf|Randy', 'transitive', 'transitive', 'Sharon|isAncestorOf|Randy', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Stan+Stan|isAncestorOf|Shelly>Sharon|isAncestorOf|Shelly', 'transitive', 'transitive', 'Sharon|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Stan+Stan|isAncestorOf|Kyle>Sharon|isAncestorOf|Kyle', 'transitive', 'transitive', 'Sharon|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Stan+Stan|isAncestorOf|SouthParkElementary>Sharon|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Sharon|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Shelly+Shelly|isAncestorOf|Marvin>Sharon|isAncestorOf|Marvin', 'transitive', 'transitive', 'Sharon|isAncestorOf|Marvin', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Shelly+Shelly|isAncestorOf|Randy>Sharon|isAncestorOf|Randy', 'transitive', 'transitive', 'Sharon|isAncestorOf|Randy', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Shelly+Shelly|isAncestorOf|Stan>Sharon|isAncestorOf|Stan', 'transitive', 'transitive', 'Sharon|isAncestorOf|Stan', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Shelly+Shelly|isAncestorOf|Kyle>Sharon|isAncestorOf|Kyle', 'transitive', 'transitive', 'Sharon|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Shelly+Shelly|isAncestorOf|SouthParkElementary>Sharon|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Sharon|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Kyle+Kyle|isAncestorOf|Marvin>Sharon|isAncestorOf|Marvin', 'transitive', 'transitive', 'Sharon|isAncestorOf|Marvin', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Kyle+Kyle|isAncestorOf|Randy>Sharon|isAncestorOf|Randy', 'transitive', 'transitive', 'Sharon|isAncestorOf|Randy', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Kyle+Kyle|isAncestorOf|Stan>Sharon|isAncestorOf|Stan', 'transitive', 'transitive', 'Sharon|isAncestorOf|Stan', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Kyle+Kyle|isAncestorOf|Shelly>Sharon|isAncestorOf|Shelly', 'transitive', 'transitive', 'Sharon|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Kyle+Kyle|isAncestorOf|SouthParkElementary>Sharon|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Sharon|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Marvin>Sharon|isAncestorOf|Marvin', 'transitive', 'transitive', 'Sharon|isAncestorOf|Marvin', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Randy>Sharon|isAncestorOf|Randy', 'transitive', 'transitive', 'Sharon|isAncestorOf|Randy', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Stan>Sharon|isAncestorOf|Stan', 'transitive', 'transitive', 'Sharon|isAncestorOf|Stan', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Shelly>Sharon|isAncestorOf|Shelly', 'transitive', 'transitive', 'Sharon|isAncestorOf|Shelly', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Kyle>Sharon|isAncestorOf|Kyle', 'transitive', 'transitive', 'Sharon|isAncestorOf|Kyle', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Marvin+Marvin|isAncestorOf|Randy>Stan|isAncestorOf|Randy', 'transitive', 'transitive', 'Stan|isAncestorOf|Randy', 'Stan|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Marvin+Marvin|isAncestorOf|Sharon>Stan|isAncestorOf|Sharon', 'transitive', 'transitive', 'Stan|isAncestorOf|Sharon', 'Stan|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Marvin+Marvin|isAncestorOf|Shelly>Stan|isAncestorOf|Shelly', 'transitive', 'transitive', 'Stan|isAncestorOf|Shelly', 'Stan|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Marvin+Marvin|isAncestorOf|Kyle>Stan|isAncestorOf|Kyle', 'transitive', 'transitive', 'Stan|isAncestorOf|Kyle', 'Stan|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Marvin+Marvin|isAncestorOf|SouthParkElementary>Stan|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Stan|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|Marvin', 'Marvin|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Randy+Randy|isAncestorOf|Marvin>Stan|isAncestorOf|Marvin', 'transitive', 'transitive', 'Stan|isAncestorOf|Marvin', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Randy+Randy|isAncestorOf|Sharon>Stan|isAncestorOf|Sharon', 'transitive', 'transitive', 'Stan|isAncestorOf|Sharon', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Randy+Randy|isAncestorOf|Shelly>Stan|isAncestorOf|Shelly', 'transitive', 'transitive', 'Stan|isAncestorOf|Shelly', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Randy+Randy|isAncestorOf|Kyle>Stan|isAncestorOf|Kyle', 'transitive', 'transitive', 'Stan|isAncestorOf|Kyle', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Randy+Randy|isAncestorOf|SouthParkElementary>Stan|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Stan|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Sharon+Sharon|isAncestorOf|Marvin>Stan|isAncestorOf|Marvin', 'transitive', 'transitive', 'Stan|isAncestorOf|Marvin', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Sharon+Sharon|isAncestorOf|Randy>Stan|isAncestorOf|Randy', 'transitive', 'transitive', 'Stan|isAncestorOf|Randy', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Sharon+Sharon|isAncestorOf|Shelly>Stan|isAncestorOf|Shelly', 'transitive', 'transitive', 'Stan|isAncestorOf|Shelly', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Sharon+Sharon|isAncestorOf|Kyle>Stan|isAncestorOf|Kyle', 'transitive', 'transitive', 'Stan|isAncestorOf|Kyle', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Sharon+Sharon|isAncestorOf|SouthParkElementary>Stan|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Stan|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Shelly+Shelly|isAncestorOf|Marvin>Stan|isAncestorOf|Marvin', 'transitive', 'transitive', 'Stan|isAncestorOf|Marvin', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Shelly+Shelly|isAncestorOf|Randy>Stan|isAncestorOf|Randy', 'transitive', 'transitive', 'Stan|isAncestorOf|Randy', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Shelly+Shelly|isAncestorOf|Sharon>Stan|isAncestorOf|Sharon', 'transitive', 'transitive', 'Stan|isAncestorOf|Sharon', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Shelly+Shelly|isAncestorOf|Kyle>Stan|isAncestorOf|Kyle', 'transitive', 'transitive', 'Stan|isAncestorOf|Kyle', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Shelly+Shelly|isAncestorOf|SouthParkElementary>Stan|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Stan|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Kyle+Kyle|isAncestorOf|Marvin>Stan|isAncestorOf|Marvin', 'transitive', 'transitive', 'Stan|isAncestorOf|Marvin', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Kyle+Kyle|isAncestorOf|Randy>Stan|isAncestorOf|Randy', 'transitive', 'transitive', 'Stan|isAncestorOf|Randy', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Kyle+Kyle|isAncestorOf|Sharon>Stan|isAncestorOf|Sharon', 'transitive', 'transitive', 'Stan|isAncestorOf|Sharon', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Kyle+Kyle|isAncestorOf|Shelly>Stan|isAncestorOf|Shelly', 'transitive', 'transitive', 'Stan|isAncestorOf|Shelly', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Kyle+Kyle|isAncestorOf|SouthParkElementary>Stan|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Stan|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Marvin>Stan|isAncestorOf|Marvin', 'transitive', 'transitive', 'Stan|isAncestorOf|Marvin', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Randy>Stan|isAncestorOf|Randy', 'transitive', 'transitive', 'Stan|isAncestorOf|Randy', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Sharon>Stan|isAncestorOf|Sharon', 'transitive', 'transitive', 'Stan|isAncestorOf|Sharon', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Shelly>Stan|isAncestorOf|Shelly', 'transitive', 'transitive', 'Stan|isAncestorOf|Shelly', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Kyle>Stan|isAncestorOf|Kyle', 'transitive', 'transitive', 'Stan|isAncestorOf|Kyle', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Marvin+Marvin|isAncestorOf|Randy>Shelly|isAncestorOf|Randy', 'transitive', 'transitive', 'Shelly|isAncestorOf|Randy', 'Shelly|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Marvin+Marvin|isAncestorOf|Sharon>Shelly|isAncestorOf|Sharon', 'transitive', 'transitive', 'Shelly|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Marvin+Marvin|isAncestorOf|Stan>Shelly|isAncestorOf|Stan', 'transitive', 'transitive', 'Shelly|isAncestorOf|Stan', 'Shelly|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Marvin+Marvin|isAncestorOf|Kyle>Shelly|isAncestorOf|Kyle', 'transitive', 'transitive', 'Shelly|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Marvin+Marvin|isAncestorOf|SouthParkElementary>Shelly|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Shelly|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|Marvin', 'Marvin|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Randy+Randy|isAncestorOf|Marvin>Shelly|isAncestorOf|Marvin', 'transitive', 'transitive', 'Shelly|isAncestorOf|Marvin', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Randy+Randy|isAncestorOf|Sharon>Shelly|isAncestorOf|Sharon', 'transitive', 'transitive', 'Shelly|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Randy+Randy|isAncestorOf|Stan>Shelly|isAncestorOf|Stan', 'transitive', 'transitive', 'Shelly|isAncestorOf|Stan', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Randy+Randy|isAncestorOf|Kyle>Shelly|isAncestorOf|Kyle', 'transitive', 'transitive', 'Shelly|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Randy+Randy|isAncestorOf|SouthParkElementary>Shelly|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Shelly|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Sharon+Sharon|isAncestorOf|Marvin>Shelly|isAncestorOf|Marvin', 'transitive', 'transitive', 'Shelly|isAncestorOf|Marvin', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Sharon+Sharon|isAncestorOf|Randy>Shelly|isAncestorOf|Randy', 'transitive', 'transitive', 'Shelly|isAncestorOf|Randy', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Sharon+Sharon|isAncestorOf|Stan>Shelly|isAncestorOf|Stan', 'transitive', 'transitive', 'Shelly|isAncestorOf|Stan', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Sharon+Sharon|isAncestorOf|Kyle>Shelly|isAncestorOf|Kyle', 'transitive', 'transitive', 'Shelly|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Sharon+Sharon|isAncestorOf|SouthParkElementary>Shelly|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Shelly|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Stan+Stan|isAncestorOf|Marvin>Shelly|isAncestorOf|Marvin', 'transitive', 'transitive', 'Shelly|isAncestorOf|Marvin', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Stan+Stan|isAncestorOf|Randy>Shelly|isAncestorOf|Randy', 'transitive', 'transitive', 'Shelly|isAncestorOf|Randy', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Stan+Stan|isAncestorOf|Sharon>Shelly|isAncestorOf|Sharon', 'transitive', 'transitive', 'Shelly|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Stan+Stan|isAncestorOf|Kyle>Shelly|isAncestorOf|Kyle', 'transitive', 'transitive', 'Shelly|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Stan+Stan|isAncestorOf|SouthParkElementary>Shelly|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Shelly|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Kyle+Kyle|isAncestorOf|Marvin>Shelly|isAncestorOf|Marvin', 'transitive', 'transitive', 'Shelly|isAncestorOf|Marvin', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Kyle+Kyle|isAncestorOf|Randy>Shelly|isAncestorOf|Randy', 'transitive', 'transitive', 'Shelly|isAncestorOf|Randy', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Kyle+Kyle|isAncestorOf|Sharon>Shelly|isAncestorOf|Sharon', 'transitive', 'transitive', 'Shelly|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Kyle+Kyle|isAncestorOf|Stan>Shelly|isAncestorOf|Stan', 'transitive', 'transitive', 'Shelly|isAncestorOf|Stan', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Kyle+Kyle|isAncestorOf|SouthParkElementary>Shelly|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Shelly|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Marvin>Shelly|isAncestorOf|Marvin', 'transitive', 'transitive', 'Shelly|isAncestorOf|Marvin', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Randy>Shelly|isAncestorOf|Randy', 'transitive', 'transitive', 'Shelly|isAncestorOf|Randy', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Sharon>Shelly|isAncestorOf|Sharon', 'transitive', 'transitive', 'Shelly|isAncestorOf|Sharon', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Stan>Shelly|isAncestorOf|Stan', 'transitive', 'transitive', 'Shelly|isAncestorOf|Stan', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Kyle>Shelly|isAncestorOf|Kyle', 'transitive', 'transitive', 'Shelly|isAncestorOf|Kyle', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Marvin+Marvin|isAncestorOf|Randy>Kyle|isAncestorOf|Randy', 'transitive', 'transitive', 'Kyle|isAncestorOf|Randy', 'Kyle|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Marvin+Marvin|isAncestorOf|Sharon>Kyle|isAncestorOf|Sharon', 'transitive', 'transitive', 'Kyle|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Marvin+Marvin|isAncestorOf|Stan>Kyle|isAncestorOf|Stan', 'transitive', 'transitive', 'Kyle|isAncestorOf|Stan', 'Kyle|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Marvin+Marvin|isAncestorOf|Shelly>Kyle|isAncestorOf|Shelly', 'transitive', 'transitive', 'Kyle|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Marvin+Marvin|isAncestorOf|SouthParkElementary>Kyle|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Kyle|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|Marvin', 'Marvin|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Randy+Randy|isAncestorOf|Marvin>Kyle|isAncestorOf|Marvin', 'transitive', 'transitive', 'Kyle|isAncestorOf|Marvin', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Randy+Randy|isAncestorOf|Sharon>Kyle|isAncestorOf|Sharon', 'transitive', 'transitive', 'Kyle|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Randy+Randy|isAncestorOf|Stan>Kyle|isAncestorOf|Stan', 'transitive', 'transitive', 'Kyle|isAncestorOf|Stan', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Randy+Randy|isAncestorOf|Shelly>Kyle|isAncestorOf|Shelly', 'transitive', 'transitive', 'Kyle|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Randy+Randy|isAncestorOf|SouthParkElementary>Kyle|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Kyle|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Sharon+Sharon|isAncestorOf|Marvin>Kyle|isAncestorOf|Marvin', 'transitive', 'transitive', 'Kyle|isAncestorOf|Marvin', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Sharon+Sharon|isAncestorOf|Randy>Kyle|isAncestorOf|Randy', 'transitive', 'transitive', 'Kyle|isAncestorOf|Randy', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Sharon+Sharon|isAncestorOf|Stan>Kyle|isAncestorOf|Stan', 'transitive', 'transitive', 'Kyle|isAncestorOf|Stan', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Sharon+Sharon|isAncestorOf|Shelly>Kyle|isAncestorOf|Shelly', 'transitive', 'transitive', 'Kyle|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Sharon+Sharon|isAncestorOf|SouthParkElementary>Kyle|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Kyle|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Stan+Stan|isAncestorOf|Marvin>Kyle|isAncestorOf|Marvin', 'transitive', 'transitive', 'Kyle|isAncestorOf|Marvin', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Stan+Stan|isAncestorOf|Randy>Kyle|isAncestorOf|Randy', 'transitive', 'transitive', 'Kyle|isAncestorOf|Randy', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Stan+Stan|isAncestorOf|Sharon>Kyle|isAncestorOf|Sharon', 'transitive', 'transitive', 'Kyle|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Stan+Stan|isAncestorOf|Shelly>Kyle|isAncestorOf|Shelly', 'transitive', 'transitive', 'Kyle|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Stan+Stan|isAncestorOf|SouthParkElementary>Kyle|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Kyle|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Shelly+Shelly|isAncestorOf|Marvin>Kyle|isAncestorOf|Marvin', 'transitive', 'transitive', 'Kyle|isAncestorOf|Marvin', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Shelly+Shelly|isAncestorOf|Randy>Kyle|isAncestorOf|Randy', 'transitive', 'transitive', 'Kyle|isAncestorOf|Randy', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Shelly+Shelly|isAncestorOf|Sharon>Kyle|isAncestorOf|Sharon', 'transitive', 'transitive', 'Kyle|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Shelly+Shelly|isAncestorOf|Stan>Kyle|isAncestorOf|Stan', 'transitive', 'transitive', 'Kyle|isAncestorOf|Stan', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Shelly+Shelly|isAncestorOf|SouthParkElementary>Kyle|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Kyle|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Marvin>Kyle|isAncestorOf|Marvin', 'transitive', 'transitive', 'Kyle|isAncestorOf|Marvin', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Randy>Kyle|isAncestorOf|Randy', 'transitive', 'transitive', 'Kyle|isAncestorOf|Randy', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Sharon>Kyle|isAncestorOf|Sharon', 'transitive', 'transitive', 'Kyle|isAncestorOf|Sharon', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Stan>Kyle|isAncestorOf|Stan', 'transitive', 'transitive', 'Kyle|isAncestorOf|Stan', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Shelly>Kyle|isAncestorOf|Shelly', 'transitive', 'transitive', 'Kyle|isAncestorOf|Shelly', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Marvin+Marvin|isAncestorOf|Randy>SouthParkElementary|isAncestorOf|Randy', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Marvin+Marvin|isAncestorOf|Sharon>SouthParkElementary|isAncestorOf|Sharon', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Marvin+Marvin|isAncestorOf|Stan>SouthParkElementary|isAncestorOf|Stan', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Marvin+Marvin|isAncestorOf|Shelly>SouthParkElementary|isAncestorOf|Shelly', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Marvin+Marvin|isAncestorOf|Kyle>SouthParkElementary|isAncestorOf|Kyle', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Randy+Randy|isAncestorOf|Marvin>SouthParkElementary|isAncestorOf|Marvin', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Marvin', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Randy+Randy|isAncestorOf|Sharon>SouthParkElementary|isAncestorOf|Sharon', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Randy+Randy|isAncestorOf|Stan>SouthParkElementary|isAncestorOf|Stan', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Randy+Randy|isAncestorOf|Shelly>SouthParkElementary|isAncestorOf|Shelly', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Randy+Randy|isAncestorOf|Kyle>SouthParkElementary|isAncestorOf|Kyle', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Sharon+Sharon|isAncestorOf|Marvin>SouthParkElementary|isAncestorOf|Marvin', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Marvin', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Sharon+Sharon|isAncestorOf|Randy>SouthParkElementary|isAncestorOf|Randy', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Sharon+Sharon|isAncestorOf|Stan>SouthParkElementary|isAncestorOf|Stan', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Sharon+Sharon|isAncestorOf|Shelly>SouthParkElementary|isAncestorOf|Shelly', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Sharon+Sharon|isAncestorOf|Kyle>SouthParkElementary|isAncestorOf|Kyle', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Stan+Stan|isAncestorOf|Marvin>SouthParkElementary|isAncestorOf|Marvin', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Marvin', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Stan+Stan|isAncestorOf|Randy>SouthParkElementary|isAncestorOf|Randy', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Stan+Stan|isAncestorOf|Sharon>SouthParkElementary|isAncestorOf|Sharon', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Stan+Stan|isAncestorOf|Shelly>SouthParkElementary|isAncestorOf|Shelly', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Stan+Stan|isAncestorOf|Kyle>SouthParkElementary|isAncestorOf|Kyle', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Shelly+Shelly|isAncestorOf|Marvin>SouthParkElementary|isAncestorOf|Marvin', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Marvin', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Shelly+Shelly|isAncestorOf|Randy>SouthParkElementary|isAncestorOf|Randy', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Shelly+Shelly|isAncestorOf|Sharon>SouthParkElementary|isAncestorOf|Sharon', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Shelly+Shelly|isAncestorOf|Stan>SouthParkElementary|isAncestorOf|Stan', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Shelly+Shelly|isAncestorOf|Kyle>SouthParkElementary|isAncestorOf|Kyle', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Marvin>SouthParkElementary|isAncestorOf|Marvin', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Marvin', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Randy>SouthParkElementary|isAncestorOf|Randy', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Sharon>SouthParkElementary|isAncestorOf|Sharon', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Stan>SouthParkElementary|isAncestorOf|Stan', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Shelly>SouthParkElementary|isAncestorOf|Shelly', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
 -- ----------------------------------------------------------------------------
 -- DisjointChecks: Every pair the disjointness rule watches: the same two people linked by two disjoint properties.
 -- ----------------------------------------------------------------------------
@@ -2611,6 +3511,78 @@ INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
 VALUES ('SouthParkElementary|isParentOf|Kyle~isSpouseOf', 'south-park', 'disjoint', 'SouthParkElementary|isParentOf|Kyle', 'SouthParkElementary|isSpouseOf|Kyle') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
 
 -- ----------------------------------------------------------------------------
+-- Vocabularies: The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none.
+-- ----------------------------------------------------------------------------
+INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order)
+VALUES ('explainer', 'Jessica Talisman''s explainer model', 'https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#', 'https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/', 1) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order)
+VALUES ('schema', 'Schema.org', 'https://schema.org/', 'https://schema.org/', 2) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order)
+VALUES ('foaf', 'FOAF (Friend of a Friend)', 'http://xmlns.com/foaf/0.1/', 'http://xmlns.com/foaf/spec/', 3) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order)
+VALUES ('rel', 'RELATIONSHIP', 'http://purl.org/vocab/relationship/', 'http://purl.org/vocab/relationship/', 4) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
+-- VocabularyLinks: How this ontology's terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation 'is'); every other term is written in this ontology's own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary's term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL.
+-- ----------------------------------------------------------------------------
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('Person~explainer:Person', 'Person', NULL, 'is', 'explainer', 'Person', 1) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('School~explainer:School', 'School', NULL, 'is', 'explainer', 'School', 2) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('Stan~explainer:Stan', 'Stan', NULL, 'is', 'explainer', 'Stan', 3) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('SouthParkElementary~explainer:SouthParkElementary', 'SouthParkElementary', NULL, 'is', 'explainer', 'SouthParkElementary', 4) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('hasRole~explainer:hasRole', NULL, 'hasRole', 'is', 'explainer', 'hasRole', 5) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('hasGradeLevel~explainer:hasGradeLevel', NULL, 'hasGradeLevel', 'is', 'explainer', 'hasGradeLevel', 6) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('attends~explainer:attends', NULL, 'attends', 'is', 'explainer', 'attends', 7) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('Person~schema:Person', 'Person', NULL, 'rdfs:subClassOf', 'schema', 'Person', 8) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('Person~foaf:Person', 'Person', NULL, 'rdfs:subClassOf', 'foaf', 'Person', 9) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('School~schema:School', 'School', NULL, 'rdfs:subClassOf', 'schema', 'School', 10) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isParentOf~schema:children', NULL, 'isParentOf', 'rdfs:subPropertyOf', 'schema', 'children', 11) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isChildOf~schema:parent', NULL, 'isChildOf', 'rdfs:subPropertyOf', 'schema', 'parent', 12) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isSpouseOf~schema:spouse', NULL, 'isSpouseOf', 'rdfs:subPropertyOf', 'schema', 'spouse', 13) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isSpouseOf~rel:spouseOf', NULL, 'isSpouseOf', 'rdfs:subPropertyOf', 'rel', 'spouseOf', 14) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isFriendOf~foaf:knows', NULL, 'isFriendOf', 'rdfs:subPropertyOf', 'foaf', 'knows', 15) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isFriendOf~rel:friendOf', NULL, 'isFriendOf', 'rdfs:subPropertyOf', 'rel', 'friendOf', 16) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isAncestorOf~rel:ancestorOf', NULL, 'isAncestorOf', 'rdfs:subPropertyOf', 'rel', 'ancestorOf', 17) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('hasAge~foaf:age', NULL, 'hasAge', 'rdfs:subPropertyOf', 'foaf', 'age', 18) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
 -- Scenarios: The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order.
 -- ----------------------------------------------------------------------------
 INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
@@ -2687,6 +3659,18 @@ VALUES ('grade-example:domain', 'grade-example', 'domain', TRUE) ON CONFLICT (sc
 
 INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
 VALUES ('grade-example:disjoint', 'grade-example', 'disjoint', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('reset-original:subproperty', 'reset-original', 'subproperty', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('reset-original:transitive', 'reset-original', 'transitive', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('grade-example:subproperty', 'grade-example', 'subproperty', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('grade-example:transitive', 'grade-example', 'transitive', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
 
 -- ----------------------------------------------------------------------------
 -- NodeLayouts: Node positions in the graph's 380 by 480 drawing, one set per layout.
@@ -2983,7 +3967,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('admin-title', 'Rulebook admin') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('admin-intro', 'Every table of the rulebook. Edit a stored value and the explainer follows at once, on every engine. Computed values are read-only: they come from the engine. Save writes the rows back into the rulebook file.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('admin-intro', 'Every table of the rulebook, the ontology''s own first. Edit a stored value and the explainer follows at once, on every engine. Computed values are read-only: they come from the engine. Save keeps the rows as the next version.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('admin-save', 'Save as the next version') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -3035,6 +4019,15 @@ VALUES ('admin-any', 'Any {field}') ON CONFLICT (page_text_id) DO UPDATE SET tex
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('admin-show-meta', 'Show meta tables ({count})') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('admin-ontology-tables', 'The ontology') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('admin-other-tables', 'Behind the page ({count} tables)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('admin-meta-tables', 'Meta tables ({count})') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('admin-saved', 'Saved {rows} changed rows as version {number}, in this app''s database. The rulebook file ({file}) is not written: it stays version 1.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -3397,6 +4390,24 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-size', '{file}: {lines} lines, {kb} KB') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('jsonfile-computed', 'Show computed fields and values too') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('jsonfile-stored-only', 'Shown here: the stored fields and rows. {count} computed fields, and the copies of their values the file carries, are folded away.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('jsonfile-folded', '{count} computed fields, folded') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('jsonfile-tables', 'Show the tables behind the page too') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('jsonfile-table-folded', '{fields} fields and {rows} rows, folded') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('jsonfile-behind-folded', 'The {count} tables behind the page are one line each: pick one under Go to and it opens.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-label', 'One town, four ways:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -3622,10 +4633,43 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('back-to', 'Back to {tab}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('hood-line', '{stated} facts in effect · {conclusions} conclusions · {consistent}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('hood-line', '{stated} facts in effect · {conclusions} conclusions · {consistent} · {complete}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('hood-inconsistent', 'a contradiction') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('editor-unavailable', 'Not available on this site: the editor runs in Docker, which only the project''s own preview has.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('editor-unavailable-page', 'The rulebook editor runs in its own Docker container, and a published site has none. It is part of the project''s preview in Effortless. Here, the ontology and concept forms edit every table, and Excel (under More) takes a whole workbook out and back in.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('file-taken-model', 'Rulebook v{number}: {file} was saved from outside this app (the model''s rulebook editor, or by hand) and {rows} of its rows were taken into the ontology.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('file-model-waiting-unsaved', 'The model''s rulebook file ({file}) was saved from outside, but there are unsaved changes here, so it was not loaded by itself. Save or discard them and it is taken in.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('file-model-held-base', 'The model''s rulebook file ({file}) was saved from outside, but it is not of rulebook v{number}, so loading it would undo what was saved since. Make v{number} the new version 1 first, or bring its changes in by Excel.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('file-model-refused', 'The model''s rulebook file ({file}) was saved from outside but could not be taken in: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('hood-complete', 'nothing left to conclude') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('hood-incomplete', '{count} more to conclude') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('incomplete-note', 'The rules that are switched on conclude {count} more facts than this page shows: it applies every rule six times over, and these need more. What is shown is right; the list is not finished.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('rules-added-note', 'Two more rules, added by this rebuild. Her page has the five above.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('focus-descendants', 'descendants') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
@@ -3723,6 +4767,9 @@ VALUES ('customer', 'Reader', 'A visitor who explores the ontology, adds facts a
 INSERT INTO erb_roles (erb_role_id, title, description, default_crud, default_row_filter, is_admin_equivalent, is_tenant_exempt, sort_order)
 VALUES ('ontology-editor', 'Ontology editor', 'The person who keeps the cast, facts and rules up to date.', 'CRUD', NULL, FALSE, FALSE, 3) ON CONFLICT (erb_role_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, default_crud = EXCLUDED.default_crud, default_row_filter = EXCLUDED.default_row_filter, is_admin_equivalent = EXCLUDED.is_admin_equivalent, is_tenant_exempt = EXCLUDED.is_tenant_exempt, sort_order = EXCLUDED.sort_order;
 
+INSERT INTO erb_roles (erb_role_id, title, description, default_crud, default_row_filter, is_admin_equivalent, is_tenant_exempt, sort_order)
+VALUES ('modeller', 'Modeller', 'Works with the town as one model and edits the idea in the rulebook editor.', 'CRUD', NULL, FALSE, FALSE, 4) ON CONFLICT (erb_role_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, default_crud = EXCLUDED.default_crud, default_row_filter = EXCLUDED.default_row_filter, is_admin_equivalent = EXCLUDED.is_admin_equivalent, is_tenant_exempt = EXCLUDED.is_tenant_exempt, sort_order = EXCLUDED.sort_order;
+
 -- ----------------------------------------------------------------------------
 -- ERBUsers: The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id.
 -- ----------------------------------------------------------------------------
@@ -3745,10 +4792,25 @@ VALUES ('role', 'string', 'resolver', NULL, 'select erb_role from public.vw_erb_
 -- ERBEpics: The large themes user stories are grouped under. Each epic belongs to one package.
 -- ----------------------------------------------------------------------------
 INSERT INTO erb_epics (erb_epic_id, title, description, price_adjustment, single_package, image_url, erb_package, sort_order)
-VALUES ('getting-started', 'The explainer page', 'What a reader can do on day one: see the cast and their links, add a fact, flip a rule and be told why something follows.', NULL, NULL, NULL, NULL, 1) ON CONFLICT (erb_epic_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, erb_package = EXCLUDED.erb_package, sort_order = EXCLUDED.sort_order;
+VALUES ('getting-started', 'Her explainer page', 'Tab one: the page as it was introduced. Readers see the town as a graph, state a fact, switch rules and are told why a conclusion holds.', NULL, NULL, NULL, NULL, 1) ON CONFLICT (erb_epic_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, erb_package = EXCLUDED.erb_package, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO erb_epics (erb_epic_id, title, description, price_adjustment, single_package, image_url, erb_package, sort_order)
-VALUES ('making-it-your-own', 'Making it your own', 'How an editor changes the people, places, facts and rules, keeps the changes and checks the answers agree.', NULL, NULL, NULL, NULL, 2) ON CONFLICT (erb_epic_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, erb_package = EXCLUDED.erb_package, sort_order = EXCLUDED.sort_order;
+VALUES ('making-it-your-own', 'The ontology as structured data', 'Tab two: the same facts, rules and properties as statements and grids an editor can change, instead of text.', NULL, NULL, NULL, NULL, 2) ON CONFLICT (erb_epic_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, erb_package = EXCLUDED.erb_package, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO erb_epics (erb_epic_id, title, description, price_adjustment, single_package, image_url, erb_package, sort_order)
+VALUES ('concept-form', 'The concept view', 'Tab three: the same ontology shaped conceptually, as tables of people, places and classes with a column for each property.', NULL, NULL, NULL, NULL, 3) ON CONFLICT (erb_epic_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, erb_package = EXCLUDED.erb_package, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO erb_epics (erb_epic_id, title, description, price_adjustment, single_package, image_url, erb_package, sort_order)
+VALUES ('whole-town-model', 'The whole town as one model', 'Tab four: the entire town as one cohesive model with a more flexible layout, built from the same facts.', NULL, NULL, NULL, NULL, 4) ON CONFLICT (erb_epic_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, erb_package = EXCLUDED.erb_package, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO erb_epics (erb_epic_id, title, description, price_adjustment, single_package, image_url, erb_package, sort_order)
+VALUES ('always-in-sync', 'Always in sync', 'Why it all works: a change on any tab shows on all the others, and the home tab keeps its original layout.', NULL, NULL, NULL, NULL, 5) ON CONFLICT (erb_epic_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, erb_package = EXCLUDED.erb_package, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO erb_epics (erb_epic_id, title, description, price_adjustment, single_package, image_url, erb_package, sort_order)
+VALUES ('excel-and-editor', 'Excel and the rulebook editor', 'Take the town out to Excel and back with people, schools and parenthood as concepts, and edit the idea in the rulebook editor with the changes flowing back to the tabs.', NULL, NULL, NULL, NULL, 6) ON CONFLICT (erb_epic_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, erb_package = EXCLUDED.erb_package, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO erb_epics (erb_epic_id, title, description, price_adjustment, single_package, image_url, erb_package, sort_order)
+VALUES ('versions-and-trust', 'Saving, versions and trust', 'Keep changes as numbered versions, settle conflicts, and check that three engines give the same answers.', NULL, NULL, NULL, NULL, 7) ON CONFLICT (erb_epic_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, erb_package = EXCLUDED.erb_package, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- ERBEffortClasses: Complexity bands a story is placed in. The weight multiplies acceptance criteria into units of work, so it moves the price. The most demanding band must be named G3.
@@ -3775,7 +4837,7 @@ VALUES ('assure', 'Assurance', 30, 'Testing and acceptance.', TRUE, 2) ON CONFLI
 -- ERBBuildPhases: The phases work is scheduled and priced in. Exactly one phase is the current bid.
 -- ----------------------------------------------------------------------------
 INSERT INTO erb_build_phases (erb_build_phase_id, phase_number, title, description, price_adjustment, single_package, image_url, quoted_price, duration_months, phase_kind, is_current_bid)
-VALUES ('phase-1', 1, 'The first release', 'A working explainer for your ontology: readers see the town as a graph, add facts, switch rules on and off and see why each conclusion holds, and your editors keep the facts up to date in grids and Excel. Everything computes from one rulebook, so the answers on the page are always the answers of the rules.', NULL, NULL, NULL, NULL, NULL, 'fixed-price', TRUE) ON CONFLICT (erb_build_phase_id) DO UPDATE SET phase_number = EXCLUDED.phase_number, title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, quoted_price = EXCLUDED.quoted_price, duration_months = EXCLUDED.duration_months, phase_kind = EXCLUDED.phase_kind, is_current_bid = EXCLUDED.is_current_bid;
+VALUES ('phase-1', 1, 'The first release', 'The South Park ontology as one town you can look at and change from four sides. It starts on the original explainer page, then the same facts become editable statements, concept tables and one cohesive model, and the same town goes out to Excel and back and is edited in the rulebook editor. A change made anywhere shows up on every other tab, and the home tab always keeps the original layout.', NULL, NULL, NULL, NULL, NULL, 'fixed-price', TRUE) ON CONFLICT (erb_build_phase_id) DO UPDATE SET phase_number = EXCLUDED.phase_number, title = EXCLUDED.title, description = EXCLUDED.description, price_adjustment = EXCLUDED.price_adjustment, single_package = EXCLUDED.single_package, image_url = EXCLUDED.image_url, quoted_price = EXCLUDED.quoted_price, duration_months = EXCLUDED.duration_months, phase_kind = EXCLUDED.phase_kind, is_current_bid = EXCLUDED.is_current_bid;
 
 -- ----------------------------------------------------------------------------
 -- ERBUserStories: The atom of scope: one selectable piece of work, placed in a phase, an epic, a feature and an effort class.
@@ -3805,16 +4867,76 @@ INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title
 VALUES ('US-008', 'US-008', 'As an Ontology editor, I can change the cast, properties, facts and wording in editable grids, so that I keep the town up to date.', 'Edit the facts in a grid', 'Every kind of record has its own grid you can add to and edit; the page shows a change at once.', NULL, 'phase-1', 'making-it-your-own', NULL, 'G1', 'US-001', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 100, 1, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
 
 INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
-VALUES ('US-009', 'US-009', 'As an Ontology editor, I can save my edits, so that they are still there next time.', 'Save my changes', 'One Save button writes the facts back to the rulebook file; nothing is overwritten if the file changed meanwhile.', NULL, 'phase-1', 'making-it-your-own', NULL, 'G1', 'US-008', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 100, 2, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+VALUES ('US-009', 'US-009', 'As an Ontology editor, I can save my edits as a numbered version, so that they are still there next time.', 'Save my changes', 'One Save button keeps the current facts as the next numbered version. Making a version the new starting point is a separate step that rewrites the rulebook file.', NULL, 'phase-1', 'versions-and-trust', NULL, 'G1', 'US-008', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 100, 1, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
 
 INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
-VALUES ('US-010', 'US-010', 'As an Ontology editor, I can export everything to Excel and import it back, so that I can work in a spreadsheet.', 'Excel in and out', 'A workbook with every rule as a live formula; edit a cell, import it, and the page reflects it.', NULL, 'phase-1', 'making-it-your-own', NULL, 'G2', 'US-008', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 200, 3, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+VALUES ('US-010', 'US-010', 'As an Ontology editor, I can export everything to Excel and import it back, so that I can work in a spreadsheet.', 'Excel in and out', 'A workbook with every rule as a live formula; edit a cell, import it, and the page reflects it.', NULL, 'phase-1', 'excel-and-editor', NULL, 'G2', 'US-008', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 200, 1, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
 
 INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
 VALUES ('US-011', 'US-011', 'As an Ontology editor, I can add a new person, place, class or relationship, so that the town can grow.', 'Add a new person, place or class', 'Add to the cast in a table-style view; the graph, rules and candidate facts are made for it.', NULL, 'phase-1', 'making-it-your-own', NULL, 'G2', 'US-008', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 200, 4, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
 
 INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
-VALUES ('US-012', 'US-012', 'As an Ontology editor, I can compute the page with three different engines and compare them, so that I know the rules mean the same everywhere.', 'Same answers on three engines', 'Switch between database views, generated code and generated OWL rules, and see every answer compared value by value.', NULL, 'phase-1', 'making-it-your-own', NULL, 'G3', 'US-003', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 400, 5, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+VALUES ('US-012', 'US-012', 'As an Ontology editor, I can compute the page with three different engines and compare them, so that I know the rules mean the same everywhere.', 'Same answers on three engines', 'Switch between database views, generated code and generated OWL rules, and see every answer compared value by value.', NULL, 'phase-1', 'versions-and-trust', NULL, 'G3', 'US-003', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 400, 2, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-013', 'US-013', 'As an Ontology editor, I can see every fact as a statement with a subject, a property and an object and a switch, so that I can tell what is stated from what is concluded.', 'See every fact as a statement', 'A grid of all facts as plain statements. Each is marked stated or concluded, and can be switched off without deleting it.', NULL, 'phase-1', 'making-it-your-own', NULL, 'G1', 'US-008', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 100, 2, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-014', 'US-014', 'As an Ontology editor, I can edit the rules, properties and their wording in grids, so that I change how the town reasons without code.', 'Edit rules and properties as data', 'Rules, properties and the axioms that link them are entries you can change; the explainer page follows.', NULL, 'phase-1', 'making-it-your-own', NULL, 'G1', 'US-008', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 100, 3, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-015', 'US-015', 'As an Ontology editor, I can see the town as concept tables, so that I read it as people, schools and relationships rather than statements.', 'See the town as concept tables', 'The same ontology, shaped conceptually: a table of individuals, a table per class, and a column or table per property.', NULL, 'phase-1', 'concept-form', NULL, 'G2', 'US-001', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 200, 1, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-016', 'US-016', 'As an Ontology editor, I can change a cell or add a row in a concept table, so that I edit the town in the shape I think of it.', 'Edit in the concept tables', 'An edit in a concept table becomes the matching fact, and the other tabs show it.', NULL, 'phase-1', 'concept-form', NULL, 'G2', 'US-015', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 200, 2, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-017', 'US-017', 'As an Ontology editor, I can add a class as a table or a property as a column, so that the model grows in the shape of the idea.', 'Add a class or property as a table or column', 'Add a class, a property or a column to a class, and the rules and candidate facts are made for it.', NULL, 'phase-1', 'concept-form', NULL, 'G2', 'US-016', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 200, 3, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-018', 'US-018', 'As an Ontology editor, I can open the documentation and explainer of the concept form as I can for the ontology form, so that I read each form''s rules in its own words.', 'Same tools on both forms', 'Both forms carry the same set of tools, each made from its own rulebook.', NULL, 'phase-1', 'concept-form', NULL, 'G1', 'US-015', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 100, 4, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-019', 'US-019', 'As a Modeller, I can see the whole town in one view of linked tables, so that I read it as a single cohesive model.', 'The whole town in one view', 'The same town as an ordinary model: people, places, schools and facts as tables that refer to each other, with totals at the top.', NULL, 'phase-1', 'whole-town-model', NULL, 'G2', 'US-001', NULL, NULL, NULL, NULL, FALSE, 'modeller', 200, 1, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-020', 'US-020', 'As a Modeller, I can edit a person or a fact in the model, so that I change the town where it reads best.', 'Edit the town as a model', 'A change in the model is stated back as the matching fact, so the original page and the other forms show it.', NULL, 'phase-1', 'whole-town-model', NULL, 'G2', 'US-019', NULL, NULL, NULL, NULL, FALSE, 'modeller', 200, 2, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-021', 'US-021', 'As a Modeller, I can see each conclusion as a flag with the rule that answers for it, so that I tell conclusions from stated facts.', 'See conclusions as flags', 'Concluded facts, contradictions and counts show as flags and totals worked out by the model''s own formulas.', NULL, 'phase-1', 'whole-town-model', NULL, 'G1', 'US-019', NULL, NULL, NULL, NULL, FALSE, 'modeller', 100, 3, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-022', 'US-022', 'As a Modeller, I can see portraits and a flexible layout of the model, so that I find a person quickly.', 'Portraits and a flexible layout', 'Portraits are linked in, tables group sensibly, and the page works on a phone.', NULL, 'phase-1', 'whole-town-model', NULL, 'G1', 'US-019', NULL, NULL, NULL, NULL, FALSE, 'modeller', 100, 4, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-023', 'US-023', 'As an Ontology editor, I can change the town on any tab and see the change on all the others, so that I never wonder which form is right.', 'A change on any tab shows on the others', 'One set of facts behind all four tabs. Edit a statement, a concept table or the model, switch tab, and it is already there.', NULL, 'phase-1', 'always-in-sync', NULL, 'G3', 'US-008', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 400, 1, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-024', 'US-024', 'As an Ontology editor, I can see which tabs have a change I have not looked at yet, so that I know where to look.', 'Tabs with unseen changes carry a dot', 'A small dot marks a tab that changed since you last visited it.', NULL, 'phase-1', 'always-in-sync', NULL, 'G1', 'US-023', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 100, 2, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-025', 'US-025', 'As a Reader, I can keep her graph open beside the other tabs, so that I watch it change while I edit.', 'Her graph open beside the other tabs', 'A Graph button opens the explainer''s graph next to the editing tabs; it redraws whenever the facts or the engine change.', NULL, 'phase-1', 'always-in-sync', NULL, 'G1', 'US-001', NULL, NULL, NULL, NULL, FALSE, 'customer', 100, 3, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-026', 'US-026', 'As a Reader, I can always go back to the home tab and find the original layout, so that I recognise the page I started from.', 'The home tab keeps her layout', 'However much the town has been edited elsewhere, the home tab keeps its layout, cards and wording; only the facts differ.', NULL, 'phase-1', 'always-in-sync', NULL, 'G1', 'US-001', NULL, NULL, NULL, NULL, FALSE, 'customer', 100, 4, TRUE, TRUE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-027', 'US-027', 'As an Ontology editor, I can use the same header on every page, so that the tabs, the engine, Save and Excel are always in the same place.', 'One header on every page', 'One header with the four tabs, the engine switch, Save with its list of unsaved changes, and a More menu.', NULL, 'phase-1', 'always-in-sync', NULL, 'G1', 'US-023', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 100, 5, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-028', 'US-028', 'As an Ontology editor, I can export to Excel and import it back with people, schools and parenthood as concepts, so that I work in a spreadsheet and the concept form still matches.', 'People and schools come back as concepts', 'After an Excel round trip, parenthood, people and schools come back as concepts: their own tables and columns, as on the concept tab.', NULL, 'phase-1', 'excel-and-editor', NULL, 'G2', 'US-010', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 200, 2, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-029', 'US-029', 'As a Modeller, I can open the rulebook editor and edit the idea conceptually, so that I change the model where its rules are written.', 'Edit the idea in the rulebook editor', 'A link in the header opens the rulebook editor for the form I am on, starting it if needed.', NULL, 'phase-1', 'excel-and-editor', NULL, 'G2', 'US-015', NULL, NULL, NULL, NULL, FALSE, 'modeller', 200, 3, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-030', 'US-030', 'As a Modeller, I can save in the rulebook editor and see the change on the first three tabs, so that editing the idea there is the same as editing it anywhere.', 'Editor saves flow back through the tabs', 'A save in the editor is taken into the app as the next version, and the explainer, the statement grid and the concept tables show it.', NULL, 'phase-1', 'excel-and-editor', NULL, 'G2', 'US-029', NULL, NULL, NULL, NULL, FALSE, 'modeller', 200, 4, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-031', 'US-031', 'As an Ontology editor, I can switch between saved versions, so that I can go back to an earlier state of the town.', 'Switch between saved versions', 'A list of numbered versions; pick one and every tab shows it.', NULL, 'phase-1', 'versions-and-trust', NULL, 'G1', 'US-009', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 100, 3, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
+
+INSERT INTO erb_user_stories (erb_user_story_id, req_id, story_text, short_title, description, image_url, erb_build_phase, erb_epic, erb_feature, erb_effort_class, depends_on_story, needs_new_rulebook_modelling, spike_coverage_percent, rulebook_gap_note, roadblock, is_in_scope, erb_role, price, priority, is_offered, is_included_by_default, is_required)
+VALUES ('US-032', 'US-032', 'As an Ontology editor, I can choose what to keep when the rulebook file changed under me, so that nothing is lost by accident.', 'Settle a conflict', 'When the file changed and was not taken in by itself, the page offers two choices: keep mine or keep the file''s.', NULL, 'phase-1', 'versions-and-trust', NULL, 'G1', 'US-009', NULL, NULL, NULL, NULL, FALSE, 'ontology-editor', 100, 4, TRUE, FALSE, FALSE) ON CONFLICT (erb_user_story_id) DO UPDATE SET req_id = EXCLUDED.req_id, story_text = EXCLUDED.story_text, short_title = EXCLUDED.short_title, description = EXCLUDED.description, image_url = EXCLUDED.image_url, erb_build_phase = EXCLUDED.erb_build_phase, erb_epic = EXCLUDED.erb_epic, erb_feature = EXCLUDED.erb_feature, erb_effort_class = EXCLUDED.erb_effort_class, depends_on_story = EXCLUDED.depends_on_story, needs_new_rulebook_modelling = EXCLUDED.needs_new_rulebook_modelling, spike_coverage_percent = EXCLUDED.spike_coverage_percent, rulebook_gap_note = EXCLUDED.rulebook_gap_note, roadblock = EXCLUDED.roadblock, is_in_scope = EXCLUDED.is_in_scope, erb_role = EXCLUDED.erb_role, price = EXCLUDED.price, priority = EXCLUDED.priority, is_offered = EXCLUDED.is_offered, is_included_by_default = EXCLUDED.is_included_by_default, is_required = EXCLUDED.is_required;
 
 -- ----------------------------------------------------------------------------
 -- ERBAcceptanceCriteria: What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger.
@@ -3883,10 +5005,10 @@ INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story
 VALUES ('US-008-AC3', 'US-008', 'Calculated columns are shown but cannot be typed over.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
 
 INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
-VALUES ('US-009-AC1', 'US-009', 'Save writes the current facts to the rulebook file and reports success.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+VALUES ('US-009-AC1', 'US-009', 'Save keeps the current facts as the next numbered version and reports its number.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
 
 INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
-VALUES ('US-009-AC2', 'US-009', 'Save refuses, and says why, if the file changed on disk since it was loaded.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+VALUES ('US-009-AC2', 'US-009', 'The rulebook file is not rewritten until the editor chooses to make a version the new starting point.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
 
 INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
 VALUES ('US-010-AC1', 'US-010', 'Export gives a workbook with every table and every rule as a live formula.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
@@ -3915,6 +5037,159 @@ VALUES ('US-012-AC2', 'US-012', 'A comparison view lists every value where two e
 INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
 VALUES ('US-012-AC3', 'US-012', 'The time shown beside each engine is the time it took to compute.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
 
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-013-AC1', 'US-013', 'Every fact appears as one statement with a subject, a property and an object.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-013-AC2', 'US-013', 'Each statement says whether it was stated or concluded.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-013-AC3', 'US-013', 'Switching a statement off removes it from the explainer page, and switching it on brings it back.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-014-AC1', 'US-014', 'Rules, properties and their axioms each have a grid an editor can change.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-014-AC2', 'US-014', 'A change to a rule''s wording shows on the explainer page.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-015-AC1', 'US-015', 'A table lists the individuals, and each class has its own table.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-015-AC2', 'US-015', 'Each property appears as a column, or as a table when it links two things.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-015-AC3', 'US-015', 'The concept tables show the same facts as the explainer page and the statement grid.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-016-AC1', 'US-016', 'Changing a cell changes the matching fact in the statement grid.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-016-AC2', 'US-016', 'Adding a row to a class table adds that individual to the cast.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-016-AC3', 'US-016', 'The explainer page shows the change at its next read.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-017-AC1', 'US-017', 'Adding a class makes a table for it and a place for it in the graph.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-017-AC2', 'US-017', 'Adding a property makes a column or a table, and the facts that can be stated with it.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-017-AC3', 'US-017', 'Pointing a property at another class updates the facts that can be stated with it.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-018-AC1', 'US-018', 'The More menu lists the same tools on the ontology form and the concept form.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-018-AC2', 'US-018', 'Every listed link opens a page.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-019-AC1', 'US-019', 'Individuals, facts and rules appear together on one page with their totals.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-019-AC2', 'US-019', 'Each group of the model is named in plain words.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-019-AC3', 'US-019', 'The model shows the same facts as the other three tabs.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-020-AC1', 'US-020', 'Changing a fact in the model changes it on the explainer page.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-020-AC2', 'US-020', 'A change the ontology would refuse is rejected with a message, and nothing changes.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-021-AC1', 'US-021', 'Every conclusion on the explainer page shows as a flag in the model.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-021-AC2', 'US-021', 'Each flag names the rule that answers for it.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-022-AC1', 'US-022', 'An individual with a portrait shows it in the model.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-022-AC2', 'US-022', 'The page is readable on a phone screen 360px wide.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-023-AC1', 'US-023', 'A fact stated on the explainer page appears in the statement grid, the concept tables and the model.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-023-AC2', 'US-023', 'A cell edited in a concept table changes the explainer page.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-023-AC3', 'US-023', 'An edit in the model is stated back, and the other tabs show it.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-024-AC1', 'US-024', 'A tab shows a dot after a change made on another tab.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-024-AC2', 'US-024', 'The dot goes away once the tab is visited.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-025-AC1', 'US-025', 'The graph opens beside the ontology, concept and model tabs.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-025-AC2', 'US-025', 'The graph redraws after an edit without a reload.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-026-AC1', 'US-026', 'The home tab keeps its layout, cards and wording after edits on any other tab.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-026-AC2', 'US-026', 'The page says it is a rebuild and links to the original.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-027-AC1', 'US-027', 'Every page shows the four tabs, the engine switch and Save.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-027-AC2', 'US-027', 'Save lists what is unsaved, from any tab.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-027-AC3', 'US-027', 'The More menu offers the Excel and rulebook-editor links for the form I am on.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-028-AC1', 'US-028', 'Exporting from the concept form gives a table for people, one for schools and one for parenthood.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-028-AC2', 'US-028', 'Importing that workbook shows the same concept tables.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-028-AC3', 'US-028', 'The explainer page shows any cell changed in Excel.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-029-AC1', 'US-029', 'The More menu opens the rulebook editor for the form I am on.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-029-AC2', 'US-029', 'The editor starts by itself when it is not running.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-029-AC3', 'US-029', 'For the concept form the editor shows the concept tables.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-030-AC1', 'US-030', 'A change saved in the editor appears on the explainer page without restarting the app.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-030-AC2', 'US-030', 'With no unsaved changes, the editor''s save becomes the next version.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-030-AC3', 'US-030', 'With unsaved changes, the app asks which to keep and loses neither silently.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-031-AC1', 'US-031', 'The versions page lists each saved version by number.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-031-AC2', 'US-031', 'Switching to a version shows its facts on every tab.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-032-AC1', 'US-032', 'The page offers keeping my changes or keeping the file''s.', 1, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-032-AC2', 'US-032', 'Keeping the file drops only my unsaved changes.', 2, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
+INSERT INTO erb_acceptance_criteria (erb_acceptance_criterion_id, erb_user_story, criterion, sort_order, depends_on_criterion, is_accepted, accepted_at, accepted_by)
+VALUES ('US-032-AC3', 'US-032', 'Keeping mine saves my changes as the next version.', 3, NULL, FALSE, NULL, NULL) ON CONFLICT (erb_acceptance_criterion_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, criterion = EXCLUDED.criterion, sort_order = EXCLUDED.sort_order, depends_on_criterion = EXCLUDED.depends_on_criterion, is_accepted = EXCLUDED.is_accepted, accepted_at = EXCLUDED.accepted_at, accepted_by = EXCLUDED.accepted_by;
+
 -- ----------------------------------------------------------------------------
 -- ERBProposalSections: Your own prose for the proposal, keyed by section. A meta table that drives the document only.
 -- ----------------------------------------------------------------------------
@@ -3922,5 +5197,17 @@ INSERT INTO erb_proposal_sections (erb_proposal_section_id, section_key, title, 
 VALUES ('masthead', 'masthead', 'The South Park Ontology Explainer', NULL, NULL, 1, TRUE) ON CONFLICT (erb_proposal_section_id) DO UPDATE SET section_key = EXCLUDED.section_key, title = EXCLUDED.title, body = EXCLUDED.body, mode = EXCLUDED.mode, sort_order = EXCLUDED.sort_order, client_visible = EXCLUDED.client_visible;
 
 INSERT INTO erb_proposal_sections (erb_proposal_section_id, section_key, title, body, mode, sort_order, client_visible)
-VALUES ('thesis', 'thesis', 'An ontology people can poke, and be told why', 'A page where readers add a fact, flip a rule and see exactly what follows and why, backed by editing tools for the people who keep it current. You pick from {{stories}} stories; your pick comes to {{total}}.', NULL, 2, TRUE) ON CONFLICT (erb_proposal_section_id) DO UPDATE SET section_key = EXCLUDED.section_key, title = EXCLUDED.title, body = EXCLUDED.body, mode = EXCLUDED.mode, sort_order = EXCLUDED.sort_order, client_visible = EXCLUDED.client_visible;
+VALUES ('thesis', 'thesis', 'One town, four tabs, one set of facts', 'Start on the original explainer page, then edit the same ontology as statements, as concepts and as one cohesive model, through Excel or in the rulebook editor, and watch every change show up everywhere else. You pick from {{stories}} stories; your pick comes to {{total}}.', NULL, 2, TRUE) ON CONFLICT (erb_proposal_section_id) DO UPDATE SET section_key = EXCLUDED.section_key, title = EXCLUDED.title, body = EXCLUDED.body, mode = EXCLUDED.mode, sort_order = EXCLUDED.sort_order, client_visible = EXCLUDED.client_visible;
+
+-- ----------------------------------------------------------------------------
+-- ERBStoryDependencies: One row per prerequisite: the story cannot be delivered without the one it depends on. A story may need several. Together with ERBUserStories.DependsOnStory these edges must stay acyclic; picking a story brings every prerequisite, dropping one takes every dependent.
+-- ----------------------------------------------------------------------------
+INSERT INTO erb_story_dependencies (erb_story_dependency_id, erb_user_story, depends_on_story, note)
+VALUES ('US-023-needs-US-015', 'US-023', 'US-015', 'The concept tables are one of the forms that must show a change.') ON CONFLICT (erb_story_dependency_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, depends_on_story = EXCLUDED.depends_on_story, note = EXCLUDED.note;
+
+INSERT INTO erb_story_dependencies (erb_story_dependency_id, erb_user_story, depends_on_story, note)
+VALUES ('US-023-needs-US-019', 'US-023', 'US-019', 'The model is one of the forms that must show a change.') ON CONFLICT (erb_story_dependency_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, depends_on_story = EXCLUDED.depends_on_story, note = EXCLUDED.note;
+
+INSERT INTO erb_story_dependencies (erb_story_dependency_id, erb_user_story, depends_on_story, note)
+VALUES ('US-028-needs-US-015', 'US-028', 'US-015', 'The concepts it returns are the concept tables.') ON CONFLICT (erb_story_dependency_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, depends_on_story = EXCLUDED.depends_on_story, note = EXCLUDED.note;
 

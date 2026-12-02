@@ -16,9 +16,9 @@ const FACT_FIELDS = ['StatementId', 'Subject', 'Property', 'SubjectLabel', 'Prop
   'PropertyDatatype', 'IsInEffect', 'IsBuiltIn', 'Source', 'SortOrder'];
 const EDGE_FIELDS = ['StatementId', 'SubjectNodeKey', 'ObjectNodeKey', 'SubjectLabel', 'PropertyLabel', 'ObjectText', 'IsLiteral', 'Property',
   'PropertyDatatype', 'ObjectNodeKind', 'ObjectValueNodeLabel', 'IsConclusion', 'IsInContradiction', 'Source', 'SortOrder', 'FirstFiredOrderKey'];
-const THING_FIELDS = ['ThingId', 'Label', 'Kind', 'NodeKey', 'NodeKind', 'IsInGraph', 'CountOfChildren', 'CountOfGrandchildren',
+const THING_FIELDS = ['ThingId', 'Label', 'Kind', 'NodeKey', 'NodeKind', 'IsInGraph', 'CountOfChildren', 'CountOfGrandchildren', 'CountOfDescendants',
   'PortraitName', 'PortraitPage', 'PortraitImage', 'PortraitCrop', 'PortraitWidth', 'PortraitHeight', 'SortOrder'];
-const CONCLUSION_FIELDS = ['FiringId', 'Target', 'TargetSubjectLabel', 'TargetPropertyLabel', 'TargetObjectText', 'TargetSubjectNodeKey',
+const CONCLUSION_FIELDS = ['FiringId', 'Rule', 'Target', 'TargetSubjectLabel', 'TargetPropertyLabel', 'TargetObjectText', 'TargetSubjectNodeKey',
   'TargetObjectNodeKey', 'CardText', 'OrderKey'];
 
 export function createExplainer({ ws }) {
@@ -55,7 +55,7 @@ export function createExplainer({ ws }) {
 
   async function page(engine) {
     const started = Date.now();
-    const [graph] = await engine.read('Graphs', ['GraphId', 'CountOfStatedFacts', 'CountOfConclusions', 'CountOfViolations', 'IsConsistent', 'ConclusionsMessage', 'HasFactsToAdd']);
+    const [graph] = await engine.read('Graphs', ['GraphId', 'CountOfStatedFacts', 'CountOfConclusions', 'CountOfViolations', 'IsConsistent', 'CountOfPendingConclusions', 'IsComplete', 'ConclusionsMessage', 'HasFactsToAdd']);
     const scenarios = (await engine.read('Scenarios', ['ScenarioId', 'Label', 'ButtonGroup', 'IsPrimary', 'IsAvailable', 'SortOrder'])).sort(bySort);
     const things = (await engine.read('Things', THING_FIELDS)).sort(bySort);
     const facts = (await engine.read('Statements', FACT_FIELDS, { IsListed: true })).sort(bySort);
@@ -65,17 +65,21 @@ export function createExplainer({ ws }) {
     const alarms = (await engine.read('DisjointChecks', ['DisjointCheckId', 'AlarmText'], { ViolationUnit: 1 }))
       .sort((a, b) => a.DisjointCheckId.localeCompare(b.DisjointCheckId));
     const layouts = {};
+    // Her page has five rules; a rule this rebuild added (Rules.IsAddition) is listed apart, so her list stays hers.
+    const rules = [...ws.rows('Rules')].sort(bySort);
     for (const r of ws.rows('NodeLayouts')) (layouts[r.Layout] ||= {})[r.NodeKey] = [r.X, r.Y];
     return {
       texts: texts(),
       graph: snakeRow(graph),
-      rules: [...ws.rows('Rules')].sort(bySort).map(snakeRow),
+      rules: rules.filter((r) => !r.IsAddition).map(snakeRow),
+      addedRules: rules.filter((r) => r.IsAddition).map(snakeRow),
       scenarios: scenarios.map(snakeRow),
       properties: ws.rows('Properties').filter((p) => p.IsUserAddable).sort(bySort).map(snakeRow),
       things: things.map(snakeRow),
       facts: facts.map(snakeRow),
       edges: edges.map(snakeRow),
-      conclusions: conclusions.map(snakeRow),
+      // by_added_rule: the conclusion comes from a rule this rebuild added, so the page draws it as ours.
+      conclusions: conclusions.map((c) => ({ ...snakeRow(c), by_added_rule: !!ws.need('Rules', c.Rule).IsAddition })),
       alarms: alarms.map(snakeRow),
       layouts,
       slots: [...ws.rows('LayoutSlots')].sort(bySort).map((r) => [r.X, r.Y]),

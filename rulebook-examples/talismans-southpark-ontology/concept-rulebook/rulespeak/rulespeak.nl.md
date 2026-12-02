@@ -112,6 +112,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
+| **is Ancestor of** | is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Een gedefinieerd attribuut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
 | **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
 | Display Name | Een gedefinieerd attribuut. | _The name on the portrait's Fandom page._ |
 | Page | Een gedefinieerd attribuut. | _The Fandom page credited for the portrait._ |
@@ -137,7 +143,7 @@ _ƒ markeert een berekende kolom._
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
-| **ERB Table** | One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to. | — |
+| **ERB Table** | One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to. | — |
 | Table Name | Een gedefinieerd attribuut. | _The table's name again, as a plain column._ |
 | Description | Een gedefinieerd attribuut. | _What the table holds. Follows the table._ |
 | Is Meta Table | Waar wanneer een lege tekenreeks. | _True for a table that serves the rulebook itself (ERBTables, ERBFields) and not the ontology._ |
@@ -149,12 +155,14 @@ _ƒ markeert een berekende kolom._
 | Portrait | Een gedefinieerd attribuut. | _For a class: The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Is User Addable | Waar wanneer een lege tekenreeks. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | Waar wanneer een lege tekenreeks. | _For a property: The symmetric rule makes this link true in both directions._ |
+| Is Transitive | Waar wanneer een lege tekenreeks. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Value Node Label | Een gedefinieerd attribuut. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | Een gedefinieerd attribuut. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
 | Input Name | Een gedefinieerd attribuut. | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | Een gedefinieerd attribuut. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Een gedefinieerd attribuut. | _For a property: Position of this property in the current-record summary._ |
 | Inverse of | Een gedefinieerd attribuut. | _The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property._ |
+| Sub Property of | Een gedefinieerd attribuut. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | Een gedefinieerd attribuut. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | Een gedefinieerd attribuut. | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | Een gedefinieerd attribuut. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
@@ -162,11 +170,11 @@ _ƒ markeert een berekende kolom._
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Is User Addable | Is Symmetric | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Is User Addable | Is Symmetric | Is Transitive | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -182,6 +190,7 @@ _ƒ markeert een berekende kolom._
 | Label | Een gedefinieerd attribuut. | _For a property: The property's wording on the page._ |
 | Is User Addable | Waar wanneer een lege tekenreeks. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | Waar wanneer een lege tekenreeks. | _For a property: The symmetric rule makes this link true in both directions._ |
+| Is Transitive | Waar wanneer een lege tekenreeks. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Sort Order | Een gedefinieerd attribuut. | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | Een gedefinieerd attribuut. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | Een gedefinieerd attribuut. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
@@ -189,6 +198,7 @@ _ƒ markeert een berekende kolom._
 | Record Kind | Een gedefinieerd attribuut. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Een gedefinieerd attribuut. | _For a property: Position of this property in the current-record summary._ |
 | Inverse of | Een gedefinieerd attribuut. | _The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property._ |
+| Sub Property of | Een gedefinieerd attribuut. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | Een gedefinieerd attribuut. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | Een gedefinieerd attribuut. | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | Een gedefinieerd attribuut. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
@@ -196,11 +206,11 @@ _ƒ markeert een berekende kolom._
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -217,6 +227,7 @@ _ƒ markeert een berekende kolom._
 - een **attend** verwijst naar precies één **school**
 - een **has age** verwijst naar precies één **thing**
 - een **is grandparent of** verwijst naar precies één **thing**
+- een **is ancestor of** verwijst naar precies één **thing**
 - een **ERB table** kan naar één **ERB table** verwijzen
 - een **ERB table** kan naar één **portrait** verwijzen
 - een **ERB field** kan naar één **ERB table** verwijzen
@@ -249,6 +260,8 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een has age **moet** een value hebben.
 - Een is grandparent of **moet** naar precies één thing verwijzen als zijn subject.
 - Een is grandparent of **moet** naar precies één thing verwijzen als zijn object.
+- Een is ancestor of **moet** naar precies één thing verwijzen als zijn subject.
+- Een is ancestor of **moet** naar precies één thing verwijzen als zijn object.
 - Een portrait **moet** een display name; een page; een image; een crop; een width; een height; en een sort order hebben.
 
 ## 4 Definitieregels

@@ -220,6 +220,11 @@ form.mini.tall input[type="text"] { width: 100%; }
 .effortless-tag { position: absolute; top: -10px; right: 14px; padding: 1px 9px; border-radius: 999px; background: var(--fx); color: var(--on-accent);
   font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
 .effortless-note { border-left: 4px solid var(--fx); padding-left: 10px; }
+/* The rules this rebuild added, inside her rules card: the same switches, set apart and tagged as ours. */
+.added-rules { position: relative; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.added-rules .effortless-tag { position: static; display: inline-block; margin-right: 6px; }
+.added-rules .hint { margin-bottom: 6px; }
+.incomplete-note { margin: 0 0 10px; font-size: 0.9rem; color: var(--alarm); }
 header .rulebook-line.effortless-note { max-width: 66ch; }
 .effortless a, .effortless-note a { color: var(--fx); }
 .effortless button { border-color: var(--fx); }

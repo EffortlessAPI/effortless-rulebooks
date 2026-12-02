@@ -8,7 +8,9 @@
 // added or removed.
 //
 // It reads only stored rows (Things, Properties, PropertyAxioms, FiringKinds,
-// Graphs, Statements) and decides nothing about which facts hold.
+// Graphs, Statements) and decides nothing about which facts hold: a rule
+// application is a row whether or not its premises hold, and the rulebook's
+// formulas say in which round it fires.
 
 const statementId = (s, p, o) => `${s}|${p}|${o}`;
 
@@ -52,19 +54,32 @@ export function expectedCandidates(ws) {
     const id = second ? `${kind}:${first}+${second}>${target}` : `${kind}:${first}>${target}`;
     firings.set(id, { FiringId: id, Kind: kind, Rule: k.Rule, Target: target, First: first, Second: second ?? null });
   };
-  const inverseOf = new Map();
-  for (const a of axiomsOf('inverse')) (inverseOf.get(a.Property) || inverseOf.set(a.Property, []).get(a.Property)).push(a.First);
+  // An axiom that reads one fact of a property and concludes one of another: the inverse (the same pair, turned
+  // round) and the subproperty (the same pair, of the broader property).
+  const others = (kind) => {
+    const map = new Map();
+    for (const a of axiomsOf(kind)) (map.get(a.Property) || map.set(a.Property, []).get(a.Property)).push(a.First);
+    return map;
+  };
+  const inverseOf = others('inverse'), broaderOf = others('subproperty');
   for (const r of statements.values()) {
     const p = prop.get(r.Property);
     const s = r.Subject, o = r.ObjectThing;
     if (o) for (const inverse of inverseOf.get(p.PropertyId) || []) fire('inverse', statementId(o, inverse, s), r.StatementId);
     if (p.IsSymmetric && o) fire('symmetric', statementId(o, p.PropertyId, s), r.StatementId);
+    if (o) for (const broader of broaderOf.get(p.PropertyId) || []) fire('subproperty', statementId(s, broader, o), r.StatementId);
     if (p.DomainClass) fire('domain', statementId(s, isA, p.DomainClass), r.StatementId);
     if (p.RangeClass && o) fire('range', statementId(o, isA, p.RangeClass), r.StatementId);
   }
-  for (const g of axiomsOf('chain').filter((x) => x.Second != null)) {
+  // A rule that reads two facts that meet in the middle: a chain of two properties, and a transitive property,
+  // which is the chain of itself with itself. No fact links a thing to itself (her page's reasoner drops those).
+  const twoLinks = [
+    ...axiomsOf('chain').filter((x) => x.Second != null).map((g) => ({ kind: 'chain', target: g.Property, first: g.First, second: g.Second })),
+    ...properties.filter((p) => p.IsTransitive && p.PropertyKind === 'object').map((p) => ({ kind: 'transitive', target: p.PropertyId, first: p.PropertyId, second: p.PropertyId })),
+  ];
+  for (const g of twoLinks) {
     for (const a of individuals) for (const b of individuals) for (const c of individuals) {
-      if (a !== b && b !== c && a !== c) fire('chain', statementId(a, g.Property, c), statementId(a, g.First, b), statementId(b, g.Second, c));
+      if (a !== b && b !== c && a !== c) fire(g.kind, statementId(a, g.target, c), statementId(a, g.first, b), statementId(b, g.second, c));
     }
   }
 

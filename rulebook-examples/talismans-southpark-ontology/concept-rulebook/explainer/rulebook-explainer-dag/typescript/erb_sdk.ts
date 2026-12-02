@@ -475,6 +475,38 @@ export function loadisGrandparentOfRows(file: string): isGrandparentOfRow[] {
 }
 
 // =============================================================================
+// ISANCESTOROF TABLE
+// is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// =============================================================================
+
+/** A row in the isAncestorOf table. */
+export interface isAncestorOfRow {
+  /** The fact: subject|property|object. */
+  is_ancestor_of_id: string;
+  /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
+  subject: string;
+  /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
+  object: string;
+  _erb_errors?: Record<string, string>;
+}
+
+const isAncestorOfFieldTypes: Record<string, FieldType> = {
+  is_ancestor_of_id: "string",
+  subject: "string",
+  object: "string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeisAncestorOf(tc: isAncestorOfRow): isAncestorOfRow {
+  return tc;
+}
+
+/** Reads isAncestorOf rows from a JSON array file. */
+export function loadisAncestorOfRows(file: string): isAncestorOfRow[] {
+  return loadRows(file, { fields: isAncestorOfFieldTypes }) as unknown as isAncestorOfRow[];
+}
+
+// =============================================================================
 // PORTRAITS TABLE
 // The page's Fandom portraits, including those for characters a reader may add.
 // =============================================================================
@@ -535,7 +567,7 @@ export function loadPortraitsRows(file: string): PortraitsRow[] {
 
 // =============================================================================
 // ERBTABLES TABLE
-// One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.
+// One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.
 // =============================================================================
 
 /** A row in the ERBTables table. */
@@ -564,6 +596,8 @@ export interface ERBTablesRow {
   is_user_addable: boolean | null;
   /** For a property: The symmetric rule makes this link true in both directions. */
   is_symmetric: boolean | null;
+  /** For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty). */
+  is_transitive: boolean | null;
   /** For a property: The small label under a value node for this property: 'role value' or 'number value'. */
   value_node_label: string | null;
   /** For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'. */
@@ -576,6 +610,8 @@ export interface ERBTablesRow {
   record_order: number | null;
   /** The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property. */
   inverse_of: string | null;
+  /** The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '. */
+  sub_property_of: string | null;
   /** With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link. */
   chain_first: string | null;
   /** The chain's second link. Set together with ChainFirst. */
@@ -598,12 +634,14 @@ const eRBTablesFieldTypes: Record<string, FieldType> = {
   portrait: "*string",
   is_user_addable: "*bool",
   is_symmetric: "*bool",
+  is_transitive: "*bool",
   value_node_label: "*string",
   current_value_wording: "*string",
   input_name: "*string",
   record_kind: "*string",
   record_order: "*int",
   inverse_of: "*string",
+  sub_property_of: "*string",
   chain_first: "*string",
   chain_second: "*string",
   disjoint_with: "*string",
@@ -646,6 +684,8 @@ export interface ERBFieldsRow {
   is_user_addable: boolean | null;
   /** For a property: The symmetric rule makes this link true in both directions. */
   is_symmetric: boolean | null;
+  /** For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty). */
+  is_transitive: boolean | null;
   /** For a property: Position in the Add fact form's property list. */
   sort_order: number | null;
   /** For a property: The small label under a value node for this property: 'role value' or 'number value'. */
@@ -660,6 +700,8 @@ export interface ERBFieldsRow {
   record_order: number | null;
   /** The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property. */
   inverse_of: string | null;
+  /** The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '. */
+  sub_property_of: string | null;
   /** With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link. */
   chain_first: string | null;
   /** The chain's second link. Set together with ChainFirst. */
@@ -680,6 +722,7 @@ const eRBFieldsFieldTypes: Record<string, FieldType> = {
   label: "*string",
   is_user_addable: "*bool",
   is_symmetric: "*bool",
+  is_transitive: "*bool",
   sort_order: "*int",
   value_node_label: "*string",
   current_value_wording: "*string",
@@ -687,6 +730,7 @@ const eRBFieldsFieldTypes: Record<string, FieldType> = {
   record_kind: "*string",
   record_order: "*int",
   inverse_of: "*string",
+  sub_property_of: "*string",
   chain_first: "*string",
   chain_second: "*string",
   disjoint_with: "*string",
@@ -707,7 +751,7 @@ export const calculatedFieldCount = 2;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
-  { name: "__meta__", file: "__meta__", rulebookRows: 9, fields: __meta__FieldTypes,
+  { name: "__meta__", file: "__meta__", rulebookRows: 12, fields: __meta__FieldTypes,
     columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
     stored: ["meta_key", "value_type", "string_value", "json_value"],
     compute: (row: any) => compute__meta__(row as __meta__Row),
@@ -773,21 +817,27 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeisGrandparentOf(row as isGrandparentOfRow),
     lookups: [],
     aggregations: [] },
+  { name: "isAncestorOf", file: "is_ancestor_of", rulebookRows: 0, fields: isAncestorOfFieldTypes,
+    columns: { is_ancestor_of_id: "isAncestorOfId", subject: "Subject", object: "Object" },
+    stored: ["is_ancestor_of_id", "subject", "object"],
+    compute: (row: any) => computeisAncestorOf(row as isAncestorOfRow),
+    lookups: [],
+    aggregations: [] },
   { name: "Portraits", file: "portraits", rulebookRows: 13, fields: portraitsFieldTypes,
     columns: { portrait_id: "PortraitId", display_name: "DisplayName", page: "Page", image: "Image", crop: "Crop", width: "Width", height: "Height", sort_order: "SortOrder", name: "Name" },
     stored: ["portrait_id", "display_name", "page", "image", "crop", "width", "height", "sort_order"],
     compute: (row: any) => computePortraits(row as PortraitsRow),
     lookups: [],
     aggregations: [] },
-  { name: "ERBTables", file: "erb_tables", rulebookRows: 13, fields: eRBTablesFieldTypes,
-    columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
-    stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "is_user_addable", "is_symmetric", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "chain_first", "chain_second", "disjoint_with"],
+  { name: "ERBTables", file: "erb_tables", rulebookRows: 14, fields: eRBTablesFieldTypes,
+    columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
+    stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "is_user_addable", "is_symmetric", "is_transitive", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),
     lookups: [],
     aggregations: [] },
-  { name: "ERBFields", file: "erb_fields", rulebookRows: 83, fields: eRBFieldsFieldTypes,
-    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
-    stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "chain_first", "chain_second", "disjoint_with"],
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 90, fields: eRBFieldsFieldTypes,
+    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
+    stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),
     lookups: [],
     aggregations: [] },
