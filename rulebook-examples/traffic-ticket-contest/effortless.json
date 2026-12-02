@@ -40,13 +40,6 @@
     },
     {
       "IsSSoTTranspiler": false,
-      "Name": "oss-rulebook-to-explain-dag",
-      "RelativePath": "/explain-dag",
-      "CommandLine": "http://127.0.0.1:4242/oss-rulebook-to-explain-dag -i ../effortless-rulebook/traffic-ticket-contest-rulebook.json",
-      "IsDisabled": false
-    },
-    {
-      "IsSSoTTranspiler": false,
       "Name": "rulebooktorulespeak",
       "RelativePath": "/rulespeak",
       "CommandLine": "rulebook-to-rulespeak -i ../effortless-rulebook/traffic-ticket-contest-rulebook.json",
@@ -65,9 +58,9 @@
     },
     {
       "IsSSoTTranspiler": false,
-      "Name": "oss-rulebook-to-python",
-      "RelativePath": "/python",
-      "CommandLine": "http://127.0.0.1:4242/oss-rulebook-to-python -i ../effortless-rulebook/traffic-ticket-contest-rulebook.json",
+      "Name": "rulebooktopython",
+      "RelativePath": "/effortless-python",
+      "CommandLine": "rulebook-to-python -i ../effortless-rulebook/traffic-ticket-contest-rulebook.json",
       "IsDisabled": false
     },
     {

@@ -135,7 +135,7 @@
         "datatype": "string",
         "type": "calculated",
         "nullable": true,
-        "formula": "=\"Unable to generate formula\""
+        "formula": "=AVERAGEIFS(Orders!{{OrderTotal}}, Orders!{{Customer}}, Customers!{{CustomerId}})"
       },
       {
         "name": "LifetimeMarginPercent",
@@ -156,14 +156,14 @@
         "datatype": "string",
         "type": "calculated",
         "nullable": true,
-        "formula": "=\"Unable to generate formula\""
+        "formula": "=DATETIME_DIFF(TODAY(), MAXIFS(Orders!{{OrderDate}}, Orders!{{Customer}}, Customers!{{CustomerId}}), \"days\")"
       },
       {
         "name": "CountOfMultiplePaymentOrders",
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=COUNTIFS(Orders!{{Customer}}, Customers!{{CustomerId}})"
+        "formula": "=COUNTIFS(Orders!{{Customer}}, Customers!{{CustomerId}}, Orders!{{IsMultiPaymentOrder}}, TRUE())"
       },
       {
         "name": "HasMultiPaymentOrders",
@@ -781,7 +781,7 @@
         "datatype": "datetime",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=SUMIFS(Payments!{{PaymentDate}}, Payments!{{Order}}, Orders!{{OrderId}})"
+        "formula": "=MAXIFS(Payments!{{PaymentDate}}, Payments!{{Order}}, Orders!{{OrderId}})"
       },
       {
         "name": "PaymentStatusLabel",
@@ -1799,7 +1799,7 @@
       },
       {
         "ERBCustomizationId": "calc-customers-days-since-last-order",
-        "SQLCode": "-- FunctionOverride: calc_customers_days_since_last_order\n-- Errors in this file are non-fatal (runs without ON_ERROR_STOP).\n\nCREATE OR REPLACE FUNCTION public.calc_customers_days_since_last_order(p_customer_id text)\n RETURNS TEXT\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\nAS $function$\nDECLARE\n  v_last timestamptz;\nBEGIN\n  SELECT MAX(order_date::timestamptz)\n    INTO v_last\n    FROM orders\n   WHERE customer = p_customer_id;\n  IF v_last IS NULL THEN\n    RETURN NULL;\n  END IF;\n  RETURN (CURRENT_DATE - v_last::date)::text;\nEND;\n$function$;\n",
+        "SQLCode": "-- FunctionOverride: calc_customers_days_since_last_order\n-- Errors in this file are non-fatal (runs without ON_ERROR_STOP).\n\nCREATE OR REPLACE FUNCTION public.calc_customers_days_since_last_order(p_customer_id text)\n RETURNS TEXT\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\nAS $function$\nDECLARE\n  v_last timestamptz;\nBEGIN\n  SELECT MAX(order_date::timestamptz)\n    INTO v_last\n    FROM orders\n   WHERE customer = p_customer_id;\n  IF v_last IS NULL THEN\n    RETURN NULL;\n  END IF;\n  -- The clock is the real one unless a run pins it (erb.now), as in every generated function.\n  RETURN (COALESCE(NULLIF(current_setting('erb.now', true), '')::timestamptz::date, CURRENT_DATE) - v_last::date)::text;\nEND;\n$function$;\n",
         "Name": "calc_customers_days_since_last_order",
         "SQLTarget": "Postgres",
         "CustomizationType": "FunctionOverride",
