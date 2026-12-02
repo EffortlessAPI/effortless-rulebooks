@@ -2231,7 +2231,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">1.0</td>
           <td class="sample-derived">5.0</td>
           <td class="sample-derived">54.0</td>
-          <td class="sample-derived">49.0</td>
+          <td class="sample-derived">52.0</td>
           <td class="sample-derived">4.0</td>
           <td class="sample-derived">50.0</td>
           <td class="sample-derived">59.0</td>
@@ -8084,7 +8084,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">acceptable</td>
           <td class="sample-derived">0.0</td>
           <td class="sample-derived">22.0</td>
-          <td class="sample-derived">8.0</td>
+          <td class="sample-derived">9.0</td>
           <td class="sample-derived">16.0</td>
           <td class="sample-derived">3.0</td>
           <td class="sample-derived">2.0</td>
@@ -8144,7 +8144,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">acceptable</td>
           <td class="sample-derived">1.0</td>
           <td class="sample-derived">22.0</td>
-          <td class="sample-derived">3.0</td>
+          <td class="sample-derived">5.0</td>
           <td class="sample-derived">20.0</td>
           <td class="sample-derived">0.0</td>
           <td class="sample-derived">0.0</td>
@@ -9931,7 +9931,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <div class="prov-grid">
         <a class="input tone-raw" href="#en-f-conformanceresults-score">
           <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Score</span><span class="input-table">Conformance Result</span></span>
-          <span class="input-en muted">last_run.score (0-100) from the harness.</span>
+          <span class="input-en muted">last_run.score (0-100) from the harness. This run's, whatever an earlier run scored.</span>
         </a>
         <a class="input tone-rel" href="#en-f-conformanceresults-run">
           <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Run</span><span class="input-table">Conformance Result</span></span>
@@ -10069,7 +10069,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
 <section class="entity" id="en-t-conformanceresults" data-entity="Conformance Result" data-links="en-t-conformanceruns" data-rules="4">
   <header class="entity-head">
     <h2 class="entity-title">Conformance Result</h2>
-    <p class="entity-synopsis">One row per substrate graded within a ConformanceRuns run. Mirrors the per-substrate entries of testing/_substrate_results.json (last_run + last_successful_run.test_results) written by orchestration/test-orchestrator.py.</p>
+    <p class="entity-synopsis">One row per substrate graded within a ConformanceRuns run: what THAT run found (the last_run record of testing/_substrate_results.json, written by orchestration/test-orchestrator.py). scripts/replay-conformance-results.py checks each row against its run's own record.</p>
   </header>
   <article class="field tone-calc" id="en-f-conformanceresults-name" data-entity="Conformance Result" data-field="Name">
     <div class="field-head">
@@ -10151,7 +10151,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">string</span>
     </div>
-    <p class="field-note elem elem-desc">last_run.status from the harness: success or failure.</p>
+    <p class="field-note elem elem-desc">last_run.status from the harness: success or failure. This run's, whatever an earlier run scored.</p>
     <details class="prov prov-consumers elem elem-consumers" open>
       <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+3 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
@@ -10170,7 +10170,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype number); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">number</span>
     </div>
-    <p class="field-note elem elem-desc">last_run.score (0-100) from the harness.</p>
+    <p class="field-note elem elem-desc">last_run.score (0-100) from the harness. This run's, whatever an earlier run scored.</p>
     <details class="prov prov-consumers elem elem-consumers" open>
       <summary>Consumers <span class="count">3 direct</span> <span class="count count-muted">+3 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
@@ -10190,7 +10190,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">integer</span>
     </div>
-    <p class="field-note elem elem-desc">last_successful_run.test_results.total_fields_tested.</p>
+    <p class="field-note elem elem-desc">last_run.test_results.total_fields_tested: this run's own count. Blank when the harness did not record the run's counts (a run before 2026-12-01 that was not green).</p>
     </article>
   <article class="field tone-raw" id="en-f-conformanceresults-fieldspassed" data-entity="Conformance Result" data-field="Fields Passed">
     <div class="field-head">
@@ -10199,7 +10199,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">integer</span>
     </div>
-    <p class="field-note elem elem-desc">last_successful_run.test_results.fields_passed.</p>
+    <p class="field-note elem elem-desc">last_run.test_results.fields_passed: this run's own count. Blank when the harness did not record the run's counts (a run before 2026-12-01 that was not green).</p>
     </article>
   <article class="field tone-raw" id="en-f-conformanceresults-fieldsfailed" data-entity="Conformance Result" data-field="Fields Failed">
     <div class="field-head">
@@ -10208,7 +10208,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">integer</span>
     </div>
-    <p class="field-note elem elem-desc">last_successful_run.test_results.fields_failed.</p>
+    <p class="field-note elem elem-desc">last_run.test_results.fields_failed: this run's own count. Blank when the harness did not record the run's counts (a run before 2026-12-01 that was not green).</p>
     </article>
   <article class="field tone-raw" id="en-f-conformanceresults-durationseconds" data-entity="Conformance Result" data-field="Duration Seconds">
     <div class="field-head">
@@ -10248,11 +10248,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <div class="prov-grid">
         <a class="input tone-raw" href="#en-f-conformanceresults-status">
           <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Status</span><span class="input-table">Conformance Result</span></span>
-          <span class="input-en muted">last_run.status from the harness: success or failure.</span>
+          <span class="input-en muted">last_run.status from the harness: success or failure. This run's, whatever an earlier run scored.</span>
         </a>
         <a class="input tone-raw" href="#en-f-conformanceresults-score">
           <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Score</span><span class="input-table">Conformance Result</span></span>
-          <span class="input-en muted">last_run.score (0-100) from the harness.</span>
+          <span class="input-en muted">last_run.score (0-100) from the harness. This run's, whatever an earlier run scored.</span>
         </a>
       </div>
     </details>
@@ -10293,11 +10293,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <div class="prov-grid">
         <a class="input tone-raw" href="#en-f-conformanceresults-status">
           <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Status</span><span class="input-table">Conformance Result</span></span>
-          <span class="input-en muted">last_run.status from the harness: success or failure.</span>
+          <span class="input-en muted">last_run.status from the harness: success or failure. This run's, whatever an earlier run scored.</span>
         </a>
         <a class="input tone-raw" href="#en-f-conformanceresults-score">
           <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Score</span><span class="input-table">Conformance Result</span></span>
-          <span class="input-en muted">last_run.score (0-100) from the harness.</span>
+          <span class="input-en muted">last_run.score (0-100) from the harness. This run's, whatever an earlier run scored.</span>
         </a>
       </div>
     </details>
@@ -10418,9 +10418,9 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>binary</td>
           <td>success</td>
           <td>50.0</td>
-          <td>6</td>
-          <td>6</td>
-          <td>0</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
           <td>0.0</td>
           <td class="sample-derived">false</td>
           <td class="sample-derived">0.0</td>

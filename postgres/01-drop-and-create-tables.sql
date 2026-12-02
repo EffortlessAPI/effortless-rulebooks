@@ -253,28 +253,28 @@ COMMENT ON COLUMN conformance_runs.ran_on IS 'ISO-8601 timestamp when the harnes
 COMMENT ON COLUMN conformance_runs.raw_results_json IS 'JSON-encoded verbatim copy of the run''s testing/_substrate_results.json, for audit/replay. Same string-blob convention as __meta__.JsonValue.';
 
 -- ----------------------------------------------------------------------------
--- ConformanceResults: One row per substrate graded within a ConformanceRuns run. Mirrors the per-substrate entries of testing/_substrate_results.json (last_run + last_successful_run.test_results) written by orchestration/test-orchestrator.py.
+-- ConformanceResults: One row per substrate graded within a ConformanceRuns run: what THAT run found (the last_run record of testing/_substrate_results.json, written by orchestration/test-orchestrator.py). scripts/replay-conformance-results.py checks each row against its run's own record.
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS conformance_results (
   conformance_result_id               TEXT                 PRIMARY KEY          -- PK: <ConformanceRunId>:<substrate-name>.
 );
 ALTER TABLE conformance_results ADD COLUMN IF NOT EXISTS run TEXT;                                  -- FK to the conformance run this substrate result belongs to.
 ALTER TABLE conformance_results ADD COLUMN IF NOT EXISTS substrate_name TEXT;                       -- Substrate key from _substrate_results.json (postgres, python, golang, owl, ...).
-ALTER TABLE conformance_results ADD COLUMN IF NOT EXISTS status TEXT;                               -- last_run.status from the harness: success or failure.
-ALTER TABLE conformance_results ADD COLUMN IF NOT EXISTS score NUMERIC;                             -- last_run.score (0-100) from the harness.
-ALTER TABLE conformance_results ADD COLUMN IF NOT EXISTS fields_tested INTEGER;                     -- last_successful_run.test_results.total_fields_tested.
-ALTER TABLE conformance_results ADD COLUMN IF NOT EXISTS fields_passed INTEGER;                     -- last_successful_run.test_results.fields_passed.
-ALTER TABLE conformance_results ADD COLUMN IF NOT EXISTS fields_failed INTEGER;                     -- last_successful_run.test_results.fields_failed.
+ALTER TABLE conformance_results ADD COLUMN IF NOT EXISTS status TEXT;                               -- last_run.status from the harness: success or failure. This run's, whatever an earlier run scored.
+ALTER TABLE conformance_results ADD COLUMN IF NOT EXISTS score NUMERIC;                             -- last_run.score (0-100) from the harness. This run's, whatever an earlier run scored.
+ALTER TABLE conformance_results ADD COLUMN IF NOT EXISTS fields_tested INTEGER;                     -- last_run.test_results.total_fields_tested: this run's own count. Blank when the harness did not record the run's counts (a run before 2026-12-01 that was not green).
+ALTER TABLE conformance_results ADD COLUMN IF NOT EXISTS fields_passed INTEGER;                     -- last_run.test_results.fields_passed: this run's own count. Blank when the harness did not record the run's counts (a run before 2026-12-01 that was not green).
+ALTER TABLE conformance_results ADD COLUMN IF NOT EXISTS fields_failed INTEGER;                     -- last_run.test_results.fields_failed: this run's own count. Blank when the harness did not record the run's counts (a run before 2026-12-01 that was not green).
 ALTER TABLE conformance_results ADD COLUMN IF NOT EXISTS duration_seconds NUMERIC;                  -- last_run.duration_seconds.
-COMMENT ON TABLE conformance_results IS 'One row per substrate graded within a ConformanceRuns run. Mirrors the per-substrate entries of testing/_substrate_results.json (last_run + last_successful_run.test_results) written by orchestration/test-orchestrator.py.';
+COMMENT ON TABLE conformance_results IS 'One row per substrate graded within a ConformanceRuns run: what THAT run found (the last_run record of testing/_substrate_results.json, written by orchestration/test-orchestrator.py). scripts/replay-conformance-results.py checks each row against its run''s own record.';
 COMMENT ON COLUMN conformance_results.conformance_result_id IS 'PK: <ConformanceRunId>:<substrate-name>.';
 COMMENT ON COLUMN conformance_results.run IS 'FK to the conformance run this substrate result belongs to.';
 COMMENT ON COLUMN conformance_results.substrate_name IS 'Substrate key from _substrate_results.json (postgres, python, golang, owl, ...).';
-COMMENT ON COLUMN conformance_results.status IS 'last_run.status from the harness: success or failure.';
-COMMENT ON COLUMN conformance_results.score IS 'last_run.score (0-100) from the harness.';
-COMMENT ON COLUMN conformance_results.fields_tested IS 'last_successful_run.test_results.total_fields_tested.';
-COMMENT ON COLUMN conformance_results.fields_passed IS 'last_successful_run.test_results.fields_passed.';
-COMMENT ON COLUMN conformance_results.fields_failed IS 'last_successful_run.test_results.fields_failed.';
+COMMENT ON COLUMN conformance_results.status IS 'last_run.status from the harness: success or failure. This run''s, whatever an earlier run scored.';
+COMMENT ON COLUMN conformance_results.score IS 'last_run.score (0-100) from the harness. This run''s, whatever an earlier run scored.';
+COMMENT ON COLUMN conformance_results.fields_tested IS 'last_run.test_results.total_fields_tested: this run''s own count. Blank when the harness did not record the run''s counts (a run before 2026-12-01 that was not green).';
+COMMENT ON COLUMN conformance_results.fields_passed IS 'last_run.test_results.fields_passed: this run''s own count. Blank when the harness did not record the run''s counts (a run before 2026-12-01 that was not green).';
+COMMENT ON COLUMN conformance_results.fields_failed IS 'last_run.test_results.fields_failed: this run''s own count. Blank when the harness did not record the run''s counts (a run before 2026-12-01 that was not green).';
 COMMENT ON COLUMN conformance_results.duration_seconds IS 'last_run.duration_seconds.';
 
 -- ----------------------------------------------------------------------------
