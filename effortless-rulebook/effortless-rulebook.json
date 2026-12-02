@@ -17885,10 +17885,20 @@
         "Mode": "full",
         "StartedOn": "2026-12-02T04:43:56",
         "FinishedOn": null,
-        "IsLatest": true,
+        "IsLatest": false,
         "TargetCount": 12,
         "StatusPath": "orchestration/corpus-runs/corpus-20261202-044356/status.json",
         "Notes": "the projects that were not green in corpus-20261202-030307, and every project with OWL rules after rulebook-to-owl 2026.12.02.0441"
+      },
+      {
+        "CorpusRunId": "corpus-20261202-055057",
+        "Mode": "full",
+        "StartedOn": "2026-12-02T05:50:57",
+        "FinishedOn": null,
+        "IsLatest": true,
+        "TargetCount": 1,
+        "StatusPath": "orchestration/corpus-runs/corpus-20261202-055057/status.json",
+        "Notes": "turek-hitchens after the runner reads its declared zero"
       }
     ]
   },
@@ -24814,6 +24824,22 @@
         "FirstError": null,
         "LogPath": "orchestration/corpus-runs/corpus-20261202-044356/logs/talismans-southpark-ontology.log",
         "ConformanceRun": "run-talismans-southpark-ontology-20261202-054923"
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261202-055057:turek-hitchens",
+        "CorpusRun": "corpus-20261202-055057",
+        "Domain": "domain-turek-hitchens",
+        "Suite": "suite-turek-hitchens",
+        "BuildStatus": "pass",
+        "DbStatus": "skipped",
+        "ConformanceStatus": "skipped",
+        "ConformanceOutcome": "no-substrates",
+        "SubstratesTested": 0,
+        "SubstratesPassed": 0,
+        "DurationSeconds": 3.1,
+        "FirstError": null,
+        "LogPath": "orchestration/corpus-runs/corpus-20261202-055057/logs/turek-hitchens.log",
+        "ConformanceRun": null
       }
     ]
   },
@@ -39110,6 +39136,18 @@
         "SourceDoctrine": "A feature that waits forever on a hosted tool is a feature that does not exist; the caller's timeout only makes that visible.",
         "IsScannerDerived": false,
         "Project": "erb-001"
+      },
+      {
+        "ConsistencyRuleId": "cr-30",
+        "RuleCode": "main-is-a-straight-line",
+        "Severity": "major",
+        "Scope": "platform",
+        "Statement": "main has no merge commits: a line of work comes into it as one commit.",
+        "CheckMechanism": "git log --merges origin/main since the last history cleanup lists nothing.",
+        "FixPlaybook": "Bring a branch in with git merge --squash, or from the project's page on effortlessapi.com, whose own merge must squash.",
+        "SourceDoctrine": "Loops' branch carries every rulebook version and every publish merge; merged as it is, main's history becomes a tangle (2026-11-29).",
+        "IsScannerDerived": false,
+        "Project": "erb-001"
       }
     ]
   },
@@ -44483,7 +44521,7 @@
         "Rule": "cr-26",
         "Domain": "domain-procedural-knowledge-ontology",
         "Detail": "The open-source owl substrate re-injects with its own execution-substrates/owl/inject-into-owl.py and reads execution-substrates/owl/src; it never reads a project's owl/ transpiler output. Swapping a project from oss-rulebook-to-owl to the commercial rulebook-to-owl would have changed nothing that was scored. Fixed 2026-09-13 (864ccf14): new effortless-owl substrate reading $ERB_DOMAIN_DIR/effortless-owl/src. The same commit sequences rule sets that carry no sh:order (rulebook-to-owl emits none) by their own read/construct dependencies, since the runner executes each rule once.",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-09-13"
       },
       {
@@ -44491,7 +44529,7 @@
         "Rule": "cr-26",
         "Domain": "domain-procedural-knowledge-ontology",
         "Detail": "effortless-postgres/take-test.py mapped vw_faqs to entity 'faqs' by stripping vw_, but the harness names the FAQs answer key fa_qs, so discover_primary_key raised and the substrate produced nothing. Fixed 2026-09-13 (864ccf14): resolve views against the rulebook's entities ignoring underscores, raising on a miss or ambiguity.",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-09-13"
       },
       {
@@ -44531,7 +44569,7 @@
         "Rule": "cr-27",
         "Domain": "domain-procedural-knowledge-ontology",
         "Detail": "rulebook-to-xlsx hard-codes every cross-sheet range to rows 2:999, e.g. =_xlfn.IFNA(INDEX(RulebookFields!C2:C999, MATCH(D2,RulebookFields!A2:A999, 0)), \"\"). On a table with more rows (RulebookFields 1,879; TestCases 1,794; FieldGrants 1,346) every lookup or aggregation past row 999 silently reads blank or 0, and everything derived from it cascades. PKO effortless-xlsx: 89.96% (lookup class 72.19%), 162 fields on 35 tables; 5,899 of its failing cells are beyond what Python/Go/TS/EF/Postgres fail.",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-09-13"
       },
       {
@@ -44539,7 +44577,7 @@
         "Rule": "cr-27",
         "Domain": "domain-procedural-knowledge-ontology",
         "Detail": "compile-rulebook (the answer-key author) disagrees with Postgres, Python, Go, TypeScript and EF, which agree with each other on every one of the same 114 cells (31 fields): timestamps concatenated into text render ISO (2026-01-01T00:00:00-06:00) where the others render Postgres text (2026-01-01 00:00:00-06); DATETIME_DIFF day and hour counts come out one short; its vendored Python engine lacks ROUNDUP ('Unknown function: ROUNDUP', so MessageDeliveries.SegmentCount is null); and some fields hold a boolean where a number belongs (MessageDeliveries.OptOutPhrasePosition True vs 86). Separately, the published workload (200m CPU / 256Mi) times out ('Timed out waiting for cook') on the 7.8 MB PKO rulebook, which compiles in 24 s and 216 MB peak locally.",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-09-13"
       },
       {
@@ -44547,7 +44585,7 @@
         "Rule": "cr-27",
         "Domain": "domain-procedural-knowledge-ontology",
         "Detail": "rulebook-to-owl (v2026.07.08.0207, the latest) emits no sh:order on any of its 1,023 SHACL-AF rules. The runner now sequences them by dependency (864ccf14), taking PKO effortless-owl from 91.82% to 99.51%. The remaining 82 fields are translation gaps: COUNTIFS keyed on another table's field (StepTransitions.CountOfFromStepExecutions reads 0 for all 14 rows), DATETIME_DIFF returning null (StepExecutions.ActualDurationMinutes), and CONCAT or IF over FK values returning null (AccessDenialTests.Name). OWL agrees with compile-rulebook on ISO timestamp rendering where the other five substrates do not.",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-09-13"
       },
       {
@@ -44771,7 +44809,7 @@
         "Rule": "cr-27",
         "Domain": "domain-talismans-southpark-ontology",
         "Detail": "rulebook-to-owl v2026.11.25.2217 does not apply erbBlankLogic=coerce in two shapes that rulebook-to-postgres, rulebook-to-typescript and rulebook-to-python do: (1) a sum with a blank operand (100000 + a MINIFS over no rows) comes out blank instead of 100000; (2) a lookup through an empty link to a calculated field comes out blank instead of that field's formula on a blank row. Found 2026-11-26 by orchestration/live_substrates.py compare: 1,594 of 31,456 computed cells differed (Statements.SnapPosition, Firings.FirstSnapPosition/SecondSnapPosition/OrderKey, Statements.ObjectThingNodeKind). The project's rulebook was rewritten to avoid both shapes (guarded sum; calculated field blank on a blank row) and all five substrates now score 100%; the tool itself is unchanged.",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-11-26"
       },
       {
@@ -44779,7 +44817,7 @@
         "Rule": "cr-27",
         "Domain": "domain-talismans-southpark-ontology",
         "Detail": "rulebook-to-xlsx v2026.11.29.1336 cannot build a workbook for two shapes of the platform's own closure field, both of which every other registered tool computes (Postgres, TypeScript, Python, OWL). (1) A closure whose EdgeFilterColumn, FromColumn or ToColumn is a computed field fails the build ('a workbook can only close over stored edge fields'): the workbook writes a closure's rows as values when it is built, and has no value for a computed edge. (2) A closure whose relation name is over 31 characters fails the build (Excel's sheet-name limit): vw_<edge_table>_closure_where_<filter> leaves 13 characters for the edge table and the filter together, so no filtered closure on a table named like Parenthoods or StepTransitions fits (procedural-knowledge-ontology's vw_step_transitions_closure_where_avoids_human_approval_gate is 59). Consequence found 2026-12-01: in talismans-southpark-ontology and its SDLAF model a transitive rule that a rule switch gates (edges that hold or not by formula) cannot be a closure field without losing the Excel substrate and the app's Excel export, so the Transitive rule there is applied in rounds with a completeness count (Graphs.IsComplete) instead. What would close it: the workbook computing a closure live (reachability over the edge table by matrix formula, which Excel 2021 can express), or at least reading a computed filter's baked value and aliasing a long relation name. The tool itself is unchanged.",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-12-01"
       },
       {
@@ -44843,7 +44881,7 @@
         "Rule": "cr-27",
         "Domain": "domain-causal-autoimmune-architecture",
         "Detail": "rulebook-to-xlsx v2026.11.29.1336, eight causes, each fixed in the tool's source on 2026-12-02 (Versioned-Stable-SSoTme-Tools f8553ad2, tests/FormulaContractTest 150 checks) and NOT YET PUBLISHED. (1) and (2) are cr-27-05: a closure whose relation name is over 31 characters, and one over a computed endpoint or filter, each refused the whole rulebook, so this project and procedural-knowledge-ontology could not be built at all. (3) A lookup into the table's own rows read its own row (INDEX(E3, MATCH(K3, A3, 0))): every 'prior observation' value here was blank, and 123 cells downstream. (4) MAXIFS/MINIFS over dates answered 0, which is a date, when no row matched. (5) Hours, minutes and seconds between two instants carried floating-point noise (3.99999999208376). (6) FIND answered 1 for a blank text and #VALUE! for a text that is not there. (7) ISBLANK is FALSE for a formula's blank in Excel and LibreOffice (TRUE only in EPPlus, which computes the stored values), so the workbook was wrong wherever it was recalculated. (8) A formula's blank is the text \"\", which is greater than every number in Excel, so a blank computed number passed '> 0'. Graded locally with the harness's own reader and grader on the fixed tool: this project 4,731 of 4,731 (it could not be built before); procedural-knowledge-ontology 276,636 of 276,656 (98.9 before; the 20 are cr-27-10); talismans-southpark-ontology 56,426 of 56,426, unchanged. Open until the tool is published and the corpus grades both projects.",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-12-02"
       },
       {
@@ -44851,7 +44889,7 @@
         "Rule": "cr-27",
         "Domain": "domain-procedural-knowledge-ontology",
         "Detail": "A lookup through an empty link: the engines do not agree, and Postgres does not agree with itself. For ProcedureTypes.BroaderIsDetached on a type with no broader type, calc_procedure_types_broader_is_detached() answers TRUE (the target's formula on a blank row, which is also what Python, TypeScript and the answer key give), while vw_procedure_types answers blank: for a table that looks up its own rows rulebook-to-postgres writes the view over a 'settled' accumulator and reads the neighbour's value from it by key, and an empty key reads nothing (6 cells, the whole of this project's Postgres shortfall). The workbook and the OWL rules also give blank (20 and 8+ cells: SnapshotAssertions.SourceAssignmentIsCurrent, FailureModes.EscalationRoleHasNoHolder, GovernedModels.ProcedureHasNoExplicitSteps...), Entity Framework gives FALSE, and Airtable, which vw_<table> is meant to behave like, gives blank. docs/ERB-BUILD-PARAMETERS.md does not say which is right; cr-27-04 took 'the formula on a blank row' as right. Needs the owner's decision (blank, or the target's formula on a blank row), then one line in the contract and every tool made to follow. Until then these cells cannot be green on every engine at once.",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-12-02"
       },
       {
@@ -44859,7 +44897,7 @@
         "Rule": "cr-27",
         "Domain": null,
         "Detail": "Cells that read NOW() or TODAY() are graded against a value frozen when the rulebook was last computed, and nothing records when that was. nakedclaude-v3 and v4 (customer_since_days: 266 expected, 456 today; has_recent_invoices and what reads it), traffic-ticket-contest (audit_log_entries.entry_age_hours, work_queue_items.due_in_days: its whole Postgres shortfall, 11 of 23,685). Every tool can be pinned (Postgres: ALTER DATABASE SET erb.now; Python, Go, TypeScript: FORMULA_NOW; compile-rulebook and rulebook-to-xlsx: formula_now), but the harness pins none, and a rulebook has no row saying the instant its computed values are as of. Needs: that instant recorded with the answer key (a __meta__ row written by whatever computes the values), and the harness pinning every substrate to it.",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-12-02"
       },
       {
@@ -44867,7 +44905,7 @@
         "Rule": "cr-27",
         "Domain": "domain-is-everything-a-language",
         "Detail": "106 of 617 Postgres cells. HockettAssessments.LanguageCandidate and .HockettFeature hold the linked row's Name, not its id, and four formulas read the link as text (COUNTIFS(HockettAssessments!{{HockettFeature}}, {{Name}}), {{LanguageCandidate}} & \" / \" & {{HockettFeature}}). rulebook-to-postgres loads a link as the key of the row it names, so that joins resolve; those formulas then see 'bonobo-lexigram-keyboard-communication' where the answer key has the name, and every count is 0. This is cr-25's shape in the one project of the corpus that still has it. The rulebook is what is wrong (the links should hold ids and the counts match on the id); nakedclaude-v4 has the same in ClientApprovals.Name and Clients.ShippingAddress. A project's rulebook is changed only on the owner's word.",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-12-02"
       },
       {
@@ -44875,7 +44913,7 @@
         "Rule": "cr-27",
         "Domain": "domain-guessing-game",
         "Detail": "9 of 81 Postgres cells. 形状.边标签, 边长 and 边角 are lookup fields with no formula (the lists of a shape's edges' labels, lengths and angles, as Airtable exported them: '阿, 比, 西'). No tool can compute a field that has no formula; Postgres answers blank. The rulebook needs the formulas (ARRAYJOIN over 边), or the fields are stored values and not lookups. A project's rulebook is changed only on the owner's word.",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-12-02"
       },
       {
@@ -44883,7 +44921,7 @@
         "Rule": "cr-27",
         "Domain": "domain-job-search-rag",
         "Detail": "4 of 18 workbook cells, with either Excel tool. The rulebook's computed counts (JobBoards.JobListings 5 and 1, Resumes.ResumeSections 8, Resumes.SearchRuns 1) describe rows the rulebook does not hold: JobListings and SearchRuns have no rows in it and ResumeSections has 4, while postgres-bootstrap/05b-customize-data.sql inserts 6, 1 and 4 more. Postgres agrees with the answer key because its database has those rows; a workbook built from the rulebook cannot. The rows belong in the rulebook (a customize file is not the rulebook, and a published stage never runs it).",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-12-02"
       },
       {
@@ -44891,7 +44929,7 @@
         "Rule": "cr-27",
         "Domain": "domain-nakedclaude-v3",
         "Detail": "Answer-key causes in nakedclaude-v3 and v4, beside the clock (cr-27-11). Customers.AverageOrderValue, DaysSinceLastOrder and LifetimeMarginPercent have the formula =\"Unable to generate formula\" and an ERBCustomizations FunctionOverride that computes the number in Postgres, so the answer key holds the placeholder text and Postgres the number. Payments.OrderDate and Orders.LastPaymentDate (invoices in v4) are datetime fields whose stored answer is a date only ('2025-10-05' against 2025-10-05 04:00:00-05:00), which is another instant. Customers.CountOfMultiplePaymentOrders is written COUNTIFS(Orders!{{Customer}}, Customers!{{CustomerId}}), which counts every order, and its stored answer is the count of orders with more than one payment. Each is the rulebook's to correct, on the owner's word.",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-12-02"
       },
       {
@@ -44899,6 +44937,54 @@
         "Rule": "cr-26",
         "Domain": null,
         "Detail": "Six of the results in cr-27-06 are open-source engines. Three are graded on a project that builds with the COMMERCIAL tool, because get_active_project_substrates (orchestration/shared.py) names the substrate after the step's folder: causal-autoimmune-architecture owl 70.0 and xlsx 95.4, job-search-rag xlsx 77.8 (the open-source injector regenerates its own copy and the project's own output is never read). Nine steps in six projects are graded this way (rulebook-to-owl in /owl: causal-autoimmune-architecture, effortless-math, simpsons-paradox, a1-effortless-init-sample; rulebook-to-xlsx in /xlsx: causal-autoimmune-architecture, a1-effortless-init-sample, customer-crm, job-search-rag; rulebook-to-python in /python: a1-effortless-init-sample). talismans-southpark-ontology was moved out of this on 2026-12-01 by renaming its folder. Three are open-source engines the project names itself: effortless-banking cobol 39.5 (rulebook-to-cobol, graded by the open-source cobol substrate, 10 tables with no answers), traffic-ticket-contest python 73.7 (oss-rulebook-to-python, 46 tables with no answers) and explain-dag 86.6. Decision for the owner: (a) grade a step by the tool it names, which needs each effortless-<tech> grader to be told the step's folder as effortless-postgres is (erb_project.py --postgres-dir); (b) whether the open-source engines are to be brought up to the commercial ones, which until now they are deliberately not.",
+        "Status": "fixed",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-16",
+        "Rule": "cr-27",
+        "Domain": null,
+        "Detail": "Where the queue of cr-27-06 stands on 2026-12-02, after the owner's six decisions and two corpus runs (corpus-20261202-030307, every project; corpus-20261202-044356, the reds and every project with OWL rules). Fourteen of the fifteen results are green: procedural-knowledge-ontology on all seven engines at 276,656 of 276,656 (Postgres, Entity Framework, OWL and the workbook were short); causal-autoimmune-architecture on Postgres, OWL and the workbook, graded now as the commercial tools its steps name; effortless-banking's COBOL 390 of 390 on a grader for the commercial tool; guessing-game, is-everything-a-language, job-search-rag, nakedclaude-v3 and v4 after their rulebooks were corrected and their answers computed by Postgres at a recorded instant; effortless-rulebooks is skipped by name (nothing derived). What made them green: a lookup through an empty link is blank in every tool (docs/ERB-BUILD-PARAMETERS.md, Fixed rules); rulebook-to-xlsx 2026.12.02.0148 and rulebook-to-owl 2026.12.02.0441; a step is graded as the tool it names; the clock is pinned to answer-key-as-of. The fifteenth, traffic-ticket-contest, is cr-27-17. Findings cr-27-01 to -05 and -09 to -15, and cr-26-01 to -03, are closed by this.",
+        "Status": "open",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-17",
+        "Rule": "cr-27",
+        "Domain": "domain-traffic-ticket-contest",
+        "Detail": "traffic-ticket-contest builds with the commercial rulebook-to-python since 2026-12-02 (the owner: use commercial tools) and that engine scores 23,017 of 23,685 against Postgres, which is 23,685 of 23,685 with the clock pinned. The open-source engine it was graded on before hid these. Causes: NOT(ISERROR(FIND(\"C\", {{RoleCRUD}}))) is TRUE for a text that is not there (418 cells: the Python engine's FIND answers 0 and raises nothing, where Postgres and the workbook read ISERROR(FIND()) as 'position 0'); a date plus a number of days, and a date compared with a date (Citations.PaymentDueDate, CollectionsDeadline, IsResponseOverdue and the nine fields that read them); and four formulas of the rulebook that are outside the dialect and that Postgres answers by accident: TestCase.ExpectationCount =COUNT(TestExpectation!{{TestCase}}=TestCaseId) (351 for every case), ERBPackages.FeatureCount =COUNT({{ERBFeatures}}), ShippedFeatureCount =COUNTIF({{ERBFeatures.Status}}, \"shipped\"), and Jurisdictions.IsRootJurisdiction, an integer field that holds TRUE()/FALSE().",
+        "Status": "open",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-18",
+        "Rule": "cr-27",
+        "Domain": "domain-simpsons-paradox",
+        "Detail": "simpsons-paradox has never had stored answers (30,264 cells with no computable value) and cannot be given them: orchestration/regenerate-answer-keys.sh refuses, rightly, because Postgres holds raw values the rulebook does not (InvariantChecks.NaturalLanguage and SqlFilter, Loops.Title, NewConcept, NextSuggestion and DomainQuestion differ row for row, and 13 summary tables' counts follow). A customize-data file writes raw columns, as job-search-rag's did (cr-27-14). The project is being worked on by other sessions; its rulebook was not touched.",
+        "Status": "open",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-19",
+        "Rule": "cr-27",
+        "Domain": "domain-rulebook-compiler",
+        "Detail": "rulebook-compiler does not build: compile-rulebook 2026.12.02.0235 refuses Speakers.Introduction =IFNA({{ErbInlineIntroductionLookup1}}, \"\") with 'Unknown function: IFNA'. The formula is what xlsx-to-rulebook writes for a spreadsheet's IFNA around a lookup, so one catalog tool writes a function another cannot read. Either the engine learns IFNA or the importer writes the dialect's own form (a lookup that finds nothing is blank now, so the wrapper is no longer needed). Seen because the project is graded since 2026-12-02 (its rulebook-to-xlsx step names a graded tool).",
+        "Status": "open",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-20",
+        "Rule": "cr-27",
+        "Domain": null,
+        "Detail": "The clock pin does not reach two kinds of engine (2026-12-02). A workbook and the OWL rules have their clock fixed when their step is built: the grader says 'NOT pinned' unless the step names -p formula_now=<the answer key's instant>, which would put the instant in two places. And a workbook that the grader has LibreOffice recalculate (any workbook with a blank formula result) is computed on the real clock whatever it was built with. Today this decides no result (customer-crm Orders.IsRecent and talismans-special-solutions Workflows.MonthsSinceModified agree as of today) but it will, by the day. Hand-written SQL that calls now() or CURRENT_DATE itself is not pinned either; the run names each such row. Also from the same work: rulebook-to-xlsx gives #VALUE! for arithmetic on a blank lookup ({{Count}} + 1), where every other engine reads the blank as 0.",
+        "Status": "open",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-30-01",
+        "Rule": "cr-30",
+        "Domain": "domain-talismans-southpark-ontology",
+        "Detail": "Publish to Production from effortlessapi.com on 2026-12-01 at 23:40 made a merge commit on this checkout's main (a90dd523, 'Merge remote-tracking branch origin/effortless-loops-talismans-southpark-ontology') and committed with it a file of another project that was changed in the working tree at that moment (causal-autoimmune-architecture/effortless.json, from an interrupted build). Both are the publish path's: it merged where the doctrine says squash, and it committed what it did not write. The commit is on origin/main; history was not rewritten.",
         "Status": "open",
         "DetectedOn": "2026-12-02"
       }
