@@ -382,7 +382,7 @@
         "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
         "Reasoning": "https://example.org/south-park-ontology-in-sdlaf#reasoning",
         "Subject": "https://example.org/south-park-ontology-in-sdlaf#subject",
-        "Property": "https://example.org/south-park-ontology-in-sdlaf#property",
+        "Property": "https://example.org/south-park-ontology-in-sdlaf#property_OtherFacts",
         "ObjectText": "https://example.org/south-park-ontology-in-sdlaf#objectText",
         "StatedSeq": "https://example.org/south-park-ontology-in-sdlaf#statedSeq"
       }
@@ -412,7 +412,7 @@
         "FactPatternId": "https://example.org/south-park-ontology-in-sdlaf#factPatternId",
         "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
         "Kind": "https://example.org/south-park-ontology-in-sdlaf#kind",
-        "Property": "https://example.org/south-park-ontology-in-sdlaf#property",
+        "Property": "https://example.org/south-park-ontology-in-sdlaf#property_FactPatterns",
         "ObjectClass": "https://example.org/south-park-ontology-in-sdlaf#objectClass",
         "Wording": "https://example.org/south-park-ontology-in-sdlaf#wording",
         "TableName": "https://example.org/south-park-ontology-in-sdlaf#tableName",
@@ -439,6 +439,80 @@
         "PageTextId": "https://example.org/south-park-ontology-in-sdlaf#pageTextId",
         "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
         "Text": "https://example.org/south-park-ontology-in-sdlaf#text"
+      }
+    },
+    "ERBTables": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#ERBTables",
+      "keyField": "ERBTableId",
+      "fields": {
+        "ERBTableId": "https://example.org/south-park-ontology-in-sdlaf#eRBTableId",
+        "TableName": "https://example.org/south-park-ontology-in-sdlaf#tableName",
+        "OntologyRole": "https://example.org/south-park-ontology-in-sdlaf#ontologyRole",
+        "OntologyLabel": "https://example.org/south-park-ontology-in-sdlaf#ontologyLabel",
+        "SubjectField": "https://example.org/south-park-ontology-in-sdlaf#subjectField",
+        "ObjectField": "https://example.org/south-park-ontology-in-sdlaf#objectField",
+        "ValueField": "https://example.org/south-park-ontology-in-sdlaf#valueField",
+        "StatedField": "https://example.org/south-park-ontology-in-sdlaf#statedField",
+        "InverseLabel": "https://example.org/south-park-ontology-in-sdlaf#inverseLabel",
+        "InverseStatedField": "https://example.org/south-park-ontology-in-sdlaf#inverseStatedField",
+        "IsSymmetric": "https://example.org/south-park-ontology-in-sdlaf#isSymmetric",
+        "IsTransitive": "https://example.org/south-park-ontology-in-sdlaf#isTransitive",
+        "SubPropertyOf": "https://example.org/south-park-ontology-in-sdlaf#subPropertyOf",
+        "DisjointWith": "https://example.org/south-park-ontology-in-sdlaf#disjointWith",
+        "ChainOf": "https://example.org/south-park-ontology-in-sdlaf#chainOf",
+        "DomainClass": "https://example.org/south-park-ontology-in-sdlaf#domainClass",
+        "RangeClass": "https://example.org/south-park-ontology-in-sdlaf#rangeClass"
+      }
+    },
+    "ERBFields": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#ERBFields",
+      "keyField": "ERBFieldId",
+      "fields": {
+        "ERBFieldId": "https://example.org/south-park-ontology-in-sdlaf#eRBFieldId",
+        "ERBTable": "https://example.org/south-park-ontology-in-sdlaf#eRBTable",
+        "FieldName": "https://example.org/south-park-ontology-in-sdlaf#fieldName",
+        "OntologyRole": "https://example.org/south-park-ontology-in-sdlaf#ontologyRole",
+        "OntologyLabel": "https://example.org/south-park-ontology-in-sdlaf#ontologyLabel",
+        "TypeOf": "https://example.org/south-park-ontology-in-sdlaf#typeOf",
+        "ValueField": "https://example.org/south-park-ontology-in-sdlaf#valueField"
+      }
+    },
+    "Vocabularies": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#Vocabularies",
+      "keyField": "VocabularyId",
+      "fields": {
+        "VocabularyId": "https://example.org/south-park-ontology-in-sdlaf#vocabularyId",
+        "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
+        "Namespace": "https://example.org/south-park-ontology-in-sdlaf#namespace",
+        "Homepage": "https://example.org/south-park-ontology-in-sdlaf#homepage",
+        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
+      }
+    },
+    "VocabularyLinks": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#VocabularyLinks",
+      "keyField": "VocabularyLinkId",
+      "fields": {
+        "VocabularyLinkId": "https://example.org/south-park-ontology-in-sdlaf#vocabularyLinkId",
+        "Thing": "https://example.org/south-park-ontology-in-sdlaf#thing",
+        "Property": "https://example.org/south-park-ontology-in-sdlaf#property",
+        "Relation": "https://example.org/south-park-ontology-in-sdlaf#relation",
+        "Vocabulary": "https://example.org/south-park-ontology-in-sdlaf#vocabulary",
+        "LocalName": "https://example.org/south-park-ontology-in-sdlaf#localName",
+        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
+      }
+    },
+    "WorldCases": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#WorldCases",
+      "keyField": "WorldCaseId",
+      "fields": {
+        "WorldCaseId": "https://example.org/south-park-ontology-in-sdlaf#worldCaseId",
+        "Title": "https://example.org/south-park-ontology-in-sdlaf#title",
+        "Question": "https://example.org/south-park-ontology-in-sdlaf#question",
+        "Edits": "https://example.org/south-park-ontology-in-sdlaf#edits",
+        "OpenWorldSays": "https://example.org/south-park-ontology-in-sdlaf#openWorldSays",
+        "ClosedWorldSays": "https://example.org/south-park-ontology-in-sdlaf#closedWorldSays",
+        "Lesson": "https://example.org/south-park-ontology-in-sdlaf#lesson",
+        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
       }
     }
   },

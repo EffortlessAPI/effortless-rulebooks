@@ -1407,3 +1407,288 @@ VALUES ('group-Ancestries', 'Family') ON CONFLICT (page_text_id) DO UPDATE SET t
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('grid-candidates', '{count} candidate rows') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tab-ontology', 'The town as an ontology') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('ontology-hint', 'The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town''s own ERBTables and ERBFields rows, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('ontology-download-owl', 'Download the town as OWL (Turtle)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('ontology-download-shacl', 'Download its SHACL checks') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('ontology-terms-title', 'Properties, and where each came from') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('ontology-terms-hint', 'Each property and its axioms, as the tool wrote them from the town. One cell per individual makes a property functional; a relationship table makes a property, with what its ERBTables row says.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('ontology-worlds-title', 'Two readings of the same town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('ontology-worlds-hint', 'The open world (OWL 2 RL): what is not stated is not known, and conclusions only add. The closed world (SHACL over the rows in hand): what is not there counts as not there.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('cases-title', 'Open world and closed world, case by case') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('cases-hint', 'Each case makes its change on a copy of the town (the town itself is not changed) and asks both readings.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-links', 'links two things') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-holds', 'holds a value') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-functional', 'functional (one cell)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-one-current', 'one current value (a check)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-symmetric', 'symmetric') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-transitive', 'transitive') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-inverse', 'inverse of {first}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-subproperty', 'narrower than {first}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-chain', 'chain of {first} then {second}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-disjoint', 'never with {first}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-domain', 'said of a {class}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-range', 'links to a {class}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-from', 'From: {from}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('onto-edit-hint', 'To change what a table or field is in the ontology, edit its row of ERBTables or ERBFields under The whole model.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-open', 'Open world (OWL 2 RL)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-closed', 'Closed world (SHACL, as stated)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-closed-after', 'Closed world, after the open-world conclusions are added') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-consistent', 'Consistent; {count} facts concluded.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-inconsistent', 'Inconsistent: a rule that ends in a contradiction fired.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-concluded', 'The {count} conclusions') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-no-violations', 'No violations.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('case-ask', 'Ask both worlds') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('case-asking', 'Asking both worlds...') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('case-nothing', 'Nothing.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('case-edits', 'On a copy of the town, with {count} change(s):') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('case-as-is', 'The town as it is.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('case-added', 'Concluded now that was not before') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('case-gone', 'No longer concluded') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('case-violations-now', 'Violations') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+-- ----------------------------------------------------------------------------
+-- ERBTables: The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts).
+-- ----------------------------------------------------------------------------
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('Individuals', 'Individuals', 'individuals', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('Parenthoods', 'Parenthoods', 'relationship', 'isParentOf', 'Parent', 'Child', NULL, 'IsStatedAsParentOf', 'isChildOf', 'IsStatedAsChildOf', NULL, NULL, 'isAncestorOf', 'isSpouseOf', NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('Marriages', 'Marriages', 'relationship', 'isSpouseOf', 'PartnerA', 'PartnerB', NULL, NULL, NULL, NULL, TRUE, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('Friendships', 'Friendships', 'relationship', 'isFriendOf', 'FriendA', 'FriendB', NULL, NULL, NULL, NULL, TRUE, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('Enrollments', 'Enrollments', 'relationship', 'attends', 'Student', 'School', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Person', 'School') ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('Grandparenthoods', 'Grandparenthoods', 'property', 'isGrandparentOf', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'isParentOf, isParentOf', NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('Ancestries', 'Ancestries', 'relationship', 'isAncestorOf', 'Ancestor', 'Descendant', NULL, 'IsStated', NULL, NULL, NULL, TRUE, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('GradeLevelRecords', 'GradeLevelRecords', 'records', 'hasGradeLevel', 'Individual', NULL, 'GradeLevel', 'IsOn', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Person', NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('RoleRecords', 'RoleRecords', 'records', 'hasRole', 'Individual', NULL, 'Role', 'IsOn', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Person', NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('Reasoning', 'Reasoning', 'none', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('Portraits', 'Portraits', 'none', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('AncestryPaths', 'AncestryPaths', 'none', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('OtherFacts', 'OtherFacts', 'none', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('OtherProperties', 'OtherProperties', 'none', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('FactPatterns', 'FactPatterns', 'none', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('PageTexts', 'PageTexts', 'none', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class)
+VALUES ('WorldCases', 'WorldCases', 'none', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class;
+
+-- ----------------------------------------------------------------------------
+-- ERBFields: The Schema module's row per field, with what each field is in the ontology, where the structure does not say it.
+-- ----------------------------------------------------------------------------
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
+VALUES ('Individuals.Label', 'Individuals', 'Label', 'label', NULL, NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
+VALUES ('Individuals.IsAssertedPerson', 'Individuals', 'IsAssertedPerson', 'type', NULL, 'Person', NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
+VALUES ('Individuals.IsAssertedSchool', 'Individuals', 'IsAssertedSchool', 'type', NULL, 'School', NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
+VALUES ('Individuals.Age', 'Individuals', 'Age', 'property', 'hasAge', NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
+VALUES ('Individuals.Portrait', 'Individuals', 'Portrait', 'seeAlso', NULL, NULL, 'Page') ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
+VALUES ('Individuals.SortOrder', 'Individuals', 'SortOrder', 'none', NULL, NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
+VALUES ('Individuals.Reasoning', 'Individuals', 'Reasoning', 'none', NULL, NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+
+-- ----------------------------------------------------------------------------
+-- Vocabularies: The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none.
+-- ----------------------------------------------------------------------------
+INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order)
+VALUES ('explainer', 'Jessica Talisman''s explainer model', 'https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#', 'https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/', 1) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order)
+VALUES ('schema', 'Schema.org', 'https://schema.org/', 'https://schema.org/', 2) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order)
+VALUES ('foaf', 'FOAF (Friend of a Friend)', 'http://xmlns.com/foaf/0.1/', 'http://xmlns.com/foaf/spec/', 3) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order)
+VALUES ('rel', 'RELATIONSHIP', 'http://purl.org/vocab/relationship/', 'http://purl.org/vocab/relationship/', 4) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
+-- VocabularyLinks: How this ontology's terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation 'is'); every other term is written in this ontology's own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary's term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL.
+-- ----------------------------------------------------------------------------
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('Person~explainer:Person', 'person', NULL, 'is', 'explainer', 'Person', 1) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('School~explainer:School', 'school', NULL, 'is', 'explainer', 'School', 2) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('Stan~explainer:Stan', 'stan', NULL, 'is', 'explainer', 'Stan', 3) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('SouthParkElementary~explainer:SouthParkElementary', 'southparkelementary', NULL, 'is', 'explainer', 'SouthParkElementary', 4) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('hasRole~explainer:hasRole', NULL, 'hasrole', 'is', 'explainer', 'hasRole', 5) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('hasGradeLevel~explainer:hasGradeLevel', NULL, 'hasgradelevel', 'is', 'explainer', 'hasGradeLevel', 6) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('attends~explainer:attends', NULL, 'attends', 'is', 'explainer', 'attends', 7) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('Person~schema:Person', 'person', NULL, 'rdfs:subClassOf', 'schema', 'Person', 8) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('Person~foaf:Person', 'person', NULL, 'rdfs:subClassOf', 'foaf', 'Person', 9) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('School~schema:School', 'school', NULL, 'rdfs:subClassOf', 'schema', 'School', 10) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isParentOf~schema:children', NULL, 'isparentof', 'rdfs:subPropertyOf', 'schema', 'children', 11) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isChildOf~schema:parent', NULL, 'ischildof', 'rdfs:subPropertyOf', 'schema', 'parent', 12) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isSpouseOf~schema:spouse', NULL, 'isspouseof', 'rdfs:subPropertyOf', 'schema', 'spouse', 13) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isSpouseOf~rel:spouseOf', NULL, 'isspouseof', 'rdfs:subPropertyOf', 'rel', 'spouseOf', 14) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isFriendOf~foaf:knows', NULL, 'isfriendof', 'rdfs:subPropertyOf', 'foaf', 'knows', 15) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isFriendOf~rel:friendOf', NULL, 'isfriendof', 'rdfs:subPropertyOf', 'rel', 'friendOf', 16) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('isAncestorOf~rel:ancestorOf', NULL, 'isancestorof', 'rdfs:subPropertyOf', 'rel', 'ancestorOf', 17) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
+VALUES ('hasAge~foaf:age', NULL, 'hasage', 'rdfs:subPropertyOf', 'foaf', 'age', 18) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
+-- WorldCases: Cases that show the town read in the open world (OWL 2 RL) and in the closed world (SHACL over the rows in hand), each on a copy of the town with its Edits made.
+-- ----------------------------------------------------------------------------
+INSERT INTO world_cases (world_case_id, title, question, edits, open_world_says, closed_world_says, lesson, sort_order)
+VALUES ('school-by-range', 'A school nobody said was a school', 'Is South Park Elementary a school?', '', 'Yes. attends has the range School, so whatever Stan attends is a school.', 'Not as stated: the shapes check that what a person attends is a School, and nothing states it of South Park Elementary.', 'The same range is a conclusion in the open world and a check in the closed one. After the conclusion is added, the check passes.', 1) ON CONFLICT (world_case_id) DO UPDATE SET title = EXCLUDED.title, question = EXCLUDED.question, edits = EXCLUDED.edits, open_world_says = EXCLUDED.open_world_says, closed_world_says = EXCLUDED.closed_world_says, lesson = EXCLUDED.lesson, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO world_cases (world_case_id, title, question, edits, open_world_says, closed_world_says, lesson, sort_order)
+VALUES ('only-child', 'Absence is not a no', 'Is Kyle an only child?', '', 'Not known. Nothing states or concludes a sibling of Kyle, and nothing follows from a fact being absent.', 'Yes, of the rows in hand: Kyle has no parent row, so a count of his siblings is 0.', 'A count over the rows in hand answers for the data, not for the world. The ontology never turns "not stated" into "false".', 2) ON CONFLICT (world_case_id) DO UPDATE SET title = EXCLUDED.title, question = EXCLUDED.question, edits = EXCLUDED.edits, open_world_says = EXCLUDED.open_world_says, closed_world_says = EXCLUDED.closed_world_says, lesson = EXCLUDED.lesson, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO world_cases (world_case_id, title, question, edits, open_world_says, closed_world_says, lesson, sort_order)
+VALUES ('two-grades', 'Two current grades', 'What if Stan is put in grade 5 while grade 4 stays switched on?', '[{"op": "insert", "table": "GradeLevelRecords", "values": {"GradeLevelRecordId": "Stan|hasGradeLevel|case-5", "Individual": "Stan", "GradeLevel": 5, "StatedSeq": 99, "IsOn": true}}]', 'Stan has grade 4 and grade 5: both are stated, and "one current grade" is the page''s policy, not an axiom.', 'A violation: the shapes allow one grade level per person (sh:maxCount 1).', 'One value in effect is a rule about the data you keep, so it is a check, never an OWL axiom.', 3) ON CONFLICT (world_case_id) DO UPDATE SET title = EXCLUDED.title, question = EXCLUDED.question, edits = EXCLUDED.edits, open_world_says = EXCLUDED.open_world_says, closed_world_says = EXCLUDED.closed_world_says, lesson = EXCLUDED.lesson, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO world_cases (world_case_id, title, question, edits, open_world_says, closed_world_says, lesson, sort_order)
+VALUES ('adding-never-retracts', 'Adding a fact never takes one away', 'What if Sharon is also stated as Stan''s parent?', '[{"op": "insert", "table": "Parenthoods", "values": {"ParenthoodId": "Sharon|isParentOf|Stan", "Parent": "Sharon", "Child": "Stan", "IsStatedAsParentOf": true, "IsStatedAsChildOf": false}}]', 'Every earlier conclusion still holds, and new ones follow (Stan is Sharon''s child; Sharon is his ancestor).', 'Every check that passed still passes.', 'Open-world reasoning is monotonic: more facts give more conclusions, never fewer.', 4) ON CONFLICT (world_case_id) DO UPDATE SET title = EXCLUDED.title, question = EXCLUDED.question, edits = EXCLUDED.edits, open_world_says = EXCLUDED.open_world_says, closed_world_says = EXCLUDED.closed_world_says, lesson = EXCLUDED.lesson, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO world_cases (world_case_id, title, question, edits, open_world_says, closed_world_says, lesson, sort_order)
+VALUES ('disjoint-contradiction', 'A contradiction', 'What if Randy is also stated as Stan''s spouse?', '[{"op": "insert", "table": "Marriages", "values": {"MarriageId": "Randy|isSpouseOf|Stan", "PartnerA": "Randy", "PartnerB": "Stan"}}]', 'Inconsistent: isParentOf and isSpouseOf are disjoint, and Randy is now both to Stan.', 'No shape forbids it: a database would store the row.', 'A contradiction is the one thing the open world can prove wrong; the closed-world checks only test the shape of each row.', 5) ON CONFLICT (world_case_id) DO UPDATE SET title = EXCLUDED.title, question = EXCLUDED.question, edits = EXCLUDED.edits, open_world_says = EXCLUDED.open_world_says, closed_world_says = EXCLUDED.closed_world_says, lesson = EXCLUDED.lesson, sort_order = EXCLUDED.sort_order;
+

@@ -1,0 +1,53 @@
+# a1-effortless-init-sample
+# Generated from the rulebook by rulebook-to-ontology.
+# Change the rulebook, not this file.
+
+@prefix : <urn:effortless:a1-effortless-init-sample#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<urn:effortless:a1-effortless-init-sample> a owl:Ontology ;
+    rdfs:label "a1-effortless-init-sample" ;
+    rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." .
+
+# Classes
+
+:HelloWhos a owl:Class ;
+    rdfs:label "HelloWhos" .
+
+# Properties
+
+<urn:effortless:a1-effortless-init-sample#HelloWhos.HelloWhoId> a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "HelloWhoId" ;
+    rdfs:domain :HelloWhos ;
+    rdfs:range xsd:string .
+
+<urn:effortless:a1-effortless-init-sample#HelloWhos.Name> a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "Name" ;
+    rdfs:domain :HelloWhos ;
+    rdfs:range xsd:string .
+
+<urn:effortless:a1-effortless-init-sample#HelloWhos.Introduction> a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "Introduction" ;
+    rdfs:domain :HelloWhos ;
+    rdfs:range xsd:string .
+
+# Individuals, and the facts stated about each
+
+<urn:effortless:a1-effortless-init-sample#HelloWhos%2Fworld> a owl:NamedIndividual, :HelloWhos ;
+    rdfs:label "World" ;
+    <urn:effortless:a1-effortless-init-sample#HelloWhos.HelloWhoId> "world"^^xsd:string ;
+    <urn:effortless:a1-effortless-init-sample#HelloWhos.Name> "World"^^xsd:string .
+
+<urn:effortless:a1-effortless-init-sample#HelloWhos%2Fbob> a owl:NamedIndividual, :HelloWhos ;
+    rdfs:label "Bob" ;
+    <urn:effortless:a1-effortless-init-sample#HelloWhos.HelloWhoId> "bob"^^xsd:string ;
+    <urn:effortless:a1-effortless-init-sample#HelloWhos.Name> "Bob"^^xsd:string .
+
+<urn:effortless:a1-effortless-init-sample#HelloWhos%2Feveryone> a owl:NamedIndividual, :HelloWhos ;
+    rdfs:label "Everyone" ;
+    <urn:effortless:a1-effortless-init-sample#HelloWhos.HelloWhoId> "everyone"^^xsd:string ;
+    <urn:effortless:a1-effortless-init-sample#HelloWhos.Name> "Everyone"^^xsd:string .

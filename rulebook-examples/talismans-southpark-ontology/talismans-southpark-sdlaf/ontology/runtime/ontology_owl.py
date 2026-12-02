@@ -1,0 +1,1343 @@
+#!/usr/bin/env python3
+"""An ontology-form rulebook as real OWL 2, and back.
+
+A rulebook in the ONTOLOGY form (``orchestration/ontology_form.py``: Jessica
+Talisman's South Park model, and any rulebook written into it) holds an ontology as
+rows: classes and individuals in ``Things``, properties in ``Properties``, the
+axioms between properties in ``PropertyAxioms``, facts in ``Statements``. This
+module writes those rows as the OWL an ontologist expects to open, and reads such a
+file back:
+
+* ``to_owl(rulebook)``        : the rows as OWL 2 in Turtle, TBox and ABox
+* ``from_owl(turtle, base)``  : a Turtle file laid over a base ontology rulebook
+
+It is NOT ``rulebook-to-owl``. That tool encodes a rulebook's own tables as classes
+and its formulas as SHACL rules, for any rulebook. This one writes the DOMAIN:
+``isParentOf`` is an ``owl:ObjectProperty`` with an ``owl:inverseOf``, Stan is a
+``owl:NamedIndividual``, and a standard reasoner (HermiT) can be asked what follows.
+
+What is written, row by row:
+
+==========================================  =============================================
+In the rulebook                             In the file
+==========================================  =============================================
+``__meta__`` model_iri, model_title (else   ``<iri> a owl:Ontology`` with its label,
+  title), source_*
+                                            comment and ``dcterms:source``
+``Things``, Kind class                      ``owl:Class`` (also ``owl:NamedIndividual``
+                                            when a fact is about it: punning)
+``Things``, Kind individual                 ``owl:NamedIndividual``; its portrait's page
+                                            is ``rdfs:seeAlso``
+``Properties``, PropertyKind object         ``owl:ObjectProperty``; IsSymmetric and
+                                            IsTransitive add ``owl:SymmetricProperty``
+                                            and ``owl:TransitiveProperty``
+``Properties``, PropertyKind datatype       ``owl:DatatypeProperty``, ``rdfs:range`` its
+                                            Datatype
+``Properties``, PropertyKind type           ``rdf:type`` itself; not declared
+DomainClass, RangeClass                     ``rdfs:domain``, ``rdfs:range``
+``PropertyAxioms`` inverse                  ``owl:inverseOf`` when both properties name
+                                            each other; a one-way row, which says only
+                                            "P of A to B gives Q of B to A", is
+                                            ``P rdfs:subPropertyOf [ owl:inverseOf Q ]``
+``PropertyAxioms`` subproperty              ``rdfs:subPropertyOf``
+``PropertyAxioms`` chain                    ``owl:propertyChainAxiom ( First Second )``
+``PropertyAxioms`` disjoint                 ``owl:propertyDisjointWith``
+``VocabularyLinks``, Relation ``is``        the term is written with that outside IRI
+``VocabularyLinks``, any other Relation     that predicate to the outside term, which is
+                                            declared with its OWL type
+``Statements`` in effect                    one triple each
+==========================================  =============================================
+
+Every other term is written in the ontology's own namespace (``__meta__``
+``model_namespace``, prefix ``model_prefix``). ``Vocabularies`` and
+``VocabularyLinks`` are optional: a rulebook without them has no outside links.
+
+``to_owl(rulebook, switched=True)`` writes only the axioms of the rules that are
+switched on (``Rules.IsEnabled``, through ``FiringKinds``): the ontology a reasoner
+is compared with for one state of the switches. Declarations, labels, vocabulary
+links and facts are always written.
+
+Which facts are in effect is the rulebook's own computed ``Statements.IsInEffect``.
+Nothing here computes a rule; a rulebook that has not been built is refused.
+
+Differences an ontologist should know about (they are the model's, not this file's):
+the model never concludes a link from a thing to itself, and a property with one
+current value (``HasOneCurrentValue``) is the page's policy, not
+``owl:FunctionalProperty``: only the value in effect is written.
+
+``from_owl`` reads exactly what ``to_owl`` writes. It brings the base ontology's
+things, properties, axioms and facts in line with the file through
+``ontology_form``'s own ``extract`` and ``inject`` (the file's rows are put in the
+ontology's tables, read as concept tables, and laid over the base, so a fact is
+switched on or off against the base and the page's own tables are kept), then sets
+the vocabulary links. What the model cannot hold (class expressions, restrictions,
+cardinality, a subclass link between two of the ontology's own classes, a chain that
+is not two links, ``owl:sameAs``, functional properties...) is listed in plain words
+in ``report["refused"]``, one line per axiom, and by default the file is then
+refused whole (``OwlRefused``), so nobody believes an import said more than it did;
+``partial=True`` imports the rest. An annotation the model has no place for is
+listed in ``report["ignored"]`` and does not stop the import. Nothing is dropped
+without a line.
+
+    python3 orchestration/ontology_owl.py export <ontology.json> <out.ttl> [--switched]
+    python3 orchestration/ontology_owl.py import <in.ttl> <base-ontology.json> <out-ontology.json> [--partial]
+
+The tools ``oss-ontology-rulebook-to-owl`` and ``oss-owl-to-ontology-rulebook`` in
+``effortless-tools/`` call the same two functions.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+import sys
+from pathlib import Path
+from urllib.parse import quote, unquote
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ontology_form as of  # noqa: E402  the one mapping of the ontology form
+
+OntologyFormError = of.OntologyFormError
+
+
+class OwlRefused(OntologyFormError):
+    """The file says something the ontology model cannot hold. ``report`` lists it."""
+
+    def __init__(self, report: dict):
+        self.report = report
+        lines = report["refused"]
+        super().__init__(
+            f"The file says {len(lines)} thing{'s' if len(lines) != 1 else ''} this ontology's model cannot hold, "
+            f"so nothing was imported:\n" + "\n".join(f"  - {line}" for line in lines))
+
+
+STANDARD_PREFIXES = (
+    ("owl", "http://www.w3.org/2002/07/owl#"),
+    ("rdf", "http://www.w3.org/1999/02/22-rdf-syntax-ns#"),
+    ("rdfs", "http://www.w3.org/2000/01/rdf-schema#"),
+    ("xsd", "http://www.w3.org/2001/XMLSchema#"),
+    ("dcterms", "http://purl.org/dc/terms/"),
+)
+NS = dict(STANDARD_PREFIXES)
+IS = "is"
+CLASS_LINKS = ("rdfs:subClassOf", "owl:equivalentClass")
+PROPERTY_LINKS = ("rdfs:subPropertyOf", "owl:equivalentProperty")
+# The axiom kinds (FiringKinds) a Properties yes/no field or a domain or range answers to.
+FLAG_KINDS = {"IsSymmetric": "symmetric", "IsTransitive": "transitive"}
+DOMAIN_KIND, RANGE_KIND = "domain", "range"
+
+# The lexical form each datatype allows (XML Schema part 2). A literal outside it would make
+# the file inconsistent for any reasoner, so it is refused here, by name.
+_NUMBER = r"[+-]?(\d+(\.\d*)?|\.\d+)"
+XSD_LEXICAL = {
+    "xsd:string": None,
+    "xsd:integer": r"[+-]?\d+",
+    "xsd:decimal": _NUMBER,
+    "xsd:double": rf"({_NUMBER}([eE][+-]?\d+)?|[+-]?INF|NaN)",
+    "xsd:float": rf"({_NUMBER}([eE][+-]?\d+)?|[+-]?INF|NaN)",
+    "xsd:boolean": r"(true|false|1|0)",
+    "xsd:date": r"-?\d{4,}-\d{2}-\d{2}(Z|[+-]\d{2}:\d{2})?",
+    "xsd:dateTime": r"-?\d{4,}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})?",
+}
+# OWL 2's datatype map has xsd:dateTime and not xsd:date (OWL 2 Structural Specification, 4), so a rulebook date
+# is written as the xsd:dateTime of its first instant, and the property says the rulebook's own datatype
+# (erb:datatype) so the reader gives the date back.
+OWL_DATATYPE = {"xsd:date": "xsd:dateTime"}
+ERB_NS = "https://effortlessapi.com/ns/erb#"
+
+PREFIX_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
+LOCAL_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_-]*$")
+IRI_FORBIDDEN = re.compile(r"[\s<>\"{}|\\^`]")
+IRI_SAFE = "-._~!$&'()*+,;=:@"
+
+
+# --------------------------------------------------------------------------- reading the rows
+
+def _rows(doc: dict, name: str) -> list:
+    return [of._stored_row(doc[name], r) for r in doc[name]["data"]]
+
+
+def _sorted(rows: list, key: str) -> list:
+    return sorted(rows, key=lambda r: (r["SortOrder"] if type(r.get("SortOrder")) is int else 10 ** 9, str(r[key])))
+
+
+def _check_iri(iri: str, where: str) -> str:
+    if not isinstance(iri, str) or not iri or IRI_FORBIDDEN.search(iri):
+        raise OntologyFormError(f"{where}: {iri!r} cannot be written as an IRI")
+    return iri
+
+
+class _Ontology:
+    """An ontology-form rulebook's rows, checked, with each term's IRI."""
+
+    def __init__(self, doc: dict, what: str, namespace: str | None = None, stated: bool = False):
+        native = of._native(doc, what)
+        self.what = what
+        self.doc = doc
+        self.type_pid = native["type"]
+        meta = {}
+        if of.is_table(doc.get(of.META_TABLE)):
+            for row in doc[of.META_TABLE]["data"]:
+                if isinstance(row.get("StringValue"), str):
+                    meta[row.get("MetaKey")] = row["StringValue"]
+        self.meta = meta
+        if not meta.get("model_namespace") and namespace:
+            meta["model_namespace"] = namespace
+        if not meta.get("model_namespace"):
+            raise OntologyFormError(
+                f"{what} has no __meta__ row model_namespace: the IRI every term of the ontology "
+                f"starts with (and model_iri, model_prefix beside it)")
+        self.namespace = _check_iri(meta["model_namespace"], "__meta__ model_namespace")
+        self.iri = _check_iri(meta.get("model_iri") or self.namespace.rstrip("#/"), "__meta__ model_iri")
+        self.prefix = meta.get("model_prefix") or ""
+        if self.prefix and not PREFIX_NAME.match(self.prefix):
+            raise OntologyFormError(f"__meta__ model_prefix {self.prefix!r} cannot be a prefix: letters, digits, _ and -")
+
+        self.things = _sorted(_rows(doc, "Things"), "ThingId")
+        self.thing = {t["ThingId"]: t for t in self.things}
+        for t in self.things:
+            if t["Kind"] not in ("class", "individual"):
+                raise OntologyFormError(f"Thing {t['ThingId']} is of kind {t['Kind']!r}; a thing is a class or an individual")
+        self.properties = _sorted(_rows(doc, "Properties"), "PropertyId")
+        self.property = {p["PropertyId"]: p for p in self.properties}
+        self.axioms = _rows(doc, "PropertyAxioms")
+        self.portrait_page = {}
+        if of.is_table(doc.get("Portraits")):
+            self.portrait_page = {r.get("PortraitId"): r.get("Page") for r in doc["Portraits"]["data"]}
+
+        # The outside vocabularies, when the rulebook has the tables.
+        self.has_links = of.is_table(doc.get("Vocabularies")) and of.is_table(doc.get("VocabularyLinks"))
+        self.vocabularies = _sorted(_rows(doc, "Vocabularies"), "VocabularyId") if self.has_links else []
+        self.vocabulary = {}
+        for v in self.vocabularies:
+            vid = v["VocabularyId"]
+            if not isinstance(vid, str) or not PREFIX_NAME.match(vid):
+                raise OntologyFormError(f"Vocabularies: {vid!r} is the prefix its terms are written with: letters, digits, _ and -")
+            if vid in self.vocabulary:
+                raise OntologyFormError(f"Vocabularies has two rows {vid}")
+            _check_iri(v.get("Namespace"), f"Vocabularies {vid}, Namespace")
+            self.vocabulary[vid] = v
+        self.links = _sorted(_rows(doc, "VocabularyLinks"), "VocabularyLinkId") if self.has_links else []
+
+        self.prefixes = []          # (prefix, namespace), the model's first
+        taken = {}
+        for prefix, namespace in [(self.prefix, self.namespace),
+                                  *((v["VocabularyId"], v["Namespace"]) for v in self.vocabularies),
+                                  *STANDARD_PREFIXES]:
+            if taken.get(prefix, namespace) != namespace:
+                raise OntologyFormError(
+                    f"The prefix {prefix or '(none)'} would name two namespaces, {taken[prefix]} and {namespace}: "
+                    f"rename the vocabulary, or the ontology's model_prefix")
+            if prefix not in taken:
+                taken[prefix] = namespace
+                self.prefixes.append((prefix, namespace))
+
+        # Each term's IRI: the outside term it IS, or its id in the ontology's own namespace.
+        self.thing_iri = {t["ThingId"]: self.namespace + quote(str(t["ThingId"]), safe=IRI_SAFE) for t in self.things}
+        self.property_iri = {p["PropertyId"]: self.namespace + quote(str(p["PropertyId"]), safe=IRI_SAFE)
+                             for p in self.properties if p["PropertyId"] != self.type_pid}
+        self.thing_links, self.property_links = {}, {}      # id -> [(relation curie, outside iri)]
+        identity = set()
+        for link in self.links:
+            lid = link["VocabularyLinkId"]
+            thing, prop = link.get("Thing"), link.get("Property")
+            if of._blank(thing) == of._blank(prop):
+                raise OntologyFormError(f"VocabularyLinks {lid}: a link is about one thing or one property")
+            if link.get("Vocabulary") not in self.vocabulary:
+                raise OntologyFormError(f"VocabularyLinks {lid} names the vocabulary {link.get('Vocabulary')!r}, which Vocabularies does not have")
+            if of._blank(link.get("LocalName")):
+                raise OntologyFormError(f"VocabularyLinks {lid} has no LocalName: the outside term's name")
+            outside = _check_iri(self.vocabulary[link["Vocabulary"]]["Namespace"] + str(link["LocalName"]), f"VocabularyLinks {lid}")
+            relation = link.get("Relation")
+            if not of._blank(thing):
+                if thing not in self.thing:
+                    raise OntologyFormError(f"VocabularyLinks {lid} is about {thing!r}, which is not in Things")
+                allowed = (IS, *CLASS_LINKS) if self.thing[thing]["Kind"] == "class" else (IS,)
+                iris, links, term = self.thing_iri, self.thing_links, thing
+            else:
+                if prop not in self.property or prop == self.type_pid:
+                    raise OntologyFormError(
+                        f"VocabularyLinks {lid} is about {prop!r}, which is not a property that can be linked "
+                        f"(the property of kind 'type' is rdf:type itself)")
+                allowed = (IS, *PROPERTY_LINKS)
+                iris, links, term = self.property_iri, self.property_links, prop
+            if relation not in allowed:
+                raise OntologyFormError(
+                    f"VocabularyLinks {lid}: the Relation {relation!r} is not one this can write for "
+                    f"{'a class' if allowed == (IS, *CLASS_LINKS) else 'an individual' if allowed == (IS,) else 'a property'}; "
+                    f"use {', '.join(allowed)}")
+            if relation == IS:
+                if (links is self.thing_links, term) in identity:
+                    raise OntologyFormError(f"VocabularyLinks {lid}: {term} already IS another outside term; a term has one IRI")
+                identity.add((links is self.thing_links, term))
+                iris[term] = outside
+            else:
+                links.setdefault(term, []).append((relation, outside))
+        seen = {}
+        for kind, iris in (("thing", self.thing_iri), ("property", self.property_iri)):
+            for term, iri in iris.items():
+                if iri in seen:
+                    raise OntologyFormError(f"{term} and {seen[iri]} would both be written {iri}")
+                seen[iri] = term
+        self.term_of_iri = {**{iri: ("thing", tid) for tid, iri in self.thing_iri.items()},
+                            **{iri: ("property", pid) for pid, iri in self.property_iri.items()}}
+
+        # The facts in effect, as the rulebook computed them; or, for an ontology the mapping has just written
+        # from a rulebook and nothing has built (``stated``), the facts it states: nothing switches one off.
+        statements = doc["Statements"]["data"]
+        if stated:
+            if any("IsInEffect" in s for s in statements):
+                raise OntologyFormError(f"{what} carries computed IsInEffect values: its facts in effect are those")
+            statements = [{**s, "IsInEffect": s["IsStated"] is True} for s in statements]
+        if any("IsInEffect" not in s for s in statements):
+            raise OntologyFormError(
+                f"{what}: Statements rows carry no IsInEffect value: build the ontology rulebook first "
+                f"(its computed values say which facts are in effect)")
+        self.facts = sorted((s for s in statements if s["IsInEffect"]),
+                            key=lambda s: (s["SortOrder"] if type(s.get("SortOrder")) is int else 10 ** 9, s["StatementId"]))
+
+    def datatype(self, pid: str) -> str:
+        datatype = self.property[pid].get("Datatype")
+        if datatype not in XSD_LEXICAL:
+            raise OntologyFormError(
+                f"Property {pid} holds values of the datatype {datatype!r}; this writes "
+                f"{', '.join(XSD_LEXICAL)}")
+        return datatype
+
+
+# A stored timestamp a rulebook may hold (docs/ERB-BUILD-PARAMETERS.md, erbDateTimeText): ISO 8601 or the Postgres
+# text form, with or without its offset, or a day alone. Each is written as the same instant in xsd:dateTime's own
+# spelling; a day alone is that day's first instant, with no zone (XML Schema's "local" time), as the rulebook said none.
+_STORED_TIMESTAMP = re.compile(
+    r"(?P<day>-?\d{4,}-\d{2}-\d{2})(?:[T ](?P<time>\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)"
+    r"(?P<zone>Z|[+-]\d{2}(?::?\d{2})?)?)?")
+
+
+def _xsd_timestamp(text: str) -> str | None:
+    found = _STORED_TIMESTAMP.fullmatch(text)
+    if not found:
+        return None
+    clock = found.group("time") or "00:00:00"
+    if len(clock) == 5:
+        clock += ":00"
+    zone = found.group("zone") or ""
+    if zone not in ("", "Z"):
+        zone = zone[:3] + ":" + (zone[3:].lstrip(":") or "00")
+    return f"{found.group('day')}T{clock}{zone}"
+
+
+def _lexical(datatype: str, text, where: str) -> str:
+    if not isinstance(text, str):
+        raise OntologyFormError(f"{where}: its value is {text!r}, not text")
+    if datatype == "xsd:dateTime":
+        text = _xsd_timestamp(text) or text
+    pattern = XSD_LEXICAL[datatype]
+    if pattern is not None and not re.fullmatch(pattern, text):
+        raise OntologyFormError(f"{where}: {text!r} is not a valid {datatype}")
+    return text
+
+
+# --------------------------------------------------------------------------- to_owl
+
+def _string(text) -> str:
+    out = str(text).replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
+    return f'"{out}"'
+
+
+def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None, stated: bool = False,
+           extra: list | None = None, functional: bool = False) -> str:
+    """An ontology-form rulebook as OWL 2 in Turtle. With ``switched``, only the axioms of
+    the rules that are switched on. ``namespace`` is the IRI every term starts with when the
+    rulebook's __meta__ names none; ``stated`` writes the stated facts of an ontology nothing has built.
+    ``extra`` is further triples the ontology form has no table for (domain_ontology.build gives them): each
+    (subject, predicate, object) in Turtle terms, ``{Name}`` standing for a class or property of this ontology,
+    an object ("literal", text, datatype) for a literal, and the object of erb:derivedFrom a plain text.
+    ``functional`` writes a property with one current value and no record kind as owl:FunctionalProperty: true for
+    a rulebook read through its cells (one cell, one value), false for an ontology-form rulebook of its own (South
+    Park's), whose one current value is the page's policy over its record of facts and which its engines do not
+    reason over as an axiom."""
+    o = _Ontology(rulebook, "The rulebook", namespace=namespace, stated=stated)
+    by_length = sorted(o.prefixes, key=lambda p: -len(p[1]))
+
+    def term(iri: str) -> str:
+        for prefix, namespace in by_length:
+            if iri.startswith(namespace) and LOCAL_NAME.match(iri[len(namespace):]):
+                return f"{prefix}:{iri[len(namespace):]}"
+        return f"<{iri}>"
+
+    thing = lambda tid: term(o.thing_iri[tid])          # noqa: E731
+    prop = lambda pid: term(o.property_iri[pid])        # noqa: E731
+
+    # Which axioms are written: all of them, or those of the rules that are switched on.
+    rule_of, enabled = {}, {}
+    if switched:
+        for name in ("FiringKinds", "Rules"):
+            if not of.is_table(rulebook.get(name)):
+                raise OntologyFormError(f"The rulebook has no {name} table: there is no telling which rules are switched on")
+        rule_of = {k["FiringKindId"]: k["Rule"] for k in rulebook["FiringKinds"]["data"]}
+        enabled = {r["RuleId"]: r["IsEnabled"] for r in rulebook["Rules"]["data"]}
+
+    def on(kind: str) -> bool:
+        if not switched:
+            return True
+        if kind not in rule_of or rule_of[kind] not in enabled:
+            raise OntologyFormError(f"The rulebook has no rule for {kind} (FiringKinds, Rules): there is no telling whether it is switched on")
+        return enabled[rule_of[kind]] is True
+
+    def kind_of(pid: str, where: str) -> str:
+        if pid not in o.property or pid == o.type_pid:
+            raise OntologyFormError(f"{where} names {pid!r}, which is not a property that can be in an axiom")
+        return o.property[pid]["PropertyKind"]
+
+    # ---- the axioms between properties
+    inverse_rows = [a for a in o.axioms if a["Kind"] == "inverse"]
+    mutual = {(a["Property"], a["First"]) for a in inverse_rows}
+    axioms = {p["PropertyId"]: {"inverse": [], "oneway": [], "broader": [], "chains": [], "disjoint": []} for p in o.properties}
+    for a in o.axioms:
+        aid, kind, pid, first, second = a["PropertyAxiomId"], a["Kind"], a["Property"], a["First"], a.get("Second")
+        kinds = [kind_of(named, f"Axiom {aid}") for named in (pid, first, second) if named is not None]
+        if kind in ("inverse", "chain") and set(kinds) != {"object"}:
+            raise OntologyFormError(f"Axiom {aid}: an inverse or a chain is between properties that link two things")
+        if len(set(kinds)) != 1:
+            raise OntologyFormError(f"Axiom {aid} names a property that links things and one that holds values")
+        if kind in ("inverse", "subproperty", "disjoint") and second is not None:
+            raise OntologyFormError(f"Axiom {aid} ({kind}) names a third property")
+        if kind == "chain" and second is None:
+            raise OntologyFormError(f"Axiom {aid}: a chain has two links")
+        if not on(kind):
+            continue
+        if kind == "inverse":
+            axioms[pid]["inverse" if (first, pid) in mutual else "oneway"].append(first)
+        elif kind == "subproperty":
+            axioms[pid]["broader"].append(first)
+        elif kind == "chain":
+            axioms[pid]["chains"].append((first, second))
+        elif kind == "disjoint":
+            axioms[pid]["disjoint"].append(first)
+        else:
+            raise OntologyFormError(f"Axiom {aid} is of kind {kind!r}; this writes inverse, subproperty, chain and disjoint")
+
+    # ---- the facts, by subject
+    said, types, about = {}, {}, set()      # subject -> {predicate: [objects]}, subject -> [classes]
+    blank_facts = 0
+    for s in o.facts:
+        sid, subject, pid, obj, value = s["StatementId"], s["Subject"], s["Property"], s.get("ObjectThing"), s.get("ObjectValue")
+        if subject not in o.thing:
+            raise OntologyFormError(f"Fact {sid} is about {subject!r}, which is not in Things")
+        if pid not in o.property:
+            raise OntologyFormError(f"Fact {sid} uses {pid!r}, which is not in Properties")
+        kind = o.property[pid]["PropertyKind"]
+        if kind == "type":
+            if obj not in o.thing or o.thing[obj]["Kind"] != "class":
+                raise OntologyFormError(f"Fact {sid} says {subject} is a {obj!r}, which is not a class")
+            types.setdefault(subject, []).append(thing(obj))
+        elif kind == "object":
+            if obj is None and of._blank(value):
+                blank_facts += 1        # an empty link says nothing
+                continue
+            if obj is None:
+                raise OntologyFormError(
+                    f"Fact {sid}: {pid} links two things, and its value {value!r} names no thing of the rulebook")
+            if obj not in o.thing:
+                raise OntologyFormError(f"Fact {sid} links to {obj!r}, which is not in Things")
+            said.setdefault(subject, {}).setdefault(prop(pid), []).append(thing(obj))
+            about.add(obj)
+        elif kind == "datatype":
+            if obj is not None:
+                raise OntologyFormError(f"Fact {sid}: {pid} holds a value, and the fact names the thing {obj!r}")
+            if value is None:
+                blank_facts += 1        # a blank cell says nothing
+                continue
+            datatype = OWL_DATATYPE.get(o.datatype(pid), o.datatype(pid))
+            said.setdefault(subject, {}).setdefault(prop(pid), []).append(
+                f"{_string(_lexical(datatype, value, f'Fact {sid}'))}^^{datatype}")
+        else:
+            raise OntologyFormError(f"Property {pid} is of kind {kind!r}; a property links things, holds values or states the class")
+        about.add(subject)
+
+    def block(subject: str, pairs: list) -> str:
+        lines = [f"    {predicate} {', '.join(objects)}" for predicate, objects in pairs if objects]
+        return f"{subject} {lines[0].strip()}" + "".join(f" ;\n{line}" for line in lines[1:]) + " .\n"
+
+    def links(found: list, relations: tuple) -> list:
+        return [(relation, [term(iri) for r, iri in found if r == relation]) for relation in relations]
+
+    out = [f"# {o.meta.get('model_title') or o.meta.get('title') or rulebook.get('Name') or 'An ontology'}\n"
+           f"# Generated from the rulebook by rulebook-to-ontology.\n"
+           f"# Change the rulebook, not this file."
+           + ("\n# Only the axioms of the rules that are switched on are written." if switched else "") + "\n"]
+    out.append("".join(f"@prefix {prefix}: <{namespace}> .\n" for prefix, namespace in o.prefixes))
+
+    # ---- the ontology itself
+    source_keys = ["source_app", "source_article"] + sorted(k for k in o.meta if k.startswith("model_source_"))
+    sources = [f"<{_check_iri(o.meta[k], f'__meta__ {k}')}>" for k in source_keys if o.meta.get(k)]
+    comment = ("Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: "
+               "every class, property, axiom and fact here is a row of that rulebook.")
+    if o.meta.get("model_comment"):
+        comment = o.meta["model_comment"]       # the ontology's own comment, as an ontology read back said it
+    elif o.meta.get("source_app"):
+        comment += (f" The rulebook is a rebuild of {o.meta['source_app']}"
+                    + (f", the work of {o.meta['source_author']}" if o.meta.get('source_author') else "")
+                    + ": this file was written from the rebuild and is not the author's own.")
+    label = o.meta.get("model_title") or o.meta.get("title") or (rulebook.get("Name") if isinstance(rulebook.get("Name"), str) else None)
+    out.append(block(f"<{o.iri}>", [("a", ["owl:Ontology"]), ("rdfs:label", [_string(label)] if label else []),
+                                    ("rdfs:comment", [_string(comment)]), ("dcterms:source", sources)]))
+    if sources:
+        out.append("dcterms:source a owl:AnnotationProperty .\n")
+
+    def thing_block(t: dict) -> str:
+        tid = t["ThingId"]
+        is_class = t["Kind"] == "class"
+        kinds = ["owl:Class"] if is_class else ["owl:NamedIndividual"]
+        if is_class and tid in about:
+            kinds.append("owl:NamedIndividual")
+        page = None if is_class or of._blank(t.get("Portrait")) else o.portrait_page.get(t["Portrait"])
+        return block(thing(tid), [
+            ("a", kinds + types.get(tid, [])),
+            ("rdfs:label", [_string(t["Label"])] if not of._blank(t.get("Label")) else []),
+            ("rdfs:seeAlso", [f"<{_check_iri(page, f'The portrait page of {tid}')}>"] if not of._blank(page) else []),
+            *links(o.thing_links.get(tid, []), CLASS_LINKS),
+            *said.get(tid, {}).items()])
+
+    out.append("# Classes\n\n" + "\n".join(thing_block(t) for t in o.things if t["Kind"] == "class"))
+
+    # ---- the properties
+    outside = {}        # iri -> its OWL type, by what links to it
+    for tid, found in o.thing_links.items():
+        for _, iri in found:
+            outside[iri] = "owl:Class"
+    blocks, erb_notes, uses_erb = [], {}, False
+    for p in o.properties:
+        pid, kind = p["PropertyId"], p["PropertyKind"]
+        if pid == o.type_pid:
+            continue
+        mine = axioms[pid]
+        if kind == "object":
+            # A link's Datatype, when it has one, is its key's (a rulebook's links are keys held as text): the
+            # property's range is the class it links to, so the datatype says nothing here.
+            kinds = ["owl:ObjectProperty"] + (["owl:FunctionalProperty"] if functional and p.get("HasOneCurrentValue") is True and of._blank(p.get("RecordKind")) else []) \
+                + [owl for flag, owl in (("IsSymmetric", "owl:SymmetricProperty"),
+                                                                    ("IsTransitive", "owl:TransitiveProperty"))
+                                              if p.get(flag) is True and on(FLAG_KINDS[flag])]
+            value_range = [thing(p["RangeClass"])] if not of._blank(p.get("RangeClass")) and on(RANGE_KIND) else []
+            owl_type = "owl:ObjectProperty"
+        elif kind == "datatype":
+            for flag in FLAG_KINDS:
+                if p.get(flag) is True:
+                    raise OntologyFormError(f"Property {pid} holds values and is marked {flag}; only a link between two things can be")
+            if not of._blank(p.get("RangeClass")):
+                raise OntologyFormError(f"Property {pid} holds values and has the range class {p['RangeClass']!r}; its range is its datatype")
+            kinds, owl_type = ["owl:DatatypeProperty"], "owl:DatatypeProperty"
+            if functional and p.get("HasOneCurrentValue") is True and of._blank(p.get("RecordKind")):
+                kinds.append("owl:FunctionalProperty")      # one cell per row; a record kind's one value is policy
+            value_range = [OWL_DATATYPE.get(o.datatype(pid), o.datatype(pid))]
+            if o.datatype(pid) in OWL_DATATYPE:
+                uses_erb = True
+                erb_notes[pid] = [("erb:datatype", [_string(o.datatype(pid))])]
+        else:
+            raise OntologyFormError(f"Property {pid} is of kind {kind!r}; a property links things, holds values or states the class")
+        for named in (p.get("DomainClass"), p.get("RangeClass")):
+            if not of._blank(named) and (named not in o.thing or o.thing[named]["Kind"] != "class"):
+                raise OntologyFormError(f"Property {pid} has the domain or range {named!r}, which is not a class")
+        for _, iri in o.property_links.get(pid, []):
+            if outside.get(iri, owl_type) != owl_type:
+                raise OntologyFormError(f"<{iri}> is linked from a property that links things and from one that holds values")
+            outside[iri] = owl_type
+        own_links = dict(links(o.property_links.get(pid, []), PROPERTY_LINKS))
+        blocks.append(block(prop(pid), [
+            ("a", kinds),
+            *erb_notes.get(pid, []),
+            ("rdfs:label", [_string(p["Label"])] if not of._blank(p.get("Label")) else []),
+            ("rdfs:domain", [thing(p["DomainClass"])] if not of._blank(p.get("DomainClass")) and on(DOMAIN_KIND) else []),
+            ("rdfs:range", value_range),
+            ("owl:inverseOf", [prop(q) for q in mine["inverse"]]),
+            ("rdfs:subPropertyOf", [prop(q) for q in mine["broader"]] + [f"[ owl:inverseOf {prop(q)} ]" for q in mine["oneway"]]
+             + own_links["rdfs:subPropertyOf"]),
+            ("owl:equivalentProperty", own_links["owl:equivalentProperty"]),
+            ("owl:propertyChainAxiom", [f"( {prop(first)} {prop(second)} )" for first, second in mine["chains"]]),
+            ("owl:propertyDisjointWith", [prop(q) for q in mine["disjoint"]])]))
+    out.append("# Properties\n\n" + "\n".join(blocks))
+    if extra:
+        known_prefixes = {prefix for prefix, _ in o.prefixes} | {"erb"}
+
+        def resolve(text, where: str) -> str:
+            if isinstance(text, tuple):
+                _, value, datatype = text
+                return _string(value) + (f"^^{datatype}" if datatype else "")
+            if not isinstance(text, str) or not text:
+                raise OntologyFormError(f"{where}: {text!r} is no term")
+            if text.startswith("{") and text.endswith("}"):
+                name = text[1:-1]
+                if name in o.thing:
+                    return thing(name)
+                if name in o.property:
+                    return prop(name)
+                raise OntologyFormError(f"{where} names {name!r}, which is no class, individual or property of the ontology")
+            if text.startswith("<") and text.endswith(">"):
+                return f"<{_check_iri(text[1:-1], where)}>"
+            if ":" in text and text.split(":", 1)[0] in known_prefixes:
+                return text
+            raise OntologyFormError(f"{where}: {text!r} is neither {{Name}}, <iri> nor a known prefix:name")
+
+        lines, notes = [], []
+        for number, (subject, predicate, obj) in enumerate(extra, 1):
+            where = f"Further axiom {number} ({subject} {predicate} ...)"
+            if subject == "#turtle":
+                lines.append(predicate.strip() + "\n")       # Turtle kept as it is (blank nodes)
+                continue
+            if predicate == "erb:derivedFrom":
+                notes.append(f"{resolve(subject, where)} erb:derivedFrom {_string(obj)} .\n")
+                uses_erb = True
+            else:
+                lines.append(f"{resolve(subject, where)} {resolve(predicate, where)} {resolve(obj, where)} .\n")
+        if lines:
+            out.append("# Said by the rulebook beyond the ontology form (class axioms, ERBOntologyAxioms)\n\n" + "".join(lines))
+        if notes:
+            out.append("# Where each term of this ontology came from in the rulebook\n\n" + "".join(notes))
+    if uses_erb:
+        out[1] += f"@prefix erb: <{ERB_NS}> .\n"
+        out.append("# What the rulebook says that OWL has no word for\n\n"
+                   "erb:datatype a owl:AnnotationProperty ;\n"
+                   "    rdfs:comment \"The rulebook's own datatype of a property whose values OWL 2 holds as another "
+                   "(a date is the xsd:dateTime of its first instant).\" .\n"
+                   "erb:derivedFrom a owl:AnnotationProperty ;\n"
+                   "    rdfs:comment \"Where in the rulebook this term comes from: a table, a field, or a row of "
+                   "ERBTables or ERBFields that says what it is.\" .\n")
+
+    own = set(o.term_of_iri)
+    declared = sorted((iri for iri in outside if iri not in own), key=lambda iri: (outside[iri], iri))
+    if declared:
+        out.append("# Terms of other vocabularies that the links above name\n\n"
+                   + "".join(f"{term(iri)} a {outside[iri]} .\n" for iri in declared))
+
+    individuals = [t for t in o.things if t["Kind"] == "individual"]
+    if individuals:
+        out.append("# Individuals, and the facts stated about each\n\n" + "\n".join(thing_block(t) for t in individuals))
+    if blank_facts:
+        out.append(f"# {blank_facts} fact{'s' if blank_facts != 1 else ''} in effect hold{'' if blank_facts != 1 else 's'} "
+                   f"no value (a blank cell) and say{'' if blank_facts != 1 else 's'} nothing here.\n")
+    return "\n".join(out)
+
+
+# --------------------------------------------------------------------------- from_owl
+
+def _rdflib():
+    try:
+        import rdflib
+    except ImportError:
+        raise OntologyFormError("Reading an OWL file needs the Python package rdflib, which is not installed: "
+                                "pip install rdflib")
+    return rdflib
+
+
+def _parse(turtle_text: str):
+    rdflib = _rdflib()
+    # A literal is kept as the file writes it ("05" stays "05"): rdflib would otherwise rewrite it.
+    # A value that does not fit its datatype is refused below, by name; rdflib's own remark about
+    # it on the way in is not the place.
+    before, chatter = rdflib.NORMALIZE_LITERALS, logging.getLogger("rdflib.term")
+    level = chatter.level
+    rdflib.NORMALIZE_LITERALS = False
+    chatter.setLevel(logging.ERROR)
+    try:
+        graph = rdflib.Graph()
+        try:
+            graph.parse(data=turtle_text, format="turtle")
+        except Exception as error:       # rdflib raises its own parser errors, and plain ones
+            raise OntologyFormError(f"The file is not Turtle that can be read: {error}")
+    finally:
+        rdflib.NORMALIZE_LITERALS = before
+        chatter.setLevel(level)
+    return graph
+
+
+def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
+    """A Turtle file laid over a base ontology rulebook: ``(ontology_document, report)``.
+
+    The document is the base with its things, properties, axioms, vocabulary links and stated
+    facts brought in line with the file. A changed table carries stored rows only (its computed
+    values, and the candidate rows, are the next build's and the generator's). ``report`` has
+    ``refused`` (what the model cannot hold), ``ignored`` (annotations it has no place for) and
+    ``changes`` (per table, the keys added, removed and changed; of Statements, the stated facts).
+    The file is the whole ontology: a thing, a property or a fact it does not name is removed or
+    switched off, as ``changes`` then says. With anything refused the file
+    is refused whole (``OwlRefused``) unless ``partial`` is true.
+    """
+    _rdflib()
+    from rdflib import BNode, Literal, URIRef
+    from rdflib.collection import Collection
+    from rdflib.namespace import OWL, RDF, RDFS, XSD
+
+    g = _parse(turtle_text)
+    o = _Ontology(base, "The base ontology")
+    refused, ignored, consumed = [], [], set()
+    built_in = tuple(NS[prefix] for prefix in ("owl", "rdf", "rdfs", "xsd"))      # the language's own terms
+    file_namespaces = sorted(((prefix, str(namespace)) for prefix, namespace in g.namespaces()), key=lambda p: -len(p[1]))
+    vocab_namespaces = sorted(((v["VocabularyId"], v["Namespace"]) for v in o.vocabularies), key=lambda p: -len(p[1]))
+
+    def take(*triples):
+        consumed.update(triples)
+
+    def refuse(line, *triples):
+        refused.append(line)
+        consumed.update(triples)
+
+    def ignore(line, *triples):
+        ignored.append(line)
+        consumed.update(triples)
+
+    # ---- which IRIs are the ontology's own terms, and which are outside terms it only links to
+    link_predicates = {RDFS.subClassOf, OWL.equivalentClass, RDFS.subPropertyOf, OWL.equivalentProperty}
+    declaring = {OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty}
+    annotation_properties = {RDFS.comment, RDFS.seeAlso, RDFS.isDefinedBy, OWL.versionInfo, OWL.deprecated,
+                             *g.subjects(RDF.type, OWL.AnnotationProperty)}
+    ontologies = set(g.subjects(RDF.type, OWL.Ontology))
+    # A property used only on the file's own header annotates the file, declared or not.
+    annotation_properties |= {p for p in set(g.predicates()) if not str(p).startswith(built_in)
+                              and all(s in ontologies for s in g.subjects(p, None))}
+    candidates = set()
+    for s, p, x in g:
+        # What an annotation points at (a page, a source) is not a term; nor is anything on the file's header.
+        nodes = () if s in ontologies else (s,) if p in annotation_properties or p == RDFS.label else (s, p, x)
+        for node in nodes:
+            if isinstance(node, URIRef) and not str(node).startswith(built_in) and node not in ontologies \
+                    and node not in annotation_properties:
+                candidates.add(node)
+
+    def is_own(node) -> bool:
+        iri = str(node)
+        if iri.startswith(o.namespace) or iri in o.term_of_iri:
+            return True
+        if any(True for _ in g.triples((None, node, None))):
+            return True
+        for _, p, x in g.triples((node, None, None)):
+            if not (p == RDF.type and x in declaring):
+                return True
+        linked = False
+        for s, p, _ in g.triples((None, None, node)):
+            if p in annotation_properties or p == RDFS.label or s in ontologies:
+                continue
+            if p in link_predicates and isinstance(s, URIRef):
+                linked = True
+            else:
+                return True
+        return not linked           # declared and never linked to: a term of the ontology's own
+
+    own = {node for node in candidates if is_own(node)}
+    outside_only = candidates - own
+
+    def show(node) -> str:
+        if isinstance(node, URIRef):
+            found = terms.get(node)
+            if found:
+                return found[1]
+            return g.namespace_manager.normalizeUri(node)
+        if isinstance(node, Literal):
+            return (_string(str(node)) + (f"@{node.language}" if node.language else "")
+                    + (f"^^{g.namespace_manager.normalizeUri(node.datatype)}" if node.datatype is not None else ""))
+        return "a nameless node"
+
+    def split(node, namespaces):
+        iri = str(node)
+        for prefix, namespace in namespaces:
+            if iri.startswith(namespace) and len(iri) > len(namespace):
+                return prefix, namespace, iri[len(namespace):]
+        return None
+
+    def refuse_term(node, line):
+        triples = [t for t in g if node in t]
+        refuse(f"{line} ({len(triples)} statement{'s' if len(triples) != 1 else ''} of the file name{'' if len(triples) != 1 else 's'} it)", *triples)
+
+    def written(node) -> str:
+        return g.namespace_manager.normalizeUri(node)
+
+    # ---- each own term: its kind and its id
+    terms = {}                  # node -> ("thing" | "property", id)
+    kinds = {}                  # node -> class | individual | object | datatype
+    new_identity = {}           # node -> (vocabulary id, local name), for a term that IS an outside term
+    used_ids = {}
+    for node in sorted(own, key=str):
+        declared = set(g.objects(node, RDF.type))
+        is_predicate = any(True for _ in g.triples((None, node, None)))
+        property_kinds = [k for k, owl in (("object", OWL.ObjectProperty), ("datatype", OWL.DatatypeProperty)) if owl in declared]
+        if len(property_kinds) == 2 or (property_kinds and OWL.Class in declared):
+            refuse_term(node, f"{written(node)} is declared as two kinds of term at once; a term is a class, an "
+                              f"individual, a property that links things or one that holds values")
+            continue
+        if is_predicate and not property_kinds:
+            refuse_term(node, f"{written(node)} is used as a property, and the file does not say whether it links two "
+                              f"things (owl:ObjectProperty) or holds values (owl:DatatypeProperty)")
+            continue
+        used_as_class = any(True for p in (RDF.type, RDFS.domain, RDFS.range) for _ in g.triples((None, p, node)))
+        kind = property_kinds[0] if property_kinds else "class" if OWL.Class in declared or used_as_class else "individual"
+        what = "property" if property_kinds else "thing"
+        known = o.term_of_iri.get(str(node))
+        if known:
+            tid = known[1]
+        elif str(node).startswith(o.namespace):
+            tid = unquote(str(node)[len(o.namespace):])
+        else:
+            found = split(node, vocab_namespaces)
+            if found is None:
+                refuse_term(node, f"{written(node)} is used as one of the ontology's own terms, and its namespace is "
+                                  f"neither the ontology's ({o.namespace}) nor a vocabulary's the rulebook has (Vocabularies)")
+                continue
+            tid = unquote(found[2])
+            new_identity[node] = (found[0], found[2])
+        if not tid:
+            refuse_term(node, f"{written(node)} has no name after its namespace")
+            continue
+        was = o.thing[tid]["Kind"] if tid in o.thing else o.property[tid]["PropertyKind"] if tid in o.property else None
+        if was is not None and was != kind:
+            refuse_term(node, f"{tid} is {_a(kind)} in the file and {_a(was)} in the rulebook; remove it from the rulebook "
+                              f"first if the file is right")
+            continue
+        twin = used_ids.get(("thing", tid)) or used_ids.get(("property", tid))
+        if twin is not None:
+            refuse_term(node, f"{written(node)} and {written(twin)} would both be named {tid}")
+            continue
+        if kind != "individual" and not of.NAME_PATTERN.match(tid):
+            refuse_term(node, f"{tid!r} cannot name a {'class' if kind == 'class' else 'property'} here: letters, digits "
+                              f"and _ only, starting with a letter")
+            continue
+        used_ids[(what, tid)] = node
+        terms[node] = (what, tid)
+        kinds[node] = kind
+
+    def own_thing(node, kind=None):
+        found = terms.get(node)
+        return found[1] if found and found[0] == "thing" and (kind is None or kinds[node] == kind) else None
+
+    def own_property(node, kind=None):
+        found = terms.get(node)
+        return found[1] if found and found[0] == "property" and (kind is None or kinds[node] == kind) else None
+
+    # ---- the ontology's own header: about the file, not about the world
+    expected_header = set()
+    try:
+        expected_header = {t for t in _parse(to_owl(base)) if t[0] == URIRef(o.iri)}
+    except OntologyFormError:
+        pass
+    for node in ontologies:
+        for t in g.triples((node, None, None)):
+            if t[1] == OWL.imports:
+                refuse(f"The file imports {show(t[2])}; an import is not followed, so what that ontology says is not here", t)
+            elif t in expected_header or (t[1] == RDF.type and t[2] == OWL.Ontology):
+                take(t)
+            else:
+                ignore(f"The file's own header says {show(t[1])} {show(t[2])}; the rulebook keeps its own title and sources", t)
+    for node in g.subjects(RDF.type, OWL.AnnotationProperty):
+        take((node, RDF.type, OWL.AnnotationProperty))
+
+    # ---- declarations, labels and annotations of each term
+    labels, flags = {}, {}
+    characteristic = {OWL.FunctionalProperty: "functional (at most one value)", OWL.InverseFunctionalProperty: "inverse functional",
+                      OWL.ReflexiveProperty: "reflexive", OWL.IrreflexiveProperty: "irreflexive", OWL.AsymmetricProperty: "asymmetric"}
+    type_facts = []
+    for node, (what, tid) in sorted(terms.items(), key=lambda kv: str(kv[0])):
+        kind = kinds[node]
+        for t in g.triples((node, RDF.type, None)):
+            x = t[2]
+            if x in declaring or x == OWL.NamedIndividual:
+                take(t)
+            elif x in (OWL.SymmetricProperty, OWL.TransitiveProperty):
+                if kind == "object":
+                    flags.setdefault(tid, set()).add("IsSymmetric" if x == OWL.SymmetricProperty else "IsTransitive")
+                    take(t)
+                else:
+                    refuse(f"{tid} is declared {show(x)}; only a property that links two things can be", t)
+            elif x in characteristic:
+                refuse(f"{tid} is declared {characteristic[x]}; the model has no such rule"
+                       + (" (a property with one current value is the page's policy, not owl:FunctionalProperty)"
+                          if x == OWL.FunctionalProperty else ""), t)
+            elif what == "thing" and own_thing(x, "class"):
+                type_facts.append((tid, own_thing(x, "class"), t))
+            elif x == OWL.Thing:
+                ignore(f"{tid} a owl:Thing says nothing: every individual is one", t)
+            elif isinstance(x, BNode):
+                pass        # a class expression: named with the other nameless structures below
+            elif what == "property":
+                refuse(f"{tid} is declared a {show(x)}: not something the model holds for a property", t)
+            else:
+                refuse(f"{tid} is a {show(x)}; {show(x)} is not a class of this ontology", t)
+        found = list(g.triples((node, RDFS.label, None)))
+        plain = [t for t in found if isinstance(t[2], Literal) and t[2].language is None and t[2].datatype in (None, XSD.string)]
+        for t in found:
+            if t not in plain:
+                ignore(f"The label {show(t[2])} of {tid} has a language or a datatype; a label here is plain text", t)
+        if plain:
+            plain.sort(key=lambda t: str(t[2]))
+            current = o.thing.get(tid, {}).get("Label") if what == "thing" else o.property.get(tid, {}).get("Label")
+            chosen = next((t for t in plain if str(t[2]) == current), plain[0])
+            labels[(what, tid)] = str(chosen[2])
+            take(chosen)
+            for t in plain:
+                if t != chosen:
+                    ignore(f"{tid} has a second label, {show(t[2])}; a term has one", t)
+        for t in g.triples((node, RDFS.seeAlso, None)):
+            page = o.portrait_page.get(o.thing.get(tid, {}).get("Portrait")) if what == "thing" else None
+            if page is not None and str(t[2]) == page:
+                take(t)
+            else:
+                ignore(f"{tid} rdfs:seeAlso {show(t[2])}: the rulebook links a thing to a page through its portrait, "
+                       f"and has no portrait with that page", t)
+        for predicate in annotation_properties - {RDFS.seeAlso}:
+            for t in g.triples((node, predicate, None)):
+                ignore(f"{tid} {show(predicate)} {show(t[2])}: an annotation the model has no field for", t)
+    for node in outside_only:
+        for t in g.triples((node, RDF.type, None)):
+            take(t)             # the declaration of a term that is only linked to
+
+    # ---- the outside vocabularies and the links to them
+    new_vocabularies = {}       # id -> namespace
+
+    def vocabulary_of(node, triple):
+        found = split(node, vocab_namespaces)
+        if found:
+            return found[0], found[2]
+        for prefix, namespace in file_namespaces:
+            iri = str(node)
+            if prefix and iri.startswith(namespace) and len(iri) > len(namespace) and PREFIX_NAME.match(prefix):
+                if o.vocabulary.get(prefix, {}).get("Namespace", namespace) != namespace or \
+                        new_vocabularies.get(prefix, namespace) != namespace or prefix == o.prefix \
+                        or NS.get(prefix, namespace) != namespace:
+                    refuse(f"{show(node)}: its prefix {prefix} already names another namespace in the rulebook", triple)
+                    return None
+                new_vocabularies[prefix] = namespace
+                return prefix, iri[len(namespace):]
+        refuse(f"{show(triple[0])} is linked to {show(node)}, and no prefix of the file names that term's vocabulary", triple)
+        return None
+
+    link_rows = {}              # VocabularyLinkId -> the link's values
+
+    def add_link(term_kind, tid, relation, vocabulary, local):
+        lid = f"{tid}~{vocabulary}:{local}"
+        link_rows[lid] = {"VocabularyLinkId": lid, "Thing": tid if term_kind == "thing" else None,
+                          "Property": tid if term_kind == "property" else None, "Relation": relation,
+                          "Vocabulary": vocabulary, "LocalName": local}
+
+    for node, (what, tid) in terms.items():
+        if not str(node).startswith(o.namespace):
+            if node in new_identity:
+                add_link(what, tid, IS, *new_identity[node])
+            else:
+                found = split(node, vocab_namespaces)
+                if found is None:
+                    raise OntologyFormError(f"{tid} is written {node} in the rulebook, in no vocabulary it lists")
+                add_link(what, tid, IS, found[0], found[2])
+
+    relation_of = {RDFS.subClassOf: "rdfs:subClassOf", OWL.equivalentClass: "owl:equivalentClass",
+                   RDFS.subPropertyOf: "rdfs:subPropertyOf", OWL.equivalentProperty: "owl:equivalentProperty"}
+
+    # ---- the axioms
+    domains, ranges, datatypes = {}, {}, {}
+    axiom_rows = {}
+
+    def axiom(kind, pid, first, second=None, suffix=""):
+        aid = f"{kind}:{pid}{suffix}"
+        axiom_rows[aid] = {"PropertyAxiomId": aid, "Kind": kind, "Property": pid, "First": first, "Second": second}
+
+    for node, (what, tid) in sorted(terms.items(), key=lambda kv: str(kv[0])):
+        kind = kinds[node]
+        if what == "thing":
+            if kind != "class":
+                continue
+            for predicate in (RDFS.subClassOf, OWL.equivalentClass):
+                for t in g.triples((node, predicate, None)):
+                    x = t[2]
+                    if x in outside_only:
+                        if not o.has_links:
+                            refuse(f"{tid} {relation_of[predicate]} {show(x)}: the rulebook has no VocabularyLinks table to hold a link to another vocabulary", t)
+                            continue
+                        found = vocabulary_of(x, t)
+                        if found:
+                            add_link("thing", tid, relation_of[predicate], *found)
+                            take(t)
+                    elif own_thing(x, "class"):
+                        refuse(f"{tid} {relation_of[predicate]} {own_thing(x, 'class')}: the model has no rule between two of "
+                               f"the ontology's own classes (no subclass reasoning)", t)
+            continue
+        for t in g.triples((node, RDFS.domain, None)):
+            x = t[2]
+            if own_thing(x, "class") is None:
+                if not isinstance(x, BNode):
+                    refuse(f"{tid} has the domain {show(x)}, which is not a class of this ontology", t)
+            elif tid in domains:
+                refuse(f"{tid} has a second domain, {own_thing(x, 'class')}; a property here has one", t)
+            else:
+                domains[tid] = own_thing(x, "class")
+                take(t)
+        for t in g.triples((node, RDFS.range, None)):
+            x = t[2]
+            if kind == "datatype":
+                curie = f"xsd:{str(x)[len(NS['xsd']):]}" if isinstance(x, URIRef) and str(x).startswith(NS["xsd"]) else None
+                if curie not in XSD_LEXICAL:
+                    if not isinstance(x, BNode):
+                        refuse(f"{tid} holds values of {show(x)}; the model holds {', '.join(XSD_LEXICAL)}", t)
+                elif tid in datatypes:
+                    refuse(f"{tid} has a second datatype, {curie}; a property here has one", t)
+                else:
+                    datatypes[tid] = curie
+                    take(t)
+            elif own_thing(x, "class") is None:
+                if not isinstance(x, BNode):
+                    refuse(f"{tid} has the range {show(x)}, which is not a class of this ontology", t)
+            elif tid in ranges:
+                refuse(f"{tid} has a second range, {own_thing(x, 'class')}; a property here has one", t)
+            else:
+                ranges[tid] = own_thing(x, "class")
+                take(t)
+        for t in g.triples((node, OWL.inverseOf, None)):
+            other = own_property(t[2], "object")
+            if kind != "object" or other is None:
+                refuse(f"{tid} owl:inverseOf {show(t[2])}: an inverse is between two properties of this ontology that link things", t)
+            else:
+                # owl:inverseOf holds both ways; the model's inverse rule is one row each way.
+                for a, b in ((tid, other), (other, tid)):
+                    if f"inverse:{a}" in axiom_rows and axiom_rows[f"inverse:{a}"]["First"] != b:
+                        refuse(f"{a} has a second inverse, {b}; a property here has one", t)
+                        break
+                else:
+                    axiom("inverse", tid, other)
+                    axiom("inverse", other, tid)
+                    take(t)
+        for t in g.triples((node, RDFS.subPropertyOf, None)):
+            x = t[2]
+            if x in outside_only:
+                if not o.has_links:
+                    refuse(f"{tid} rdfs:subPropertyOf {show(x)}: the rulebook has no VocabularyLinks table to hold a link to another vocabulary", t)
+                    continue
+                found = vocabulary_of(x, t)
+                if found:
+                    add_link("property", tid, "rdfs:subPropertyOf", *found)
+                    take(t)
+            elif own_property(x):
+                if kinds[x] != kind:
+                    refuse(f"{tid} rdfs:subPropertyOf {own_property(x)}: one links things and the other holds values", t)
+                elif own_property(x) == tid:
+                    refuse(f"{tid} rdfs:subPropertyOf itself says nothing", t)
+                else:
+                    axiom("subproperty", tid, own_property(x), suffix=f"~{own_property(x)}")
+                    take(t)
+            elif isinstance(x, BNode):
+                # P rdfs:subPropertyOf [ owl:inverseOf Q ]: the model's one-way inverse row.
+                inner = list(g.triples((x, None, None)))
+                other = own_property(inner[0][2], "object") if len(inner) == 1 and inner[0][1] == OWL.inverseOf else None
+                if kind != "object" or other is None:
+                    continue
+                if f"inverse:{tid}" in axiom_rows and axiom_rows[f"inverse:{tid}"]["First"] != other:
+                    refuse(f"{tid} has a second inverse, {other}; a property here has one", t, *inner)
+                else:
+                    axiom("inverse", tid, other)
+                    take(t, *inner)
+        for t in g.triples((node, OWL.equivalentProperty, None)):
+            x = t[2]
+            if x in outside_only and o.has_links:
+                found = vocabulary_of(x, t)
+                if found:
+                    add_link("property", tid, "owl:equivalentProperty", *found)
+                    take(t)
+            elif own_property(x):
+                refuse(f"{tid} owl:equivalentProperty {own_property(x)}: the model has no rule that makes two of the "
+                       f"ontology's own properties the same (state each as a subproperty of the other)", t)
+        for t in g.triples((node, OWL.propertyChainAxiom, None)):
+            cells = []
+            try:
+                members = list(Collection(g, t[2]))
+            except Exception:
+                members = None
+            walk = t[2]
+            while members is not None and walk != RDF.nil:
+                cells.extend(g.triples((walk, None, None)))
+                walk = g.value(walk, RDF.rest)
+                if walk is None:
+                    members = None
+            links = [own_property(m, "object") for m in members] if members is not None else []
+            if kind != "object" or members is None or len(links) != 2 or None in links:
+                refuse(f"{tid} has a property chain of {len(members or [])} link{'s' if len(members or []) != 1 else ''}"
+                       f"{'' if members is None or None not in links else ' that names something other than a property of this ontology'}; "
+                       f"a chain here is two properties that link things", t, *cells)
+            elif f"chain:{tid}" in axiom_rows:
+                refuse(f"{tid} has a second property chain; a property here has one", t, *cells)
+            else:
+                axiom("chain", tid, links[0], links[1])
+                take(t, *cells)
+        for t in g.triples((node, OWL.propertyDisjointWith, None)):
+            other = own_property(t[2])
+            if other is None or kinds[t[2]] != kind:
+                refuse(f"{tid} owl:propertyDisjointWith {show(t[2])}: a disjoint pair is two properties of this ontology of one kind", t)
+            elif f"disjoint:{other}~{tid}" in axiom_rows or other == tid:
+                ignore(f"{tid} owl:propertyDisjointWith {other} says again what {other} owl:propertyDisjointWith {tid} says; "
+                       f"one row holds it", t)
+            else:
+                axiom("disjoint", tid, other, suffix=f"~{other}")
+                take(t)
+
+    # ---- the facts
+    facts = {}                  # statement id -> (subject, property, object thing, value)
+    for subject, klass, t in type_facts:
+        facts[of.statement_id(subject, o.type_pid, klass, None)] = (subject, o.type_pid, klass, None)
+        take(t)
+    for node, (what, pid) in sorted(terms.items(), key=lambda kv: str(kv[0])):
+        if what != "property":
+            continue
+        kind = kinds[node]
+        for t in sorted(g.triples((None, node, None)), key=lambda t: (str(t[0]), str(t[2]))):
+            s, _, x = t
+            subject = own_thing(s)
+            if subject is None:
+                refuse(f"{show(s)} {pid} {show(x)}: {show(s)} is not a thing of this ontology", t)
+            elif kind == "object":
+                obj = own_thing(x)
+                if obj is None:
+                    refuse(f"{subject} {pid} {show(x)}: {pid} links two things, and {show(x)} is not a thing of this ontology", t)
+                else:
+                    facts[of.statement_id(subject, pid, obj, None)] = (subject, pid, obj, None)
+                    take(t)
+            else:
+                datatype = datatypes.get(pid) or (o.property.get(pid, {}).get("Datatype") if pid in o.property else None)
+                if not isinstance(x, Literal) or x.language is not None:
+                    refuse(f"{subject} {pid} {show(x)}: {pid} holds a value, a plain literal of its datatype", t)
+                elif datatype not in XSD_LEXICAL:
+                    refuse(f"{subject} {pid} {show(x)}: the file gives {pid} no datatype (rdfs:range), so the value cannot be read", t)
+                elif f"xsd:{str(x.datatype or XSD.string)[len(NS['xsd']):]}" != datatype:
+                    refuse(f"{subject} {pid} {show(x)}: {pid} holds {datatype} values", t)
+                elif XSD_LEXICAL[datatype] is not None and not re.fullmatch(XSD_LEXICAL[datatype], str(x)):
+                    refuse(f"{subject} {pid} {show(x)}: not a valid {datatype}", t)
+                else:
+                    facts[of.statement_id(subject, pid, None, str(x))] = (subject, pid, None, str(x))
+                    take(t)
+    dropped = set()             # properties the file leaves unusable
+    for pid in sorted({pid for what, pid in terms.values() if what == "property"}):
+        if kinds[used_ids[("property", pid)]] == "datatype" and pid not in datatypes:
+            if pid in o.property and o.property[pid].get("Datatype") in XSD_LEXICAL:
+                datatypes[pid] = o.property[pid]["Datatype"]        # the file does not say; the rulebook's stays
+            else:
+                refused.append(f"{pid} holds values, and the file gives it no datatype (rdfs:range xsd:...)")
+                dropped.add(pid)
+
+    # A property with one current value holds one fact per thing: the page's policy, kept.
+    single = {}
+    for sid, (subject, pid, obj, value) in sorted(facts.items()):
+        if pid in o.property and o.property[pid].get("HasOneCurrentValue") is True and pid != o.type_pid:
+            single.setdefault((subject, pid), []).append(sid)
+    for (subject, pid), sids in single.items():
+        if len(sids) > 1:
+            refused.append(f"{subject} has {len(sids)} values of {pid} in the file; {pid} keeps one current value per thing here")
+            for sid in sids:
+                del facts[sid]
+
+    # ---- whatever is left says something the model has no place for
+    structures = {OWL.Restriction: "a restriction (a class defined by what its members' properties are)",
+                  OWL.AllDisjointClasses: "a set of disjoint classes", OWL.AllDifferent: "a statement that individuals differ",
+                  OWL.AllDisjointProperties: "a set of disjoint properties", OWL.NegativePropertyAssertion: "a negative fact",
+                  OWL.Axiom: "an annotation on an axiom", OWL.Class: "a class expression"}
+    reading = {OWL.sameAs: "two names for one thing (the model keeps every thing apart)", OWL.differentFrom: "two things said to differ",
+               OWL.disjointWith: "two disjoint classes", OWL.unionOf: "a union of classes", OWL.intersectionOf: "an intersection of classes",
+               OWL.complementOf: "a complement of a class", OWL.oneOf: "a class given by listing its members",
+               OWL.hasKey: "a key", OWL.disjointUnionOf: "a disjoint union"}
+    left = sorted((t for t in g if t not in consumed), key=lambda t: (str(t[0]), str(t[1]), str(t[2])))
+    nameless = {}
+    for t in left:
+        s, p, x = t
+        if isinstance(s, BNode):
+            nameless.setdefault(s, []).append(t)
+    referenced = {x for _, _, x in left if isinstance(x, BNode)}
+    for t in left:
+        s, p, x = t
+        if isinstance(s, BNode):
+            continue
+        if isinstance(x, BNode):
+            inner = _closure(nameless, x)
+            what = next((structures[k] for _, pp, k in inner if pp == RDF.type and k in structures), None) \
+                or next((reading[pp] for _, pp, _ in inner if pp in reading), "a nameless structure")
+            refuse(f"{show(s)} {show(p)} {what}: the model has no place for it", t, *inner)
+        elif p in reading:
+            refuse(f"{show(s)} {show(p)} {show(x)}: {reading[p]}; the model has no such rule", t)
+        elif p in annotation_properties:
+            ignore(f"{show(s)} {show(p)} {show(x)}: an annotation the model has no field for", t)
+        else:
+            refuse(f"{show(s)} {show(p)} {show(x)}: not something this ontology's model holds", t)
+    for root in sorted((b for b in nameless if b not in referenced), key=str):
+        inner = [t for t in _closure(nameless, root) if t not in consumed]
+        if inner:
+            what = next((structures[k] for _, pp, k in inner if pp == RDF.type and k in structures), "a nameless structure")
+            refuse(f"The file holds {what}: the model has no place for it", *inner)
+    still = [t for t in g if t not in consumed]
+    if still:
+        raise AssertionError(f"from_owl left {len(still)} statements of the file without a line; first: {still[0]}")
+
+    report = {"refused": refused, "ignored": ignored, "changes": {}}
+    if refused and not partial:
+        raise OwlRefused(report)
+
+    # ---- the file's rows in the ontology's tables (T), read as concept tables, laid over the base
+    document = json.loads(of._dumps(base))
+    things_t, props_t = document["Things"], document["Properties"]
+    next_sort = max([t["SortOrder"] for t in o.things if type(t.get("SortOrder")) is int] + [0])
+    thing_rows = []
+    file_things = {tid: kinds[node] for node, (what, tid) in terms.items() if what == "thing"}
+    for tid in [*(t["ThingId"] for t in o.things if t["ThingId"] in file_things),
+                *sorted(t for t in file_things if t not in o.thing)]:
+        row = dict(o.thing[tid]) if tid in o.thing else {f["name"]: None for f in of.stored_fields(things_t)}
+        if tid not in o.thing:
+            next_sort += 1
+            row.update({"ThingId": tid, "Label": tid, "SortOrder": next_sort})
+        row["Kind"] = file_things[tid]
+        if ("thing", tid) in labels:
+            row["Label"] = labels[("thing", tid)]
+        thing_rows.append(row)
+    next_sort = max([p["SortOrder"] for p in o.properties if type(p.get("SortOrder")) is int] + [0])
+    property_rows = [dict(o.property[o.type_pid])]
+    file_properties = {pid: kinds[node] for node, (what, pid) in terms.items() if what == "property" and pid not in dropped}
+    for pid in [*(p["PropertyId"] for p in o.properties if p["PropertyId"] in file_properties),
+                *sorted(p for p in file_properties if p not in o.property)]:
+        old = o.property.get(pid, {})
+        row = dict(old) if old else {f["name"]: None for f in of.stored_fields(props_t)}
+        if not old:
+            next_sort += 1
+            row.update({"PropertyId": pid, "HasOneCurrentValue": False, "SortOrder": next_sort})
+        kind = file_properties[pid]
+        row.update({
+            "PropertyKind": kind,
+            "Datatype": of._keep_blank(datatypes.get(pid) if kind == "datatype" else None, old.get("Datatype")),
+            "DomainClass": domains.get(pid), "RangeClass": ranges.get(pid),
+            **{flag: flag in flags.get(pid, ()) for flag in FLAG_KINDS if flag in row}})
+        if ("property", pid) in labels:
+            row["Label"] = labels[("property", pid)]
+        property_rows.append(row)
+    for row in property_rows:
+        for field in ("DomainClass", "RangeClass"):
+            if row.get(field) is not None and row[field] not in file_things:
+                row[field] = None       # its class was refused with the rest of what named it
+    base_axioms = [a["PropertyAxiomId"] for a in o.axioms]
+    kept_axioms = {aid: a for aid, a in axiom_rows.items()
+                   if all(named is None or named in file_properties for named in (a["Property"], a["First"], a["Second"]))}
+    axiom_data = [kept_axioms[aid] for aid in [*(a for a in base_axioms if a in kept_axioms),
+                                               *sorted(a for a in kept_axioms if a not in base_axioms)]]
+    base_statements = {s["StatementId"]: s for s in base["Statements"]["data"]}
+    position = max([s["SortOrder"] for s in base_statements.values() if type(s.get("SortOrder")) is int] + [0])
+    statement_rows = []
+    for sid, (subject, pid, obj, value) in sorted(facts.items()):
+        if subject not in file_things or (obj is not None and obj not in file_things) or \
+                (pid != o.type_pid and pid not in file_properties):
+            continue
+        old = base_statements.get(sid)
+        if old is not None:
+            statement_rows.append({**old, "IsInEffect": True})
+        else:
+            position += 1
+            statement_rows.append({"StatementId": sid, "Graph": document["Graphs"]["data"][0]["GraphId"], "Subject": subject,
+                                   "Property": pid, "ObjectThing": obj, "ObjectValue": value, "IsStated": True,
+                                   "SortOrder": position, "IsInEffect": True})
+    document["Things"] = {**things_t, "data": thing_rows}
+    document["Properties"] = {**props_t, "data": property_rows}
+    document["PropertyAxioms"] = {**document["PropertyAxioms"], "data": axiom_data}
+    document["Statements"] = {**document["Statements"], "data": statement_rows}
+    result = of.inject(of.extract(document), base=base)
+
+    # ---- the vocabularies and the links, which are not concepts: set here
+    if o.has_links:
+        vocabularies_t, links_t = base["Vocabularies"], base["VocabularyLinks"]
+        vocabulary_rows = [dict(v) for v in _rows(base, "Vocabularies")]
+        position = max([v["SortOrder"] for v in vocabulary_rows if type(v.get("SortOrder")) is int] + [0])
+        for vid, namespace in sorted(new_vocabularies.items()):
+            if any(link["Vocabulary"] == vid for link in link_rows.values()):
+                position += 1
+                row = {f["name"]: None for f in of.stored_fields(vocabularies_t)}
+                row.update({"VocabularyId": vid, "Label": vid, "Namespace": namespace, "SortOrder": position})
+                vocabulary_rows.append(row)
+        alive_things = {t["ThingId"] for t in result["Things"]["data"]}
+        alive_properties = {p["PropertyId"] for p in result["Properties"]["data"]}
+        wanted = {lid: link for lid, link in link_rows.items()
+                  if (link["Thing"] is None or link["Thing"] in alive_things)
+                  and (link["Property"] is None or link["Property"] in alive_properties)}
+        old_links = {link["VocabularyLinkId"]: link for link in _rows(base, "VocabularyLinks")}
+        position = max([link["SortOrder"] for link in old_links.values() if type(link.get("SortOrder")) is int] + [0])
+        link_data = []
+        for lid in [*(lid for lid in old_links if lid in wanted), *sorted(lid for lid in wanted if lid not in old_links)]:
+            row = dict(old_links[lid]) if lid in old_links else {f["name"]: None for f in of.stored_fields(links_t)}
+            row.update(wanted[lid])
+            if lid not in old_links:
+                position += 1
+                row["SortOrder"] = position
+            link_data.append(row)
+        for name, table, rows in (("Vocabularies", vocabularies_t, vocabulary_rows), ("VocabularyLinks", links_t, link_data)):
+            result[name] = table if rows == _rows(base, name) else {**table, "data": rows}
+
+    for name in ("Things", "Properties", "PropertyAxioms", "Statements", "Vocabularies", "VocabularyLinks"):
+        if of.is_table(base.get(name)) and result[name] is not base[name]:
+            key = base[name]["schema"][0]["name"]
+            before = {r[key]: of._stored_row(base[name], r) for r in base[name]["data"]}
+            after = {r[key]: of._stored_row(result[name], r) for r in result[name]["data"]}
+            # Of Statements, the facts: a candidate nobody stated comes and goes with its things.
+            counts = (lambda row: row.get("IsStated") is True) if name == "Statements" else (lambda row: True)
+            change = {"added": sorted(k for k in after if k not in before and counts(after[k])),
+                      "removed": sorted(k for k in before if k not in after and counts(before[k])),
+                      "changed": sorted(k for k in after if k in before and after[k] != before[k])}
+            if any(change.values()):
+                report["changes"][name] = change
+    return result, report
+
+
+def _a(kind: str) -> str:
+    return {"class": "a class", "individual": "an individual", "object": "a property that links things",
+            "datatype": "a property that holds values", "type": "the property that states the class"}.get(kind, kind)
+
+
+def _closure(nameless: dict, root) -> list:
+    """Every statement reachable from a nameless node through nameless nodes."""
+    out, queue, seen = [], [root], set()
+    while queue:
+        node = queue.pop()
+        if node in seen:
+            continue
+        seen.add(node)
+        for t in nameless.get(node, []):
+            out.append(t)
+            if t[2] in nameless:
+                queue.append(t[2])
+    return out
+
+
+# --------------------------------------------------------------------------- command line
+
+def main(argv: list) -> int:
+    try:
+        return _main(argv)
+    except OwlRefused as error:
+        print(str(error), file=sys.stderr)
+        for line in error.report["ignored"]:
+            print(f"  (ignored) {line}", file=sys.stderr)
+        return 1
+    except OntologyFormError as error:
+        print(str(error), file=sys.stderr)
+        return 1
+
+
+def _main(argv: list) -> int:
+    flags = {a for a in argv if a.startswith("--")}
+    args = [a for a in argv if not a.startswith("--")]
+    unknown = flags - {"--switched", "--partial"}
+    if unknown:
+        raise OntologyFormError(f"Unknown option {', '.join(sorted(unknown))}")
+    if len(args) == 3 and args[0] == "export":
+        Path(args[2]).write_text(to_owl(of.read_rulebook(Path(args[1])), switched="--switched" in flags), encoding="utf-8")
+        return 0
+    if len(args) == 4 and args[0] == "import":
+        document, report = from_owl(Path(args[1]).read_text(encoding="utf-8"), of.read_rulebook(Path(args[2])),
+                                    partial="--partial" in flags)
+        of.write_rulebook(document, Path(args[3]))
+        for line in report["refused"]:
+            print(f"refused: {line}", file=sys.stderr)
+        for line in report["ignored"]:
+            print(f"ignored: {line}", file=sys.stderr)
+        sys.stdout.write(of._dumps(report["changes"]) + "\n")
+        return 0
+    print(__doc__.split("\n\n")[-2], file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

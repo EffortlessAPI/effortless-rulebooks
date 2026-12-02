@@ -73,6 +73,9 @@ import {
   erbCoalesce,
   erbTry,
   erbIsError,
+  erbNotFound,
+  erbWhen,
+  erbDatevalue,
   erbLower,
   erbUpper,
   erbTrim,
@@ -2261,12 +2264,259 @@ export function loadPageTextsRows(file: string): PageTextsRow[] {
   return loadRows(file, { fields: pageTextsFieldTypes }) as unknown as PageTextsRow[];
 }
 
+// =============================================================================
+// ERBTABLES TABLE
+// The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts).
+// =============================================================================
+
+/** A row in the ERBTables table. */
+export interface ERBTablesRow {
+  /** The table this row is about, by name. */
+  erb_table_id: string | null;
+  /** The table this row is about. */
+  table_name: string | null;
+  /** What the table is in the ontology: class, individuals, relationship, records, property or none (rulebook-to-ontology). */
+  ontology_role: string | null;
+  /** The class or property the table is in the ontology, and so its IRI. */
+  ontology_label: string | null;
+  /** For a relationship or records table: the field naming who the fact is about. */
+  subject_field: string | null;
+  /** For a relationship table: the field naming the other individual. */
+  object_field: string | null;
+  /** For a records table: the field holding the value. */
+  value_field: string | null;
+  /** A yes/no field: a row is a stated fact only when it is TRUE. */
+  stated_field: string | null;
+  /** The property read from the other end (owl:inverseOf). */
+  inverse_label: string | null;
+  /** A yes/no field: the row is stated as the inverse property when it is TRUE. */
+  inverse_stated_field: string | null;
+  /** The relationship holds both ways (owl:SymmetricProperty). */
+  is_symmetric: boolean | null;
+  /** The relationship carries through (owl:TransitiveProperty). */
+  is_transitive: boolean | null;
+  /** The broader property (rdfs:subPropertyOf). */
+  sub_property_of: string | null;
+  /** A property that never links the same pair (owl:propertyDisjointWith). */
+  disjoint_with: string | null;
+  /** The two properties whose chain gives this one (owl:propertyChainAxiom), comma-separated. */
+  chain_of: string | null;
+  /** The class of what the property is said of (rdfs:domain). */
+  domain_class: string | null;
+  /** The class of what the property links to (rdfs:range). */
+  range_class: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBTablesFieldTypes: Record<string, FieldType> = {
+  erb_table_id: "*string",
+  table_name: "*string",
+  ontology_role: "*string",
+  ontology_label: "*string",
+  subject_field: "*string",
+  object_field: "*string",
+  value_field: "*string",
+  stated_field: "*string",
+  inverse_label: "*string",
+  inverse_stated_field: "*string",
+  is_symmetric: "*bool",
+  is_transitive: "*bool",
+  sub_property_of: "*string",
+  disjoint_with: "*string",
+  chain_of: "*string",
+  domain_class: "*string",
+  range_class: "*string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBTables(tc: ERBTablesRow): ERBTablesRow {
+  return tc;
+}
+
+/** Reads ERBTables rows from a JSON array file. */
+export function loadERBTablesRows(file: string): ERBTablesRow[] {
+  return loadRows(file, { fields: eRBTablesFieldTypes }) as unknown as ERBTablesRow[];
+}
+
+// =============================================================================
+// ERBFIELDS TABLE
+// The Schema module's row per field, with what each field is in the ontology, where the structure does not say it.
+// =============================================================================
+
+/** A row in the ERBFields table. */
+export interface ERBFieldsRow {
+  /** The field this row is about, as Table.Field. */
+  erb_field_id: string | null;
+  /** The table of the field. */
+  erb_table: string | null;
+  /** The field this row is about. */
+  field_name: string | null;
+  /** What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology). */
+  ontology_role: string | null;
+  /** The property the field is in the ontology, and so its IRI. */
+  ontology_label: string | null;
+  /** For a type field: the class a TRUE value says the individual belongs to. */
+  type_of: string | null;
+  /** For a seeAlso link: the field of the linked row holding the page. */
+  value_field: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBFieldsFieldTypes: Record<string, FieldType> = {
+  erb_field_id: "*string",
+  erb_table: "*string",
+  field_name: "*string",
+  ontology_role: "*string",
+  ontology_label: "*string",
+  type_of: "*string",
+  value_field: "*string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBFields(tc: ERBFieldsRow): ERBFieldsRow {
+  return tc;
+}
+
+/** Reads ERBFields rows from a JSON array file. */
+export function loadERBFieldsRows(file: string): ERBFieldsRow[] {
+  return loadRows(file, { fields: eRBFieldsFieldTypes }) as unknown as ERBFieldsRow[];
+}
+
+// =============================================================================
+// VOCABULARIES TABLE
+// The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none.
+// =============================================================================
+
+/** A row in the Vocabularies table. */
+export interface VocabulariesRow {
+  /** Key of the vocabulary; also the prefix its terms are written with. */
+  vocabulary_id: string;
+  /** The vocabulary's name. */
+  label: string;
+  /** The IRI every term of the vocabulary starts with. */
+  namespace: string;
+  /** Where the vocabulary is described. */
+  homepage: string | null;
+  /** Position in the list. */
+  sort_order: number;
+  _erb_errors?: Record<string, string>;
+}
+
+const vocabulariesFieldTypes: Record<string, FieldType> = {
+  vocabulary_id: "string",
+  label: "string",
+  namespace: "string",
+  homepage: "*string",
+  sort_order: "int",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeVocabularies(tc: VocabulariesRow): VocabulariesRow {
+  return tc;
+}
+
+/** Reads Vocabularies rows from a JSON array file. */
+export function loadVocabulariesRows(file: string): VocabulariesRow[] {
+  return loadRows(file, { fields: vocabulariesFieldTypes }) as unknown as VocabulariesRow[];
+}
+
+// =============================================================================
+// VOCABULARYLINKS TABLE
+// How this ontology's terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation 'is'); every other term is written in this ontology's own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary's term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL.
+// =============================================================================
+
+/** A row in the VocabularyLinks table. */
+export interface VocabularyLinksRow {
+  /** Key: term~prefix:name. */
+  vocabulary_link_id: string;
+  /** The class or individual of this ontology the link is about; blank when it is about a property. */
+  thing: string | null;
+  /** The property of this ontology the link is about; blank when it is about a thing. */
+  property: string | null;
+  /** 'is' when the term IS the outside term: it is written with that IRI and no other. Otherwise the predicate that links it to the outside term: rdfs:subClassOf, owl:equivalentClass, rdfs:subPropertyOf or owl:equivalentProperty. */
+  relation: string;
+  /** The outside vocabulary. */
+  vocabulary: string;
+  /** The outside term's name within its vocabulary. */
+  local_name: string;
+  /** Position in the list. */
+  sort_order: number;
+  _erb_errors?: Record<string, string>;
+}
+
+const vocabularyLinksFieldTypes: Record<string, FieldType> = {
+  vocabulary_link_id: "string",
+  thing: "*string",
+  property: "*string",
+  relation: "string",
+  vocabulary: "string",
+  local_name: "string",
+  sort_order: "int",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeVocabularyLinks(tc: VocabularyLinksRow): VocabularyLinksRow {
+  return tc;
+}
+
+/** Reads VocabularyLinks rows from a JSON array file. */
+export function loadVocabularyLinksRows(file: string): VocabularyLinksRow[] {
+  return loadRows(file, { fields: vocabularyLinksFieldTypes }) as unknown as VocabularyLinksRow[];
+}
+
+// =============================================================================
+// WORLDCASES TABLE
+// Cases that show the town read in the open world (OWL 2 RL) and in the closed world (SHACL over the rows in hand), each on a copy of the town with its Edits made.
+// =============================================================================
+
+/** A row in the WorldCases table. */
+export interface WorldCasesRow {
+  /** The case, by a short name. */
+  world_case_id: string | null;
+  /** The case in a few words. */
+  title: string | null;
+  /** What is asked of the town. */
+  question: string | null;
+  /** The change made to a copy of the town before both readings are taken, as JSON: [{op: insert | patch | remove, table, key, values}]. Empty: the town as it is. */
+  edits: string | null;
+  /** What the open-world reading (OWL 2 RL over the town as an ontology) answers, in plain words. */
+  open_world_says: string | null;
+  /** What the closed-world reading (SHACL, or a query over the rows in hand) answers, in plain words. */
+  closed_world_says: string | null;
+  /** Why the two differ, or why they agree. */
+  lesson: string | null;
+  /** The order the cases are shown in. */
+  sort_order: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const worldCasesFieldTypes: Record<string, FieldType> = {
+  world_case_id: "*string",
+  title: "*string",
+  question: "*string",
+  edits: "*string",
+  open_world_says: "*string",
+  closed_world_says: "*string",
+  lesson: "*string",
+  sort_order: "*int",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeWorldCases(tc: WorldCasesRow): WorldCasesRow {
+  return tc;
+}
+
+/** Reads WorldCases rows from a JSON array file. */
+export function loadWorldCasesRows(file: string): WorldCasesRow[] {
+  return loadRows(file, { fields: worldCasesFieldTypes }) as unknown as WorldCasesRow[];
+}
+
 /** Bounds the runner's passes over the dataset. */
 export const calculatedFieldCount = 94;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
-  { name: "__meta__", file: "__meta__", rulebookRows: 8, fields: __meta__FieldTypes,
+  { name: "__meta__", file: "__meta__", rulebookRows: 12, fields: __meta__FieldTypes,
     columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
     stored: ["meta_key", "value_type", "string_value", "json_value"],
     compute: (row: any) => compute__meta__(row as __meta__Row),
@@ -2482,10 +2732,40 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeFactPatterns(row as FactPatternsRow),
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 126, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 165, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", name: "Name", text: "Text" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBTables", file: "erb_tables", rulebookRows: 17, fields: eRBTablesFieldTypes,
+    columns: { erb_table_id: "ERBTableId", table_name: "TableName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", subject_field: "SubjectField", object_field: "ObjectField", value_field: "ValueField", stated_field: "StatedField", inverse_label: "InverseLabel", inverse_stated_field: "InverseStatedField", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", sub_property_of: "SubPropertyOf", disjoint_with: "DisjointWith", chain_of: "ChainOf", domain_class: "DomainClass", range_class: "RangeClass" },
+    stored: ["erb_table_id", "table_name", "ontology_role", "ontology_label", "subject_field", "object_field", "value_field", "stated_field", "inverse_label", "inverse_stated_field", "is_symmetric", "is_transitive", "sub_property_of", "disjoint_with", "chain_of", "domain_class", "range_class"],
+    compute: (row: any) => computeERBTables(row as ERBTablesRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 7, fields: eRBFieldsFieldTypes,
+    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", value_field: "ValueField" },
+    stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "value_field"],
+    compute: (row: any) => computeERBFields(row as ERBFieldsRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "Vocabularies", file: "vocabularies", rulebookRows: 4, fields: vocabulariesFieldTypes,
+    columns: { vocabulary_id: "VocabularyId", label: "Label", namespace: "Namespace", homepage: "Homepage", sort_order: "SortOrder" },
+    stored: ["vocabulary_id", "label", "namespace", "homepage", "sort_order"],
+    compute: (row: any) => computeVocabularies(row as VocabulariesRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 18, fields: vocabularyLinksFieldTypes,
+    columns: { vocabulary_link_id: "VocabularyLinkId", thing: "Thing", property: "Property", relation: "Relation", vocabulary: "Vocabulary", local_name: "LocalName", sort_order: "SortOrder" },
+    stored: ["vocabulary_link_id", "thing", "property", "relation", "vocabulary", "local_name", "sort_order"],
+    compute: (row: any) => computeVocabularyLinks(row as VocabularyLinksRow),
+    lookups: [],
+    aggregations: [] },
+  { name: "WorldCases", file: "world_cases", rulebookRows: 5, fields: worldCasesFieldTypes,
+    columns: { world_case_id: "WorldCaseId", title: "Title", question: "Question", edits: "Edits", open_world_says: "OpenWorldSays", closed_world_says: "ClosedWorldSays", lesson: "Lesson", sort_order: "SortOrder" },
+    stored: ["world_case_id", "title", "question", "edits", "open_world_says", "closed_world_says", "lesson", "sort_order"],
+    compute: (row: any) => computeWorldCases(row as WorldCasesRow),
     lookups: [],
     aggregations: [] },
 ];

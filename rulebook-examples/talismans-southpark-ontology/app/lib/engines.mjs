@@ -71,11 +71,12 @@ let packages = null;
 export const pythonEnv = () => ({ ...process.env, PYTHONPATH: [PYDEPS, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) });
 export function ensurePythonPackages() {
   if (!packages) {
-    const check = ['-c', 'import rdflib, pyoxigraph'];
+    // rdflib and pyoxigraph for the OWL engine; pyshacl (with owlrl) for the town's open- and closed-world readings.
+    const check = ['-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'];
     packages = run('python3', check, { env: pythonEnv() }).catch(() =>
-      run('python3', ['-m', 'pip', 'install', '--quiet', '--target', PYDEPS, 'rdflib', 'pyoxigraph'], { timeoutMs: 300000 })
+      run('python3', ['-m', 'pip', 'install', '--quiet', '--target', PYDEPS, 'rdflib', 'pyoxigraph', 'pyshacl'], { timeoutMs: 300000 })
         .then(() => run('python3', check, { env: pythonEnv() }))
-        .catch((e) => { throw new Error(`OWL needs the Python packages rdflib and pyoxigraph, and they could not be installed here: ${e.message}`); }));
+        .catch((e) => { throw new Error(`OWL needs the Python packages rdflib, pyoxigraph and pyshacl, and they could not be installed here: ${e.message}`); }));
     packages.catch(() => { packages = null; });
   }
   return packages;

@@ -13,14 +13,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "JsonValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "The value as JSON when ValueType is 'object' or 'array'."}
     ],
     "data": [
-      {"MetaKey": "title", "ValueType": "string", "StringValue": "Talisman's South Park ontology, as Schema, Data, Lookups, Aggregations and Formulas", "JsonValue": null},
+      {"MetaKey": "form", "ValueType": "string", "StringValue": "sdlaf-of-an-ontology", "JsonValue": null},
+      {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The rows are her stated facts, cast and rule switches as the ontology rulebook beside this folder states them (tools/ontology-to-sdlaf.mjs writes them, and so does Make v1 in the app): her page's ten built-in facts, and every rule switched off, as her page starts. Subproperty, Transitive and the ancestries they conclude are this rebuild's additions, as in the ontology form (../effortless-rulebook/).", "JsonValue": null},
+      {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null},
+      {"MetaKey": "model_title", "ValueType": "string", "StringValue": "Talisman's South Park ontology explainer, with a rulebook underneath", "JsonValue": null},
       {"MetaKey": "source_article", "ValueType": "string", "StringValue": "https://jessicatalisman.substack.com/p/what-is-an-ontology", "JsonValue": null},
       {"MetaKey": "source_app", "ValueType": "string", "StringValue": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/", "JsonValue": null},
       {"MetaKey": "source_author", "ValueType": "string", "StringValue": "Jessica Talisman, Intentional Arrangement", "JsonValue": null},
+      {"MetaKey": "model_namespace", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#", "JsonValue": null},
+      {"MetaKey": "model_iri", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/southpark", "JsonValue": null},
+      {"MetaKey": "model_prefix", "ValueType": "string", "StringValue": "southpark", "JsonValue": null},
       {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.", "JsonValue": null},
-      {"MetaKey": "form", "ValueType": "string", "StringValue": "sdlaf-of-an-ontology", "JsonValue": null},
-      {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The rows are her stated facts, cast and rule switches as the ontology rulebook beside this folder states them (tools/ontology-to-sdlaf.mjs writes them, and so does Make v1 in the app): her page's ten built-in facts, and every rule switched off, as her page starts. Subproperty, Transitive and the ancestries they conclude are this rebuild's additions, as in the ontology form (../effortless-rulebook/).", "JsonValue": null},
-      {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null}
+      {"MetaKey": "title", "ValueType": "string", "StringValue": "Talisman's South Park ontology, as Schema, Data, Lookups, Aggregations and Formulas", "JsonValue": null}
     ]
   },
   "Reasoning": {
@@ -906,7 +910,176 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "rules-added-title", "Text": "Two more rules, added by this rebuild"},
       {"PageTextId": "incomplete-note", "Text": "Not finished: {count} {what}. The rules are applied six times over and these need more. What is shown is right; the list is not complete."},
       {"PageTextId": "group-Ancestries", "Text": "Family"},
-      {"PageTextId": "grid-candidates", "Text": "{count} candidate rows"}
+      {"PageTextId": "grid-candidates", "Text": "{count} candidate rows"},
+      {"PageTextId": "tab-ontology", "Text": "The town as an ontology"},
+      {"PageTextId": "ontology-hint", "Text": "The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town's own ERBTables and ERBFields rows, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once."},
+      {"PageTextId": "ontology-download-owl", "Text": "Download the town as OWL (Turtle)"},
+      {"PageTextId": "ontology-download-shacl", "Text": "Download its SHACL checks"},
+      {"PageTextId": "ontology-terms-title", "Text": "Properties, and where each came from"},
+      {"PageTextId": "ontology-terms-hint", "Text": "Each property and its axioms, as the tool wrote them from the town. One cell per individual makes a property functional; a relationship table makes a property, with what its ERBTables row says."},
+      {"PageTextId": "ontology-worlds-title", "Text": "Two readings of the same town"},
+      {"PageTextId": "ontology-worlds-hint", "Text": "The open world (OWL 2 RL): what is not stated is not known, and conclusions only add. The closed world (SHACL over the rows in hand): what is not there counts as not there."},
+      {"PageTextId": "cases-title", "Text": "Open world and closed world, case by case"},
+      {"PageTextId": "cases-hint", "Text": "Each case makes its change on a copy of the town (the town itself is not changed) and asks both readings."},
+      {"PageTextId": "onto-links", "Text": "links two things"},
+      {"PageTextId": "onto-holds", "Text": "holds a value"},
+      {"PageTextId": "onto-functional", "Text": "functional (one cell)"},
+      {"PageTextId": "onto-one-current", "Text": "one current value (a check)"},
+      {"PageTextId": "onto-symmetric", "Text": "symmetric"},
+      {"PageTextId": "onto-transitive", "Text": "transitive"},
+      {"PageTextId": "onto-inverse", "Text": "inverse of {first}"},
+      {"PageTextId": "onto-subproperty", "Text": "narrower than {first}"},
+      {"PageTextId": "onto-chain", "Text": "chain of {first} then {second}"},
+      {"PageTextId": "onto-disjoint", "Text": "never with {first}"},
+      {"PageTextId": "onto-domain", "Text": "said of a {class}"},
+      {"PageTextId": "onto-range", "Text": "links to a {class}"},
+      {"PageTextId": "onto-from", "Text": "From: {from}"},
+      {"PageTextId": "onto-edit-hint", "Text": "To change what a table or field is in the ontology, edit its row of ERBTables or ERBFields under The whole model."},
+      {"PageTextId": "world-open", "Text": "Open world (OWL 2 RL)"},
+      {"PageTextId": "world-closed", "Text": "Closed world (SHACL, as stated)"},
+      {"PageTextId": "world-closed-after", "Text": "Closed world, after the open-world conclusions are added"},
+      {"PageTextId": "world-consistent", "Text": "Consistent; {count} facts concluded."},
+      {"PageTextId": "world-inconsistent", "Text": "Inconsistent: a rule that ends in a contradiction fired."},
+      {"PageTextId": "world-concluded", "Text": "The {count} conclusions"},
+      {"PageTextId": "world-no-violations", "Text": "No violations."},
+      {"PageTextId": "case-ask", "Text": "Ask both worlds"},
+      {"PageTextId": "case-asking", "Text": "Asking both worlds..."},
+      {"PageTextId": "case-nothing", "Text": "Nothing."},
+      {"PageTextId": "case-edits", "Text": "On a copy of the town, with {count} change(s):"},
+      {"PageTextId": "case-as-is", "Text": "The town as it is."},
+      {"PageTextId": "case-added", "Text": "Concluded now that was not before"},
+      {"PageTextId": "case-gone", "Text": "No longer concluded"},
+      {"PageTextId": "case-violations-now", "Text": "Violations"}
+    ]
+  },
+  "ERBTables": {
+    "Description": "The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts).",
+    "schema": [
+      {"name": "ERBTableId", "datatype": "string", "type": "raw", "nullable": true, "Description": "The table this row is about, by name."},
+      {"name": "TableName", "datatype": "string", "type": "raw", "nullable": true, "Description": "The table this row is about."},
+      {"name": "OntologyRole", "datatype": "string", "type": "raw", "nullable": true, "Description": "What the table is in the ontology: class, individuals, relationship, records, property or none (rulebook-to-ontology)."},
+      {"name": "OntologyLabel", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class or property the table is in the ontology, and so its IRI."},
+      {"name": "SubjectField", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a relationship or records table: the field naming who the fact is about."},
+      {"name": "ObjectField", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a relationship table: the field naming the other individual."},
+      {"name": "ValueField", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a records table: the field holding the value."},
+      {"name": "StatedField", "datatype": "string", "type": "raw", "nullable": true, "Description": "A yes/no field: a row is a stated fact only when it is TRUE."},
+      {"name": "InverseLabel", "datatype": "string", "type": "raw", "nullable": true, "Description": "The property read from the other end (owl:inverseOf)."},
+      {"name": "InverseStatedField", "datatype": "string", "type": "raw", "nullable": true, "Description": "A yes/no field: the row is stated as the inverse property when it is TRUE."},
+      {"name": "IsSymmetric", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "The relationship holds both ways (owl:SymmetricProperty)."},
+      {"name": "IsTransitive", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "The relationship carries through (owl:TransitiveProperty)."},
+      {"name": "SubPropertyOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "The broader property (rdfs:subPropertyOf)."},
+      {"name": "DisjointWith", "datatype": "string", "type": "raw", "nullable": true, "Description": "A property that never links the same pair (owl:propertyDisjointWith)."},
+      {"name": "ChainOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "The two properties whose chain gives this one (owl:propertyChainAxiom), comma-separated."},
+      {"name": "DomainClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class of what the property is said of (rdfs:domain)."},
+      {"name": "RangeClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class of what the property links to (rdfs:range)."}
+    ],
+    "data": [
+      {"ERBTableId": "Individuals", "TableName": "Individuals", "OntologyRole": "individuals", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "Parenthoods", "TableName": "Parenthoods", "OntologyRole": "relationship", "OntologyLabel": "isParentOf", "SubjectField": "Parent", "ObjectField": "Child", "ValueField": null, "StatedField": "IsStatedAsParentOf", "InverseLabel": "isChildOf", "InverseStatedField": "IsStatedAsChildOf", "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": "isAncestorOf", "DisjointWith": "isSpouseOf", "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "Marriages", "TableName": "Marriages", "OntologyRole": "relationship", "OntologyLabel": "isSpouseOf", "SubjectField": "PartnerA", "ObjectField": "PartnerB", "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "Friendships", "TableName": "Friendships", "OntologyRole": "relationship", "OntologyLabel": "isFriendOf", "SubjectField": "FriendA", "ObjectField": "FriendB", "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "Enrollments", "TableName": "Enrollments", "OntologyRole": "relationship", "OntologyLabel": "attends", "SubjectField": "Student", "ObjectField": "School", "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Person", "RangeClass": "School"},
+      {"ERBTableId": "Grandparenthoods", "TableName": "Grandparenthoods", "OntologyRole": "property", "OntologyLabel": "isGrandparentOf", "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": "isParentOf, isParentOf", "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "Ancestries", "TableName": "Ancestries", "OntologyRole": "relationship", "OntologyLabel": "isAncestorOf", "SubjectField": "Ancestor", "ObjectField": "Descendant", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": true, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "GradeLevelRecords", "TableName": "GradeLevelRecords", "OntologyRole": "records", "OntologyLabel": "hasGradeLevel", "SubjectField": "Individual", "ObjectField": null, "ValueField": "GradeLevel", "StatedField": "IsOn", "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Person", "RangeClass": null},
+      {"ERBTableId": "RoleRecords", "TableName": "RoleRecords", "OntologyRole": "records", "OntologyLabel": "hasRole", "SubjectField": "Individual", "ObjectField": null, "ValueField": "Role", "StatedField": "IsOn", "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Person", "RangeClass": null},
+      {"ERBTableId": "Reasoning", "TableName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "Portraits", "TableName": "Portraits", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "AncestryPaths", "TableName": "AncestryPaths", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "OtherFacts", "TableName": "OtherFacts", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "OtherProperties", "TableName": "OtherProperties", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "FactPatterns", "TableName": "FactPatterns", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "PageTexts", "TableName": "PageTexts", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "WorldCases", "TableName": "WorldCases", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null}
+    ]
+  },
+  "ERBFields": {
+    "Description": "The Schema module's row per field, with what each field is in the ontology, where the structure does not say it.",
+    "schema": [
+      {"name": "ERBFieldId", "datatype": "string", "type": "raw", "nullable": true, "Description": "The field this row is about, as Table.Field."},
+      {"name": "ERBTable", "datatype": "string", "type": "raw", "nullable": true, "Description": "The table of the field."},
+      {"name": "FieldName", "datatype": "string", "type": "raw", "nullable": true, "Description": "The field this row is about."},
+      {"name": "OntologyRole", "datatype": "string", "type": "raw", "nullable": true, "Description": "What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology)."},
+      {"name": "OntologyLabel", "datatype": "string", "type": "raw", "nullable": true, "Description": "The property the field is in the ontology, and so its IRI."},
+      {"name": "TypeOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a type field: the class a TRUE value says the individual belongs to."},
+      {"name": "ValueField", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a seeAlso link: the field of the linked row holding the page."}
+    ],
+    "data": [
+      {"ERBFieldId": "Individuals.Label", "ERBTable": "Individuals", "FieldName": "Label", "OntologyRole": "label", "OntologyLabel": null, "TypeOf": null, "ValueField": null},
+      {"ERBFieldId": "Individuals.IsAssertedPerson", "ERBTable": "Individuals", "FieldName": "IsAssertedPerson", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Person", "ValueField": null},
+      {"ERBFieldId": "Individuals.IsAssertedSchool", "ERBTable": "Individuals", "FieldName": "IsAssertedSchool", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "School", "ValueField": null},
+      {"ERBFieldId": "Individuals.Age", "ERBTable": "Individuals", "FieldName": "Age", "OntologyRole": "property", "OntologyLabel": "hasAge", "TypeOf": null, "ValueField": null},
+      {"ERBFieldId": "Individuals.Portrait", "ERBTable": "Individuals", "FieldName": "Portrait", "OntologyRole": "seeAlso", "OntologyLabel": null, "TypeOf": null, "ValueField": "Page"},
+      {"ERBFieldId": "Individuals.SortOrder", "ERBTable": "Individuals", "FieldName": "SortOrder", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null},
+      {"ERBFieldId": "Individuals.Reasoning", "ERBTable": "Individuals", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null}
+    ]
+  },
+  "Vocabularies": {
+    "Description": "The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none.",
+    "schema": [
+      {"name": "VocabularyId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the vocabulary; also the prefix its terms are written with."},
+      {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "The vocabulary's name."},
+      {"name": "Namespace", "datatype": "string", "type": "raw", "nullable": false, "Description": "The IRI every term of the vocabulary starts with."},
+      {"name": "Homepage", "datatype": "string", "type": "raw", "nullable": true, "Description": "Where the vocabulary is described."},
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the list."}
+    ],
+    "data": [
+      {"VocabularyId": "explainer", "Label": "Jessica Talisman's explainer model", "Namespace": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#", "Homepage": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/", "SortOrder": 1},
+      {"VocabularyId": "schema", "Label": "Schema.org", "Namespace": "https://schema.org/", "Homepage": "https://schema.org/", "SortOrder": 2},
+      {"VocabularyId": "foaf", "Label": "FOAF (Friend of a Friend)", "Namespace": "http://xmlns.com/foaf/0.1/", "Homepage": "http://xmlns.com/foaf/spec/", "SortOrder": 3},
+      {"VocabularyId": "rel", "Label": "RELATIONSHIP", "Namespace": "http://purl.org/vocab/relationship/", "Homepage": "http://purl.org/vocab/relationship/", "SortOrder": 4}
+    ]
+  },
+  "VocabularyLinks": {
+    "Description": "How this ontology's terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation 'is'); every other term is written in this ontology's own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary's term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL.",
+    "schema": [
+      {"name": "VocabularyLinkId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key: term~prefix:name."},
+      {"name": "Thing", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The class or individual of this ontology the link is about; blank when it is about a property.", "RelatedTo": "Things"},
+      {"name": "Property", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The property of this ontology the link is about; blank when it is about a thing.", "RelatedTo": "Properties"},
+      {"name": "Relation", "datatype": "string", "type": "raw", "nullable": false, "Description": "'is' when the term IS the outside term: it is written with that IRI and no other. Otherwise the predicate that links it to the outside term: rdfs:subClassOf, owl:equivalentClass, rdfs:subPropertyOf or owl:equivalentProperty."},
+      {"name": "Vocabulary", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The outside vocabulary.", "RelatedTo": "Vocabularies"},
+      {"name": "LocalName", "datatype": "string", "type": "raw", "nullable": false, "Description": "The outside term's name within its vocabulary."},
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the list."}
+    ],
+    "data": [
+      {"VocabularyLinkId": "Person~explainer:Person", "Thing": "Person", "Property": null, "Relation": "is", "Vocabulary": "explainer", "LocalName": "Person", "SortOrder": 1},
+      {"VocabularyLinkId": "School~explainer:School", "Thing": "School", "Property": null, "Relation": "is", "Vocabulary": "explainer", "LocalName": "School", "SortOrder": 2},
+      {"VocabularyLinkId": "Stan~explainer:Stan", "Thing": "Stan", "Property": null, "Relation": "is", "Vocabulary": "explainer", "LocalName": "Stan", "SortOrder": 3},
+      {"VocabularyLinkId": "SouthParkElementary~explainer:SouthParkElementary", "Thing": "SouthParkElementary", "Property": null, "Relation": "is", "Vocabulary": "explainer", "LocalName": "SouthParkElementary", "SortOrder": 4},
+      {"VocabularyLinkId": "hasRole~explainer:hasRole", "Thing": null, "Property": "hasRole", "Relation": "is", "Vocabulary": "explainer", "LocalName": "hasRole", "SortOrder": 5},
+      {"VocabularyLinkId": "hasGradeLevel~explainer:hasGradeLevel", "Thing": null, "Property": "hasGradeLevel", "Relation": "is", "Vocabulary": "explainer", "LocalName": "hasGradeLevel", "SortOrder": 6},
+      {"VocabularyLinkId": "attends~explainer:attends", "Thing": null, "Property": "attends", "Relation": "is", "Vocabulary": "explainer", "LocalName": "attends", "SortOrder": 7},
+      {"VocabularyLinkId": "Person~schema:Person", "Thing": "Person", "Property": null, "Relation": "rdfs:subClassOf", "Vocabulary": "schema", "LocalName": "Person", "SortOrder": 8},
+      {"VocabularyLinkId": "Person~foaf:Person", "Thing": "Person", "Property": null, "Relation": "rdfs:subClassOf", "Vocabulary": "foaf", "LocalName": "Person", "SortOrder": 9},
+      {"VocabularyLinkId": "School~schema:School", "Thing": "School", "Property": null, "Relation": "rdfs:subClassOf", "Vocabulary": "schema", "LocalName": "School", "SortOrder": 10},
+      {"VocabularyLinkId": "isParentOf~schema:children", "Thing": null, "Property": "isParentOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "schema", "LocalName": "children", "SortOrder": 11},
+      {"VocabularyLinkId": "isChildOf~schema:parent", "Thing": null, "Property": "isChildOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "schema", "LocalName": "parent", "SortOrder": 12},
+      {"VocabularyLinkId": "isSpouseOf~schema:spouse", "Thing": null, "Property": "isSpouseOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "schema", "LocalName": "spouse", "SortOrder": 13},
+      {"VocabularyLinkId": "isSpouseOf~rel:spouseOf", "Thing": null, "Property": "isSpouseOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "rel", "LocalName": "spouseOf", "SortOrder": 14},
+      {"VocabularyLinkId": "isFriendOf~foaf:knows", "Thing": null, "Property": "isFriendOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "foaf", "LocalName": "knows", "SortOrder": 15},
+      {"VocabularyLinkId": "isFriendOf~rel:friendOf", "Thing": null, "Property": "isFriendOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "rel", "LocalName": "friendOf", "SortOrder": 16},
+      {"VocabularyLinkId": "isAncestorOf~rel:ancestorOf", "Thing": null, "Property": "isAncestorOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "rel", "LocalName": "ancestorOf", "SortOrder": 17},
+      {"VocabularyLinkId": "hasAge~foaf:age", "Thing": null, "Property": "hasAge", "Relation": "rdfs:subPropertyOf", "Vocabulary": "foaf", "LocalName": "age", "SortOrder": 18}
+    ]
+  },
+  "WorldCases": {
+    "Description": "Cases that show the town read in the open world (OWL 2 RL) and in the closed world (SHACL over the rows in hand), each on a copy of the town with its Edits made.",
+    "schema": [
+      {"name": "WorldCaseId", "datatype": "string", "type": "raw", "nullable": true, "Description": "The case, by a short name."},
+      {"name": "Title", "datatype": "string", "type": "raw", "nullable": true, "Description": "The case in a few words."},
+      {"name": "Question", "datatype": "string", "type": "raw", "nullable": true, "Description": "What is asked of the town."},
+      {"name": "Edits", "datatype": "string", "type": "raw", "nullable": true, "Description": "The change made to a copy of the town before both readings are taken, as JSON: [{op: insert | patch | remove, table, key, values}]. Empty: the town as it is."},
+      {"name": "OpenWorldSays", "datatype": "string", "type": "raw", "nullable": true, "Description": "What the open-world reading (OWL 2 RL over the town as an ontology) answers, in plain words."},
+      {"name": "ClosedWorldSays", "datatype": "string", "type": "raw", "nullable": true, "Description": "What the closed-world reading (SHACL, or a query over the rows in hand) answers, in plain words."},
+      {"name": "Lesson", "datatype": "string", "type": "raw", "nullable": true, "Description": "Why the two differ, or why they agree."},
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "The order the cases are shown in."}
+    ],
+    "data": [
+      {"WorldCaseId": "school-by-range", "Title": "A school nobody said was a school", "Question": "Is South Park Elementary a school?", "Edits": "", "OpenWorldSays": "Yes. attends has the range School, so whatever Stan attends is a school.", "ClosedWorldSays": "Not as stated: the shapes check that what a person attends is a School, and nothing states it of South Park Elementary.", "Lesson": "The same range is a conclusion in the open world and a check in the closed one. After the conclusion is added, the check passes.", "SortOrder": 1},
+      {"WorldCaseId": "only-child", "Title": "Absence is not a no", "Question": "Is Kyle an only child?", "Edits": "", "OpenWorldSays": "Not known. Nothing states or concludes a sibling of Kyle, and nothing follows from a fact being absent.", "ClosedWorldSays": "Yes, of the rows in hand: Kyle has no parent row, so a count of his siblings is 0.", "Lesson": "A count over the rows in hand answers for the data, not for the world. The ontology never turns \"not stated\" into \"false\".", "SortOrder": 2},
+      {"WorldCaseId": "two-grades", "Title": "Two current grades", "Question": "What if Stan is put in grade 5 while grade 4 stays switched on?", "Edits": "[{\"op\": \"insert\", \"table\": \"GradeLevelRecords\", \"values\": {\"GradeLevelRecordId\": \"Stan|hasGradeLevel|case-5\", \"Individual\": \"Stan\", \"GradeLevel\": 5, \"StatedSeq\": 99, \"IsOn\": true}}]", "OpenWorldSays": "Stan has grade 4 and grade 5: both are stated, and \"one current grade\" is the page's policy, not an axiom.", "ClosedWorldSays": "A violation: the shapes allow one grade level per person (sh:maxCount 1).", "Lesson": "One value in effect is a rule about the data you keep, so it is a check, never an OWL axiom.", "SortOrder": 3},
+      {"WorldCaseId": "adding-never-retracts", "Title": "Adding a fact never takes one away", "Question": "What if Sharon is also stated as Stan's parent?", "Edits": "[{\"op\": \"insert\", \"table\": \"Parenthoods\", \"values\": {\"ParenthoodId\": \"Sharon|isParentOf|Stan\", \"Parent\": \"Sharon\", \"Child\": \"Stan\", \"IsStatedAsParentOf\": true, \"IsStatedAsChildOf\": false}}]", "OpenWorldSays": "Every earlier conclusion still holds, and new ones follow (Stan is Sharon's child; Sharon is his ancestor).", "ClosedWorldSays": "Every check that passed still passes.", "Lesson": "Open-world reasoning is monotonic: more facts give more conclusions, never fewer.", "SortOrder": 4},
+      {"WorldCaseId": "disjoint-contradiction", "Title": "A contradiction", "Question": "What if Randy is also stated as Stan's spouse?", "Edits": "[{\"op\": \"insert\", \"table\": \"Marriages\", \"values\": {\"MarriageId\": \"Randy|isSpouseOf|Stan\", \"PartnerA\": \"Randy\", \"PartnerB\": \"Stan\"}}]", "OpenWorldSays": "Inconsistent: isParentOf and isSpouseOf are disjoint, and Randy is now both to Stan.", "ClosedWorldSays": "No shape forbids it: a database would store the row.", "Lesson": "A contradiction is the one thing the open world can prove wrong; the closed-world checks only test the shape of each row.", "SortOrder": 5}
     ]
   }
 }, languages: [
@@ -6438,6 +6611,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "PageTexts": [
         "A page text **must** have a text."
+      ],
+      "Vocabularies": [
+        "A vocabulary **must** have a label; a namespace; and a sort order."
+      ],
+      "VocabularyLinks": [
+        "A vocabulary link **must** reference exactly one vocabulary.",
+        "A vocabulary link **must** have a relation; a local name; and a sort order."
       ]
     },
     "connectors": {
@@ -6463,7 +6643,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "OtherFacts": "other fact",
       "OtherProperties": "other property",
       "FactPatterns": "fact pattern",
-      "PageTexts": "page text"
+      "PageTexts": "page text",
+      "ERBTables": "ERB table",
+      "ERBFields": "ERB field",
+      "Vocabularies": "vocabulary",
+      "VocabularyLinks": "vocabulary link",
+      "WorldCases": "world case"
     }
   }
-}, stamp: "0d699c73601efff5" };
+}, stamp: "3c603f649bbd963d" };
