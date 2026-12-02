@@ -135,6 +135,8 @@
         "GrandparentCount": "https://example.org/south-park-ontology-in-sdlaf#grandparentCount",
         "DescendantCount": "https://example.org/south-park-ontology-in-sdlaf#descendantCount",
         "AncestorCount": "https://example.org/south-park-ontology-in-sdlaf#ancestorCount",
+        "RecordedDescendantCount": "https://example.org/south-park-ontology-in-sdlaf#recordedDescendantCount",
+        "RecordedAncestorCount": "https://example.org/south-park-ontology-in-sdlaf#recordedAncestorCount",
         "StatedSpouseCount": "https://example.org/south-park-ontology-in-sdlaf#statedSpouseCount",
         "MirroredSpouseCount": "https://example.org/south-park-ontology-in-sdlaf#mirroredSpouseCount",
         "IsSpouseOfFactCount": "https://example.org/south-park-ontology-in-sdlaf#isSpouseOfFactCount",
@@ -173,7 +175,8 @@
         "SpouseAsStatedCount": "https://example.org/south-park-ontology-in-sdlaf#spouseAsStatedCount",
         "SpouseAsMirroredCount": "https://example.org/south-park-ontology-in-sdlaf#spouseAsMirroredCount",
         "ParentIsSpouseOfChild": "https://example.org/south-park-ontology-in-sdlaf#parentIsSpouseOfChild",
-        "IsContradiction": "https://example.org/south-park-ontology-in-sdlaf#isContradiction"
+        "IsContradiction": "https://example.org/south-park-ontology-in-sdlaf#isContradiction",
+        "LineageClosure": "https://example.org/south-park-ontology-in-sdlaf#lineageClosure"
       }
     },
     "Marriages": {
@@ -441,8 +444,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 211,
-    "fromAbsence": 135,
+    "derivedFields": 213,
+    "fromAbsence": 137,
     "neverFromAbsence": 76,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
@@ -455,7 +458,8 @@
       "Marriages",
       "OtherFacts",
       "Parenthoods",
-      "RoleRecords"
+      "RoleRecords",
+      "vw_parenthoods_closure"
     ],
     "tablesDeclaredComplete": [],
     "fields": [
@@ -1306,6 +1310,30 @@
       },
       {
         "table": "Individuals",
+        "field": "RecordedAncestorCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "vw_parenthoods_closure",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Individuals",
+        "field": "RecordedDescendantCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "vw_parenthoods_closure",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Individuals",
         "field": "Role",
         "restsOn": [],
         "inherits": [
@@ -1881,5 +1909,14 @@
       }
     ]
   },
-  "closures": []
+  "closures": [
+    {
+      "table": "Parenthoods",
+      "field": "LineageClosure",
+      "edgeTable": "Parenthoods",
+      "fromField": "Parent",
+      "toField": "Child",
+      "property": "https://example.org/south-park-ontology-in-sdlaf#lineage"
+    }
+  ]
 }

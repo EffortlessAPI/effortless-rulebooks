@@ -72118,7 +72118,7 @@
         "RulebookToolId": "docs",
         "Label": "Documentation in 16 languages",
         "Adds": "Every rule of the model in plain language, generated from the rulebook.",
-        "Href": "/rulespeak/rulespeak.html",
+        "Href": "/rulespeak/documentation.html",
         "LinkText": "Read the documentation",
         "SortOrder": 4,
         "Form": "ontology",

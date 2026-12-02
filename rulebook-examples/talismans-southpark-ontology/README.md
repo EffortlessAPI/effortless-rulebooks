@@ -66,7 +66,7 @@ maps to OWL and RDF, how it reasons, how that was checked against HermiT, and wh
 
 ### The ontology as OWL: a file you can open
 
-[`owl/effortless-rulebook.ttl`](owl/effortless-rulebook.ttl) is the ontology in Turtle: a TBox and an ABox, written
+[`ontology/effortless-rulebook.ttl`](ontology/effortless-rulebook.ttl) is the ontology in Turtle: a TBox and an ABox, written
 from the rulebook's rows by [`orchestration/ontology_owl.py`](../../orchestration/ontology_owl.py) (the build step
 `ontologytoowl`, the local tool `oss-ontology-rulebook-to-owl`). The same file answers at the ontology's namespace,
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark>, and the running app writes it from the rows as
@@ -108,6 +108,13 @@ chain of three), so an import never says more than it did. A file this project w
 
 ### How it reasons
 
+**In your terms this is materialisation.** It is forward chaining of the property rules OWL 2 RL writes as
+Datalog, over a finite set of candidate facts written out in advance, for a fixed number of rounds, with a check
+that the rounds reached the fixpoint. None of that reasoning is new, and a triple store with an RL rule set does
+the same and scales far better. What this project shows is narrower: the rules, the candidates, the conclusions and
+the explanation of each conclusion are rows and formulas of one rulebook, compiled to several engines that agree,
+held to an independent reasoner, and editable from a page, a spreadsheet or an OWL file.
+
 No reasoner decides what follows. Every fact a rule could conclude about the individuals in `Things` is already a row
 of `Statements` (a *candidate*), and every way a rule could conclude it is a row of `Firings`: one row per rule
 application, with its one or two premises. [`app/lib/candidates.mjs`](app/lib/candidates.mjs) is the one place those
@@ -121,8 +128,9 @@ all work, because each round applies all of them.
 
 **Then the rulebook proves it missed nothing.** `Firings.PendingUnit` is 1 for a rule application whose premises hold
 and whose conclusion does not, and `Graphs.IsComplete` is true when there is none. At that point the facts that hold
-are closed under every rule that is switched on: they are the least fixpoint, which for these axioms is exactly the
-set of assertions about named individuals that OWL entails. When six rounds are not enough the page says how many
+are closed under every rule that is switched on: they are the least fixpoint, which for these axioms is the set of
+class and property assertions about named individuals that OWL entails, with the one exception set out below (no
+conclusion links a thing to itself). When six rounds are not enough the page says how many
 facts are still to come; it never shows a list as finished that is not. (`python3 tools/set-rounds.py 8` writes more
 rounds. A two-premise rule doubles its reach each round, so a transitive property reaches 32 links by round 6.)
 
@@ -131,7 +139,7 @@ library, and generated OWL with SHACL rules. **That third engine is not the file
 own tables as classes (`Things`, `Statements`, `Firings`...) and its formulas as SHACL-AF SPARQL rules: an execution
 substrate for the rulebook, where `isParentOf` is a row. The file above is the ontology itself, where `isParentOf` is
 an `owl:ObjectProperty`. Compare checks every computed value on all three engines for the current facts
-(ENGINE_CELLS of them).
+(56,426 of them, and 7,511 for the model on tab 4).
 
 Every conclusion explains itself: hover a dotted value and the explainer shows the rule, then the values it came
 from, down to the facts somebody stated.
@@ -216,9 +224,15 @@ things were added, each marked as an addition wherever it shows, and each switch
   then a rebuild; the import refuses each of these by name until then.
 - **A chain has exactly two links.**
 - **The reach of the rounds is finite**, and said: see "Then the rulebook proves it missed nothing".
-- **Every candidate is a row.** A new individual adds a candidate fact per property and per other individual, and a
-  rule application per pair of facts a two-premise rule could read: the count grows with the cube of the cast for each
-  chain and each transitive property. This is a teaching ontology; nothing here measures scale.
+- **Every candidate is a row, and code writes the rows.** A formula can say whether a row holds, never that a row
+  exists. So [`app/lib/candidates.mjs`](app/lib/candidates.mjs) writes a candidate fact for each property and pair of
+  individuals, and a rule application for each way an axiom could conclude one: the grounding is a hundred lines of
+  code, the inference is formulas. It reads only the things, properties and axioms and decides nothing about which
+  facts hold, and a test holds the committed rows to it.
+- **It does not scale, and is not meant to.** Seven individuals are 312 candidate facts and 717 rule applications; an
+  eighth adds 100 and 350. The count grows with the cube of the cast for each chain and each transitive property.
+  The rulebook file is 2 MB because the build bakes every computed value of every candidate into it (the answer key
+  the conformance harness grades against); its stored rows are a quarter of that. This is a teaching ontology.
 - **One shared state.** Everyone using a running app sees and changes the same rows.
 
 ### What we would like your view on
@@ -243,10 +257,10 @@ version in [`rulespeak/`](rulespeak/)), then the reasoner test, and the tests th
 | Interchangeable engines | The page computed by the **Postgres views**, the **generated TypeScript**, or the **generated OWL and SHACL rules**. Same rows, same page; a switch picks the engine. | "Computed by", in the header |
 | Conformance | Every engine's answers for the current facts, compared value by value with the conformance harness's own rule for when two values are equal. | "Compare the engines" |
 | Explainer | Hover a dotted value for its rule in plain words and its witness: the values it came from, down to the stated facts. | Every computed value on the page and in the admin |
-| Documentation | Every rule in plain language, in 16 languages. | `/rulespeak/rulespeak.html` |
+| Documentation | Every rule in plain language, in 16 languages. | `/rulespeak/documentation.html` |
 | Admin | Every table of the rulebook as an editable grid: rules, properties and their wiring, wording, layouts, buttons, the cast, the engines themselves. Edits apply at once on every engine. Save keeps the rows as the next version, in the app's database. | `/admin.html` |
 | The concept form | The same ontology as ordinary tables: a table of individuals, a table per class, a table or a column per property, with each property's attributes beside it. Add a person, a class, a relationship or a column there and the page shows it. | `/concepts.html` |
-| OWL, both ways | The ontology as the OWL an ontologist opens (Turtle): classes, properties with their axioms, individuals, the facts in effect, and the links to schema.org, FOAF and RELATIONSHIP. **Download as OWL** writes it from the rows as they are; **Import OWL** takes a Turtle file in as unsaved changes, and refuses by name what the model cannot hold. | More, in the header; [`owl/`](owl/effortless-rulebook.ttl); the [namespace](https://effortlessapi.github.io/effortless-rulebooks/ns/southpark) |
+| OWL, both ways | The ontology as the OWL an ontologist opens (Turtle): classes, properties with their axioms, individuals, the facts in effect, and the links to schema.org, FOAF and RELATIONSHIP. **Download as OWL** writes it from the rows as they are; **Import OWL** takes a Turtle file in as unsaved changes, and refuses by name what the model cannot hold. | More, in the header; [`ontology/`](ontology/effortless-rulebook.ttl); the [namespace](https://effortlessapi.github.io/effortless-rulebooks/ns/southpark) |
 | Ask HermiT | The exported OWL, with the axioms of the rules that are switched on, read by the HermiT reasoner; what it entails is held against what the page concludes, fact for fact. | "Ask HermiT", beside Compare |
 | Excel | Export the current rows as a workbook with every rule as a live formula (about 30 s). Edit it in Excel and import it again (about 2 s): the edits arrive as unsaved changes. The concept form and the model export and import their own workbooks the same way. | More, in the header |
 | Rulebook editor | The platform's generated editor for tables, fields and formulas, in its own container. A second one opens the concept rulebook and a third the model's. More links to the editor of the form the tab acts on and starts it when it is not running, and a Save made there comes back into the app: the rulebook file's as version 1, the concept rulebook's as the next version. | More, in the header |
@@ -321,21 +335,30 @@ A request names its engine with the `X-ERB-Backend` header (`postgres`, `typescr
 The tests take her live page as the reference and download it each run, so they also
 report when her page changes.
 
-| Test | What it compares | Result (2026-11-26) |
+| Test | What it compares | Result (2026-12-01) |
 |---|---|---|
-| [`compare-app-with-her-app.mjs`](testing/her-app/compare-app-with-her-app.mjs) | Her whole page script, run against a stub document, and this app's real server receive the same random clicks: fact and rule checkboxes, her seven buttons, Remove, and the Add fact form with the original cast **and names and values the rulebook has never seen** (Kenny, Mr Garrison, grade 6). After every click: the fact list, rule switches, conclusions panel (each card word for word, in order), alerts, the Add next fact button, the record summary, the button note and the form message. Run once per engine. | Postgres 115 of 115 screens, TypeScript 115 of 115, OWL 115 of 115 |
-| [`compare-with-her-app.mjs`](testing/her-app/compare-with-her-app.mjs) | Her reasoner against the Postgres views, in every combination of the five rule switches for her starting facts, the two facts she suggests trying, and her buttons' fact changes. | 224 of 224 states, in her order too |
-| [`testing/app/app.test.mjs`](testing/app/app.test.mjs) | What her page cannot do, on each engine: a new property wired to the Symmetric rule by adding a row, a new name that finds its portrait, new wording, Save, Discard, and the engines still agreeing afterwards. Also the candidate generator against the rulebook's stored rows, and Save's refusal to overwrite a file someone else changed. | 7 of 7 |
+| [`compare-app-with-her-app.mjs`](testing/her-app/compare-app-with-her-app.mjs) | Her whole page script, run against a stub document, and this app's real server receive the same random clicks: fact and rule checkboxes, her seven buttons, Remove, and the Add fact form with the original cast **and names and values the rulebook has never seen** (Kenny, Mr Garrison, grade 6). After every click: the fact list, rule switches, conclusions panel (each card word for word, in order), alerts, the Add next fact button, the record summary, the button note and the form message. Run once per engine. | Postgres 115 of 115 screens, TypeScript 115 of 115, OWL 115 of 115; and 2,032 of 2,032 more on TypeScript, from three other seeds |
+| [`compare-with-her-app.mjs`](testing/her-app/compare-with-her-app.mjs) | Her reasoner against the Postgres views, in every combination of her five rule switches for her starting facts, the two facts she suggests trying, and her buttons' fact changes. | 224 of 224 states, in her order too |
+| [`testing/app/owl-reasoner.test.mjs`](testing/app/owl-reasoner.test.mjs) | **HermiT against the rulebook.** The live ontology written as OWL and read by HermiT, held against what each engine concluded, over random towns with all seven rules and axioms the seed does not have; and three cases made on purpose: a contradiction, a symmetric and transitive property (self links), and a file outside OWL 2 DL. | 6 of 6; the numbers are under [Checked against HermiT](#checked-against-hermit) |
+| [`testing/app/rounds.test.mjs`](testing/app/rounds.test.mjs) | The reasoning beyond what her page wires, on each engine: a rule reading another rule's conclusion (an inverse of what the symmetric rule concluded), an ancestor five parents away, and a wiring that needs seven rounds, which is counted and said. | 9 of 9 |
+| [`testing/app/owl.test.mjs`](testing/app/owl.test.mjs) | The ontology as OWL, out of the app and back in: the download is the platform tool's writing of the live rows, a downloaded file imports as no change, an edited one as the matching change to review, and a file the model cannot hold is refused whole. | 5 of 5 |
+| [`scripts/tests/test_ontology_owl.py`](../../scripts/tests/test_ontology_owl.py), [`test_owl_reasoner.py`](../../scripts/tests/test_owl_reasoner.py) | The platform's side: each line of the OWL mapping, each refusal, the round trip, her own Turtle model being a subset of the export, and how a rulebook is held to HermiT. | 23 of 23, 10 of 10 |
+| [`testing/app/two-rulebooks.test.mjs`](testing/app/two-rulebooks.test.mjs) | The ontology and the model (tab 4), walked through hundreds of states from both sides with all seven rules: the same facts in effect, conclusions, contradictions and counts after every step. | 11 of 11 |
+| [`testing/app/app.test.mjs`](testing/app/app.test.mjs) | What her page cannot do, on each engine: a new property wired to the Symmetric rule by adding a row, a new name that finds its portrait, new wording, Save, Discard, and the engines still agreeing afterwards. Also the candidate generator against the rulebook's stored rows, the Excel round trip, and Make v1's refusal to overwrite a file someone else changed. | 15 of 15 |
 | [`testing/app/open-world.test.mjs`](testing/app/open-world.test.mjs) | Open world on each engine: a stated fact is TRUE, a fact nothing states or concludes is blank (not known, never FALSE), a rule's conclusion is TRUE, and switching a fact off leaves it not known. | 4 of 4 |
-| [`testing/app/admin-page.test.mjs`](testing/app/admin-page.test.mjs) | The admin page itself in headless Chrome (`testing/app/browser.mjs`, the DevTools pipe, no package): Add a row opens a new line that stays while you click into its boxes, and its Add button puts the row on the server. | 1 of 1 (2026-11-27) |
-| [`testing/app/editors.test.mjs`](testing/app/editors.test.mjs) | The rulebook editors from the app's side: an editor is started from its link (and one that does not start says why), and a file an editor saved is taken in (the rulebook file as version 1, the concept rulebook as the next version) without the app writing a file, and never over something it would lose. | 6 of 6 (2026-11-29) |
-| [`testing/app/versions.test.mjs`](testing/app/versions.test.mjs) | The versions: Save writes none of the three files and keeps the version in the app's database; Switch and Reset work from there; a database loaded again has only version 1; Make v1 writes the three files as the new version 1. | 8 of 8 (2026-11-29) |
-| [`scripts/tests/test_live_substrates.py`](../../scripts/tests/test_live_substrates.py) | The platform tool: TypeScript and OWL follow a change to the live rows, agree on every computed value, and a wrong value is named. | 4 of 4 |
+| [`testing/app/concepts.test.mjs`](testing/app/concepts.test.mjs) | The concept form on each engine: a view of the same rows, and every kind of edit made there (a person, a class, a relationship, a column, symmetric, transitive, a subproperty) showing on her page; through Excel and through its file. | 8 of 8 |
+| [`testing/app/explainer-page.test.mjs`](testing/app/explainer-page.test.mjs), [`explainer-opens.test.mjs`](testing/app/explainer-opens.test.mjs), [`admin-page.test.mjs`](testing/app/admin-page.test.mjs), [`town-page.test.mjs`](testing/app/town-page.test.mjs) | The four tabs themselves in headless Chrome (`testing/app/browser.mjs`, the DevTools pipe, no package): her five rules and the two added ones apart, Ask HermiT, the one header, a change made on one tab showing on the others, and what the explainer opens behind a conclusion. | 3 of 3, 2 of 2, 10 of 10, 4 of 4 |
+| [`testing/app/editors.test.mjs`](testing/app/editors.test.mjs) | The rulebook editors from the app's side: an editor is started from its link (and one that does not start says why), and a file an editor saved is taken in (the rulebook file as version 1, the concept rulebook as the next version) without the app writing a file, and never over something it would lose. | 8 of 8 |
+| [`testing/app/versions.test.mjs`](testing/app/versions.test.mjs) | The versions: Save writes none of the three files and keeps the version in the app's database; Switch and Reset work from there; a database loaded again has only version 1; Make v1 writes the three files as the new version 1. | 8 of 8 |
+| [`testing/app/readme.test.mjs`](testing/app/readme.test.mjs) | This README against the rulebook: every count it states that the rulebook can answer, and every file it links to. | 8 of 8 |
+| [`scripts/tests/test_live_substrates.py`](../../scripts/tests/test_live_substrates.py) | The platform tool: TypeScript and OWL follow a change to the live rows, agree on every computed value, and a wrong value is named. | 8 of 8 |
 
 ```bash
 node testing/her-app/compare-app-with-her-app.mjs --engine=all --walks=3 --steps=40
-node testing/her-app/compare-with-her-app.mjs
-node --test testing/app/app.test.mjs testing/app/open-world.test.mjs testing/app/concepts.test.mjs testing/app/editors.test.mjs testing/app/rulebook-files.test.mjs testing/app/admin-page.test.mjs
+node testing/her-app/compare-with-her-app.mjs          # stop the app first: it writes the project's own database
+node --test --test-concurrency=1 testing/app/          # every app test, one file at a time (about 25 minutes)
+node --test testing/app/owl-reasoner.test.mjs          # HermiT against the rulebook (needs Docker and obolibrary/robot)
+python3 ../../scripts/tests/test_ontology_owl.py && python3 ../../scripts/tests/test_owl_reasoner.py
 python3 ../../scripts/tests/test_live_substrates.py
 ```
 
@@ -344,6 +367,12 @@ The app tests run their own server on their own database
 running app, and they save only into temporary copies of the rulebook.
 
 ## Conformance
+
+**What these scores say, and what they do not.** Every engine here is generated from the same formulas, so their
+agreeing shows that the generators are faithful to the formulas. It does not show that the formulas are right. Two
+other checks do that, each against something that was not made from this rulebook: her own page
+([Does it behave like her page?](#does-it-behave-like-her-page)) and the HermiT reasoner
+([Checked against HermiT](#checked-against-hermit)).
 
 Two levels, one rule for when two values are equal (`test-orchestrator.compare_values`):
 
@@ -354,19 +383,26 @@ Two levels, one rule for when two values are equal (`test-orchestrator.compare_v
   a lookup through an empty link come out blank in the generated OWL rules; the formulas
   here were rewritten to avoid both).
 - **The repo's harness.** `python3 ../../scripts/run-conformance.py talismans-southpark-ontology --reset-db --skip-build`
-  grades each built substrate against the answer keys baked into the rulebook, and asks
-  HermiT (through ROBOT, in Docker) whether the generated ontology is consistent.
+  grades each built substrate against the answer keys baked into the rulebook. For the OWL substrate it also asks
+  HermiT (through ROBOT, in Docker) whether the generated file is OWL 2 DL and consistent. That file is the
+  substrate's encoding of the rulebook's tables, with no South Park axiom in it, so the verdict says the encoding is
+  sound OWL and nothing about the town; the town's own OWL is [`ontology/`](ontology/effortless-rulebook.ttl).
 
-| Run `run-talismans-southpark-ontology-20261126-030532` | Graded values | Score |
+| Run `run-talismans-southpark-ontology-20261201-212410` | Graded values | Score |
 |---|---|---|
-| effortless-postgres | 31,456 | 100% |
-| effortless-typescript | 31,456 | 100% |
-| effortless-python | 31,456 | 100% |
-| effortless-xlsx | 31,456 | 100% |
-| effortless-owl | 31,456 | 100%; HermiT: OWL 2 DL, consistent, no unsatisfiable class |
+| effortless-postgres | 56,426 | 100% |
+| effortless-typescript | 56,426 | 100% |
+| effortless-python | 56,426 | 100% |
+| effortless-xlsx | 56,426 | 100% |
+| effortless-owl | 56,426 | 100%; HermiT on the substrate's file: OWL 2 DL, consistent, no unsatisfiable class |
 
-The run before it scored the same values but HermiT found the generated ontology
-inconsistent: the OWL generator had declared the property-to-property links on
+A run in which an engine does not pass now fails, and is recorded as what it was. The attempt before this one is
+why: its TypeScript step failed to regenerate, it was graded at 38,340 of 56,426, and the record said success at 100%
+with the counts of a run five days earlier. That was a defect of the repo's harness, not of this project (root
+findings `cr-23-04` and `cr-23-05`; `scripts/tests/test_conformance_records_this_run.py`).
+
+The run of 2026-11-26 before the first green one scored every value but HermiT found the generated
+file inconsistent: the OWL generator had declared the property-to-property links on
 `Properties` to be inverses of one another. Those links now live in `PropertyAxioms`, which
 the generator reads correctly; the generator's defect is finding `cr-28-01`.
 
@@ -618,18 +654,31 @@ The session's scripts were not kept, so [`session-tests/`](session-tests/README.
 same claims again (2026-12-01): 65 of 65 open-world answers, 169 of 169 and 25 of 25
 schema-level questions, and 253 of 253 Pizza classifications agree with HermiT, computed by
 `compile-rulebook` and by the generated TypeScript. `python3 session-tests/run_all.py` runs
-them.
+them. Read them for what they are: the schemas are small (13 and 5 classes), a script writes the
+candidate rows and the formulas decide which hold, and the test with disjunction lists every
+combination of classes a thing could belong to, which doubles with each class. That folder's
+README says so under Limits.
 
 ## Building notes
 
-`rulespeak/rulespeak.html` holds all 16 languages and is 13 MB, so it is generated by the
-build and not committed; the per-language Markdown files (`rulespeak/rulespeak.<lang>.md`)
-are.
+`rulespeak/documentation.html` holds all 16 languages and is 28 MB, so it is generated by the
+build and not committed; the per-language Markdown files (`rulespeak/documentation.<lang>.md`)
+are. The step is still named `rulebooktorulespeak` and now calls `rulebook-to-documentation`
+itself: `rulebook-to-rulespeak`, which only forwards to it, cannot hand back all 16 languages of
+a rulebook this size (root finding `cr-29-03`).
 
-The build's last step (`init-db`) fails on most builds: the CLI regenerates
-`postgres-bootstrap/reset-rulebook-db.sh` without its executable bit (cr-20-02). The step
-is last so every generator still runs; `erb_project.py --reset-db` loads the database
-with `bash`.
+The build's last step (`init-db`) loads the database: `scripts/reset-project-db.py` drops
+`erb_talismans_southpark_ontology`, creates it again and runs the generated reset script with
+`bash`. `erb_project.py --reset-db` does the same by hand.
+
+**What needs the network, and what does not.** `effortless build` calls the hosted Effortless
+catalog tools (`compile-rulebook`, `rulebook-to-postgres`, `rulebook-to-typescript` and the rest);
+those are not in this repository. What they generate is committed (the SQL, the TypeScript, Python
+and OWL substrates, the workbook, the explainer), so the app runs from a clone with Node, Python
+and Postgres and no build. The mapping between the two forms, the OWL writer and reader, and the
+comparison with HermiT are plain Python in this repository ([`orchestration/`](../../orchestration/)).
+Of the tests, the Excel round trip calls hosted tools, the HermiT check needs Docker and the
+`obolibrary/robot` image, and the comparison with her page downloads her page.
 
 `./start.sh` keeps the server in the foreground. On a machine with Postgres.app, a
 detached server is refused by its client check, and the Postgres engine then reports

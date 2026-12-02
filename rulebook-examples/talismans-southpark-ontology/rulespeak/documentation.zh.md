@@ -1,0 +1,1478 @@
+# 📘 Talisman's South Park ontology explainer — 文档
+
+_Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten facts, five rule switches, property wiring, provenance wording and current-value policy are rows, and every conclusion is a formula. Every rule is applied to everything known, six times over, the way her page's own reasoner loops; the rulebook then counts what a seventh round would add (Graphs.IsComplete), so a conclusion it did not reach is reported and never passed over. This rebuild added two rules (Subproperty, Transitive), the ancestor property and the links to outside vocabularies. Every fact that could hold over the cast is a candidate row; app/lib/candidates.mjs writes the candidates when a thing, value or property is added._
+
+> 由规则手册生成的声明式业务规则。以下每个语句表达业务领域中的一个真理——
+> 它既不是过程,也不是命令。规则手册中的公式是唯一的真实来源;
+> 本文档是它们的通俗读法。
+
+## 1 业务词汇
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Graph** | The explainer page as one graph: its wording variables and its totals. | — |
+| Label | 一个已定义的属性。 | _Display name of the graph._ |
+| Literal Quote | 一个已定义的属性。 | _The quote mark written around a literal value in a fact's wording._ |
+| Literal Type Marker | 一个已定义的属性。 | _The marker written between a literal value and its datatype, as in Turtle._ |
+| Built in Source Text | 一个已定义的属性。 | _Source line shown for a fact the page states as a teaching example._ |
+| User Source Text | 一个已定义的属性。 | _Source line shown for a fact the reader stated._ |
+| No Conclusions Text | 一个已定义的属性。 | _Message shown when the selected facts and rules add no conclusion._ |
+| Rounds | 一个已定义的属性。 | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
+| Name | 与 label 相同。 | _Order 1. Display name of the graph._ |
+| Count of Stated Facts | 与graph相关的所有“statements”的“in effect unit”的总和。 | _Order 5. Facts that are switched on and in effect._ |
+| Count of Conclusions | 与graph相关的所有“statements”的“conclusion unit”的总和。 | _Order 30. Facts that hold only because an enabled rule concluded them._ |
+| Count of Violations | 与graph相关的所有“disjoint checks”的“violation unit”的总和。 | _Order 30. Disjointness checks that found both links between the same pair._ |
+| Is Consistent | 当count of violations为0时为真。 | _Order 31. True when no enabled disjointness rule is violated._ |
+| Count of Pending Conclusions | 与graph相关的所有“statements”的“pending unit”的总和。 | _Order 32. Facts the rules that are on conclude and six rounds did not reach._ |
+| Is Complete | 当count of pending conclusions为0时为真。 | _Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail._ |
+| Conclusions Message | 按优先级确定:当count of conclusions为0时取 no conclusions text;其余情况取 空字符串。 | _Order 31. The empty-state message for the conclusions panel, blank when there are conclusions._ |
+| Count of Facts to Add | 与graph相关的所有“statements”的“listed off unit”的总和。 | _Order 5. Listed facts that are not in effect; the Add next fact button is enabled while this is above zero._ |
+| Has Facts to Add | 当count of facts to add大于0时为真。 | _Order 6. True while some listed fact can still be added._ |
+| Next Fact Sort Order | Graph的“statements”中是“Listed Off Unit”的“sort order”的最小值。 | _Order 5. List position of the first listed fact that is not in effect._ |
+| Max Activation Seq | 与graph相关的所有“statements”的“activation seq”的最大值。 | _Order 1. Highest activation number used so far._ |
+| Next Activation Seq | 按 max activation seq加1 计算。 | _Order 2. The activation number the next switched-on fact takes._ |
+| Max Listed Sort Order | Graph的“statements”中是“Listed Unit”的“sort order”的最大值。 | _Order 2. Highest list position among listed facts._ |
+| Next Listed Sort Order | 按 max listed sort order加1 计算。 | _Order 3. The list position a newly added fact takes._ |
+| Max Sort Order | 与graph相关的所有“statements”的“sort order”的最大值。 | _Order 1. Highest sort order of any fact, listed or candidate._ |
+| Next Candidate Sort Order | 按 max sort order加1 计算。 | _Order 2. The sort order a new candidate fact, or a fact removed from the list, takes._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 6 | South Park | 10 | 0 | 0 | true | 0 | true | These facts and selected rules add no further conclusions. Try another fact or rule. | 0 | false | 0 | 10 | 11 | 10 | 11 | 100311 | 100312 |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Rule** | The rule switches: the five of her page, and the two this rebuild added (IsAddition). | — |
+| Label | 一个已定义的属性。 | _The rule's name on the page._ |
+| Explanation | 一个已定义的属性。 | _The rule's one-line explanation on the page._ |
+| Is Enabled | 当空字符串时为真。 | _The rule's checkbox._ |
+| Sort Order | 一个已定义的属性。 | _Position in the rule list._ |
+| Is Addition | 当空字符串时为真。 | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
+| Name | 与 label 相同。 | _Order 1. The rule's name._ |
+| Count of Firings | 与rule相关的所有“firings”的“fired unit”的总和。 | _Order 27. Rule applications that fired, counting every derivation._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
+|---|---|---|---|---|---|---|
+| Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
+| Symmetric | A friend link or a spouse link is true for both people. | false | 2 | false | Symmetric | 0 |
+| Property chain | A parent of a parent is a grandparent. | false | 3 | false | Property chain | 0 |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Firing Kind** | The ways a rule can apply. Domain and range belong to one rule but are worded apart; 'disjoint' names the rule the disjointness checks answer to; 'subproperty' and 'transitive' are the two kinds this rebuild added. | — |
+| Rule | 一个已定义的属性。 | _The rule switch this kind belongs to._ |
+| Wording | 一个已定义的属性。 | _How a conclusion card names the rule, as in 'Worked out by the inverse rule'._ |
+| Sort Order | 一个已定义的属性。 | _Order in which the page's reasoner tries the kinds for one fact._ |
+| Name | 与 wording 相同。 | _Order 1. The kind's wording._ |
+| Rule Enabled | 当所关联的“rule”是“Enabled”时为真。 | _Order 1. Whether the owning rule is switched on._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Wording | Sort Order | Name ƒ | Rule Enabled ƒ |
+|---|---|---|---|
+| inverse rule | 1 | inverse rule | false |
+| symmetric rule | 2 | symmetric rule | false |
+| property chain rule | 3 | property chain rule | false |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Thing** | Every individual and class the page can draw. | — |
+| Label | 一个已定义的属性。 | _The name the page shows._ |
+| Kind | 一个已定义的属性。 | _'individual' or 'class'._ |
+| Sort Order | 一个已定义的属性。 | _Position in the cast._ |
+| Portrait | 一个已定义的属性。 | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
+| Portrait Name | 所关联的“portrait”的“display name”。 | _Order 1. The name on the portrait's Fandom page._ |
+| Portrait Page | 取自所关联的“portrait”。 | _Order 1. The Fandom page credited for the portrait._ |
+| Portrait Image | 取自所关联的“portrait”。 | _Order 1. The original Fandom image._ |
+| Portrait Crop | 取自所关联的“portrait”。 | _Order 1. The portrait's crop as an SVG viewBox._ |
+| Portrait Width | 取自所关联的“portrait”。 | _Order 1. The original image's width in pixels._ |
+| Portrait Height | 取自所关联的“portrait”。 | _Order 1. The original image's height in pixels._ |
+| Name | 与 label 相同。 | _Order 1. The thing's name._ |
+| Node Key | 与 thing ID 相同。 | _Order 1. The key the graph draws this thing under._ |
+| Count of Children | 与thing相关的所有“statements”的“parent unit”的总和。 | _Order 29. People this thing is a parent of, stated or concluded._ |
+| Count of Grandchildren | 与thing相关的所有“statements”的“grandparent unit”的总和。 | _Order 29. People this thing is a grandparent of._ |
+| Count of Descendants | 与thing相关的所有“statements”的“ancestor unit”的总和。 | _Order 29. People this thing is an ancestor of._ |
+| Count As Place | 与thing相关的所有“statements”的“place unit”的总和。 | _Order 29. Holding attends facts whose object is this thing._ |
+| Count As Subject | 与thing相关的所有“statements”的“holds unit”的总和。 | _Order 29. Holding facts about this thing._ |
+| Count As Object | 与thing相关的所有“statements”的“holds unit”的总和。 | _Order 29. Holding facts that point at this thing._ |
+| Is in Graph | 当以下至少一项成立:count as subject大于0或count as object大于0时为真。 | _Order 30. True when the graph draws this thing._ |
+| Node Kind | 按优先级确定:当kind为空时取 空字符串; 当kind为“class”时取 “class”; 当count as place大于0时取 “place”;其余情况取 “person”。 | _Order 30. How the graph draws the thing: a class, a place someone attends, or a person._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Label | Kind | Sort Order | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Portrait Crop ƒ | Portrait Width ƒ | Portrait Height ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin | individual | 1 | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | Marvin | Marvin | 1 | 0 | 0 | 0 | 1 | 0 | true | person |
+| Randy | individual | 2 | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | Randy | Randy | 2 | 0 | 0 | 0 | 3 | 1 | true | person |
+| Sharon | individual | 3 | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | Sharon | Sharon | 0 | 0 | 0 | 0 | 0 | 1 | true | person |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
+| Display Name | 一个已定义的属性。 | _The name on the portrait's Fandom page._ |
+| Page | 一个已定义的属性。 | _The Fandom page credited for the portrait._ |
+| Image | 一个已定义的属性。 | _The original Fandom image._ |
+| Crop | 一个已定义的属性。 | _The crop as an SVG viewBox: x y width height._ |
+| Width | 一个已定义的属性。 | _The original image's width in pixels._ |
+| Height | 一个已定义的属性。 | _The original image's height in pixels._ |
+| Sort Order | 一个已定义的属性。 | _Position in the credits._ |
+| Name | 与 display name 相同。 | _Order 1. The portrait's name._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Display Name | Page | Image | Crop | Width | Height | Sort Order | Name ƒ |
+|---|---|---|---|---|---|---|---|
+| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | 1 | Marvin Marsh |
+| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | 2 | Randy Marsh |
+| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | 3 | Sharon Marsh |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Portrait Aliase** | The names a portrait answers to. A new thing whose name matches an alias gets that portrait. | — |
+| Portrait | 一个已定义的属性。 | _The portrait this name selects._ |
+| Name | 与 portrait alias ID 相同。 | _Order 1. The alias._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Name ƒ |
+|---|
+| marvin |
+| marvin marsh |
+| grandpa marsh |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Property** | The properties, with what the symmetric, transitive, domain and range rules read. Axioms that relate one property to another (inverse, subproperty, chain, disjoint) are rows of PropertyAxioms. Ten are her page's; isAncestorOf was added by this rebuild. | — |
+| Label | 一个已定义的属性。 | _The property's wording on the page._ |
+| Property Kind | 一个已定义的属性。 | _'object' links two things, 'datatype' links a thing to a value, 'type' states class membership._ |
+| Datatype | 一个已定义的属性。 | _The value's XML Schema datatype for a datatype property; blank otherwise._ |
+| Is User Addable | 当空字符串时为真。 | _Offered in the page's Add fact form._ |
+| Has One Current Value | 当空字符串时为真。 | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
+| Is Symmetric | 当空字符串时为真。 | _The symmetric rule makes this link true in both directions._ |
+| Is Transitive | 当空字符串时为真。 | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Domain Class | 一个已定义的属性。 | _The class the domain rule gives this property's subject._ |
+| Range Class | 一个已定义的属性。 | _The class the range rule gives this property's object._ |
+| Sort Order | 一个已定义的属性。 | _Position in the Add fact form's property list._ |
+| Value Node Label | 一个已定义的属性。 | _The small label under a value node for this property: 'role value' or 'number value'._ |
+| Current Value Wording | 一个已定义的属性。 | _How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
+| Input Name | 一个已定义的属性。 | _How the integer check names this property's value, as in 'for grade level'._ |
+| Record Kind | 一个已定义的属性。 | _The word the current-record summary uses for this property's values: role, grade or school._ |
+| Record Order | 一个已定义的属性。 | _Position of this property in the current-record summary._ |
+| Name | 与 label 相同。 | _Order 1. The property's wording._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | 3 | — | — | — | — | — | is spouse of |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Property Axiom** | Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows. | — |
+| Kind | 一个已定义的属性。 | _inverse, subproperty, chain or disjoint._ |
+| Property | 一个已定义的属性。 | _The property the axiom is about: the one inverted, the narrower one of a subproperty, the one a chain derives, or the first of a disjoint pair._ |
+| First | 一个已定义的属性。 | _The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair._ |
+| Second | 一个已定义的属性。 | _The chain's second link._ |
+| Name | 与 property axiom ID 相同。 | _Order 1. The axiom's key._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Name ƒ |
+|---|
+| inverse:isParentOf |
+| disjoint:isParentOf~isSpouseOf |
+| inverse:isChildOf |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Statement** | Every fact the page can state or conclude about the cast. A listed fact appears in the page's fact list; the rest are candidates that only a rule can make hold. | — |
+| Graph | 一个已定义的属性。 | _The graph the fact belongs to._ |
+| Subject | 一个已定义的属性。 | _What the fact describes._ |
+| Property | 一个已定义的属性。 | _How the subject connects to the object._ |
+| Object Thing | 一个已定义的属性。 | _The related thing, for an object or type property._ |
+| Object Value | 一个已定义的属性。 | _The literal value, for a datatype property._ |
+| Is Listed | 当空字符串时为真。 | _Shown in the page's fact list._ |
+| Is Built in | 当空字符串时为真。 | _One of the page's teaching facts; the reader cannot remove it._ |
+| Is Detail | 当空字符串时为真。 | _One of Stan's detail facts that Show Stan's details switches on._ |
+| Is Stated | 当空字符串时为真。 | _The fact's checkbox._ |
+| Activation Seq | 一个已定义的属性。 | _When the fact was last switched on, as a running number; decides which value is current._ |
+| Sort Order | 一个已定义的属性。 | _Position in the fact list; candidates follow the listed facts._ |
+| Subject Label | 取自所关联的“subject”。 | _Order 1. The subject's name._ |
+| Property Label | 取自所关联的“property”。 | _Order 1. The property's wording._ |
+| Object Label | 取自所关联的“object thing”。 | _Order 1. The object's name, for an object or type property._ |
+| Property Datatype | 取自所关联的“property”。 | _Order 1. The value's datatype, for a datatype property._ |
+| Property Has One Current Value | 当所关联的“property”具有“One Current Value”时为真。 | _Order 1. Whether the property keeps one current value per person._ |
+| Property Domain Class | 取自所关联的“property”。 | _Order 1. The property's domain class._ |
+| Property Range Class | 取自所关联的“property”。 | _Order 1. The property's range class._ |
+| Literal Quote | 取自所关联的“graph”。 | _Order 1. The graph's literal quote mark._ |
+| Literal Type Marker | 取自所关联的“graph”。 | _Order 1. The graph's datatype marker._ |
+| Built in Source Text | 取自所关联的“graph”。 | _Order 1. The graph's source line for a teaching fact._ |
+| User Source Text | 取自所关联的“graph”。 | _Order 1. The graph's source line for a reader's fact._ |
+| Next Fact Sort Order | 取自所关联的“graph”。 | _Order 6. List position of the next fact to add._ |
+| Is Literal | 当object thing为空时为真。 | _Order 1. True when the object is a value rather than a thing._ |
+| Object Text | 按优先级确定:当object thing为空时取 object value;其余情况取 object label。 | _Order 2. The object's name or the value._ |
+| Name | 按 subject label,接着是一个空格,接着是property label,接着是一个空格,接着是object text 计算。 | _Order 3. The fact in words._ |
+| Words | 按 subject label,接着是一个空格,接着是property label,接着是一个空格,接着是当object thing为空时为 literal quote,接着是object value,接着是literal quote,接着是literal type marker,接着是property datatype,其余情况为 object label 计算。 ⚠︎ 机械 <!-- rulespeak:reword --> | _Order 2. The fact as a conclusion card quotes it, with a literal written in Turtle form._ |
+| Source | 按优先级确定:当标志“built in”已设置时取 built in source text;其余情况取 user source text。 | _Order 2. Where a listed fact came from._ |
+| Subject Property Key | 按 subject,接着是“|”,接着是property 计算。 | _Order 1. Groups the values one subject has for one property._ |
+| Latest Sibling Activation Seq | 与statement相关的所有“statements”的“activation seq”的最大值。 | _Order 2. The most recent activation among this subject's values for this property._ |
+| Is in Effect When Stated | 当以下全部成立:activation seq大于0且以下至少一项成立:标志“property has one current value”未设置或activation seq为latest sibling activation seq时为真。 | _Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
+| Is in Effect | 当以下全部成立:标志“stated”已设置且以下至少一项成立:标志“property has one current value”未设置或activation seq为latest sibling activation seq时为真。 | _Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
+| Listed Unit | 按优先级确定:当标志“listed”已设置时取 1;其余情况取 0。 | _Order 1. 1 when the fact is in the fact list._ |
+| In Effect Unit | 按优先级确定:当标志“in effect”已设置时取 1;其余情况取 0。 | _Order 4. 1 when the fact is in effect._ |
+| Listed Off Unit | 按优先级确定:当以下全部成立:标志“listed”已设置且标志“in effect”未设置时取 1;其余情况取 0。 | _Order 4. 1 when the fact is listed but not in effect._ |
+| Is Next to Add | 当以下全部成立:listed off unit为1且sort order为next fact sort order时为真。 | _Order 7. The fact the Add next fact button switches on._ |
+| Count of Firings in Round1 | 与statement相关的所有“firings”的“fired in round1 unit”的总和。 | _Order 6. Rule applications that conclude this fact by the first round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
+| Holds After Round1 | 当is in effect且count of firings in round1大于0的OR且真的IF时为真。 | _Order 7. TRUE when the fact is in effect or a rule has concluded it by the end of the first round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Count of Firings in Round2 | 与statement相关的所有“firings”的“fired in round2 unit”的总和。 | _Order 10. Rule applications that conclude this fact by the second round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
+| Holds After Round2 | 当is in effect且count of firings in round2大于0的OR且真的IF时为真。 | _Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Count of Firings in Round3 | 与statement相关的所有“firings”的“fired in round3 unit”的总和。 | _Order 14. Rule applications that conclude this fact by the third round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
+| Holds After Round3 | 当is in effect且count of firings in round3大于0的OR且真的IF时为真。 | _Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Count of Firings in Round4 | 与statement相关的所有“firings”的“fired in round4 unit”的总和。 | _Order 18. Rule applications that conclude this fact by the fourth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
+| Holds After Round4 | 当is in effect且count of firings in round4大于0的OR且真的IF时为真。 | _Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Count of Firings in Round5 | 与statement相关的所有“firings”的“fired in round5 unit”的总和。 | _Order 22. Rule applications that conclude this fact by the fifth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
+| Holds After Round5 | 当is in effect且count of firings in round5大于0的OR且真的IF时为真。 | _Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Count of Firings in Round6 | 与statement相关的所有“firings”的“fired in round6 unit”的总和。 | _Order 26. Rule applications that conclude this fact by the sixth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
+| Holds | 当is in effect且count of firings in round6大于0的OR且真的IF时为真。 | _Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Is Conclusion | 当holds且标志“in effect”未设置的AND且真的IF时为真。 | _Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)._ |
+| Holds Unit | 按优先级确定:当标志“holds”已设置时取 1;其余情况取 0。 | _Order 28. 1 when the fact holds._ |
+| Conclusion Unit | 按优先级确定:当标志“conclusion”已设置时取 1;其余情况取 0。 | _Order 29. 1 when the fact is a conclusion._ |
+| Concluded Round | 按优先级确定:当标志“in effect”已设置时取 0; 当标志“holds after round1”已设置时取 1; 当标志“holds after round2”已设置时取 2; 当标志“holds after round3”已设置时取 3; 当标志“holds after round4”已设置时取 4; 当标志“holds after round5”已设置时取 5; 当标志“holds”已设置时取 6;其余情况取 0。 | _Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known._ |
+| Ancestor Unit | 按优先级确定:当以下全部成立:标志“holds”已设置且property为“isAncestorOf”时取 1;其余情况取 0。 | _Order 28. 1 for a holding ancestor link._ |
+| Parent Unit | 按优先级确定:当以下全部成立:标志“holds”已设置且property为“isParentOf”时取 1;其余情况取 0。 | _Order 28. 1 for a holding parent link._ |
+| Grandparent Unit | 按优先级确定:当以下全部成立:标志“holds”已设置且property为“isGrandparentOf”时取 1;其余情况取 0。 | _Order 28. 1 for a holding grandparent link._ |
+| Place Unit | 按优先级确定:当以下全部成立:标志“holds”已设置且property为“attends”时取 1;其余情况取 0。 | _Order 28. 1 for a holding attends link._ |
+| First Round One Order Key | Statement的“firings”中是“Round One Single Fired Unit”的“round one order key”的最小值。 | _Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round._ |
+| Snap Position | 按优先级确定:当标志“in effect”已设置时取 sort order; 当first round one order key大于0时取 100000加first round one order key; 当标志“holds”已设置时取 concluded round乘1000000加sort order;其余情况取 0。 | _Order 29. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round._ |
+| First Fired Order Key | Statement的“firings”中是“Fired Unit”的“order key”的最小值。 | _Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order._ |
+| Count of Chosen Firings | 与statement相关的所有“firings”的“chosen unit”的总和。 | _Order 36. Rule applications shown as this fact's conclusion card: one for a conclusion, zero otherwise._ |
+| Subject Node Key | 与 subject 相同。 | _Order 1. The graph node this fact starts from._ |
+| Object Node Key | 按优先级确定:当object thing为空时取 “literal|”,接着是object value,接着是“|”,接着是property datatype;其余情况取 object thing。 | _Order 2. The graph node this fact points at: the thing, or one node per value and datatype._ |
+| Subject Node Kind | 取自所关联的“subject”。 | _Order 31. How the graph draws the subject._ |
+| Object Thing Node Kind | 取自所关联的“object thing”。 | _Order 31. How the graph draws the object thing._ |
+| Object Node Kind | 按优先级确定:当object thing为空时取 “value”;其余情况取 object thing node kind。 | _Order 32. How the graph draws the object: a value, a class, a place or a person._ |
+| Object Value Node Label | 取自所关联的“property”。 | _Order 1. The small label under a value node._ |
+| Count of Violations As First | 与statement相关的所有“disjoint checks”的“violation unit”的总和。 | _Order 30. Violated disjointness checks naming this fact first._ |
+| Count of Violations As Second | 与statement相关的所有“disjoint checks”的“violation unit”的总和。 | _Order 30. Violated disjointness checks naming this fact second._ |
+| Is in Contradiction | 当以下至少一项成立:count of violations as first大于0或count of violations as second大于0时为真。 | _Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour._ |
+| Count of Pending Firings | 与statement相关的所有“firings”的“pending unit”的总和。 | _Order 30. Rule applications whose premises hold while this fact does not: what a further round would conclude._ |
+| Pending Unit | 按优先级确定:当count of pending firings大于0时取 1;其余情况取 0。 | _Order 31. 1 when the rules that are on conclude this fact, and six rounds did not reach it._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds After Round3 ƒ | Count of Firings in Round4 ƒ | Holds After Round4 ƒ | Count of Firings in Round5 ƒ | Holds After Round5 ƒ | Count of Firings in Round6 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 0.0 | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false | 0 | 0 |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Firing** | Every way a rule could conclude a candidate fact from the facts that hold: one row per rule application, with the round it fires in. | — |
+| Kind | 一个已定义的属性。 | _How the rule applies._ |
+| Rule | 一个已定义的属性。 | _The rule switch._ |
+| Target | 一个已定义的属性。 | _The fact this application concludes._ |
+| First | 一个已定义的属性。 | _The premise._ |
+| Second | 一个已定义的属性。 | _The second premise, for the property chain._ |
+| Rule Enabled | 当所关联的“rule”是“Enabled”时为真。 | _Order 1. Whether the rule is switched on._ |
+| Kind Wording | 取自所关联的“kind”。 | _Order 1. How the card names the rule._ |
+| Kind Sort Order | 取自所关联的“kind”。 | _Order 1. The kind's place in the reasoner's order._ |
+| Target Name | 取自所关联的“target”。 | _Order 4. The concluded fact in words._ |
+| Target Subject Label | 取自所关联的“target”。 | _Order 2. The concluded fact's subject._ |
+| Target Property Label | 取自所关联的“target”。 | _Order 2. The concluded fact's property._ |
+| Target Object Text | 取自所关联的“target”。 | _Order 3. The concluded fact's object._ |
+| Target is Conclusion | 当所关联的“target”是“Conclusion”时为真。 | _Order 29. Whether the concluded fact is new._ |
+| Target Subject Node Key | 取自所关联的“target”。 | _Order 2. The concluded fact's subject node._ |
+| Target Object Node Key | 取自所关联的“target”。 | _Order 3. The concluded fact's object node._ |
+| Target First Fired Order Key | 取自所关联的“target”。 | _Order 33. The order key of the concluded fact's first application._ |
+| First Words | 取自所关联的“first”。 | _Order 3. The premise as the card quotes it._ |
+| Second Words | 取自所关联的“second”。 | _Order 3. The second premise as the card quotes it._ |
+| First is in Effect | 当所关联的“first”是“In Effect”时为真。 | _Order 4. Whether the premise is in effect._ |
+| First Property | 取自所关联的“first”。 | _Order 1. The premise's property key, as the card's axiom names it._ |
+| First Property Domain Class | 取自所关联的“first”。 | _Order 2. The premise property's domain class._ |
+| First Property Range Class | 取自所关联的“first”。 | _Order 2. The premise property's range class._ |
+| First Sort Order | 取自所关联的“first”。 | _Order 1. The premise's list position._ |
+| Second is in Effect | 当所关联的“second”是“In Effect”时为真。 | _Order 4. Whether the second premise is in effect._ |
+| First Holds After Round1 | 当所关联的“first”是“Holds After Round1”时为真。 | _Order 8. Whether the premise holds after the first round._ |
+| Second Holds After Round1 | 当所关联的“second”是“Holds After Round1”时为真。 | _Order 8. Whether the second premise holds after the first round._ |
+| First Holds After Round2 | 当所关联的“first”是“Holds After Round2”时为真。 | _Order 12. Whether the premise holds after the second round._ |
+| Second Holds After Round2 | 当所关联的“second”是“Holds After Round2”时为真。 | _Order 12. Whether the second premise holds after the second round._ |
+| First Holds After Round3 | 当所关联的“first”是“Holds After Round3”时为真。 | _Order 16. Whether the premise holds after the third round._ |
+| Second Holds After Round3 | 当所关联的“second”是“Holds After Round3”时为真。 | _Order 16. Whether the second premise holds after the third round._ |
+| First Holds After Round4 | 当所关联的“first”是“Holds After Round4”时为真。 | _Order 20. Whether the premise holds after the fourth round._ |
+| Second Holds After Round4 | 当所关联的“second”是“Holds After Round4”时为真。 | _Order 20. Whether the second premise holds after the fourth round._ |
+| First Holds After Round5 | 当所关联的“first”是“Holds After Round5”时为真。 | _Order 24. Whether the premise holds after the fifth round._ |
+| Second Holds After Round5 | 当所关联的“second”是“Holds After Round5”时为真。 | _Order 24. Whether the second premise holds after the fifth round._ |
+| First Holds | 当所关联的“first”是“Holds”时为真。 | _Order 28. Whether the premise holds._ |
+| Second Holds | 当所关联的“second”是“Holds”时为真。 | _Order 28. Whether the second premise holds._ |
+| Target Holds | 当所关联的“target”是“Holds”时为真。 | _Order 28. Whether the concluded fact holds._ |
+| Target Property | 取自所关联的“target”。 | _Order 1. The concluded fact's property key, as the card's axiom names it._ |
+| First Snap Position | 取自所关联的“first”。 | _Order 30. Where the reasoner meets the premise._ |
+| Second Snap Position | 取自所关联的“second”。 | _Order 30. Where the reasoner meets the second premise._ |
+| Fired in Round1 Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first is in effect”已设置,且以下至少一项成立:second为空或标志“second is in effect”已设置时取 1;其余情况取 0。 | _Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round._ |
+| Fired in Round2 Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds after round1”已设置,且以下至少一项成立:second为空或标志“second holds after round1”已设置时取 1;其余情况取 0。 | _Order 9. 1 when the rule is on and this application's premises are among what holds after the first round: it fires in the second round._ |
+| Fired in Round3 Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds after round2”已设置,且以下至少一项成立:second为空或标志“second holds after round2”已设置时取 1;其余情况取 0。 | _Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round._ |
+| Fired in Round4 Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds after round3”已设置,且以下至少一项成立:second为空或标志“second holds after round3”已设置时取 1;其余情况取 0。 | _Order 17. 1 when the rule is on and this application's premises are among what holds after the third round: it fires in the fourth round._ |
+| Fired in Round5 Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds after round4”已设置,且以下至少一项成立:second为空或标志“second holds after round4”已设置时取 1;其余情况取 0。 | _Order 21. 1 when the rule is on and this application's premises are among what holds after the fourth round: it fires in the fifth round._ |
+| Fired in Round6 Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds after round5”已设置,且以下至少一项成立:second为空或标志“second holds after round5”已设置时取 1;其余情况取 0。 | _Order 25. 1 when the rule is on and this application's premises are among what holds after the fifth round: it fires in the sixth round._ |
+| Round One Single Fired Unit | 按优先级确定:当以下全部成立:fired in round1 unit为1且second为空时取 1;其余情况取 0。 | _Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round._ |
+| Round One Order Key | 按 first sort order乘10加kind sort order 计算。 | _Order 2. For a one-premise application: its place in the reasoner's first round._ |
+| Pending Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds”已设置、以下至少一项成立:second为空或标志“second holds”已设置,且标志“target holds”未设置时取 1;其余情况取 0。 | _Order 29. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it._ |
+| Fired Unit | 与 fired in round6 unit 相同。 | _Order 26. 1 when this application fires in one of the six rounds._ |
+| Round | 按优先级确定:当fired in round1 unit为1时取 1; 当fired in round2 unit为1时取 2; 当fired in round3 unit为1时取 3; 当fired in round4 unit为1时取 4; 当fired in round5 unit为1时取 5; 当fired in round6 unit为1时取 6;其余情况取 0。 | _Order 26. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire._ |
+| Order Key | 按 round乘1000000000000000加first snap position乘100000000加kind sort order乘10000000加当second为空时为 0,其余情况为 second snap position 计算。 | _Order 31. The page reasoner's order: by round, then premise, then rule kind, then second premise._ |
+| Is Chosen | 当以下全部成立:fired unit为1、标志“target is conclusion”已设置,且order key为target first fired order key时为真。 | _Order 34. The application the conclusions panel shows for its fact: the first one in the reasoner's order._ |
+| Chosen Unit | 按优先级确定:当标志“chosen”已设置时取 1;其余情况取 0。 | _Order 35. 1 when this application is shown._ |
+| Card Text | 按优先级确定:当标志“chosen”已设置时取 “Worked out by the ”,接着是kind wording,接着是“ from “”,接着是first words,接着是“””,接着是当以下至少一项成立:kind为“chain”或kind为“transitive”时为 “ and “”,接着是second words,接着是“””,其余情况为 当kind为“domain”时为 “ and “”,接着是first property,接着是“ has domain ”,接着是first property domain class,接着是“””,其余情况为 当kind为“range”时为 “ and “”,接着是first property,接着是“ has range ”,接着是first property range class,接着是“””,其余情况为 “ and “”,接着是first property,接着是“ is a subproperty of ”,接着是target property,接着是“””,接着是一个句点;其余情况取 空字符串。 ⚠︎ 机械 <!-- rulespeak:reword --> | _Order 35. The conclusion card's provenance line, in the page's wording._ |
+| Name | 与 firing ID 相同。 | _Order 1. The application's key._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Name ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds After Round3 ƒ | Second Holds After Round3 ƒ | First Holds After Round4 ƒ | Second Holds After Round4 ƒ | First Holds After Round5 ƒ | Second Holds After Round5 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Fired in Round4 Unit ƒ | Fired in Round5 Unit ƒ | Fired in Round6 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Chosen Unit ƒ | Card Text ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| false | inverse rule | 1 | Randy is child of Marvin | Randy | is child of | Marvin | — | Randy | Marvin | 0.0 | Marvin is parent of Randy |    | true | isParentOf | — | — | 1 | false | true | — | true | — | true | — | true | — | true | — | true | — | — | isChildOf | 1.0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11.0 | 0 | 0 | 0 | 110000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Randy>Randy\|isChildOf\|Marvin |
+| false | inverse rule | 1 | Sharon is child of Marvin | Sharon | is child of | Marvin | — | Sharon | Marvin | 0.0 | Marvin is parent of Sharon |    | false | isParentOf | — | — | 100001 | false | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000011.0 | 0 | 0 | 0 | 10000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Sharon>Sharon\|isChildOf\|Marvin |
+| false | inverse rule | 1 | Stan is child of Marvin | Stan | is child of | Marvin | — | Stan | Marvin | 0.0 | Marvin is parent of Stan |    | false | isParentOf | — | — | 100002 | false | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000021.0 | 0 | 0 | 0 | 10000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Stan>Stan\|isChildOf\|Marvin |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Disjoint Check** | Every pair the disjointness rule watches: the same two people linked by two disjoint properties. | — |
+| Graph | 一个已定义的属性。 | _The graph._ |
+| Rule | 一个已定义的属性。 | _The rule switch._ |
+| First | 一个已定义的属性。 | _The first link._ |
+| Second | 一个已定义的属性。 | _The disjoint link between the same pair, in the same direction._ |
+| Rule Enabled | 当所关联的“rule”是“Enabled”时为真。 | _Order 1. Whether the disjointness rule is on._ |
+| First Holds | 当所关联的“first”是“Holds”时为真。 | _Order 28. Whether the first link holds._ |
+| Second Holds | 当所关联的“second”是“Holds”时为真。 | _Order 28. Whether the second link holds._ |
+| Subject Label | 取自所关联的“first”。 | _Order 2. The person recorded with both links._ |
+| Object Label | 取自所关联的“first”。 | _Order 2. The other person._ |
+| Violation Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds”已设置,且标志“second holds”已设置时取 1;其余情况取 0。 | _Order 29. 1 when both links hold._ |
+| Alarm Text | 按优先级确定:当violation unit为1时取 “Contradiction found. ”,接着是subject label,接着是“ is recorded as both parent and spouse of ”,接着是object label,接着是“. Check those facts and the selected disjoint rule.”;其余情况取 空字符串。 | _Order 30. The page's contradiction alert, blank when there is none._ |
+| Name | 与 disjoint check ID 相同。 | _Order 1. The check's key._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Rule Enabled ƒ | First Holds ƒ | Second Holds ƒ | Subject Label ƒ | Object Label ƒ | Violation Unit ƒ | Alarm Text ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|
+| false | true | — | Marvin | Randy | 0 | — | Marvin\|isParentOf\|Randy~isSpouseOf |
+| false | — | — | Marvin | Sharon | 0 | — | Marvin\|isParentOf\|Sharon~isSpouseOf |
+| false | — | — | Marvin | Stan | 0 | — | Marvin\|isParentOf\|Stan~isSpouseOf |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Vocabulary** | The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none. | — |
+| Label | 一个已定义的属性。 | _The vocabulary's name._ |
+| Namespace | 一个已定义的属性。 | _The IRI every term of the vocabulary starts with._ |
+| Homepage | 一个已定义的属性。 | _Where the vocabulary is described._ |
+| Sort Order | 一个已定义的属性。 | _Position in the list._ |
+| Name | 与 label 相同。 | _Order 1. The vocabulary's name._ |
+| Count of Links | 与vocabulary相关的“vocabulary links”的数量。 | _Order 1. Terms of this ontology written in or linked to this vocabulary._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Label | Namespace | Homepage | Sort Order | Name ƒ | Count of Links ƒ |
+|---|---|---|---|---|---|
+| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 | Jessica Talisman's explainer model | 7 |
+| Schema.org | https://schema.org/ | https://schema.org/ | 2 | Schema.org | 5 |
+| FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | FOAF (Friend of a Friend) | 3 |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Vocabulary Link** | How this ontology's terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation 'is'); every other term is written in this ontology's own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary's term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL. | — |
+| Thing | 一个已定义的属性。 | _The class or individual of this ontology the link is about; blank when it is about a property._ |
+| Property | 一个已定义的属性。 | _The property of this ontology the link is about; blank when it is about a thing._ |
+| Relation | 一个已定义的属性。 | _'is' when the term IS the outside term: it is written with that IRI and no other. Otherwise the predicate that links it to the outside term: rdfs:subClassOf, owl:equivalentClass, rdfs:subPropertyOf or owl:equivalentProperty._ |
+| Vocabulary | 一个已定义的属性。 | _The outside vocabulary._ |
+| Local Name | 一个已定义的属性。 | _The outside term's name within its vocabulary._ |
+| Sort Order | 一个已定义的属性。 | _Position in the list._ |
+| Namespace | 取自所关联的“vocabulary”。 | _Order 1. The vocabulary's namespace._ |
+| Thing Label | 取自所关联的“thing”。 | _Order 1. The thing's name._ |
+| Property Label | 取自所关联的“property”。 | _Order 1. The property's wording._ |
+| Iri | 按 namespace,接着是local name 计算。 | _Order 2. The outside term's IRI._ |
+| Curie | 按 vocabulary,接着是“:”,接着是local name 计算。 | _Order 1. The outside term as prefix:name._ |
+| Term Label | 按优先级确定:当thing为空时取 property label;其余情况取 thing label。 | _Order 2. The name of the thing or property the link is about._ |
+| Name | 按 term label,接着是一个空格,接着是relation,接着是一个空格,接着是curie 计算。 | _Order 3. The link in words._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Relation | Local Name | Sort Order | Namespace ƒ | Thing Label ƒ | Property Label ƒ | Iri ƒ | Curie ƒ | Term Label ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|
+| is | Person | 1 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Person | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Person | explainer:Person | Person | Person is explainer:Person |
+| is | School | 2 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | School | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#School | explainer:School | School | School is explainer:School |
+| is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan | explainer:Stan | Stan | Stan is explainer:Stan |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Scenario** | The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order. | — |
+| Graph | 一个已定义的属性。 | _The graph._ |
+| Label | 一个已定义的属性。 | _The button's text._ |
+| Note | 一个已定义的属性。 | _The note shown under the buttons after this one is pressed; blank clears it._ |
+| Sort Order | 一个已定义的属性。 | _Position among the buttons._ |
+| Button Group | 一个已定义的属性。 | _'stan' for the two imagined changes, 'facts' for the buttons under the fact list._ |
+| Is Primary | 当空字符串时为真。 | _Drawn as the filled button._ |
+| Fact Baseline | 一个已定义的属性。 | _What happens to every listed fact first: keep, built-in (teaching facts on, others off), built-in-detail, all-off, activate-all (each switched on in list order), or next (the next fact on)._ |
+| Layout | 一个已定义的属性。 | _The node layout the graph returns to; blank keeps the current positions._ |
+| Clears Selection | 当空字符串时为真。 | _Clears the selected node or line._ |
+| Clears Form Message | 当空字符串时为真。 | _Clears the Add fact form's message._ |
+| Name | 与 label 相同。 | _Order 1. The button's text._ |
+| Graph Has Facts to Add | 当所关联的“graph”具有“Facts to Add”时为真。 | _Order 7. Whether a listed fact can still be added._ |
+| Is Available | 当以下至少一项成立:fact baseline不为“next”或标志“graph has facts to add”已设置时为真。 | _Order 8. False only for Add next fact once every listed fact is in effect._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | Add next fact | false | false |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Scenario Fact Change** | Fact changes a button makes after its baseline. A blank object key matches every listed value of the property. | — |
+| Scenario | 一个已定义的属性。 | _The button._ |
+| Subject | 一个已定义的属性。 | _The subject whose facts change._ |
+| Property | 一个已定义的属性。 | _The property whose facts change._ |
+| Object Key | 一个已定义的属性。 | _The object thing's key or the literal value; blank for every listed value._ |
+| Action | 一个已定义的属性。 | _'on' switches the fact on as the newest value; 'off' switches it off._ |
+| Adds to List | 当空字符串时为真。 | _Adds the fact to the fact list first when it is not listed._ |
+| Sort Order | 一个已定义的属性。 | _Order of the change within the button._ |
+| Name | 与 scenario fact change ID 相同。 | _Order 1. The change's key._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Object Key | Action | Adds to List | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Person | on | true | 1 | stan-grade-five:Stan\|isA\|Person |
+| 5 | on | true | 2 | stan-grade-five:Stan\|hasGradeLevel\|5 |
+| Person | on | true | 3 | stan-leaves-school:Stan\|isA\|Person |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Scenario Rule Setting** | Rule switches a button sets. | — |
+| Scenario | 一个已定义的属性。 | _The button._ |
+| Rule | 一个已定义的属性。 | _The rule switch._ |
+| Is Enabled | 当空字符串时为真。 | _The state the button puts the switch in._ |
+| Name | 与 scenario rule setting ID 相同。 | _Order 1. The setting's key._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Is Enabled | Name ƒ |
+|---|---|
+| false | reset-original:inverse |
+| false | reset-original:symmetric |
+| false | reset-original:chain |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Node Layout** | Node positions in the graph's 380 by 480 drawing, one set per layout. | — |
+| Layout | 一个已定义的属性。 | _The layout: 'default' or 'stan-details'._ |
+| Node Key | 一个已定义的属性。 | _The node: a thing's key, or literal\|value\|datatype._ |
+| X | 一个已定义的属性。 | _Horizontal position._ |
+| Y | 一个已定义的属性。 | _Vertical position._ |
+| Name | 与 node layout ID 相同。 | _Order 1. The position's key._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Layout | Node Key | X | Y | Name ƒ |
+|---|---|---|---|---|
+| default | Marvin | 70 | 45 | default:Marvin |
+| default | Randy | 195 | 125 | default:Randy |
+| default | Sharon | 318 | 55 | default:Sharon |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Layout Slot** | Places for nodes no layout positions, used in turn. | — |
+| Sort Order | 一个已定义的属性。 | _Order in which slots are used._ |
+| X | 一个已定义的属性。 | _Horizontal position._ |
+| Y | 一个已定义的属性。 | _Vertical position._ |
+| Name | 与 layout slot ID 相同。 | _Order 1. The slot's key._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Sort Order | X | Y | Name ƒ |
+|---|---|---|---|
+| 1 | 330 | 135 | slot-1 |
+| 2 | 45 | 120 | slot-2 |
+| 3 | 330 | 400 | slot-3 |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Page Text** | The page's wording, one row per string. {name}-style placeholders are filled by the page. | — |
+| Text | 一个已定义的属性。 | _The string._ |
+| Name | 与 page text ID 相同。 | _Order 1. The string's key._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Text | Name ƒ |
+|---|---|
+| South Park Ontology Explainer, on one rulebook | page-title |
+| A rulebook rebuild of the explainer by | byline-prefix |
+| Jessica Talisman | byline-author |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Engine** | The execution engines the page can be computed by. Each is a build output of this rulebook. | — |
+| Label | 一个已定义的属性。 | _The engine's name in the switcher._ |
+| Substrate | 一个已定义的属性。 | _The conformance harness's name for this substrate._ |
+| Is Default | 当空字符串时为真。 | _The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there._ |
+| Description | 一个已定义的属性。 | _What computes the page on this engine._ |
+| Sort Order | 一个已定义的属性。 | _Position in the switcher._ |
+| Name | 与 label 相同。 | _Order 1. The engine's name._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Label | Substrate | Is Default | Description | Sort Order | Name ƒ |
+|---|---|---|---|---|---|
+| Postgres views | effortless-postgres | false | Every value is a column of a generated view; the database computes it when the page reads it. | 1 | Postgres views |
+| TypeScript | effortless-typescript | true | The generated TypeScript computes every field from the same rows, with no database. | 2 | TypeScript |
+| OWL and SHACL rules | effortless-owl | false | The generated ontology and SHACL rules, run over the same rows by a SPARQL engine. | 3 | OWL and SHACL rules |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Rulebook Tool** | What each rulebook tool adds, for each form of the rulebook. The explainer page and the ontology form's editor list the ontology form's tools; the concept form's editor lists the concept form's. The two forms are the same facts, so they list the same tools. | — |
+| Label | 一个已定义的属性。 | _The tool's name._ |
+| Adds | 一个已定义的属性。 | _What it adds, for this form of the rulebook._ |
+| Href | 一个已定义的属性。 | _Where its link goes; 'editor' means this form's running rulebook editor._ |
+| Link Text | 一个已定义的属性。 | _The link's text._ |
+| Sort Order | 一个已定义的属性。 | _Position in the panel._ |
+| Form | 一个已定义的属性。 | _Which form of the rulebook the tool is about: ontology (things, properties, statements) or concept (tables)._ |
+| Name | 与 label 相同。 | _Order 1. The tool's name._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Label | Adds | Href | Link Text | Sort Order | Form | Name ƒ |
+|---|---|---|---|---|---|---|
+| Interchangeable engines | The same page, computed by Postgres views, generated TypeScript or the generated OWL and SHACL rules. Switch with the control above; nothing else changes. | — | — | 1 | ontology | Interchangeable engines |
+| Conformance | Every engine's answers for the current facts, compared value by value with the conformance harness's own rule for when two values are equal. | — | — | 2 | ontology | Conformance |
+| Explainer | Hover a dotted value for its rule in plain words and its witness: the values it came from, down to the stated facts. | /rulebook-explainer-dag/pages/index.html | Open the explainer | 3 | ontology | Explainer |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Rulebook Version** | The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1. | — |
+| Number | 一个已定义的属性。 | _The version's number, 2 or more (version 1 is the rulebook file). A Save whose rows say what a kept version says is that version again and adds no row._ |
+| Version Name | 一个已定义的属性。 | _The name the version was saved under; blank when it was given none._ |
+| Hash | 一个已定义的属性。 | _SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash._ |
+| Saved At | 一个已定义的属性。 | _When the version was saved._ |
+| Base Number | 一个已定义的属性。 | _The version the rows were changed from when this one was saved._ |
+| Set Aside At | 一个已定义的属性。 | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
+| Rows JSON | 一个已定义的属性。 | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
+| Name | 按 “v”,接着是number 计算。 | _Order 1. The version as the Versions page names it._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
+| Table Name | 一个已定义的属性。 | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
+| Description | 一个已定义的属性。 | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
+| Is Meta Table | 当空字符串时为真。 | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
+| Is Tenant Scoped | 当空字符串时为真。 | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
+| Tenant Parent Table | 一个已定义的属性。 | _For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through._ |
+| Tenant Parent Field | 一个已定义的属性。 | _The field on this table that points at TenantParentTable, when tenancy is inherited from a parent._ |
+| Sort Order | 一个已定义的属性。 | _Display order in lists and reports._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Field** | One row per field of every table in this rulebook, mirrored by the Sync step. Field-level permissions point at these rows. | — |
+| ERB Table | 一个已定义的属性。 | _The table this field belongs to._ |
+| Field Name | 一个已定义的属性。 | _The field name as it appears in the rulebook schema._ |
+| Field Type | 一个已定义的属性。 | _How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table._ |
+| Datatype | 一个已定义的属性。 | _The rulebook datatype: string, integer, number, boolean, datetime._ |
+| Is Primary Key | 当空字符串时为真。 | _True for the field that identifies a row of its table._ |
+| Description | 一个已定义的属性。 | _What this field means. Copied from the rulebook on first sync and never overwritten afterwards._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Role** | A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views. | — |
+| Title | 一个已定义的属性。 | _Human-readable name shown in the editor._ |
+| Description | 一个已定义的属性。 | _What this role is for and who typically holds it._ |
+| Default CRUD | 一个已定义的属性。 | _Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override._ |
+| Default Row Filter | 一个已定义的属性。 | _Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter._ |
+| Is Admin Equivalent | 当空字符串时为真。 | _True for a role that bypasses every restriction and sees every table and row._ |
+| Is Tenant Exempt | 当空字符串时为真。 | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
+| Sort Order | 一个已定义的属性。 | _Display order._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Title | Description | Default CRUD | Default Row Filter | Is Admin Equivalent | Is Tenant Exempt | Sort Order |
+|---|---|---|---|---|---|---|
+| Administrator | Sees and changes everything. The project owner holds it. | CRUD | — | true | true | 1 |
+| Reader | A visitor who explores the ontology, adds facts and switches rules to see what follows. | CRUD | — | false | false | 2 |
+| Ontology editor | The person who keeps the cast, facts and rules up to date. | CRUD | — | false | false | 3 |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB User** | The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id. | — |
+| Email Address | 一个已定义的属性。 | _The email address the user signs in with. Unique._ |
+| Display Name | 一个已定义的属性。 | _Name shown in the application._ |
+| ERB Role | 一个已定义的属性。 | _The role this user holds._ |
+| External User ID | 一个已定义的属性。 | _The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email._ |
+| Is Active | 当空字符串时为真。 | _False disables the account without deleting its history._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Email Address | Display Name | External User ID | Is Active |
+|---|---|---|---|
+| ej@effortlessapi.com | Ej effortless | — | true |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Role Table Permission** | A per-table override of one role default CRUD and row filter. A table with no row here inherits the role defaults. | — |
+| ERB Role | 一个已定义的属性。 | _The role this override belongs to._ |
+| ERB Table | 一个已定义的属性。 | _The table being overridden._ |
+| CRUD | 一个已定义的属性。 | _Permissions for this table as a subset of C, R, U and D. Empty means no access._ |
+| Row Filter | 一个已定义的属性。 | _Row restriction for this table as a predicate; may use {{variable}} placeholders. Empty falls back to the role default filter._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Role Field Permission** | A per-field override for one role, used to hide or protect individual columns such as cost, margin or personal data that the table-level grant would otherwise expose. | — |
+| ERB Role | 一个已定义的属性。 | _The role this override belongs to._ |
+| ERB Field | 一个已定义的属性。 | _The field being overridden._ |
+| CRUD | 一个已定义的属性。 | _Permissions for this field as a subset of C, R, U and D. Omitting R removes the column from the role view; omitting U removes it from the role update grant._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Context Variable** | The identity facts a row filter may refer to as {{name}}. Each becomes a generated helper function app.name() that reads the current transaction token or resolves from other helpers. Seeded with user_id, email and role. | — |
+| Datatype | 一个已定义的属性。 | _The value type: string, integer, number or boolean. Drives the cast applied in generated SQL._ |
+| Source | 一个已定义的属性。 | _jwt-claim to read a claim from the transaction token, or resolver to compute the value with ResolverSql._ |
+| Claim Path | 一个已定义的属性。 | _For jwt-claim: the claim to read, for example email or app_metadata.tenant._ |
+| Resolver SQL | 一个已定义的属性。 | _For resolver: a SQL expression returning one value; may call other helpers such as app.email()._ |
+| Description | 一个已定义的属性。 | _What this variable represents and where its value ultimately comes from._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Datatype | Source | Claim Path | Resolver SQL | Description |
+|---|---|---|---|---|
+| string | jwt-claim | sub | — | The identity provider subject of the signed-in user. |
+| string | jwt-claim | email | — | The email address of the signed-in user. |
+| string | resolver | — | select erb_role from public.vw_erb_users where lower(email_address) = lower(app.email()) limit 1 | The role of the signed-in user, looked up in ERBUsers by email. |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Package** | The commercial packages work is sold in. Every epic and feature routes to one package. | — |
+| Title | 一个已定义的属性。 | _Package name shown in the report._ |
+| Description | 一个已定义的属性。 | _One or two sentences on what the package gives, shown under its title on the proposal._ |
+| Primary Phase | 一个已定义的属性。 | _The build phase this package is mainly delivered in._ |
+| Sort Order | 一个已定义的属性。 | _Display order._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Epic** | The large themes user stories are grouped under. Each epic belongs to one package. | — |
+| Title | 一个已定义的属性。 | _Epic name shown in the report._ |
+| Description | 一个已定义的属性。 | _One line on what the epic covers, shown under its title on the proposal._ |
+| Price Adjustment | 一个已定义的属性。 | _The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none._ |
+| Single Package | 当空字符串时为真。 | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
+| Image URL | 一个已定义的属性。 | _A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| ERB Package | 一个已定义的属性。 | _The package this epic is sold as part of._ |
+| Sort Order | 一个已定义的属性。 | _Display order within the package._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Title | Description | Price Adjustment | Single Package | Image URL | Sort Order |
+|---|---|---|---|---|---|
+| Her explainer page | Tab one: the page as it was introduced. Readers see the town as a graph, state a fact, switch rules and are told why a conclusion holds. | — | — | — | 1 |
+| The ontology as structured data | Tab two: the same facts, rules and properties as statements and grids an editor can change, instead of text. | — | — | — | 2 |
+| The concept view | Tab three: the same ontology shaped conceptually, as tables of people, places and classes with a column for each property. | — | — | — | 3 |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Feature** | A concrete capability within an epic. Stories point at a feature, and the feature routes them to a package. | — |
+| Title | 一个已定义的属性。 | _Feature name._ |
+| ERB Epic | 一个已定义的属性。 | _The epic this feature belongs to._ |
+| ERB Package | 一个已定义的属性。 | _The package this feature is delivered in; blank inherits the epic package._ |
+| Sort Order | 一个已定义的属性。 | _Display order within the epic._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Effort Class** | Complexity bands a story is placed in. The weight multiplies acceptance criteria into units of work, so it moves the price. The most demanding band must be named G3. | — |
+| Title | 一个已定义的属性。 | _Band name such as Routine or Demanding._ |
+| Complexity Weight | 一个已定义的属性。 | _Multiplier applied per acceptance criterion. Must be non-zero for any band a story uses._ |
+| Sort Order | 一个已定义的属性。 | _Display order from easiest to hardest._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Title | Complexity Weight | Sort Order |
+|---|---|---|
+| Routine | 1 | 1 |
+| Involved | 1.6 | 2 |
+| Demanding | 2.5 | 3 |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Delivery Discipline** | How every quoted price divides across kinds of work. The client-visible shares must sum to 100. | — |
+| Title | 一个已定义的属性。 | _Discipline name._ |
+| Share Percent | 一个已定义的属性。 | _Percentage of every price attributed to this discipline._ |
+| Description | 一个已定义的属性。 | _What this discipline covers._ |
+| Client Visible | 当空字符串时为真。 | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
+| Sort Order | 一个已定义的属性。 | _Display order._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Title | Share Percent | Description | Client Visible | Sort Order |
+|---|---|---|---|---|
+| Build | 70 | Modelling and generation. | true | 1 |
+| Assurance | 30 | Testing and acceptance. | true | 2 |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Build Phase** | The phases work is scheduled and priced in. Exactly one phase is the current bid. | — |
+| Phase Number | 一个已定义的属性。 | _Ordinal of this phase in the plan._ |
+| Title | 一个已定义的属性。 | _Phase name shown in the report._ |
+| Description | 一个已定义的属性。 | _One or two sentences on what the phase delivers, shown under its title on the proposal._ |
+| Price Adjustment | 一个已定义的属性。 | _The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices._ |
+| Single Package | 当空字符串时为真。 | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
+| Image URL | 一个已定义的属性。 | _A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| Quoted Price | 一个已定义的属性。 | _The price quoted for this phase, in the currency of the proposal._ |
+| Duration Months | 一个已定义的属性。 | _Planned duration in months._ |
+| Phase Kind | 一个已定义的属性。 | _fixed-price, time-and-materials or priced-option. Drives the commercial grouping._ |
+| Is Current Bid | 当空字符串时为真。 | _True for the single phase this document is asking for._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Phase Number | Title | Description | Price Adjustment | Single Package | Image URL | Quoted Price | Duration Months | Phase Kind | Is Current Bid |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | The first release | The South Park ontology as one town you can look at and change from four sides. It starts on the original explainer page, then the same facts become editable statements, concept tables and one cohesive model, and the same town goes out to Excel and back and is edited in the rulebook editor. A change made anywhere shows up on every other tab, and the home tab always keeps the original layout. | — | — | — | — | — | fixed-price | true |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB User Story** | The atom of scope: one selectable piece of work, placed in a phase, an epic, a feature and an effort class. | — |
+| Req ID | 一个已定义的属性。 | _The requirement identifier shown to the client, for example ACC-01._ |
+| Story Text | 一个已定义的属性。 | _The story in the form: as a role I can do something so that outcome._ |
+| Short Title | 一个已定义的属性。 | _What the person gets, in a few words, the line the proposal leads with (for example "My wallet"). Blank shows the story text._ |
+| Description | 一个已定义的属性。 | _What the story gives, as the proposal tells it: a sentence or a short paragraph in plain words (Markdown). The story text stays the formal statement._ |
+| Image URL | 一个已定义的属性。 | _A picture shown with the story on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
+| ERB Build Phase | 一个已定义的属性。 | _The phase this story is delivered in._ |
+| ERB Epic | 一个已定义的属性。 | _The epic this story sits under. Read directly, not inferred through the feature._ |
+| ERB Feature | 一个已定义的属性。 | _The feature this story implements._ |
+| ERB Effort Class | 一个已定义的属性。 | _The complexity band, chosen by what the work is._ |
+| Depends on Story | 一个已定义的属性。 | _A story that must exist before this one. Drives the scope cascade; must be acyclic._ |
+| Needs New Rulebook Modelling | 当空字符串时为真。 | _True when delivering this story requires new core modelling in the rulebook._ |
+| Spike Coverage Percent | 一个已定义的属性。 | _How much of this story was prototyped before the bid, as a percentage._ |
+| Rulebook Gap Note | 一个已定义的属性。 | _The note shown when the story needs new modelling._ |
+| Roadblock | 一个已定义的属性。 | _When set, the story is waiting on someone outside the build._ |
+| Is in Scope | 当空字符串时为真。 | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
+| ERB Role | 一个已定义的属性。 | _The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off._ |
+| Price | 一个已定义的属性。 | _The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price._ |
+| Priority | 一个已定义的属性。 | _Order of importance, 1 first. The proposal menu lists stories in this order within an epic._ |
+| Is Offered | 当空字符串时为真。 | _False keeps the story off the proposal menu. Blank counts as offered._ |
+| Is Included by Default | 当空字符串时为真。 | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
+| Is Required | 当空字符串时为真。 | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Req ID | Story Text | Short Title | Description | Image URL | Needs New Rulebook Modelling | Spike Coverage Percent | Rulebook Gap Note | Roadblock | Is in Scope | ERB Role | Price | Priority | Is Offered | Is Included by Default | Is Required |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| US-001 | As a Reader, I can see the people, places and classes as a graph with their links, so that I understand who is related to whom. | See the town as a graph | The first thing a reader sees: every person and place with a portrait, and the stated facts drawn as links between them. | — | — | — | — | — | false | customer | 200 | 1 | true | true | true |
+| US-002 | As a Reader, I can state a new fact, so that I see what follows from it. | Add a fact and watch it ripple | A small form to say something new about the cast; the graph updates and anything newly concluded is marked as concluded. | — | — | — | — | — | false | customer | 200 | 2 | true | true | false |
+| US-003 | As a Reader, I can switch each rule on or off, so that I see what each rule contributes. | Switch the rules on and off | One switch per rule. Turning one off removes what only it concluded; turning it on brings it back. | — | — | — | — | — | false | customer | 200 | 3 | true | true | true |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Acceptance Criterion** | What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger. | — |
+| ERB User Story | 一个已定义的属性。 | _The story this criterion belongs to._ |
+| Criterion | 一个已定义的属性。 | _The testable statement._ |
+| Sort Order | 一个已定义的属性。 | _The order criteria are read in._ |
+| Depends on Criterion | 一个已定义的属性。 | _A criterion that must pass before this one is meaningful._ |
+| Is Accepted | 当空字符串时为真。 | _True once the client has accepted this criterion as met._ |
+| Accepted At | 一个已定义的属性。 | _When IsAccepted was last set true. Cleared when the acceptance is withdrawn._ |
+| Accepted by | 一个已定义的属性。 | _Who accepted it: an email address or a name. Blank when the editor does not know._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Criterion | Sort Order | Is Accepted | Accepted At | Accepted by |
+|---|---|---|---|---|
+| Every person and place in the cast appears as a node with a portrait or a label. | 1 | false | — | — |
+| Each stated fact is drawn as a labelled link between its two nodes. | 2 | false | — | — |
+| The graph fits and is readable on a phone screen 360px wide. | 3 | false | — | — |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Proposal Section** | Your own prose for the proposal, keyed by section. A meta table that drives the document only. | — |
+| Section Key | 一个已定义的属性。 | _Which section this targets, for example what-this-is or cost-curve._ |
+| Title | 一个已定义的属性。 | _Heading override; blank keeps the shipped heading._ |
+| Body | 一个已定义的属性。 | _The prose. Supports **bold**, *italic* and {placeholder} facts._ |
+| Mode | 一个已定义的属性。 | _replace, append or prepend; default append._ |
+| Sort Order | 一个已定义的属性。 | _Order within a section key._ |
+| Client Visible | 当空字符串时为真。 | _False hides this row from the client-facing document._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Section Key | Title | Body | Mode | Sort Order | Client Visible |
+|---|---|---|---|---|---|
+| masthead | The South Park Ontology Explainer | — | — | 1 | true |
+| thesis | One town, four tabs, one set of facts | Start on the original explainer page, then edit the same ontology as statements, as concepts and as one cohesive model, through Excel or in the rulebook editor, and watch every change show up everywhere else. You pick from {{stories}} stories; your pick comes to {{total}}. | — | 2 | true |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Status Snapshot** | The delivery status at one moment, appended whenever acceptance or scope changes, so progress over time is a list of rows (a burn-up), not git archaeology. Counts cover the in-scope stories only. | — |
+| Taken At | 一个已定义的属性。 | _When this status was recorded._ |
+| ERB Build Phase | 一个已定义的属性。 | _The phase that was the current bid when the snapshot was taken._ |
+| Stories in Scope | 一个已定义的属性。 | _How many stories were in scope._ |
+| Criteria Total | 一个已定义的属性。 | _Acceptance criteria across the in-scope stories._ |
+| Criteria Accepted | 一个已定义的属性。 | _Of those, how many were accepted._ |
+| Units Total | 一个已定义的属性。 | _Units of work in scope: criteria times their story effort weight._ |
+| Units Accepted | 一个已定义的属性。 | _Units of work accepted._ |
+| Accepted Percent | 一个已定义的属性。 | _UnitsAccepted as a percentage of UnitsTotal, 0 to 100._ |
+| Note | 一个已定义的属性。 | _What changed, for example criterion acc-01-a accepted._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Story Dependency** | One row per prerequisite: the story cannot be delivered without the one it depends on. A story may need several. Together with ERBUserStories.DependsOnStory these edges must stay acyclic; picking a story brings every prerequisite, dropping one takes every dependent. | — |
+| ERB User Story | 一个已定义的属性。 | _The story that has the prerequisite._ |
+| Depends on Story | 一个已定义的属性。 | _The story it needs first._ |
+| Note | 一个已定义的属性。 | _Why the dependency exists, when it is not obvious._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Note |
+|---|
+| The concept tables are one of the forms that must show a change. |
+| The model is one of the forms that must show a change. |
+| The concepts it returns are the concept tables. |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Proposal Line** | Proposal lines beyond the stories: a deliverable we build, a service, a licence, maintenance, or a third party cost passed through at cost. Every amount is a stored number. The build total of a pick is its stories plus its one-time build lines; a percent line is a percent of that build total, worked out at pick time. | — |
+| Title | 一个已定义的属性。 | _The line as the customer reads it._ |
+| Description | 一个已定义的属性。 | _What it covers._ |
+| Kind | 一个已定义的属性。 | _build (a deliverable we build: counts toward the build total), service (time-based work such as lab or field-trial support), license, maintenance, pass-through (a third party cost charged at cost: never discounted, shown apart from our price) or other._ |
+| Basis | 一个已定义的属性。 | _fixed (Amount), percent (Percent of the picked build total: stories plus one-time build lines) or hourly (Hours times HourlyRate)._ |
+| Amount | 一个已定义的属性。 | _The amount of a fixed line._ |
+| Percent | 一个已定义的属性。 | _The percent of a percent line, 0 to 100._ |
+| Hours | 一个已定义的属性。 | _The hours of an hourly line._ |
+| Hourly Rate | 一个已定义的属性。 | _The rate of an hourly line._ |
+| Recurrence | 一个已定义的属性。 | _one-time, monthly or yearly._ |
+| Yearly Amount | 一个已定义的属性。 | _For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only._ |
+| Is Optional | 当空字符串时为真。 | _True lets the customer leave the line out._ |
+| Is Included by Default | 当空字符串时为真。 | _For an optional line: true ticks it when the proposal first opens._ |
+| Is Estimate | 当空字符串时为真。 | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
+| Line Group | 一个已定义的属性。 | _The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind._ |
+| Sort Order | 一个已定义的属性。 | _Display order._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Discount Tier** | Volume discount tiers. When the discountable total of a pick (every one-time line and story that is not pass-through) reaches MinimumAmount, Percent comes off it; the highest tier reached applies. Recurring and pass-through amounts are never discounted. | — |
+| Title | 一个已定义的属性。 | _The tier as the customer reads it._ |
+| Minimum Amount | 一个已定义的属性。 | _The discountable total at which the tier starts._ |
+| Percent | 一个已定义的属性。 | _The discount, 0 to 100._ |
+| Sort Order | 一个已定义的属性。 | _Display order._ |
+
+## 2 事实类型
+
+- **firing kind**恰好引用一个**rule**
+- **thing**可引用一个**portrait**
+- **portrait aliase**恰好引用一个**portrait**
+- **property**可引用一个**thing**
+- **property axiom**恰好引用一个**firing kind**
+- **property axiom**恰好引用一个**property**
+- **statement**恰好引用一个**graph**
+- **statement**恰好引用一个**thing**
+- **statement**恰好引用一个**property**
+- **firing**恰好引用一个**firing kind**
+- **firing**恰好引用一个**rule**
+- **firing**恰好引用一个**statement**
+- **disjoint check**恰好引用一个**graph**
+- **disjoint check**恰好引用一个**rule**
+- **disjoint check**恰好引用一个**statement**
+- **vocabulary link**可引用一个**thing**
+- **vocabulary link**可引用一个**property**
+- **vocabulary link**恰好引用一个**vocabulary**
+- **scenario**恰好引用一个**graph**
+- **scenario fact change**恰好引用一个**scenario**
+- **scenario fact change**恰好引用一个**thing**
+- **scenario fact change**恰好引用一个**property**
+- **scenario rule setting**恰好引用一个**scenario**
+- **scenario rule setting**恰好引用一个**rule**
+- **ERB table**可引用一个**ERB table**
+- **ERB field**可引用一个**ERB table**
+- **ERB user**可引用一个**ERB role**
+- **ERB role table permission**可引用一个**ERB role**
+- **ERB role table permission**可引用一个**ERB table**
+- **ERB role field permission**可引用一个**ERB role**
+- **ERB role field permission**可引用一个**ERB field**
+- **ERB package**可引用一个**ERB build phase**
+- **ERB epic**可引用一个**ERB package**
+- **ERB feature**可引用一个**ERB epic**
+- **ERB feature**可引用一个**ERB package**
+- **ERB user story**可引用一个**ERB build phase**
+- **ERB user story**可引用一个**ERB epic**
+- **ERB user story**可引用一个**ERB feature**
+- **ERB user story**可引用一个**ERB effort class**
+- **ERB user story**可引用一个**ERB user story**
+- **ERB acceptance criterion**可引用一个**ERB user story**
+- **ERB acceptance criterion**可引用一个**ERB acceptance criterion**
+- **ERB status snapshot**可引用一个**ERB build phase**
+- **ERB story dependency**可引用一个**ERB user story**
+
+## 3 操作性规则
+
+_操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结构性规则来自必填字段和
+外键;语义规则来自 Constraints 表,每条都依据规则手册已经计算的布尔字段
+(在下方定义性规则中以 DR-N 交叉引用)。_
+
+### 结构性约束(来自模式)
+
+- graph**必须**具有label、literal quote、literal type marker、built in source text、user source text、no conclusions text,且rounds。
+- rule**必须**具有label、explanation,且sort order,并记录其是“Enabled”与否且其是“Addition”与否。
+- firing kind**必须**恰好引用一个“rule”。
+- firing kind**必须**具有wording且sort order。
+- thing**必须**具有label、kind,且sort order。
+- portrait**必须**具有display name、page、image、crop、width、height,且sort order。
+- portrait aliase**必须**恰好引用一个“portrait”。
+- property**必须**具有label、property kind,且sort order,并记录其是“User Addable”与否、其具有“One Current Value”与否、其是“Symmetric”与否,且其是“Transitive”与否。
+- property axiom**必须**恰好引用一个“firing kind”作为其kind。
+- property axiom**必须**恰好引用一个“property”。
+- property axiom**必须**恰好引用一个“property”作为其first。
+- statement**必须**恰好引用一个“graph”。
+- statement**必须**恰好引用一个“thing”作为其subject。
+- statement**必须**恰好引用一个“property”。
+- statement**必须**具有activation seq且sort order,并记录其是“Listed”与否、其是“Built in”与否、其是“Detail”与否,且其是“Stated”与否。
+- firing**必须**恰好引用一个“firing kind”作为其kind。
+- firing**必须**恰好引用一个“rule”。
+- firing**必须**恰好引用一个“statement”作为其target。
+- firing**必须**恰好引用一个“statement”作为其first。
+- disjoint check**必须**恰好引用一个“graph”。
+- disjoint check**必须**恰好引用一个“rule”。
+- disjoint check**必须**恰好引用一个“statement”作为其first。
+- disjoint check**必须**恰好引用一个“statement”作为其second。
+- vocabulary**必须**具有label、namespace,且sort order。
+- vocabulary link**必须**恰好引用一个“vocabulary”。
+- vocabulary link**必须**具有relation、local name,且sort order。
+- scenario**必须**恰好引用一个“graph”。
+- scenario**必须**具有label、sort order、button group,且fact baseline,并记录其是“Primary”与否、其是“Clears Selection”与否,且其是“Clears Form Message”与否。
+- scenario fact change**必须**恰好引用一个“scenario”。
+- scenario fact change**必须**恰好引用一个“thing”作为其subject。
+- scenario fact change**必须**恰好引用一个“property”。
+- scenario fact change**必须**具有action且sort order,并记录其是“Adds to List”与否。
+- scenario rule setting**必须**恰好引用一个“scenario”。
+- scenario rule setting**必须**恰好引用一个“rule”。
+- scenario rule setting**必须**记录其是“Enabled”与否。
+- node layout**必须**具有layout、node key、x,且y。
+- layout slot**必须**具有sort order、x,且y。
+- page text**必须**具有text。
+- engine**必须**具有label、substrate、description,且sort order,并记录其是“Default”与否。
+- rulebook tool**必须**具有label、adds、sort order,且form。
+
+## 4 定义性规则
+
+_所有语句都表达业务领域中的真理;它们既不是过程,也不是命令。避免使用
+"当且仅当",改用"仅当",以免把单向必要条件误当作等价关系。
+**⚠︎ 机械** 标记表示某条规则的确定性措辞忠实但生硬——
+这是可选改写的信号,不是缺陷。_
+
+| ID | 声明式规则 |
+|----|------------------|
+| **DR-1 Name** | graph的“name”与 label 相同。 |
+| **DR-2 Count of Stated Facts** | graph的“count of stated facts”为 与graph相关的所有“statements”的“in effect unit”的总和。 |
+| **DR-3 Count of Conclusions** | graph的“count of conclusions”为 与graph相关的所有“statements”的“conclusion unit”的总和。 |
+| **DR-4 Count of Violations** | graph的“count of violations”为 与graph相关的所有“disjoint checks”的“violation unit”的总和。 |
+| **DR-5 Is Consistent** | 当count of violations为0时,graph被视为“Consistent”。 |
+| **DR-6 Count of Pending Conclusions** | graph的“count of pending conclusions”为 与graph相关的所有“statements”的“pending unit”的总和。 |
+| **DR-7 Is Complete** | 当count of pending conclusions为0时,graph被视为“Complete”。 |
+| **DR-8 Conclusions Message** | Graph的“conclusions message”按以下优先级确定:<br>1. 当count of conclusions为0时,取 no conclusions text;<br>2. 其余情况取 空字符串。 |
+| **DR-9 Count of Facts to Add** | graph的“count of facts to add”为 与graph相关的所有“statements”的“listed off unit”的总和。 |
+| **DR-10 Has Facts to Add** | 当count of facts to add大于0时,graph被视为具有“Facts to Add”。 |
+| **DR-11 Next Fact Sort Order** | graph的“next fact sort order”为 graph的“statements”中是“Listed Off Unit”的“sort order”的最小值。 |
+| **DR-12 Max Activation Seq** | graph的“max activation seq”为 与graph相关的所有“statements”的“activation seq”的最大值。 |
+| **DR-13 Next Activation Seq** | graph的“next activation seq”按 max activation seq加1 计算。 |
+| **DR-14 Max Listed Sort Order** | graph的“max listed sort order”为 graph的“statements”中是“Listed Unit”的“sort order”的最大值。 |
+| **DR-15 Next Listed Sort Order** | graph的“next listed sort order”按 max listed sort order加1 计算。 |
+| **DR-16 Max Sort Order** | graph的“max sort order”为 与graph相关的所有“statements”的“sort order”的最大值。 |
+| **DR-17 Next Candidate Sort Order** | graph的“next candidate sort order”按 max sort order加1 计算。 |
+| **DR-18 Name** | rule的“name”与 label 相同。 |
+| **DR-19 Count of Firings** | rule的“count of firings”为 与rule相关的所有“firings”的“fired unit”的总和。 |
+| **DR-20 Name** | firing kind的“name”与 wording 相同。 |
+| **DR-21 Rule Enabled** | firing kind的“rule enabled”在所关联的“rule”是“Enabled”时为真。 |
+| **DR-22 Portrait Name** | thing的“portrait name”是所关联的“portrait”的“display name”。 |
+| **DR-23 Portrait Page** | thing的“portrait page”——取自所关联的“portrait”。 |
+| **DR-24 Portrait Image** | thing的“portrait image”——取自所关联的“portrait”。 |
+| **DR-25 Portrait Crop** | thing的“portrait crop”——取自所关联的“portrait”。 |
+| **DR-26 Portrait Width** | thing的“portrait width”——取自所关联的“portrait”。 |
+| **DR-27 Portrait Height** | thing的“portrait height”——取自所关联的“portrait”。 |
+| **DR-28 Name** | thing的“name”与 label 相同。 |
+| **DR-29 Node Key** | thing的“node key”与 thing ID 相同。 |
+| **DR-30 Count of Children** | thing的“count of children”为 与thing相关的所有“statements”的“parent unit”的总和。 |
+| **DR-31 Count of Grandchildren** | thing的“count of grandchildren”为 与thing相关的所有“statements”的“grandparent unit”的总和。 |
+| **DR-32 Count of Descendants** | thing的“count of descendants”为 与thing相关的所有“statements”的“ancestor unit”的总和。 |
+| **DR-33 Count As Place** | thing的“count as place”为 与thing相关的所有“statements”的“place unit”的总和。 |
+| **DR-34 Count As Subject** | thing的“count as subject”为 与thing相关的所有“statements”的“holds unit”的总和。 |
+| **DR-35 Count As Object** | thing的“count as object”为 与thing相关的所有“statements”的“holds unit”的总和。 |
+| **DR-36 Is in Graph** | 当以下至少一项成立:count as subject大于0或count as object大于0时,thing被视为“In Graph”。 |
+| **DR-37 Node Kind** | Thing的“node kind”按以下优先级确定:<br>1. 当kind为空时,取 空字符串;<br>2. 当kind为“class”时,取 “class”;<br>3. 当count as place大于0时,取 “place”;<br>4. 其余情况取 “person”。 |
+| **DR-38 Name** | portrait的“name”与 display name 相同。 |
+| **DR-39 Name** | portrait aliase的“name”与 portrait alias ID 相同。 |
+| **DR-40 Name** | property的“name”与 label 相同。 |
+| **DR-41 Name** | property axiom的“name”与 property axiom ID 相同。 |
+| **DR-42 Subject Label** | statement的“subject label”——取自所关联的“subject”。 |
+| **DR-43 Property Label** | statement的“property label”——取自所关联的“property”。 |
+| **DR-44 Object Label** | statement的“object label”——取自所关联的“object thing”。 |
+| **DR-45 Property Datatype** | statement的“property datatype”——取自所关联的“property”。 |
+| **DR-46 Property Has One Current Value** | statement的“property has one current value”在所关联的“property”具有“One Current Value”时为真。 |
+| **DR-47 Property Domain Class** | statement的“property domain class”——取自所关联的“property”。 |
+| **DR-48 Property Range Class** | statement的“property range class”——取自所关联的“property”。 |
+| **DR-49 Literal Quote** | statement的“literal quote”——取自所关联的“graph”。 |
+| **DR-50 Literal Type Marker** | statement的“literal type marker”——取自所关联的“graph”。 |
+| **DR-51 Built in Source Text** | statement的“built in source text”——取自所关联的“graph”。 |
+| **DR-52 User Source Text** | statement的“user source text”——取自所关联的“graph”。 |
+| **DR-53 Next Fact Sort Order** | statement的“next fact sort order”——取自所关联的“graph”。 |
+| **DR-54 Is Literal** | 当object thing为空时,statement被视为“Literal”。 |
+| **DR-55 Object Text** | Statement的“object text”按以下优先级确定:<br>1. 当object thing为空时,取 object value;<br>2. 其余情况取 object label。 |
+| **DR-56 Name** | statement的“name”按 subject label,接着是一个空格,接着是property label,接着是一个空格,接着是object text 计算。 |
+| **DR-57 Words** | statement的“words”按 subject label,接着是一个空格,接着是property label,接着是一个空格,接着是当object thing为空时为 literal quote,接着是object value,接着是literal quote,接着是literal type marker,接着是property datatype,其余情况为 object label 计算。 ⚠︎ 机械 <!-- rulespeak:reword --> |
+| **DR-58 Source** | Statement的“source”按以下优先级确定:<br>1. 当标志“built in”已设置时,取 built in source text;<br>2. 其余情况取 user source text。 |
+| **DR-59 Subject Property Key** | statement的“subject property key”按 subject,接着是“|”,接着是property 计算。 |
+| **DR-60 Latest Sibling Activation Seq** | statement的“latest sibling activation seq”为 与statement相关的所有“statements”的“activation seq”的最大值。 |
+| **DR-61 Is in Effect When Stated** | 当以下全部成立:activation seq大于0且以下至少一项成立:标志“property has one current value”未设置或activation seq为latest sibling activation seq时,statement被视为“In Effect When Stated”。 |
+| **DR-62 Is in Effect** | 当以下全部成立:标志“stated”已设置且以下至少一项成立:标志“property has one current value”未设置或activation seq为latest sibling activation seq时,statement被视为“In Effect”。 |
+| **DR-63 Listed Unit** | Statement的“listed unit”按以下优先级确定:<br>1. 当标志“listed”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-64 In Effect Unit** | Statement的“in effect unit”按以下优先级确定:<br>1. 当标志“in effect”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-65 Listed Off Unit** | Statement的“listed off unit”按以下优先级确定:<br>1. 当以下全部成立:标志“listed”已设置且标志“in effect”未设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-66 Is Next to Add** | 当以下全部成立:listed off unit为1且sort order为next fact sort order时,statement被视为“Next to Add”。 |
+| **DR-67 Count of Firings in Round1** | statement的“count of firings in round1”为 与statement相关的所有“firings”的“fired in round1 unit”的总和。 |
+| **DR-68 Holds After Round1** | 当is in effect且count of firings in round1大于0的OR且真的IF时,statement被视为满足“After Round1”。 |
+| **DR-69 Count of Firings in Round2** | statement的“count of firings in round2”为 与statement相关的所有“firings”的“fired in round2 unit”的总和。 |
+| **DR-70 Holds After Round2** | 当is in effect且count of firings in round2大于0的OR且真的IF时,statement被视为满足“After Round2”。 |
+| **DR-71 Count of Firings in Round3** | statement的“count of firings in round3”为 与statement相关的所有“firings”的“fired in round3 unit”的总和。 |
+| **DR-72 Holds After Round3** | 当is in effect且count of firings in round3大于0的OR且真的IF时,statement被视为满足“After Round3”。 |
+| **DR-73 Count of Firings in Round4** | statement的“count of firings in round4”为 与statement相关的所有“firings”的“fired in round4 unit”的总和。 |
+| **DR-74 Holds After Round4** | 当is in effect且count of firings in round4大于0的OR且真的IF时,statement被视为满足“After Round4”。 |
+| **DR-75 Count of Firings in Round5** | statement的“count of firings in round5”为 与statement相关的所有“firings”的“fired in round5 unit”的总和。 |
+| **DR-76 Holds After Round5** | 当is in effect且count of firings in round5大于0的OR且真的IF时,statement被视为满足“After Round5”。 |
+| **DR-77 Count of Firings in Round6** | statement的“count of firings in round6”为 与statement相关的所有“firings”的“fired in round6 unit”的总和。 |
+| **DR-78 Holds** | 当is in effect且count of firings in round6大于0的OR且真的IF时,statement被视为满足“”。 |
+| **DR-79 Is Conclusion** | 当holds且标志“in effect”未设置的AND且真的IF时,statement被视为“Conclusion”。 |
+| **DR-80 Holds Unit** | Statement的“holds unit”按以下优先级确定:<br>1. 当标志“holds”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-81 Conclusion Unit** | Statement的“conclusion unit”按以下优先级确定:<br>1. 当标志“conclusion”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-82 Concluded Round** | Statement的“concluded round”按以下优先级确定:<br>1. 当标志“in effect”已设置时,取 0;<br>2. 当标志“holds after round1”已设置时,取 1;<br>3. 当标志“holds after round2”已设置时,取 2;<br>4. 当标志“holds after round3”已设置时,取 3;<br>5. 当标志“holds after round4”已设置时,取 4;<br>6. 当标志“holds after round5”已设置时,取 5;<br>7. 当标志“holds”已设置时,取 6;<br>8. 其余情况取 0。 |
+| **DR-83 Ancestor Unit** | Statement的“ancestor unit”按以下优先级确定:<br>1. 当以下全部成立:标志“holds”已设置且property为“isAncestorOf”时,取 1;<br>2. 其余情况取 0。 |
+| **DR-84 Parent Unit** | Statement的“parent unit”按以下优先级确定:<br>1. 当以下全部成立:标志“holds”已设置且property为“isParentOf”时,取 1;<br>2. 其余情况取 0。 |
+| **DR-85 Grandparent Unit** | Statement的“grandparent unit”按以下优先级确定:<br>1. 当以下全部成立:标志“holds”已设置且property为“isGrandparentOf”时,取 1;<br>2. 其余情况取 0。 |
+| **DR-86 Place Unit** | Statement的“place unit”按以下优先级确定:<br>1. 当以下全部成立:标志“holds”已设置且property为“attends”时,取 1;<br>2. 其余情况取 0。 |
+| **DR-87 First Round One Order Key** | statement的“first round one order key”为 statement的“firings”中是“Round One Single Fired Unit”的“round one order key”的最小值。 |
+| **DR-88 Snap Position** | Statement的“snap position”按以下优先级确定:<br>1. 当标志“in effect”已设置时,取 sort order;<br>2. 当first round one order key大于0时,取 100000加first round one order key;<br>3. 当标志“holds”已设置时,取 concluded round乘1000000加sort order;<br>4. 其余情况取 0。 |
+| **DR-89 First Fired Order Key** | statement的“first fired order key”为 statement的“firings”中是“Fired Unit”的“order key”的最小值。 |
+| **DR-90 Count of Chosen Firings** | statement的“count of chosen firings”为 与statement相关的所有“firings”的“chosen unit”的总和。 |
+| **DR-91 Subject Node Key** | statement的“subject node key”与 subject 相同。 |
+| **DR-92 Object Node Key** | Statement的“object node key”按以下优先级确定:<br>1. 当object thing为空时,取 “literal|”,接着是object value,接着是“|”,接着是property datatype;<br>2. 其余情况取 object thing。 |
+| **DR-93 Subject Node Kind** | statement的“subject node kind”——取自所关联的“subject”。 |
+| **DR-94 Object Thing Node Kind** | statement的“object thing node kind”——取自所关联的“object thing”。 |
+| **DR-95 Object Node Kind** | Statement的“object node kind”按以下优先级确定:<br>1. 当object thing为空时,取 “value”;<br>2. 其余情况取 object thing node kind。 |
+| **DR-96 Object Value Node Label** | statement的“object value node label”——取自所关联的“property”。 |
+| **DR-97 Count of Violations As First** | statement的“count of violations as first”为 与statement相关的所有“disjoint checks”的“violation unit”的总和。 |
+| **DR-98 Count of Violations As Second** | statement的“count of violations as second”为 与statement相关的所有“disjoint checks”的“violation unit”的总和。 |
+| **DR-99 Is in Contradiction** | 当以下至少一项成立:count of violations as first大于0或count of violations as second大于0时,statement被视为“In Contradiction”。 |
+| **DR-100 Count of Pending Firings** | statement的“count of pending firings”为 与statement相关的所有“firings”的“pending unit”的总和。 |
+| **DR-101 Pending Unit** | Statement的“pending unit”按以下优先级确定:<br>1. 当count of pending firings大于0时,取 1;<br>2. 其余情况取 0。 |
+| **DR-102 Rule Enabled** | firing的“rule enabled”在所关联的“rule”是“Enabled”时为真。 |
+| **DR-103 Kind Wording** | firing的“kind wording”——取自所关联的“kind”。 |
+| **DR-104 Kind Sort Order** | firing的“kind sort order”——取自所关联的“kind”。 |
+| **DR-105 Target Name** | firing的“target name”——取自所关联的“target”。 |
+| **DR-106 Target Subject Label** | firing的“target subject label”——取自所关联的“target”。 |
+| **DR-107 Target Property Label** | firing的“target property label”——取自所关联的“target”。 |
+| **DR-108 Target Object Text** | firing的“target object text”——取自所关联的“target”。 |
+| **DR-109 Target is Conclusion** | firing的“target is conclusion”在所关联的“target”是“Conclusion”时为真。 |
+| **DR-110 Target Subject Node Key** | firing的“target subject node key”——取自所关联的“target”。 |
+| **DR-111 Target Object Node Key** | firing的“target object node key”——取自所关联的“target”。 |
+| **DR-112 Target First Fired Order Key** | firing的“target first fired order key”——取自所关联的“target”。 |
+| **DR-113 First Words** | firing的“first words”——取自所关联的“first”。 |
+| **DR-114 Second Words** | firing的“second words”——取自所关联的“second”。 |
+| **DR-115 First is in Effect** | firing的“first is in effect”在所关联的“first”是“In Effect”时为真。 |
+| **DR-116 First Property** | firing的“first property”——取自所关联的“first”。 |
+| **DR-117 First Property Domain Class** | firing的“first property domain class”——取自所关联的“first”。 |
+| **DR-118 First Property Range Class** | firing的“first property range class”——取自所关联的“first”。 |
+| **DR-119 First Sort Order** | firing的“first sort order”——取自所关联的“first”。 |
+| **DR-120 Second is in Effect** | firing的“second is in effect”在所关联的“second”是“In Effect”时为真。 |
+| **DR-121 First Holds After Round1** | firing的“first holds after round1”在所关联的“first”是“Holds After Round1”时为真。 |
+| **DR-122 Second Holds After Round1** | firing的“second holds after round1”在所关联的“second”是“Holds After Round1”时为真。 |
+| **DR-123 First Holds After Round2** | firing的“first holds after round2”在所关联的“first”是“Holds After Round2”时为真。 |
+| **DR-124 Second Holds After Round2** | firing的“second holds after round2”在所关联的“second”是“Holds After Round2”时为真。 |
+| **DR-125 First Holds After Round3** | firing的“first holds after round3”在所关联的“first”是“Holds After Round3”时为真。 |
+| **DR-126 Second Holds After Round3** | firing的“second holds after round3”在所关联的“second”是“Holds After Round3”时为真。 |
+| **DR-127 First Holds After Round4** | firing的“first holds after round4”在所关联的“first”是“Holds After Round4”时为真。 |
+| **DR-128 Second Holds After Round4** | firing的“second holds after round4”在所关联的“second”是“Holds After Round4”时为真。 |
+| **DR-129 First Holds After Round5** | firing的“first holds after round5”在所关联的“first”是“Holds After Round5”时为真。 |
+| **DR-130 Second Holds After Round5** | firing的“second holds after round5”在所关联的“second”是“Holds After Round5”时为真。 |
+| **DR-131 First Holds** | firing的“first holds”在所关联的“first”是“Holds”时为真。 |
+| **DR-132 Second Holds** | firing的“second holds”在所关联的“second”是“Holds”时为真。 |
+| **DR-133 Target Holds** | firing的“target holds”在所关联的“target”是“Holds”时为真。 |
+| **DR-134 Target Property** | firing的“target property”——取自所关联的“target”。 |
+| **DR-135 First Snap Position** | firing的“first snap position”——取自所关联的“first”。 |
+| **DR-136 Second Snap Position** | firing的“second snap position”——取自所关联的“second”。 |
+| **DR-137 Fired in Round1 Unit** | Firing的“fired in round1 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first is in effect”已设置,且以下至少一项成立:second为空或标志“second is in effect”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-138 Fired in Round2 Unit** | Firing的“fired in round2 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds after round1”已设置,且以下至少一项成立:second为空或标志“second holds after round1”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-139 Fired in Round3 Unit** | Firing的“fired in round3 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds after round2”已设置,且以下至少一项成立:second为空或标志“second holds after round2”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-140 Fired in Round4 Unit** | Firing的“fired in round4 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds after round3”已设置,且以下至少一项成立:second为空或标志“second holds after round3”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-141 Fired in Round5 Unit** | Firing的“fired in round5 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds after round4”已设置,且以下至少一项成立:second为空或标志“second holds after round4”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-142 Fired in Round6 Unit** | Firing的“fired in round6 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds after round5”已设置,且以下至少一项成立:second为空或标志“second holds after round5”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-143 Round One Single Fired Unit** | Firing的“round one single fired unit”按以下优先级确定:<br>1. 当以下全部成立:fired in round1 unit为1且second为空时,取 1;<br>2. 其余情况取 0。 |
+| **DR-144 Round One Order Key** | firing的“round one order key”按 first sort order乘10加kind sort order 计算。 |
+| **DR-145 Pending Unit** | Firing的“pending unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds”已设置、以下至少一项成立:second为空或标志“second holds”已设置,且标志“target holds”未设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-146 Fired Unit** | firing的“fired unit”与 fired in round6 unit 相同。 |
+| **DR-147 Round** | Firing的“round”按以下优先级确定:<br>1. 当fired in round1 unit为1时,取 1;<br>2. 当fired in round2 unit为1时,取 2;<br>3. 当fired in round3 unit为1时,取 3;<br>4. 当fired in round4 unit为1时,取 4;<br>5. 当fired in round5 unit为1时,取 5;<br>6. 当fired in round6 unit为1时,取 6;<br>7. 其余情况取 0。 |
+| **DR-148 Order Key** | firing的“order key”按 round乘1000000000000000加first snap position乘100000000加kind sort order乘10000000加当second为空时为 0,其余情况为 second snap position 计算。 |
+| **DR-149 Is Chosen** | 当以下全部成立:fired unit为1、标志“target is conclusion”已设置,且order key为target first fired order key时,firing被视为“Chosen”。 |
+| **DR-150 Chosen Unit** | Firing的“chosen unit”按以下优先级确定:<br>1. 当标志“chosen”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-151 Card Text** | Firing的“card text”按以下优先级确定:<br>1. 当标志“chosen”已设置时,取 “Worked out by the ”,接着是kind wording,接着是“ from “”,接着是first words,接着是“””,接着是当以下至少一项成立:kind为“chain”或kind为“transitive”时为 “ and “”,接着是second words,接着是“””,其余情况为 当kind为“domain”时为 “ and “”,接着是first property,接着是“ has domain ”,接着是first property domain class,接着是“””,其余情况为 当kind为“range”时为 “ and “”,接着是first property,接着是“ has range ”,接着是first property range class,接着是“””,其余情况为 “ and “”,接着是first property,接着是“ is a subproperty of ”,接着是target property,接着是“””,接着是一个句点;<br>2. 其余情况取 空字符串。 ⚠︎ 机械 <!-- rulespeak:reword --> |
+| **DR-152 Name** | firing的“name”与 firing ID 相同。 |
+| **DR-153 Rule Enabled** | disjoint check的“rule enabled”在所关联的“rule”是“Enabled”时为真。 |
+| **DR-154 First Holds** | disjoint check的“first holds”在所关联的“first”是“Holds”时为真。 |
+| **DR-155 Second Holds** | disjoint check的“second holds”在所关联的“second”是“Holds”时为真。 |
+| **DR-156 Subject Label** | disjoint check的“subject label”——取自所关联的“first”。 |
+| **DR-157 Object Label** | disjoint check的“object label”——取自所关联的“first”。 |
+| **DR-158 Violation Unit** | Disjoint check的“violation unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds”已设置,且标志“second holds”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-159 Alarm Text** | Disjoint check的“alarm text”按以下优先级确定:<br>1. 当violation unit为1时,取 “Contradiction found. ”,接着是subject label,接着是“ is recorded as both parent and spouse of ”,接着是object label,接着是“. Check those facts and the selected disjoint rule.”;<br>2. 其余情况取 空字符串。 |
+| **DR-160 Name** | disjoint check的“name”与 disjoint check ID 相同。 |
+| **DR-161 Name** | vocabulary的“name”与 label 相同。 |
+| **DR-162 Count of Links** | vocabulary的“count of links”为 与vocabulary相关的“vocabulary links”的数量。 |
+| **DR-163 Namespace** | vocabulary link的“namespace”——取自所关联的“vocabulary”。 |
+| **DR-164 Thing Label** | vocabulary link的“thing label”——取自所关联的“thing”。 |
+| **DR-165 Property Label** | vocabulary link的“property label”——取自所关联的“property”。 |
+| **DR-166 Iri** | vocabulary link的“iri”按 namespace,接着是local name 计算。 |
+| **DR-167 Curie** | vocabulary link的“curie”按 vocabulary,接着是“:”,接着是local name 计算。 |
+| **DR-168 Term Label** | Vocabulary link的“term label”按以下优先级确定:<br>1. 当thing为空时,取 property label;<br>2. 其余情况取 thing label。 |
+| **DR-169 Name** | vocabulary link的“name”按 term label,接着是一个空格,接着是relation,接着是一个空格,接着是curie 计算。 |
+| **DR-170 Name** | scenario的“name”与 label 相同。 |
+| **DR-171 Graph Has Facts to Add** | scenario的“graph has facts to add”在所关联的“graph”具有“Facts to Add”时为真。 |
+| **DR-172 Is Available** | 当以下至少一项成立:fact baseline不为“next”或标志“graph has facts to add”已设置时,scenario被视为“Available”。 |
+| **DR-173 Name** | scenario fact change的“name”与 scenario fact change ID 相同。 |
+| **DR-174 Name** | scenario rule setting的“name”与 scenario rule setting ID 相同。 |
+| **DR-175 Name** | node layout的“name”与 node layout ID 相同。 |
+| **DR-176 Name** | layout slot的“name”与 layout slot ID 相同。 |
+| **DR-177 Name** | page text的“name”与 page text ID 相同。 |
+| **DR-178 Name** | engine的“name”与 label 相同。 |
+| **DR-179 Name** | rulebook tool的“name”与 label 相同。 |
+| **DR-180 Name** | rulebook version的“name”按 “v”,接着是number 计算。 |
+
+## 5 到模式的可追溯性
+
+_表达式列是规则在 文档 记法中的定义——
+与规则手册存储的逻辑相同,只是为业务读者书写。_
+
+| 模式元素 | 类别 | 表达式 |
+|----------------|------|------------|
+| **Graphs.Name** | 公式 | `Label` |
+| **Graphs.CountOfStatedFacts** | 汇总 | `Sum(Statements.InEffectUnit via Graph)` |
+| **Graphs.CountOfConclusions** | 汇总 | `Sum(Statements.ConclusionUnit via Graph)` |
+| **Graphs.CountOfViolations** | 汇总 | `Sum(DisjointChecks.ViolationUnit via Graph)` |
+| **Graphs.IsConsistent** | 公式 | `CountOfViolations = 0` |
+| **Graphs.CountOfPendingConclusions** | 汇总 | `Sum(Statements.PendingUnit via Graph)` |
+| **Graphs.IsComplete** | 公式 | `CountOfPendingConclusions = 0` |
+| **Graphs.ConclusionsMessage** | 公式 | `If(CountOfConclusions = 0, NoConclusionsText, "")` |
+| **Graphs.CountOfFactsToAdd** | 汇总 | `Sum(Statements.ListedOffUnit via Graph)` |
+| **Graphs.HasFactsToAdd** | 公式 | `CountOfFactsToAdd > 0` |
+| **Graphs.NextFactSortOrder** | 汇总 | `Min(Statements.SortOrder via Graph)` |
+| **Graphs.MaxActivationSeq** | 汇总 | `Max(Statements.ActivationSeq via Graph)` |
+| **Graphs.NextActivationSeq** | 公式 | `MaxActivationSeq + 1` |
+| **Graphs.MaxListedSortOrder** | 汇总 | `Max(Statements.SortOrder via Graph)` |
+| **Graphs.NextListedSortOrder** | 公式 | `MaxListedSortOrder + 1` |
+| **Graphs.MaxSortOrder** | 汇总 | `Max(Statements.SortOrder via Graph)` |
+| **Graphs.NextCandidateSortOrder** | 公式 | `MaxSortOrder + 1` |
+| **Rules.Name** | 公式 | `Label` |
+| **Rules.CountOfFirings** | 汇总 | `Sum(Firings.FiredUnit via Rule)` |
+| **FiringKinds.Name** | 公式 | `Wording` |
+| **FiringKinds.RuleEnabled** | 查找 | `Lookup(Rules.IsEnabled via Rule)` |
+| **Things.PortraitName** | 查找 | `Lookup(Portraits.DisplayName via Portrait)` |
+| **Things.PortraitPage** | 查找 | `Lookup(Portraits.Page via Portrait)` |
+| **Things.PortraitImage** | 查找 | `Lookup(Portraits.Image via Portrait)` |
+| **Things.PortraitCrop** | 查找 | `Lookup(Portraits.Crop via Portrait)` |
+| **Things.PortraitWidth** | 查找 | `Lookup(Portraits.Width via Portrait)` |
+| **Things.PortraitHeight** | 查找 | `Lookup(Portraits.Height via Portrait)` |
+| **Things.Name** | 公式 | `Label` |
+| **Things.NodeKey** | 公式 | `ThingId` |
+| **Things.CountOfChildren** | 汇总 | `Sum(Statements.ParentUnit via Subject)` |
+| **Things.CountOfGrandchildren** | 汇总 | `Sum(Statements.GrandparentUnit via Subject)` |
+| **Things.CountOfDescendants** | 汇总 | `Sum(Statements.AncestorUnit via Subject)` |
+| **Things.CountAsPlace** | 汇总 | `Sum(Statements.PlaceUnit via ObjectThing)` |
+| **Things.CountAsSubject** | 汇总 | `Sum(Statements.HoldsUnit via Subject)` |
+| **Things.CountAsObject** | 汇总 | `Sum(Statements.HoldsUnit via ObjectThing)` |
+| **Things.IsInGraph** | 公式 | `Or(CountAsSubject > 0, CountAsObject > 0)` |
+| **Things.NodeKind** | 公式 | `If(Kind = "", "", If(Kind = "class", "class", If(CountAsPlace > 0, "place", "person")))` |
+| **Portraits.Name** | 公式 | `DisplayName` |
+| **PortraitAliases.Name** | 公式 | `PortraitAliasId` |
+| **Properties.Name** | 公式 | `Label` |
+| **PropertyAxioms.Name** | 公式 | `PropertyAxiomId` |
+| **Statements.SubjectLabel** | 查找 | `Lookup(Things.Label via Subject)` |
+| **Statements.PropertyLabel** | 查找 | `Lookup(Properties.Label via Property)` |
+| **Statements.ObjectLabel** | 查找 | `Lookup(Things.Label via ObjectThing)` |
+| **Statements.PropertyDatatype** | 查找 | `Lookup(Properties.Datatype via Property)` |
+| **Statements.PropertyHasOneCurrentValue** | 查找 | `Lookup(Properties.HasOneCurrentValue via Property)` |
+| **Statements.PropertyDomainClass** | 查找 | `Lookup(Properties.DomainClass via Property)` |
+| **Statements.PropertyRangeClass** | 查找 | `Lookup(Properties.RangeClass via Property)` |
+| **Statements.LiteralQuote** | 查找 | `Lookup(Graphs.LiteralQuote via Graph)` |
+| **Statements.LiteralTypeMarker** | 查找 | `Lookup(Graphs.LiteralTypeMarker via Graph)` |
+| **Statements.BuiltInSourceText** | 查找 | `Lookup(Graphs.BuiltInSourceText via Graph)` |
+| **Statements.UserSourceText** | 查找 | `Lookup(Graphs.UserSourceText via Graph)` |
+| **Statements.NextFactSortOrder** | 查找 | `Lookup(Graphs.NextFactSortOrder via Graph)` |
+| **Statements.IsLiteral** | 公式 | `ObjectThing = ""` |
+| **Statements.ObjectText** | 公式 | `If(ObjectThing = "", ObjectValue, ObjectLabel)` |
+| **Statements.Name** | 公式 | `Concat(SubjectLabel, " ", PropertyLabel, " ", ObjectText)` |
+| **Statements.Words** | 公式 | `Concat(SubjectLabel, " ", PropertyLabel, " ", If(ObjectThing = "", Concat(LiteralQuote, ObjectValue, LiteralQuote, LiteralTypeMarker, PropertyDatatype), ObjectLabel))` |
+| **Statements.Source** | 公式 | `If(IsBuiltIn, BuiltInSourceText, UserSourceText)` |
+| **Statements.SubjectPropertyKey** | 公式 | `Concat(Subject, "\|", Property)` |
+| **Statements.LatestSiblingActivationSeq** | 汇总 | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
+| **Statements.IsInEffectWhenStated** | 公式 | `And(ActivationSeq > 0, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
+| **Statements.IsInEffect** | 公式 | `And(IsStated, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
+| **Statements.ListedUnit** | 公式 | `If(IsListed, 1, 0)` |
+| **Statements.InEffectUnit** | 公式 | `If(IsInEffect, 1, 0)` |
+| **Statements.ListedOffUnit** | 公式 | `If(And(IsListed, Not(IsInEffect)), 1, 0)` |
+| **Statements.IsNextToAdd** | 公式 | `And(ListedOffUnit = 1, SortOrder = NextFactSortOrder)` |
+| **Statements.CountOfFiringsInRound1** | 汇总 | `Sum(Firings.FiredInRound1Unit via Target)` |
+| **Statements.HoldsAfterRound1** | 公式 | `If(Or(IsInEffect, CountOfFiringsInRound1 > 0), True())` |
+| **Statements.CountOfFiringsInRound2** | 汇总 | `Sum(Firings.FiredInRound2Unit via Target)` |
+| **Statements.HoldsAfterRound2** | 公式 | `If(Or(IsInEffect, CountOfFiringsInRound2 > 0), True())` |
+| **Statements.CountOfFiringsInRound3** | 汇总 | `Sum(Firings.FiredInRound3Unit via Target)` |
+| **Statements.HoldsAfterRound3** | 公式 | `If(Or(IsInEffect, CountOfFiringsInRound3 > 0), True())` |
+| **Statements.CountOfFiringsInRound4** | 汇总 | `Sum(Firings.FiredInRound4Unit via Target)` |
+| **Statements.HoldsAfterRound4** | 公式 | `If(Or(IsInEffect, CountOfFiringsInRound4 > 0), True())` |
+| **Statements.CountOfFiringsInRound5** | 汇总 | `Sum(Firings.FiredInRound5Unit via Target)` |
+| **Statements.HoldsAfterRound5** | 公式 | `If(Or(IsInEffect, CountOfFiringsInRound5 > 0), True())` |
+| **Statements.CountOfFiringsInRound6** | 汇总 | `Sum(Firings.FiredInRound6Unit via Target)` |
+| **Statements.Holds** | 公式 | `If(Or(IsInEffect, CountOfFiringsInRound6 > 0), True())` |
+| **Statements.IsConclusion** | 公式 | `If(And(Holds, Not(IsInEffect)), True())` |
+| **Statements.HoldsUnit** | 公式 | `If(Holds, 1, 0)` |
+| **Statements.ConclusionUnit** | 公式 | `If(IsConclusion, 1, 0)` |
+| **Statements.ConcludedRound** | 公式 | `If(IsInEffect, 0, If(HoldsAfterRound1, 1, If(HoldsAfterRound2, 2, If(HoldsAfterRound3, 3, If(HoldsAfterRound4, 4, If(HoldsAfterRound5, 5, If(Holds, 6, 0)))))))` |
+| **Statements.AncestorUnit** | 公式 | `If(And(Holds, Property = "isAncestorOf"), 1, 0)` |
+| **Statements.ParentUnit** | 公式 | `If(And(Holds, Property = "isParentOf"), 1, 0)` |
+| **Statements.GrandparentUnit** | 公式 | `If(And(Holds, Property = "isGrandparentOf"), 1, 0)` |
+| **Statements.PlaceUnit** | 公式 | `If(And(Holds, Property = "attends"), 1, 0)` |
+| **Statements.FirstRoundOneOrderKey** | 汇总 | `Min(Firings.RoundOneOrderKey via Target)` |
+| **Statements.SnapPosition** | 公式 | `If(IsInEffect, SortOrder, If(FirstRoundOneOrderKey > 0, 100000 + FirstRoundOneOrderKey, If(Holds, ConcludedRound * 1000000 + SortOrder, 0)))` |
+| **Statements.FirstFiredOrderKey** | 汇总 | `Min(Firings.OrderKey via Target)` |
+| **Statements.CountOfChosenFirings** | 汇总 | `Sum(Firings.ChosenUnit via Target)` |
+| **Statements.SubjectNodeKey** | 公式 | `Subject` |
+| **Statements.ObjectNodeKey** | 公式 | `If(ObjectThing = "", Concat("literal\|", ObjectValue, "\|", PropertyDatatype), ObjectThing)` |
+| **Statements.SubjectNodeKind** | 查找 | `Lookup(Things.NodeKind via Subject)` |
+| **Statements.ObjectThingNodeKind** | 查找 | `Lookup(Things.NodeKind via ObjectThing)` |
+| **Statements.ObjectNodeKind** | 公式 | `If(ObjectThing = "", "value", ObjectThingNodeKind)` |
+| **Statements.ObjectValueNodeLabel** | 查找 | `Lookup(Properties.ValueNodeLabel via Property)` |
+| **Statements.CountOfViolationsAsFirst** | 汇总 | `Sum(DisjointChecks.ViolationUnit via First)` |
+| **Statements.CountOfViolationsAsSecond** | 汇总 | `Sum(DisjointChecks.ViolationUnit via Second)` |
+| **Statements.IsInContradiction** | 公式 | `Or(CountOfViolationsAsFirst > 0, CountOfViolationsAsSecond > 0)` |
+| **Statements.CountOfPendingFirings** | 汇总 | `Sum(Firings.PendingUnit via Target)` |
+| **Statements.PendingUnit** | 公式 | `If(CountOfPendingFirings > 0, 1, 0)` |
+| **Firings.RuleEnabled** | 查找 | `Lookup(Rules.IsEnabled via Rule)` |
+| **Firings.KindWording** | 查找 | `Lookup(FiringKinds.Wording via Kind)` |
+| **Firings.KindSortOrder** | 查找 | `Lookup(FiringKinds.SortOrder via Kind)` |
+| **Firings.TargetName** | 查找 | `Lookup(Statements.Name via Target)` |
+| **Firings.TargetSubjectLabel** | 查找 | `Lookup(Statements.SubjectLabel via Target)` |
+| **Firings.TargetPropertyLabel** | 查找 | `Lookup(Statements.PropertyLabel via Target)` |
+| **Firings.TargetObjectText** | 查找 | `Lookup(Statements.ObjectText via Target)` |
+| **Firings.TargetIsConclusion** | 查找 | `Lookup(Statements.IsConclusion via Target)` |
+| **Firings.TargetSubjectNodeKey** | 查找 | `Lookup(Statements.SubjectNodeKey via Target)` |
+| **Firings.TargetObjectNodeKey** | 查找 | `Lookup(Statements.ObjectNodeKey via Target)` |
+| **Firings.TargetFirstFiredOrderKey** | 查找 | `Lookup(Statements.FirstFiredOrderKey via Target)` |
+| **Firings.FirstWords** | 查找 | `Lookup(Statements.Words via First)` |
+| **Firings.SecondWords** | 查找 | `Lookup(Statements.Words via Second)` |
+| **Firings.FirstIsInEffect** | 查找 | `Lookup(Statements.IsInEffect via First)` |
+| **Firings.FirstProperty** | 查找 | `Lookup(Statements.Property via First)` |
+| **Firings.FirstPropertyDomainClass** | 查找 | `Lookup(Statements.PropertyDomainClass via First)` |
+| **Firings.FirstPropertyRangeClass** | 查找 | `Lookup(Statements.PropertyRangeClass via First)` |
+| **Firings.FirstSortOrder** | 查找 | `Lookup(Statements.SortOrder via First)` |
+| **Firings.SecondIsInEffect** | 查找 | `Lookup(Statements.IsInEffect via Second)` |
+| **Firings.FirstHoldsAfterRound1** | 查找 | `Lookup(Statements.HoldsAfterRound1 via First)` |
+| **Firings.SecondHoldsAfterRound1** | 查找 | `Lookup(Statements.HoldsAfterRound1 via Second)` |
+| **Firings.FirstHoldsAfterRound2** | 查找 | `Lookup(Statements.HoldsAfterRound2 via First)` |
+| **Firings.SecondHoldsAfterRound2** | 查找 | `Lookup(Statements.HoldsAfterRound2 via Second)` |
+| **Firings.FirstHoldsAfterRound3** | 查找 | `Lookup(Statements.HoldsAfterRound3 via First)` |
+| **Firings.SecondHoldsAfterRound3** | 查找 | `Lookup(Statements.HoldsAfterRound3 via Second)` |
+| **Firings.FirstHoldsAfterRound4** | 查找 | `Lookup(Statements.HoldsAfterRound4 via First)` |
+| **Firings.SecondHoldsAfterRound4** | 查找 | `Lookup(Statements.HoldsAfterRound4 via Second)` |
+| **Firings.FirstHoldsAfterRound5** | 查找 | `Lookup(Statements.HoldsAfterRound5 via First)` |
+| **Firings.SecondHoldsAfterRound5** | 查找 | `Lookup(Statements.HoldsAfterRound5 via Second)` |
+| **Firings.FirstHolds** | 查找 | `Lookup(Statements.Holds via First)` |
+| **Firings.SecondHolds** | 查找 | `Lookup(Statements.Holds via Second)` |
+| **Firings.TargetHolds** | 查找 | `Lookup(Statements.Holds via Target)` |
+| **Firings.TargetProperty** | 查找 | `Lookup(Statements.Property via Target)` |
+| **Firings.FirstSnapPosition** | 查找 | `Lookup(Statements.SnapPosition via First)` |
+| **Firings.SecondSnapPosition** | 查找 | `Lookup(Statements.SnapPosition via Second)` |
+| **Firings.FiredInRound1Unit** | 公式 | `If(And(RuleEnabled, FirstIsInEffect, Or(Second = "", SecondIsInEffect)), 1, 0)` |
+| **Firings.FiredInRound2Unit** | 公式 | `If(And(RuleEnabled, FirstHoldsAfterRound1, Or(Second = "", SecondHoldsAfterRound1)), 1, 0)` |
+| **Firings.FiredInRound3Unit** | 公式 | `If(And(RuleEnabled, FirstHoldsAfterRound2, Or(Second = "", SecondHoldsAfterRound2)), 1, 0)` |
+| **Firings.FiredInRound4Unit** | 公式 | `If(And(RuleEnabled, FirstHoldsAfterRound3, Or(Second = "", SecondHoldsAfterRound3)), 1, 0)` |
+| **Firings.FiredInRound5Unit** | 公式 | `If(And(RuleEnabled, FirstHoldsAfterRound4, Or(Second = "", SecondHoldsAfterRound4)), 1, 0)` |
+| **Firings.FiredInRound6Unit** | 公式 | `If(And(RuleEnabled, FirstHoldsAfterRound5, Or(Second = "", SecondHoldsAfterRound5)), 1, 0)` |
+| **Firings.RoundOneSingleFiredUnit** | 公式 | `If(And(FiredInRound1Unit = 1, Second = ""), 1, 0)` |
+| **Firings.RoundOneOrderKey** | 公式 | `FirstSortOrder * 10 + KindSortOrder` |
+| **Firings.PendingUnit** | 公式 | `If(And(RuleEnabled, FirstHolds, Or(Second = "", SecondHolds), Not(TargetHolds)), 1, 0)` |
+| **Firings.FiredUnit** | 公式 | `FiredInRound6Unit` |
+| **Firings.Round** | 公式 | `If(FiredInRound1Unit = 1, 1, If(FiredInRound2Unit = 1, 2, If(FiredInRound3Unit = 1, 3, If(FiredInRound4Unit = 1, 4, If(FiredInRound5Unit = 1, 5, If(FiredInRound6Unit = 1, 6, 0))))))` |
+| **Firings.OrderKey** | 公式 | `Round * 1000000000000000 + FirstSnapPosition * 100000000 + KindSortOrder * 10000000 + If(Second = "", 0, SecondSnapPosition)` |
+| **Firings.IsChosen** | 公式 | `And(FiredUnit = 1, TargetIsConclusion, OrderKey = TargetFirstFiredOrderKey)` |
+| **Firings.ChosenUnit** | 公式 | `If(IsChosen, 1, 0)` |
+| **Firings.CardText** | 公式 | `If(IsChosen, Concat("Worked out by the ", KindWording, " from “", FirstWords, "”", If(Or(Kind = "chain", Kind = "transitive"), Concat(" and “", SecondWords, "”"), If(Kind = "domain", Concat(" and “", FirstProperty, " has domain ", FirstPropertyDomainClass, "”"), If(Kind = "range", Concat(" and “", FirstProperty, " has range ", FirstPropertyRangeClass, "”"), If(Kind = "subproperty", Concat(" and “", FirstProperty, " is a subproperty of ", TargetProperty, "”"), "")))), "."), "")` |
+| **Firings.Name** | 公式 | `FiringId` |
+| **DisjointChecks.RuleEnabled** | 查找 | `Lookup(Rules.IsEnabled via Rule)` |
+| **DisjointChecks.FirstHolds** | 查找 | `Lookup(Statements.Holds via First)` |
+| **DisjointChecks.SecondHolds** | 查找 | `Lookup(Statements.Holds via Second)` |
+| **DisjointChecks.SubjectLabel** | 查找 | `Lookup(Statements.SubjectLabel via First)` |
+| **DisjointChecks.ObjectLabel** | 查找 | `Lookup(Statements.ObjectLabel via First)` |
+| **DisjointChecks.ViolationUnit** | 公式 | `If(And(RuleEnabled, FirstHolds, SecondHolds), 1, 0)` |
+| **DisjointChecks.AlarmText** | 公式 | `If(ViolationUnit = 1, Concat("Contradiction found. ", SubjectLabel, " is recorded as both parent and spouse of ", ObjectLabel, ". Check those facts and the selected disjoint rule."), "")` |
+| **DisjointChecks.Name** | 公式 | `DisjointCheckId` |
+| **Vocabularies.Name** | 公式 | `Label` |
+| **Vocabularies.CountOfLinks** | 汇总 | `Count(VocabularyLinks via Vocabulary)` |
+| **VocabularyLinks.Namespace** | 查找 | `Lookup(Vocabularies.Namespace via Vocabulary)` |
+| **VocabularyLinks.ThingLabel** | 查找 | `Lookup(Things.Label via Thing)` |
+| **VocabularyLinks.PropertyLabel** | 查找 | `Lookup(Properties.Label via Property)` |
+| **VocabularyLinks.Iri** | 公式 | `Concat(Namespace, LocalName)` |
+| **VocabularyLinks.Curie** | 公式 | `Concat(Vocabulary, ":", LocalName)` |
+| **VocabularyLinks.TermLabel** | 公式 | `If(Thing = "", PropertyLabel, ThingLabel)` |
+| **VocabularyLinks.Name** | 公式 | `Concat(TermLabel, " ", Relation, " ", Curie)` |
+| **Scenarios.Name** | 公式 | `Label` |
+| **Scenarios.GraphHasFactsToAdd** | 查找 | `Lookup(Graphs.HasFactsToAdd via Graph)` |
+| **Scenarios.IsAvailable** | 公式 | `Or(FactBaseline <> "next", GraphHasFactsToAdd)` |
+| **ScenarioFactChanges.Name** | 公式 | `ScenarioFactChangeId` |
+| **ScenarioRuleSettings.Name** | 公式 | `ScenarioRuleSettingId` |
+| **NodeLayouts.Name** | 公式 | `NodeLayoutId` |
+| **LayoutSlots.Name** | 公式 | `LayoutSlotId` |
+| **PageTexts.Name** | 公式 | `PageTextId` |
+| **Engines.Name** | 公式 | `Label` |
+| **RulebookTools.Name** | 公式 | `Label` |
+| **RulebookVersions.Name** | 公式 | `Concat("v", Number)` |
+
+---
+
+> **RuleSpeak®**——由 **Ronald G. Ross** 创立、遵循 **SBVR** 约定的声明式业务规则表示法——即将推出。在此之前，本页显示常规文档。 [www.RonRoss.info](https://www.RonRoss.info)

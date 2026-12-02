@@ -34,7 +34,7 @@ test('the download is the platform tool\'s own writing of the rows, in her IRIs 
     const { text, type, disposition } = await turtleOf(app);
     assert.match(type, /^text\/turtle/);
     assert.match(disposition, /^attachment; filename="southpark\.ttl"$/);
-    // The same file the build writes from the committed rulebook (owl/): one writer, the platform's.
+    // The same file the build writes from the committed rulebook (ontology/): one writer, the platform's.
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-owl-'));
     const out = path.join(dir, 'file.ttl');
     execFileSync('python3', [path.join(REPO, 'orchestration/ontology_owl.py'), 'export', committedHub(), out]);
@@ -54,7 +54,8 @@ test('what is written follows the live rows: a fact stated on the page, and only
   try {
     await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'attends', object: 'South Park Elementary' });
     const { text } = await turtleOf(app);
-    assert.match(text, /southpark:Kyle a owl:NamedIndividual ;[^.]*explainer:attends explainer:SouthParkElementary \./s, 'the new fact is in the file');
+    const kyle = text.split('\n\n').find((block) => block.startsWith('southpark:Kyle a owl:NamedIndividual'));
+    assert.match(kyle, /\n    explainer:attends explainer:SouthParkElementary \.$/, 'the new fact is in the file, on Kyle');
     // As a reasoner is asked: with every rule off, no axiom that a rule answers for.
     const off = (await turtleOf(app, '?switched=1')).text;
     for (const axiom of ['owl:inverseOf', 'owl:SymmetricProperty', 'owl:TransitiveProperty', 'owl:propertyChainAxiom', 'owl:propertyDisjointWith', 'rdfs:domain', 'rdfs:subPropertyOf southpark:']) {
@@ -121,11 +122,19 @@ test('a file that says what this ontology cannot hold is refused whole, in words
   } finally { app.stop(); }
 });
 
-test('the build\'s owl/ file and the published namespace are the export of the committed rulebook', () => {
+test('the build\'s ontology/ file and the published namespace are the export of the committed rulebook', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-owl-'));
   const out = path.join(dir, 'file.ttl');
   execFileSync('python3', [path.join(REPO, 'orchestration/ontology_owl.py'), 'export', committedHub(), out]);
   const expected = fs.readFileSync(out, 'utf8');
-  assert.equal(fs.readFileSync(path.join(PROJECT, 'owl/effortless-rulebook.ttl'), 'utf8'), expected, 'run effortless build (the ontologytoowl step)');
+  assert.equal(fs.readFileSync(path.join(PROJECT, 'ontology/effortless-rulebook.ttl'), 'utf8'), expected, 'run effortless build (the ontologytoowl step)');
+  // A step's folder is not named after a conformance substrate: the harness would grade that substrate against this project.
+  const steps = JSON.parse(fs.readFileSync(path.join(PROJECT, 'effortless.json'), 'utf8')).ProjectTranspilers;
+  const substrates = new Set(fs.readdirSync(path.join(REPO, 'execution-substrates')));
+  const graded = new Set(['effortless-typescript', 'effortless-python', 'effortless-xlsx', 'effortless-owl']);   // the four this project builds to be graded (and postgres-bootstrap, by alias)
+  for (const step of steps) {
+    const folder = step.RelativePath.split('/').filter(Boolean).pop();
+    assert.ok(!substrates.has(folder) || graded.has(folder), `the step ${step.Name} writes into ${step.RelativePath}: a folder named after the conformance substrate ${folder}`);
+  }
   assert.equal(fs.readFileSync(path.join(REPO, 'docs/ns/southpark/southpark.ttl'), 'utf8'), expected, 'run python3 tools/publish-namespace.py');
 });

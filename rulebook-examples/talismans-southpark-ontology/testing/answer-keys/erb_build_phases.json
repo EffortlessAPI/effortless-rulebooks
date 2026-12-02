@@ -1,0 +1,15 @@
+[
+  {
+    "erb_build_phase_id": "phase-1",
+    "phase_number": 1,
+    "title": "The first release",
+    "description": "The South Park ontology as one town you can look at and change from four sides. It starts on the original explainer page, then the same facts become editable statements, concept tables and one cohesive model, and the same town goes out to Excel and back and is edited in the rulebook editor. A change made anywhere shows up on every other tab, and the home tab always keeps the original layout.",
+    "price_adjustment": null,
+    "single_package": false,
+    "image_url": null,
+    "quoted_price": null,
+    "duration_months": null,
+    "phase_kind": "fixed-price",
+    "is_current_bid": true
+  }
+]

@@ -82,7 +82,7 @@ SUMMARY = "select summary, is_consistent from vw_reasoning"
 class AsHerPageStates(unittest.TestCase):
     def test_every_view_answers(self):
         views = [r[0] for r in sql("select table_name from information_schema.views where table_schema = 'public' and table_name like 'vw_%'")]
-        self.assertEqual(len(views), 16, views)   # one for each table; ancestry is rounds over candidate rows, not a closure view
+        self.assertEqual(len(views), 17, views)   # one for each table, and the closure of the parenthood rows (the family tree as recorded)
         for v in views:
             sql(f"select * from {v}")
 
@@ -205,6 +205,14 @@ class TheAddedRules(unittest.TestCase):
         self.assertEqual(sql(f"{ALL_ON}; {A_LINE_OF_FIVE}; select ancestor_count from vw_individuals where individual_id = 'SouthParkElementary'"), [["5"]])
         self.assertEqual(sql(f"{ALL_ON}; {A_LINE_OF_FIVE}; select count_of_pending_ancestries, is_complete from vw_reasoning"), [["0", "t"]])
         self.assertEqual(sql(f"{ALL_ON}; {A_LINE_OF_FIVE}; update reasoning set inverse_is_on = false; select count(*) from vw_ancestries where holds"), [["12"]])
+        # The same answer by another road: the closure of the parenthood rows (a recursive query, no rounds). With Inverse,
+        # Subproperty and Transitive on and no ancestor stated outright, what the rounds conclude is what the closure holds,
+        # person by person, however long the line.
+        self.assertEqual(sql(f"{ALL_ON}; {A_LINE_OF_FIVE}; select count(*), count(*) filter (where descendant_count = recorded_descendant_count "
+                             f"and ancestor_count = recorded_ancestor_count), max(recorded_descendant_count) from vw_individuals"), [["7", "7", "6"]])
+        self.assertEqual(sql(f"{ALL_ON}; {A_LINE_OF_FIVE}; select count(*), max(hop_distance) from vw_parenthoods_closure"), [["17", "5"]])
+        # The closure asks no rule: with every switch off it is the family tree as recorded, and the rules' own counts are zero.
+        self.assertEqual(sql(f"{A_LINE_OF_FIVE}; select recorded_descendant_count, descendant_count from vw_individuals where individual_id = 'Marvin'"), [["6", "0"]])
         # Five links take three rounds of doubling (2, 4, 8): the far end holds after the third and not after the second.
         self.assertEqual(sql(f"{ALL_ON}; {A_LINE_OF_FIVE}; select coalesce(holds_after_round2::text, ''), coalesce(holds_after_round3::text, '') "
                              f"from vw_ancestries where ancestry_id = 'Marvin|isAncestorOf|SouthParkElementary'"), [["", "true"]])

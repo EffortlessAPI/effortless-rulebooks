@@ -42,10 +42,10 @@
     {
       "IsSSoTTranspiler": false,
       "Name": "ontologytoowl",
-      "RelativePath": "/owl",
+      "RelativePath": "/ontology",
       "CommandLine": "http://127.0.0.1:4242/oss-ontology-rulebook-to-owl -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "Description": "Write the ontology as real OWL 2 in Turtle (owl/effortless-rulebook.ttl): classes, properties with their axioms, individuals, the facts in effect and the links to outside vocabularies, from the hub compile-rulebook just baked. orchestration/ontology_owl.py is the one writer; tools/publish-namespace.py puts the same file where the ontology's namespace IRI answers."
+      "Description": "Write the ontology as real OWL 2 in Turtle (ontology/effortless-rulebook.ttl): classes, properties with their axioms, individuals, the facts in effect and the links to outside vocabularies, from the hub compile-rulebook just baked. orchestration/ontology_owl.py is the one writer; tools/publish-namespace.py puts the same file where the ontology's namespace IRI answers. The folder is not named owl: the conformance harness takes a step's folder name for the substrate to grade, and owl is the open-source substrate."
     },
     {
       "IsSSoTTranspiler": false,
@@ -101,10 +101,11 @@
       "IsSSoTTranspiler": false,
       "Name": "rulebooktorulespeak",
       "RelativePath": "/rulespeak",
-      "CommandLine": "rulebook-to-rulespeak -i ../effortless-rulebook/effortless-rulebook.json -p languages=all",
+      "CommandLine": "rulebook-to-documentation -i ../effortless-rulebook/effortless-rulebook.json -p languages=all -p rulespeak=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.22.1524",
-      "Description": "Plain-language documentation of every rule, in every language the tool offers."
+      "LastVersionUsed": "v2026.11.24.1604",
+      "LastUrl": "https://effortless-rulebook-to-documenta-v2026-11-24-1604-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "Description": "Every rule in plain language, in 16 languages (documentation.html and documentation.<language>.md). The step keeps its name, which the canonical project shape looks for; it names rulebook-to-documentation itself because rulebook-to-rulespeak, which only forwards to it, cannot hand back all 16 languages of this rulebook (root finding cr-29-03)."
     },
     {
       "IsSSoTTranspiler": false,

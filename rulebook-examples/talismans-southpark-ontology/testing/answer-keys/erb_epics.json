@@ -1,0 +1,72 @@
+[
+  {
+    "erb_epic_id": "always-in-sync",
+    "title": "Always in sync",
+    "description": "Why it all works: a change on any tab shows on all the others, and the home tab keeps its original layout.",
+    "price_adjustment": null,
+    "single_package": false,
+    "image_url": null,
+    "erb_package": null,
+    "sort_order": 5
+  },
+  {
+    "erb_epic_id": "concept-form",
+    "title": "The concept view",
+    "description": "Tab three: the same ontology shaped conceptually, as tables of people, places and classes with a column for each property.",
+    "price_adjustment": null,
+    "single_package": false,
+    "image_url": null,
+    "erb_package": null,
+    "sort_order": 3
+  },
+  {
+    "erb_epic_id": "excel-and-editor",
+    "title": "Excel and the rulebook editor",
+    "description": "Take the town out to Excel and back with people, schools and parenthood as concepts, and edit the idea in the rulebook editor with the changes flowing back to the tabs.",
+    "price_adjustment": null,
+    "single_package": false,
+    "image_url": null,
+    "erb_package": null,
+    "sort_order": 6
+  },
+  {
+    "erb_epic_id": "getting-started",
+    "title": "Her explainer page",
+    "description": "Tab one: the page as it was introduced. Readers see the town as a graph, state a fact, switch rules and are told why a conclusion holds.",
+    "price_adjustment": null,
+    "single_package": false,
+    "image_url": null,
+    "erb_package": null,
+    "sort_order": 1
+  },
+  {
+    "erb_epic_id": "making-it-your-own",
+    "title": "The ontology as structured data",
+    "description": "Tab two: the same facts, rules and properties as statements and grids an editor can change, instead of text.",
+    "price_adjustment": null,
+    "single_package": false,
+    "image_url": null,
+    "erb_package": null,
+    "sort_order": 2
+  },
+  {
+    "erb_epic_id": "versions-and-trust",
+    "title": "Saving, versions and trust",
+    "description": "Keep changes as numbered versions, settle conflicts, and check that three engines give the same answers.",
+    "price_adjustment": null,
+    "single_package": false,
+    "image_url": null,
+    "erb_package": null,
+    "sort_order": 7
+  },
+  {
+    "erb_epic_id": "whole-town-model",
+    "title": "The whole town as one model",
+    "description": "Tab four: the entire town as one cohesive model with a more flexible layout, built from the same facts.",
+    "price_adjustment": null,
+    "single_package": false,
+    "image_url": null,
+    "erb_package": null,
+    "sort_order": 4
+  }
+]

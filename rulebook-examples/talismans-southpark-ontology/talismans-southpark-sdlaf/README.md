@@ -69,14 +69,25 @@ computes it natively. Its edges here would have to be the ancestries that hold b
 rule applies: a stated one, or a parenthood that holds as parent-of with the Subproperty rule
 on. That is computed (two switches, and which end stated the parenthood), and
 `rulebook-to-xlsx` refuses to close over a computed column or a computed filter, because a
-workbook formula cannot compute a closure: the model's workbook would stop building. Until
-2026-12-01 the model did keep a closure, over every parenthood row whatever the rules said,
-for `DescendantCount` and `AncestorCount`. It gave a different answer from the rules whenever
-a rule was off or a parenthood was stated only from the child's end, so it is gone: the two
-counts are now the ancestries that hold, and with both added rules off and nothing stated
-they are zero, as her ontology has it. The rounds reach every line of up to 64 links; her
-ontology's own six rounds reach at most that (its first links arrive a round or two later), so
-whenever her ontology finishes, the two say the same.
+workbook formula cannot compute a closure: the model's workbook would stop building (root
+finding `cr-27-05`). The rounds reach every line of up to 64 links; her ontology's own six
+rounds reach at most that (its first links arrive a round or two later), so whenever her
+ontology finishes, the two say the same.
+
+**And the model has a true closure too, for what a closure can say.**
+`Parenthoods.LineageClosure` is the family tree as recorded: everybody a parenthood row leads
+to, at any depth, with no rounds and no limit, computed by each engine's own means (a recursive
+query in Postgres, a property path in the OWL rules, a traversal in TypeScript and Python, a
+sheet of pairs in the workbook). It reads every parenthood on record, whichever end stated it,
+and asks no rule, so it is not the Transitive rule's answer and is not shown as one:
+`Individuals.RecordedDescendantCount` and `RecordedAncestorCount` count it, while
+`DescendantCount` and `AncestorCount` count the ancestries the rules conclude (zero with both
+added rules off and nothing stated, as her ontology has it). Until 2026-12-01 those two counts
+read the closure, and so disagreed with the rules whenever a rule was off or a parenthood was
+stated only from the child's end. With Inverse, Subproperty and Transitive on and no ancestor
+stated outright the two mechanisms must give the same answer, and
+[`testing/test_sdlaf.py`](testing/test_sdlaf.py) holds the rounds to the closure on a line of
+five parents.
 
 Beyond her page, each individual carries what a model makes cheap: `ChildCount`,
 `ParentCount`, `GrandchildCount`, `GrandparentCount`, `DescendantCount`, `AncestorCount`,

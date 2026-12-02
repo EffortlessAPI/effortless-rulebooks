@@ -1,11 +1,122 @@
 [
   {
     "rulebook_tool_id": "admin",
-    "label": "Admin",
+    "label": "The ontology form",
     "adds": "Every table of the rulebook as an editable grid: rules, properties and their wiring, wording, layouts, the cast. Edits apply at once; Save writes the rulebook file.",
     "href": "/admin.html",
-    "link_text": "Open the admin",
+    "link_text": "Open the ontology form",
     "sort_order": 5,
+    "form": "ontology",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "concept-admin",
+    "label": "The concept form",
+    "adds": "Every table of the concept rulebook as an editable grid, with each class's and each property's attributes beside it. Edits apply at once, as the matching change of the ontology; Save writes both rulebook files.",
+    "href": "/concepts.html",
+    "link_text": "Open the concept form",
+    "sort_order": 6,
+    "form": "concept",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "concept-conformance",
+    "label": "Conformance",
+    "adds": "Every engine's answers for the current facts, compared value by value with the conformance harness's own rule for when two values are equal.",
+    "href": null,
+    "link_text": null,
+    "sort_order": 2,
+    "form": "concept",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "concept-docs",
+    "label": "Documentation in 16 languages",
+    "adds": "Every table, field and rule of the concept rulebook in plain language, generated from it.",
+    "href": "/concept-rulebook/rulespeak/rulespeak.html",
+    "link_text": "Read the documentation",
+    "sort_order": 4,
+    "form": "concept",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "concept-editor",
+    "label": "Rulebook editor",
+    "adds": "The generated editor for tables, fields and formulas, opened on the concept rulebook, with its own database and API. Its Save writes the concept rulebook file, and this app takes it into the ontology as the next version.",
+    "href": "editor",
+    "link_text": "Open the concept rulebook editor",
+    "sort_order": 9,
+    "form": "concept",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "concept-engines",
+    "label": "Interchangeable engines",
+    "adds": "Which facts are in effect is computed by the Postgres views, the generated TypeScript or the generated OWL and SHACL rules, and these tables show the answer. Switch with the control above; nothing else changes.",
+    "href": null,
+    "link_text": null,
+    "sort_order": 1,
+    "form": "concept",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "concept-explainer",
+    "label": "Explainer",
+    "adds": "The concept rulebook's own explainer: its tables and fields as a graph, with each one's rule in plain words and the values it comes from.",
+    "href": "/concept-rulebook/explainer/rulebook-explainer-dag/pages/index.html",
+    "link_text": "Open the explainer",
+    "sort_order": 3,
+    "form": "concept",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "concept-ontology",
+    "label": "The ontology form",
+    "adds": "The same facts as things, properties and statements, one row per fact, with the page's rules, wording, layouts and cast.",
+    "href": "/admin.html",
+    "link_text": "Open the ontology form",
+    "sort_order": 5,
+    "form": "concept",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "concept-owl",
+    "label": "OWL, both ways",
+    "adds": "The same ontology as OWL: download it as Turtle, import a Turtle file (it comes in as the matching change of these tables), or ask HermiT whether it concludes what the rules here conclude.",
+    "href": null,
+    "link_text": null,
+    "sort_order": 8,
+    "form": "concept",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "concept-rulebook",
+    "label": "The rulebook",
+    "adds": "One JSON file holds the concept rulebook, one field or one row per line. The build writes it from the rulebook, and so does Save.",
+    "href": "/file.html?form=concept",
+    "link_text": "Open the file",
+    "sort_order": 10,
+    "form": "concept",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "concept-xlsx",
+    "label": "Excel, both ways",
+    "adds": "Export the concept tables as a workbook, edit it, and import it again: the edits come back as the matching changes of the ontology.",
+    "href": null,
+    "link_text": null,
+    "sort_order": 7,
+    "form": "concept",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "concepts",
+    "label": "The concept form",
+    "adds": "The same ontology as ordinary tables: a table of individuals, a table per class, a table or a column per property, with each property's attributes beside it. Add a person, a class, a relationship or a column there and this page shows it: every edit is written as the matching change of the rulebook's things, properties and statements.",
+    "href": "/concepts.html",
+    "link_text": "Open the concept form",
+    "sort_order": 6,
+    "form": "ontology",
     "name": null
   },
   {
@@ -15,24 +126,27 @@
     "href": null,
     "link_text": null,
     "sort_order": 2,
+    "form": "ontology",
     "name": null
   },
   {
     "rulebook_tool_id": "docs",
     "label": "Documentation in 16 languages",
     "adds": "Every rule of the model in plain language, generated from the rulebook.",
-    "href": "/rulespeak/rulespeak.html",
+    "href": "/rulespeak/documentation.html",
     "link_text": "Read the documentation",
     "sort_order": 4,
+    "form": "ontology",
     "name": null
   },
   {
     "rulebook_tool_id": "editor",
     "label": "Rulebook editor",
-    "adds": "The generated editor for tables, fields and formulas, with its own database and API.",
+    "adds": "The generated editor for tables, fields and formulas, with its own database and API. Its Save writes the rulebook file, and this app takes it in as the next version.",
     "href": "editor",
     "link_text": "Open the rulebook editor",
-    "sort_order": 7,
+    "sort_order": 9,
+    "form": "ontology",
     "name": null
   },
   {
@@ -42,6 +156,7 @@
     "href": null,
     "link_text": null,
     "sort_order": 1,
+    "form": "ontology",
     "name": null
   },
   {
@@ -51,24 +166,87 @@
     "href": "/rulebook-explainer-dag/pages/index.html",
     "link_text": "Open the explainer",
     "sort_order": 3,
+    "form": "ontology",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "owl",
+    "label": "OWL, both ways",
+    "adds": "The ontology as the OWL an ontologist opens: classes, properties with their axioms, the individuals, the facts in effect, and the links to schema.org, FOAF and RELATIONSHIP. Download it as Turtle, import a Turtle file, or ask HermiT whether it concludes what this page concludes.",
+    "href": null,
+    "link_text": null,
+    "sort_order": 8,
+    "form": "ontology",
     "name": null
   },
   {
     "rulebook_tool_id": "rulebook",
     "label": "The rulebook",
-    "adds": "One JSON file holds the whole model. Everything on this page is built from it.",
-    "href": "/rulebook/effortless-rulebook.json",
+    "adds": "One JSON file holds the whole model, one field or one row per line. Everything on this page is built from it.",
+    "href": "/file.html?form=ontology",
     "link_text": "Open the file",
+    "sort_order": 10,
+    "form": "ontology",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "sdlaf-docs",
+    "label": "Documentation in 16 languages",
+    "adds": "Every table, field and rule of the model's rulebook in plain language, generated from it.",
+    "href": "/sdlaf-model/rulespeak/rulespeak.html",
+    "link_text": "Read the documentation",
+    "sort_order": 4,
+    "form": "sdlaf",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "sdlaf-editor",
+    "label": "Rulebook editor",
+    "adds": "The generated editor for tables, fields and formulas, opened on the model's rulebook, with its own database and API.",
+    "href": "editor",
+    "link_text": "Open the model's rulebook editor",
     "sort_order": 8,
+    "form": "sdlaf",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "sdlaf-explainer",
+    "label": "Explainer",
+    "adds": "The model's own explainer: its tables and fields as a graph, with each one's rule in plain words and the values it comes from.",
+    "href": "/sdlaf-model/explainer/rulebook-explainer-dag/pages/index.html",
+    "link_text": "Open the explainer",
+    "sort_order": 3,
+    "form": "sdlaf",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "sdlaf-rulebook",
+    "label": "The rulebook",
+    "adds": "One JSON file holds the model's rulebook, one field or one row per line. Save writes it with the ontology's.",
+    "href": "/file.html?form=sdlaf",
+    "link_text": "Open the file",
+    "sort_order": 9,
+    "form": "sdlaf",
+    "name": null
+  },
+  {
+    "rulebook_tool_id": "sdlaf-xlsx",
+    "label": "Excel, both ways",
+    "adds": "Export the model's tables as a workbook, edit it, and import it again: the edits come back as her facts.",
+    "href": null,
+    "link_text": null,
+    "sort_order": 7,
+    "form": "sdlaf",
     "name": null
   },
   {
     "rulebook_tool_id": "xlsx",
     "label": "Excel, both ways",
     "adds": "Export the current rows as a workbook with every rule as a live formula, edit it, and import it again.",
-    "href": "/admin.html#excel",
-    "link_text": "Export or import",
-    "sort_order": 6,
+    "href": null,
+    "link_text": null,
+    "sort_order": 7,
+    "form": "ontology",
     "name": null
   }
 ]

@@ -27,5 +27,12 @@
     "first": "isParentOf",
     "second": "isParentOf",
     "name": "chain:isGrandparentOf"
+  },
+  {
+    "property_axiom_id": "subproperty:isParentOf~isAncestorOf",
+    "kind": "subproperty",
+    "property": "isParentOf",
+    "first": "isAncestorOf",
+    "name": "subproperty:isParentOf~isAncestorOf"
   }
 ]

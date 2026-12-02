@@ -151,6 +151,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "GrandparentCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Grandparents the Property chain rule concludes.", "formula": "=COUNTIFS(Grandparenthoods!{{Grandchild}}, Individuals!{{IndividualId}}, Grandparenthoods!{{IsConcluded}}, TRUE())"},
       {"name": "DescendantCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody this individual is an ancestor of, stated or concluded by the Subproperty and Transitive rules: with both off and nothing stated, nobody.", "formula": "=COUNTIFS(Ancestries!{{Ancestor}}, Individuals!{{IndividualId}}, Ancestries!{{Holds}}, TRUE())"},
       {"name": "AncestorCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody who is an ancestor of this individual, stated or concluded by the Subproperty and Transitive rules.", "formula": "=COUNTIFS(Ancestries!{{Descendant}}, Individuals!{{IndividualId}}, Ancestries!{{Holds}}, TRUE())"},
+      {"name": "RecordedDescendantCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody below this individual in the family tree as recorded, at any depth: the closure of the parenthood rows (Parenthoods.LineageClosure), whatever the rule switches say. With Inverse, Subproperty and Transitive on and no ancestor stated outright it equals DescendantCount, which is the same answer reached in rounds: a test holds the two to each other.", "formula": "=COUNTIFS(vw_parenthoods_closure!{{FromId}}, Individuals!{{IndividualId}})"},
+      {"name": "RecordedAncestorCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody above this individual in the family tree as recorded, at any depth: the closure of the parenthood rows, whatever the rule switches say.", "formula": "=COUNTIFS(vw_parenthoods_closure!{{ToId}}, Individuals!{{IndividualId}})"},
       {"name": "StatedSpouseCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages this individual stated.", "formula": "=COUNTIFS(Marriages!{{PartnerA}}, Individuals!{{IndividualId}})"},
       {"name": "MirroredSpouseCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages stated by the other partner that the Symmetric rule mirrors to this one.", "formula": "=COUNTIFS(Marriages!{{PartnerB}}, Individuals!{{IndividualId}}, Marriages!{{MirrorIsConcluded}}, TRUE())"},
       {"name": "IsSpouseOfFactCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Her isSpouseOf facts about this individual that hold.", "formula": "={{StatedSpouseCount}} + {{MirroredSpouseCount}}"},
@@ -197,7 +199,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "SpouseAsStatedCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages stated from this parent to this child.", "formula": "=COUNTIFS(Marriages!{{PairKey}}, {{ParentChildKey}})"},
       {"name": "SpouseAsMirroredCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages stated from this child to this parent, which the Symmetric rule mirrors.", "formula": "=COUNTIFS(Marriages!{{PairKey}}, {{ChildParentKey}})"},
       {"name": "ParentIsSpouseOfChild", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The parent is also the child's spouse: stated, or mirrored by the Symmetric rule.", "formula": "=OR({{SpouseAsStatedCount}} > 0, AND({{SymmetricIsOn}}, {{SpouseAsMirroredCount}} > 0))"},
-      {"name": "IsContradiction", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The Disjoint rule objects: the parent is also the spouse of the same person.", "formula": "=IF(AND({{DisjointIsOn}}, {{ParentOfHolds}}, {{ParentIsSpouseOfChild}}), TRUE())"}
+      {"name": "IsContradiction", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The Disjoint rule objects: the parent is also the spouse of the same person.", "formula": "=IF(AND({{DisjointIsOn}}, {{ParentOfHolds}}, {{ParentIsSpouseOfChild}}), TRUE())"},
+      {"name": "LineageClosure", "datatype": "string", "type": "closure", "nullable": true, "Description": "The family tree as recorded: everybody a parenthood row leads to, at any depth (vw_parenthoods_closure: from_id, to_id, hop_distance, is_inferred). A true transitive closure, which each engine computes by its own means, with no rounds and no limit of depth. It reads every parenthood on record, whichever end stated it, and asks no rule. The Transitive RULE, which a switch turns on and off and which also reads stated ancestors, is Ancestries.", "EdgeTable": "Parenthoods", "FromColumn": "Parent", "ToColumn": "Child"}
     ],
     "data": [
       {"ParenthoodId": "Marvin|isParentOf|Randy", "Reasoning": "south-park", "Parent": "Marvin", "Child": "Randy", "IsStatedAsParentOf": true, "IsStatedAsChildOf": false},
@@ -2780,6 +2783,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Ancestries",
             "field": "Holds",
             "label": "holds"
+          }
+        ],
+        "structure": null
+      },
+      "Individuals.RecordedDescendantCount": {
+        "table": "Individuals",
+        "field": "RecordedDescendantCount",
+        "kind": "rollup",
+        "rule": "An individual's recorded descendant count is the number of vw parenthoods closure related to the individual.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "vw_parenthoods_closure",
+            "field": "FromId",
+            "label": "from ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null
+      },
+      "Individuals.RecordedAncestorCount": {
+        "table": "Individuals",
+        "field": "RecordedAncestorCount",
+        "kind": "rollup",
+        "rule": "An individual's recorded ancestor count is the number of vw parenthoods closure related to the individual.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "vw_parenthoods_closure",
+            "field": "ToId",
+            "label": "to ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
           }
         ],
         "structure": null
@@ -6422,4 +6465,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text"
     }
   }
-}, stamp: "e2135d7066fcdb6b" };
+}, stamp: "b3c827f53afbbc53" };

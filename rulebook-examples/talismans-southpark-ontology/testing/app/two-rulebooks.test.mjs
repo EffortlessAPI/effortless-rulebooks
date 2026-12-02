@@ -124,9 +124,10 @@ test('every rule, on its own and all together, concludes the same in both', asyn
   assert.deepEqual((await agree(w, 'with every rule on')).counts, [10, 13, 0]);
 });
 
-// The two rules this rebuild added. The model has no closure to lean on (its workbook cannot close over a computed
-// column), so, like her ontology, it applies the Transitive rule in rounds over candidate rows: this is where the two
-// are held to each other on it, with what the answer must be worked out here a third way.
+// The two rules this rebuild added. A closure cannot be the Transitive RULE in the model (its workbook cannot close
+// over a computed column, and the rule's edges are computed), so, like her ontology, it applies the rule in rounds over
+// candidate rows: this is where the two are held to each other on it, with what the answer must be worked out here a
+// third way. (The model's own closure, the family tree as recorded, asks no rule and is no pattern's.)
 test('a line of five parents: Subproperty, Transitive and Inverse in every combination, and ancestors stated outright', async () => {
   const w = world();
   await w.explainer.runScenario(w.hers, 'reset-original');
@@ -413,10 +414,10 @@ function ensureModelTestDatabase() {
   execFileSync('bash', [path.join(SDLAF_DIR, 'postgres-bootstrap', 'reset-rulebook-db.sh'), MODEL_TEST_DATABASE_URL], { cwd: SDLAF_DIR, stdio: 'ignore' });
 }
 
-// The model on its own database, as the app reads it. (Until 2026-12-01 the model kept a closure of parenthood for
-// its descendant counts, which is how the app's Postgres engine learned that a closure is a view of its own and no
-// column, 2026-11-28. The counts are now what the Subproperty and Transitive rules conclude, in rounds, as in her
-// ontology: a closure's edges would have to be the parenthoods that hold, which is computed.)
+// The model on its own database, as the app reads it. (The model keeps a closure of the parenthood rows, the family
+// tree as recorded, which is how the app's Postgres engine learned that a closure is a view of its own and no column,
+// 2026-11-28. Its descendant and ancestor counts are what the Subproperty and Transitive rules conclude, in rounds, as
+// in her ontology: a closure's edges would have to be the parenthoods that hold, which is computed.)
 test('the model on Postgres: the app reads it, and its engines agree on every value, the two added rules and a line of five parents included', async () => {
   ensureModelTestDatabase();
   const { hubFile } = appFolder('southpark-model-pg-');

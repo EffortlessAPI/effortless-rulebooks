@@ -19,12 +19,20 @@ for (const file of COPIES) {
 }
 
 test('app/platform/orchestration/compare_values.py holds the harness\'s own lines of test-orchestrator.py', () => {
+  // The harness's lines from `_NULL_STRINGS = ...` to the end of compare_values (the line before grade_substrate),
+  // found by what they say, not by their line numbers: an edit higher up in the harness moves them (2026-12-01).
   const lines = (file) => fs.readFileSync(file, 'utf8').split('\n');
-  const harness = lines(path.join(repo, 'orchestration/test-orchestrator.py')).slice(964, 1181);
+  const harness = lines(path.join(repo, 'orchestration/test-orchestrator.py'));
+  const from = harness.findIndex((line) => line.startsWith('_NULL_STRINGS')), to = harness.findIndex((line) => line.startsWith('def grade_substrate('));
+  assert.ok(from > 0 && to > from, 'the harness no longer has _NULL_STRINGS followed by grade_substrate: its value comparison moved');
+  const block = harness.slice(from, to);
+  while (block[block.length - 1] === '') block.pop();
   const copy = lines(path.join(project, 'app/platform/orchestration/compare_values.py'));
   const at = copy.indexOf('# ---- the harness\'s own lines, unchanged ----') + 1;
-  assert.ok(at > 0 && harness[0].startsWith('_NULL_STRINGS'), 'the marker or the harness\'s lines moved');
-  assert.deepEqual(copy.slice(at, at + harness.length), harness, 'copy lines 965-1181 of orchestration/test-orchestrator.py into compare_values.py again');
+  assert.ok(at > 0, 'the copy\'s marker line is gone');
+  const mine = copy.slice(at);
+  while (mine[mine.length - 1] === '') mine.pop();
+  assert.deepEqual(mine, block, 'copy the harness\'s lines from _NULL_STRINGS to the end of compare_values into compare_values.py again');
 });
 
 test('the project says it needs python3', () => {

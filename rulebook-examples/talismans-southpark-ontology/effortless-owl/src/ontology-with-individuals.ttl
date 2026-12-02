@@ -12960,7 +12960,7 @@ talismans-south-park-ontology-explainer:docs a owl:NamedIndividual , talismans-s
     talismans-south-park-ontology-explainer:rulebookToolId "docs" ;
     talismans-south-park-ontology-explainer:label "Documentation in 16 languages" ;
     talismans-south-park-ontology-explainer:adds "Every rule of the model in plain language, generated from the rulebook." ;
-    talismans-south-park-ontology-explainer:href "/rulespeak/rulespeak.html" ;
+    talismans-south-park-ontology-explainer:href "/rulespeak/documentation.html" ;
     talismans-south-park-ontology-explainer:linkText "Read the documentation" ;
     talismans-south-park-ontology-explainer:sortOrder 4 ;
     talismans-south-park-ontology-explainer:form "ontology" .

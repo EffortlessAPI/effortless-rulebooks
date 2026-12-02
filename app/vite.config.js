@@ -246,6 +246,19 @@ function conformanceRunPlugin() {
           res.end();
         });
         child.on("close", (code) => {
+          // 2: the run was made and recorded, and at least one substrate did not score 100. Its last
+          // line is still the summary, which names them: said in words, not as a crash of the script.
+          if (code === 2) {
+            let summary = null;
+            try { summary = JSON.parse(lastLine); } catch { /* reported below as it came */ }
+            if (summary && summary.run_id) {
+              const failing = summary.not_green || [];
+              sseSend(res, "done", { ok: false, slug, ...summary,
+                error: `${failing.length} of ${summary.substrates} substrates did not score 100: ${failing.join(", ")}. The run is recorded as ${summary.run_id}.` });
+              res.end();
+              return;
+            }
+          }
           if (code !== 0) {
             sseSend(res, "done", { ok: false, error: `run-conformance.py exited ${code}: ${lastLine}` });
             res.end();

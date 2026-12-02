@@ -8927,11 +8927,17 @@
         "Domain": "domain-a1-effortless-init-sample",
         "RanOn": "2026-11-29T12:16:37",
         "RawResultsJson": "{\"python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-talismans-southpark-ontology-20261201-212410",
+        "Domain": "domain-talismans-southpark-ontology",
+        "RanOn": "2026-12-01T21:24:10",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 7.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 7.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 21.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 21.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}}"
       }
     ]
   },
   "ConformanceResults": {
-    "Description": "One row per substrate graded within a ConformanceRuns run. Mirrors the per-substrate entries of testing/_substrate_results.json (last_run + last_successful_run.test_results) written by orchestration/test-orchestrator.py.",
+    "Description": "One row per substrate graded within a ConformanceRuns run: what THAT run found (the last_run record of testing/_substrate_results.json, written by orchestration/test-orchestrator.py). scripts/replay-conformance-results.py checks each row against its run's own record.",
     "schema": [
       {
         "name": "ConformanceResultId",
@@ -8971,35 +8977,35 @@
         "datatype": "string",
         "type": "raw",
         "nullable": false,
-        "Description": "last_run.status from the harness: success or failure."
+        "Description": "last_run.status from the harness: success or failure. This run's, whatever an earlier run scored."
       },
       {
         "name": "Score",
         "datatype": "number",
         "type": "raw",
         "nullable": true,
-        "Description": "last_run.score (0-100) from the harness."
+        "Description": "last_run.score (0-100) from the harness. This run's, whatever an earlier run scored."
       },
       {
         "name": "FieldsTested",
         "datatype": "integer",
         "type": "raw",
         "nullable": true,
-        "Description": "last_successful_run.test_results.total_fields_tested."
+        "Description": "last_run.test_results.total_fields_tested: this run's own count. Blank when the harness did not record the run's counts (a run before 2026-12-01 that was not green)."
       },
       {
         "name": "FieldsPassed",
         "datatype": "integer",
         "type": "raw",
         "nullable": true,
-        "Description": "last_successful_run.test_results.fields_passed."
+        "Description": "last_run.test_results.fields_passed: this run's own count. Blank when the harness did not record the run's counts (a run before 2026-12-01 that was not green)."
       },
       {
         "name": "FieldsFailed",
         "datatype": "integer",
         "type": "raw",
         "nullable": true,
-        "Description": "last_successful_run.test_results.fields_failed."
+        "Description": "last_run.test_results.fields_failed: this run's own count. Blank when the harness did not record the run's counts (a run before 2026-12-01 that was not green)."
       },
       {
         "name": "DurationSeconds",
@@ -9071,9 +9077,9 @@
         "SubstrateName": "binary",
         "Status": "success",
         "Score": "50.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "0.0",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9086,9 +9092,9 @@
         "SubstrateName": "cobol",
         "Status": "success",
         "Score": "50.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "1.0",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9101,9 +9107,9 @@
         "SubstrateName": "csv",
         "Status": "success",
         "Score": "0.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "0.0",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9176,9 +9182,9 @@
         "SubstrateName": "english",
         "Status": "success",
         "Score": "0.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "4.0",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9191,9 +9197,9 @@
         "SubstrateName": "explain-dag",
         "Status": "success",
         "Score": "0.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "0.0",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9206,9 +9212,9 @@
         "SubstrateName": "golang",
         "Status": "success",
         "Score": "50.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "0.0",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9221,9 +9227,9 @@
         "SubstrateName": "owl",
         "Status": "success",
         "Score": "0.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "7.0",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9251,9 +9257,9 @@
         "SubstrateName": "python",
         "Status": "success",
         "Score": "50.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "0.0",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9266,9 +9272,9 @@
         "SubstrateName": "uml",
         "Status": "success",
         "Score": "50.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "0.0",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9281,9 +9287,9 @@
         "SubstrateName": "xlsx",
         "Status": "success",
         "Score": "0.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "1.0",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9386,9 +9392,9 @@
         "SubstrateName": "effortless-entity-framework",
         "Status": "success",
         "Score": "50.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "1.0",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9416,9 +9422,9 @@
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": "0.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "0.939887285232544",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9641,9 +9647,9 @@
         "SubstrateName": "effortless-entity-framework",
         "Status": "success",
         "Score": "0.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "32.098546266555786",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9671,9 +9677,9 @@
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": "0.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": "0.9922759532928467",
         "IsPassing": false,
         "IsPassingFlag": "0",
@@ -9925,11 +9931,11 @@
         "Run": "run-acme-llc-20260907-015006",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
-        "Score": "100.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
-        "DurationSeconds": "1.1663360595703125",
+        "Score": 0.0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 1.30607008934021,
         "IsPassing": true,
         "IsPassingFlag": "1",
         "RunDomainName": "ACME LLC"
@@ -10210,11 +10216,11 @@
         "Run": "run-acme-llc-20260910-022922",
         "SubstrateName": "owl",
         "Status": "success",
-        "Score": "100.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
-        "DurationSeconds": "0.4644899368286133",
+        "Score": 0.0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 18.0,
         "IsPassing": true,
         "IsPassingFlag": "1",
         "RunDomainName": "ACME LLC"
@@ -10225,11 +10231,11 @@
         "Run": "run-acme-llc-20260910-022922",
         "SubstrateName": "python",
         "Status": "success",
-        "Score": "100.0",
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
-        "DurationSeconds": "0.21721386909484863",
+        "Score": 0.0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 0.0,
         "IsPassing": true,
         "IsPassingFlag": "1",
         "RunDomainName": "ACME LLC"
@@ -10480,11 +10486,11 @@
         "Run": "run-is-everything-a-language-20260910-022733",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
-        "Score": "100.0",
-        "FieldsTested": 264,
-        "FieldsPassed": 264,
-        "FieldsFailed": 0,
-        "DurationSeconds": "5.538848876953125",
+        "Score": 82.82009724473258,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 0.0,
         "IsPassing": true,
         "IsPassingFlag": "1",
         "RunDomainName": "Is Everything a Language?"
@@ -11118,22 +11124,22 @@
         "Run": "run-acme-llc-20260912-204524",
         "SubstrateName": "owl",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
-        "DurationSeconds": 0.4644899368286133
+        "Score": 0.0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 16.0
       },
       {
         "ConformanceResultId": "run-acme-llc-20260912-204524:python",
         "Run": "run-acme-llc-20260912-204524",
         "SubstrateName": "python",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
-        "DurationSeconds": 0.21721386909484863
+        "Score": 0.0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 0.0
       },
       {
         "ConformanceResultId": "run-acme-llc-20260912-204524:uml",
@@ -11162,11 +11168,11 @@
         "Run": "run-procedural-knowledge-ontology-20260913-163819",
         "SubstrateName": "effortless-golang",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 54267,
-        "FieldsPassed": 54267,
-        "FieldsFailed": 0,
-        "DurationSeconds": 2.0
+        "Score": 99.7952255213666,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 3.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20260913-163819:effortless-owl",
@@ -11195,10 +11201,10 @@
         "Run": "run-procedural-knowledge-ontology-20260913-163819",
         "SubstrateName": "effortless-python",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 54267,
-        "FieldsPassed": 54267,
-        "FieldsFailed": 0,
+        "Score": 99.7952255213666,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": 1.0
       },
       {
@@ -11206,11 +11212,11 @@
         "Run": "run-procedural-knowledge-ontology-20260913-163819",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 54267,
-        "FieldsPassed": 54267,
-        "FieldsFailed": 0,
-        "DurationSeconds": 3.0
+        "Score": 99.7952255213666,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 2.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20260913-163819:effortless-xlsx",
@@ -11239,11 +11245,11 @@
         "Run": "run-procedural-knowledge-ontology-20260913-165351",
         "SubstrateName": "effortless-golang",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 54267,
-        "FieldsPassed": 54267,
-        "FieldsFailed": 0,
-        "DurationSeconds": 2.0
+        "Score": 99.8096128795217,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 3.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20260913-165351:effortless-owl",
@@ -11272,22 +11278,22 @@
         "Run": "run-procedural-knowledge-ontology-20260913-165351",
         "SubstrateName": "effortless-python",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 54267,
-        "FieldsPassed": 54267,
-        "FieldsFailed": 0,
-        "DurationSeconds": 1.0
+        "Score": 99.8096128795217,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 0.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20260913-165351:effortless-typescript",
         "Run": "run-procedural-knowledge-ontology-20260913-165351",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 54267,
-        "FieldsPassed": 54267,
-        "FieldsFailed": 0,
-        "DurationSeconds": 3.0
+        "Score": 99.8096128795217,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 1.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20260913-165351:effortless-xlsx",
@@ -11316,11 +11322,11 @@
         "Run": "run-procedural-knowledge-ontology-20260913-203135",
         "SubstrateName": "effortless-golang",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 54267,
-        "FieldsPassed": 54267,
-        "FieldsFailed": 0,
-        "DurationSeconds": 2.0
+        "Score": 99.8333126696147,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 4.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20260913-203135:effortless-owl",
@@ -11349,10 +11355,10 @@
         "Run": "run-procedural-knowledge-ontology-20260913-203135",
         "SubstrateName": "effortless-python",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 54267,
-        "FieldsPassed": 54267,
-        "FieldsFailed": 0,
+        "Score": 99.8333126696147,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": 1.0
       },
       {
@@ -11360,11 +11366,11 @@
         "Run": "run-procedural-knowledge-ontology-20260913-203135",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 54267,
-        "FieldsPassed": 54267,
-        "FieldsFailed": 0,
-        "DurationSeconds": 3.0
+        "Score": 99.8333126696147,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 2.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20260913-203135:effortless-xlsx",
@@ -11393,11 +11399,11 @@
         "Run": "run-procedural-knowledge-ontology-20260913-221259",
         "SubstrateName": "effortless-golang",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 54267,
-        "FieldsPassed": 54267,
-        "FieldsFailed": 0,
-        "DurationSeconds": 2.0
+        "Score": 99.85682254099468,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 3.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20260913-221259:effortless-owl",
@@ -11437,11 +11443,11 @@
         "Run": "run-procedural-knowledge-ontology-20260913-221259",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 54267,
-        "FieldsPassed": 54267,
-        "FieldsFailed": 0,
-        "DurationSeconds": 3.0
+        "Score": 99.85682254099468,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 2.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20260913-221259:effortless-xlsx",
@@ -11470,11 +11476,11 @@
         "Run": "run-procedural-knowledge-ontology-20260914-011810",
         "SubstrateName": "effortless-golang",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 54267,
-        "FieldsPassed": 54267,
-        "FieldsFailed": 0,
-        "DurationSeconds": 2.0
+        "Score": 99.85682254099468,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 3.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20260914-011810:effortless-owl",
@@ -11514,11 +11520,11 @@
         "Run": "run-procedural-knowledge-ontology-20260914-011810",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 54267,
-        "FieldsPassed": 54267,
-        "FieldsFailed": 0,
-        "DurationSeconds": 3.0
+        "Score": 99.85682254099468,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 2.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20260914-011810:effortless-xlsx",
@@ -12306,11 +12312,11 @@
         "Run": "run-procedural-knowledge-ontology-20260920-182204",
         "SubstrateName": "effortless-entity-framework",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 67616,
-        "FieldsPassed": 67616,
-        "FieldsFailed": 0,
-        "DurationSeconds": 6.0
+        "Score": 99.99123476584042,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 21.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20260920-182204:effortless-golang",
@@ -12339,11 +12345,11 @@
         "Run": "run-procedural-knowledge-ontology-20260920-182204",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 67616,
-        "FieldsPassed": 67616,
-        "FieldsFailed": 0,
-        "DurationSeconds": 25.0
+        "Score": 99.99780869146011,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 40.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20260920-182204:effortless-python",
@@ -12482,11 +12488,11 @@
         "Run": "run-procedural-knowledge-ontology-20261127-141956",
         "SubstrateName": "effortless-entity-framework",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 67616,
-        "FieldsPassed": 67616,
-        "FieldsFailed": 0,
-        "DurationSeconds": 6.0
+        "Score": 99.99132496674571,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 22.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20261127-141956:effortless-golang",
@@ -12515,11 +12521,11 @@
         "Run": "run-procedural-knowledge-ontology-20261127-141956",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 67616,
-        "FieldsPassed": 67616,
-        "FieldsFailed": 0,
-        "DurationSeconds": 25.0
+        "Score": 99.99783124168643,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 15.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20261127-141956:effortless-python",
@@ -12559,11 +12565,11 @@
         "Run": "run-procedural-knowledge-ontology-20261127-143311",
         "SubstrateName": "effortless-entity-framework",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 67616,
-        "FieldsPassed": 67616,
-        "FieldsFailed": 0,
-        "DurationSeconds": 6.0
+        "Score": 99.99132496674571,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 19.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20261127-143311:effortless-golang",
@@ -12581,22 +12587,22 @@
         "Run": "run-procedural-knowledge-ontology-20261127-143311",
         "SubstrateName": "effortless-owl",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 67616,
-        "FieldsPassed": 67616,
-        "FieldsFailed": 0,
-        "DurationSeconds": 80.0
+        "Score": 99.98445723208606,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 269.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20261127-143311:effortless-postgres",
         "Run": "run-procedural-knowledge-ontology-20261127-143311",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 67616,
-        "FieldsPassed": 67616,
-        "FieldsFailed": 0,
-        "DurationSeconds": 25.0
+        "Score": 99.99783124168643,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 16.0
       },
       {
         "ConformanceResultId": "run-procedural-knowledge-ontology-20261127-143311:effortless-python",
@@ -12713,11 +12719,11 @@
         "Run": "run-acme-llc-20261127-182841",
         "SubstrateName": "english",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
-        "DurationSeconds": 4.0
+        "Score": 0.0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 1.0
       },
       {
         "ConformanceResultId": "run-acme-llc-20261127-182841:explain-dag",
@@ -12746,22 +12752,22 @@
         "Run": "run-acme-llc-20261127-182841",
         "SubstrateName": "owl",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
-        "DurationSeconds": 0.4644899368286133
+        "Score": 0.0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 0.0
       },
       {
         "ConformanceResultId": "run-acme-llc-20261127-182841:python",
         "Run": "run-acme-llc-20261127-182841",
         "SubstrateName": "python",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
-        "DurationSeconds": 0.21721386909484863
+        "Score": 0.0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 0.0
       },
       {
         "ConformanceResultId": "run-acme-llc-20261127-182841:uml",
@@ -12966,11 +12972,11 @@
         "Run": "run-job-search-rag-20261127-182910",
         "SubstrateName": "xlsx",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 18,
-        "FieldsPassed": 18,
-        "FieldsFailed": 0,
-        "DurationSeconds": 0.0
+        "Score": 11.11111111111111,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 1.0
       },
       {
         "ConformanceResultId": "run-lazr-coulombs-law-20261127-182912:effortless-postgres",
@@ -13142,11 +13148,11 @@
         "Run": "run-talismans-special-solutions-20261127-183004",
         "SubstrateName": "owl",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 691,
-        "FieldsPassed": 691,
-        "FieldsFailed": 0,
-        "DurationSeconds": 17.29576802253723
+        "Score": 10.419681620839363,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 0.0
       },
       {
         "ConformanceResultId": "run-therapist-helper-portal-20261127-183006:effortless-postgres",
@@ -13318,11 +13324,11 @@
         "Run": "run-acme-llc-20261127-190233",
         "SubstrateName": "english",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 6,
-        "FieldsPassed": 6,
-        "FieldsFailed": 0,
-        "DurationSeconds": 4.0
+        "Score": 0.0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 1.0
       },
       {
         "ConformanceResultId": "run-acme-llc-20261127-190233:explain-dag",
@@ -13549,11 +13555,11 @@
         "Run": "run-is-everything-a-language-20261127-190957",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 617,
-        "FieldsPassed": 617,
-        "FieldsFailed": 0,
-        "DurationSeconds": 1.0
+        "Score": 82.82009724473258,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 0.0
       },
       {
         "ConformanceResultId": "run-job-search-rag-20261127-191006:effortless-postgres",
@@ -13571,10 +13577,10 @@
         "Run": "run-job-search-rag-20261127-191006",
         "SubstrateName": "xlsx",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 18,
-        "FieldsPassed": 18,
-        "FieldsFailed": 0,
+        "Score": 11.11111111111111,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": 0.0
       },
       {
@@ -13637,10 +13643,10 @@
         "Run": "run-nakedclaude-v3-20261127-191038",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 309,
-        "FieldsPassed": 309,
-        "FieldsFailed": 0,
+        "Score": 88.9967637540453,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": 0.0
       },
       {
@@ -13780,11 +13786,11 @@
         "Run": "run-traffic-ticket-contest-20261127-191230",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 23685,
-        "FieldsPassed": 23685,
-        "FieldsFailed": 0,
-        "DurationSeconds": 1.0
+        "Score": 99.98311167405531,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 0.0
       },
       {
         "ConformanceResultId": "run-traffic-ticket-contest-20261127-191230:explain-dag",
@@ -14352,10 +14358,10 @@
         "Run": "run-job-search-rag-20261129-121448",
         "SubstrateName": "xlsx",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 18,
-        "FieldsPassed": 18,
-        "FieldsFailed": 0,
+        "Score": 11.11111111111111,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
         "DurationSeconds": 0.0
       },
       {
@@ -14407,11 +14413,11 @@
         "Run": "run-job-search-rag-20261129-121627",
         "SubstrateName": "xlsx",
         "Status": "success",
-        "Score": 100.0,
-        "FieldsTested": 18,
-        "FieldsPassed": 18,
-        "FieldsFailed": 0,
-        "DurationSeconds": 0.0
+        "Score": 77.77777777777779,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 2.0
       },
       {
         "ConformanceResultId": "run-a1-effortless-init-sample-20261129-121637:effortless-postgres",
@@ -14456,6 +14462,61 @@
         "FieldsPassed": 3,
         "FieldsFailed": 0,
         "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-talismans-southpark-ontology-20261201-212410:effortless-owl",
+        "Run": "run-talismans-southpark-ontology-20261201-212410",
+        "SubstrateName": "effortless-owl",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 56426,
+        "FieldsPassed": 56426,
+        "FieldsFailed": 0,
+        "DurationSeconds": 21.0
+      },
+      {
+        "ConformanceResultId": "run-talismans-southpark-ontology-20261201-212410:effortless-postgres",
+        "Run": "run-talismans-southpark-ontology-20261201-212410",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 56426,
+        "FieldsPassed": 56426,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-talismans-southpark-ontology-20261201-212410:effortless-python",
+        "Run": "run-talismans-southpark-ontology-20261201-212410",
+        "SubstrateName": "effortless-python",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 56426,
+        "FieldsPassed": 56426,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-talismans-southpark-ontology-20261201-212410:effortless-typescript",
+        "Run": "run-talismans-southpark-ontology-20261201-212410",
+        "SubstrateName": "effortless-typescript",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 56426,
+        "FieldsPassed": 56426,
+        "FieldsFailed": 0,
+        "DurationSeconds": 2.0
+      },
+      {
+        "ConformanceResultId": "run-talismans-southpark-ontology-20261201-212410:effortless-xlsx",
+        "Run": "run-talismans-southpark-ontology-20261201-212410",
+        "SubstrateName": "effortless-xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 56426,
+        "FieldsPassed": 56426,
+        "FieldsFailed": 0,
+        "DurationSeconds": 7.0
       }
     ]
   },
@@ -41703,6 +41764,22 @@
         "DetectedOn": "2026-09-13"
       },
       {
+        "ConsistencyFindingId": "cr-23-04",
+        "Rule": "cr-23",
+        "Domain": "domain-talismans-southpark-ontology",
+        "Detail": "A conformance result was recorded as another run's. Two defects, both found 2026-12-01 when the talismans-southpark-ontology run graded effortless-typescript at 38,340 of 56,426 (its regenerate step had failed) and the row said success, 100, 31,456 fields, the numbers of a run five days earlier, with a summary line of 5 of 5 substrates passed. (1) scripts/run-conformance.py build_rows took Status, Score and the field counts from last_successful_run whenever a substrate had one, against what ConformanceResults says of each field (last_run): a substrate that had ever scored 100 was recorded green for ever. (2) orchestration/test-orchestrator.py recorded a run only from the substrate's own script (take-test.sh ends in grade-and-record.py), so a script that failed before grading recorded nothing and testing/_substrate_results.json kept the previous run's entry; the failure's reason was also lost when the script had printed it on stdout ('Script failed: ' and nothing after). Fixed: the row is the run's own (last_run), the harness records a failed script as this run's failure with this run's counts, and a failure quotes what the script said last. Tests: scripts/tests/test_conformance_records_this_run.py, scripts/tests/test_substrate_graded_on_this_project.py.",
+        "Status": "fixed",
+        "DetectedOn": "2026-12-01"
+      },
+      {
+        "ConsistencyFindingId": "cr-23-05",
+        "Rule": "cr-23",
+        "Domain": "domain-talismans-southpark-ontology",
+        "Detail": "Rows recorded before cr-23-04 was fixed said what the old rule said. Replaying every ConformanceRuns row's own record (RawResultsJson) through the corrected rule on 2026-12-01: 52 of 450 ConformanceResults rows were not their own run's, and 38 of them were recorded as success at 100 for a run that scored less (among them procedural-knowledge-ontology runs of 2026-09-13 to 2026-11-27 at 99.8 to 99.998 on golang, python, typescript, entity-framework, postgres and owl; acme-llc owl, python and english at 0; job-search-rag xlsx at 11.1 and 77.8; is-everything-a-language postgres at 82.8; nakedclaude-v3 postgres at 89.0; talismans-special-solutions owl at 10.4; traffic-ticket-contest postgres at 99.98). Corrected the same day with `python3 scripts/replay-conformance-results.py --write`, on the owner's word that what does not pass must show as not passing; the script lists any row that is not its own run's and now finds none. A run whose script failed before grading cannot be found this way: its own record was the stale one.",
+        "Status": "fixed",
+        "DetectedOn": "2026-12-01"
+      },
+      {
         "ConsistencyFindingId": "cr-27-01",
         "Rule": "cr-27",
         "Domain": "domain-procedural-knowledge-ontology",
@@ -41959,6 +42036,14 @@
         "DetectedOn": "2026-12-01"
       },
       {
+        "ConsistencyFindingId": "cr-27-06",
+        "Rule": "cr-27",
+        "Domain": "domain-talismans-southpark-ontology",
+        "Detail": "The tools that do not finish green, as the corrected record stands on 2026-12-01 (owner: 'we definitely need to fix all of the tools that don't finish green'). Of the latest recorded conformance run of each of 36 projects, 15 substrate results are not success at 100: causal-autoimmune-architecture owl 70.0 (2026-11-29); causal-autoimmune-architecture xlsx 95.4 (2026-11-29); effortless-banking cobol 39.5 (2026-11-27); effortless-rulebooks effortless-postgres 0.0 (2026-11-27); guessing-game effortless-postgres 88.9 (2026-11-28); is-everything-a-language effortless-postgres 82.8 (2026-11-27); job-search-rag xlsx 77.8 (2026-11-29); nakedclaude-v3 effortless-postgres 89.0 (2026-11-27); nakedclaude-v4 effortless-postgres 90.9 (2026-11-27); procedural-knowledge-ontology effortless-entity-framework 99.991 (2026-11-27); procedural-knowledge-ontology effortless-owl 99.984 (2026-11-27); procedural-knowledge-ontology effortless-postgres 99.998 (2026-11-27); procedural-knowledge-ontology effortless-xlsx 98.9 (2026-11-27); traffic-ticket-contest explain-dag 86.6 (2026-11-27); traffic-ticket-contest python 73.7 (2026-11-27). Each is a disagreement between one tool's output and the answer key on that project, to be traced to a named cause in the tool (or in the answer key) and fixed there; cr-27-01 to cr-27-05 already name some causes (rulebook-to-xlsx ranges and closures, compile-rulebook, rulebook-to-owl). These dates are each project's last run, some of them weeks old: `python3 scripts/run-corpus.py --mode full` grades every project today, and with cr-23-04 fixed a project that is not green fails its run. Recorded under this project because the review of it is what found the record false; the tools are the platform's.",
+        "Status": "open",
+        "DetectedOn": "2026-12-01"
+      },
+      {
         "ConsistencyFindingId": "cr-28-01",
         "Rule": "cr-28",
         "Domain": "domain-talismans-southpark-ontology",
@@ -41981,6 +42066,14 @@
         "Detail": "The effortless CLI (the build installed on 2026-11-19, SSoTmeCLIHandler.ProxyRequest) does not bound or report two failures of a call to a hosted tool, both seen on 2026-11-26 while calling xlsx-to-rulebook for this project. (1) When the connection drops while the request is being sent ('Broken pipe', seen while the tool's workload was restarting), the HttpRequestException is not one of the kinds the method catches (its inner exception is an IOException wrapping the SocketException); the method is async void, so the exception is unhandled and the CLI ends with a stack trace instead of retrying or stating the failure. (2) A 504 from the platform's 120-second request limit is read as 'the tool is still booting' and the same job is sent again 5 seconds later, so a job that is only slow is started a second time next to the one still running (the workload's log shows the second POST 5 seconds after the 504). The first was fixed at its source for this tool by cr-29-01 (the import now answers in seconds); the CLI still behaves this way for any other slow or restarting tool.",
         "Status": "open",
         "DetectedOn": "2026-11-26"
+      },
+      {
+        "ConsistencyFindingId": "cr-29-03",
+        "Rule": "cr-29",
+        "Domain": "domain-talismans-southpark-ontology",
+        "Detail": "rulebook-to-rulespeak v2026.11.22.1524 (since 2026-11-22 one call to rulebook-to-documentation with rulespeak=true) fails with 'rulebook-to-documentation answered with no files' when the documents it has to hand back are large. Measured 2026-12-01 on this project's rulebook: 14 languages (a 24.2 MB rulespeak.html) come back, all 16 (27.6 MB) do not, twice in a row, while the same request sent to rulebook-to-documentation itself (effortless rulebook-to-documentation -i <rulebook> -p languages=all -p rulespeak=true) answers in 62 seconds with every file. The message names neither the size nor the limit, so the build step reads as a broken tool. The project's step rulebooktorulespeak now names rulebook-to-documentation itself and its files are documentation.* in the same folder. What would close it: the forwarding tool passing a large answer through (or saying what limit it met), or being retired from the projects that still name it. The tool is unchanged.",
+        "Status": "open",
+        "DetectedOn": "2026-12-01"
       }
     ]
   },

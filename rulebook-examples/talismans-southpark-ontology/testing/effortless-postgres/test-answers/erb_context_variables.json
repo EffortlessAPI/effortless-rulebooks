@@ -1,0 +1,26 @@
+[
+  {
+    "erb_context_variable_id": "email",
+    "datatype": "string",
+    "source": "jwt-claim",
+    "claim_path": "email",
+    "resolver_sql": null,
+    "description": "The email address of the signed-in user."
+  },
+  {
+    "erb_context_variable_id": "role",
+    "datatype": "string",
+    "source": "resolver",
+    "claim_path": null,
+    "resolver_sql": "select erb_role from public.vw_erb_users where lower(email_address) = lower(app.email()) limit 1",
+    "description": "The role of the signed-in user, looked up in ERBUsers by email."
+  },
+  {
+    "erb_context_variable_id": "user_id",
+    "datatype": "string",
+    "source": "jwt-claim",
+    "claim_path": "sub",
+    "resolver_sql": null,
+    "description": "The identity provider subject of the signed-in user."
+  }
+]

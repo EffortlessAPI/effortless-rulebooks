@@ -33,6 +33,10 @@ and builds, and `compare-with-her-app.mjs` writes the app's own database).
 - `node --test testing/app/app.test.mjs` covers what her page cannot do (admin edits, Save,
   the candidate generator), on each engine, and the Excel round trip (export, edit one cell,
   import) through the catalog's `rulebook-to-xlsx` and `xlsx-to-rulebook`.
+- `node --test testing/app/readme.test.mjs` holds the README to the rulebook: the counts it states (individuals,
+  properties, rules, each table's rows, what a new name adds, the rounds, the local tools) and every file it links to.
+  A reviewer found the README saying five rules while the rulebook had seven (2026-12-01): a number in the README
+  that the rulebook can answer is checked there, never left to be remembered.
 - `node --test testing/app/rounds.test.mjs` holds the reasoning beyond what her page wires (see
   "Every rule, in rounds, and a count of what is left"): a rule reading another rule's conclusion,
   an ancestor six generations away, and a wiring that needs more rounds than there are, on each engine.
@@ -170,7 +174,7 @@ is asked the same questions.
   `oss-ontology-rulebook-to-owl` and `oss-owl-to-ontology-rulebook`). `app/lib/owl.mjs` hands it the live rows with
   the request's engine's `IsInEffect`, the way `concepts.mjs` hands the mapping its rows, and an import ends in
   `concepts.load` (`ws.replaceAll` and `syncCandidates`): one store. Never write Turtle in the app, and never parse it there.
-- **Three places hold the same file**: `owl/effortless-rulebook.ttl` (the build step `ontologytoowl`),
+- **Three places hold the same file**: `ontology/effortless-rulebook.ttl` (the build step `ontologytoowl`),
   `docs/ns/southpark/southpark.ttl` beside `index.html` (what answers at the ontology's namespace IRI, served by
   GitHub Pages: `python3 tools/publish-namespace.py` after a build that changed a thing, property, axiom, link or
   stated fact), and the app's download from the live rows. `testing/app/owl.test.mjs` fails when the first two are
@@ -398,10 +402,12 @@ store and no rule engine. Its README maps each fact and rule to its field.
   `testing/her-app/lib.mjs`), never from the project's own files, which hold whatever was last saved.
 - **Make v1 writes stored rows only** (`writeHub` in `app/lib/hub.mjs`): never schema, never computed
   values, and never over a file that changed on disk since it was loaded.
-- **Loading the database**: the build's `init-db` step fails on most builds (cr-20-02,
-  the reset script loses its executable bit). Use
-  `python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db`.
-  The database is `erb_talismans_southpark_ontology`.
+- **Loading the database**: the build's last step (`init-db`, `scripts/reset-project-db.py`) drops, creates and
+  loads `erb_talismans_southpark_ontology`; `python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db`
+  does the same without a build. (Until 2026-11-26 the step failed on most builds; this note said so until 2026-12-01.)
+- **The documentation step calls `rulebook-to-documentation` itself** and writes `rulespeak/documentation.*`: the
+  forwarding `rulebook-to-rulespeak` answers "no files" for all 16 languages of this rulebook (root finding `cr-29-03`).
+  The step keeps the name `rulebooktorulespeak`, which the canonical project shape looks for.
 - **Start the app in the foreground** (`./start.sh`). A detached server is refused by
   Postgres.app's client check and the Postgres engine reports itself unavailable.
 - **The rulebook editor** runs in its own container with its own database, on ports
@@ -471,7 +477,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
 ## Folders
 
 - `talismans-southpark-sdlaf/` the SDLAF model, a project of its own (see above).
-- `owl/` the ontology as OWL (a build output). `tools/` this project's own scripts: `sync-candidates.mjs`,
+- `ontology/` the ontology as OWL (a build output; never name a step's folder after a conformance substrate, such as
+  `owl`, `python` or `xlsx`: the harness takes the folder's name for the substrate to grade, and on 2026-12-01 a folder
+  named `owl` had the open-source owl substrate graded against this project at 74.8%). `tools/` this project's own scripts: `sync-candidates.mjs`,
   `set-rounds.py`, `publish-namespace.py`.
 - `app/` the server, the page and the admin. `testing/` the tests. `effortless-*/`,
   `postgres-bootstrap/`, `rulespeak/`, `explainer/`, `concept-rulebook/` are build outputs;

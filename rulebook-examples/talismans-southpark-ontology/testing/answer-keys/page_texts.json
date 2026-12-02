@@ -20,9 +20,9 @@
     "name": "admin-add-row"
   },
   {
-    "page_text_id": "admin-back",
-    "text": "Back to the explainer",
-    "name": "admin-back"
+    "page_text_id": "admin-any",
+    "text": "Any {field}",
+    "name": "admin-any"
   },
   {
     "page_text_id": "admin-build-done",
@@ -66,23 +66,23 @@
   },
   {
     "page_text_id": "admin-discarded",
-    "text": "Reloaded the rows from the rulebook.",
+    "text": "Dropped the unsaved changes: the rows are version {number} again.",
     "name": "admin-discarded"
-  },
-  {
-    "page_text_id": "admin-editor",
-    "text": "Open the rulebook editor",
-    "name": "admin-editor"
-  },
-  {
-    "page_text_id": "admin-editor-off",
-    "text": "The rulebook editor is not running. Start it with ./start.sh --editor",
-    "name": "admin-editor-off"
   },
   {
     "page_text_id": "admin-export",
     "text": "Export to Excel",
     "name": "admin-export"
+  },
+  {
+    "page_text_id": "admin-export-running",
+    "text": "Exporting\u2026 {seconds} s",
+    "name": "admin-export-running"
+  },
+  {
+    "page_text_id": "admin-exported",
+    "text": "The workbook is ready: downloading {file}.",
+    "name": "admin-exported"
   },
   {
     "page_text_id": "admin-filter",
@@ -91,7 +91,7 @@
   },
   {
     "page_text_id": "admin-hub-changed",
-    "text": "The rulebook file changed on disk since this app loaded it (saved from the rulebook editor, or edited by hand). Discard changes reloads it.",
+    "text": "The rulebook file changed on disk since this app loaded it (saved from the rulebook editor, or edited by hand), and there are unsaved changes here. Choose which version to keep.",
     "name": "admin-hub-changed"
   },
   {
@@ -100,9 +100,19 @@
     "name": "admin-import"
   },
   {
+    "page_text_id": "admin-import-running",
+    "text": "Importing\u2026 {seconds} s",
+    "name": "admin-import-running"
+  },
+  {
     "page_text_id": "admin-import-schema",
     "text": "The workbook also differs from the rulebook in {count} fields or formulas ({examples}); those are not applied here. Change tables, fields and formulas in the rulebook editor or the rulebook file.",
     "name": "admin-import-schema"
+  },
+  {
+    "page_text_id": "admin-import-stale",
+    "text": "The rows changed while the workbook was being read (an edit, a click on the explainer, or Discard), so nothing was imported: importing now would undo that change. Import the workbook again.",
+    "name": "admin-import-stale"
   },
   {
     "page_text_id": "admin-imported",
@@ -111,8 +121,13 @@
   },
   {
     "page_text_id": "admin-intro",
-    "text": "Every table of the rulebook. Edit a stored value and the explainer follows at once, on every engine. Computed values are read-only: they come from the engine. Save writes the rows back into the rulebook file.",
+    "text": "Every table of the rulebook, the ontology's own first. Edit a stored value and the explainer follows at once, on every engine. Computed values are read-only: they come from the engine. Save keeps the rows as the next version.",
     "name": "admin-intro"
+  },
+  {
+    "page_text_id": "admin-meta-tables",
+    "text": "Meta tables ({count})",
+    "name": "admin-meta-tables"
   },
   {
     "page_text_id": "admin-nothing-to-save",
@@ -120,9 +135,24 @@
     "name": "admin-nothing-to-save"
   },
   {
+    "page_text_id": "admin-ontology-tables",
+    "text": "The ontology",
+    "name": "admin-ontology-tables"
+  },
+  {
+    "page_text_id": "admin-other-tables",
+    "text": "Behind the page ({count} tables)",
+    "name": "admin-other-tables"
+  },
+  {
     "page_text_id": "admin-rebuild",
     "text": "Rebuild from the rulebook",
     "name": "admin-rebuild"
+  },
+  {
+    "page_text_id": "admin-rebuild-running",
+    "text": "Rebuilding\u2026 {seconds} s",
+    "name": "admin-rebuild-running"
   },
   {
     "page_text_id": "admin-rows",
@@ -131,12 +161,12 @@
   },
   {
     "page_text_id": "admin-save",
-    "text": "Save to the rulebook",
+    "text": "Save as the next version",
     "name": "admin-save"
   },
   {
     "page_text_id": "admin-saved",
-    "text": "Saved {rows} changed rows to {file}.",
+    "text": "Saved {rows} changed rows as version {number}, in this app's database. The rulebook file ({file}) is not written: it stays version 1.",
     "name": "admin-saved"
   },
   {
@@ -145,9 +175,144 @@
     "name": "admin-show-computed"
   },
   {
+    "page_text_id": "admin-show-meta",
+    "text": "Show meta tables ({count})",
+    "name": "admin-show-meta"
+  },
+  {
+    "page_text_id": "admin-status",
+    "text": "Which facts",
+    "name": "admin-status"
+  },
+  {
+    "page_text_id": "admin-status-all",
+    "text": "All",
+    "name": "admin-status-all"
+  },
+  {
+    "page_text_id": "admin-status-concluded",
+    "text": "Concluded by a rule",
+    "name": "admin-status-concluded"
+  },
+  {
+    "page_text_id": "admin-status-linked",
+    "text": "Linked: in effect or concluded",
+    "name": "admin-status-linked"
+  },
+  {
+    "page_text_id": "admin-status-stated",
+    "text": "Stated: switched on",
+    "name": "admin-status-stated"
+  },
+  {
+    "page_text_id": "admin-status-unlinked",
+    "text": "Not linked (candidates)",
+    "name": "admin-status-unlinked"
+  },
+  {
     "page_text_id": "admin-title",
     "text": "Rulebook admin",
     "name": "admin-title"
+  },
+  {
+    "page_text_id": "back-to",
+    "text": "Back to {tab}",
+    "name": "back-to"
+  },
+  {
+    "page_text_id": "bar-changes-label",
+    "text": "What is unsaved, and the versions",
+    "name": "bar-changes-label"
+  },
+  {
+    "page_text_id": "bar-close",
+    "text": "Close",
+    "name": "bar-close"
+  },
+  {
+    "page_text_id": "bar-compare",
+    "text": "Compare",
+    "name": "bar-compare"
+  },
+  {
+    "page_text_id": "bar-conflict",
+    "text": "Choose which to keep",
+    "name": "bar-conflict"
+  },
+  {
+    "page_text_id": "bar-editor",
+    "text": "Rulebook editor",
+    "name": "bar-editor"
+  },
+  {
+    "page_text_id": "bar-excel",
+    "text": "Excel",
+    "name": "bar-excel"
+  },
+  {
+    "page_text_id": "bar-excel-heading",
+    "text": "{form}: export or import a workbook",
+    "name": "bar-excel-heading"
+  },
+  {
+    "page_text_id": "bar-model-rows",
+    "text": "Save also writes the model's rulebook file: {count} of its rows follow these changes.",
+    "name": "bar-model-rows"
+  },
+  {
+    "page_text_id": "bar-more",
+    "text": "More",
+    "name": "bar-more"
+  },
+  {
+    "page_text_id": "bar-more-heading",
+    "text": "{form}: everything else",
+    "name": "bar-more-heading"
+  },
+  {
+    "page_text_id": "bar-more-heading-explainer",
+    "text": "Talisman's explainer is computed from the ontology rulebook",
+    "name": "bar-more-heading-explainer"
+  },
+  {
+    "page_text_id": "bar-nothing-unsaved",
+    "text": "Nothing is unsaved: every page shows the version as it was saved.",
+    "name": "bar-nothing-unsaved"
+  },
+  {
+    "page_text_id": "bar-reasoner",
+    "text": "Ask HermiT",
+    "name": "bar-reasoner"
+  },
+  {
+    "page_text_id": "bar-save-count",
+    "text": "Save {count} changes",
+    "name": "bar-save-count"
+  },
+  {
+    "page_text_id": "bar-save-hint",
+    "text": "Saves the rows as the next version, in this app's database. No rulebook file is written: Make v1 on the Versions page does that.",
+    "name": "bar-save-hint"
+  },
+  {
+    "page_text_id": "bar-save-one",
+    "text": "Save 1 change",
+    "name": "bar-save-one"
+  },
+  {
+    "page_text_id": "bar-saved",
+    "text": "Saved",
+    "name": "bar-saved"
+  },
+  {
+    "page_text_id": "bar-saving",
+    "text": "Saving\u2026",
+    "name": "bar-saving"
+  },
+  {
+    "page_text_id": "bar-versions-link",
+    "text": "All versions of the rulebook",
+    "name": "bar-versions-link"
   },
   {
     "page_text_id": "byline-author",
@@ -170,9 +335,379 @@
     "name": "byline-suffix"
   },
   {
+    "page_text_id": "concepts-a-member",
+    "text": "a {class}",
+    "name": "concepts-a-member"
+  },
+  {
+    "page_text_id": "concepts-add",
+    "text": "Add",
+    "name": "concepts-add"
+  },
+  {
+    "page_text_id": "concepts-add-column",
+    "text": "Add a column",
+    "name": "concepts-add-column"
+  },
+  {
+    "page_text_id": "concepts-any-thing",
+    "text": "any thing",
+    "name": "concepts-any-thing"
+  },
+  {
+    "page_text_id": "concepts-applied",
+    "text": "Applied to the ontology.",
+    "name": "concepts-applied"
+  },
+  {
+    "page_text_id": "concepts-cancel",
+    "text": "Cancel",
+    "name": "concepts-cancel"
+  },
+  {
+    "page_text_id": "concepts-chain",
+    "text": "Concluded from a chain:",
+    "name": "concepts-chain"
+  },
+  {
+    "page_text_id": "concepts-chain-then",
+    "text": "then",
+    "name": "concepts-chain-then"
+  },
+  {
+    "page_text_id": "concepts-column-label",
+    "text": "Wording on the page, like favorite food",
+    "name": "concepts-column-label"
+  },
+  {
+    "page_text_id": "concepts-column-name",
+    "text": "Name: letters and digits, like favoriteFood",
+    "name": "concepts-column-name"
+  },
+  {
+    "page_text_id": "concepts-columns",
+    "text": "Properties with one current value: columns of this table",
+    "name": "concepts-columns"
+  },
+  {
+    "page_text_id": "concepts-disjoint-placeholder",
+    "text": "property names, separated by commas",
+    "name": "concepts-disjoint-placeholder"
+  },
+  {
+    "page_text_id": "concepts-disjoint-with",
+    "text": "Never together with",
+    "name": "concepts-disjoint-with"
+  },
+  {
+    "page_text_id": "concepts-file-changed",
+    "text": "The concept rulebook file ({file}) changed on disk: saved from its rulebook editor, or edited by hand. Load it to bring those edits into the ontology, or overwrite it from the rows here.",
+    "name": "concepts-file-changed"
+  },
+  {
+    "page_text_id": "concepts-file-failed",
+    "text": "The concept rulebook file was not written: {reason}",
+    "name": "concepts-file-failed"
+  },
+  {
+    "page_text_id": "concepts-file-kept",
+    "text": "The concept rulebook file ({file}) changed on disk and was not overwritten: load it on the Concepts page, or overwrite it there.",
+    "name": "concepts-file-kept"
+  },
+  {
+    "page_text_id": "concepts-file-loaded",
+    "text": "Loaded {file}: {rows} rows of the ontology differ from the version the app is on. Review them, then save.",
+    "name": "concepts-file-loaded"
+  },
+  {
+    "page_text_id": "concepts-file-missing",
+    "text": "There is no concept rulebook file yet ({file}). The build writes it, and so does Make v1 on the Versions page.",
+    "name": "concepts-file-missing"
+  },
+  {
+    "page_text_id": "concepts-file-written",
+    "text": "The concept rulebook was written to {file}.",
+    "name": "concepts-file-written"
+  },
+  {
+    "page_text_id": "concepts-group-attributes",
+    "text": "What the fields cannot say",
+    "name": "concepts-group-attributes"
+  },
+  {
+    "page_text_id": "concepts-group-class",
+    "text": "Classes",
+    "name": "concepts-group-class"
+  },
+  {
+    "page_text_id": "concepts-group-individuals",
+    "text": "Individuals",
+    "name": "concepts-group-individuals"
+  },
+  {
+    "page_text_id": "concepts-group-meta",
+    "text": "About this rulebook",
+    "name": "concepts-group-meta"
+  },
+  {
+    "page_text_id": "concepts-group-relationship",
+    "text": "Relationships",
+    "name": "concepts-group-relationship"
+  },
+  {
+    "page_text_id": "concepts-group-support",
+    "text": "Linked tables",
+    "name": "concepts-group-support"
+  },
+  {
+    "page_text_id": "concepts-group-values",
+    "text": "Values",
+    "name": "concepts-group-values"
+  },
+  {
+    "page_text_id": "concepts-holds-link",
+    "text": "a link to {table}",
+    "name": "concepts-holds-link"
+  },
+  {
+    "page_text_id": "concepts-holds-value",
+    "text": "{datatype}",
+    "name": "concepts-holds-value"
+  },
+  {
+    "page_text_id": "concepts-intro",
+    "text": "The same ontology as ordinary tables: a table of individuals, a table for each class, and a table or a column for each property. An edit here is written straight to the rows the explainer runs on, as the matching change of its things, properties and statements; nothing is kept twice. What a table is comes from its fields. What its fields cannot say (a label, symmetric, inverse of) is on its row of ERBTables or ERBFields.",
+    "name": "concepts-intro"
+  },
+  {
+    "page_text_id": "concepts-inverse-of",
+    "text": "Inverse of",
+    "name": "concepts-inverse-of"
+  },
+  {
+    "page_text_id": "concepts-label",
+    "text": "Wording on the page",
+    "name": "concepts-label"
+  },
+  {
+    "page_text_id": "concepts-load-file",
+    "text": "Load the concept rulebook file",
+    "name": "concepts-load-file"
+  },
+  {
+    "page_text_id": "concepts-new-class",
+    "text": "New class",
+    "name": "concepts-new-class"
+  },
+  {
+    "page_text_id": "concepts-new-class-intro",
+    "text": "A class is a table of the individuals that belong to it.",
+    "name": "concepts-new-class-intro"
+  },
+  {
+    "page_text_id": "concepts-new-label",
+    "text": "Wording on the page, like performs at",
+    "name": "concepts-new-label"
+  },
+  {
+    "page_text_id": "concepts-new-name",
+    "text": "Name: letters and digits, like Concert or performsAt",
+    "name": "concepts-new-name"
+  },
+  {
+    "page_text_id": "concepts-new-relationship",
+    "text": "New relationship",
+    "name": "concepts-new-relationship"
+  },
+  {
+    "page_text_id": "concepts-new-relationship-intro",
+    "text": "A relationship is a table of facts, each linking one thing to another. Point its subject or its object at a class to say what kind of thing it must be: the domain and range rule then concludes it.",
+    "name": "concepts-new-relationship-intro"
+  },
+  {
+    "page_text_id": "concepts-new-values",
+    "text": "New value property",
+    "name": "concepts-new-values"
+  },
+  {
+    "page_text_id": "concepts-new-values-intro",
+    "text": "A value property is a table of facts, each giving a thing a value.",
+    "name": "concepts-new-values-intro"
+  },
+  {
+    "page_text_id": "concepts-no-columns",
+    "text": "None yet.",
+    "name": "concepts-no-columns"
+  },
+  {
+    "page_text_id": "concepts-none",
+    "text": "(none)",
+    "name": "concepts-none"
+  },
+  {
+    "page_text_id": "concepts-object-is",
+    "text": "The object is",
+    "name": "concepts-object-is"
+  },
+  {
+    "page_text_id": "concepts-remove-class",
+    "text": "Remove this class",
+    "name": "concepts-remove-class"
+  },
+  {
+    "page_text_id": "concepts-remove-column",
+    "text": "Remove",
+    "name": "concepts-remove-column"
+  },
+  {
+    "page_text_id": "concepts-remove-confirm",
+    "text": "Click again to remove",
+    "name": "concepts-remove-confirm"
+  },
+  {
+    "page_text_id": "concepts-remove-property",
+    "text": "Remove this property",
+    "name": "concepts-remove-property"
+  },
+  {
+    "page_text_id": "concepts-role-attributes",
+    "text": "One row per table (ERBTables) and one per field (ERBFields), as the platform's Schema module keeps them. On the row of a class, a property or a column that is a property is what its fields cannot say: its label, its wording on the page, whether it is symmetric or transitive, its inverse, the properties it is a kind of, its chain and its disjoint properties. The other columns follow the table or field the row is about.",
+    "name": "concepts-role-attributes"
+  },
+  {
+    "page_text_id": "concepts-role-class",
+    "text": "A class. Each row is an individual that belongs to it: because a fact says so (IsAsserted), or because a property whose subject or object must be a {label} was stated of it.",
+    "name": "concepts-role-class"
+  },
+  {
+    "page_text_id": "concepts-role-individuals",
+    "text": "Every individual of the ontology. A class's table lists the ones that belong to it; a property's table says what is true of them.",
+    "name": "concepts-role-individuals"
+  },
+  {
+    "page_text_id": "concepts-role-meta",
+    "text": "Facts about the rulebook itself. The ontology-form row says this is the concept form.",
+    "name": "concepts-role-meta"
+  },
+  {
+    "page_text_id": "concepts-role-relationship",
+    "text": "A relationship between things (an object property). Each row is one fact in effect: {subject} {label} {object}.",
+    "name": "concepts-role-relationship"
+  },
+  {
+    "page_text_id": "concepts-role-support",
+    "text": "A table the individuals link to.",
+    "name": "concepts-role-support"
+  },
+  {
+    "page_text_id": "concepts-role-values",
+    "text": "A value property (a datatype property). Each row is one fact in effect: {subject} {label} a {datatype} value.",
+    "name": "concepts-role-values"
+  },
+  {
+    "page_text_id": "concepts-see-page",
+    "text": "See it on the explainer",
+    "name": "concepts-see-page"
+  },
+  {
+    "page_text_id": "concepts-subject-is",
+    "text": "The subject is",
+    "name": "concepts-subject-is"
+  },
+  {
+    "page_text_id": "concepts-subproperty-of",
+    "text": "A kind of (subproperty of)",
+    "name": "concepts-subproperty-of"
+  },
+  {
+    "page_text_id": "concepts-symmetric",
+    "text": "Symmetric: true in both directions",
+    "name": "concepts-symmetric"
+  },
+  {
+    "page_text_id": "concepts-title",
+    "text": "The concept form",
+    "name": "concepts-title"
+  },
+  {
+    "page_text_id": "concepts-transitive",
+    "text": "Transitive: carries along itself (an ancestor of an ancestor is an ancestor)",
+    "name": "concepts-transitive"
+  },
+  {
+    "page_text_id": "concepts-user-addable",
+    "text": "Offered in the page's Add fact form",
+    "name": "concepts-user-addable"
+  },
+  {
+    "page_text_id": "concepts-value-is",
+    "text": "The value is",
+    "name": "concepts-value-is"
+  },
+  {
+    "page_text_id": "concepts-write-file",
+    "text": "Overwrite the file from these rows",
+    "name": "concepts-write-file"
+  },
+  {
     "page_text_id": "conclusions-heading",
     "text": "Rules produce new conclusions",
     "name": "conclusions-heading"
+  },
+  {
+    "page_text_id": "conflict-file-kept",
+    "text": "What the file says is version 1 on the Versions page.",
+    "name": "conflict-file-kept"
+  },
+  {
+    "page_text_id": "conflict-file-not-kept",
+    "text": "What the file says is not a rulebook, so it cannot be version 1: {reason}",
+    "name": "conflict-file-not-kept"
+  },
+  {
+    "page_text_id": "conflict-file-same",
+    "text": "{file} says what the rulebook already said.",
+    "name": "conflict-file-same"
+  },
+  {
+    "page_text_id": "conflict-keep-file",
+    "text": "Keep the file's version: load it as version 1",
+    "name": "conflict-keep-file"
+  },
+  {
+    "page_text_id": "conflict-keep-file-drop",
+    "text": "Keep the file's version: load it as version 1 and drop the changes made here",
+    "name": "conflict-keep-file-drop"
+  },
+  {
+    "page_text_id": "conflict-keep-mine",
+    "text": "Keep this app's version: save it as a version in this app's database, and take the file as version 1",
+    "name": "conflict-keep-mine"
+  },
+  {
+    "page_text_id": "conflict-kept-file",
+    "text": "Kept the file's version; any changes made here were dropped.",
+    "name": "conflict-kept-file"
+  },
+  {
+    "page_text_id": "conflict-kept-mine",
+    "text": "Rulebook v{number}: this app's version is kept in its database, and {file} is version 1 now.",
+    "name": "conflict-kept-mine"
+  },
+  {
+    "page_text_id": "conflict-none",
+    "text": "{file} is as this app loaded it: there is no conflict to choose in.",
+    "name": "conflict-none"
+  },
+  {
+    "page_text_id": "conflict-saved",
+    "text": "{file} changed on disk and this app did not load it by itself. Which version do you want to keep?",
+    "name": "conflict-saved"
+  },
+  {
+    "page_text_id": "conflict-unsaved",
+    "text": "{file} changed on disk since this app loaded it (saved from its rulebook editor, or by hand), and this app has {count} unsaved changes. Which version do you want to keep?",
+    "name": "conflict-unsaved"
   },
   {
     "page_text_id": "conformance-agree",
@@ -200,6 +735,56 @@
     "name": "credits-summary"
   },
   {
+    "page_text_id": "editor-failed",
+    "text": "The rulebook editor did not start. What its launcher said:",
+    "name": "editor-failed"
+  },
+  {
+    "page_text_id": "editor-heading-concept",
+    "text": "The rulebook editor, on the concept rulebook",
+    "name": "editor-heading-concept"
+  },
+  {
+    "page_text_id": "editor-heading-ontology",
+    "text": "The rulebook editor, on the rulebook",
+    "name": "editor-heading-ontology"
+  },
+  {
+    "page_text_id": "editor-heading-sdlaf",
+    "text": "The rulebook editor, on the model's rulebook",
+    "name": "editor-heading-sdlaf"
+  },
+  {
+    "page_text_id": "editor-retry",
+    "text": "Try again",
+    "name": "editor-retry"
+  },
+  {
+    "page_text_id": "editor-starting",
+    "text": "Starting it ({seconds} s). This page goes to the editor as soon as it answers; the first start takes a few minutes.",
+    "name": "editor-starting"
+  },
+  {
+    "page_text_id": "editor-starts",
+    "text": "Not running yet: it starts when you open it. The first start takes a few minutes.",
+    "name": "editor-starts"
+  },
+  {
+    "page_text_id": "editor-unavailable",
+    "text": "Not available on this site: the editor runs in Docker, which only the project's own preview has.",
+    "name": "editor-unavailable"
+  },
+  {
+    "page_text_id": "editor-unavailable-page",
+    "text": "The rulebook editor runs in its own Docker container, and a published site has none. It is part of the project's preview in Effortless. Here, the ontology and concept forms edit every table, and Excel (under More) takes a whole workbook out and back in.",
+    "name": "editor-unavailable-page"
+  },
+  {
+    "page_text_id": "effortless-tag",
+    "text": "Effortless",
+    "name": "effortless-tag"
+  },
+  {
     "page_text_id": "engine-label",
     "text": "Computed by",
     "name": "engine-label"
@@ -220,6 +805,71 @@
     "name": "fandom-link"
   },
   {
+    "page_text_id": "file-held-base",
+    "text": "It was saved from rulebook v{base} and the rulebook is now v{number}, so loading it would undo what was saved since.",
+    "name": "file-held-base"
+  },
+  {
+    "page_text_id": "file-held-earlier",
+    "text": "It was saved from the rulebook file as it was before {file} was saved from outside, so loading it would undo that save.",
+    "name": "file-held-earlier"
+  },
+  {
+    "page_text_id": "file-held-refused",
+    "text": "It could not be loaded: {reason}",
+    "name": "file-held-refused"
+  },
+  {
+    "page_text_id": "file-held-start",
+    "text": "It already said something other than the rulebook when this app started, so there is no telling which of the two files is the newer.",
+    "name": "file-held-start"
+  },
+  {
+    "page_text_id": "file-model-held-base",
+    "text": "The model's rulebook file ({file}) was saved from outside, but it is not of rulebook v{number}, so loading it would undo what was saved since. Make v{number} the new version 1 first, or bring its changes in by Excel.",
+    "name": "file-model-held-base"
+  },
+  {
+    "page_text_id": "file-model-refused",
+    "text": "The model's rulebook file ({file}) was saved from outside but could not be taken in: {reason}",
+    "name": "file-model-refused"
+  },
+  {
+    "page_text_id": "file-model-waiting-unsaved",
+    "text": "The model's rulebook file ({file}) was saved from outside, but there are unsaved changes here, so it was not loaded by itself. Save or discard them and it is taken in.",
+    "name": "file-model-waiting-unsaved"
+  },
+  {
+    "page_text_id": "file-refused-hub",
+    "text": "{file} changed on disk and could not be loaded: {reason}",
+    "name": "file-refused-hub"
+  },
+  {
+    "page_text_id": "file-taken-concept",
+    "text": "Rulebook v{number}: {file} was saved from outside this app (its rulebook editor, or by hand) and has been taken into the ontology.",
+    "name": "file-taken-concept"
+  },
+  {
+    "page_text_id": "file-taken-hub",
+    "text": "{file} was saved from outside this app (its rulebook editor, or by hand) and is version 1 now: the rows are loaded from it.",
+    "name": "file-taken-hub"
+  },
+  {
+    "page_text_id": "file-taken-model",
+    "text": "Rulebook v{number}: {file} was saved from outside this app (the model's rulebook editor, or by hand) and {rows} of its rows were taken into the ontology.",
+    "name": "file-taken-model"
+  },
+  {
+    "page_text_id": "file-waiting-unsaved",
+    "text": "There are unsaved changes here, so it was not loaded by itself.",
+    "name": "file-waiting-unsaved"
+  },
+  {
+    "page_text_id": "files-both-changed",
+    "text": "Both rulebook files changed on disk, and there is no telling which is the newer. Choose which version of the rulebook file to keep; the concept form loads or overwrites the concept rulebook file.",
+    "name": "files-both-changed"
+  },
+  {
     "page_text_id": "focus-appears",
     "text": "{name} appears in {count} facts.",
     "name": "focus-appears"
@@ -233,6 +883,11 @@
     "page_text_id": "focus-children",
     "text": "children",
     "name": "focus-children"
+  },
+  {
+    "page_text_id": "focus-descendants",
+    "text": "descendants",
+    "name": "focus-descendants"
   },
   {
     "page_text_id": "focus-grandchildren",
@@ -255,14 +910,29 @@
     "name": "form-replaced"
   },
   {
+    "page_text_id": "form-switch-concepts",
+    "text": "The concept form",
+    "name": "form-switch-concepts"
+  },
+  {
+    "page_text_id": "form-switch-ontology",
+    "text": "The ontology form",
+    "name": "form-switch-ontology"
+  },
+  {
+    "page_text_id": "form-switch-sdlaf",
+    "text": "The town as a model",
+    "name": "form-switch-sdlaf"
+  },
+  {
     "page_text_id": "grade-input-note",
     "text": "For has grade level, enter an integer (a number with no fractional part), such as 4 or 5. This form checks integer input as an application check. For has role, enter text such as Student. A new grade or role replaces that person\u2019s previous active value in this page\u2019s current record. Uncheck a role fact to clear it.",
     "name": "grade-input-note"
   },
   {
-    "page_text_id": "hood-conclusions",
-    "text": "conclusions",
-    "name": "hood-conclusions"
+    "page_text_id": "hood-complete",
+    "text": "nothing left to conclude",
+    "name": "hood-complete"
   },
   {
     "page_text_id": "hood-consistent",
@@ -270,24 +940,29 @@
     "name": "hood-consistent"
   },
   {
-    "page_text_id": "hood-no",
-    "text": "no",
-    "name": "hood-no"
+    "page_text_id": "hood-incomplete",
+    "text": "{count} more to conclude",
+    "name": "hood-incomplete"
   },
   {
-    "page_text_id": "hood-stated",
-    "text": "facts in effect",
-    "name": "hood-stated"
+    "page_text_id": "hood-inconsistent",
+    "text": "a contradiction",
+    "name": "hood-inconsistent"
   },
   {
-    "page_text_id": "hood-yes",
-    "text": "yes",
-    "name": "hood-yes"
+    "page_text_id": "hood-line",
+    "text": "{stated} facts in effect \u00b7 {conclusions} conclusions \u00b7 {consistent} \u00b7 {complete}",
+    "name": "hood-line"
   },
   {
     "page_text_id": "image-note",
     "text": "Character portraits and South Park Elementary are Fandom images, linked from the rulebook\u2019s Things table. Dashed circles mark classes; solid circles show individual things or values.",
     "name": "image-note"
+  },
+  {
+    "page_text_id": "incomplete-note",
+    "text": "The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished.",
+    "name": "incomplete-note"
   },
   {
     "page_text_id": "integer-error",
@@ -300,9 +975,89 @@
     "name": "intro"
   },
   {
-    "page_text_id": "intro-rulebook",
-    "text": "This version runs no reasoner in the browser. Every fact, rule switch and conclusion on the page is a row or a formula in one rulebook, and the engine you pick below computes it: Postgres views, generated TypeScript, or the generated OWL and SHACL rules.",
-    "name": "intro-rulebook"
+    "page_text_id": "jsonfile-about",
+    "text": "The file as it is saved: standard JSON with one field or one row of a table per line, so one changed row is one changed line.",
+    "name": "jsonfile-about"
+  },
+  {
+    "page_text_id": "jsonfile-about-live",
+    "text": "The concept rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved: one field or one row of a table per line.",
+    "name": "jsonfile-about-live"
+  },
+  {
+    "page_text_id": "jsonfile-behind-folded",
+    "text": "The {count} tables behind the page are one line each: pick one under Go to and it opens.",
+    "name": "jsonfile-behind-folded"
+  },
+  {
+    "page_text_id": "jsonfile-computed",
+    "text": "Show computed fields and values too",
+    "name": "jsonfile-computed"
+  },
+  {
+    "page_text_id": "jsonfile-folded",
+    "text": "{count} computed fields, folded",
+    "name": "jsonfile-folded"
+  },
+  {
+    "page_text_id": "jsonfile-heading-concept",
+    "text": "The concept rulebook file",
+    "name": "jsonfile-heading-concept"
+  },
+  {
+    "page_text_id": "jsonfile-heading-concept-live",
+    "text": "The concept rulebook of the rows here",
+    "name": "jsonfile-heading-concept-live"
+  },
+  {
+    "page_text_id": "jsonfile-heading-ontology",
+    "text": "The rulebook file",
+    "name": "jsonfile-heading-ontology"
+  },
+  {
+    "page_text_id": "jsonfile-heading-sdlaf",
+    "text": "The model's rulebook file",
+    "name": "jsonfile-heading-sdlaf"
+  },
+  {
+    "page_text_id": "jsonfile-jump",
+    "text": "Go to",
+    "name": "jsonfile-jump"
+  },
+  {
+    "page_text_id": "jsonfile-jump-choose",
+    "text": "a table ({count})",
+    "name": "jsonfile-jump-choose"
+  },
+  {
+    "page_text_id": "jsonfile-raw",
+    "text": "Open the plain JSON",
+    "name": "jsonfile-raw"
+  },
+  {
+    "page_text_id": "jsonfile-size",
+    "text": "{file}: {lines} lines, {kb} KB",
+    "name": "jsonfile-size"
+  },
+  {
+    "page_text_id": "jsonfile-stored-only",
+    "text": "Shown here: the stored fields and rows. {count} computed fields, and the copies of their values the file carries, are folded away.",
+    "name": "jsonfile-stored-only"
+  },
+  {
+    "page_text_id": "jsonfile-table-folded",
+    "text": "{fields} fields and {rows} rows, folded",
+    "name": "jsonfile-table-folded"
+  },
+  {
+    "page_text_id": "jsonfile-tables",
+    "text": "Show the tables behind the page too",
+    "name": "jsonfile-tables"
+  },
+  {
+    "page_text_id": "jsonfile-wrap",
+    "text": "Wrap long lines",
+    "name": "jsonfile-wrap"
   },
   {
     "page_text_id": "key-class",
@@ -328,6 +1083,26 @@
     "page_text_id": "key-stated",
     "text": "a fact we stated",
     "name": "key-stated"
+  },
+  {
+    "page_text_id": "kind-download",
+    "text": "downloads a file",
+    "name": "kind-download"
+  },
+  {
+    "page_text_id": "kind-newtab",
+    "text": "opens in a new tab",
+    "name": "kind-newtab"
+  },
+  {
+    "page_text_id": "kind-page",
+    "text": "another page of this app",
+    "name": "kind-page"
+  },
+  {
+    "page_text_id": "kind-upload",
+    "text": "reads a file you pick",
+    "name": "kind-upload"
   },
   {
     "page_text_id": "label-object",
@@ -385,9 +1160,109 @@
     "name": "original-image"
   },
   {
+    "page_text_id": "owl-check-after-self",
+    "text": "And {count} more that may follow from those links ({facts}).",
+    "name": "owl-check-after-self"
+  },
+  {
+    "page_text_id": "owl-check-agree",
+    "text": "HermiT, a description-logic reasoner, read this ontology as OWL and concludes what this page concludes: the same {facts} facts hold.",
+    "name": "owl-check-agree"
+  },
+  {
+    "page_text_id": "owl-check-agree-contradiction",
+    "text": "HermiT read this ontology as OWL and finds it inconsistent: the contradiction this page shows.",
+    "name": "owl-check-agree-contradiction"
+  },
+  {
+    "page_text_id": "owl-check-differ",
+    "text": "HermiT and this page differ on {count} facts. Only HermiT: {reasoner}. Only here: {here}.",
+    "name": "owl-check-differ"
+  },
+  {
+    "page_text_id": "owl-check-differ-consistent",
+    "text": "This page shows a contradiction, and HermiT finds the ontology consistent.",
+    "name": "owl-check-differ-consistent"
+  },
+  {
+    "page_text_id": "owl-check-differ-contradiction",
+    "text": "HermiT finds this ontology inconsistent, and this page shows no contradiction.",
+    "name": "owl-check-differ-contradiction"
+  },
+  {
+    "page_text_id": "owl-check-pending",
+    "text": "HermiT concludes {count} more, the ones this page says are still to come ({facts}).",
+    "name": "owl-check-pending"
+  },
+  {
+    "page_text_id": "owl-check-running",
+    "text": "Asking HermiT\u2026",
+    "name": "owl-check-running"
+  },
+  {
+    "page_text_id": "owl-check-self",
+    "text": "HermiT also concludes {count} links from a thing to itself ({facts}). Her page\u2019s reasoner never concludes one, so this page does not.",
+    "name": "owl-check-self"
+  },
+  {
+    "page_text_id": "owl-check-unavailable",
+    "text": "HermiT could not be asked: {reason}",
+    "name": "owl-check-unavailable"
+  },
+  {
+    "page_text_id": "owl-download",
+    "text": "Download as OWL",
+    "name": "owl-download"
+  },
+  {
+    "page_text_id": "owl-import",
+    "text": "Import OWL",
+    "name": "owl-import"
+  },
+  {
+    "page_text_id": "owl-imported",
+    "text": "The ontology was read from the file: {rows} of its rows changed. Review them, then save or discard.",
+    "name": "owl-imported"
+  },
+  {
+    "page_text_id": "owl-imported-same",
+    "text": "The file says what the ontology already says: nothing changed.",
+    "name": "owl-imported-same"
+  },
+  {
     "page_text_id": "page-title",
     "text": "South Park Ontology Explainer, on one rulebook",
     "name": "page-title"
+  },
+  {
+    "page_text_id": "peek-button",
+    "text": "Graph",
+    "name": "peek-button"
+  },
+  {
+    "page_text_id": "peek-hint",
+    "text": "Keep Talisman's graph open beside any tab: change something and watch it redraw.",
+    "name": "peek-hint"
+  },
+  {
+    "page_text_id": "peek-open-tab",
+    "text": "Open it as tab 1",
+    "name": "peek-open-tab"
+  },
+  {
+    "page_text_id": "peek-redrawn",
+    "text": "Redrawn {time}",
+    "name": "peek-redrawn"
+  },
+  {
+    "page_text_id": "peek-title",
+    "text": "Talisman's graph, computed by {engine}",
+    "name": "peek-title"
+  },
+  {
+    "page_text_id": "reasoner-button",
+    "text": "Write this ontology as OWL, hand it to the HermiT reasoner, and hold what it concludes against what this page concludes",
+    "name": "reasoner-button"
   },
   {
     "page_text_id": "record-class",
@@ -430,6 +1305,11 @@
     "name": "remove-label"
   },
   {
+    "page_text_id": "rules-added-note",
+    "text": "Two more rules, added by this rebuild. Her page has the five above.",
+    "name": "rules-added-note"
+  },
+  {
     "page_text_id": "rules-heading",
     "text": "Rules add facts to the graph",
     "name": "rules-heading"
@@ -460,6 +1340,76 @@
     "name": "statements-hint"
   },
   {
+    "page_text_id": "step-1",
+    "text": "1 \u00b7 Talisman's explainer",
+    "name": "step-1"
+  },
+  {
+    "page_text_id": "step-1-hint",
+    "text": "Talisman's page, rebuilt on the rulebook: hover a dotted value for the rule behind it.",
+    "name": "step-1-hint"
+  },
+  {
+    "page_text_id": "step-1-short",
+    "text": "1 \u00b7 Explainer",
+    "name": "step-1-short"
+  },
+  {
+    "page_text_id": "step-2",
+    "text": "2 \u00b7 The ontology form",
+    "name": "step-2"
+  },
+  {
+    "page_text_id": "step-2-hint",
+    "text": "Things, properties and statements: one row per fact, as the graph draws them.",
+    "name": "step-2-hint"
+  },
+  {
+    "page_text_id": "step-2-short",
+    "text": "2 \u00b7 Ontology",
+    "name": "step-2-short"
+  },
+  {
+    "page_text_id": "step-3",
+    "text": "3 \u00b7 The concept form",
+    "name": "step-3"
+  },
+  {
+    "page_text_id": "step-3-hint",
+    "text": "Ordinary tables: one per class, one per relationship, a column per value.",
+    "name": "step-3-hint"
+  },
+  {
+    "page_text_id": "step-3-short",
+    "text": "3 \u00b7 Concepts",
+    "name": "step-3-short"
+  },
+  {
+    "page_text_id": "step-4",
+    "text": "4 \u00b7 The town as a model",
+    "name": "step-4"
+  },
+  {
+    "page_text_id": "step-4-hint",
+    "text": "The same facts as people, families and schools, with everything that follows about each.",
+    "name": "step-4-hint"
+  },
+  {
+    "page_text_id": "step-4-short",
+    "text": "4 \u00b7 Model",
+    "name": "step-4-short"
+  },
+  {
+    "page_text_id": "step-changed",
+    "text": "Changed since you last looked here",
+    "name": "step-changed"
+  },
+  {
+    "page_text_id": "step-label",
+    "text": "One town, four ways:",
+    "name": "step-label"
+  },
+  {
     "page_text_id": "sublabel-class",
     "text": "class",
     "name": "sublabel-class"
@@ -480,29 +1430,139 @@
     "name": "title-literal"
   },
   {
-    "page_text_id": "tools-heading",
-    "text": "What the rulebook tools add",
-    "name": "tools-heading"
+    "page_text_id": "tool-here",
+    "text": "You are on this page.",
+    "name": "tool-here"
   },
   {
-    "page_text_id": "tools-text",
-    "text": "The explainer above behaves as the original does. Everything in this panel comes from the same rulebook: hover a dotted value for its rule and the facts it came from, switch the engine that computes the page, or edit the model itself.",
-    "name": "tools-text"
+    "page_text_id": "version-hint",
+    "text": "The rows are version {number}. Version 1 is the rulebook file; each Save makes the next version, kept in this app's database.",
+    "name": "version-hint"
   },
   {
-    "page_text_id": "unsaved",
-    "text": "{count} unsaved changes",
-    "name": "unsaved"
+    "page_text_id": "version-label",
+    "text": "Rulebook v{number}",
+    "name": "version-label"
   },
   {
-    "page_text_id": "unsaved-none",
-    "text": "No unsaved changes",
-    "name": "unsaved-none"
+    "page_text_id": "version-label-short",
+    "text": "v{number}",
+    "name": "version-label-short"
   },
   {
-    "page_text_id": "unsaved-one",
-    "text": "1 unsaved change",
-    "name": "unsaved-one"
+    "page_text_id": "version-label-unsaved",
+    "text": "Rulebook v{number} + unsaved changes",
+    "name": "version-label-unsaved"
+  },
+  {
+    "page_text_id": "versions-col-hash",
+    "text": "Hash",
+    "name": "versions-col-hash"
+  },
+  {
+    "page_text_id": "versions-col-name",
+    "text": "Name",
+    "name": "versions-col-name"
+  },
+  {
+    "page_text_id": "versions-col-number",
+    "text": "Version",
+    "name": "versions-col-number"
+  },
+  {
+    "page_text_id": "versions-col-saved",
+    "text": "Saved",
+    "name": "versions-col-saved"
+  },
+  {
+    "page_text_id": "versions-current",
+    "text": "The rulebook is on version {number} ({hash}).",
+    "name": "versions-current"
+  },
+  {
+    "page_text_id": "versions-here",
+    "text": "current",
+    "name": "versions-here"
+  },
+  {
+    "page_text_id": "versions-intro",
+    "text": "Version 1 is the rulebook file, what the platform builds. Every Save is the next version, kept in this app's database and named by a hash of what it says: two versions that say the same have the same hash. A database loaded again from the rulebook file has only version 1, so on this machine the later versions go with it; a published site keeps its own. Make v1 writes a version into the rulebook file as the new version 1, and the platform builds it. Switch to any version and every view of the town shows it.",
+    "name": "versions-intro"
+  },
+  {
+    "page_text_id": "versions-make-first",
+    "text": "Make v1",
+    "name": "versions-make-first"
+  },
+  {
+    "page_text_id": "versions-make-first-already",
+    "text": "This is already version 1.",
+    "name": "versions-make-first-already"
+  },
+  {
+    "page_text_id": "versions-make-first-confirm",
+    "text": "Make version {number} the new version 1? It is written into the rulebook file (and the concept and model files), and the platform builds it. The versions kept so far are set aside, not deleted.",
+    "name": "versions-make-first-confirm"
+  },
+  {
+    "page_text_id": "versions-make-first-done",
+    "text": "Version {number} is now version 1: written into the rulebook file, the concept file and the model file. Reset goes back to it. The earlier versions are set aside.",
+    "name": "versions-make-first-done"
+  },
+  {
+    "page_text_id": "versions-name-label",
+    "text": "Name for the new version (optional):",
+    "name": "versions-name-label"
+  },
+  {
+    "page_text_id": "versions-original",
+    "text": "the rulebook file",
+    "name": "versions-original"
+  },
+  {
+    "page_text_id": "versions-reset",
+    "text": "Reset to version 1",
+    "name": "versions-reset"
+  },
+  {
+    "page_text_id": "versions-reset-confirm",
+    "text": "Go back to version 1 and delete every later version in this app's database? Unsaved changes are lost too.",
+    "name": "versions-reset-confirm"
+  },
+  {
+    "page_text_id": "versions-reset-done",
+    "text": "Back to version 1, the rulebook file. Every later version in this app's database is deleted.",
+    "name": "versions-reset-done"
+  },
+  {
+    "page_text_id": "versions-reset-hint",
+    "text": "Goes back to version 1 (the rulebook file) and deletes every later version kept in this app's database. Unsaved changes go too.",
+    "name": "versions-reset-hint"
+  },
+  {
+    "page_text_id": "versions-same-as",
+    "text": "says the same as v{number}",
+    "name": "versions-same-as"
+  },
+  {
+    "page_text_id": "versions-switch",
+    "text": "Switch to it",
+    "name": "versions-switch"
+  },
+  {
+    "page_text_id": "versions-switched",
+    "text": "Switched to version {number}. Every view of the town shows it now.",
+    "name": "versions-switched"
+  },
+  {
+    "page_text_id": "versions-title",
+    "text": "Versions of the rulebook",
+    "name": "versions-title"
+  },
+  {
+    "page_text_id": "versions-unsaved",
+    "text": "{count} changes are not saved yet: save them as a new version, or discard them, before switching.",
+    "name": "versions-unsaved"
   },
   {
     "page_text_id": "workbook-url",

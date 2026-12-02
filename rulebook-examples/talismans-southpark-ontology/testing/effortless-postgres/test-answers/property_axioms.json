@@ -30,5 +30,13 @@
     "first": "isChildOf",
     "second": null,
     "name": "inverse:isParentOf"
+  },
+  {
+    "property_axiom_id": "subproperty:isParentOf~isAncestorOf",
+    "kind": "subproperty",
+    "property": "isParentOf",
+    "first": "isAncestorOf",
+    "second": null,
+    "name": "subproperty:isParentOf~isAncestorOf"
   }
 ]

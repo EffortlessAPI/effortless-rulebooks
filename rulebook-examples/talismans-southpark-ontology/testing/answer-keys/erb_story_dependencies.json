@@ -1,0 +1,20 @@
+[
+  {
+    "erb_story_dependency_id": "US-023-needs-US-015",
+    "erb_user_story": "US-023",
+    "depends_on_story": "US-015",
+    "note": "The concept tables are one of the forms that must show a change."
+  },
+  {
+    "erb_story_dependency_id": "US-023-needs-US-019",
+    "erb_user_story": "US-023",
+    "depends_on_story": "US-019",
+    "note": "The model is one of the forms that must show a change."
+  },
+  {
+    "erb_story_dependency_id": "US-028-needs-US-015",
+    "erb_user_story": "US-028",
+    "depends_on_story": "US-015",
+    "note": "The concepts it returns are the concept tables."
+  }
+]

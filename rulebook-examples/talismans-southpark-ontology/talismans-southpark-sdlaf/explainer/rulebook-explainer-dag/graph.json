@@ -1005,6 +1005,22 @@
         "formula": "=COUNTIFS(Ancestries!{{Descendant}}, Individuals!{{IndividualId}}, Ancestries!{{Holds}}, TRUE())"
       },
       {
+        "name": "RecordedDescendantCount",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": false,
+        "Description": "Everybody below this individual in the family tree as recorded, at any depth: the closure of the parenthood rows (Parenthoods.LineageClosure), whatever the rule switches say. With Inverse, Subproperty and Transitive on and no ancestor stated outright it equals DescendantCount, which is the same answer reached in rounds: a test holds the two to each other.",
+        "formula": "=COUNTIFS(vw_parenthoods_closure!{{FromId}}, Individuals!{{IndividualId}})"
+      },
+      {
+        "name": "RecordedAncestorCount",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": false,
+        "Description": "Everybody above this individual in the family tree as recorded, at any depth: the closure of the parenthood rows, whatever the rule switches say.",
+        "formula": "=COUNTIFS(vw_parenthoods_closure!{{ToId}}, Individuals!{{IndividualId}})"
+      },
+      {
         "name": "StatedSpouseCount",
         "datatype": "integer",
         "type": "aggregation",
@@ -1341,6 +1357,16 @@
         "nullable": true,
         "Description": "The Disjoint rule objects: the parent is also the spouse of the same person.",
         "formula": "=IF(AND({{DisjointIsOn}}, {{ParentOfHolds}}, {{ParentIsSpouseOfChild}}), TRUE())"
+      },
+      {
+        "name": "LineageClosure",
+        "datatype": "string",
+        "type": "closure",
+        "nullable": true,
+        "Description": "The family tree as recorded: everybody a parenthood row leads to, at any depth (vw_parenthoods_closure: from_id, to_id, hop_distance, is_inferred). A true transitive closure, which each engine computes by its own means, with no rounds and no limit of depth. It reads every parenthood on record, whichever end stated it, and asks no rule. The Transitive RULE, which a switch turns on and off and which also reads stated ancestors, is Ancestries.",
+        "EdgeTable": "Parenthoods",
+        "FromColumn": "Parent",
+        "ToColumn": "Child"
       }
     ],
     "data": [

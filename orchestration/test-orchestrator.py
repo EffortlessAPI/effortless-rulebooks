@@ -302,6 +302,16 @@ def update_run_metadata(substrate_name: str, grades: dict, success: bool, error_
     }
     if error_msg:
         run_record["error_message"] = error_msg
+    # The counts of THIS run, passed or not. They used to be kept only in last_successful_run, so a
+    # reader of a failed run had nothing but the counts of an earlier, green one (and
+    # scripts/run-conformance.py recorded those as the failed run's: fixed 2026-12-01).
+    if total > 0:
+        run_record["test_results"] = {
+            "total_fields_tested": total,
+            "fields_passed": passed,
+            "fields_failed": failed,
+            "score": score
+        }
 
     metadata["last_run"] = run_record
 
@@ -913,7 +923,12 @@ def run_substrate_test(substrate_name: str) -> tuple:
             return True, None, elapsed, True
 
         if result.returncode != 0:
-            return False, f"Script failed: {result.stderr[:200]}", elapsed, False
+            # What the script said last. A tool that fails often says so on stdout (the effortless CLI
+            # does), and stderr is then empty: on 2026-12-01 a substrate failed with "Script failed: "
+            # and nothing after it.
+            said = [line for line in (result.stderr.strip() or result.stdout.strip()).splitlines() if line.strip()]
+            why = " | ".join(said[-3:])[-400:] if said else f"exit code {result.returncode}, and the script printed nothing"
+            return False, f"Script failed: {why}", elapsed, False
 
         return True, None, elapsed, False
 
@@ -1318,6 +1333,26 @@ def grade_substrate(substrate_name: str, all_answer_keys: dict, rulebook: dict) 
     return results
 
 
+# Exit code of a run that graded every substrate and found at least one not green. 1 stays what it
+# was: the harness itself could not run. (scripts/run-conformance.py records a run that exits 0 or 2.)
+EXIT_NOT_GREEN = 2
+
+
+def not_green_substrates(all_grades: dict) -> list:
+    """The substrates of a run that did not finish green, each with why: its script failed, it was
+    graded on nothing, or a value disagreed with the answer key. An empty list is a green run."""
+    out = []
+    for substrate, grades in all_grades.items():
+        total, failed = grades.get("total_fields_tested", 0), grades.get("fields_failed", 0)
+        if grades.get("error"):
+            out.append(f"{substrate}: {grades['error']}")
+        elif total == 0:
+            out.append(f"{substrate}: no value was graded")
+        elif failed:
+            out.append(f"{substrate}: {failed} of {total} values differ from the answer key")
+    return out
+
+
 def run_and_grade_all_substrates(all_answer_keys: dict, rulebook: dict) -> dict:
     """Run and grade each substrate"""
     print("Step 3: Running and grading tests for each substrate...", flush=True)
@@ -1355,6 +1390,16 @@ def run_and_grade_all_substrates(all_answer_keys: dict, rulebook: dict) -> dict:
         else:
             grades["elapsed_seconds"] = elapsed
             grades["skipped"] = False
+
+        # A substrate records its own run when its script gets as far as grading (take-test.sh ends
+        # in grade-and-record.py). One whose script failed before that (its regenerate step, a
+        # compile error) recorded nothing, so _substrate_results.json went on saying what its LAST
+        # run had said, and scripts/run-conformance.py recorded that as this run: on 2026-12-01
+        # effortless-typescript's regenerate step failed, it was graded 38,340 of 56,426, and the
+        # record said success, 100. The failure is recorded here, as this run's.
+        # (scripts/tests/test_conformance_records_this_run.py)
+        if not success and not skipped:
+            update_run_metadata(substrate, grades, False, error or "the substrate's script failed")
 
         all_grades[substrate] = grades
 
@@ -2255,6 +2300,15 @@ def main():
     print("=" * 60, flush=True)
     print("DONE", flush=True)
     print("=" * 60, flush=True)
+
+    # A run in which a substrate did not pass is a failed run, and exits as one. Until 2026-12-01
+    # this ended with DONE and exit code 0 whatever the grades were: "it ran" read as "it passed".
+    failing = not_green_substrates(all_grades)
+    if failing:
+        print(f"NOT GREEN: {len(failing)} of {len(all_grades)} substrates did not pass:", flush=True)
+        for line in failing:
+            print(f"  - {line}", flush=True)
+        sys.exit(EXIT_NOT_GREEN)
 
 
 if __name__ == "__main__":

@@ -59,11 +59,16 @@ test('Tab 1 lists the two added rules apart from her five, and marks what they c
       await page.run(`document.querySelector('#added-rules-list input[data-rule="${rule}"]').click()`);
       await page.until(`document.querySelector('#added-rules-list input[data-rule="${rule}"]').checked`, `${rule} switched on`);
     }
-    await page.until(`[...document.querySelectorAll('#inferred li')].some((li) => li.textContent.includes('Marvin is ancestor of Stan'))`, 'the ancestor conclusion');
-    const cards = await page.run(`[...document.querySelectorAll('#inferred li')].map((li) => ({ text: li.textContent, ours: li.classList.contains('effortless-note') }))`);
-    assert.equal(cards.length, 5, 'three parents are ancestors, and Marvin of his two grandchildren');
-    assert.ok(cards.every((c) => c.ours && /is ancestor of/.test(c.text)), 'each is marked as a conclusion of an added rule');
-    assert.ok(cards.some((c) => c.text.includes('Worked out by the transitive rule from “Marvin is ancestor of Randy” and “Randy is ancestor of Stan”.')));
+    // A card: the fact (subject, property, object) and the line that says which rule concluded it from what.
+    const read = `[...document.querySelectorAll('#inferred li')].map((li) => ({ fact: [...li.querySelectorAll('.triple b, .triple i')].map((e) => e.textContent).join(' '),
+      why: li.querySelector('.why').textContent, ours: li.classList.contains('effortless-note') }))`;
+    await page.until(`${read}.some((c) => c.fact === 'Marvin is ancestor of Stan')`, 'the ancestor conclusion');
+    const cards = await page.run(read);
+    assert.deepEqual(cards.map((c) => c.fact).sort(), ['Marvin is ancestor of Randy', 'Marvin is ancestor of Shelly', 'Marvin is ancestor of Stan', 'Randy is ancestor of Shelly', 'Randy is ancestor of Stan'],
+      'three parents are ancestors, and Marvin of his two grandchildren');
+    assert.ok(cards.every((c) => c.ours), 'each is marked as a conclusion of an added rule');
+    assert.equal(cards.find((c) => c.fact === 'Marvin is ancestor of Stan').why, 'Worked out by the transitive rule from “Marvin is ancestor of Randy” and “Randy is ancestor of Stan”.');
+    assert.equal(cards.find((c) => c.fact === 'Randy is ancestor of Stan').why, 'Worked out by the subproperty rule from “Randy is parent of Stan” and “isParentOf is a subproperty of isAncestorOf”.');
     assert.equal(await page.run(`document.querySelectorAll('#rules input[data-rule]:checked').length`), 0, 'her five are untouched');
   } finally {
     app.stop();
@@ -76,7 +81,7 @@ test('The header asks HermiT and offers the ontology as OWL', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env });
   const page = await openPage(`http://127.0.0.1:${PORT}/`, { timeoutMs: 120000 });
   try {
-    await page.until(`document.getElementById('ask-reasoner') && document.getElementById('ask-reasoner').textContent`, 'the Ask HermiT button');
+    await page.until(`document.getElementById('ask-reasoner') && document.getElementById('ask-reasoner').textContent && document.querySelector('#rules input[data-rule="inverse"]')`, 'the Ask HermiT button, and her rules');
     assert.equal(await page.run(`document.getElementById('ask-reasoner').textContent`), 'Ask HermiT');
     assert.equal(await page.run(`document.getElementById('owl-download').dataset.kind + ' ' + document.getElementById('owl-import-label').dataset.kind`), 'download upload', 'each says what kind of control it is');
     await page.run(`document.querySelector('#rules input[data-rule="inverse"]').click()`);

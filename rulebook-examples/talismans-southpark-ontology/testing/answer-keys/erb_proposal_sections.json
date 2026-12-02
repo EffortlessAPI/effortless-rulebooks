@@ -1,0 +1,20 @@
+[
+  {
+    "erb_proposal_section_id": "masthead",
+    "section_key": "masthead",
+    "title": "The South Park Ontology Explainer",
+    "body": null,
+    "mode": null,
+    "sort_order": 1,
+    "client_visible": true
+  },
+  {
+    "erb_proposal_section_id": "thesis",
+    "section_key": "thesis",
+    "title": "One town, four tabs, one set of facts",
+    "body": "Start on the original explainer page, then edit the same ontology as statements, as concepts and as one cohesive model, through Excel or in the rulebook editor, and watch every change show up everywhere else. You pick from {{stories}} stories; your pick comes to {{total}}.",
+    "mode": null,
+    "sort_order": 2,
+    "client_visible": true
+  }
+]
