@@ -2001,6 +2001,12 @@ talismans-south-park-ontology-explainer:storyText a owl:DatatypeProperty ;
     rdfs:label "StoryText" ;
     rdfs:comment "The story in the form: as a role I can do something so that outcome." .
 
+talismans-south-park-ontology-explainer:subClassOf a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Things ;
+    rdfs:range xsd:string ;
+    rdfs:label "SubClassOf" ;
+    rdfs:comment "For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here." .
+
 talismans-south-park-ontology-explainer:subject a owl:ObjectProperty ;
     rdfs:range talismans-south-park-ontology-explainer:Things ;
     rdfs:label "Subject" .
@@ -2364,7 +2370,7 @@ talismans-south-park-ontology-explainer:FiringKinds
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:rule ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:FiringKinds-inverse talismans-south-park-ontology-explainer:FiringKinds-symmetric talismans-south-park-ontology-explainer:FiringKinds-chain talismans-south-park-ontology-explainer:FiringKinds-domain talismans-south-park-ontology-explainer:range talismans-south-park-ontology-explainer:FiringKinds-disjoint talismans-south-park-ontology-explainer:FiringKinds-subproperty talismans-south-park-ontology-explainer:FiringKinds-transitive ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:FiringKinds-inverse talismans-south-park-ontology-explainer:FiringKinds-symmetric talismans-south-park-ontology-explainer:FiringKinds-chain talismans-south-park-ontology-explainer:FiringKinds-domain talismans-south-park-ontology-explainer:range talismans-south-park-ontology-explainer:FiringKinds-disjoint talismans-south-park-ontology-explainer:FiringKinds-subproperty talismans-south-park-ontology-explainer:FiringKinds-transitive talismans-south-park-ontology-explainer:FiringKinds-subclass ) .
 
 talismans-south-park-ontology-explainer:Firings
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:kind ; owl:someValuesFrom talismans-south-park-ontology-explainer:FiringKinds ] ;
@@ -2438,7 +2444,7 @@ talismans-south-park-ontology-explainer:RulebookVersions
 talismans-south-park-ontology-explainer:Rules
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:Rules-inverse talismans-south-park-ontology-explainer:Rules-symmetric talismans-south-park-ontology-explainer:Rules-chain talismans-south-park-ontology-explainer:Rules-domain talismans-south-park-ontology-explainer:Rules-disjoint talismans-south-park-ontology-explainer:Rules-subproperty talismans-south-park-ontology-explainer:Rules-transitive ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:Rules-inverse talismans-south-park-ontology-explainer:Rules-symmetric talismans-south-park-ontology-explainer:Rules-chain talismans-south-park-ontology-explainer:Rules-domain talismans-south-park-ontology-explainer:Rules-disjoint talismans-south-park-ontology-explainer:Rules-subproperty talismans-south-park-ontology-explainer:Rules-transitive talismans-south-park-ontology-explainer:Rules-subclass ) .
 
 talismans-south-park-ontology-explainer:ScenarioFactChanges
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:scenario ; owl:someValuesFrom talismans-south-park-ontology-explainer:Scenarios ] ;
@@ -2458,7 +2464,7 @@ talismans-south-park-ontology-explainer:ScenarioRuleSettings
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:rule ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:reset-original-inverse talismans-south-park-ontology-explainer:reset-original-symmetric talismans-south-park-ontology-explainer:reset-original-chain talismans-south-park-ontology-explainer:reset-original-domain talismans-south-park-ontology-explainer:reset-original-disjoint talismans-south-park-ontology-explainer:grade-example-inverse talismans-south-park-ontology-explainer:grade-example-symmetric talismans-south-park-ontology-explainer:grade-example-chain talismans-south-park-ontology-explainer:grade-example-domain talismans-south-park-ontology-explainer:grade-example-disjoint talismans-south-park-ontology-explainer:reset-original-subproperty talismans-south-park-ontology-explainer:reset-original-transitive talismans-south-park-ontology-explainer:grade-example-subproperty talismans-south-park-ontology-explainer:grade-example-transitive ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:reset-original-inverse talismans-south-park-ontology-explainer:reset-original-symmetric talismans-south-park-ontology-explainer:reset-original-chain talismans-south-park-ontology-explainer:reset-original-domain talismans-south-park-ontology-explainer:reset-original-disjoint talismans-south-park-ontology-explainer:grade-example-inverse talismans-south-park-ontology-explainer:grade-example-symmetric talismans-south-park-ontology-explainer:grade-example-chain talismans-south-park-ontology-explainer:grade-example-domain talismans-south-park-ontology-explainer:grade-example-disjoint talismans-south-park-ontology-explainer:reset-original-subproperty talismans-south-park-ontology-explainer:reset-original-transitive talismans-south-park-ontology-explainer:grade-example-subproperty talismans-south-park-ontology-explainer:grade-example-transitive talismans-south-park-ontology-explainer:reset-original-subclass talismans-south-park-ontology-explainer:grade-example-subclass ) .
 
 talismans-south-park-ontology-explainer:Scenarios
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:graph ; owl:someValuesFrom talismans-south-park-ontology-explainer:Graphs ] ;

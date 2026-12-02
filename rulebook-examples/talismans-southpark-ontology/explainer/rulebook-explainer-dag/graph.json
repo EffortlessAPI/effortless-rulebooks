@@ -480,6 +480,16 @@
         "IsAddition": true,
         "Name": "Transitive",
         "CountOfFirings": 0
+      },
+      {
+        "RuleId": "subclass",
+        "Label": "Subclass",
+        "Explanation": "A member of a class is a member of the class it is a kind of.",
+        "IsEnabled": false,
+        "SortOrder": 8,
+        "IsAddition": true,
+        "Name": "Subclass",
+        "CountOfFirings": 0
       }
     ]
   },
@@ -596,6 +606,14 @@
         "SortOrder": 8,
         "Name": "transitive rule",
         "RuleEnabled": false
+      },
+      {
+        "FiringKindId": "subclass",
+        "Rule": "subclass",
+        "Wording": "subclass rule",
+        "SortOrder": 9,
+        "Name": "subclass rule",
+        "RuleEnabled": false
       }
     ]
   },
@@ -637,6 +655,13 @@
         "nullable": true,
         "Description": "The portrait drawn for this thing; set when its name matches a portrait alias.",
         "RelatedTo": "Portraits"
+      },
+      {
+        "name": "SubClassOf",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here."
       },
       {
         "name": "PortraitName",
@@ -774,6 +799,7 @@
         "Kind": "individual",
         "SortOrder": 1,
         "Portrait": "Marvin",
+        "SubClassOf": null,
         "PortraitName": "Marvin Marsh",
         "PortraitPage": "https://southpark.fandom.com/wiki/Marvin_Marsh",
         "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest",
@@ -797,6 +823,7 @@
         "Kind": "individual",
         "SortOrder": 2,
         "Portrait": "Randy",
+        "SubClassOf": null,
         "PortraitName": "Randy Marsh",
         "PortraitPage": "https://southpark.fandom.com/wiki/Randy_Marsh",
         "PortraitImage": "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest",
@@ -820,6 +847,7 @@
         "Kind": "individual",
         "SortOrder": 3,
         "Portrait": "Sharon",
+        "SubClassOf": null,
         "PortraitName": "Sharon Marsh",
         "PortraitPage": "https://southpark.fandom.com/wiki/Sharon_Marsh",
         "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest",
@@ -843,6 +871,7 @@
         "Kind": "individual",
         "SortOrder": 4,
         "Portrait": "Stan",
+        "SubClassOf": null,
         "PortraitName": "Stan Marsh",
         "PortraitPage": "https://southpark.fandom.com/wiki/Stan_Marsh",
         "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest",
@@ -866,6 +895,7 @@
         "Kind": "individual",
         "SortOrder": 5,
         "Portrait": "Shelly",
+        "SubClassOf": null,
         "PortraitName": "Shelley Marsh",
         "PortraitPage": "https://southpark.fandom.com/wiki/Shelley_Marsh",
         "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest",
@@ -889,6 +919,7 @@
         "Kind": "individual",
         "SortOrder": 6,
         "Portrait": "Kyle",
+        "SubClassOf": null,
         "PortraitName": "Kyle Broflovski",
         "PortraitPage": "https://southpark.fandom.com/wiki/Kyle_Broflovski",
         "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301",
@@ -912,6 +943,7 @@
         "Kind": "individual",
         "SortOrder": 7,
         "Portrait": "SouthParkElementary",
+        "SubClassOf": null,
         "PortraitName": "South Park Elementary",
         "PortraitPage": "https://southpark.fandom.com/wiki/South_Park_Elementary",
         "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359",
@@ -935,6 +967,7 @@
         "Kind": "class",
         "SortOrder": 8,
         "Portrait": null,
+        "SubClassOf": null,
         "PortraitName": null,
         "PortraitPage": null,
         "PortraitImage": null,
@@ -958,6 +991,7 @@
         "Kind": "class",
         "SortOrder": 9,
         "Portrait": null,
+        "SubClassOf": null,
         "PortraitName": null,
         "PortraitPage": null,
         "PortraitImage": null,
@@ -69979,6 +70013,20 @@
         "Rule": "transitive",
         "IsEnabled": false,
         "Name": "grade-example:transitive"
+      },
+      {
+        "ScenarioRuleSettingId": "reset-original:subclass",
+        "Scenario": "reset-original",
+        "Rule": "subclass",
+        "IsEnabled": false,
+        "Name": "reset-original:subclass"
+      },
+      {
+        "ScenarioRuleSettingId": "grade-example:subclass",
+        "Scenario": "grade-example",
+        "Rule": "subclass",
+        "IsEnabled": false,
+        "Name": "grade-example:subclass"
       }
     ]
   },

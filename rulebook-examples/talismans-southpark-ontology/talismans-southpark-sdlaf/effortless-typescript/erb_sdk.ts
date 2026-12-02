@@ -436,6 +436,8 @@ export interface IndividualsRow {
   is_asserted_person: boolean;
   /** Stated: this individual is a School (her isA School). */
   is_asserted_school: boolean;
+  /** Stated to be a Student: a class her ontology does not have, which the town says is a kind of Person (ERBFields). Read as an ontology, the subclass rule makes every Student a Person. */
+  is_asserted_student: boolean | null;
   /** Stated age (her hasAge). */
   age: number | null;
   /** An age is stated. */
@@ -546,6 +548,7 @@ const individualsFieldTypes: Record<string, FieldType> = {
   domain_range_is_on: "*bool",
   is_asserted_person: "bool",
   is_asserted_school: "bool",
+  is_asserted_student: "*bool",
   age: "*int",
   has_age: "*bool",
   stated_fact_count: "*int",
@@ -2359,6 +2362,8 @@ export interface ERBFieldsRow {
   type_of: string | null;
   /** For a seeAlso link: the field of the linked row holding the page. */
   value_field: string | null;
+  /** For a type field: the class its class is a kind of (rdfs:subClassOf). */
+  sub_class_of: string | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -2370,6 +2375,7 @@ const eRBFieldsFieldTypes: Record<string, FieldType> = {
   ontology_label: "*string",
   type_of: "*string",
   value_field: "*string",
+  sub_class_of: "*string",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -2559,8 +2565,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Individuals", file: "individuals", rulebookRows: 7, fields: individualsFieldTypes,
-    columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_crop: "PortraitCrop", portrait_width: "PortraitWidth", portrait_height: "PortraitHeight", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_person_evidence: "HasPersonEvidence", is_person_by_domain: "IsPersonByDomain", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", is_parent_of_fact_count: "IsParentOfFactCount", is_child_of_fact_count: "IsChildOfFactCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", recorded_descendant_count: "RecordedDescendantCount", recorded_ancestor_count: "RecordedAncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", is_spouse_of_fact_count: "IsSpouseOfFactCount", spouse_stated_only_by_other_count: "SpouseStatedOnlyByOtherCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", is_friend_of_fact_count: "IsFriendOfFactCount", friend_stated_only_by_other_count: "FriendStatedOnlyByOtherCount", friend_count: "FriendCount" },
-    stored: ["individual_id", "label", "sort_order", "reasoning", "portrait", "is_asserted_person", "is_asserted_school", "age"],
+    columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_crop: "PortraitCrop", portrait_width: "PortraitWidth", portrait_height: "PortraitHeight", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", is_asserted_student: "IsAssertedStudent", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_person_evidence: "HasPersonEvidence", is_person_by_domain: "IsPersonByDomain", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", is_parent_of_fact_count: "IsParentOfFactCount", is_child_of_fact_count: "IsChildOfFactCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", recorded_descendant_count: "RecordedDescendantCount", recorded_ancestor_count: "RecordedAncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", is_spouse_of_fact_count: "IsSpouseOfFactCount", spouse_stated_only_by_other_count: "SpouseStatedOnlyByOtherCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", is_friend_of_fact_count: "IsFriendOfFactCount", friend_stated_only_by_other_count: "FriendStatedOnlyByOtherCount", friend_count: "FriendCount" },
+    stored: ["individual_id", "label", "sort_order", "reasoning", "portrait", "is_asserted_person", "is_asserted_school", "is_asserted_student", "age"],
     compute: (row: any) => computeIndividuals(row as IndividualsRow),
     lookups: [
       { field: "portrait_image", target: "portraits", ret: "image", key: "portrait", match: "portrait_id" },
@@ -2732,7 +2738,7 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeFactPatterns(row as FactPatternsRow),
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 165, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 169, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", name: "Name", text: "Text" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -2744,9 +2750,9 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeERBTables(row as ERBTablesRow),
     lookups: [],
     aggregations: [] },
-  { name: "ERBFields", file: "erb_fields", rulebookRows: 7, fields: eRBFieldsFieldTypes,
-    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", value_field: "ValueField" },
-    stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "value_field"],
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 8, fields: eRBFieldsFieldTypes,
+    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", value_field: "ValueField", sub_class_of: "SubClassOf" },
+    stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "value_field", "sub_class_of"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),
     lookups: [],
     aggregations: [] },
@@ -2762,7 +2768,7 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeVocabularyLinks(row as VocabularyLinksRow),
     lookups: [],
     aggregations: [] },
-  { name: "WorldCases", file: "world_cases", rulebookRows: 5, fields: worldCasesFieldTypes,
+  { name: "WorldCases", file: "world_cases", rulebookRows: 6, fields: worldCasesFieldTypes,
     columns: { world_case_id: "WorldCaseId", title: "Title", question: "Question", edits: "Edits", open_world_says: "OpenWorldSays", closed_world_says: "ClosedWorldSays", lesson: "Lesson", sort_order: "SortOrder" },
     stored: ["world_case_id", "title", "question", "edits", "open_world_says", "closed_world_says", "lesson", "sort_order"],
     compute: (row: any) => computeWorldCases(row as WorldCasesRow),

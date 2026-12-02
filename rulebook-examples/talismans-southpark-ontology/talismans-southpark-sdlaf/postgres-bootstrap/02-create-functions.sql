@@ -1257,6 +1257,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT is_asserted_school FROM individuals WHERE individual_id = p_individual_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_individuals_is_asserted_student
+-- Helper function: Get IsAssertedStudent from Individuals by IndividualId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_individuals_is_asserted_student(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_asserted_student FROM individuals WHERE individual_id = p_individual_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_individuals_age
 -- Helper function: Get Age from Individuals by IndividualId
 -- Used for join-free cross-table references in aggregations

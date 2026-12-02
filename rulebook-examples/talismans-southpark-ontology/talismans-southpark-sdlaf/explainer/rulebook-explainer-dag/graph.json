@@ -766,6 +766,13 @@
         "Description": "Stated: this individual is a School (her isA School)."
       },
       {
+        "name": "IsAssertedStudent",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Stated to be a Student: a class her ontology does not have, which the town says is a kind of Person (ERBFields). Read as an ontology, the subclass rule makes every Student a Person."
+      },
+      {
         "name": "Age",
         "datatype": "integer",
         "type": "raw",
@@ -1134,6 +1141,7 @@
         "Portrait": "Marvin",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
+        "IsAssertedStudent": false,
         "Age": null
       },
       {
@@ -1144,6 +1152,7 @@
         "Portrait": "Randy",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
+        "IsAssertedStudent": false,
         "Age": null
       },
       {
@@ -1154,6 +1163,7 @@
         "Portrait": "Sharon",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
+        "IsAssertedStudent": false,
         "Age": null
       },
       {
@@ -1164,6 +1174,7 @@
         "Portrait": "Stan",
         "IsAssertedPerson": true,
         "IsAssertedSchool": false,
+        "IsAssertedStudent": false,
         "Age": 10
       },
       {
@@ -1174,6 +1185,7 @@
         "Portrait": "Shelly",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
+        "IsAssertedStudent": false,
         "Age": null
       },
       {
@@ -1184,6 +1196,7 @@
         "Portrait": "Kyle",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
+        "IsAssertedStudent": false,
         "Age": null
       },
       {
@@ -1194,6 +1207,7 @@
         "Portrait": "SouthParkElementary",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
+        "IsAssertedStudent": false,
         "Age": null
       }
     ]
@@ -6261,7 +6275,7 @@
       },
       {
         "PageTextId": "key-help",
-        "Text": "Tap someone to find their profile. Drag to move them."
+        "Text": "Tap someone to find their profile. Drag to move them. Drag one person onto another to link them; click a link to change or remove it."
       },
       {
         "PageTextId": "stated-tag",
@@ -6598,6 +6612,22 @@
       {
         "PageTextId": "case-violations-now",
         "Text": "Violations"
+      },
+      {
+        "PageTextId": "link-menu-title",
+        "Text": "What is {s} to {o}?"
+      },
+      {
+        "PageTextId": "link-change-title",
+        "Text": "{sentence}: change it to"
+      },
+      {
+        "PageTextId": "link-remove",
+        "Text": "Remove this link"
+      },
+      {
+        "PageTextId": "link-cancel",
+        "Text": "Cancel"
       }
     ]
   },
@@ -7101,6 +7131,13 @@
         "type": "raw",
         "nullable": true,
         "Description": "For a seeAlso link: the field of the linked row holding the page."
+      },
+      {
+        "name": "SubClassOf",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a type field: the class its class is a kind of (rdfs:subClassOf)."
       }
     ],
     "data": [
@@ -7111,7 +7148,8 @@
         "OntologyRole": "label",
         "OntologyLabel": null,
         "TypeOf": null,
-        "ValueField": null
+        "ValueField": null,
+        "SubClassOf": null
       },
       {
         "ERBFieldId": "Individuals.IsAssertedPerson",
@@ -7120,7 +7158,8 @@
         "OntologyRole": "type",
         "OntologyLabel": null,
         "TypeOf": "Person",
-        "ValueField": null
+        "ValueField": null,
+        "SubClassOf": null
       },
       {
         "ERBFieldId": "Individuals.IsAssertedSchool",
@@ -7129,7 +7168,8 @@
         "OntologyRole": "type",
         "OntologyLabel": null,
         "TypeOf": "School",
-        "ValueField": null
+        "ValueField": null,
+        "SubClassOf": null
       },
       {
         "ERBFieldId": "Individuals.Age",
@@ -7138,7 +7178,8 @@
         "OntologyRole": "property",
         "OntologyLabel": "hasAge",
         "TypeOf": null,
-        "ValueField": null
+        "ValueField": null,
+        "SubClassOf": null
       },
       {
         "ERBFieldId": "Individuals.Portrait",
@@ -7147,7 +7188,8 @@
         "OntologyRole": "seeAlso",
         "OntologyLabel": null,
         "TypeOf": null,
-        "ValueField": "Page"
+        "ValueField": "Page",
+        "SubClassOf": null
       },
       {
         "ERBFieldId": "Individuals.SortOrder",
@@ -7156,7 +7198,8 @@
         "OntologyRole": "none",
         "OntologyLabel": null,
         "TypeOf": null,
-        "ValueField": null
+        "ValueField": null,
+        "SubClassOf": null
       },
       {
         "ERBFieldId": "Individuals.Reasoning",
@@ -7165,7 +7208,18 @@
         "OntologyRole": "none",
         "OntologyLabel": null,
         "TypeOf": null,
-        "ValueField": null
+        "ValueField": null,
+        "SubClassOf": null
+      },
+      {
+        "ERBFieldId": "Individuals.IsAssertedStudent",
+        "ERBTable": "Individuals",
+        "FieldName": "IsAssertedStudent",
+        "OntologyRole": "type",
+        "OntologyLabel": null,
+        "TypeOf": "Student",
+        "ValueField": null,
+        "SubClassOf": "Person"
       }
     ]
   },
@@ -7570,6 +7624,16 @@
         "ClosedWorldSays": "No shape forbids it: a database would store the row.",
         "Lesson": "A contradiction is the one thing the open world can prove wrong; the closed-world checks only test the shape of each row.",
         "SortOrder": 5
+      },
+      {
+        "WorldCaseId": "a-student-is-a-person",
+        "Title": "A kind of a kind",
+        "Question": "What if Kyle is stated to be a Student?",
+        "Edits": "[{\"op\": \"patch\", \"table\": \"Individuals\", \"key\": \"Kyle\", \"values\": {\"IsAssertedStudent\": true}}]",
+        "OpenWorldSays": "Kyle is a Person too: a Student is a kind of Person (rdfs:subClassOf), and OWL 2 RL's subclass rule (cax-sco) concludes it.",
+        "ClosedWorldSays": "Nothing new to check: the rows hold only that Kyle is a Student.",
+        "Lesson": "A class hierarchy is the core of most ontologies: membership flows up it in the open world, and a check over the rows sees only what was stated.",
+        "SortOrder": 6
       }
     ]
   }

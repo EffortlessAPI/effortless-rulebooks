@@ -584,6 +584,15 @@ function firstLook() {
     const usable = (await engines.list()).find((e) => e.ok);
     if (!usable) { looked = null; return; }
     const engine = engines.get(usable.id);
+    // The town model is the whole truth (owner, 2026-12-02): its file's facts are the facts. Laid over the rows the
+    // ontology rulebook file gave, they change nothing when the two files are level (the build keeps them so:
+    // the step townfacts); otherwise her ontology's rows follow the town, and that is version 1.
+    const { wrote } = await town.lay(engine, storedRows(readHub(SDLAF_FILE)));
+    if (wrote) {
+      ws.settle(1);
+      model.settle(1);
+      console.log(`The town model's file (${modelFileName}) says ${wrote} row(s) the ontology rulebook file does not: her ontology follows the town.`);
+    }
     const hash = hashOfFile(CONCEPT_FILE);
     conceptFileSeen = null;
     if (hash === null) return;

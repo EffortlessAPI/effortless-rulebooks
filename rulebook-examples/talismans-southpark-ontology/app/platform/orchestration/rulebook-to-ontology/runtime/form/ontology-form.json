@@ -329,6 +329,14 @@
     "IsEnabled": false,
     "SortOrder": 7,
     "IsAddition": true
+   },
+   {
+    "RuleId": "subclass",
+    "Label": "Subclass",
+    "Explanation": "A member of a class is a member of the class it is a kind of.",
+    "IsEnabled": false,
+    "SortOrder": 8,
+    "IsAddition": true
    }
   ]
  },
@@ -429,6 +437,12 @@
     "Rule": "transitive",
     "Wording": "transitive rule",
     "SortOrder": 8
+   },
+   {
+    "FiringKindId": "subclass",
+    "Rule": "subclass",
+    "Wording": "subclass rule",
+    "SortOrder": 9
    }
   ]
  },
@@ -470,6 +484,13 @@
     "nullable": true,
     "Description": "The portrait drawn for this thing; set when its name matches a portrait alias.",
     "RelatedTo": "Portraits"
+   },
+   {
+    "name": "SubClassOf",
+    "datatype": "string",
+    "type": "raw",
+    "nullable": true,
+    "Description": "For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here."
    },
    {
     "name": "PortraitName",

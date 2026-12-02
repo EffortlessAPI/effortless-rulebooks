@@ -3543,6 +3543,15 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <article class="field tone-raw" id="en-f-individuals-isassertedstudent" data-entity="Individual" data-field="Is Asserted Student">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Is Asserted Student</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">Stated to be a Student: a class her ontology does not have, which the town says is a kind of Person (ERBFields). Read as an ontology, the subclass rule makes every Student a Person.</p>
+    </article>
   <article class="field tone-raw" id="en-f-individuals-age" data-entity="Individual" data-field="Age">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
@@ -6113,6 +6122,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <th class="sample-derived">Domain Range is on<span class="sample-fx">ƒ</span></th>
         <th>Is Asserted Person</th>
         <th>Is Asserted School</th>
+        <th>Is Asserted Student</th>
         <th>Age</th>
         <th class="sample-derived">Has Age<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Stated Fact Count<span class="sample-fx">ƒ</span></th>
@@ -6172,6 +6182,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">536</td>
           <td class="sample-derived">false</td>
           <td class="sample-derived">false</td>
+          <td>false</td>
           <td>false</td>
           <td>false</td>
           <td>—</td>
@@ -6234,6 +6245,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">false</td>
           <td>false</td>
           <td>false</td>
+          <td>false</td>
           <td>—</td>
           <td class="sample-derived">false</td>
           <td class="sample-derived">0</td>
@@ -6292,6 +6304,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">1049</td>
           <td class="sample-derived">false</td>
           <td class="sample-derived">false</td>
+          <td>false</td>
           <td>false</td>
           <td>false</td>
           <td>—</td>
@@ -18788,6 +18801,15 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a seeAlso link: the field of the linked row holding the page.</p>
     </article>
+  <article class="field tone-raw" id="en-f-erbfields-subclassof" data-entity="ERB Field" data-field="Sub Class of">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Sub Class of</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a type field: the class its class is a kind of (rdfs:subClassOf).</p>
+    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Example data</summary>
     <div class="sample-scroll">
@@ -18799,12 +18821,14 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <th>Ontology Label</th>
         <th>Type of</th>
         <th>Value Field</th>
+        <th>Sub Class of</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>Individuals</td>
           <td>Label</td>
           <td>label</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -18816,6 +18840,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>—</td>
           <td>Person</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Individuals</td>
@@ -18823,6 +18848,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>type</td>
           <td>—</td>
           <td>School</td>
+          <td>—</td>
           <td>—</td>
         </tr>
       </tbody>

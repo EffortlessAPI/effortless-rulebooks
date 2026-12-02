@@ -126,6 +126,7 @@ PROPERTY_LINKS = ("rdfs:subPropertyOf", "owl:equivalentProperty")
 # The axiom kinds (FiringKinds) a Properties yes/no field or a domain or range answers to.
 FLAG_KINDS = {"IsSymmetric": "symmetric", "IsTransitive": "transitive"}
 DOMAIN_KIND, RANGE_KIND = "domain", "range"
+SUBCLASS_KIND = "subclass"     # Things.SubClassOf: rdfs:subClassOf between two of the ontology's own classes
 
 # The lexical form each datatype allows (XML Schema part 2). A literal outside it would make
 # the file inconsistent for any reasoner, so it is refused here, by name.
@@ -486,6 +487,16 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
     if sources:
         out.append("dcterms:source a owl:AnnotationProperty .\n")
 
+    def _with_own_subclass(pairs: list, t: dict) -> list:
+        """A class's broader class of this ontology (Things.SubClassOf), beside its links to other vocabularies."""
+        broader = t.get("SubClassOf")
+        if t["Kind"] != "class" or of._blank(broader) or not on(SUBCLASS_KIND):
+            return pairs
+        if broader not in o.thing or o.thing[broader]["Kind"] != "class":
+            raise OntologyFormError(f"Class {t['ThingId']} is a kind of {broader!r}, which is not a class of the ontology")
+        return [(rel, objects + [thing(broader)]) if rel == "rdfs:subClassOf" else (rel, objects) for rel, objects in pairs] \
+            if any(rel == "rdfs:subClassOf" for rel, _ in pairs) else pairs + [("rdfs:subClassOf", [thing(broader)])]
+
     def thing_block(t: dict) -> str:
         tid = t["ThingId"]
         is_class = t["Kind"] == "class"
@@ -497,7 +508,7 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
             ("a", kinds + types.get(tid, [])),
             ("rdfs:label", [_string(t["Label"])] if not of._blank(t.get("Label")) else []),
             ("rdfs:seeAlso", [f"<{_check_iri(page, f'The portrait page of {tid}')}>"] if not of._blank(page) else []),
-            *links(o.thing_links.get(tid, []), CLASS_LINKS),
+            *_with_own_subclass(links(o.thing_links.get(tid, []), CLASS_LINKS), t),
             *said.get(tid, {}).items()])
 
     out.append("# Classes\n\n" + "\n".join(thing_block(t) for t in o.things if t["Kind"] == "class"))
@@ -932,6 +943,8 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
 
     # ---- the axioms
     domains, ranges, datatypes = {}, {}, {}
+    broader_class = {}
+    has_subclass = "SubClassOf" in {f["name"] for f in of.stored_fields(base["Things"])}
     axiom_rows = {}
 
     def axiom(kind, pid, first, second=None, suffix=""):
@@ -954,9 +967,15 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
                         if found:
                             add_link("thing", tid, relation_of[predicate], *found)
                             take(t)
+                    elif own_thing(x, "class") and predicate == RDFS.subClassOf and tid not in broader_class and has_subclass:
+                        broader_class[tid] = own_thing(x, "class")     # Things.SubClassOf: the subclass rule reads it
+                        take(t)
                     elif own_thing(x, "class"):
-                        refuse(f"{tid} {relation_of[predicate]} {own_thing(x, 'class')}: the model has no rule between two of "
-                               f"the ontology's own classes (no subclass reasoning)", t)
+                        refuse(f"{tid} {relation_of[predicate]} {own_thing(x, 'class')}: " + (
+                            "the model holds one broader class of each class (Things.SubClassOf) and no equivalence between "
+                            "two of its own" if has_subclass else
+                            "the model has no rule between two of the ontology's own classes (no subclass reasoning: the "
+                            "base's Things has no SubClassOf)"), t)
             continue
         for t in g.triples((node, RDFS.domain, None)):
             x = t[2]
@@ -1187,6 +1206,10 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
         row["Kind"] = file_things[tid]
         if ("thing", tid) in labels:
             row["Label"] = labels[("thing", tid)]
+        if "SubClassOf" in {f["name"] for f in of.stored_fields(things_t)}:
+            row["SubClassOf"] = broader_class.get(tid)       # the file is the whole ontology: no link, no broader class
+        elif tid in broader_class:
+            raise OntologyFormError(f"{tid} is a kind of {broader_class[tid]}, and the base ontology's Things has no SubClassOf field")
         thing_rows.append(row)
     next_sort = max([p["SortOrder"] for p in o.properties if type(p.get("SortOrder")) is int] + [0])
     property_rows = [dict(o.property[o.type_pid])]
