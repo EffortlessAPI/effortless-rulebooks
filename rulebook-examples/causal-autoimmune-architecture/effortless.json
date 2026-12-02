@@ -40,8 +40,7 @@
       "RelativePath": "/owl",
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1353",
-      "LastUrl": "https://effortless-rulebook-to-owl-v2026-11-27-1353-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.11.28.1525",
       "_note": "Uses [latest] (no pin, no -setUrl override). Latest emits ontology.owl + individuals.ttl + rules.shacl.ttl with the transition relation as an owl:TransitiveProperty. The owl-conformance step (owl/run-conformance.sh -> owl/reason.py) gates the build on OWL-RL closure == vw_state_transition_rules_closure."
     },
     {
@@ -57,8 +56,7 @@
       "RelativePath": "/plan",
       "CommandLine": "json-hbars-transform -i ../effortless-rulebook/effortless-rulebook.json -i ./loop-plan.hbs",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.10.05.0934",
-      "LastUrl": "https://common-json-hbars-transform-v2026-10-05-0934-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.10.05.0934"
     },
     {
       "IsSSoTTranspiler": false,
@@ -73,8 +71,7 @@
       "RelativePath": "/plan-features",
       "CommandLine": "json-hbars-transform -i ../effortless-rulebook/effortless-rulebook.json -i ./platform-features.hbs",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.10.05.0934",
-      "LastUrl": "https://common-json-hbars-transform-v2026-10-05-0934-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.10.05.0934"
     },
     {
       "IsSSoTTranspiler": false,
@@ -89,8 +86,7 @@
       "RelativePath": "/admin-app/client/public",
       "CommandLine": "rulebook-to-explainer-dag -i ../../../effortless-rulebook/effortless-rulebook.json -o explainer-dag",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1439",
-      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-11-27-1439-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.11.27.1439"
     },
     {
       "IsSSoTTranspiler": false,
@@ -98,7 +94,7 @@
       "RelativePath": "/xlsx",
       "CommandLine": "rulebook-to-xlsx -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.15.1835"
+      "LastVersionUsed": "v2026.11.29.1336"
     },
     {
       "IsSSoTTranspiler": false,
@@ -106,8 +102,7 @@
       "RelativePath": "/effortless-rulebook",
       "CommandLine": "effortless-rulebook-editor -i effortless-rulebook.json -p rulebookPath=effortless-rulebook.json -p dockerfilePath=docker/Dockerfile",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1442",
-      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-11-27-1442-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.11.27.1442"
     }
   ],
   "ShowHidden": false,
