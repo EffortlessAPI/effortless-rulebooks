@@ -9,12 +9,8 @@
     "sort_order": 4,
     "is_key": false,
     "name": "access-control",
-    "feature_count": null,
-    "shipped_feature_count": null,
-    "_erb_errors": {
-      "feature_count": "calc_erb_packages_feature_count: could not parse formula '=COUNT({{ERBFeatures}})': Unknown function: COUNT",
-      "shipped_feature_count": "calc_erb_packages_shipped_feature_count: could not parse formula '=COUNTIF({{ERBFeatures.Status}}, \"shipped\")': Unknown function: COUNTIF"
-    }
+    "feature_count": 17.0,
+    "shipped_feature_count": 12.0
   },
   {
     "erb_package_id": "assistant",
@@ -26,12 +22,8 @@
     "sort_order": 6,
     "is_key": false,
     "name": "assistant",
-    "feature_count": null,
-    "shipped_feature_count": null,
-    "_erb_errors": {
-      "feature_count": "calc_erb_packages_feature_count: could not parse formula '=COUNT({{ERBFeatures}})': Unknown function: COUNT",
-      "shipped_feature_count": "calc_erb_packages_shipped_feature_count: could not parse formula '=COUNTIF({{ERBFeatures.Status}}, \"shipped\")': Unknown function: COUNTIF"
-    }
+    "feature_count": 4.0,
+    "shipped_feature_count": 3.0
   },
   {
     "erb_package_id": "citations",
@@ -43,12 +35,8 @@
     "sort_order": 1,
     "is_key": false,
     "name": "citations",
-    "feature_count": null,
-    "shipped_feature_count": null,
-    "_erb_errors": {
-      "feature_count": "calc_erb_packages_feature_count: could not parse formula '=COUNT({{ERBFeatures}})': Unknown function: COUNT",
-      "shipped_feature_count": "calc_erb_packages_shipped_feature_count: could not parse formula '=COUNTIF({{ERBFeatures.Status}}, \"shipped\")': Unknown function: COUNTIF"
-    }
+    "feature_count": 16.0,
+    "shipped_feature_count": 11.0
   },
   {
     "erb_package_id": "core",
@@ -60,12 +48,8 @@
     "sort_order": 2,
     "is_key": true,
     "name": "core",
-    "feature_count": null,
-    "shipped_feature_count": null,
-    "_erb_errors": {
-      "feature_count": "calc_erb_packages_feature_count: could not parse formula '=COUNT({{ERBFeatures}})': Unknown function: COUNT",
-      "shipped_feature_count": "calc_erb_packages_shipped_feature_count: could not parse formula '=COUNTIF({{ERBFeatures.Status}}, \"shipped\")': Unknown function: COUNTIF"
-    }
+    "feature_count": 16.0,
+    "shipped_feature_count": 12.0
   },
   {
     "erb_package_id": "platform-meta",
@@ -77,12 +61,8 @@
     "sort_order": 3,
     "is_key": true,
     "name": "platform-meta",
-    "feature_count": null,
-    "shipped_feature_count": null,
-    "_erb_errors": {
-      "feature_count": "calc_erb_packages_feature_count: could not parse formula '=COUNT({{ERBFeatures}})': Unknown function: COUNT",
-      "shipped_feature_count": "calc_erb_packages_shipped_feature_count: could not parse formula '=COUNTIF({{ERBFeatures.Status}}, \"shipped\")': Unknown function: COUNTIF"
-    }
+    "feature_count": 19.0,
+    "shipped_feature_count": 15.0
   },
   {
     "erb_package_id": "state-machines",
@@ -94,11 +74,7 @@
     "sort_order": 5,
     "is_key": false,
     "name": "state-machines",
-    "feature_count": null,
-    "shipped_feature_count": null,
-    "_erb_errors": {
-      "feature_count": "calc_erb_packages_feature_count: could not parse formula '=COUNT({{ERBFeatures}})': Unknown function: COUNT",
-      "shipped_feature_count": "calc_erb_packages_shipped_feature_count: could not parse formula '=COUNTIF({{ERBFeatures.Status}}, \"shipped\")': Unknown function: COUNTIF"
-    }
+    "feature_count": 3.0,
+    "shipped_feature_count": 2.0
   }
 ]

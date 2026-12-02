@@ -9479,6 +9479,12 @@
         "Domain": "domain-rulebook-compiler",
         "RanOn": "2026-12-02T14:39:28",
         "RawResultsJson": "{\"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 7, \"fields_passed\": 7, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 7, \"fields_passed\": 7, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-traffic-ticket-contest-20261202-144301",
+        "Domain": "domain-traffic-ticket-contest",
+        "RanOn": "2026-12-02T14:43:01",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 23685, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 23685, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 23685, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 23685, \"fields_failed\": 0, \"score\": 100.0}}}}"
       }
     ]
   },
@@ -17384,6 +17390,28 @@
         "FieldsPassed": 7,
         "FieldsFailed": 0,
         "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-traffic-ticket-contest-20261202-144301:effortless-postgres",
+        "Run": "run-traffic-ticket-contest-20261202-144301",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 23685,
+        "FieldsPassed": 23685,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-traffic-ticket-contest-20261202-144301:effortless-python",
+        "Run": "run-traffic-ticket-contest-20261202-144301",
+        "SubstrateName": "effortless-python",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 23685,
+        "FieldsPassed": 23685,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
       }
     ]
   },
@@ -19139,9 +19167,19 @@
         "Mode": "build-only",
         "StartedOn": "2026-12-02T14:41:02",
         "FinishedOn": null,
-        "IsLatest": true,
+        "IsLatest": false,
         "TargetCount": 1,
         "StatusPath": "orchestration/corpus-runs/corpus-20261202-144102/status.json",
+        "Notes": ""
+      },
+      {
+        "CorpusRunId": "corpus-20261202-144237",
+        "Mode": "full",
+        "StartedOn": "2026-12-02T14:42:37",
+        "FinishedOn": null,
+        "IsLatest": true,
+        "TargetCount": 1,
+        "StatusPath": "orchestration/corpus-runs/corpus-20261202-144237/status.json",
         "Notes": ""
       }
     ]
@@ -26820,6 +26858,22 @@
         "FirstError": null,
         "LogPath": "orchestration/corpus-runs/corpus-20261202-144102/logs/traffic-ticket-contest.log",
         "ConformanceRun": null
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261202-144237:traffic-ticket-contest",
+        "CorpusRun": "corpus-20261202-144237",
+        "Domain": "domain-traffic-ticket-contest",
+        "Suite": "suite-traffic-ticket-contest",
+        "BuildStatus": "pass",
+        "DbStatus": "pass",
+        "ConformanceStatus": "pass",
+        "ConformanceOutcome": "all-substrates-passed",
+        "SubstratesTested": 2,
+        "SubstratesPassed": 2,
+        "DurationSeconds": 24.1,
+        "FirstError": null,
+        "LogPath": "orchestration/corpus-runs/corpus-20261202-144237/logs/traffic-ticket-contest.log",
+        "ConformanceRun": "run-traffic-ticket-contest-20261202-144301"
       }
     ]
   },
@@ -46804,8 +46858,8 @@
         "ConsistencyFindingId": "cr-27-06",
         "Rule": "cr-27",
         "Domain": "domain-talismans-southpark-ontology",
-        "Detail": "The tools that do not finish green, as the corrected record stands on 2026-12-01 (owner: 'we definitely need to fix all of the tools that don't finish green'). Of the latest recorded conformance run of each of 36 projects, 15 substrate results are not success at 100: causal-autoimmune-architecture owl 70.0 (2026-11-29); causal-autoimmune-architecture xlsx 95.4 (2026-11-29); effortless-banking cobol 39.5 (2026-11-27); effortless-rulebooks effortless-postgres 0.0 (2026-11-27); guessing-game effortless-postgres 88.9 (2026-11-28); is-everything-a-language effortless-postgres 82.8 (2026-11-27); job-search-rag xlsx 77.8 (2026-11-29); nakedclaude-v3 effortless-postgres 89.0 (2026-11-27); nakedclaude-v4 effortless-postgres 90.9 (2026-11-27); procedural-knowledge-ontology effortless-entity-framework 99.991 (2026-11-27); procedural-knowledge-ontology effortless-owl 99.984 (2026-11-27); procedural-knowledge-ontology effortless-postgres 99.998 (2026-11-27); procedural-knowledge-ontology effortless-xlsx 98.9 (2026-11-27); traffic-ticket-contest explain-dag 86.6 (2026-11-27); traffic-ticket-contest python 73.7 (2026-11-27). Each is a disagreement between one tool's output and the answer key on that project, to be traced to a named cause in the tool (or in the answer key) and fixed there; cr-27-01 to cr-27-05 already name some causes (rulebook-to-xlsx ranges and closures, compile-rulebook, rulebook-to-owl). These dates are each project's last run, some of them weeks old: `python3 scripts/run-corpus.py --mode full` grades every project today, and with cr-23-04 fixed a project that is not green fails its run. Recorded under this project because the review of it is what found the record false; the tools are the platform's.",
-        "Status": "open",
+        "Detail": "The tools that do not finish green, as the corrected record stands on 2026-12-01 (owner: 'we definitely need to fix all of the tools that don't finish green'). Of the latest recorded conformance run of each of 36 projects, 15 substrate results are not success at 100: causal-autoimmune-architecture owl 70.0 (2026-11-29); causal-autoimmune-architecture xlsx 95.4 (2026-11-29); effortless-banking cobol 39.5 (2026-11-27); effortless-rulebooks effortless-postgres 0.0 (2026-11-27); guessing-game effortless-postgres 88.9 (2026-11-28); is-everything-a-language effortless-postgres 82.8 (2026-11-27); job-search-rag xlsx 77.8 (2026-11-29); nakedclaude-v3 effortless-postgres 89.0 (2026-11-27); nakedclaude-v4 effortless-postgres 90.9 (2026-11-27); procedural-knowledge-ontology effortless-entity-framework 99.991 (2026-11-27); procedural-knowledge-ontology effortless-owl 99.984 (2026-11-27); procedural-knowledge-ontology effortless-postgres 99.998 (2026-11-27); procedural-knowledge-ontology effortless-xlsx 98.9 (2026-11-27); traffic-ticket-contest explain-dag 86.6 (2026-11-27); traffic-ticket-contest python 73.7 (2026-11-27). Each is a disagreement between one tool's output and the answer key on that project, to be traced to a named cause in the tool (or in the answer key) and fixed there; cr-27-01 to cr-27-05 already name some causes (rulebook-to-xlsx ranges and closures, compile-rulebook, rulebook-to-owl). These dates are each project's last run, some of them weeks old: `python3 scripts/run-corpus.py --mode full` grades every project today, and with cr-23-04 fixed a project that is not green fails its run. Recorded under this project because the review of it is what found the record false; the tools are the platform's. All fifteen are green as of 2026-12-02 (cr-27-16 says how).",
+        "Status": "fixed",
         "DetectedOn": "2026-12-01"
       },
       {
@@ -46924,16 +46978,16 @@
         "ConsistencyFindingId": "cr-27-16",
         "Rule": "cr-27",
         "Domain": null,
-        "Detail": "Where the queue of cr-27-06 stands on 2026-12-02 at the end of the day's work: every project was built and graded again with the final tool versions (corpus-20261202-092536, talismans-southpark-ontology; corpus-20261202-093303, forty suites; corpus-20261202-105620, procedural-knowledge-ontology again). Fourteen of the fifteen results are green: procedural-knowledge-ontology on all seven engines at 276,656 of 276,656 (Postgres, Entity Framework, OWL and the workbook were short); causal-autoimmune-architecture on Postgres, OWL and the workbook, graded now as the commercial tools its steps name; effortless-banking's COBOL 390 of 390 on a grader for the commercial tool; guessing-game, is-everything-a-language, job-search-rag, nakedclaude-v3 and v4 after their rulebooks were corrected and their answers computed by Postgres at a recorded instant; effortless-rulebooks is skipped by name (nothing derived). What made them green: a lookup through an empty link is blank in every tool (docs/ERB-BUILD-PARAMETERS.md, Fixed rules); rulebook-to-xlsx 2026.12.02.0148 and rulebook-to-owl 2026.12.02.0441; a step is graded as the tool it names; the clock is pinned to answer-key-as-of. The fifteenth, traffic-ticket-contest, is cr-27-17. Of the 42 registered suites, 39 are green; the other three are cr-27-17, cr-27-18 and cr-27-19. Findings cr-27-01 to -05 and -09 to -15, and cr-26-01 to -03, are closed by this.",
-        "Status": "open",
+        "Detail": "Where the queue of cr-27-06 stands on 2026-12-02 at the end of the day's work: every project was built and graded again with the final tool versions (corpus-20261202-092536, talismans-southpark-ontology; corpus-20261202-093303, forty suites; corpus-20261202-105620, procedural-knowledge-ontology again). Fourteen of the fifteen results are green: procedural-knowledge-ontology on all seven engines at 276,656 of 276,656 (Postgres, Entity Framework, OWL and the workbook were short); causal-autoimmune-architecture on Postgres, OWL and the workbook, graded now as the commercial tools its steps name; effortless-banking's COBOL 390 of 390 on a grader for the commercial tool; guessing-game, is-everything-a-language, job-search-rag, nakedclaude-v3 and v4 after their rulebooks were corrected and their answers computed by Postgres at a recorded instant; effortless-rulebooks is skipped by name (nothing derived). What made them green: a lookup through an empty link is blank in every tool (docs/ERB-BUILD-PARAMETERS.md, Fixed rules); rulebook-to-xlsx 2026.12.02.0148 and rulebook-to-owl 2026.12.02.0441; a step is graded as the tool it names; the clock is pinned to answer-key-as-of. The fifteenth, traffic-ticket-contest, is cr-27-17. Of the 42 registered suites, 39 are green; the other three are cr-27-17, cr-27-18 and cr-27-19. Findings cr-27-01 to -05 and -09 to -15, and cr-26-01 to -03, are closed by this. Later the same day: rulebook-compiler (cr-27-19) and traffic-ticket-contest (cr-27-17) are green after the owner's word on their rulebooks, so all fifteen results of cr-27-06 are green and 41 of the 42 registered suites are; the one left is simpsons-paradox (cr-27-18).",
+        "Status": "fixed",
         "DetectedOn": "2026-12-02"
       },
       {
         "ConsistencyFindingId": "cr-27-17",
         "Rule": "cr-27",
         "Domain": "domain-traffic-ticket-contest",
-        "Detail": "traffic-ticket-contest builds with the commercial rulebook-to-python since 2026-12-02 (the owner: use commercial tools). That engine scored 23,017 of 23,685 against Postgres, which is 23,685 of 23,685 with the clock pinned; the open-source engine it was graded on before hid these. Three causes were the engine's and are fixed in rulebook-to-python 2026.12.02.0556 (and the Go, TypeScript, Convex, Go API and Entity Framework engines of the same morning): ISERROR(FIND()) is 'not found' when the text is not there, a date plus a number of days is a date, and a boolean on an integer field is 1 or 0. With them it scores 23,479 of 23,685 (corpus-20261202-092145). The 206 cells left are three formulas of the project's own rulebook that are outside the dialect and that Postgres answers by accident: TestCase.ExpectationCount =COUNT(TestExpectation!{{TestCase}}=TestCaseId) (351 for every case; 194 cells), ERBPackages.FeatureCount =COUNT({{ERBFeatures}}) and ShippedFeatureCount =COUNTIF({{ERBFeatures.Status}}, \"shipped\") (6 and 55 for every package; 12 cells). No tool can close these: the formulas are to be written as COUNTIFS on the link, and the answers then change to real counts. A project's rulebook is changed on the owner's word; asked on 2026-12-02.",
-        "Status": "open",
+        "Detail": "traffic-ticket-contest builds with the commercial rulebook-to-python since 2026-12-02 (the owner: use commercial tools). That engine scored 23,017 of 23,685 against Postgres, which is 23,685 of 23,685 with the clock pinned; the open-source engine it was graded on before hid these. Three causes were the engine's and are fixed in rulebook-to-python 2026.12.02.0556 (and the Go, TypeScript, Convex, Go API and Entity Framework engines of the same morning): ISERROR(FIND()) is 'not found' when the text is not there, a date plus a number of days is a date, and a boolean on an integer field is 1 or 0. With them it scores 23,479 of 23,685 (corpus-20261202-092145). The 206 cells left are three formulas of the project's own rulebook that are outside the dialect and that Postgres answers by accident: TestCase.ExpectationCount =COUNT(TestExpectation!{{TestCase}}=TestCaseId) (351 for every case; 194 cells), ERBPackages.FeatureCount =COUNT({{ERBFeatures}}) and ShippedFeatureCount =COUNTIF({{ERBFeatures.Status}}, \"shipped\") (6 and 55 for every package; 12 cells). No tool can close these: the formulas are to be written as COUNTIFS on the link, and the answers then change to real counts. A project's rulebook is changed on the owner's word; asked on 2026-12-02. Corrected on the owner's word (2026-12-02, '1. yes'): the three are now COUNTIFS(Child!{{FK}}, Parent!{{Id}}) (commit 6b289518), their answers were computed again by Postgres at 2026-12-02T20:42:33Z, and Python and Postgres are both 23,685 of 23,685 (corpus-20261202-144237).",
+        "Status": "fixed",
         "DetectedOn": "2026-12-02"
       },
       {
