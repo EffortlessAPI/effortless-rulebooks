@@ -843,6 +843,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "kind-lookup", "Text": "lookup"},
       {"PageTextId": "kind-aggregation", "Text": "rollup"},
       {"PageTextId": "kind-calculated", "Text": "formula"},
+      {"PageTextId": "kind-closure", "Text": "closure"},
       {"PageTextId": "value-yes", "Text": "yes"},
       {"PageTextId": "value-no", "Text": "no"},
       {"PageTextId": "export-button", "Text": "Export to Excel"},
@@ -6465,4 +6466,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text"
     }
   }
-}, stamp: "b3c827f53afbbc53" };
+}, stamp: "0d699c73601efff5" };
