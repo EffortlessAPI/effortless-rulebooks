@@ -842,6 +842,7 @@
       {"PageTextId": "kind-lookup", "Text": "lookup"},
       {"PageTextId": "kind-aggregation", "Text": "rollup"},
       {"PageTextId": "kind-calculated", "Text": "formula"},
+      {"PageTextId": "kind-closure", "Text": "closure"},
       {"PageTextId": "value-yes", "Text": "yes"},
       {"PageTextId": "value-no", "Text": "no"},
       {"PageTextId": "export-button", "Text": "Export to Excel"},

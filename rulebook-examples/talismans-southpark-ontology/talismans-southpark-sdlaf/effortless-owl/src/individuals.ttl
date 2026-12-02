@@ -3252,6 +3252,11 @@ south-park-ontology-in-sdlaf:kind-calculated a south-park-ontology-in-sdlaf:Page
     south-park-ontology-in-sdlaf:pageTextId "kind-calculated" ;
     south-park-ontology-in-sdlaf:text "formula" .
 
+south-park-ontology-in-sdlaf:kind-closure a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "kind-closure" ;
+    south-park-ontology-in-sdlaf:pageTextId "kind-closure" ;
+    south-park-ontology-in-sdlaf:text "closure" .
+
 south-park-ontology-in-sdlaf:value-yes a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "value-yes" ;
     south-park-ontology-in-sdlaf:pageTextId "value-yes" ;

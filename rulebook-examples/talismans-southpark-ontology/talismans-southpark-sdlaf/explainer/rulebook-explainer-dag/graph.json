@@ -6164,6 +6164,10 @@
         "Text": "formula"
       },
       {
+        "PageTextId": "kind-closure",
+        "Text": "closure"
+      },
+      {
         "PageTextId": "value-yes",
         "Text": "yes"
       },

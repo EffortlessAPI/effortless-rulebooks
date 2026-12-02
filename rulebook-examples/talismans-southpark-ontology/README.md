@@ -153,7 +153,13 @@ nothing of this project, and what it entails is held against what the rulebook c
 - **In the app**: **Ask HermiT**, beside Compare, does it for the town as it stands and says how many facts both hold.
 - **In the tests**: [`testing/app/owl-reasoner.test.mjs`](testing/app/owl-reasoner.test.mjs) walks random towns: facts
   stated and switched, all seven rules on and off, and axioms the seed does not have (a property made symmetric or
-  transitive, an inverse, a subproperty, a chain), added the way the ontology form adds a row. HERMIT_RESULTS
+  transitive, an inverse, a subproperty, a chain), added the way the ontology form adds a row. On 2026-12-01 it compared 128 towns (86 on TypeScript, 30 on
+  Postgres, 12 on the OWL engine). In 124 of them HermiT and the rulebook held exactly the same facts. In the other 4
+  HermiT had concluded links from a thing to itself; with those links stated in the rulebook the two agreed fact for
+  fact in all 4 (in one of them the rulebook had also said its six rounds were not enough, and what HermiT held beyond
+  it was exactly what the rulebook had named as still to come). 2,060 facts were held by both, and none by one alone.
+  Three cases a random walk may never reach are made on purpose: a contradiction (both find it, and only when the
+  rule that makes it is on), a symmetric and transitive property, and a wiring outside OWL 2 DL.
 
 HermiT runs through ROBOT in Docker ([`orchestration/owl_reasoner.py`](../../orchestration/owl_reasoner.py)); it is
 the answer key and never an engine: nothing it says goes into the rulebook.
