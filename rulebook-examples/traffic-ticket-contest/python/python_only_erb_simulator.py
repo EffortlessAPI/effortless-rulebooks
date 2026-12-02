@@ -1070,7 +1070,7 @@ def compute_erb_packages_fields(record: dict) -> dict:
 
     # Level 2 calculations
     result['feature_count'] = calc_erb_packages_feature_count(result.get('erb_features'))
-    result['shipped_feature_count'] = calc_erb_packages_shipped_feature_count(result.get('erb_features._status'))
+    result['shipped_feature_count'] = calc_erb_packages_shipped_feature_count(result.get('erb_features.status'))
 
     # Convert empty strings to None for string fields
     for key in ['name']:

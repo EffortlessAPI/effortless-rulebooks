@@ -833,14 +833,14 @@ footer {
                     <div class="stat-label">Tests Passing</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value score-danger">
-                        15.9%
+                    <div class="stat-value score-good">
+                        90.9%
                     </div>
                     <div class="stat-label">Overall Score</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value">
-                        1.0s
+                        0.0s
                     </div>
                     <div class="stat-label">Total Runtime</div>
                 </div>
@@ -856,7 +856,7 @@ footer {
             <div class="substrate-links">
                 <div class="substrate-link-group effortless-group">
                         <div class="substrate-link-group-label">Effortless Licensed Tools</div>
-                        <a href="#" class="substrate-link score-danger" data-substrate="effortless-postgres"><span class="substrate-swatch" style="background:#336791"></span>effortless-postgres: 16%</a>
+                        <a href="#" class="substrate-link score-good" data-substrate="effortless-postgres"><span class="substrate-swatch" style="background:#336791"></span>effortless-postgres: 91%</a>
                     </div>
             </div>
 
@@ -885,7 +885,7 @@ footer {
                     </thead>
                     <tbody>
                         <tr class="effortless-divider"><td colspan="15"><span class="effortless-divider-badge">EFFORTLESS LICENSED TOOLS</span> <span class="effortless-divider-sub">production transpiler pipelines &mdash; expected 100% conformance</span></td></tr>
-                        <tr class=""><td class="substrate-name substrate-row-link" data-substrate="effortless-postgres"><span class="substrate-swatch" style="background:#336791"></span>effortless-postgres</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="addresses" title="6/30">24</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="app_users" title="0/3">3</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="client_approvals" title="5/30">25</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="client_categories" title="0/3">3</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="clients" title="18/70">52</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="inventory_adjustments" title="0/8">8</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="invoice_line_items" title="35/234">199</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="invoices" title="20/147">127</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="payments" title="12/81">69</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="products" title="18/64">46</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="states" title="0/50">50</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="statuses" title="3/14">11</td><td class="score-cell score-danger">15.9%</td><td class="time-cell">1.0s</td></tr>
+                        <tr class=""><td class="substrate-name substrate-row-link" data-substrate="effortless-postgres"><span class="substrate-swatch" style="background:#336791"></span>effortless-postgres</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="addresses" title="30/30">&#10003;</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="app_users" title="3/3">&#10003;</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="client_approvals" title="27/30">3</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="client_categories" title="3/3">&#10003;</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="clients" title="52/70">18</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="inventory_adjustments" title="8/8">&#10003;</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="invoice_line_items" title="217/234">17</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="invoices" title="132/147">15</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="payments" title="72/81">9</td><td class="cell-fail" data-substrate="effortless-postgres" data-entity="products" title="59/64">5</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="states" title="50/50">&#10003;</td><td class="cell-pass" data-substrate="effortless-postgres" data-entity="statuses" title="14/14">&#10003;</td><td class="score-cell score-good">90.9%</td><td class="time-cell">0.0s</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -939,11 +939,11 @@ const REPORT_DATA = {
     "total_entities": 12,
     "total_computed_columns": 86,
     "total_records": 127,
-    "overall_score": 15.940054495912806,
-    "total_runtime_seconds": 1.0,
+    "overall_score": 90.87193460490464,
+    "total_runtime_seconds": 0.0,
     "total_fields_tested": 734,
-    "total_passed": 117,
-    "total_failed": 617
+    "total_passed": 667,
+    "total_failed": 67
   },
   "entities": {
     "app_users": {
@@ -4756,1212 +4756,474 @@ const REPORT_DATA = {
     "effortless-postgres": {
       "substrate": "effortless-postgres",
       "total_fields_tested": 734,
-      "fields_passed": 117,
-      "fields_failed": 617,
-      "elapsed_seconds": 1.0,
+      "fields_passed": 667,
+      "fields_failed": 67,
+      "elapsed_seconds": 0.0,
       "entities": {
         "app_users": {
           "fields_tested": 3,
-          "fields_passed": 0,
-          "fields_failed": 3,
-          "failures": [
-            {
-              "pk": "customer-ssot-me-customer",
-              "field": "name",
-              "expected": "customer-ssot.me-customer",
-              "actual": "None"
-            },
-            {
-              "pk": "ej-ssot-me-admin",
-              "field": "name",
-              "expected": "ej-ssot.me-admin",
-              "actual": "None"
-            },
-            {
-              "pk": "manager-ssot-me-manager",
-              "field": "name",
-              "expected": "manager-ssot.me-manager",
-              "actual": "None"
-            }
-          ]
+          "fields_passed": 3,
+          "fields_failed": 0,
+          "failures": []
         },
         "clients": {
           "fields_tested": 70,
-          "fields_passed": 18,
-          "fields_failed": 52,
+          "fields_passed": 52,
+          "fields_failed": 18,
           "failures": [
-            {
-              "pk": "alice-johnson",
-              "field": "category_name",
-              "expected": "Active",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson",
-              "field": "category_discount",
-              "expected": "0.05",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson",
-              "field": "is_stopped",
-              "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson",
-              "field": "status_display_name",
-              "expected": "Pending",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson",
-              "field": "status_description",
-              "expected": "This status shows the customer",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson",
-              "field": "count_of_big_invoices",
-              "expected": "1",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson",
-              "field": "billing_address_state_tax_rate",
-              "expected": "0.065",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson",
-              "field": "billing_address",
-              "expected": "500 Pine St, Suite 200, Seattl",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson",
-              "field": "average_order_value",
-              "expected": "5412.103687499999",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson",
-              "field": "last_invoice",
-              "expected": "2025-10-05T09:00:00Z",
-              "actual": "None"
-            },
             {
               "pk": "alice-johnson",
               "field": "customer_since_days",
               "expected": "266",
-              "actual": "None"
+              "actual": "456"
             },
             {
               "pk": "bob",
-              "field": "category_name",
-              "expected": "Active",
-              "actual": "None"
+              "field": "count_of_big_invoices",
+              "expected": "0",
+              "actual": "1"
             },
             {
               "pk": "bob",
-              "field": "category_discount",
-              "expected": "0.05",
-              "actual": "None"
+              "field": "customer_since_days",
+              "expected": "285",
+              "actual": "475"
             },
             {
-              "pk": "bob",
-              "field": "is_stopped",
+              "pk": "brian-lee",
+              "field": "count_of_big_invoices",
+              "expected": "2",
+              "actual": "3"
+            },
+            {
+              "pk": "brian-lee",
+              "field": "is_vip",
               "expected": "True",
-              "actual": "None"
+              "actual": "False"
             },
             {
-              "pk": "bob",
-              "field": "status_display_name",
-              "expected": "On-Hold",
-              "actual": "None"
+              "pk": "brian-lee",
+              "field": "has_recent_invoices",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "bob",
-              "field": "status_description",
-              "expected": "This status indicates the cust",
-              "actual": "None"
+              "pk": "brian-lee",
+              "field": "customer_since_days",
+              "expected": "227",
+              "actual": "417"
             },
             {
-              "pk": "bob",
-              "field": "billing_address_state_tax_rate",
-              "expected": "0.0625",
-              "actual": "None"
+              "pk": "carla-smith",
+              "field": "count_of_big_invoices",
+              "expected": "0",
+              "actual": "1"
             },
             {
-              "pk": "bob",
-              "field": "billing_address",
-              "expected": "742 Evergreen Terrace, Springf",
-              "actual": "None"
+              "pk": "carla-smith",
+              "field": "has_recent_invoices",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "bob",
-              "field": "average_order_value",
-              "expected": "150.3565",
-              "actual": "None"
+              "pk": "carla-smith",
+              "field": "customer_since_days",
+              "expected": "185",
+              "actual": "375"
             },
             {
-              "pk": "bob",
-              "field": "last_invoice",
-              "expected": "2025-09-15T10:30:00Z",
-              "actual": "None"
+              "pk": "caroline",
+              "field": "count_of_big_invoices",
+              "expected": "0",
+              "actual": "1"
+            },
+            {
+              "pk": "caroline",
+              "field": "has_recent_invoices",
+              "expected": "True",
+              "actual": "False"
+            },
+            {
+              "pk": "caroline",
+              "field": "customer_since_days",
+              "expected": "138",
+              "actual": "328"
             }
           ]
         },
         "client_approvals": {
           "fields_tested": 30,
-          "fields_passed": 5,
-          "fields_failed": 25,
+          "fields_passed": 27,
+          "fields_failed": 3,
           "failures": [
             {
               "pk": "alice-johnson-apvd",
               "field": "name",
               "expected": "Alice Johnson-APVD",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-apvd",
-              "field": "approved_by_contact_name",
-              "expected": "EJ Alexandra",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-apvd",
-              "field": "approved_by_email_address",
-              "expected": "ej@ssot.me",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-apvd",
-              "field": "approved_by_phone_number",
-              "expected": "(555) 555-1111",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-apvd",
-              "field": "approved_by_role",
-              "expected": "Admin",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-apvd",
-              "field": "is_approved",
-              "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-apvd",
-              "field": "client_name",
-              "expected": "Alice Johnson",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-apvd",
-              "field": "client_email",
-              "expected": "alice.johnson@northwind.exampl",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-apvd",
-              "field": "client_phone",
-              "expected": "+1-206-555-0142",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-apvd",
-              "field": "client_category",
-              "expected": "active",
-              "actual": "None"
+              "actual": "alice-johnson-APVD"
             },
             {
               "pk": "brian-lee-apvd",
               "field": "name",
               "expected": "Brian Lee-APVD",
-              "actual": "None"
+              "actual": "brian-lee-APVD"
             },
             {
-              "pk": "brian-lee-apvd",
-              "field": "approved_by_contact_name",
-              "expected": "EJ Alexandra",
-              "actual": "None"
-            },
-            {
-              "pk": "brian-lee-apvd",
-              "field": "approved_by_email_address",
-              "expected": "ej@ssot.me",
-              "actual": "None"
-            },
-            {
-              "pk": "brian-lee-apvd",
-              "field": "approved_by_phone_number",
-              "expected": "(555) 555-1111",
-              "actual": "None"
-            },
-            {
-              "pk": "brian-lee-apvd",
-              "field": "approved_by_role",
-              "expected": "Admin",
-              "actual": "None"
-            },
-            {
-              "pk": "brian-lee-apvd",
-              "field": "is_approved",
-              "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "brian-lee-apvd",
-              "field": "client_name",
-              "expected": "Brian Lee",
-              "actual": "None"
-            },
-            {
-              "pk": "brian-lee-apvd",
-              "field": "client_email",
-              "expected": "brian.lee@contoso.example",
-              "actual": "None"
-            },
-            {
-              "pk": "brian-lee-apvd",
-              "field": "client_phone",
-              "expected": "+1-512-555-0177",
-              "actual": "None"
-            },
-            {
-              "pk": "brian-lee-apvd",
-              "field": "client_category",
-              "expected": "prospect",
-              "actual": "None"
+              "pk": "brian-lee-pend",
+              "field": "name",
+              "expected": "Brian Lee-PEND",
+              "actual": "brian-lee-PEND"
             }
           ]
         },
         "client_categories": {
           "fields_tested": 3,
-          "fields_passed": 0,
-          "fields_failed": 3,
-          "failures": [
-            {
-              "pk": "active",
-              "field": "count_of_clients",
-              "expected": "3",
-              "actual": "None"
-            },
-            {
-              "pk": "gold",
-              "field": "count_of_clients",
-              "expected": "1",
-              "actual": "None"
-            },
-            {
-              "pk": "prospect",
-              "field": "count_of_clients",
-              "expected": "1",
-              "actual": "None"
-            }
-          ]
+          "fields_passed": 3,
+          "fields_failed": 0,
+          "failures": []
         },
         "statuses": {
           "fields_tested": 14,
-          "fields_passed": 3,
-          "fields_failed": 11,
-          "failures": [
-            {
-              "pk": "cancelled",
-              "field": "name",
-              "expected": "cancelled",
-              "actual": "None"
-            },
-            {
-              "pk": "delayed",
-              "field": "name",
-              "expected": "delayed",
-              "actual": "None"
-            },
-            {
-              "pk": "delayed",
-              "field": "count_of_clients",
-              "expected": "2",
-              "actual": "None"
-            },
-            {
-              "pk": "in-review",
-              "field": "name",
-              "expected": "in-review",
-              "actual": "None"
-            },
-            {
-              "pk": "new",
-              "field": "name",
-              "expected": "new",
-              "actual": "None"
-            },
-            {
-              "pk": "new",
-              "field": "count_of_clients",
-              "expected": "1",
-              "actual": "None"
-            },
-            {
-              "pk": "on-hold",
-              "field": "name",
-              "expected": "on-hold",
-              "actual": "None"
-            },
-            {
-              "pk": "on-hold",
-              "field": "count_of_clients",
-              "expected": "1",
-              "actual": "None"
-            },
-            {
-              "pk": "pending",
-              "field": "name",
-              "expected": "pending",
-              "actual": "None"
-            },
-            {
-              "pk": "pending",
-              "field": "count_of_clients",
-              "expected": "1",
-              "actual": "None"
-            },
-            {
-              "pk": "processing",
-              "field": "name",
-              "expected": "processing",
-              "actual": "None"
-            }
-          ]
+          "fields_passed": 14,
+          "fields_failed": 0,
+          "failures": []
         },
         "products": {
           "fields_tested": 64,
-          "fields_passed": 18,
-          "fields_failed": 46,
+          "fields_passed": 59,
+          "fields_failed": 5,
           "failures": [
-            {
-              "pk": "cable-usb-c",
-              "field": "name",
-              "expected": "cable-usb-c",
-              "actual": "None"
-            },
-            {
-              "pk": "cable-usb-c",
-              "field": "profit",
-              "expected": "8.6",
-              "actual": "None"
-            },
-            {
-              "pk": "cable-usb-c",
-              "field": "margin",
-              "expected": "0.7166666666666667",
-              "actual": "None"
-            },
-            {
-              "pk": "cable-usb-c",
-              "field": "is_high_margin",
-              "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "cable-usb-c",
-              "field": "stock_quantity",
-              "expected": "1240",
-              "actual": "None"
-            },
-            {
-              "pk": "cable-usb-c",
-              "field": "cogs",
-              "expected": "4216",
-              "actual": "None"
-            },
             {
               "pk": "cable-usb-c",
               "field": "count_of_vip_orders",
               "expected": "1",
-              "actual": "None"
+              "actual": "0"
             },
             {
               "pk": "cable-usb-c",
               "field": "has_been_ordered_by_vip_customers",
               "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "case-leather",
-              "field": "name",
-              "expected": "case-leather",
-              "actual": "None"
-            },
-            {
-              "pk": "case-leather",
-              "field": "profit",
-              "expected": "42.5",
-              "actual": "None"
-            },
-            {
-              "pk": "case-leather",
-              "field": "margin",
-              "expected": "0.6538461538461539",
-              "actual": "None"
-            },
-            {
-              "pk": "case-leather",
-              "field": "is_high_margin",
-              "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "gadget-100",
-              "field": "name",
-              "expected": "gadget-100",
-              "actual": "None"
-            },
-            {
-              "pk": "gadget-100",
-              "field": "profit",
-              "expected": "15.4",
-              "actual": "None"
-            },
-            {
-              "pk": "gadget-100",
-              "field": "margin",
-              "expected": "0.6285714285714286",
-              "actual": "None"
-            },
-            {
-              "pk": "gadget-100",
-              "field": "stock_quantity",
-              "expected": "612",
-              "actual": "None"
-            },
-            {
-              "pk": "gadget-100",
-              "field": "cogs",
-              "expected": "5569.2",
-              "actual": "None"
+              "actual": "False"
             },
             {
               "pk": "gadget-200",
-              "field": "name",
-              "expected": "gadget-200",
-              "actual": "None"
+              "field": "count_of_vip_orders",
+              "expected": "2",
+              "actual": "0"
             },
             {
-              "pk": "gadget-200",
-              "field": "profit",
-              "expected": "57",
-              "actual": "None"
+              "pk": "hub-7port",
+              "field": "count_of_vip_orders",
+              "expected": "2",
+              "actual": "0"
             },
             {
-              "pk": "gadget-200",
-              "field": "margin",
-              "expected": "0.6404494382022472",
-              "actual": "None"
+              "pk": "stand-alu",
+              "field": "count_of_vip_orders",
+              "expected": "1",
+              "actual": "0"
             }
           ]
         },
         "invoices": {
           "fields_tested": 147,
-          "fields_passed": 20,
-          "fields_failed": 127,
+          "fields_passed": 132,
+          "fields_failed": 15,
           "failures": [
-            {
-              "pk": "alice-johnson-1010",
-              "field": "name",
-              "expected": "alice-johnson-1010",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "client_email",
-              "expected": "alice.johnson@northwind.exampl",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "client_phone",
-              "expected": "+1-206-555-0142",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "client_company_name",
-              "expected": "Northwind Traders",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "client_category_name",
-              "expected": "Active",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "client_category_discount",
-              "expected": "0.05",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "item_count",
-              "expected": "4",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "total_quantity",
-              "expected": "250",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "sub_total",
-              "expected": "5081.787499999999",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "is_big_order",
-              "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "tax_rate",
-              "expected": "0.065",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "tax_amount",
-              "expected": "330.31618749999996",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "invoice_total",
-              "expected": "5412.103687499999",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "total_paid",
-              "expected": "4770.4400000000005",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "amount_due",
-              "expected": "641.66",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "payment_count",
-              "expected": "2",
-              "actual": "None"
-            },
             {
               "pk": "alice-johnson-1010",
               "field": "last_payment_date",
               "expected": "2025-10-12",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010",
-              "field": "payment_status_label",
-              "expected": "Partial",
-              "actual": "None"
+              "actual": "2025-10-12 06:30:00-05:00"
             },
             {
               "pk": "bob-1001",
-              "field": "name",
-              "expected": "bob-1001",
-              "actual": "None"
+              "field": "last_payment_date",
+              "expected": "2025-09-15",
+              "actual": "2025-09-15 05:35:00-05:00"
             },
             {
-              "pk": "bob-1001",
-              "field": "client_email",
-              "expected": "bob@launchpad.example",
-              "actual": "None"
+              "pk": "brian-lee-1018",
+              "field": "client_is_vip",
+              "expected": "True",
+              "actual": "False"
+            },
+            {
+              "pk": "brian-lee-1018",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
+            },
+            {
+              "pk": "brian-lee-1018",
+              "field": "last_payment_date",
+              "expected": "2025-11-15",
+              "actual": "2025-11-15 03:00:00-06:00"
+            },
+            {
+              "pk": "brian-lee-1037",
+              "field": "client_is_vip",
+              "expected": "True",
+              "actual": "False"
+            },
+            {
+              "pk": "brian-lee-1037",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
+            },
+            {
+              "pk": "brian-lee-1037",
+              "field": "last_payment_date",
+              "expected": "2026-01-28",
+              "actual": "2026-01-28 08:05:00-06:00"
+            },
+            {
+              "pk": "brian-lee-1042",
+              "field": "client_is_vip",
+              "expected": "True",
+              "actual": "False"
+            },
+            {
+              "pk": "brian-lee-1042",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
+            },
+            {
+              "pk": "brian-lee-1042",
+              "field": "last_payment_date",
+              "expected": "2026-02-20",
+              "actual": "2026-02-20 07:20:00-06:00"
+            },
+            {
+              "pk": "carla-smith-1024",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
+            },
+            {
+              "pk": "carla-smith-1024",
+              "field": "last_payment_date",
+              "expected": "2025-12-01",
+              "actual": "2025-12-01 05:25:00-06:00"
+            },
+            {
+              "pk": "caroline-1045",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
+            },
+            {
+              "pk": "caroline-1045",
+              "field": "last_payment_date",
+              "expected": "2026-03-12",
+              "actual": "2026-03-12 06:30:00-05:00"
             }
           ]
         },
         "invoice_line_items": {
           "fields_tested": 234,
-          "fields_passed": 35,
-          "fields_failed": 199,
+          "fields_passed": 217,
+          "fields_failed": 17,
           "failures": [
             {
-              "pk": "alice-johnson-1010-line-1",
-              "field": "name",
-              "expected": "alice-johnson-1010-line-1",
-              "actual": "None"
+              "pk": "brian-lee-1018-line-1",
+              "field": "client_is_vip",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-1",
-              "field": "invoice_number",
-              "expected": "1010",
-              "actual": "None"
+              "pk": "brian-lee-1018-line-1",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-1",
-              "field": "invoice_total",
-              "expected": "5412.103687499999",
-              "actual": "None"
+              "pk": "brian-lee-1018-line-2",
+              "field": "client_is_vip",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-1",
-              "field": "invoice_total_paid",
-              "expected": "4770.4400000000005",
-              "actual": "None"
+              "pk": "brian-lee-1018-line-2",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-1",
-              "field": "product_sku",
-              "expected": "WIDGET-001",
-              "actual": "None"
+              "pk": "brian-lee-1037-line-1",
+              "field": "client_is_vip",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-1",
-              "field": "product_display_name",
-              "expected": "Standard Widget",
-              "actual": "None"
+              "pk": "brian-lee-1037-line-1",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-1",
-              "field": "unit_price",
-              "expected": "19.99",
-              "actual": "None"
+              "pk": "brian-lee-1037-line-2",
+              "field": "client_is_vip",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-1",
-              "field": "pre_discount",
-              "expected": "999.4999999999999",
-              "actual": "None"
+              "pk": "brian-lee-1037-line-2",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-1",
-              "field": "discount_percent",
-              "expected": "0.05",
-              "actual": "None"
+              "pk": "brian-lee-1042-line-1",
+              "field": "client_is_vip",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-1",
-              "field": "discount_amount",
-              "expected": "49.974999999999994",
-              "actual": "None"
+              "pk": "brian-lee-1042-line-1",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-1",
-              "field": "sub_total",
-              "expected": "949.5249999999999",
-              "actual": "None"
+              "pk": "brian-lee-1042-line-2",
+              "field": "client_is_vip",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-2",
-              "field": "name",
-              "expected": "alice-johnson-1010-line-2",
-              "actual": "None"
+              "pk": "brian-lee-1042-line-2",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-2",
-              "field": "invoice_number",
-              "expected": "1010",
-              "actual": "None"
+              "pk": "carla-smith-1024-line-1",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-2",
-              "field": "invoice_total",
-              "expected": "5412.103687499999",
-              "actual": "None"
+              "pk": "carla-smith-1024-line-2",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-2",
-              "field": "invoice_total_paid",
-              "expected": "4770.4400000000005",
-              "actual": "None"
+              "pk": "caroline-1045-line-1",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-2",
-              "field": "product_sku",
-              "expected": "WIDGET-002",
-              "actual": "None"
+              "pk": "caroline-1045-line-2",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
             },
             {
-              "pk": "alice-johnson-1010-line-2",
-              "field": "product_display_name",
-              "expected": "Deluxe Widget",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-line-2",
-              "field": "unit_price",
-              "expected": "39.99",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-line-2",
-              "field": "pre_discount",
-              "expected": "999.75",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-line-2",
-              "field": "discount_percent",
-              "expected": "0.05",
-              "actual": "None"
+              "pk": "caroline-1045-line-3",
+              "field": "client_hast_recent_invoices",
+              "expected": "True",
+              "actual": "False"
             }
           ]
         },
         "inventory_adjustments": {
           "fields_tested": 8,
-          "fields_passed": 0,
-          "fields_failed": 8,
-          "failures": [
-            {
-              "pk": "cable-usb-c-2026-04-22-qty1240",
-              "field": "adjustment_name",
-              "expected": "cable-usb-c-2026-04-22-qty1240",
-              "actual": "None"
-            },
-            {
-              "pk": "case-leather-2026-04-08-qty0",
-              "field": "adjustment_name",
-              "expected": "case-leather-2026-04-08-qty0",
-              "actual": "None"
-            },
-            {
-              "pk": "gadget-100-2026-04-09-qty612",
-              "field": "adjustment_name",
-              "expected": "gadget-100-2026-04-09-qty612",
-              "actual": "None"
-            },
-            {
-              "pk": "gadget-200-2026-04-06-qty75",
-              "field": "adjustment_name",
-              "expected": "gadget-200-2026-04-06-qty75",
-              "actual": "None"
-            },
-            {
-              "pk": "hub-7port-2026-04-25-qty240",
-              "field": "adjustment_name",
-              "expected": "hub-7port-2026-04-25-qty240",
-              "actual": "None"
-            },
-            {
-              "pk": "stand-alu-2026-04-16-qty92",
-              "field": "adjustment_name",
-              "expected": "stand-alu-2026-04-16-qty92",
-              "actual": "None"
-            },
-            {
-              "pk": "widget-001-2026-04-01-qty425",
-              "field": "adjustment_name",
-              "expected": "widget-001-2026-04-01-qty425",
-              "actual": "None"
-            },
-            {
-              "pk": "widget-002-2026-04-01-qty180",
-              "field": "adjustment_name",
-              "expected": "widget-002-2026-04-01-qty180",
-              "actual": "None"
-            }
-          ]
+          "fields_passed": 8,
+          "fields_failed": 0,
+          "failures": []
         },
         "payments": {
           "fields_tested": 81,
-          "fields_passed": 12,
-          "fields_failed": 69,
+          "fields_passed": 72,
+          "fields_failed": 9,
           "failures": [
             {
               "pk": "alice-johnson-1010-pmt-1",
-              "field": "name",
-              "expected": "alice-johnson-1010-pmt-1",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-1",
               "field": "invoice_date",
               "expected": "2025-10-05",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-1",
-              "field": "invoice_number",
-              "expected": "1010",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-1",
-              "field": "invoice_status",
-              "expected": "Shipped",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-1",
-              "field": "invoice_total",
-              "expected": "5412.103687499999",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-1",
-              "field": "is_completed",
-              "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-1",
-              "field": "completed_amount",
-              "expected": "1500",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-1",
-              "field": "order_amount_due",
-              "expected": "641.66",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-2",
-              "field": "name",
-              "expected": "alice-johnson-1010-pmt-2",
-              "actual": "None"
+              "actual": "2025-10-05 04:00:00-05:00"
             },
             {
               "pk": "alice-johnson-1010-pmt-2",
               "field": "invoice_date",
               "expected": "2025-10-05",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-2",
-              "field": "invoice_number",
-              "expected": "1010",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-2",
-              "field": "invoice_status",
-              "expected": "Shipped",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-2",
-              "field": "invoice_total",
-              "expected": "5412.103687499999",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-2",
-              "field": "is_completed",
-              "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-2",
-              "field": "completed_amount",
-              "expected": "3270.44",
-              "actual": "None"
-            },
-            {
-              "pk": "alice-johnson-1010-pmt-2",
-              "field": "order_amount_due",
-              "expected": "641.66",
-              "actual": "None"
-            },
-            {
-              "pk": "bob-1001-pmt-1",
-              "field": "name",
-              "expected": "bob-1001-pmt-1",
-              "actual": "None"
+              "actual": "2025-10-05 04:00:00-05:00"
             },
             {
               "pk": "bob-1001-pmt-1",
               "field": "invoice_date",
               "expected": "2025-09-15",
-              "actual": "None"
+              "actual": "2025-09-15 05:30:00-05:00"
             },
             {
-              "pk": "bob-1001-pmt-1",
-              "field": "invoice_number",
-              "expected": "1001",
-              "actual": "None"
+              "pk": "brian-lee-1018-pmt-1",
+              "field": "invoice_date",
+              "expected": "2025-11-12",
+              "actual": "2025-11-12 09:45:00-06:00"
             },
             {
-              "pk": "bob-1001-pmt-1",
-              "field": "invoice_status",
-              "expected": "Delivered",
-              "actual": "None"
+              "pk": "brian-lee-1037-pmt-1",
+              "field": "invoice_date",
+              "expected": "2026-01-28",
+              "actual": "2026-01-28 08:00:00-06:00"
+            },
+            {
+              "pk": "brian-lee-1042-pmt-1",
+              "field": "invoice_date",
+              "expected": "2026-02-20",
+              "actual": "2026-02-20 07:15:00-06:00"
+            },
+            {
+              "pk": "carla-smith-1024-pmt-1",
+              "field": "invoice_date",
+              "expected": "2025-12-01",
+              "actual": "2025-12-01 05:20:00-06:00"
+            },
+            {
+              "pk": "caroline-1045-pmt-1",
+              "field": "invoice_date",
+              "expected": "2026-03-12",
+              "actual": "2026-03-12 05:00:00-05:00"
+            },
+            {
+              "pk": "caroline-1045-pmt-2",
+              "field": "invoice_date",
+              "expected": "2026-03-12",
+              "actual": "2026-03-12 05:00:00-05:00"
             }
           ]
         },
         "addresses": {
           "fields_tested": 30,
-          "fields_passed": 6,
-          "fields_failed": 24,
-          "failures": [
-            {
-              "pk": "1200-ocean-dr-miami-fl-florida-33139",
-              "field": "name",
-              "expected": "1200 Ocean Dr, Miami, fl-flori",
-              "actual": "None"
-            },
-            {
-              "pk": "1200-ocean-dr-miami-fl-florida-33139",
-              "field": "type_of_address_is_billing_address",
-              "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "1200-ocean-dr-miami-fl-florida-33139",
-              "field": "state_code",
-              "expected": "FL",
-              "actual": "None"
-            },
-            {
-              "pk": "1200-ocean-dr-miami-fl-florida-33139",
-              "field": "state_tax_rate",
-              "expected": "0.06",
-              "actual": "None"
-            },
-            {
-              "pk": "23-hudson-lane-brooklyn-ny-new-york-11201",
-              "field": "name",
-              "expected": "23 Hudson Lane, Brooklyn, ny-n",
-              "actual": "None"
-            },
-            {
-              "pk": "23-hudson-lane-brooklyn-ny-new-york-11201",
-              "field": "type_of_address_is_billing_address",
-              "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "23-hudson-lane-brooklyn-ny-new-york-11201",
-              "field": "state_code",
-              "expected": "NY",
-              "actual": "None"
-            },
-            {
-              "pk": "23-hudson-lane-brooklyn-ny-new-york-11201",
-              "field": "state_tax_rate",
-              "expected": "0.04",
-              "actual": "None"
-            },
-            {
-              "pk": "500-pine-st-suite-200-seattle-wa-washington-98101",
-              "field": "name",
-              "expected": "500 Pine St, Suite 200, Seattl",
-              "actual": "None"
-            },
-            {
-              "pk": "500-pine-st-suite-200-seattle-wa-washington-98101",
-              "field": "type_of_address_is_billing_address",
-              "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "500-pine-st-suite-200-seattle-wa-washington-98101",
-              "field": "state_code",
-              "expected": "WA",
-              "actual": "None"
-            },
-            {
-              "pk": "500-pine-st-suite-200-seattle-wa-washington-98101",
-              "field": "state_tax_rate",
-              "expected": "0.065",
-              "actual": "None"
-            },
-            {
-              "pk": "742-evergreen-terrace-springfield-il-illinois-97477",
-              "field": "name",
-              "expected": "742 Evergreen Terrace, Springf",
-              "actual": "None"
-            },
-            {
-              "pk": "742-evergreen-terrace-springfield-il-illinois-97477",
-              "field": "type_of_address_is_billing_address",
-              "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "742-evergreen-terrace-springfield-il-illinois-97477",
-              "field": "state_code",
-              "expected": "IL",
-              "actual": "None"
-            },
-            {
-              "pk": "742-evergreen-terrace-springfield-il-illinois-97477",
-              "field": "state_tax_rate",
-              "expected": "0.0625",
-              "actual": "None"
-            },
-            {
-              "pk": "88-industrial-way-austin-tx-texas-78701",
-              "field": "name",
-              "expected": "88 Industrial Way, Austin, tx-",
-              "actual": "None"
-            },
-            {
-              "pk": "88-industrial-way-austin-tx-texas-78701",
-              "field": "type_of_address_is_billing_address",
-              "expected": "True",
-              "actual": "None"
-            },
-            {
-              "pk": "88-industrial-way-austin-tx-texas-78701",
-              "field": "state_code",
-              "expected": "TX",
-              "actual": "None"
-            },
-            {
-              "pk": "88-industrial-way-austin-tx-texas-78701",
-              "field": "state_tax_rate",
-              "expected": "0.0625",
-              "actual": "None"
-            }
-          ]
+          "fields_passed": 30,
+          "fields_failed": 0,
+          "failures": []
         },
         "states": {
           "fields_tested": 50,
-          "fields_passed": 0,
-          "fields_failed": 50,
-          "failures": [
-            {
-              "pk": "ak-alaska",
-              "field": "name",
-              "expected": "ak-alaska",
-              "actual": "None"
-            },
-            {
-              "pk": "al-alabama",
-              "field": "name",
-              "expected": "al-alabama",
-              "actual": "None"
-            },
-            {
-              "pk": "ar-arkansas",
-              "field": "name",
-              "expected": "ar-arkansas",
-              "actual": "None"
-            },
-            {
-              "pk": "az-arizona",
-              "field": "name",
-              "expected": "az-arizona",
-              "actual": "None"
-            },
-            {
-              "pk": "ca-california",
-              "field": "name",
-              "expected": "ca-california",
-              "actual": "None"
-            },
-            {
-              "pk": "co-colorado",
-              "field": "name",
-              "expected": "co-colorado",
-              "actual": "None"
-            },
-            {
-              "pk": "ct-connecticut",
-              "field": "name",
-              "expected": "ct-connecticut",
-              "actual": "None"
-            },
-            {
-              "pk": "de-delaware",
-              "field": "name",
-              "expected": "de-delaware",
-              "actual": "None"
-            },
-            {
-              "pk": "fl-florida",
-              "field": "name",
-              "expected": "fl-florida",
-              "actual": "None"
-            },
-            {
-              "pk": "ga-georgia",
-              "field": "name",
-              "expected": "ga-georgia",
-              "actual": "None"
-            },
-            {
-              "pk": "hi-hawaii",
-              "field": "name",
-              "expected": "hi-hawaii",
-              "actual": "None"
-            },
-            {
-              "pk": "ia-iowa",
-              "field": "name",
-              "expected": "ia-iowa",
-              "actual": "None"
-            },
-            {
-              "pk": "id-idaho",
-              "field": "name",
-              "expected": "id-idaho",
-              "actual": "None"
-            },
-            {
-              "pk": "il-illinois",
-              "field": "name",
-              "expected": "il-illinois",
-              "actual": "None"
-            },
-            {
-              "pk": "in-indiana",
-              "field": "name",
-              "expected": "in-indiana",
-              "actual": "None"
-            },
-            {
-              "pk": "ks-kansas",
-              "field": "name",
-              "expected": "ks-kansas",
-              "actual": "None"
-            },
-            {
-              "pk": "ky-kentucky",
-              "field": "name",
-              "expected": "ky-kentucky",
-              "actual": "None"
-            },
-            {
-              "pk": "la-louisiana",
-              "field": "name",
-              "expected": "la-louisiana",
-              "actual": "None"
-            },
-            {
-              "pk": "ma-massachusetts",
-              "field": "name",
-              "expected": "ma-massachusetts",
-              "actual": "None"
-            },
-            {
-              "pk": "md-maryland",
-              "field": "name",
-              "expected": "md-maryland",
-              "actual": "None"
-            }
-          ]
+          "fields_passed": 50,
+          "fields_failed": 0,
+          "failures": []
         }
       },
       "error": null,
       "run_metadata": {
         "last_run": {
           "status": "success",
-          "duration_seconds": 1.0,
+          "duration_seconds": 0.0,
           "exit_code": 0,
-          "score": 90.87193460490464
+          "score": 90.87193460490464,
+          "test_results": {
+            "total_fields_tested": 734,
+            "fields_passed": 667,
+            "fields_failed": 67,
+            "score": 90.87193460490464
+          }
         },
         "last_successful_run": null
       },

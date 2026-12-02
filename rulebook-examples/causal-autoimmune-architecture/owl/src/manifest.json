@@ -1983,5 +1983,15 @@
         "inherits": []
       }
     ]
-  }
+  },
+  "closures": [
+    {
+      "table": "StateTransitionRules",
+      "field": "ProgressionClosure",
+      "edgeTable": "StateTransitionRules",
+      "fromField": "FromState",
+      "toField": "ToState",
+      "property": "https://w3id.org/effortless-ntwf#progression"
+    }
+  ]
 }

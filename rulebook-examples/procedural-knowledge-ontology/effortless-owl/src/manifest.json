@@ -25967,5 +25967,23 @@
         "inherits": []
       }
     ]
-  }
+  },
+  "closures": [
+    {
+      "table": "StepTransitions",
+      "field": "LeadsToClosure",
+      "edgeTable": "StepTransitions",
+      "fromField": "FromStep",
+      "toField": "ToStep",
+      "property": "https://example.org/pko-native-procedural-knowledge-rulebook#leadsTo"
+    },
+    {
+      "table": "ArtifactHandoffs",
+      "field": "HandoffClosure",
+      "edgeTable": "ArtifactHandoffs",
+      "fromField": "FromStep",
+      "toField": "ToStep",
+      "property": "https://example.org/pko-native-procedural-knowledge-rulebook#handoff"
+    }
+  ]
 }
