@@ -27,11 +27,11 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { spawnSync } from 'node:child_process';
-import { PROJECT, startApp, committedHub } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 
 const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
 function copyOfHub() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-concepts-hub-'));
+  const dir = tempDir('southpark-concepts-hub-');
   const file = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(HUB, file);
   return file;
@@ -232,7 +232,7 @@ test('Excel, both ways, on the concept rulebook: a cell edited in the concept wo
     assert.equal(exported.result.file, 'talismans-southpark-ontology-concepts.xlsx');
     const download = await fetch(`${base}/api/admin/jobs/concept-export/download`);
     assert.equal(download.status, 200, 'the finished export downloads');
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-concepts-xlsx-'));
+    const dir = tempDir('southpark-concepts-xlsx-');
     const original = path.join(dir, 'exported.xlsx'), edited = path.join(dir, 'edited.xlsx');
     fs.writeFileSync(original, Buffer.from(await download.arrayBuffer()));
     const sheets = spawnSync('python3', ['-c', 'import sys, zipfile, re; print(",".join(re.findall(r\'<sheet [^>]*name="([^"]+)"\', zipfile.ZipFile(sys.argv[1]).read("xl/workbook.xml").decode())))', original], { encoding: 'utf8' });

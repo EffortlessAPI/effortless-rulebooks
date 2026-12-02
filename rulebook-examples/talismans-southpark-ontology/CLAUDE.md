@@ -400,6 +400,10 @@ store and no rule engine. Its README maps each fact and rule to its field.
   so in the mapping's own order the row just edited jumped to the end (owner, 2026-12-01: "always sort by the id or
   name column"). Tab 2 shows the file's own order, which an edit never changes. `node --test
   testing/app/admin-page.test.mjs` holds all three pages.
+- **A test asks `tempDir(prefix)` (in `testing/her-app/lib.mjs`) for a temporary folder, and never calls
+  `fs.mkdtempSync` itself**: the folder is removed when the test's process ends. Until 2026-12-02 no test removed
+  its folders; 2,486 of them (1.8 GB) filled the disk, Docker Desktop stopped and a test failed with "No space left
+  on device". `node --test testing/app/temp-folders.test.mjs` holds it.
 - **Tests start from the committed rulebooks** (`committed`, `committedHub` and `startApp` in
   `testing/her-app/lib.mjs`), never from the project's own files, which hold whatever was last saved.
 - **Make v1 writes stored rows only** (`writeHub` in `app/lib/hub.mjs`): never schema, never computed

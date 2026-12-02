@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { committed, committedHub, startApp, loadDatabase, downloadHerPage, herPage, readHer, ourApp, readOurs } from '../her-app/lib.mjs';
+import { committed, committedHub, startApp, loadDatabase, downloadHerPage, herPage, readHer, ourApp, readOurs, tempDir } from '../her-app/lib.mjs';
 
 const HUB_NAME = 'effortless-rulebook.json';
 const MODEL_NAME = 'talismans-southpark-sdlaf-rulebook.json';
@@ -26,7 +26,7 @@ const PORT = 43299;
 // An app on the committed three files, in a folder of its own. env: more settings (DATABASE_URL to
 // start again on the database of an app before).
 async function app({ dir, hubText, env = {} } = {}) {
-  dir ??= fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-versions-'));
+  dir ??= tempDir('southpark-versions-');
   const hub = path.join(dir, HUB_NAME);
   if (!fs.existsSync(hub)) fs.writeFileSync(hub, hubText ?? fs.readFileSync(committedHub(), 'utf8'));
   for (const [name, source] of [[MODEL_NAME, `talismans-southpark-sdlaf/effortless-rulebook/${MODEL_NAME}`], [CONCEPT_NAME, `concept-rulebook/${CONCEPT_NAME}`]]) {

@@ -5,6 +5,7 @@
 //   await page.until('document.querySelector("#grid tbody tr")');
 //   await page.run('document.querySelector("#add-row").click()');
 //   await page.close();
+import { tempDir } from '../her-app/lib.mjs';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import fs from 'node:fs';
@@ -15,7 +16,7 @@ const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Conte
 
 export async function openPage(url, { timeoutMs = 20000 } = {}) {
   if (!fs.existsSync(CHROME)) throw new Error(`No Chrome at ${CHROME}: set CHROME_PATH to run the page tests`);
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-chrome-'));
+  const profile = tempDir('southpark-chrome-');
   const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check',
     `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
   let log = '';

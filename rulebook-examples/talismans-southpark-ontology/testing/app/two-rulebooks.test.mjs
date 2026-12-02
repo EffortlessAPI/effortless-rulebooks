@@ -24,7 +24,7 @@ import { createExplainer } from '../../app/lib/explainer.mjs';
 import { syncCandidates } from '../../app/lib/candidates.mjs';
 import { project, stated, state, outcome, createSdlaf, patterns } from '../../app/lib/sdlaf.mjs';
 import { spawnSync, execFileSync } from 'node:child_process';
-import { PROJECT, startApp, committed, committedHub } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committed, committedHub, tempDir } from '../her-app/lib.mjs';
 
 const REPO = path.resolve(PROJECT, '../..');
 const SDLAF_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
@@ -33,7 +33,7 @@ const SDLAF = process.env.SOUTHPARK_SDLAF ? path.resolve(process.env.SOUTHPARK_S
 // A folder with a copy of the ontology rulebook for an app to run on. The app copies the committed model beside it
 // by itself; a model named by SOUTHPARK_SDLAF is put there first, so the app runs on that one.
 function appFolder(name) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), name));
+  const dir = tempDir(name);
   const hubFile = path.join(dir, path.basename(HUB)), modelFile = path.join(dir, path.basename(SDLAF));
   fs.copyFileSync(HUB, hubFile);
   if (process.env.SOUTHPARK_SDLAF) fs.copyFileSync(SDLAF, modelFile);
@@ -42,7 +42,7 @@ function appFolder(name) {
 
 // Both rulebooks as temporary copies, each with its own generated TypeScript as the engine.
 function world() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-two-'));
+  const dir = tempDir('southpark-two-');
   const copy = (file) => { const to = path.join(dir, path.basename(file)); fs.copyFileSync(file, to); return to; };
   const hub = new Workspace(copy(HUB)), sdlaf = new Workspace(copy(SDLAF));
   const explainer = createExplainer({ ws: hub });
