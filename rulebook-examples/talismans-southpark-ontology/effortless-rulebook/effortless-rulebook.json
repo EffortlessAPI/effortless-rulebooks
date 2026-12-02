@@ -1979,14 +1979,19 @@
       { "PageTextId": "peek-redrawn", "Text": "Redrawn {time}", "Name": "peek-redrawn" },
       { "PageTextId": "peek-open-tab", "Text": "Open it as tab 1", "Name": "peek-open-tab" },
       { "PageTextId": "back-to", "Text": "Back to {tab}", "Name": "back-to" },
-      { "PageTextId": "hood-line", "Text": "{stated} facts in effect · {conclusions} conclusions · {consistent}", "Name": "hood-line" },
+      { "PageTextId": "hood-line", "Text": "{stated} facts in effect · {conclusions} conclusions · {consistent} · {complete}", "Name": "hood-line" },
       { "PageTextId": "hood-inconsistent", "Text": "a contradiction", "Name": "hood-inconsistent" },
       { "PageTextId": "editor-unavailable", "Text": "Not available on this site: the editor runs in Docker, which only the project's own preview has.", "Name": "editor-unavailable" },
       { "PageTextId": "editor-unavailable-page", "Text": "The rulebook editor runs in its own Docker container, and a published site has none. It is part of the project's preview in Effortless. Here, the ontology and concept forms edit every table, and Excel (under More) takes a whole workbook out and back in.", "Name": "editor-unavailable-page" },
       { "PageTextId": "file-taken-model", "Text": "Rulebook v{number}: {file} was saved from outside this app (the model's rulebook editor, or by hand) and {rows} of its rows were taken into the ontology.", "Name": "file-taken-model" },
       { "PageTextId": "file-model-waiting-unsaved", "Text": "The model's rulebook file ({file}) was saved from outside, but there are unsaved changes here, so it was not loaded by itself. Save or discard them and it is taken in.", "Name": "file-model-waiting-unsaved" },
       { "PageTextId": "file-model-held-base", "Text": "The model's rulebook file ({file}) was saved from outside, but it is not of rulebook v{number}, so loading it would undo what was saved since. Make v{number} the new version 1 first, or bring its changes in by Excel.", "Name": "file-model-held-base" },
-      { "PageTextId": "file-model-refused", "Text": "The model's rulebook file ({file}) was saved from outside but could not be taken in: {reason}", "Name": "file-model-refused" }
+      { "PageTextId": "file-model-refused", "Text": "The model's rulebook file ({file}) was saved from outside but could not be taken in: {reason}", "Name": "file-model-refused" },
+      { "PageTextId": "hood-complete", "Text": "nothing left to conclude", "Name": "hood-complete" },
+      { "PageTextId": "hood-incomplete", "Text": "{count} more to conclude", "Name": "hood-incomplete" },
+      { "PageTextId": "incomplete-note", "Text": "The rules that are switched on conclude {count} more facts than this page shows: it applies every rule six times over, and these need more. What is shown is right; the list is not finished.", "Name": "incomplete-note" },
+      { "PageTextId": "rules-added-note", "Text": "Two more rules, added by this rebuild. Her page has the five above.", "Name": "rules-added-note" },
+      { "PageTextId": "focus-descendants", "Text": "descendants", "Name": "focus-descendants" }
     ]
   },
   "Engines": {
