@@ -140,7 +140,27 @@ def _compare_operands(left, right):
         return left, right
     if isinstance(left, bool) and isinstance(right, bool):
         return left, right
+    if isinstance(left, datetime.date) or isinstance(right, datetime.date):
+        return _instants(left, right)
     return None
+
+
+def _instants(left, right):
+    """(left, right) as instants when one is a date or datetime a formula computed and
+    the other is one too, or text that starts YYYY-MM-DD (a stored date); else None. A
+    reading with no time is its midnight and one with no offset is in erbTimezone, as
+    the oracle compares a date with a timestamptz."""
+    pair = []
+    for value in (left, right):
+        if isinstance(value, str) and not re.match(r'^\s*\d{4}-\d{2}-\d{2}', value):
+            return None
+        if not isinstance(value, (str, datetime.date)):
+            return None
+        try:
+            pair.append(_as_datetime(value))
+        except ValueError:
+            return None
+    return pair[0], pair[1]
 
 
 _TRUE_SPELLINGS = ('t', 'true', 'y', 'yes', 'on', '1')
@@ -284,6 +304,15 @@ def erb_find(needle, haystack, start=None):
     return str(haystack).find(str(needle)) + 1
 
 
+def erb_not_found(position):
+    """ISERROR(FIND(...)) / ISERROR(SEARCH(...)): the text is not there. FIND gives 0 for
+    that and raises nothing, so the oracle reads this ISERROR as `position = 0`: TRUE when
+    absent, FALSE when found, NULL when the position is NULL (a blank text)."""
+    if position is None:
+        return None
+    return position == 0
+
+
 def erb_round(value, digits=0):
     """ROUND half away from zero, as SQL ROUND does. NULL propagates."""
     if value is None or value == '':
@@ -303,9 +332,13 @@ def erb_roundup(value, digits=0):
 
 
 def erb_integer(value):
-    """A value on a field declared integer: half away from zero, as ::integer casts."""
-    if value is None or isinstance(value, bool):
+    """A value on a field declared integer: half away from zero, as ::integer casts.
+    A boolean is 1 or 0 (the oracle: CASE WHEN ... THEN 1 ELSE 0 END), so the field
+    holds a number and arithmetic on it reads that number."""
+    if value is None:
         return value
+    if isinstance(value, bool):
+        return 1 if value else 0
     number = _to_number(value)
     if number is None:
         return value
@@ -423,8 +456,14 @@ def erb_json_value(value):
 
 
 def erb_date_or_none(value):
-    """A naive datetime for text that starts YYYY-MM-DD, else None — the test that
-    decides whether `+`/`-` is date arithmetic."""
+    """A naive datetime for a date, a datetime, or text that starts YYYY-MM-DD, else
+    None — the test that decides whether `+`/`-` is date arithmetic. A date another
+    formula computed (DATEVALUE(...), a date plus days) arrives here as a date or a
+    datetime, not as text, and is as much a date."""
+    if isinstance(value, datetime.datetime):
+        return value.replace(tzinfo=None)
+    if isinstance(value, datetime.date):
+        return datetime.datetime.combine(value, datetime.time())
     if isinstance(value, str):
         s = value.strip()
         if re.match(r'^\d{4}-\d{2}-\d{2}', s):

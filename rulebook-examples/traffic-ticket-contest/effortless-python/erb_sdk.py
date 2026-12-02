@@ -258,7 +258,7 @@ def calc_platform_naviation_admin_can_create(admin_crud):
     
     Formula: =IF({{AdminCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("C",{{AdminCRUD}}))))
     """
-    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('C', _erb.erb_nullif(admin_crud)))))))
+    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('C', _erb.erb_nullif(admin_crud))))))
 
 def calc_platform_naviation_admin_can_read(admin_crud):
     """
@@ -266,7 +266,7 @@ def calc_platform_naviation_admin_can_read(admin_crud):
     
     Formula: =IF({{AdminCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("R",{{AdminCRUD}}))))
     """
-    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('R', _erb.erb_nullif(admin_crud)))))))
+    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('R', _erb.erb_nullif(admin_crud))))))
 
 def calc_platform_naviation_admin_can_update(admin_crud):
     """
@@ -274,7 +274,7 @@ def calc_platform_naviation_admin_can_update(admin_crud):
     
     Formula: =IF({{AdminCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("U",{{AdminCRUD}}))))
     """
-    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('U', _erb.erb_nullif(admin_crud)))))))
+    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('U', _erb.erb_nullif(admin_crud))))))
 
 def calc_platform_naviation_admin_can_delete(admin_crud):
     """
@@ -282,7 +282,7 @@ def calc_platform_naviation_admin_can_delete(admin_crud):
     
     Formula: =IF({{AdminCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("D",{{AdminCRUD}}))))
     """
-    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('D', _erb.erb_nullif(admin_crud)))))))
+    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('D', _erb.erb_nullif(admin_crud))))))
 
 def calc_platform_naviation_manager_can_create(manager_crud):
     """
@@ -290,7 +290,7 @@ def calc_platform_naviation_manager_can_create(manager_crud):
     
     Formula: =IF({{ManagerCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("C",{{ManagerCRUD}}))))
     """
-    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('C', _erb.erb_nullif(manager_crud)))))))
+    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('C', _erb.erb_nullif(manager_crud))))))
 
 def calc_platform_naviation_manager_can_read(manager_crud):
     """
@@ -298,7 +298,7 @@ def calc_platform_naviation_manager_can_read(manager_crud):
     
     Formula: =IF({{ManagerCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("R",{{ManagerCRUD}}))))
     """
-    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('R', _erb.erb_nullif(manager_crud)))))))
+    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('R', _erb.erb_nullif(manager_crud))))))
 
 def calc_platform_naviation_manager_can_update(manager_crud):
     """
@@ -306,7 +306,7 @@ def calc_platform_naviation_manager_can_update(manager_crud):
     
     Formula: =IF({{ManagerCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("U",{{ManagerCRUD}}))))
     """
-    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('U', _erb.erb_nullif(manager_crud)))))))
+    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('U', _erb.erb_nullif(manager_crud))))))
 
 def calc_platform_naviation_manager_can_delete(manager_crud):
     """
@@ -314,7 +314,7 @@ def calc_platform_naviation_manager_can_delete(manager_crud):
     
     Formula: =IF({{ManagerCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("D",{{ManagerCRUD}}))))
     """
-    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('D', _erb.erb_nullif(manager_crud)))))))
+    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('D', _erb.erb_nullif(manager_crud))))))
 
 def calc_platform_naviation_representative_can_create(representative_crud):
     """
@@ -322,7 +322,7 @@ def calc_platform_naviation_representative_can_create(representative_crud):
     
     Formula: =IF({{RepresentativeCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("C",{{RepresentativeCRUD}}))))
     """
-    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('C', _erb.erb_nullif(representative_crud)))))))
+    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('C', _erb.erb_nullif(representative_crud))))))
 
 def calc_platform_naviation_representative_can_read(representative_crud):
     """
@@ -330,7 +330,7 @@ def calc_platform_naviation_representative_can_read(representative_crud):
     
     Formula: =IF({{RepresentativeCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("R",{{RepresentativeCRUD}}))))
     """
-    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('R', _erb.erb_nullif(representative_crud)))))))
+    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('R', _erb.erb_nullif(representative_crud))))))
 
 def calc_platform_naviation_representative_can_update(representative_crud):
     """
@@ -338,7 +338,7 @@ def calc_platform_naviation_representative_can_update(representative_crud):
     
     Formula: =IF({{RepresentativeCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("U",{{RepresentativeCRUD}}))))
     """
-    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('U', _erb.erb_nullif(representative_crud)))))))
+    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('U', _erb.erb_nullif(representative_crud))))))
 
 def calc_platform_naviation_representative_can_delete(representative_crud):
     """
@@ -346,7 +346,7 @@ def calc_platform_naviation_representative_can_delete(representative_crud):
     
     Formula: =IF({{RepresentativeCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("D",{{RepresentativeCRUD}}))))
     """
-    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('D', _erb.erb_nullif(representative_crud)))))))
+    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('D', _erb.erb_nullif(representative_crud))))))
 
 def calc_platform_naviation_external_llm_can_create(external_llm_crud):
     """
@@ -354,7 +354,7 @@ def calc_platform_naviation_external_llm_can_create(external_llm_crud):
     
     Formula: =IF({{ExternalLlmCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("C",{{ExternalLlmCRUD}}))))
     """
-    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('C', _erb.erb_nullif(external_llm_crud)))))))
+    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('C', _erb.erb_nullif(external_llm_crud))))))
 
 def calc_platform_naviation_external_llm_can_read(external_llm_crud):
     """
@@ -362,7 +362,7 @@ def calc_platform_naviation_external_llm_can_read(external_llm_crud):
     
     Formula: =IF({{ExternalLlmCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("R",{{ExternalLlmCRUD}}))))
     """
-    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('R', _erb.erb_nullif(external_llm_crud)))))))
+    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('R', _erb.erb_nullif(external_llm_crud))))))
 
 def calc_platform_naviation_external_llm_can_update(external_llm_crud):
     """
@@ -370,7 +370,7 @@ def calc_platform_naviation_external_llm_can_update(external_llm_crud):
     
     Formula: =IF({{ExternalLlmCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("U",{{ExternalLlmCRUD}}))))
     """
-    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('U', _erb.erb_nullif(external_llm_crud)))))))
+    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('U', _erb.erb_nullif(external_llm_crud))))))
 
 def calc_platform_naviation_external_llm_can_delete(external_llm_crud):
     """
@@ -378,7 +378,7 @@ def calc_platform_naviation_external_llm_can_delete(external_llm_crud):
     
     Formula: =IF({{ExternalLlmCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("D",{{ExternalLlmCRUD}}))))
     """
-    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('D', _erb.erb_nullif(external_llm_crud)))))))
+    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('D', _erb.erb_nullif(external_llm_crud))))))
 
 def calc_platform_naviation_depth(parent_route_key, route_key):
     """
@@ -1471,7 +1471,7 @@ def calc_erb_tables_admin_can_create(admin_crud):
     
     Formula: =IF({{AdminCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("C",{{AdminCRUD}}))))
     """
-    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('C', _erb.erb_nullif(admin_crud)))))))
+    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('C', _erb.erb_nullif(admin_crud))))))
 
 def calc_erb_tables_admin_can_read(admin_crud):
     """
@@ -1479,7 +1479,7 @@ def calc_erb_tables_admin_can_read(admin_crud):
     
     Formula: =IF({{AdminCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("R",{{AdminCRUD}}))))
     """
-    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('R', _erb.erb_nullif(admin_crud)))))))
+    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('R', _erb.erb_nullif(admin_crud))))))
 
 def calc_erb_tables_admin_can_update(admin_crud):
     """
@@ -1487,7 +1487,7 @@ def calc_erb_tables_admin_can_update(admin_crud):
     
     Formula: =IF({{AdminCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("U",{{AdminCRUD}}))))
     """
-    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('U', _erb.erb_nullif(admin_crud)))))))
+    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('U', _erb.erb_nullif(admin_crud))))))
 
 def calc_erb_tables_admin_can_delete(admin_crud):
     """
@@ -1495,7 +1495,7 @@ def calc_erb_tables_admin_can_delete(admin_crud):
     
     Formula: =IF({{AdminCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("D",{{AdminCRUD}}))))
     """
-    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('D', _erb.erb_nullif(admin_crud)))))))
+    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('D', _erb.erb_nullif(admin_crud))))))
 
 def calc_erb_tables_manager_can_create(manager_crud):
     """
@@ -1503,7 +1503,7 @@ def calc_erb_tables_manager_can_create(manager_crud):
     
     Formula: =IF({{ManagerCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("C",{{ManagerCRUD}}))))
     """
-    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('C', _erb.erb_nullif(manager_crud)))))))
+    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('C', _erb.erb_nullif(manager_crud))))))
 
 def calc_erb_tables_manager_can_read(manager_crud):
     """
@@ -1511,7 +1511,7 @@ def calc_erb_tables_manager_can_read(manager_crud):
     
     Formula: =IF({{ManagerCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("R",{{ManagerCRUD}}))))
     """
-    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('R', _erb.erb_nullif(manager_crud)))))))
+    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('R', _erb.erb_nullif(manager_crud))))))
 
 def calc_erb_tables_manager_can_update(manager_crud):
     """
@@ -1519,7 +1519,7 @@ def calc_erb_tables_manager_can_update(manager_crud):
     
     Formula: =IF({{ManagerCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("U",{{ManagerCRUD}}))))
     """
-    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('U', _erb.erb_nullif(manager_crud)))))))
+    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('U', _erb.erb_nullif(manager_crud))))))
 
 def calc_erb_tables_manager_can_delete(manager_crud):
     """
@@ -1527,7 +1527,7 @@ def calc_erb_tables_manager_can_delete(manager_crud):
     
     Formula: =IF({{ManagerCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("D",{{ManagerCRUD}}))))
     """
-    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('D', _erb.erb_nullif(manager_crud)))))))
+    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('D', _erb.erb_nullif(manager_crud))))))
 
 def calc_erb_tables_representative_can_create(representative_crud):
     """
@@ -1535,7 +1535,7 @@ def calc_erb_tables_representative_can_create(representative_crud):
     
     Formula: =IF({{RepresentativeCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("C",{{RepresentativeCRUD}}))))
     """
-    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('C', _erb.erb_nullif(representative_crud)))))))
+    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('C', _erb.erb_nullif(representative_crud))))))
 
 def calc_erb_tables_representative_can_read(representative_crud):
     """
@@ -1543,7 +1543,7 @@ def calc_erb_tables_representative_can_read(representative_crud):
     
     Formula: =IF({{RepresentativeCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("R",{{RepresentativeCRUD}}))))
     """
-    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('R', _erb.erb_nullif(representative_crud)))))))
+    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('R', _erb.erb_nullif(representative_crud))))))
 
 def calc_erb_tables_representative_can_update(representative_crud):
     """
@@ -1551,7 +1551,7 @@ def calc_erb_tables_representative_can_update(representative_crud):
     
     Formula: =IF({{RepresentativeCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("U",{{RepresentativeCRUD}}))))
     """
-    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('U', _erb.erb_nullif(representative_crud)))))))
+    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('U', _erb.erb_nullif(representative_crud))))))
 
 def calc_erb_tables_representative_can_delete(representative_crud):
     """
@@ -1559,7 +1559,7 @@ def calc_erb_tables_representative_can_delete(representative_crud):
     
     Formula: =IF({{RepresentativeCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("D",{{RepresentativeCRUD}}))))
     """
-    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('D', _erb.erb_nullif(representative_crud)))))))
+    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('D', _erb.erb_nullif(representative_crud))))))
 
 def calc_erb_tables_external_llm_can_create(external_llm_crud):
     """
@@ -1567,7 +1567,7 @@ def calc_erb_tables_external_llm_can_create(external_llm_crud):
     
     Formula: =IF({{ExternalLlmCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("C",{{ExternalLlmCRUD}}))))
     """
-    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('C', _erb.erb_nullif(external_llm_crud)))))))
+    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('C', _erb.erb_nullif(external_llm_crud))))))
 
 def calc_erb_tables_external_llm_can_read(external_llm_crud):
     """
@@ -1575,7 +1575,7 @@ def calc_erb_tables_external_llm_can_read(external_llm_crud):
     
     Formula: =IF({{ExternalLlmCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("R",{{ExternalLlmCRUD}}))))
     """
-    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('R', _erb.erb_nullif(external_llm_crud)))))))
+    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('R', _erb.erb_nullif(external_llm_crud))))))
 
 def calc_erb_tables_external_llm_can_update(external_llm_crud):
     """
@@ -1583,7 +1583,7 @@ def calc_erb_tables_external_llm_can_update(external_llm_crud):
     
     Formula: =IF({{ExternalLlmCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("U",{{ExternalLlmCRUD}}))))
     """
-    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('U', _erb.erb_nullif(external_llm_crud)))))))
+    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('U', _erb.erb_nullif(external_llm_crud))))))
 
 def calc_erb_tables_external_llm_can_delete(external_llm_crud):
     """
@@ -1591,7 +1591,7 @@ def calc_erb_tables_external_llm_can_delete(external_llm_crud):
     
     Formula: =IF({{ExternalLlmCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("D",{{ExternalLlmCRUD}}))))
     """
-    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('D', _erb.erb_nullif(external_llm_crud)))))))
+    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('D', _erb.erb_nullif(external_llm_crud))))))
 
 
 def compute_erb_tables_fields(record: dict) -> dict:
@@ -1720,7 +1720,7 @@ def calc_erb_fields_admin_can_create(admin_crud):
     
     Formula: =IF({{AdminCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("C",{{AdminCRUD}}))))
     """
-    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('C', _erb.erb_nullif(admin_crud)))))))
+    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('C', _erb.erb_nullif(admin_crud))))))
 
 def calc_erb_fields_admin_can_read(admin_crud):
     """
@@ -1728,7 +1728,7 @@ def calc_erb_fields_admin_can_read(admin_crud):
     
     Formula: =IF({{AdminCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("R",{{AdminCRUD}}))))
     """
-    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('R', _erb.erb_nullif(admin_crud)))))))
+    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('R', _erb.erb_nullif(admin_crud))))))
 
 def calc_erb_fields_admin_can_update(admin_crud):
     """
@@ -1736,7 +1736,7 @@ def calc_erb_fields_admin_can_update(admin_crud):
     
     Formula: =IF({{AdminCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("U",{{AdminCRUD}}))))
     """
-    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('U', _erb.erb_nullif(admin_crud)))))))
+    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('U', _erb.erb_nullif(admin_crud))))))
 
 def calc_erb_fields_admin_can_delete(admin_crud):
     """
@@ -1744,7 +1744,7 @@ def calc_erb_fields_admin_can_delete(admin_crud):
     
     Formula: =IF({{AdminCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("D",{{AdminCRUD}}))))
     """
-    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('D', _erb.erb_nullif(admin_crud)))))))
+    return (None if _erb.erb_bool3((admin_crud is None or admin_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('D', _erb.erb_nullif(admin_crud))))))
 
 def calc_erb_fields_manager_can_create(manager_crud):
     """
@@ -1752,7 +1752,7 @@ def calc_erb_fields_manager_can_create(manager_crud):
     
     Formula: =IF({{ManagerCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("C",{{ManagerCRUD}}))))
     """
-    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('C', _erb.erb_nullif(manager_crud)))))))
+    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('C', _erb.erb_nullif(manager_crud))))))
 
 def calc_erb_fields_manager_can_read(manager_crud):
     """
@@ -1760,7 +1760,7 @@ def calc_erb_fields_manager_can_read(manager_crud):
     
     Formula: =IF({{ManagerCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("R",{{ManagerCRUD}}))))
     """
-    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('R', _erb.erb_nullif(manager_crud)))))))
+    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('R', _erb.erb_nullif(manager_crud))))))
 
 def calc_erb_fields_manager_can_update(manager_crud):
     """
@@ -1768,7 +1768,7 @@ def calc_erb_fields_manager_can_update(manager_crud):
     
     Formula: =IF({{ManagerCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("U",{{ManagerCRUD}}))))
     """
-    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('U', _erb.erb_nullif(manager_crud)))))))
+    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('U', _erb.erb_nullif(manager_crud))))))
 
 def calc_erb_fields_manager_can_delete(manager_crud):
     """
@@ -1776,7 +1776,7 @@ def calc_erb_fields_manager_can_delete(manager_crud):
     
     Formula: =IF({{ManagerCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("D",{{ManagerCRUD}}))))
     """
-    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('D', _erb.erb_nullif(manager_crud)))))))
+    return (None if _erb.erb_bool3((manager_crud is None or manager_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('D', _erb.erb_nullif(manager_crud))))))
 
 def calc_erb_fields_representative_can_create(representative_crud):
     """
@@ -1784,7 +1784,7 @@ def calc_erb_fields_representative_can_create(representative_crud):
     
     Formula: =IF({{RepresentativeCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("C",{{RepresentativeCRUD}}))))
     """
-    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('C', _erb.erb_nullif(representative_crud)))))))
+    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('C', _erb.erb_nullif(representative_crud))))))
 
 def calc_erb_fields_representative_can_read(representative_crud):
     """
@@ -1792,7 +1792,7 @@ def calc_erb_fields_representative_can_read(representative_crud):
     
     Formula: =IF({{RepresentativeCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("R",{{RepresentativeCRUD}}))))
     """
-    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('R', _erb.erb_nullif(representative_crud)))))))
+    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('R', _erb.erb_nullif(representative_crud))))))
 
 def calc_erb_fields_representative_can_update(representative_crud):
     """
@@ -1800,7 +1800,7 @@ def calc_erb_fields_representative_can_update(representative_crud):
     
     Formula: =IF({{RepresentativeCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("U",{{RepresentativeCRUD}}))))
     """
-    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('U', _erb.erb_nullif(representative_crud)))))))
+    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('U', _erb.erb_nullif(representative_crud))))))
 
 def calc_erb_fields_representative_can_delete(representative_crud):
     """
@@ -1808,7 +1808,7 @@ def calc_erb_fields_representative_can_delete(representative_crud):
     
     Formula: =IF({{RepresentativeCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("D",{{RepresentativeCRUD}}))))
     """
-    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('D', _erb.erb_nullif(representative_crud)))))))
+    return (None if _erb.erb_bool3((representative_crud is None or representative_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('D', _erb.erb_nullif(representative_crud))))))
 
 def calc_erb_fields_external_llm_can_create(external_llm_crud):
     """
@@ -1816,7 +1816,7 @@ def calc_erb_fields_external_llm_can_create(external_llm_crud):
     
     Formula: =IF({{ExternalLlmCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("C",{{ExternalLlmCRUD}}))))
     """
-    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('C', _erb.erb_nullif(external_llm_crud)))))))
+    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('C', _erb.erb_nullif(external_llm_crud))))))
 
 def calc_erb_fields_external_llm_can_read(external_llm_crud):
     """
@@ -1824,7 +1824,7 @@ def calc_erb_fields_external_llm_can_read(external_llm_crud):
     
     Formula: =IF({{ExternalLlmCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("R",{{ExternalLlmCRUD}}))))
     """
-    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('R', _erb.erb_nullif(external_llm_crud)))))))
+    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('R', _erb.erb_nullif(external_llm_crud))))))
 
 def calc_erb_fields_external_llm_can_update(external_llm_crud):
     """
@@ -1832,7 +1832,7 @@ def calc_erb_fields_external_llm_can_update(external_llm_crud):
     
     Formula: =IF({{ExternalLlmCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("U",{{ExternalLlmCRUD}}))))
     """
-    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('U', _erb.erb_nullif(external_llm_crud)))))))
+    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('U', _erb.erb_nullif(external_llm_crud))))))
 
 def calc_erb_fields_external_llm_can_delete(external_llm_crud):
     """
@@ -1840,7 +1840,7 @@ def calc_erb_fields_external_llm_can_delete(external_llm_crud):
     
     Formula: =IF({{ExternalLlmCRUD}}=BLANK(),BLANK(),NOT(ISERROR(FIND("D",{{ExternalLlmCRUD}}))))
     """
-    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_is_error(lambda: (_erb.erb_find('D', _erb.erb_nullif(external_llm_crud)))))))
+    return (None if _erb.erb_bool3((external_llm_crud is None or external_llm_crud == "")) else _erb.erb_not(_erb.erb_bool3(_erb.erb_not_found(_erb.erb_find('D', _erb.erb_nullif(external_llm_crud))))))
 
 
 def compute_erb_fields_fields(record: dict) -> dict:
@@ -3222,14 +3222,14 @@ ERB_TABLES = [
      'compute': compute_audit_log_entries_fields,
      'fields': ['audit_log_entrie_id', 'name', 'citation', 'actor', 'timestamp', 'action_type', 'from_value', 'to_value', 'reason', 'is_override_action', 'entry_age_hours', 'source', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'is_override_action': 'boolean', 'entry_age_hours': 'integer'},
-     'calculated': {'name', 'is_override_action', 'entry_age_hours'},
+     'calculated': {'entry_age_hours', 'name', 'is_override_action'},
      'lookups': [],
      'aggregations': []},
     {'name': 'PlatformNaviation', 'file': 'platform_naviation', 'rulebook_rows': 40, 'key': 'platform_naviation_id',
      'compute': compute_platform_naviation_fields,
      'fields': ['platform_naviation_id', 'name', 'display_name', 'route', 'description', 'sort_order', 'parent_route_key', 'route_key', 'nav_level', 'role_visibility', 'primary_table', 'erb_package', 'package_is_active', 'package_is_licensed', 'primary_view', 'business_rule_refs', 'build_phase', 'status', 'is_licensed', 'requires_claim_context', 'pin_to_top', 'is_dynamic', 'icon_hint', 'admin_crud', 'manager_crud', 'representative_crud', 'external_llm_crud', 'admin_can_create', 'admin_can_read', 'admin_can_update', 'admin_can_delete', 'manager_can_create', 'manager_can_read', 'manager_can_update', 'manager_can_delete', 'representative_can_create', 'representative_can_read', 'representative_can_update', 'representative_can_delete', 'external_llm_can_create', 'external_llm_can_read', 'external_llm_can_update', 'external_llm_can_delete', 'depth', 'full_path', 'handler_base_name', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'package_is_active': 'boolean', 'package_is_licensed': 'boolean', 'admin_can_create': 'boolean', 'admin_can_read': 'boolean', 'admin_can_update': 'boolean', 'admin_can_delete': 'boolean', 'manager_can_create': 'boolean', 'manager_can_read': 'boolean', 'manager_can_update': 'boolean', 'manager_can_delete': 'boolean', 'representative_can_create': 'boolean', 'representative_can_read': 'boolean', 'representative_can_update': 'boolean', 'representative_can_delete': 'boolean', 'external_llm_can_create': 'boolean', 'external_llm_can_read': 'boolean', 'external_llm_can_update': 'boolean', 'external_llm_can_delete': 'boolean', 'depth': 'integer', 'full_path': 'string', 'handler_base_name': 'string'},
-     'calculated': {'admin_can_delete', 'admin_can_read', 'full_path', 'external_llm_can_create', 'manager_can_create', 'external_llm_can_delete', 'manager_can_read', 'name', 'representative_can_delete', 'admin_can_create', 'handler_base_name', 'representative_can_update', 'depth', 'manager_can_delete', 'representative_can_create', 'admin_can_update', 'representative_can_read', 'manager_can_update', 'external_llm_can_read', 'external_llm_can_update'},
+     'calculated': {'admin_can_delete', 'representative_can_update', 'admin_can_read', 'manager_can_read', 'admin_can_create', 'full_path', 'handler_base_name', 'representative_can_read', 'admin_can_update', 'manager_can_update', 'manager_can_delete', 'depth', 'external_llm_can_read', 'external_llm_can_delete', 'representative_can_delete', 'manager_can_create', 'name', 'representative_can_create', 'external_llm_can_create', 'external_llm_can_update'},
      'lookups': [
         {'field': 'package_is_active', 'target': 'erb_packages', 'return': 'is_active', 'key': 'erb_package', 'match': 'erb_package_id'},
         {'field': 'package_is_licensed', 'target': 'erb_packages', 'return': 'is_licensed', 'key': 'erb_package', 'match': 'erb_package_id'},],
@@ -3238,7 +3238,7 @@ ERB_TABLES = [
      'compute': compute_jurisdictions_fields,
      'fields': ['jurisdiction_id', 'name', 'state', 'notes', 'jurisdiction_type', 'code', 'display_name', 'days_to_respond', 'days_to_pay_after_ruling', 'late_penalty_pct', 'days_late_to_collections', 'point_suspension_threshold', 'point_warning_threshold', 'traffic_school_point_cap', 'parent_jurisdiction', 'parent_jurisdiction_name', 'child_jurisdictions', 'jurisdiction_rules', 'is_root_jurisdiction', 'child_jurisdiction_count', 'relative_path', 'rule_count', 'source_documents', 'source_document_count', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'parent_jurisdiction_name': 'string', 'is_root_jurisdiction': 'integer', 'child_jurisdiction_count': 'integer', 'relative_path': 'string', 'rule_count': 'integer', 'source_document_count': 'integer'},
-     'calculated': {'is_root_jurisdiction', 'relative_path', 'name'},
+     'calculated': {'name', 'is_root_jurisdiction', 'relative_path'},
      'lookups': [
         {'field': 'parent_jurisdiction_name', 'target': 'jurisdictions', 'return': 'name', 'key': 'parent_jurisdiction', 'match': 'jurisdiction_id'},],
      'aggregations': [
@@ -3263,7 +3263,7 @@ ERB_TABLES = [
      'compute': compute_jurisdiction_source_documents_fields,
      'fields': ['jurisdiction_source_document_id', 'name', 'title', 'jurisdiction', 'doc_type', 'relative_file_path', 'source_url', 'extracted_text', 'notes', 'jurisdiction_rules', 'jurisdiction_name', 'relative_path', 'rule_count', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'jurisdiction_name': 'string', 'relative_path': 'string', 'rule_count': 'integer'},
-     'calculated': {'relative_path', 'name'},
+     'calculated': {'name', 'relative_path'},
      'lookups': [
         {'field': 'jurisdiction_name', 'target': 'jurisdictions', 'return': 'name', 'key': 'jurisdiction', 'match': 'jurisdiction_id'},],
      'aggregations': [
@@ -3272,7 +3272,7 @@ ERB_TABLES = [
      'compute': compute_jurisdiction_rules_fields,
      'fields': ['jurisdiction_rule_id', 'name', 'route', 'route_path', 'relative_path', 'rule_number', 'title', 'description', 'category', 'effective_date', 'citation_url', 'ai_version', 'ai_version_updated_at', 'ai_version_model', 'source_document', 'jurisdiction', 'jurisdiction_name', 'jurisdiction_type', 'is_federal', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'route_path': 'string', 'relative_path': 'string', 'jurisdiction_name': 'string', 'jurisdiction_type': 'string', 'is_federal': 'integer'},
-     'calculated': {'relative_path', 'is_federal', 'name'},
+     'calculated': {'name', 'is_federal', 'relative_path'},
      'lookups': [
         {'field': 'route_path', 'target': 'platform_naviation', 'return': 'route', 'key': 'route', 'match': 'platform_naviation_id'},
         {'field': 'jurisdiction_name', 'target': 'jurisdictions', 'return': 'name', 'key': 'jurisdiction', 'match': 'jurisdiction_id'},
@@ -3282,7 +3282,7 @@ ERB_TABLES = [
      'compute': compute_app_users_fields,
      'fields': ['app_user_id', 'name', 'name_redacted', 'email_address', 'email_address_redacted', 'is_effortless_employee', 'role', 'role_title', 'role_description', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name_redacted': 'string', 'email_address_redacted': 'string', 'role_title': 'string', 'role_description': 'string'},
-     'calculated': {'email_address_redacted', 'name_redacted'},
+     'calculated': {'name_redacted', 'email_address_redacted'},
      'lookups': [
         {'field': 'role_title', 'target': 'roles', 'return': 'title', 'key': 'role', 'match': 'role_id'},
         {'field': 'role_description', 'target': 'roles', 'return': 'description', 'key': 'role', 'match': 'role_id'},],
@@ -3305,7 +3305,7 @@ ERB_TABLES = [
      'compute': compute_reference_documents_fields,
      'fields': ['reference_document_id', 'name', 'library', 'series_number', 'title', 'reference_state', 'jurisdiction', 'file_name', 'citation_url', 'is_appeal_board_decision', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'is_appeal_board_decision': 'boolean'},
-     'calculated': {'is_appeal_board_decision', 'name'},
+     'calculated': {'name', 'is_appeal_board_decision'},
      'lookups': [],
      'aggregations': []},
     {'name': 'StateMachines', 'file': 'state_machines', 'rulebook_rows': 4, 'key': 'state_machine_id',
@@ -3329,7 +3329,7 @@ ERB_TABLES = [
      'compute': compute_state_transition_rules_fields,
      'fields': ['state_transition_rule_id', 'name', 'state_machine', 'from_state', 'to_state', 'guard_description', 'rule_refs', 'trigger_endpoint', 'triggered_by_role', 'from_state_key', 'to_state_key', 'is_forward_edge', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'from_state_key': 'string', 'to_state_key': 'string', 'is_forward_edge': 'boolean'},
-     'calculated': {'is_forward_edge', 'name'},
+     'calculated': {'name', 'is_forward_edge'},
      'lookups': [
         {'field': 'from_state_key', 'target': 'machine_states', 'return': 'state_key', 'key': 'from_state', 'match': 'machine_state_id'},
         {'field': 'to_state_key', 'target': 'machine_states', 'return': 'state_key', 'key': 'to_state', 'match': 'machine_state_id'},],
@@ -3345,7 +3345,7 @@ ERB_TABLES = [
      'compute': compute_work_queue_items_fields,
      'fields': ['work_queue_item_id', 'name', 'subject_table_name', 'subject_id', 'item_type', 'current_state_key', 'due_date', 'due_in_days', 'assigned_to', 'is_overdue', 'urgency_bucket', 'is_urgent', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'due_in_days': 'integer', 'is_overdue': 'boolean', 'urgency_bucket': 'string', 'is_urgent': 'boolean'},
-     'calculated': {'urgency_bucket', 'is_urgent', 'name', 'is_overdue', 'due_in_days'},
+     'calculated': {'is_overdue', 'name', 'urgency_bucket', 'is_urgent', 'due_in_days'},
      'lookups': [],
      'aggregations': []},
     {'name': 'AiModels', 'file': 'ai_models', 'rulebook_rows': 3, 'key': 'ai_model_id',
@@ -3371,7 +3371,7 @@ ERB_TABLES = [
      'compute': compute_assistant_turns_fields,
      'fields': ['assistant_turn_id', 'name', 'created_at', 'current_state_key', 'question_kind', 'route_path', 'route_key', 'citation', 'app_user_id', 'ai_model', 'model_pricing_version', 'user_message', 'assistant_reply', 'raw_exchange', 'input_tokens', 'cached_input_tokens', 'output_tokens', 'total_tokens', 'billable_input_tokens', 'ai_model_title', 'input_price_per_m_tok', 'cached_input_price_per_m_tok', 'output_price_per_m_tok', 'input_cost', 'output_cost', 'total_cost', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'total_tokens': 'integer', 'billable_input_tokens': 'integer', 'ai_model_title': 'string', 'input_price_per_m_tok': 'number', 'cached_input_price_per_m_tok': 'number', 'output_price_per_m_tok': 'number', 'input_cost': 'number', 'output_cost': 'number', 'total_cost': 'number'},
-     'calculated': {'output_cost', 'billable_input_tokens', 'input_cost', 'total_cost', 'name', 'total_tokens'},
+     'calculated': {'total_cost', 'name', 'output_cost', 'input_cost', 'total_tokens', 'billable_input_tokens'},
      'lookups': [
         {'field': 'ai_model_title', 'target': 'ai_models', 'return': 'title', 'key': 'ai_model', 'match': 'ai_model_id'},
         {'field': 'input_price_per_m_tok', 'target': 'model_pricing_versions', 'return': 'input_price_per_m_tok', 'key': 'model_pricing_version', 'match': 'model_pricing_version_id'},
@@ -3389,7 +3389,7 @@ ERB_TABLES = [
      'compute': compute_erb_packages_fields,
      'fields': ['erb_package_id', 'name', 'title', 'description', 'status', 'is_active', 'is_licensed', 'sort_order', 'is_key', 'source_text', 'source_files', 'erb_features', 'erb_tables', 'platform_naviation', 'state_machines', 'feature_count', 'shipped_feature_count', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'feature_count': 'number', 'shipped_feature_count': 'number'},
-     'calculated': {'feature_count', 'shipped_feature_count', 'name'},
+     'calculated': {'name', 'shipped_feature_count', 'feature_count'},
      'lookups': [],
      'aggregations': []},
     {'name': 'ERBFeatureStatuses', 'file': 'erb_feature_statuses', 'rulebook_rows': 5, 'key': 'erb_feature_status_id',
@@ -3412,7 +3412,7 @@ ERB_TABLES = [
      'compute': compute_erb_features_fields,
      'fields': ['erb_feature_id', 'name', 'route', 'route_path', 'relative_path', 'erb_package', 'is_licensed', 'package_is_licensed', 'title', 'description', 'category', 'category_title', 'status', 'status_title', 'status_description', 'status_is_active', 'sort_order', 'is_key', 'rule_refs', 'source_text', 'source_files', 'image_url', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'route_path': 'string', 'relative_path': 'string', 'package_is_licensed': 'boolean', 'category_title': 'string', 'status_title': 'string', 'status_description': 'string', 'status_is_active': 'string'},
-     'calculated': {'relative_path', 'name'},
+     'calculated': {'name', 'relative_path'},
      'lookups': [
         {'field': 'route_path', 'target': 'platform_naviation', 'return': 'route', 'key': 'route', 'match': 'platform_naviation_id'},
         {'field': 'package_is_licensed', 'target': 'erb_packages', 'return': 'is_licensed', 'key': 'erb_package', 'match': 'erb_package_id'},
@@ -3425,7 +3425,7 @@ ERB_TABLES = [
      'compute': compute_erb_tables_fields,
      'fields': ['erb_table_id', 'name', 'table_name', 'description', 'erb_package', 'platform', 'package_is_active', 'is_licensed', 'package_is_licensed', 'field_count', 'is_catalog', 'admin_crud', 'admin_where', 'manager_crud', 'manager_where', 'representative_crud', 'representative_where', 'external_llm_crud', 'external_llm_where', 'admin_can_create', 'admin_can_read', 'admin_can_update', 'admin_can_delete', 'manager_can_create', 'manager_can_read', 'manager_can_update', 'manager_can_delete', 'representative_can_create', 'representative_can_read', 'representative_can_update', 'representative_can_delete', 'external_llm_can_create', 'external_llm_can_read', 'external_llm_can_update', 'external_llm_can_delete', 'admin_is_redacted', 'manager_is_redacted', 'representative_is_redacted', 'external_llm_is_redacted', 'erb_fields', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'package_is_active': 'boolean', 'package_is_licensed': 'boolean', 'admin_can_create': 'boolean', 'admin_can_read': 'boolean', 'admin_can_update': 'boolean', 'admin_can_delete': 'boolean', 'manager_can_create': 'boolean', 'manager_can_read': 'boolean', 'manager_can_update': 'boolean', 'manager_can_delete': 'boolean', 'representative_can_create': 'boolean', 'representative_can_read': 'boolean', 'representative_can_update': 'boolean', 'representative_can_delete': 'boolean', 'external_llm_can_create': 'boolean', 'external_llm_can_read': 'boolean', 'external_llm_can_update': 'boolean', 'external_llm_can_delete': 'boolean'},
-     'calculated': {'manager_can_create', 'admin_can_delete', 'representative_can_read', 'admin_can_create', 'manager_can_update', 'representative_can_update', 'admin_can_read', 'manager_can_delete', 'external_llm_can_delete', 'representative_can_create', 'external_llm_can_create', 'external_llm_can_read', 'external_llm_can_update', 'manager_can_read', 'name', 'admin_can_update', 'representative_can_delete'},
+     'calculated': {'external_llm_can_delete', 'representative_can_delete', 'representative_can_read', 'admin_can_delete', 'manager_can_create', 'name', 'representative_can_update', 'admin_can_update', 'admin_can_read', 'manager_can_read', 'admin_can_create', 'manager_can_update', 'representative_can_create', 'manager_can_delete', 'external_llm_can_create', 'external_llm_can_read', 'external_llm_can_update'},
      'lookups': [
         {'field': 'package_is_active', 'target': 'erb_packages', 'return': 'is_active', 'key': 'erb_package', 'match': 'erb_package_id'},
         {'field': 'package_is_licensed', 'target': 'erb_packages', 'return': 'is_licensed', 'key': 'erb_package', 'match': 'erb_package_id'},],
@@ -3434,7 +3434,7 @@ ERB_TABLES = [
      'compute': compute_erb_fields_fields,
      'fields': ['erb_field_id', 'name', 'erb_table', 'table_package_is_active', 'field_name', 'field_type', 'datatype', 'description', 'is_calculated', 'admin_crud', 'manager_crud', 'representative_crud', 'external_llm_crud', 'admin_can_create', 'admin_can_read', 'admin_can_update', 'admin_can_delete', 'manager_can_create', 'manager_can_read', 'manager_can_update', 'manager_can_delete', 'representative_can_create', 'representative_can_read', 'representative_can_update', 'representative_can_delete', 'external_llm_can_create', 'external_llm_can_read', 'external_llm_can_update', 'external_llm_can_delete', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'table_package_is_active': 'boolean', 'is_calculated': 'boolean', 'admin_can_create': 'boolean', 'admin_can_read': 'boolean', 'admin_can_update': 'boolean', 'admin_can_delete': 'boolean', 'manager_can_create': 'boolean', 'manager_can_read': 'boolean', 'manager_can_update': 'boolean', 'manager_can_delete': 'boolean', 'representative_can_create': 'boolean', 'representative_can_read': 'boolean', 'representative_can_update': 'boolean', 'representative_can_delete': 'boolean', 'external_llm_can_create': 'boolean', 'external_llm_can_read': 'boolean', 'external_llm_can_update': 'boolean', 'external_llm_can_delete': 'boolean'},
-     'calculated': {'is_calculated', 'admin_can_delete', 'manager_can_create', 'representative_can_read', 'admin_can_create', 'manager_can_update', 'representative_can_update', 'admin_can_read', 'manager_can_delete', 'external_llm_can_delete', 'representative_can_create', 'external_llm_can_create', 'external_llm_can_read', 'external_llm_can_update', 'manager_can_read', 'name', 'admin_can_update', 'representative_can_delete'},
+     'calculated': {'external_llm_can_delete', 'representative_can_delete', 'representative_can_read', 'admin_can_delete', 'manager_can_create', 'name', 'representative_can_update', 'admin_can_update', 'admin_can_read', 'manager_can_read', 'admin_can_create', 'manager_can_update', 'representative_can_create', 'manager_can_delete', 'external_llm_can_create', 'external_llm_can_read', 'external_llm_can_update', 'is_calculated'},
      'lookups': [
         {'field': 'table_package_is_active', 'target': 'erb_tables', 'return': 'package_is_active', 'key': 'erb_table', 'match': 'erb_table_id'},],
      'aggregations': []},
@@ -3449,14 +3449,14 @@ ERB_TABLES = [
      'compute': compute_subject_state_instances_fields,
      'fields': ['subject_state_instance_id', 'name', 'state_machine', 'subject_table_name', 'subject_id', 'state_key', 'entered_at', 'exited_at', 'sequence_index', 'prior_instance', 'entered_via_transition', 'is_current', 'has_complete_lineage', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'is_current': 'boolean', 'has_complete_lineage': 'boolean'},
-     'calculated': {'has_complete_lineage', 'is_current', 'name'},
+     'calculated': {'name', 'has_complete_lineage', 'is_current'},
      'lookups': [],
      'aggregations': []},
     {'name': 'ViolationTypes', 'file': 'violation_types', 'rulebook_rows': 7, 'key': 'violation_type_id',
      'compute': compute_violation_types_fields,
      'fields': ['violation_type_id', 'name', 'is_mock_data', 'code', 'jurisdiction', 'jurisdiction_label', 'description', 'base_fine_usd', 'points', 'traffic_school_point_cap', 'is_school_eligible_by_cap', 'citations', 'count_of_citations', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'jurisdiction_label': 'string', 'traffic_school_point_cap': 'integer', 'is_school_eligible_by_cap': 'boolean', 'count_of_citations': 'integer'},
-     'calculated': {'is_school_eligible_by_cap', 'name'},
+     'calculated': {'name', 'is_school_eligible_by_cap'},
      'lookups': [
         {'field': 'jurisdiction_label', 'target': 'jurisdictions', 'return': 'display_name', 'key': 'jurisdiction', 'match': 'jurisdiction_id'},
         {'field': 'traffic_school_point_cap', 'target': 'jurisdictions', 'return': 'traffic_school_point_cap', 'key': 'jurisdiction', 'match': 'jurisdiction_id'},],
@@ -3466,7 +3466,7 @@ ERB_TABLES = [
      'compute': compute_drivers_fields,
      'fields': ['driver_id', 'name', 'is_mock_data', 'license_number', 'first_name', 'last_name', 'full_name', 'home_jurisdiction', 'home_jurisdiction_label', 'suspension_threshold', 'warning_threshold', 'citations', 'count_of_citations', 'active_points', 'license_status', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'full_name': 'string', 'home_jurisdiction_label': 'string', 'suspension_threshold': 'integer', 'warning_threshold': 'integer', 'count_of_citations': 'integer', 'active_points': 'integer', 'license_status': 'string'},
-     'calculated': {'license_status', 'full_name', 'name'},
+     'calculated': {'name', 'full_name', 'license_status'},
      'lookups': [
         {'field': 'home_jurisdiction_label', 'target': 'jurisdictions', 'return': 'display_name', 'key': 'home_jurisdiction', 'match': 'jurisdiction_id'},
         {'field': 'suspension_threshold', 'target': 'jurisdictions', 'return': 'point_suspension_threshold', 'key': 'home_jurisdiction', 'match': 'jurisdiction_id'},
@@ -3478,7 +3478,7 @@ ERB_TABLES = [
      'compute': compute_citations_fields,
      'fields': ['citation_id', 'name', 'is_mock_data', 'citation_number', 'driver', 'driver_label', 'violation_type', 'violation_label', 'jurisdiction', 'jurisdiction_label', 'base_fine_usd', 'violation_points', 'issued_on', 'as_of_date', 'responded_on', 'contest_requested', 'paid_on', 'amount_paid_usd', 'days_to_respond', 'days_to_pay_after_ruling', 'late_penalty_pct', 'days_late_to_collections', 'response_due_date', 'days_until_response_due', 'is_response_overdue', 'count_of_hearings', 'latest_hearing_outcome', 'contest_status', 'is_dismissed', 'is_guilty', 'amount_due_usd', 'payment_due_date', 'is_payment_late', 'collections_deadline', 'is_in_collections', 'payment_status', 'effective_points', 'citation_status', 'hearings', 'payments', 'case_events', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'driver_label': 'string', 'violation_label': 'string', 'jurisdiction_label': 'string', 'base_fine_usd': 'decimal', 'violation_points': 'integer', 'days_to_respond': 'integer', 'days_to_pay_after_ruling': 'integer', 'late_penalty_pct': 'decimal', 'days_late_to_collections': 'integer', 'response_due_date': 'date', 'days_until_response_due': 'integer', 'is_response_overdue': 'boolean', 'count_of_hearings': 'integer', 'latest_hearing_outcome': 'string', 'contest_status': 'string', 'is_dismissed': 'boolean', 'is_guilty': 'boolean', 'amount_due_usd': 'decimal', 'payment_due_date': 'date', 'is_payment_late': 'boolean', 'collections_deadline': 'date', 'is_in_collections': 'boolean', 'payment_status': 'string', 'effective_points': 'integer', 'citation_status': 'string'},
-     'calculated': {'collections_deadline', 'is_in_collections', 'payment_status', 'is_guilty', 'payment_due_date', 'amount_due_usd', 'is_payment_late', 'is_dismissed', 'contest_status', 'name', 'days_until_response_due', 'citation_status', 'is_response_overdue', 'effective_points', 'response_due_date'},
+     'calculated': {'effective_points', 'payment_status', 'contest_status', 'is_guilty', 'name', 'is_payment_late', 'is_response_overdue', 'citation_status', 'collections_deadline', 'is_dismissed', 'response_due_date', 'payment_due_date', 'is_in_collections', 'days_until_response_due', 'amount_due_usd'},
      'lookups': [
         {'field': 'driver_label', 'target': 'drivers', 'return': 'full_name', 'key': 'driver', 'match': 'driver_id'},
         {'field': 'violation_label', 'target': 'violation_types', 'return': 'description', 'key': 'violation_type', 'match': 'violation_type_id'},

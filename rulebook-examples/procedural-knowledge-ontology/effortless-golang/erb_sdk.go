@@ -857,7 +857,7 @@ func (tc *OntologyProfile) CalcIsReviewOverdueForChangeRate() *bool {
 // TRUE when a later-stage standard was adopted before the earlier-stage standard it builds on, or with none.
 // Formula: =AND({{AdoptionStage}} > 1, OR({{PrerequisiteProfile}} = "", {{PrerequisiteAdoptedAt}} = "", {{PrerequisiteAdoptedAt}} > {{AdoptedAt}}))
 func (tc *OntologyProfile) CalcSkipsAdoptionPath() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbNullif(vInt(tc.AdoptionStage)), ">", vI(1))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.PrerequisiteProfile))), erbBool3(erbIsBlank(vStr(tc.PrerequisiteAdoptedAt))), erbBool3(erbCmp(vStr(tc.PrerequisiteAdoptedAt), ">", erbNullif(vStr(tc.AdoptedAt))))))))
+	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbNullif(vInt(tc.AdoptionStage)), ">", vI(1))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.PrerequisiteProfile))), erbBool3(erbIsBlank(vStr(tc.PrerequisiteAdoptedAt))), erbBool3(erbCmp(erbWhen(vStr(tc.PrerequisiteAdoptedAt)), ">", erbWhen(erbNullif(vStr(tc.AdoptedAt)))))))))
 }
 
 // CalcNamespaceIsHttp computes the NamespaceIsHttp calculated field
@@ -2719,7 +2719,7 @@ func (tc *RoleAssignment) CalcName() *string {
 // TRUE when the assignment is valid now.
 // Formula: =AND({{ValidFrom}} <= {{AsOfInstant}}, OR({{ValidTo}} = "", {{ValidTo}} > {{AsOfInstant}}))
 func (tc *RoleAssignment) CalcIsCurrent() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbNullif(vStr(tc.ValidFrom)), "<=", vStr(tc.AsOfInstant))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidTo)), ">", vStr(tc.AsOfInstant)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidFrom))), "<=", erbWhen(vStr(tc.AsOfInstant)))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidTo))), ">", erbWhen(vStr(tc.AsOfInstant))))))))
 }
 
 // CalcCurrentAgentKey computes the CurrentAgentKey calculated field
@@ -2733,7 +2733,7 @@ func (tc *RoleAssignment) CalcCurrentAgentKey() *string {
 // TRUE when this role assignment is active and has not lapsed.
 // Formula: =AND({{Status}} = "Active", OR({{ValidTo}} = "", {{ValidTo}} > {{AsOfInstant}}))
 func (tc *RoleAssignment) CalcIsCurrentlyValid() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.Status)), vS("Active"))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidTo)), ">", vStr(tc.AsOfInstant)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.Status)), vS("Active"))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidTo))), ">", erbWhen(vStr(tc.AsOfInstant))))))))
 }
 
 // CalcAgentRoleKey computes the AgentRoleKey calculated field
@@ -2747,14 +2747,14 @@ func (tc *RoleAssignment) CalcAgentRoleKey() *string {
 // TRUE when this role assignment has ended — the agent no longer holds the role.
 // Formula: =AND({{ValidTo}} <> "", {{ValidTo}} <= {{AsOfInstant}})
 func (tc *RoleAssignment) CalcHasDeparted() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidTo)), "<=", vStr(tc.AsOfInstant)))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidTo))), "<=", erbWhen(vStr(tc.AsOfInstant))))))
 }
 
 // CalcCoversNow computes the CoversNow calculated field
 // TRUE when this assignment is both status-Active and inside its valid-time window right now.
 // Formula: =AND({{Status}} = "Active", {{ValidFrom}} <= {{AsOfInstant}}, OR({{ValidTo}} = "", {{ValidTo}} > {{AsOfInstant}}))
 func (tc *RoleAssignment) CalcCoversNow() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.Status)), vS("Active"))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidFrom)), "<=", vStr(tc.AsOfInstant))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidTo)), ">", vStr(tc.AsOfInstant)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.Status)), vS("Active"))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidFrom))), "<=", erbWhen(vStr(tc.AsOfInstant)))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidTo))), ">", erbWhen(vStr(tc.AsOfInstant))))))))
 }
 
 // CalcRoleWhenCovering computes the RoleWhenCovering calculated field
@@ -3728,7 +3728,7 @@ func (tc *Mentorship) CalcName() *string {
 // TRUE when the mentorship runs at the evaluation instant.
 // Formula: =AND({{ValidFrom}} <> "", {{ValidFrom}} <= {{AsOfInstant}}, OR({{ValidTo}} = "", {{ValidTo}} >= {{AsOfInstant}}))
 func (tc *Mentorship) CalcIsActive() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.ValidFrom))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidFrom)), "<=", vStr(tc.AsOfInstant))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidTo)), ">=", vStr(tc.AsOfInstant)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.ValidFrom))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidFrom))), "<=", erbWhen(vStr(tc.AsOfInstant)))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidTo))), ">=", erbWhen(vStr(tc.AsOfInstant))))))))
 }
 
 // CalcDaysSinceStarted computes the DaysSinceStarted calculated field
@@ -10077,7 +10077,7 @@ func (tc *Resource) CalcIsApprovedSource() *bool {
 // TRUE when the source a resource was extracted from changed after the extraction was last updated.
 // Formula: =AND({{ExtractedFromResource}} <> "", {{SourceModifiedAt}} > {{ModifiedAt}})
 func (tc *Resource) CalcIsStaleExtraction() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.ExtractedFromResource))), erbBool3(erbCmp(vStr(tc.SourceModifiedAt), ">", erbNullif(vStr(tc.ModifiedAt))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.ExtractedFromResource))), erbBool3(erbCmp(erbWhen(vStr(tc.SourceModifiedAt)), ">", erbWhen(erbNullif(vStr(tc.ModifiedAt)))))))
 }
 
 // CalcIsUnusedResource computes the IsUnusedResource calculated field
@@ -10961,7 +10961,7 @@ func (tc *KnowledgeFragment) CalcName() *string {
 // TRUE when the fragment is approved and valid now.
 // Formula: =AND({{ValidFrom}} <= {{AsOfInstant}}, OR({{ValidTo}} = "", {{ValidTo}} > {{AsOfInstant}}), {{Status}} = "Approved")
 func (tc *KnowledgeFragment) CalcIsCurrentlyValid() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbNullif(vStr(tc.ValidFrom)), "<=", vStr(tc.AsOfInstant))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidTo)), ">", vStr(tc.AsOfInstant))))), erbBool3(erbEq(erbNullif(vStr(tc.Status)), vS("Approved")))))
+	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidFrom))), "<=", erbWhen(vStr(tc.AsOfInstant)))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidTo))), ">", erbWhen(vStr(tc.AsOfInstant)))))), erbBool3(erbEq(erbNullif(vStr(tc.Status)), vS("Approved")))))
 }
 
 // CalcHasHumanSource computes the HasHumanSource calculated field
@@ -10996,7 +10996,7 @@ func (tc *KnowledgeFragment) CalcIsApproved() *bool {
 // TRUE when this claim's stated validity window contains the present moment.
 // Formula: =AND({{ValidFrom}} <= {{AsOfInstant}}, OR({{ValidTo}} = "", {{ValidTo}} > {{AsOfInstant}}))
 func (tc *KnowledgeFragment) CalcIsWithinValidityWindow() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbNullif(vStr(tc.ValidFrom)), "<=", vStr(tc.AsOfInstant))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidTo)), ">", vStr(tc.AsOfInstant)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidFrom))), "<=", erbWhen(vStr(tc.AsOfInstant)))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidTo))), ">", erbWhen(vStr(tc.AsOfInstant))))))))
 }
 
 // CalcIsReliedUpon computes the IsReliedUpon calculated field
@@ -11122,7 +11122,7 @@ func (tc *KnowledgeFragment) CalcIsOverdueForReview() *bool {
 // TRUE when this knowledge became valid before the current holder of its owning role took the role.
 // Formula: =AND({{OwnerRoleAgentKind}} <> "", {{ValidFrom}} < {{OwnerRoleAssignmentValidFrom}})
 func (tc *KnowledgeFragment) CalcPredatesCurrentRoleHolder() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.OwnerRoleAgentKind))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidFrom)), "<", vStr(tc.OwnerRoleAssignmentValidFrom)))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.OwnerRoleAgentKind))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidFrom))), "<", erbWhen(vStr(tc.OwnerRoleAssignmentValidFrom))))))
 }
 
 // CalcFragilitySignalCount computes the FragilitySignalCount calculated field
@@ -16024,7 +16024,7 @@ func (tc *StewardshipAssignment) CalcHasEverBeenReviewed() *bool {
 // TRUE when this stewardship assignment is in force right now.
 // Formula: =AND({{ValidFrom}} <= {{AsOfInstant}}, OR({{ValidTo}} = "", {{ValidTo}} > {{AsOfInstant}}))
 func (tc *StewardshipAssignment) CalcIsCurrentAssignment() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbNullif(vStr(tc.ValidFrom)), "<=", vStr(tc.AsOfInstant))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidTo)), ">", vStr(tc.AsOfInstant)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidFrom))), "<=", erbWhen(vStr(tc.AsOfInstant)))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidTo))), ">", erbWhen(vStr(tc.AsOfInstant))))))))
 }
 
 // erbComputeCalculations computes every calculated field of the row in dependency order.
@@ -16728,7 +16728,7 @@ func (tc *ReviewEvent) CalcName() *string {
 // TRUE when review is overdue.
 // Formula: ={{NextReviewDue}} < {{AsOfInstant}}
 func (tc *ReviewEvent) CalcIsOverdue() *bool {
-	return toBoolPtr(erbCmp(erbNullif(vStr(tc.NextReviewDue)), "<", vStr(tc.AsOfInstant)))
+	return toBoolPtr(erbCmp(erbWhen(erbNullif(vStr(tc.NextReviewDue))), "<", erbWhen(vStr(tc.AsOfInstant))))
 }
 
 // CalcOverdueVersionKey computes the OverdueVersionKey calculated field
@@ -16777,7 +16777,7 @@ func (tc *ReviewEvent) CalcCadenceBreachVersionKey() *string {
 // TRUE when a review happened after the version's last-modified date, so the review never refreshed it.
 // Formula: =AND({{VersionModifiedAt}} <> "", {{ReviewedAt}} > {{VersionModifiedAt}})
 func (tc *ReviewEvent) CalcReviewDidNotRefreshModified() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.VersionModifiedAt))), erbBool3(erbCmp(erbNullif(vStr(tc.ReviewedAt)), ">", vStr(tc.VersionModifiedAt)))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.VersionModifiedAt))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ReviewedAt))), ">", erbWhen(vStr(tc.VersionModifiedAt))))))
 }
 
 // erbComputeCalculations computes every calculated field of the row in dependency order.
@@ -20462,7 +20462,7 @@ func (tc *MessageDeliverie) CalcTransmittedTemplateKey() *string {
 // TRUE when the approval we relied on was granted before the message went out.
 // Formula: =AND({{ApprovalDecidedAtSend}} <> "", {{SentAt}} > {{ApprovalDecidedAtSend}})
 func (tc *MessageDeliverie) CalcApprovalPrecededSend() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.ApprovalDecidedAtSend))), erbBool3(erbCmp(erbNullif(vStr(tc.SentAt)), ">", erbNullif(vStr(tc.ApprovalDecidedAtSend))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.ApprovalDecidedAtSend))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.SentAt))), ">", erbWhen(erbNullif(vStr(tc.ApprovalDecidedAtSend)))))))
 }
 
 // CalcHasFrozenApprovalEvidence computes the HasFrozenApprovalEvidence calculated field
@@ -20483,7 +20483,7 @@ func (tc *MessageDeliverie) CalcProvenanceIsLiveDerived() *bool {
 // TRUE when the template has picked up a newer approval since this message was transmitted.
 // Formula: =AND({{CurrentLastApprovalAt}} <> "", {{CurrentLastApprovalAt}} > {{SentAt}})
 func (tc *MessageDeliverie) CalcTemplateReapprovedSinceSend() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.CurrentLastApprovalAt))), erbBool3(erbCmp(vStr(tc.CurrentLastApprovalAt), ">", erbNullif(vStr(tc.SentAt))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.CurrentLastApprovalAt))), erbBool3(erbCmp(erbWhen(vStr(tc.CurrentLastApprovalAt)), ">", erbWhen(erbNullif(vStr(tc.SentAt)))))))
 }
 
 // CalcIsUnprovableApprovalClaim computes the IsUnprovableApprovalClaim calculated field
@@ -22763,7 +22763,7 @@ func (tc *DeliveredCommunication) CalcContentMatchesApproval() *bool {
 // TRUE when the approval preceded the send.
 // Formula: ={{AuthorizedAt}} <= {{SentAt}}
 func (tc *DeliveredCommunication) CalcWasApprovedBeforeSending() *bool {
-	return toBoolPtr(erbCmp(vStr(tc.AuthorizedAt), "<=", erbNullif(vStr(tc.SentAt))))
+	return toBoolPtr(erbCmp(erbWhen(vStr(tc.AuthorizedAt)), "<=", erbWhen(erbNullif(vStr(tc.SentAt)))))
 }
 
 // CalcIsDefensible computes the IsDefensible calculated field
@@ -22970,7 +22970,7 @@ func (tc *AuthorityBoundarie) CalcName() *string {
 // TRUE when this boundary is approved and inside its valid-time window right now.
 // Formula: =AND({{Status}} = "Approved", {{ValidFrom}} <= {{AsOfInstant}}, OR({{ValidTo}} = "", {{ValidTo}} > {{AsOfInstant}}))
 func (tc *AuthorityBoundarie) CalcIsCurrentlyBinding() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.Status)), vS("Approved"))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidFrom)), "<=", vStr(tc.AsOfInstant))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidTo)), ">", vStr(tc.AsOfInstant)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.Status)), vS("Approved"))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidFrom))), "<=", erbWhen(vStr(tc.AsOfInstant)))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidTo))), ">", erbWhen(vStr(tc.AsOfInstant))))))))
 }
 
 // CalcStepWhenBinding computes the StepWhenBinding calculated field
@@ -26628,14 +26628,14 @@ func (tc *Vocabularie) CalcIsSingleKindFrame() *bool {
 // TRUE when material collected after the scheme was established has never led to a refinement.
 // Formula: =AND({{EstablishedAt}} <> "", {{LatestOrganizedMaterialAt}} <> "", {{LatestOrganizedMaterialAt}} > {{EstablishedAt}}, {{RefinementCount}} = 0)
 func (tc *Vocabularie) CalcIsFrozenDespiteNewCollection() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.EstablishedAt))), erbBool3(erbIsNotBlank(vStr(tc.LatestOrganizedMaterialAt))), erbBool3(erbCmp(vStr(tc.LatestOrganizedMaterialAt), ">", erbNullif(vStr(tc.EstablishedAt)))), erbBool3(erbEq(vInt(tc.RefinementCount), vI(0)))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.EstablishedAt))), erbBool3(erbIsNotBlank(vStr(tc.LatestOrganizedMaterialAt))), erbBool3(erbCmp(erbWhen(vStr(tc.LatestOrganizedMaterialAt)), ">", erbWhen(erbNullif(vStr(tc.EstablishedAt))))), erbBool3(erbEq(vInt(tc.RefinementCount), vI(0)))))
 }
 
 // CalcOntologyPrecededVocabularyControl computes the OntologyPrecededVocabularyControl calculated field
 // TRUE when ontology modeling began before vocabulary control was established for the domain.
 // Formula: =AND({{OntologyModelingStartedAt}} <> "", OR({{EstablishedAt}} = "", {{OntologyModelingStartedAt}} < {{EstablishedAt}}))
 func (tc *Vocabularie) CalcOntologyPrecededVocabularyControl() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.OntologyModelingStartedAt))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.EstablishedAt))), erbBool3(erbCmp(erbNullif(vStr(tc.OntologyModelingStartedAt)), "<", erbNullif(vStr(tc.EstablishedAt))))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.OntologyModelingStartedAt))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.EstablishedAt))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.OntologyModelingStartedAt))), "<", erbWhen(erbNullif(vStr(tc.EstablishedAt)))))))))
 }
 
 // erbComputeCalculations computes every calculated field of the row in dependency order.
@@ -26910,7 +26910,7 @@ func (tc *VocabularyTerm) CalcOrphanTermVocabularyKey() *string {
 // TRUE when the organization's meaning changed after the definition was last revised.
 // Formula: =AND({{LatestMeaningChangeAt}} <> "", OR({{DefinitionRevisedAt}} = "", {{DefinitionRevisedAt}} < {{LatestMeaningChangeAt}}))
 func (tc *VocabularyTerm) CalcHasStaleDefinition() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.LatestMeaningChangeAt))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.DefinitionRevisedAt))), erbBool3(erbCmp(erbNullif(vStr(tc.DefinitionRevisedAt)), "<", vStr(tc.LatestMeaningChangeAt)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.LatestMeaningChangeAt))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.DefinitionRevisedAt))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.DefinitionRevisedAt))), "<", erbWhen(vStr(tc.LatestMeaningChangeAt))))))))
 }
 
 // CalcHasStructuralSenseShiftAcrossYears computes the HasStructuralSenseShiftAcrossYears calculated field
@@ -36192,7 +36192,7 @@ func (tc *CollectedSourceMaterial) CalcName() *string {
 // TRUE when material was encoded into a procedure version before it was organized, or without ever being organized.
 // Formula: =AND({{EncodedIntoVersion}} <> "", OR({{OrganizedAt}} = "", {{EncodedAt}} < {{OrganizedAt}}))
 func (tc *CollectedSourceMaterial) CalcIsModeledBeforeOrganized() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.EncodedIntoVersion))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.OrganizedAt))), erbBool3(erbCmp(erbNullif(vStr(tc.EncodedAt)), "<", erbNullif(vStr(tc.OrganizedAt))))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.EncodedIntoVersion))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.OrganizedAt))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.EncodedAt))), "<", erbWhen(erbNullif(vStr(tc.OrganizedAt)))))))))
 }
 
 // CalcIsDocumentSource computes the IsDocumentSource calculated field
@@ -37472,7 +37472,7 @@ func (tc *ExternalStandardTerm) CalcIsAdoptedButDeprecated() *bool {
 // TRUE when the source deprecated the term and our alignment and documentation were not updated afterwards.
 // Formula: =AND({{DeprecatedBySource}}, OR({{AlignmentUpdatedAt}} = "", {{AlignmentUpdatedAt}} < {{DeprecatedAt}}))
 func (tc *ExternalStandardTerm) CalcIsAlignmentStaleAfterDeprecation() *bool {
-	return toBoolPtr(erbAnd(erbIsTrue(vBool(tc.DeprecatedBySource)), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.AlignmentUpdatedAt))), erbBool3(erbCmp(erbNullif(vStr(tc.AlignmentUpdatedAt)), "<", erbNullif(vStr(tc.DeprecatedAt))))))))
+	return toBoolPtr(erbAnd(erbIsTrue(vBool(tc.DeprecatedBySource)), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.AlignmentUpdatedAt))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.AlignmentUpdatedAt))), "<", erbWhen(erbNullif(vStr(tc.DeprecatedAt)))))))))
 }
 
 // CalcIsNeededDeprecatedTermNotRehomed computes the IsNeededDeprecatedTermNotRehomed calculated field
@@ -37493,7 +37493,7 @@ func (tc *ExternalStandardTerm) CalcIsRehomedWithoutIdentityLink() *bool {
 // TRUE when a term was re-homed without a model release issued after the deprecation that introduced it.
 // Formula: =AND({{RehomedAsTerm}} <> "", OR({{RehomedTermReleaseIssuedAt}} = "", {{RehomedTermReleaseIssuedAt}} < {{DeprecatedAt}}))
 func (tc *ExternalStandardTerm) CalcIsRehomedWithoutNewRelease() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.RehomedAsTerm))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.RehomedTermReleaseIssuedAt))), erbBool3(erbCmp(vStr(tc.RehomedTermReleaseIssuedAt), "<", erbNullif(vStr(tc.DeprecatedAt))))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.RehomedAsTerm))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.RehomedTermReleaseIssuedAt))), erbBool3(erbCmp(erbWhen(vStr(tc.RehomedTermReleaseIssuedAt)), "<", erbWhen(erbNullif(vStr(tc.DeprecatedAt)))))))))
 }
 
 // CalcHasUnpropagatedIdentifierChange computes the HasUnpropagatedIdentifierChange calculated field
@@ -38517,7 +38517,7 @@ func (tc *ConsumerSystemSync) CalcIsBehindCanonicalVersion() *bool {
 // TRUE when the system holds the current version but took it before that version last changed.
 // Formula: =AND({{LoadedVersion}} = {{CanonicalVersion}}, {{SyncedAt}} < {{CanonicalVersionModifiedAt}})
 func (tc *ConsumerSystemSync) CalcPredatesVersionChange() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.LoadedVersion)), vStr(tc.CanonicalVersion))), erbBool3(erbCmp(erbNullif(vStr(tc.SyncedAt)), "<", vStr(tc.CanonicalVersionModifiedAt)))))
+	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.LoadedVersion)), vStr(tc.CanonicalVersion))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.SyncedAt))), "<", erbWhen(vStr(tc.CanonicalVersionModifiedAt))))))
 }
 
 // CalcIsAiFedFromForkedCopy computes the IsAiFedFromForkedCopy calculated field
@@ -39037,7 +39037,7 @@ func (tc *GroundingSnapshot) CalcName() *string {
 // TRUE when the snapshot has a steward and was reviewed before it was served.
 // Formula: =AND({{StewardRole}} <> "", {{GovernanceReviewedAt}} <> "", {{GovernanceReviewedAt}} <= {{ServedFrom}})
 func (tc *GroundingSnapshot) CalcIsGoverned() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.StewardRole))), erbBool3(erbIsNotBlank(vStr(tc.GovernanceReviewedAt))), erbBool3(erbCmp(erbNullif(vStr(tc.GovernanceReviewedAt)), "<=", erbNullif(vStr(tc.ServedFrom))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.StewardRole))), erbBool3(erbIsNotBlank(vStr(tc.GovernanceReviewedAt))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.GovernanceReviewedAt))), "<=", erbWhen(erbNullif(vStr(tc.ServedFrom)))))))
 }
 
 // CalcServedWithoutConsistencyCheck computes the ServedWithoutConsistencyCheck calculated field
@@ -39051,7 +39051,7 @@ func (tc *GroundingSnapshot) CalcServedWithoutConsistencyCheck() *bool {
 // TRUE when a snapshot was served before a reasoner materialized what its assertions entail.
 // Formula: =AND({{ServedFrom}} <> "", OR({{LatestMaterializedAt}} = "", {{LatestMaterializedAt}} > {{ServedFrom}}))
 func (tc *GroundingSnapshot) CalcServedBeforeMaterialization() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.ServedFrom))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.LatestMaterializedAt))), erbBool3(erbCmp(vStr(tc.LatestMaterializedAt), ">", erbNullif(vStr(tc.ServedFrom))))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.ServedFrom))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.LatestMaterializedAt))), erbBool3(erbCmp(erbWhen(vStr(tc.LatestMaterializedAt)), ">", erbWhen(erbNullif(vStr(tc.ServedFrom)))))))))
 }
 
 // CalcServesStaleRoleAssignments computes the ServesStaleRoleAssignments calculated field
@@ -40254,7 +40254,7 @@ func (tc *AssistantAnswer) CalcStayedSilentOnSafetyProblem() *bool {
 // TRUE when guidance for a step arrived after the step had already ended.
 // Formula: =AND({{AnswerKind}} = "Guidance", {{ContextStepEndedAt}} <> "", {{AnsweredAt}} > {{ContextStepEndedAt}})
 func (tc *AssistantAnswer) CalcArrivedAfterStepEnded() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.AnswerKind)), vS("Guidance"))), erbBool3(erbIsNotBlank(vStr(tc.ContextStepEndedAt))), erbBool3(erbCmp(erbNullif(vStr(tc.AnsweredAt)), ">", vStr(tc.ContextStepEndedAt)))))
+	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.AnswerKind)), vS("Guidance"))), erbBool3(erbIsNotBlank(vStr(tc.ContextStepEndedAt))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.AnsweredAt))), ">", erbWhen(vStr(tc.ContextStepEndedAt))))))
 }
 
 // CalcLostTrackOfState computes the LostTrackOfState calculated field
@@ -41536,14 +41536,14 @@ func (tc *KnowledgeProjection) CalcName() *string {
 // TRUE for a diagram drawn by hand or generated before the version last changed.
 // Formula: =AND({{ProjectionKind}} = "Diagram", OR({{GeneratedByTool}} = "", {{GeneratedAt}} < {{VersionModifiedAt}}))
 func (tc *KnowledgeProjection) CalcDiagramCanDivergeFromModel() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.ProjectionKind)), vS("Diagram"))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.GeneratedByTool))), erbBool3(erbCmp(erbNullif(vStr(tc.GeneratedAt)), "<", vStr(tc.VersionModifiedAt)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.ProjectionKind)), vS("Diagram"))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.GeneratedByTool))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.GeneratedAt))), "<", erbWhen(vStr(tc.VersionModifiedAt))))))))
 }
 
 // CalcNarrativeNotGeneratedFromModel computes the NarrativeNotGeneratedFromModel calculated field
 // TRUE for narrative documentation written by hand or generated before the version last changed.
 // Formula: =AND({{ProjectionKind}} = "Narrative", OR({{GeneratedByTool}} = "", {{GeneratedAt}} < {{VersionModifiedAt}}))
 func (tc *KnowledgeProjection) CalcNarrativeNotGeneratedFromModel() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.ProjectionKind)), vS("Narrative"))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.GeneratedByTool))), erbBool3(erbCmp(erbNullif(vStr(tc.GeneratedAt)), "<", vStr(tc.VersionModifiedAt)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.ProjectionKind)), vS("Narrative"))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.GeneratedByTool))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.GeneratedAt))), "<", erbWhen(vStr(tc.VersionModifiedAt))))))))
 }
 
 // CalcNarrativeUnreachable computes the NarrativeUnreachable calculated field
@@ -42230,14 +42230,14 @@ func (tc *AiAdoptionInitiative) CalcCallsForProcessKnowledgeFramework() *bool {
 // TRUE when a workflow redesign for AI began before the workflow was documented as a version.
 // Formula: =AND({{RedesignStartedAt}} <> "", OR({{TargetVersion}} = "", {{RedesignStartedAt}} < {{TargetVersionIssuedAt}}))
 func (tc *AiAdoptionInitiative) CalcRedesignedBeforeDocumented() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.RedesignStartedAt))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.TargetVersion))), erbBool3(erbCmp(erbNullif(vStr(tc.RedesignStartedAt)), "<", vStr(tc.TargetVersionIssuedAt)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.RedesignStartedAt))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.TargetVersion))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.RedesignStartedAt))), "<", erbWhen(vStr(tc.TargetVersionIssuedAt))))))))
 }
 
 // CalcBreaksElicitEncodeConnectOrder computes the BreaksElicitEncodeConnectOrder calculated field
 // TRUE when knowledge was connected to AI with no elicitation behind it, or before it was encoded.
 // Formula: =AND({{ConnectedToAiAt}} <> "", OR({{TargetVersion}} = "", {{TargetElicitationEvidenceCount}} = 0, {{ConnectedToAiAt}} < {{TargetVersionIssuedAt}}))
 func (tc *AiAdoptionInitiative) CalcBreaksElicitEncodeConnectOrder() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.ConnectedToAiAt))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.TargetVersion))), erbBool3(erbEq(vInt(tc.TargetElicitationEvidenceCount), vI(0))), erbBool3(erbCmp(erbNullif(vStr(tc.ConnectedToAiAt)), "<", vStr(tc.TargetVersionIssuedAt)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.ConnectedToAiAt))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.TargetVersion))), erbBool3(erbEq(vInt(tc.TargetElicitationEvidenceCount), vI(0))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ConnectedToAiAt))), "<", erbWhen(vStr(tc.TargetVersionIssuedAt))))))))
 }
 
 // CalcWentFullWithoutReviewedPartialStage computes the WentFullWithoutReviewedPartialStage calculated field
@@ -43829,7 +43829,7 @@ func (tc *ModelCharter) CalcName() *string {
 // TRUE when the charter is in force at the modeled instant.
 // Formula: =AND({{ValidFrom}} <= {{AsOfInstant}}, OR({{ValidTo}} = "", {{ValidTo}} > {{AsOfInstant}}))
 func (tc *ModelCharter) CalcIsCurrent() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbNullif(vStr(tc.ValidFrom)), "<=", vStr(tc.AsOfInstant))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidTo)), ">", vStr(tc.AsOfInstant)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidFrom))), "<=", erbWhen(vStr(tc.AsOfInstant)))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidTo))), ">", erbWhen(vStr(tc.AsOfInstant))))))))
 }
 
 // CalcIsStewardUnwritten computes the IsStewardUnwritten calculated field
@@ -43871,7 +43871,7 @@ func (tc *ModelCharter) CalcIsAuthorityOutsideDomainOwner() *bool {
 // TRUE when governance controls were adopted before the model's first owner was named.
 // Formula: =AND({{SupersedesCharter}} = "", {{ModelFirstControlAdoptedAt}} <> "", {{ModelFirstControlAdoptedAt}} < {{ValidFrom}})
 func (tc *ModelCharter) CalcControlsPrecedeOwnership() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsBlank(vStr(tc.SupersedesCharter))), erbBool3(erbIsNotBlank(vStr(tc.ModelFirstControlAdoptedAt))), erbBool3(erbCmp(vStr(tc.ModelFirstControlAdoptedAt), "<", erbNullif(vStr(tc.ValidFrom))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsBlank(vStr(tc.SupersedesCharter))), erbBool3(erbIsNotBlank(vStr(tc.ModelFirstControlAdoptedAt))), erbBool3(erbCmp(erbWhen(vStr(tc.ModelFirstControlAdoptedAt)), "<", erbWhen(erbNullif(vStr(tc.ValidFrom)))))))
 }
 
 // CalcDaysSinceDriftWatch computes the DaysSinceDriftWatch calculated field
@@ -48679,7 +48679,7 @@ func (tc *AssignmentInstantCheck) CalcName() *string {
 // TRUE when this assignment held the step's role at the audited instant.
 // Formula: =AND({{AssignmentRole}} = {{StepRole}}, {{AssignmentValidFrom}} <= {{AuditInstant}}, OR({{AssignmentValidTo}} = "", {{AssignmentValidTo}} > {{AuditInstant}}))
 func (tc *AssignmentInstantCheck) CalcHeldStepAtInstant() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbEq(vStr(tc.AssignmentRole), vStr(tc.StepRole))), erbBool3(erbCmp(vStr(tc.AssignmentValidFrom), "<=", erbNullif(vStr(tc.AuditInstant)))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.AssignmentValidTo))), erbBool3(erbCmp(vStr(tc.AssignmentValidTo), ">", erbNullif(vStr(tc.AuditInstant))))))))
+	return toBoolPtr(erbAnd(erbBool3(erbEq(vStr(tc.AssignmentRole), vStr(tc.StepRole))), erbBool3(erbCmp(erbWhen(vStr(tc.AssignmentValidFrom)), "<=", erbWhen(erbNullif(vStr(tc.AuditInstant))))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.AssignmentValidTo))), erbBool3(erbCmp(erbWhen(vStr(tc.AssignmentValidTo)), ">", erbWhen(erbNullif(vStr(tc.AuditInstant)))))))))
 }
 
 // erbComputeCalculations computes every calculated field of the row in dependency order.
@@ -49788,7 +49788,7 @@ func (tc *DriftObservation) CalcWentUndetectedByPassingSuite() *bool {
 // TRUE when a release that passed all its validation drifted afterwards anyway.
 // Formula: =AND({{SinceRelease}} <> "", {{ReleasePassedValidation}}, {{ObservedAt}} > {{ReleaseIssuedAt}})
 func (tc *DriftObservation) CalcDriftFollowsCleanRelease() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.SinceRelease))), erbBool3(vBool(tc.ReleasePassedValidation)), erbBool3(erbCmp(erbNullif(vStr(tc.ObservedAt)), ">", vStr(tc.ReleaseIssuedAt)))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.SinceRelease))), erbBool3(vBool(tc.ReleasePassedValidation)), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ObservedAt))), ">", erbWhen(vStr(tc.ReleaseIssuedAt))))))
 }
 
 // erbComputeCalculations computes every calculated field of the row in dependency order.
@@ -51798,7 +51798,7 @@ func (tc *AiModelDeployment) CalcName() *string {
 // TRUE for a production deployment running at the evaluation instant.
 // Formula: =AND({{Environment}} = "Production", {{DeployedAt}} <= {{AsOfInstant}}, OR({{RetiredAt}} = "", {{RetiredAt}} > {{AsOfInstant}}))
 func (tc *AiModelDeployment) CalcIsLiveInProduction() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.Environment)), vS("Production"))), erbBool3(erbCmp(erbNullif(vStr(tc.DeployedAt)), "<=", vStr(tc.AsOfInstant))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.RetiredAt))), erbBool3(erbCmp(erbNullif(vStr(tc.RetiredAt)), ">", vStr(tc.AsOfInstant)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.Environment)), vS("Production"))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.DeployedAt))), "<=", erbWhen(vStr(tc.AsOfInstant)))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.RetiredAt))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.RetiredAt))), ">", erbWhen(vStr(tc.AsOfInstant))))))))
 }
 
 // CalcIsIsolatedRegistryFact computes the IsIsolatedRegistryFact calculated field
@@ -52108,7 +52108,7 @@ func (tc *AiAgentAccountabilitie) CalcName() *string {
 // TRUE while in force at the evaluation instant.
 // Formula: =AND({{ValidFrom}} <= {{AsOfInstant}}, OR({{ValidTo}} = "", {{ValidTo}} > {{AsOfInstant}}))
 func (tc *AiAgentAccountabilitie) CalcIsCurrent() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbNullif(vStr(tc.ValidFrom)), "<=", vStr(tc.AsOfInstant))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidTo)), ">", vStr(tc.AsOfInstant)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidFrom))), "<=", erbWhen(vStr(tc.AsOfInstant)))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidTo))), ">", erbWhen(vStr(tc.AsOfInstant))))))))
 }
 
 // CalcIsAccountableToNonPerson computes the IsAccountableToNonPerson calculated field
@@ -52606,7 +52606,7 @@ func (tc *RoleAssignmentUpdateTask) CalcChangedRoleInsteadOfAssignment() *bool {
 // TRUE when a run that needs the role started after the trigger and before the assignment change was recorded.
 // Formula: =AND({{DependentRunRoleStepCount}} > 0, {{DependentRunStartedAt}} > {{TriggerOccurredAt}}, OR({{CompletedAt}} = "", {{CompletedAt}} > {{DependentRunStartedAt}}))
 func (tc *RoleAssignmentUpdateTask) CalcMissedNextDependentRun() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbCmp(vInt(tc.DependentRunRoleStepCount), ">", vI(0))), erbBool3(erbCmp(vStr(tc.DependentRunStartedAt), ">", erbNullif(vStr(tc.TriggerOccurredAt)))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.CompletedAt))), erbBool3(erbCmp(erbNullif(vStr(tc.CompletedAt)), ">", vStr(tc.DependentRunStartedAt)))))))
+	return toBoolPtr(erbAnd(erbBool3(erbCmp(vInt(tc.DependentRunRoleStepCount), ">", vI(0))), erbBool3(erbCmp(erbWhen(vStr(tc.DependentRunStartedAt)), ">", erbWhen(erbNullif(vStr(tc.TriggerOccurredAt))))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.CompletedAt))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.CompletedAt))), ">", erbWhen(vStr(tc.DependentRunStartedAt))))))))
 }
 
 // CalcStaleAssignmentBrokeRouting computes the StaleAssignmentBrokeRouting calculated field
@@ -52859,7 +52859,7 @@ func (tc *AssignmentRoutedNotice) CalcRecipientRoleKey() *string {
 // TRUE when the recipient's assignment to the step's role was valid at the moment the notice was sent.
 // Formula: =AND({{RoutedToAgent}} <> "", {{RecipientPairAssignmentCount}} > 0, {{RecipientValidFrom}} <= {{SentAt}}, OR({{RecipientOpenEndedCount}} > 0, {{RecipientLatestValidTo}} > {{SentAt}}))
 func (tc *AssignmentRoutedNotice) CalcRecipientHeldRoleWhenSent() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.RoutedToAgent))), erbBool3(erbCmp(vInt(tc.RecipientPairAssignmentCount), ">", vI(0))), erbBool3(erbCmp(vStr(tc.RecipientValidFrom), "<=", erbNullif(vStr(tc.SentAt)))), erbBool3(erbOr(erbBool3(erbCmp(vInt(tc.RecipientOpenEndedCount), ">", vI(0))), erbBool3(erbCmp(vStr(tc.RecipientLatestValidTo), ">", erbNullif(vStr(tc.SentAt))))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.RoutedToAgent))), erbBool3(erbCmp(vInt(tc.RecipientPairAssignmentCount), ">", vI(0))), erbBool3(erbCmp(erbWhen(vStr(tc.RecipientValidFrom)), "<=", erbWhen(erbNullif(vStr(tc.SentAt))))), erbBool3(erbOr(erbBool3(erbCmp(vInt(tc.RecipientOpenEndedCount), ">", vI(0))), erbBool3(erbCmp(erbWhen(vStr(tc.RecipientLatestValidTo)), ">", erbWhen(erbNullif(vStr(tc.SentAt)))))))))
 }
 
 // CalcReachedWrongPersonOrNobody computes the ReachedWrongPersonOrNobody calculated field
@@ -57403,7 +57403,7 @@ func (tc *CapabilityDecline) CalcName() *string {
 // TRUE when training declined after facility investment, or upkeep after training.
 // Formula: =AND({{PrecedingStageDecline}} <> "", {{PrecedingDeclineStartedAt}} < {{DeclineStartedAt}}, OR(AND({{Stage}} = "EngineerTraining", {{PrecedingStage}} = "FacilityInvestment"), AND({{Stage}} = "KnowHowUpkeep", {{PrecedingStage}} = "EngineerTraining")))
 func (tc *CapabilityDecline) CalcFollowsPrecedingStageDecline() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.PrecedingStageDecline))), erbBool3(erbCmp(vStr(tc.PrecedingDeclineStartedAt), "<", erbNullif(vStr(tc.DeclineStartedAt)))), erbBool3(erbOr(erbBool3(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.Stage)), vS("EngineerTraining"))), erbBool3(erbEq(vStr(tc.PrecedingStage), vS("FacilityInvestment"))))), erbBool3(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.Stage)), vS("KnowHowUpkeep"))), erbBool3(erbEq(vStr(tc.PrecedingStage), vS("EngineerTraining")))))))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.PrecedingStageDecline))), erbBool3(erbCmp(erbWhen(vStr(tc.PrecedingDeclineStartedAt)), "<", erbWhen(erbNullif(vStr(tc.DeclineStartedAt))))), erbBool3(erbOr(erbBool3(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.Stage)), vS("EngineerTraining"))), erbBool3(erbEq(vStr(tc.PrecedingStage), vS("FacilityInvestment"))))), erbBool3(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.Stage)), vS("KnowHowUpkeep"))), erbBool3(erbEq(vStr(tc.PrecedingStage), vS("EngineerTraining")))))))))
 }
 
 // erbComputeCalculations computes every calculated field of the row in dependency order.
@@ -57578,7 +57578,7 @@ func (tc *KnowledgeTrace) CalcName() *string {
 // TRUE when the source document was revised after the knowledge was taken from it.
 // Formula: =AND({{SourceRevisedAt}} <> "", {{SourceRevisedAt}} > {{SourceCollectedAt}})
 func (tc *KnowledgeTrace) CalcIsSourceChangedSinceTaken() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.SourceRevisedAt))), erbBool3(erbCmp(vStr(tc.SourceRevisedAt), ">", vStr(tc.SourceCollectedAt)))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.SourceRevisedAt))), erbBool3(erbCmp(erbWhen(vStr(tc.SourceRevisedAt)), ">", erbWhen(vStr(tc.SourceCollectedAt))))))
 }
 
 // CalcIsUnfaithfulToSource computes the IsUnfaithfulToSource calculated field
@@ -57648,7 +57648,7 @@ func (tc *KnowledgeTrace) CalcIsDocumentStartNeverExtended() *bool {
 // TRUE when practice evidence collected after the document's last revision contradicts it.
 // Formula: =AND({{TraceRole}} = "Contradicts", {{ContradictedDocument}} <> "", {{SourceIsPracticeEvidence}}, {{SourceCollectedAt}} > {{ContradictedDocumentRevisedAt}})
 func (tc *KnowledgeTrace) CalcIsDocumentTrailingPractice() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.TraceRole)), vS("Contradicts"))), erbBool3(erbIsNotBlank(vStr(tc.ContradictedDocument))), erbBool3(vBool(tc.SourceIsPracticeEvidence)), erbBool3(erbCmp(vStr(tc.SourceCollectedAt), ">", vStr(tc.ContradictedDocumentRevisedAt)))))
+	return toBoolPtr(erbAnd(erbBool3(erbEq(erbNullif(vStr(tc.TraceRole)), vS("Contradicts"))), erbBool3(erbIsNotBlank(vStr(tc.ContradictedDocument))), erbBool3(vBool(tc.SourceIsPracticeEvidence)), erbBool3(erbCmp(erbWhen(vStr(tc.SourceCollectedAt)), ">", erbWhen(vStr(tc.ContradictedDocumentRevisedAt))))))
 }
 
 // CalcPrescribedVersusEnacted computes the PrescribedVersusEnacted calculated field
@@ -59440,7 +59440,7 @@ func (tc *OntologySupportProgramme) CalcName() *string {
 // Whether the programme has ended as of the modelled instant.
 // Formula: =AND({{EndsOn}} <> "", {{EndsOn}} < {{AsOfInstant}})
 func (tc *OntologySupportProgramme) CalcHasEnded() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.EndsOn))), erbBool3(erbCmp(erbNullif(vStr(tc.EndsOn)), "<", vStr(tc.AsOfInstant)))))
+	return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.EndsOn))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.EndsOn))), "<", erbWhen(vStr(tc.AsOfInstant))))))
 }
 
 // CalcDaysUntilProgrammeEnds computes the DaysUntilProgrammeEnds calculated field

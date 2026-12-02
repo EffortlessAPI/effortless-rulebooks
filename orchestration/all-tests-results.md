@@ -2,25 +2,32 @@
 
 ## Configuration
 
-- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/turek-hitchens/effortless-rulebook/effortless-rulebook.json`
-- **Substrates Tested:** 0
-- **Computed Columns Tested:** 0
+- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/rulebook-examples/procedural-knowledge-ontology/effortless-rulebook/procedural-knowledge-ontology-rulebook.json`
+- **Substrates Tested:** 7
+- **Computed Columns Tested:** 2378
 
 ## Summary by Substrate
 
 | Substrate | Passed | Failed | Total | Score | Duration | Status |
 |-----------|--------|--------|-------|-------|----------|--------|
+| effortless-typescript | 276656 | 0 | 276656 | 100.0% | 11s | PASS |
+| effortless-golang | 276656 | 0 | 276656 | 100.0% | 18s | PASS |
+| effortless-entity-framework | 276656 | 0 | 276656 | 100.0% | 31s | PASS |
+| effortless-postgres | 276656 | 0 | 276656 | 100.0% | 44s | PASS |
+| effortless-python | 276656 | 0 | 276656 | 100.0% | 58s | PASS |
+| effortless-xlsx | 276656 | 0 | 276656 | 100.0% | 2m 23s | PASS |
+| effortless-owl | 276656 | 0 | 276656 | 100.0% | 6m 4s | PASS |
 
 ## Overall Statistics
 
 | Metric | Value |
 |--------|-------|
-| Total Substrates | 0 |
-| Total Fields Tested | 0 |
-| Total Passed | 0 |
+| Total Substrates | 7 |
+| Total Fields Tested | 1936592 |
+| Total Passed | 1936592 |
 | Total Failed | 0 |
-| Overall Score | 0.0% |
-| Total Duration | < 1s |
+| Overall Score | 100.0% |
+| Total Duration | 11m 9s |
 
 ---
 

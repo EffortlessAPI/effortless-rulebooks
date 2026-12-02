@@ -22,7 +22,7 @@
     "relative_path": "/library/jurisdiction-rules/jr-ca-respond-21",
     "jurisdiction_name": "ca-us",
     "jurisdiction_type": "county",
-    "is_federal": false
+    "is_federal": 0
   },
   {
     "jurisdiction_rule_id": "jr-ca-school-1pt",
@@ -47,7 +47,7 @@
     "relative_path": "/library/jurisdiction-rules/jr-ca-school-1pt",
     "jurisdiction_name": "ca-us",
     "jurisdiction_type": "county",
-    "is_federal": false
+    "is_federal": 0
   },
   {
     "jurisdiction_rule_id": "jr-ny-suspend-11",
@@ -72,7 +72,7 @@
     "relative_path": "/library/jurisdiction-rules/jr-ny-suspend-11",
     "jurisdiction_name": "ny-us",
     "jurisdiction_type": "city",
-    "is_federal": false
+    "is_federal": 0
   },
   {
     "jurisdiction_rule_id": "jr-tx-radar-dismiss",
@@ -97,7 +97,7 @@
     "relative_path": "/library/jurisdiction-rules/jr-tx-radar-dismiss",
     "jurisdiction_name": "tx-us",
     "jurisdiction_type": "county",
-    "is_federal": false
+    "is_federal": 0
   },
   {
     "jurisdiction_rule_id": "jr-tx-respond-14",
@@ -122,6 +122,6 @@
     "relative_path": "/library/jurisdiction-rules/jr-tx-respond-14",
     "jurisdiction_name": "tx-us",
     "jurisdiction_type": "county",
-    "is_federal": false
+    "is_federal": 0
   }
 ]

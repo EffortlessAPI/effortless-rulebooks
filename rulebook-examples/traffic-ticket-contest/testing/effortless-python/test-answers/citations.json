@@ -24,23 +24,22 @@
     "days_late_to_collections": 60,
     "response_due_date": "2026-05-22T00:00:00+00:00",
     "days_until_response_due": -15,
-    "is_response_overdue": false,
+    "is_response_overdue": true,
     "count_of_hearings": 0,
     "latest_hearing_outcome": null,
     "contest_status": "NotContested",
     "is_dismissed": false,
-    "is_guilty": false,
+    "is_guilty": true,
     "amount_due_usd": 238.0,
-    "payment_due_date": 30,
+    "payment_due_date": "2026-06-21T00:00:00+00:00",
     "is_payment_late": false,
-    "collections_deadline": null,
+    "collections_deadline": "2026-08-20T00:00:00+00:00",
     "is_in_collections": false,
-    "payment_status": "Pending",
-    "effective_points": 0,
-    "citation_status": "Issued",
+    "payment_status": "Due",
+    "effective_points": 1,
+    "citation_status": "Adjudicated",
     "_erb_errors": {
-      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'",
-      "collections_deadline": "DATEVALUE: invalid input syntax for type date: 30"
+      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'"
     }
   },
   {
@@ -75,16 +74,15 @@
     "is_dismissed": false,
     "is_guilty": false,
     "amount_due_usd": 490.0,
-    "payment_due_date": 30,
+    "payment_due_date": "2026-07-10T00:00:00+00:00",
     "is_payment_late": false,
-    "collections_deadline": null,
+    "collections_deadline": "2026-09-08T00:00:00+00:00",
     "is_in_collections": false,
     "payment_status": "Pending",
     "effective_points": 0,
     "citation_status": "Responded",
     "_erb_errors": {
-      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'",
-      "collections_deadline": "DATEVALUE: invalid input syntax for type date: 30"
+      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'"
     }
   },
   {
@@ -119,16 +117,15 @@
     "is_dismissed": false,
     "is_guilty": false,
     "amount_due_usd": 205.0,
-    "payment_due_date": 21,
+    "payment_due_date": "2026-04-05T00:00:00+00:00",
     "is_payment_late": false,
-    "collections_deadline": null,
+    "collections_deadline": "2026-05-20T00:00:00+00:00",
     "is_in_collections": false,
     "payment_status": "Pending",
     "effective_points": 0,
     "citation_status": "Responded",
     "_erb_errors": {
-      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'",
-      "collections_deadline": "DATEVALUE: invalid input syntax for type date: 21"
+      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'"
     }
   },
   {
@@ -163,16 +160,15 @@
     "is_dismissed": false,
     "is_guilty": false,
     "amount_due_usd": 275.0,
-    "payment_due_date": 21,
+    "payment_due_date": "2026-03-08T00:00:00+00:00",
     "is_payment_late": false,
-    "collections_deadline": null,
+    "collections_deadline": "2026-04-22T00:00:00+00:00",
     "is_in_collections": false,
     "payment_status": "Pending",
     "effective_points": 0,
     "citation_status": "Responded",
     "_erb_errors": {
-      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'",
-      "collections_deadline": "DATEVALUE: invalid input syntax for type date: 21"
+      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'"
     }
   },
   {
@@ -207,16 +203,15 @@
     "is_dismissed": false,
     "is_guilty": false,
     "amount_due_usd": 300.0,
-    "payment_due_date": 30,
+    "payment_due_date": "2026-07-14T00:00:00+00:00",
     "is_payment_late": false,
-    "collections_deadline": null,
+    "collections_deadline": "2026-10-12T00:00:00+00:00",
     "is_in_collections": false,
     "payment_status": "Paid",
     "effective_points": 0,
     "citation_status": "Closed",
     "_erb_errors": {
-      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'",
-      "collections_deadline": "DATEVALUE: invalid input syntax for type date: 30"
+      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'"
     }
   },
   {
@@ -251,16 +246,15 @@
     "is_dismissed": false,
     "is_guilty": false,
     "amount_due_usd": 280.0,
-    "payment_due_date": 30,
+    "payment_due_date": "2026-07-24T00:00:00+00:00",
     "is_payment_late": false,
-    "collections_deadline": null,
+    "collections_deadline": "2026-10-22T00:00:00+00:00",
     "is_in_collections": false,
     "payment_status": "Pending",
     "effective_points": 0,
     "citation_status": "Issued",
     "_erb_errors": {
-      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'",
-      "collections_deadline": "DATEVALUE: invalid input syntax for type date: 30"
+      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'"
     }
   },
   {
@@ -299,16 +293,15 @@
     "is_dismissed": false,
     "is_guilty": false,
     "amount_due_usd": 238.0,
-    "payment_due_date": 30,
+    "payment_due_date": "2026-05-23T00:00:00+00:00",
     "is_payment_late": false,
-    "collections_deadline": null,
+    "collections_deadline": "2026-07-22T00:00:00+00:00",
     "is_in_collections": false,
     "payment_status": "Pending",
     "effective_points": 0,
     "citation_status": "Responded",
     "_erb_errors": {
-      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'",
-      "collections_deadline": "DATEVALUE: invalid input syntax for type date: 30"
+      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'"
     }
   },
   {
@@ -340,23 +333,22 @@
     "days_late_to_collections": 45,
     "response_due_date": "2026-04-29T00:00:00+00:00",
     "days_until_response_due": -39,
-    "is_response_overdue": false,
+    "is_response_overdue": true,
     "count_of_hearings": 0,
     "latest_hearing_outcome": null,
     "contest_status": "NotContested",
     "is_dismissed": false,
-    "is_guilty": false,
-    "amount_due_usd": 205.0,
-    "payment_due_date": 21,
-    "is_payment_late": false,
-    "collections_deadline": null,
+    "is_guilty": true,
+    "amount_due_usd": 266.5,
+    "payment_due_date": "2026-05-20T00:00:00+00:00",
+    "is_payment_late": true,
+    "collections_deadline": "2026-07-04T00:00:00+00:00",
     "is_in_collections": false,
-    "payment_status": "Pending",
-    "effective_points": 0,
-    "citation_status": "Issued",
+    "payment_status": "Late",
+    "effective_points": 2,
+    "citation_status": "Adjudicated",
     "_erb_errors": {
-      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'",
-      "collections_deadline": "DATEVALUE: invalid input syntax for type date: 21"
+      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'"
     }
   },
   {
@@ -395,16 +387,15 @@
     "is_dismissed": false,
     "is_guilty": false,
     "amount_due_usd": 300.0,
-    "payment_due_date": 30,
+    "payment_due_date": "2026-05-19T00:00:00+00:00",
     "is_payment_late": false,
-    "collections_deadline": null,
+    "collections_deadline": "2026-08-17T00:00:00+00:00",
     "is_in_collections": false,
     "payment_status": "Paid",
     "effective_points": 0,
     "citation_status": "Closed",
     "_erb_errors": {
-      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'",
-      "collections_deadline": "DATEVALUE: invalid input syntax for type date: 30"
+      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'"
     }
   },
   {
@@ -443,16 +434,15 @@
     "is_dismissed": false,
     "is_guilty": false,
     "amount_due_usd": 162.0,
-    "payment_due_date": 30,
+    "payment_due_date": "2026-06-21T00:00:00+00:00",
     "is_payment_late": false,
-    "collections_deadline": null,
+    "collections_deadline": "2026-08-20T00:00:00+00:00",
     "is_in_collections": false,
     "payment_status": "Pending",
     "effective_points": 0,
     "citation_status": "Responded",
     "_erb_errors": {
-      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'",
-      "collections_deadline": "DATEVALUE: invalid input syntax for type date: 30"
+      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'"
     }
   },
   {
@@ -484,23 +474,22 @@
     "days_late_to_collections": 45,
     "response_due_date": "2026-05-24T00:00:00+00:00",
     "days_until_response_due": -14,
-    "is_response_overdue": false,
+    "is_response_overdue": true,
     "count_of_hearings": 0,
     "latest_hearing_outcome": null,
     "contest_status": "NotContested",
     "is_dismissed": false,
-    "is_guilty": false,
+    "is_guilty": true,
     "amount_due_usd": 275.0,
-    "payment_due_date": 21,
+    "payment_due_date": "2026-06-14T00:00:00+00:00",
     "is_payment_late": false,
-    "collections_deadline": null,
+    "collections_deadline": "2026-07-29T00:00:00+00:00",
     "is_in_collections": false,
-    "payment_status": "Pending",
-    "effective_points": 0,
-    "citation_status": "Issued",
+    "payment_status": "Due",
+    "effective_points": 2,
+    "citation_status": "Adjudicated",
     "_erb_errors": {
-      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'",
-      "collections_deadline": "DATEVALUE: invalid input syntax for type date: 21"
+      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'"
     }
   },
   {
@@ -539,16 +528,15 @@
     "is_dismissed": false,
     "is_guilty": false,
     "amount_due_usd": 280.0,
-    "payment_due_date": 30,
+    "payment_due_date": "2026-07-17T00:00:00+00:00",
     "is_payment_late": false,
-    "collections_deadline": null,
+    "collections_deadline": "2026-10-15T00:00:00+00:00",
     "is_in_collections": false,
     "payment_status": "Pending",
     "effective_points": 0,
     "citation_status": "Responded",
     "_erb_errors": {
-      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'",
-      "collections_deadline": "DATEVALUE: invalid input syntax for type date: 30"
+      "latest_hearing_outcome": "Citations.LatestHearingOutcome: Unrecognized COUNTIFS criteria: 'MAXIFS(Hearings!{{ScheduledFor}}, Hearings!{{Citation}}, {{Name}})'"
     }
   }
 ]

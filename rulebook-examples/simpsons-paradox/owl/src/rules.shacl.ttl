@@ -387,15 +387,16 @@ effortless-ntwf-shapes:CandidateStudyCatalog_TypePredictionMatch a sh:NodeShape 
         rdfs:label "rule_CandidateStudyCatalog_TypePredictionMatch" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:typePredictionMatch ?_result .
             }
             WHERE {
     $this a effortless-ntwf:CandidateStudyCatalog .
-    OPTIONAL { $this effortless-ntwf:expectedDistortionType ?expected_distortion_type . }
+    OPTIONAL { $this effortless-ntwf:expectedDistortionType ?expected_distortion_type . OPTIONAL { ?expected_distortion_type erb:key ?expected_distortion_type__key . } }
     OPTIONAL { $this effortless-ntwf:isImported ?is_imported . }
-    OPTIONAL { $this effortless-ntwf:observedDistortionType ?observed_distortion_type . }
-                BIND(IF(COALESCE(?is_imported, false), COALESCE((?observed_distortion_type = ?expected_distortion_type), ((!BOUND(?observed_distortion_type) || STR(?observed_distortion_type) = "") && (!BOUND(?expected_distortion_type) || STR(?expected_distortion_type) = ""))), "") AS ?_result)
+    OPTIONAL { $this effortless-ntwf:observedDistortionType ?observed_distortion_type . OPTIONAL { ?observed_distortion_type erb:key ?observed_distortion_type__key . } }
+                BIND(IF(COALESCE(?is_imported, false), (COALESCE(?observed_distortion_type__key, COALESCE(IF(isIRI(?observed_distortion_type), REPLACE(STR(?observed_distortion_type), "^.*[#/]", ""), STR(?observed_distortion_type)), "")) = COALESCE(?expected_distortion_type__key, COALESCE(IF(isIRI(?expected_distortion_type), REPLACE(STR(?expected_distortion_type), "^.*[#/]", ""), STR(?expected_distortion_type)), ""))), "") AS ?_result)
             }
         """ ;
     ] .
@@ -1032,6 +1033,7 @@ effortless-ntwf-shapes:ConfounderDistortionTimeline_IdentityEarliestDecade a sh:
                     $this effortless-ntwf:confounderIdentity ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
                     OPTIONAL { ?child effortless-ntwf:validTimeDecade ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -1064,6 +1066,7 @@ effortless-ntwf-shapes:ConfounderDistortionTimeline_IdentityLatestDecade a sh:No
                     $this effortless-ntwf:confounderIdentity ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
                     OPTIONAL { ?child effortless-ntwf:validTimeDecade ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -3385,6 +3388,7 @@ effortless-ntwf-shapes:ModelSummary_SweepCorrectedGapMax a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:studyId ?c0 . OPTIONAL { ?c0 erb:key ?c0__key . } }
                     OPTIONAL { ?child effortless-ntwf:sweepCorrectedGap ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER((COALESCE(?c0__key, STR(?c0)) = "kidney-1986"))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -3415,6 +3419,7 @@ effortless-ntwf-shapes:ModelSummary_SweepCorrectedGapMin a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:studyId ?c0 . OPTIONAL { ?c0 erb:key ?c0__key . } }
                     OPTIONAL { ?child effortless-ntwf:sweepCorrectedGap ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER((COALESCE(?c0__key, STR(?c0)) = "kidney-1986"))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -3465,6 +3470,7 @@ effortless-ntwf-shapes:ModelSummary_SweepPooledGapRange a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:studyId ?c0 . OPTIONAL { ?c0 erb:key ?c0__key . } }
                     OPTIONAL { ?child effortless-ntwf:sweepPooledGap ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER((COALESCE(?c0__key, STR(?c0)) = "kidney-1986"))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -3477,6 +3483,7 @@ effortless-ntwf-shapes:ModelSummary_SweepPooledGapRange a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:studyId ?c0 . OPTIONAL { ?c0 erb:key ?c0__key . } }
                     OPTIONAL { ?child effortless-ntwf:sweepPooledGap ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER((COALESCE(?c0__key, STR(?c0)) = "kidney-1986"))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -3533,6 +3540,7 @@ effortless-ntwf-shapes:ModelSummary_AvgSignalPurityReversal a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:allocationDirection ?c0 . OPTIONAL { ?c0 erb:key ?c0__key . } }
                     OPTIONAL { ?child effortless-ntwf:signalPurity ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER((COALESCE(?c0__key, STR(?c0)) = "reversal"))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -3563,6 +3571,7 @@ effortless-ntwf-shapes:ModelSummary_AvgSignalPurityNonReversal a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:allocationDirection ?c0 . OPTIONAL { ?c0 erb:key ?c0__key . } }
                     OPTIONAL { ?child effortless-ntwf:signalPurity ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER((COALESCE(?c0__key, STR(?c0)) != "reversal"))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -3955,6 +3964,7 @@ effortless-ntwf-shapes:ModelSummary_SignFlipSignalPurityMax a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:isSignFlip ?c0 . OPTIONAL { ?c0 erb:key ?c0__key . } }
                     OPTIONAL { ?child effortless-ntwf:signalPurity ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(BOUND(?c0) && ?c0 = true)
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -4114,6 +4124,7 @@ effortless-ntwf-shapes:ModelSummary_EpidemiologyAvgDistortion a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:studyDomain ?c0 . OPTIONAL { ?c0 erb:key ?c0__key . } }
                     OPTIONAL { ?child effortless-ntwf:allocationDistortion ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER((COALESCE(?c0__key, STR(?c0)) = "epidemiology"))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -4144,6 +4155,7 @@ effortless-ntwf-shapes:ModelSummary_EducationAvgDistortion a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:studyDomain ?c0 . OPTIONAL { ?c0 erb:key ?c0__key . } }
                     OPTIONAL { ?child effortless-ntwf:allocationDistortion ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER((COALESCE(?c0__key, STR(?c0)) = "education"))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -4504,6 +4516,7 @@ effortless-ntwf-shapes:ModelSummary_CPlusAvgDistortion a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:distortionType ?c0 . OPTIONAL { ?c0 erb:key ?c0__key . } }
                     OPTIONAL { ?child effortless-ntwf:allocationDistortion ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER((COALESCE(?c0__key, STR(?c0)) = "C+"))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -4534,6 +4547,7 @@ effortless-ntwf-shapes:ModelSummary_CMinusAvgDistortion a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:distortionType ?c0 . OPTIONAL { ?c0 erb:key ?c0__key . } }
                     OPTIONAL { ?child effortless-ntwf:allocationDistortion ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER((COALESCE(?c0__key, STR(?c0)) = "C-"))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -4564,6 +4578,7 @@ effortless-ntwf-shapes:ModelSummary_TypeDAvgDistortion a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:distortionType ?c0 . OPTIONAL { ?c0 erb:key ?c0__key . } }
                     OPTIONAL { ?child effortless-ntwf:allocationDistortion ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER((COALESCE(?c0__key, STR(?c0)) = "D"))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -8283,16 +8298,17 @@ effortless-ntwf-shapes:TreatmentRankings_StrataWonByLoser a sh:NodeShape ;
         rdfs:label "rule_TreatmentRankings_StrataWonByLoser" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:strataWonByLoser ?_result .
             }
             WHERE {
     $this a effortless-ntwf:TreatmentRankings .
-    OPTIONAL { $this effortless-ntwf:pooledWinner ?pooled_winner . }
+    OPTIONAL { $this effortless-ntwf:pooledWinner ?pooled_winner . OPTIONAL { ?pooled_winner erb:key ?pooled_winner__key . } }
     OPTIONAL { $this effortless-ntwf:strataWonByA ?strata_won_by_a . }
     OPTIONAL { $this effortless-ntwf:strataWonByB ?strata_won_by_b . }
-    OPTIONAL { $this effortless-ntwf:treatmentA ?treatment_a . }
-                BIND(ROUND(IF(COALESCE(COALESCE((?pooled_winner = ?treatment_a), ((!BOUND(?pooled_winner) || STR(?pooled_winner) = "") && (!BOUND(?treatment_a) || STR(?treatment_a) = ""))), false), ?strata_won_by_b, ?strata_won_by_a)) AS ?_result)
+    OPTIONAL { $this effortless-ntwf:treatmentA ?treatment_a . OPTIONAL { ?treatment_a erb:key ?treatment_a__key . } }
+                BIND(ROUND(IF(COALESCE((COALESCE(?pooled_winner__key, COALESCE(IF(isIRI(?pooled_winner), REPLACE(STR(?pooled_winner), "^.*[#/]", ""), STR(?pooled_winner)), "")) = COALESCE(?treatment_a__key, COALESCE(IF(isIRI(?treatment_a), REPLACE(STR(?treatment_a), "^.*[#/]", ""), STR(?treatment_a)), ""))), false), ?strata_won_by_b, ?strata_won_by_a)) AS ?_result)
             }
         """ ;
     ] .
@@ -8617,8 +8633,8 @@ effortless-ntwf-shapes:TreatmentRankings_CorrectedVsPooledAgreement a sh:NodeSha
             WHERE {
     $this a effortless-ntwf:TreatmentRankings .
     OPTIONAL { $this effortless-ntwf:correctedWinner ?corrected_winner . OPTIONAL { ?corrected_winner erb:key ?corrected_winner__key . } }
-    OPTIONAL { $this effortless-ntwf:pooledWinner ?pooled_winner . }
-                BIND(IF(COALESCE((COALESCE(?corrected_winner__key, COALESCE(IF(isIRI(?corrected_winner), REPLACE(STR(?corrected_winner), "^.*[#/]", ""), STR(?corrected_winner)), "")) = ""), false), "", COALESCE((?corrected_winner = ?pooled_winner), ((!BOUND(?corrected_winner) || STR(?corrected_winner) = "") && (!BOUND(?pooled_winner) || STR(?pooled_winner) = "")))) AS ?_result)
+    OPTIONAL { $this effortless-ntwf:pooledWinner ?pooled_winner . OPTIONAL { ?pooled_winner erb:key ?pooled_winner__key . } }
+                BIND(IF(COALESCE((COALESCE(?corrected_winner__key, COALESCE(IF(isIRI(?corrected_winner), REPLACE(STR(?corrected_winner), "^.*[#/]", ""), STR(?corrected_winner)), "")) = ""), false), "", (COALESCE(?corrected_winner__key, COALESCE(IF(isIRI(?corrected_winner), REPLACE(STR(?corrected_winner), "^.*[#/]", ""), STR(?corrected_winner)), "")) = COALESCE(?pooled_winner__key, COALESCE(IF(isIRI(?pooled_winner), REPLACE(STR(?pooled_winner), "^.*[#/]", ""), STR(?pooled_winner)), "")))) AS ?_result)
             }
         """ ;
     ] .
@@ -8787,6 +8803,7 @@ effortless-ntwf-shapes:TreatmentRankings_MaxStratumImbalance a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:treatmentLabel ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
                     OPTIONAL { ?child effortless-ntwf:absAllocationBias ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
                     FILTER((COALESCE(?c2__key, STR(?c2)) = "A"))
                         } GROUP BY $this ?child
@@ -8821,6 +8838,7 @@ effortless-ntwf-shapes:TreatmentRankings_MaxStratumGap a sh:NodeShape ;
                     OPTIONAL { ?child effortless-ntwf:treatmentLabel ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
                     OPTIONAL { ?child effortless-ntwf:absStratumGap ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
                     FILTER((COALESCE(?c2__key, STR(?c2)) = "A"))
                         } GROUP BY $this ?child

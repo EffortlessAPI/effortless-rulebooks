@@ -607,6 +607,9 @@ function pyEqual(a, b) {
     const bn = numericLike(b);
     if (an !== null && bn !== null)
         return an === bn;
+    const when = instants(a, b);
+    if (when)
+        return compareInstants(when[0], when[1]) === 0;
     if (a.k !== b.k)
         return false;
     switch (a.k) {
@@ -653,8 +656,9 @@ function compareStrings(a, b) {
     return a < b ? -1 : a > b ? 1 : 0;
 }
 /** An ordered comparison: numbers and numeric strings as numbers, two strings as
- *  strings, two booleans as booleans; NULL makes it NULL and anything else cannot
- *  be ordered and is FALSE. */
+ *  strings, two booleans as booleans, a computed date against another or against a
+ *  stored date as instants; NULL makes it NULL and anything else cannot be ordered
+ *  and is FALSE. */
 export function erbCmp(a, op, b) {
     const pair = coercedPair(a, b);
     if (pair === null)
@@ -663,8 +667,11 @@ export function erbCmp(a, op, b) {
     let c;
     const an = toNumber(a);
     const bn = toNumber(b);
+    const when = instants(a, b);
     if (an !== null && bn !== null)
         c = an.n < bn.n ? -1 : an.n > bn.n ? 1 : 0;
+    else if (when)
+        c = compareInstants(when[0], when[1]);
     else if (a.k === KStr && b.k === KStr)
         c = compareStrings(a.s, b.s);
     else if (a.k === KBool && b.k === KBool)
@@ -771,6 +778,14 @@ export function erbFind(needle, haystack) {
         return vI(0);
     return vI(Array.from(h.slice(0, i)).length + 1);
 }
+/** ISERROR(FIND(...)) / ISERROR(SEARCH(...)): the text is not there. FIND gives 0 for
+ *  that and raises nothing, so the oracle reads this ISERROR as `position = 0`: TRUE when
+ *  absent, FALSE when found, NULL when the position is NULL (a blank text). */
+export function erbNotFound(position) {
+    if (position.k === KNull)
+        return Null;
+    return vB(position.k === KNum && position.n === 0);
+}
 export function erbCast(v) { return truthy(v) ? vS(pyStr(v)) : EMPTY; }
 // ───────────────────────────── dates ─────────────────────────────
 const ISO_PATTERN = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2})(?::(\d{2})(?::(\d{2})(?:[.,](\d+))?)?)?)?\s*(Z|[+-]\d{2}(?::?\d{2}(?::?\d{2})?)?)?$/;
@@ -849,8 +864,11 @@ function parseDateOnly(s) {
     return makeTime(y, mo, d, 0, 0, 0, 0, 0);
 }
 const DATE_PREFIX = /^\d{4}-\d{2}-\d{2}/;
-/** erb_date_or_none: only text that starts YYYY-MM-DD is a date. */
+/** erb_date_or_none: a date another formula computed (DATEVALUE(...), a date plus
+ *  days) and text that starts YYYY-MM-DD are dates. */
 function dateOrNone(v) {
+    if (v.k === KTime)
+        return wallClock(v.t);
     if (v.k !== KStr)
         return null;
     const s = v.s.trim();
@@ -860,6 +878,47 @@ function dateOrNone(v) {
     if (parsed)
         return wallClock(parsed.t);
     return parseDateOnly(s.slice(0, 10));
+}
+/** DATEVALUE(text): (text)::date — the date as written; any time or offset after it is
+ *  ignored, as the date cast ignores them. Of a date or a timestamp a formula computed it
+ *  is the calendar date in erbTimezone. */
+export function erbDatevalue(v) {
+    if (isBlank(v))
+        return Null;
+    if (v.k === KTime) {
+        const t = inZone(v);
+        return vT({ sec: Math.floor(t.sec / 86400) * 86400, nsec: 0, offset: 0 });
+    }
+    const found = /^\s*(\d{4}-\d{2}-\d{2})/.exec(pyStr(v));
+    const date = found ? parseDateOnly(found[1]) : null;
+    if (!date)
+        return fail(`DATEVALUE: invalid input syntax for type date: ${pyRepr(v)}`);
+    return vT(date);
+}
+/** (a, b) as instants when one is a date or timestamp a formula computed and the other
+ *  is one too, or text that starts YYYY-MM-DD (a stored date). A reading with no time is
+ *  its midnight and one with no offset is in erbTimezone, as the oracle compares a date
+ *  with a timestamptz. */
+function instants(a, b) {
+    if (a.k !== KTime && b.k !== KTime)
+        return null;
+    for (const v of [a, b]) {
+        if (v.k === KTime)
+            continue;
+        if (v.k === KStr && dateOrNone(v))
+            continue;
+        return null;
+    }
+    return [inZone(a), inZone(b)];
+}
+/** A comparison operand read from a field declared a date or a datetime: the instant its
+ *  text names. A stored date is written YYYY-MM-DD and a computed one as a full
+ *  timestamp; as text the two never match. Anything that is not a whole ISO date or
+ *  timestamp is left as it is. */
+export function erbWhen(v) {
+    if (v.k !== KStr || !parseISO(v.s))
+        return v;
+    return vTZ(inZone(v));
 }
 /** Whole calendar days since the epoch of t's wall reading (t is in erbTimezone). */
 function calendarDays(t) { return Math.floor(t.sec / 86400); }
