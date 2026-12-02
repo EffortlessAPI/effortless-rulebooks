@@ -310,6 +310,12 @@ JSON summary still the last line (it names them under `not_green`). 1 stays "the
 runner and the explorer take 2 as a result (`substrate-mismatch`), not as a crash. Finding `cr-27-06` is the list of
 substrates that were not green in each project's latest run on that date: the tools to fix.
 
+**A record a substrate gave no answer for fails in every field (2026-12-02).** Its absent values used to be compared
+like blanks, so a field whose expected value is blank, 0 or FALSE passed for a row, or a whole table, that was not
+there: the open-source Python engine scored 73.7 on traffic-ticket-contest with 46 tables it gave no answers for.
+Reported with tests by Andrey Ekhmenin (pull request #8, whose own one-line change had lost its indentation and did not
+compile). Test: `orchestration/tests/test_missing_record_grading.py`.
+
 **A rulebook with nothing derived has nothing to grade, and says so (2026-12-02).** The grade's denominator is every
 (row x calculated, lookup or aggregation field) of the answer keys. `rulebook-examples/effortless-rulebooks` has only
 stored fields, so every substrate was graded on 0 of 0, scored 0.0 and was recorded as failing: the worst score in the
