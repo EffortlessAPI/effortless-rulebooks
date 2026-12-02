@@ -2,30 +2,25 @@
 
 ## Configuration
 
-- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/effortless-rulebook/effortless-rulebook.json`
-- **Substrates Tested:** 5
-- **Computed Columns Tested:** 150
+- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/acme-llc/effortless-rulebook/acme-llc-rulebook.json`
+- **Substrates Tested:** 0
+- **Computed Columns Tested:** 0
 
 ## Summary by Substrate
 
 | Substrate | Passed | Failed | Total | Score | Duration | Status |
 |-----------|--------|--------|-------|-------|----------|--------|
-| effortless-python | 56426 | 0 | 56426 | 100.0% | 3s | PASS |
-| effortless-typescript | 56426 | 0 | 56426 | 100.0% | 3s | PASS |
-| effortless-xlsx | 56426 | 0 | 56426 | 100.0% | 17s | PASS |
-| effortless-owl | 56426 | 0 | 56426 | 100.0% | 26s | PASS |
-| effortless-postgres | 56426 | 0 | 56426 | 100.0% | 3m 39s | PASS |
 
 ## Overall Statistics
 
 | Metric | Value |
 |--------|-------|
-| Total Substrates | 5 |
-| Total Fields Tested | 282130 |
-| Total Passed | 282130 |
+| Total Substrates | 0 |
+| Total Fields Tested | 0 |
+| Total Passed | 0 |
 | Total Failed | 0 |
-| Overall Score | 100.0% |
-| Total Duration | 4m 29s |
+| Overall Score | 0.0% |
+| Total Duration | < 1s |
 
 ---
 

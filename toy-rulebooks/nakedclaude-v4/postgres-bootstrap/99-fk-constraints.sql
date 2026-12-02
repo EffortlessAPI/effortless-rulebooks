@@ -31,15 +31,7 @@ ALTER TABLE client_approvals DROP CONSTRAINT IF EXISTS fk_client_approvals_appro
 ALTER TABLE client_approvals ADD CONSTRAINT fk_client_approvals_approved_by
   FOREIGN KEY (approved_by) REFERENCES app_users (app_user_id);
 
--- Statuses
-ALTER TABLE statuses DROP CONSTRAINT IF EXISTS fk_statuses_display_name;
-ALTER TABLE statuses ADD CONSTRAINT fk_statuses_display_name
-  FOREIGN KEY (display_name) REFERENCES statuses (statuse_id);
-
 -- Products
-ALTER TABLE products DROP CONSTRAINT IF EXISTS fk_products_sku;
-ALTER TABLE products ADD CONSTRAINT fk_products_sku
-  FOREIGN KEY (sku) REFERENCES products (product_id);
 ALTER TABLE products DROP CONSTRAINT IF EXISTS fk_products_inventory_adjustments;
 ALTER TABLE products ADD CONSTRAINT fk_products_inventory_adjustments
   FOREIGN KEY (inventory_adjustments) REFERENCES inventory_adjustments (inventory_adjustment_id);
@@ -78,4 +70,4 @@ ALTER TABLE addresses DROP CONSTRAINT IF EXISTS fk_addresses_state;
 ALTER TABLE addresses ADD CONSTRAINT fk_addresses_state
   FOREIGN KEY (state) REFERENCES states (state_id);
 
--- 16 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- 14 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

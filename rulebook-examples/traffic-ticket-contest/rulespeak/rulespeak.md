@@ -177,9 +177,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Timestamp | Action Type | From Value | To Value | Reason | Is Override Action ƒ | Entry Age Hours ƒ | Source | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| audit-c-0002-2026-05-25t14-30-00-status_change | 2026-05-25T14:30:00Z | STATUS_CHANGE | NotContested | HearingRequested | Driver elected to contest the red-light citation. | false | 4474 | PORTAL | 2026-05-25T14:30:00Z | representative-example | 2026-05-25T14:30:00Z | representative-example | — |
-| audit-c-0002-2026-05-26t09-10-00-status_change | 2026-05-26T09:10:00Z | STATUS_CHANGE | HearingRequested | Scheduled | Hearing scheduled for 2026-06-20. | false | 4455 | UI | 2026-05-26T09:10:00Z | manager-example | 2026-05-26T09:10:00Z | manager-example | — |
-| audit-c-0003-2026-04-15t15-00-00-review-decision | 2026-04-15T15:00:00Z | review-decision | Scheduled | Heard | Hearing outcome recorded: Dismissed (no radar calibration records). | false | 5433 | UI | 2026-04-15T15:00:00Z | manager-example | 2026-04-15T15:00:00Z | manager-example | — |
+| audit-c-0002-2026-05-25t14-30-00-status_change | 2026-05-25T14:30:00Z | STATUS_CHANGE | NotContested | HearingRequested | Driver elected to contest the red-light citation. | false | 4575 | PORTAL | 2026-05-25T14:30:00Z | representative-example | 2026-05-25T14:30:00Z | representative-example | — |
+| audit-c-0002-2026-05-26t09-10-00-status_change | 2026-05-26T09:10:00Z | STATUS_CHANGE | HearingRequested | Scheduled | Hearing scheduled for 2026-06-20. | false | 4557 | UI | 2026-05-26T09:10:00Z | manager-example | 2026-05-26T09:10:00Z | manager-example | — |
+| audit-c-0003-2026-04-15t15-00-00-review-decision | 2026-04-15T15:00:00Z | review-decision | Scheduled | Heard | Hearing outcome recorded: Dismissed (no radar calibration records). | false | 5535 | UI | 2026-04-15T15:00:00Z | manager-example | 2026-04-15T15:00:00Z | manager-example | — |
 
 _ƒ marks a computed column._
 
@@ -718,9 +718,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Subject Table Name | Subject ID | Item Type | Current State Key | Due Date | Due in Days ƒ | Is Overdue ƒ | Urgency Bucket ƒ | Is Urgent ƒ | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| wq-citations-tc-2026-0001 | Citations | tc-2026-0001 | response-due | Issued | 2026-05-22 | -190 | true | urgent | true | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
-| wq-citations-tc-2026-0006 | Citations | tc-2026-0006 | response-due | Issued | 2026-06-24 | -157 | true | urgent | true | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
-| wq-citations-tc-2026-0002 | Citations | tc-2026-0002 | hearing-prep | InContest | 2026-06-20 | -161 | true | urgent | true | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
+| wq-citations-tc-2026-0001 | Citations | tc-2026-0001 | response-due | Issued | 2026-05-22 | -194 | true | urgent | true | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
+| wq-citations-tc-2026-0006 | Citations | tc-2026-0006 | response-due | Issued | 2026-06-24 | -161 | true | urgent | true | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
+| wq-citations-tc-2026-0002 | Citations | tc-2026-0002 | hearing-prep | InContest | 2026-06-20 | -165 | true | urgent | true | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
 
 _ƒ marks a computed column._
 
@@ -897,9 +897,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Title | Description | Status | Is Active | Is Licensed | Sort Order | Is Key | Source Text | Source Files | Feature Count ƒ | Shipped Feature Count ƒ | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| citations | Citations & Contests | Core package: citations, hearings, payments, license points. | active | true | true | 1 | false | — | — | — | — | — | — | — | — | — |
-| core | Core Platform | Cross-cutting platform machinery shared by all packages: the rulebook-driven permission model, role-specific schemas, the enforced CRUD API, row-level security, the generic state-machine backbone, the work queue, and dev-ops/build tooling. | shipped | true | true | 2 | true | — | — | — | — | — | — | — | — | — |
-| platform-meta | Platform Meta & Knowledge Base | The self-describing meta layer you usually keep hidden: the feature catalog and statuses, the table/field schema catalog, the custom API-endpoint registry, ERB versions, customizations, the glossary, and the business-rule library. Turn this off and the entire "how the platform describes itself" surface disappears, leaving just the working app. | shipped | true | true | 3 | true | — | — | — | — | — | — | — | — | — |
+| citations | Citations & Contests | Core package: citations, hearings, payments, license points. | active | true | true | 1 | false | — | — | 6 | 55 | — | — | — | — | — |
+| core | Core Platform | Cross-cutting platform machinery shared by all packages: the rulebook-driven permission model, role-specific schemas, the enforced CRUD API, row-level security, the generic state-machine backbone, the work queue, and dev-ops/build tooling. | shipped | true | true | 2 | true | — | — | 6 | 55 | — | — | — | — | — |
+| platform-meta | Platform Meta & Knowledge Base | The self-describing meta layer you usually keep hidden: the feature catalog and statuses, the table/field schema catalog, the custom API-endpoint registry, ERB versions, customizations, the glossary, and the business-rule library. Turn this off and the entire "how the platform describes itself" surface disappears, leaving just the working app. | shipped | true | true | 3 | true | — | — | 6 | 55 | — | — | — | — | — |
 
 _ƒ marks a computed column._
 
@@ -1309,9 +1309,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Is Mock Data | Citation Number | Driver Label ƒ | Violation Label ƒ | Jurisdiction Label ƒ | Base Fine USD ƒ | Violation Points ƒ | Issued on | As of Date | Responded on | Contest Requested | Paid on | Amount Paid USD | Days to Respond ƒ | Days to Pay After Ruling ƒ | Late Penalty Pct ƒ | Days Late to Collections ƒ | Response Due Date ƒ | Days Until Response Due ƒ | Is Response Overdue ƒ | Count of Hearings ƒ | Latest Hearing Outcome ƒ | Contest Status ƒ | Is Dismissed ƒ | Is Guilty ƒ | Amount Due USD ƒ | Payment Due Date ƒ | Is Payment Late ƒ | Collections Deadline ƒ | Is in Collections ƒ | Payment Status ƒ | Effective Points ƒ | Citation Status ƒ | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| tc-2026-0001 | true | TC-2026-0001 | Doe, Jane | Unsafe speed for conditions (basic speed law) | Los Angeles County, California | 238.0 | 1 | 2026-05-01 | 2026-06-06 | — | false | — | — | 21 | 30 | 0.25 | 60 | 2026-05-22T00:00:00+00:00 | -15 | false | 0 | — | NotContested | false | false | 238.0 | 30 | false | — | false | Pending | 0 | Issued | — | — | — | — | — |
-| tc-2026-0002 | true | TC-2026-0002 | Doe, Jane | Failure to stop at a red signal | Los Angeles County, California | 490.0 | 1 | 2026-05-20 | 2026-06-06 | 2026-05-25 | true | — | — | 21 | 30 | 0.25 | 60 | 2026-06-10T00:00:00+00:00 | 4 | false | 0 | — | HearingRequested | false | false | 490.0 | 30 | false | — | false | Pending | 0 | Responded | — | — | — | — | — |
-| tc-2026-0003 | true | TC-2026-0003 | Mendez, Carlos | Exceeding the posted speed limit | Travis County, Texas | 205.0 | 2 | 2026-03-01 | 2026-06-06 | 2026-03-10 | true | — | — | 14 | 21 | 0.3 | 45 | 2026-03-15T00:00:00+00:00 | -83 | false | 0 | — | HearingRequested | false | false | 205.0 | 21 | false | — | false | Pending | 0 | Responded | — | — | — | — | — |
+| tc-2026-0001 | true | TC-2026-0001 | Doe, Jane | Unsafe speed for conditions (basic speed law) | Los Angeles County, California | 238.0 | 1 | 2026-05-01 | 2026-06-06 | — | false | — | — | 21 | 30 | 0.25 | 60 | 2026-05-22T00:00:00+00:00 | -15 | false | 0 | — | NotContested | false | false | 238.0 | 30 | false | 2026-08-20 | false | Pending | 0 | Issued | — | — | — | — | — |
+| tc-2026-0002 | true | TC-2026-0002 | Doe, Jane | Failure to stop at a red signal | Los Angeles County, California | 490.0 | 1 | 2026-05-20 | 2026-06-06 | 2026-05-25 | true | — | — | 21 | 30 | 0.25 | 60 | 2026-06-10T00:00:00+00:00 | 4 | false | 0 | — | HearingRequested | false | false | 490.0 | 30 | false | 2026-09-08 | false | Pending | 0 | Responded | — | — | — | — | — |
+| tc-2026-0003 | true | TC-2026-0003 | Mendez, Carlos | Exceeding the posted speed limit | Travis County, Texas | 205.0 | 2 | 2026-03-01 | 2026-06-06 | 2026-03-10 | true | — | — | 14 | 21 | 0.3 | 45 | 2026-03-15T00:00:00+00:00 | -83 | false | 0 | — | HearingRequested | false | false | 205.0 | 21 | false | 2026-05-20 | false | Pending | 0 | Responded | — | — | — | — | — |
 
 _ƒ marks a computed column._
 
@@ -1515,9 +1515,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Title | Description | Target Feature | Target Endpoint | Target Table | Target Transition | Business Rule Refs | Severity | Is Enabled | Order Index | Expectation Count ƒ | Created At | Created by | Modified At | Modified by |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| tc-feature-citation-intake | Feature renders: Citation Intake | The Citation Intake feature is reachable at its route and renders without error. | citation-intake | — | — | — | TT-INTAKE-01,TT-INTAKE-02,TT-DEADLINE-01 | high | true | 1 | — | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
-| tc-feature-driver-response | Feature renders: Driver Response | The Driver Response feature is reachable at its route and renders without error. | driver-response | — | — | — | TT-INTAKE-03,TT-CONTEST-01 | high | true | 2 | — | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
-| tc-feature-citation-statemachine | Feature renders: Citation Lifecycle Tracker | The Citation Lifecycle Tracker feature is reachable at its route and renders without error. | citation-statemachine | — | — | — | TT-CITATION-01,TT-CITATION-02 | high | true | 3 | — | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
+| tc-feature-citation-intake | Feature renders: Citation Intake | The Citation Intake feature is reachable at its route and renders without error. | citation-intake | — | — | — | TT-INTAKE-01,TT-INTAKE-02,TT-DEADLINE-01 | high | true | 1 | 351 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
+| tc-feature-driver-response | Feature renders: Driver Response | The Driver Response feature is reachable at its route and renders without error. | driver-response | — | — | — | TT-INTAKE-03,TT-CONTEST-01 | high | true | 2 | 351 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
+| tc-feature-citation-statemachine | Feature renders: Citation Lifecycle Tracker | The Citation Lifecycle Tracker feature is reachable at its route and renders without error. | citation-statemachine | — | — | — | TT-CITATION-01,TT-CITATION-02 | high | true | 3 | 351 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
 
 _ƒ marks a computed column._
 

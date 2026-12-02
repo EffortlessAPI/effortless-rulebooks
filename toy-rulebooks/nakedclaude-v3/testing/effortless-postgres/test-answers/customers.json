@@ -17,8 +17,8 @@
     "created_at": "2025-09-02 09:15:00-05:00",
     "average_order_value": "4770.44",
     "lifetime_margin_percent": "Unable to generate formula",
-    "customer_since_days": 452,
-    "days_since_last_order": "418",
+    "customer_since_days": 456,
+    "days_since_last_order": "422",
     "count_of_multiple_payment_orders": 1,
     "has_multi_payment_orders": true
   },
@@ -40,8 +40,8 @@
     "created_at": "2025-08-14 04:30:00-05:00",
     "average_order_value": "145.63",
     "lifetime_margin_percent": "Unable to generate formula",
-    "customer_since_days": 471,
-    "days_since_last_order": "280",
+    "customer_since_days": 475,
+    "days_since_last_order": "284",
     "count_of_multiple_payment_orders": 2,
     "has_multi_payment_orders": false
   },
@@ -63,8 +63,8 @@
     "created_at": "2025-10-11 06:00:00-05:00",
     "average_order_value": "649.51",
     "lifetime_margin_percent": "Unable to generate formula",
-    "customer_since_days": 413,
-    "days_since_last_order": "380",
+    "customer_since_days": 417,
+    "days_since_last_order": "384",
     "count_of_multiple_payment_orders": 1,
     "has_multi_payment_orders": false
   },
@@ -86,8 +86,8 @@
     "created_at": "2025-11-22 10:45:00-06:00",
     "average_order_value": "221.70",
     "lifetime_margin_percent": "Unable to generate formula",
-    "customer_since_days": 371,
-    "days_since_last_order": "303",
+    "customer_since_days": 375,
+    "days_since_last_order": "307",
     "count_of_multiple_payment_orders": 2,
     "has_multi_payment_orders": false
   },
@@ -109,8 +109,8 @@
     "created_at": "2026-01-08 02:20:00-06:00",
     "average_order_value": "126.82",
     "lifetime_margin_percent": "Unable to generate formula",
-    "customer_since_days": 324,
-    "days_since_last_order": "260",
+    "customer_since_days": 328,
+    "days_since_last_order": "264",
     "count_of_multiple_payment_orders": 1,
     "has_multi_payment_orders": true
   }
