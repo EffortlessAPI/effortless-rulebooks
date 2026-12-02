@@ -163,6 +163,32 @@ def run_pytest_suite(suite: dict, log) -> None:
         raise SystemExit(f"pytest exited {code}: {summary or first_error(lines, last)}")
 
 
+SKIP_REASONS = {
+    "no-substrates": "this project registers no execution substrates",
+    "nothing-to-grade": "its rulebook has no derived field on a table that has a row",
+}
+
+
+def conformance_verdict(summary: dict) -> tuple:
+    """What a project's conformance summary means for the corpus, as (phase status, outcome, error).
+
+    The harness exiting 0 only means it RAN. Green means every substrate it graded agreed with the answer
+    keys: that is the bar the corpus is being driven toward, so anything less is a failure here rather
+    than a pass with a footnote. A run that graded nothing is a skip with its reason, never a silent pass:
+    because the project registers no substrates, or because its rulebook has nothing derived."""
+    if summary.get("no_substrates"):
+        return SKIPPED, "no-substrates", None
+    if summary.get("nothing_to_grade"):
+        return SKIPPED, "nothing-to-grade", None
+    tested = summary.get("substrates") or 0
+    passed = summary.get("substrates_passed") or 0
+    if tested == 0:
+        return FAIL, "harness-error", "the harness graded zero substrates"
+    if passed < tested:
+        return FAIL, "substrate-mismatch", f"{tested - passed} of {tested} substrates did not score 100"
+    return PASS, "all-substrates-passed", None
+
+
 def run_conformance_for(slug: str, log, allow_no_substrates: bool = False) -> dict:
     """Delegate to the existing single-project path. --skip-build because this
     runner does ONE root build at the end instead of forty. The rows it appends
@@ -291,30 +317,16 @@ def run_one(target: dict, mode: str, status: Status, run_dir: Path) -> None:
         row["substrates_tested"] = tested
         row["substrates_passed"] = passed
 
-        if summary.get("no_substrates"):
-            log("[conformance] nothing to grade — this project registers no execution substrates")
+        verdict, outcome, error = conformance_verdict(summary)
+        row["conformance_outcome"] = outcome
+        if verdict == FAIL:
+            fail("conformance", error)
+            return
+        if verdict == SKIPPED:
+            log(f"[conformance] nothing to grade — {SKIP_REASONS[outcome]}")
             row["conformance"] = SKIPPED
-            row["conformance_outcome"] = "no-substrates"
-            row["state"] = "done"
-            row["duration_seconds"] = round(time.time() - started, 1)
-            status.flush()
-            return
-
-        # The harness exiting 0 only means it RAN. Green means every substrate
-        # it graded agreed with the answer keys — that is the bar the corpus is
-        # being driven toward, so anything less is recorded as a failure here
-        # rather than as a pass with a footnote.
-        if tested == 0:
-            row["conformance_outcome"] = "harness-error"
-            fail("conformance", "the harness graded zero substrates")
-            return
-        if passed < tested:
-            row["conformance_outcome"] = "substrate-mismatch"
-            fail("conformance", f"{tested - passed} of {tested} substrates did not score 100")
-            return
-
-        row["conformance_outcome"] = "all-substrates-passed"
-        phase("conformance", PASS)
+        else:
+            phase("conformance", PASS)
         row["state"] = "done"
         row["duration_seconds"] = round(time.time() - started, 1)
         status.flush()

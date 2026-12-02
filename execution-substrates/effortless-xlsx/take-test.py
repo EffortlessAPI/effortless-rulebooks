@@ -16,7 +16,6 @@ locally.
 
 import glob
 import json
-import re
 import shutil
 import subprocess
 import sys
@@ -60,9 +59,10 @@ BLANK_TESTS_DIR = Path(_ERB_TESTING) / "blank-tests"
 TEST_ANSWERS_DIR = Path(_ERB_TESTING) / SCRIPT_DIR.name / "test-answers"
 
 
-def to_snake_case(name: str) -> str:
-    s1 = re.sub('([^_])([A-Z][a-z]+)', r'\1_\2', name)
-    return re.sub('([a-z0-9])([A-Z])', r'\1_\2', s1).lower()
+# A name is spelled as the harness spells it: one rule (orchestration/shared.py). This file had a copy of
+# its own until 2026-12-01, which split 形状Id into 形状_id where the answer key says 形状id.
+sys.path.insert(0, str(PROJECT_ROOT / "orchestration"))
+from shared import to_snake_case  # noqa: E402
 
 
 def find_workbook() -> Path:
@@ -162,6 +162,7 @@ def main():
     TEST_ANSWERS_DIR.mkdir(exist_ok=True)
     total_records = 0
     entity_count = 0
+    sheets_by_table = {to_snake_case(name): wb[name] for name in wb.sheetnames}
 
     for blank_path in sorted(BLANK_TESTS_DIR.glob("*.json")):
         entity = blank_path.stem
@@ -170,24 +171,10 @@ def main():
         if not blank_records:
             continue
 
-        # Find the worksheet for this entity. Try several name variants.
-        candidates = [
-            entity,
-            entity.title(),
-            entity.capitalize(),
-            ''.join(p.capitalize() for p in entity.split('_')),
-        ]
-        ws = None
-        for name in candidates:
-            if name in wb.sheetnames:
-                ws = wb[name]
-                break
-        if ws is None:
-            # Match case-insensitively
-            for sn in wb.sheetnames:
-                if sn.lower() == entity.lower():
-                    ws = wb[sn]
-                    break
+        # A table's sheet is the one whose name the harness spells as this table's. The name used to be
+        # guessed back from the snake-case one (fa_qs, Fa_Qs, FaQs), which never finds a sheet named FAQs:
+        # that table was skipped and every value of it graded as missing.
+        ws = sheets_by_table.get(entity)
         if ws is None:
             print(f"  Skipping {entity} (no matching sheet in workbook)")
             continue
