@@ -31,7 +31,7 @@ _ƒ marks a computed column._
 | **Speaker** | A speaker is identified by its name. | — |
 | Name | A defined attribute. | — |
 | Phrase | A defined attribute. | _The HelloWho this speaker is._ |
-| Introduction | The IFNA of the introduction of the speaker's phrase and an empty string. | _The speaker's introduction, looked up from their HelloWho._ |
+| Introduction | Taken from the linked phrase. | _The speaker's introduction, looked up from their HelloWho._ |
 
 <details open>
 <summary>Example data</summary>
@@ -69,7 +69,7 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | ID | Declarative rule |
 |----|------------------|
 | **DR-1 Introduction** | A hello who's introduction is computed as “Hi... ”, followed by the name, followed by a period. |
-| **DR-2 Introduction** | A speaker's introduction is the IFNA of the introduction of the speaker's phrase and an empty string. |
+| **DR-2 Introduction** | A speaker's introduction — taken from the linked phrase. |
 
 ## 5 Traceability to Schema
 
@@ -79,7 +79,7 @@ the same logic the rulebook stores, written for a business reader._
 | Schema element | Kind | Expression |
 |----------------|------|------------|
 | **HelloWhos.Introduction** | formula | `"Hi... " & Name & "."` |
-| **Speakers.Introduction** | lookup | `Ifna(Lookup(HelloWhos.Introduction via Phrase), "")` |
+| **Speakers.Introduction** | lookup | `Lookup(HelloWhos.Introduction via Phrase)` |
 
 ---
 

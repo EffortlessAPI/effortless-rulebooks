@@ -1,0 +1,20 @@
+[
+  {
+    "speaker_id": "speaker-1",
+    "name": "speaker-1",
+    "phrase": "world",
+    "introduction": null
+  },
+  {
+    "speaker_id": "speaker-2",
+    "name": "speaker-2",
+    "phrase": "loui",
+    "introduction": null
+  },
+  {
+    "speaker_id": "speaker-3",
+    "name": "speaker-3",
+    "phrase": "everyone",
+    "introduction": null
+  }
+]

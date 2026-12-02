@@ -18,7 +18,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "name": "SpeakerId", "datatype": "string", "type": "raw" },
       { "name": "Name", "datatype": "string", "type": "raw" },
       { "name": "Phrase", "datatype": "string", "type": "raw", "Description": "The HelloWho this speaker is." },
-      { "name": "Introduction", "datatype": "string", "type": "lookup", "Description": "The speaker's introduction, looked up from their HelloWho.", "formula": "=IFNA(INDEX(HelloWhos!{{Introduction}}, MATCH({{Phrase}},HelloWhos!{{HelloWhoId}}, 0)), \"\")" }
+      { "name": "Introduction", "datatype": "string", "type": "lookup", "Description": "The speaker's introduction, looked up from their HelloWho.", "formula": "=INDEX(HelloWhos!{{Introduction}}, MATCH({{Phrase}},HelloWhos!{{HelloWhoId}}, 0))" }
     ],
     "data": [
       { "SpeakerId": "speaker-1", "Name": "speaker-1", "Phrase": "world", "Introduction": "Hi... World." },
@@ -65,7 +65,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "A speaker's introduction is the IFNA of the introduction of the speaker's phrase and an empty string.",
+        "rule": "A speaker's introduction — taken from the linked phrase.",
         "mechanical": false,
         "refs": [
           {
@@ -130,7 +130,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "حقل «introduction» في سجل «speaker» هو ناتج دالة «IFNA» مطبّقةً على حقل «introduction» من السجل المرتبط عبر حقل «phrase» ونص فارغ.",
+        "rule": "حقل «introduction» في سجل «speaker» مأخوذ من السجل المرتبط به عبر حقل «phrase».",
         "mechanical": false,
         "refs": [
           {
@@ -150,7 +150,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(حقل «introduction» من السجل المرتبط عبر «phrase», \"\")"
+        "plain": "حقل «introduction» من السجل المرتبط عبر «phrase»"
       }
     },
     "obligations": [],
@@ -196,7 +196,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "Ein Speaker: Introduction ist der IFNA von der Introduction des zugehörigen Phrase des Speaker und eine leere Zeichenkette.",
+        "rule": "Ein Speaker: Introduction — aus dem zugehörigen Phrase übernommen.",
         "mechanical": false,
         "refs": [
           {
@@ -216,7 +216,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(der Introduction des verknüpften Phrase, \"\")"
+        "plain": "Der Introduction des verknüpften Phrase"
       }
     },
     "obligations": [],
@@ -262,7 +262,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "Un speaker: introduction es el IFNA de el introduction del phrase vinculado del speaker y una cadena vacía.",
+        "rule": "Un speaker: introduction — tomado del phrase vinculado.",
         "mechanical": false,
         "refs": [
           {
@@ -282,7 +282,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(el introduction del phrase vinculado, \"\")"
+        "plain": "El introduction del phrase vinculado"
       }
     },
     "obligations": [],
@@ -328,7 +328,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "Un speaker : introduction est le IFNA de le introduction du phrase lié du speaker et une chaîne vide.",
+        "rule": "Un speaker : introduction — repris du phrase lié.",
         "mechanical": false,
         "refs": [
           {
@@ -348,7 +348,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(le introduction du phrase lié, \"\")"
+        "plain": "Le introduction du phrase lié"
       }
     },
     "obligations": [],
@@ -394,7 +394,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "speaker का “introduction” speaker के “phrase” का “introduction” और एक खाली स्ट्रिंग का IFNA है।",
+        "rule": "speaker का “introduction” — लिंक किए गए “phrase” से लिया जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -414,7 +414,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(लिंक किए गए “phrase” का introduction, \"\")"
+        "plain": "लिंक किए गए “phrase” का introduction"
       }
     },
     "obligations": [],
@@ -460,7 +460,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "Untuk setiap speaker, introduction adalah hasil fungsi IFNA atas introduction dari phrase yang tertaut pada speaker tersebut dan teks kosong.",
+        "rule": "Untuk setiap speaker, introduction diambil dari phrase yang tertaut.",
         "mechanical": false,
         "refs": [
           {
@@ -480,7 +480,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(introduction dari phrase yang tertaut, \"\")"
+        "plain": "Introduction dari phrase yang tertaut"
       }
     },
     "obligations": [],
@@ -526,7 +526,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "Un speaker: introduction è il IFNA di il introduction del phrase collegato del speaker e una stringa vuota.",
+        "rule": "Un speaker: introduction — ripreso dal phrase collegato.",
         "mechanical": false,
         "refs": [
           {
@@ -546,7 +546,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(il introduction del phrase collegato, \"\")"
+        "plain": "Il introduction del phrase collegato"
       }
     },
     "obligations": [],
@@ -592,7 +592,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "speakerの「introduction」は リンクされた「phrase」の「introduction」および空文字列 の IFNA です。",
+        "rule": "speakerの「introduction」— リンクされた「phrase」から取得されます。",
         "mechanical": false,
         "refs": [
           {
@@ -612,7 +612,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(リンクされた「phrase」の introduction, \"\")"
+        "plain": "リンクされた「phrase」の introduction"
       }
     },
     "obligations": [],
@@ -658,7 +658,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "‘speaker’ 레코드의 ‘introduction’ 값은 연결된 ‘phrase’ 레코드의 ‘introduction’ 및 빈 문자열에 대한 IFNA 함수의 결과입니다.",
+        "rule": "‘speaker’ 레코드의 ‘introduction’ 값은 연결된 ‘phrase’ 레코드에서 가져옵니다.",
         "mechanical": false,
         "refs": [
           {
@@ -678,7 +678,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(연결된 phrase 레코드의 introduction, \"\")"
+        "plain": "연결된 phrase 레코드의 introduction"
       }
     },
     "obligations": [],
@@ -724,7 +724,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "Een speaker: introduction is de IFNA van de introduction van de gekoppelde phrase van de speaker en een lege tekenreeks.",
+        "rule": "Een speaker: introduction — overgenomen van de gekoppelde phrase.",
         "mechanical": false,
         "refs": [
           {
@@ -744,7 +744,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(de introduction van de gekoppelde phrase, \"\")"
+        "plain": "De introduction van de gekoppelde phrase"
       }
     },
     "obligations": [],
@@ -790,7 +790,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "Um speaker: introduction é o IFNA de o introduction do phrase vinculado do speaker e uma cadeia vazia.",
+        "rule": "Um speaker: introduction — obtido do phrase vinculado.",
         "mechanical": false,
         "refs": [
           {
@@ -810,7 +810,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(o introduction do phrase vinculado, \"\")"
+        "plain": "O introduction do phrase vinculado"
       }
     },
     "obligations": [],
@@ -856,7 +856,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "Speaker: «introduction» — это IFNA от «introduction» связанного «phrase» и пустая строка.",
+        "rule": "Speaker: «introduction» — берётся из связанного «phrase».",
         "mechanical": false,
         "refs": [
           {
@@ -876,7 +876,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(introduction связанного «phrase», \"\")"
+        "plain": "Introduction связанного «phrase»"
       }
     },
     "obligations": [],
@@ -922,7 +922,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "“speaker” kaydının “introduction” alanı, “IFNA” işlevinin “phrase” alanı üzerinden bağlı kaydın “introduction” alanı ve boş metin için verdiği sonuç olarak belirlenir.",
+        "rule": "“speaker” kaydının “introduction” alanı, “phrase” alanı üzerinden bağlı kayıttan alınır.",
         "mechanical": false,
         "refs": [
           {
@@ -942,7 +942,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(bağlı phrase kaydının introduction değeri, \"\")"
+        "plain": "Bağlı phrase kaydının introduction değeri"
       }
     },
     "obligations": [],
@@ -988,7 +988,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "Trường “introduction” của mỗi speaker là kết quả của hàm IFNA trên trường “introduction” của bản ghi liên kết qua trường “phrase” và chuỗi rỗng.",
+        "rule": "Trường “introduction” của mỗi speaker được lấy từ bản ghi liên kết qua trường “phrase”.",
         "mechanical": false,
         "refs": [
           {
@@ -1008,7 +1008,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(introduction của bản ghi liên kết qua phrase, \"\")"
+        "plain": "Introduction của bản ghi liên kết qua phrase"
       }
     },
     "obligations": [],
@@ -1054,7 +1054,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Speakers",
         "field": "Introduction",
         "kind": "lookup",
-        "rule": "speaker的“introduction”为 所关联的“phrase”的“introduction”且空字符串的IFNA。",
+        "rule": "speaker的“introduction”——取自所关联的“phrase”。",
         "mechanical": false,
         "refs": [
           {
@@ -1074,7 +1074,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Ifna(所关联的“phrase”的introduction, \"\")"
+        "plain": "所关联的“phrase”的introduction"
       }
     },
     "obligations": [],
@@ -1098,4 +1098,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Speakers": "speaker"
     }
   }
-}, stamp: "f87fc8359d2b5d43" };
+}, stamp: "cebba31cf2928e6d" };
