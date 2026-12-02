@@ -12,9 +12,9 @@ or the file itself.
 
 ## Watch: one town, four ways
 
-[![Watch: Talisman's South Park Ontology, one town four ways](assets/one-town-four-ways-player.png)](https://www.youtube.com/watch?v=Mmhr1_vdxUw)
+[![Watch: Talisman's South Park Ontology, one town four ways](assets/one-town-four-ways-player.png)](https://www.youtube.com/watch?v=Qr_HndxfYt0)
 
-▶ [**Play: Talisman's Southpark Ontology**](https://www.youtube.com/watch?v=Mmhr1_vdxUw)
+▶ [**Play: Talisman's Southpark Ontology**](https://www.youtube.com/watch?v=Qr_HndxfYt0)
 
 A 25-minute walk through this project. It builds an ontology from an empty graph in Talisman's
 explainer, one fact and one rule at a time. Then it shows where those facts and rules are written
