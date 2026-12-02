@@ -22,6 +22,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "orchestration"))
 
 
 def load(name: str, path: Path):
@@ -124,6 +125,49 @@ class NothingToGrade(unittest.TestCase):
                          ("fail", "substrate-mismatch", "1 of 5 substrates did not score 100"))
         self.assertEqual(self.run_corpus.conformance_verdict({"substrates": 0, "substrates_passed": 0}),
                          ("fail", "harness-error", "the harness graded zero substrates"))
+
+    def test_a_project_whose_steps_name_no_graded_tool_has_no_substrates(self):
+        # turek-hitchens builds documentation, an explainer and an editor, and nothing that computes. Since a
+        # step is graded as the tool it names (2026-12-02) such a project declares no substrate at all, and the
+        # harness raised "no enabled ProjectTranspilers" where it used to find none on disk and run nothing.
+        # None is the answer: the corpus then records the skip its suite declares (ExpectedSubstrateCount 0).
+        to = self.to
+        import shared
+        saved = shared.get_active_project_substrates
+        shared.get_active_project_substrates = lambda domain=None: []
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(to.get_substrates(), [])
+        finally:
+            shared.get_active_project_substrates = saved
+
+    def test_run_conformance_reports_no_substrates_when_the_harness_graded_none(self):
+        import tempfile
+        rc = self.run_conformance
+        with tempfile.TemporaryDirectory() as tmp:
+            empty = Path(tmp) / "_substrate_results.json"
+            empty.write_text("{}")
+            code, summary, recorded = self.run_main(empty, ["turek-hitchens", "--skip-build", "--allow-no-substrates"])
+            self.assertEqual([code, summary.get("no_substrates"), recorded], [0, True, []])
+            # A suite that declares substrates and graded none is still an error.
+            code, _, _ = self.run_main_raw(empty, ["turek-hitchens", "--skip-build"])
+            self.assertNotEqual(code, 0)
+
+    def run_main_raw(self, harness_result, argv):
+        rc = self.run_conformance
+        saved = (rc.run_harness, rc.record_rows, sys.argv)
+        rc.run_harness = lambda slug, domain_dir, allow: harness_result
+        rc.record_rows = lambda path, run_row, rows: None
+        sys.argv = ["run-conformance.py", *argv]
+        out, code = io.StringIO(), 0
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                rc.main()
+        except SystemExit as e:
+            code = e.code or 0
+        finally:
+            rc.run_harness, rc.record_rows, sys.argv = saved
+        return code, out.getvalue(), None
 
     def test_the_example_that_has_only_stored_fields_is_such_a_rulebook(self):
         # The project this was found on. When it gains a derived field this test is to be changed, not the harness.
