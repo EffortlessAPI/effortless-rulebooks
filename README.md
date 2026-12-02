@@ -178,6 +178,17 @@ After `effortless build` at the root, the database `erb_effortless_rulebooks` ho
 
 The `effortless-*` Claude skill suite is modeled in the root rulebook (`ClaudeSkills`, `SkillRoutes`) and mirrored into [docs/skills/](docs/skills/) on every build. Load `effortless-orchestrator` first in any project here.
 
+## License
+
+[MIT](LICENSE), © 2026 EffortlessAPI: the platform (the orchestrator, the local tools, the conformance harness, the
+explorer) and every project in this repository, with one exception. [toy-rulebooks/job-search-rag](toy-rulebooks/job-search-rag/)
+is Jack Pines' work under its own [PolyForm Noncommercial 1.0.0](toy-rulebooks/job-search-rag/LICENSE) license.
+
+The licence covers what is in this repository. The hosted tools a build calls by a bare name (`rulebook-to-postgres`,
+`rulebook-to-xlsx`...) are the commercial catalog and are not part of it. Jessica Talisman's article and her explainer's
+text and images are hers and are not copied here: [talismans-southpark-ontology](rulebook-examples/talismans-southpark-ontology/)
+is a rebuild that links to them.
+
 ---
 
 ## Local transpiler bus (`127.0.0.1:4242`)
