@@ -14,9 +14,9 @@
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
-| Scalar (calculated) | 21468 | 21468 | 100.0% |
+| Scalar (calculated) | 21456 | 21456 | 100.0% |
 | Lookup (INDEX/MATCH) | 1897 | 1897 | 100.0% |
-| Aggregation (COUNTIFS/SUMIFS) | 320 | 320 | 100.0% |
+| Aggregation (COUNTIFS/SUMIFS) | 332 | 332 | 100.0% |
 
 ## Results by Entity
 

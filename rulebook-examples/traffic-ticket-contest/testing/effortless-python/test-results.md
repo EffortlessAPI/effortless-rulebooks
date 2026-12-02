@@ -5,18 +5,18 @@
 | Metric | Value |
 |--------|-------|
 | Total Fields Tested | 23685 |
-| Passed | 23479 |
-| Failed | 206 |
-| Score | 99.1% |
+| Passed | 23685 |
+| Failed | 0 |
+| Score | 100.0% |
 | Duration | 2s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
-| Scalar (calculated) | 21456 | 21468 | 99.9% |
+| Scalar (calculated) | 21456 | 21456 | 100.0% |
 | Lookup (INDEX/MATCH) | 1897 | 1897 | 100.0% |
-| Aggregation (COUNTIFS/SUMIFS) | 126 | 320 | 39.4% |
+| Aggregation (COUNTIFS/SUMIFS) | 332 | 332 | 100.0% |
 
 ## Results by Entity
 
@@ -132,23 +132,8 @@
 
 ### erb_packages
 
-- Fields: 6/18 (33.3%)
+- Fields: 18/18 (100.0%)
 - Computed columns: name, feature_count, shipped_feature_count
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| access-control | feature_count | 6 | None |
-| access-control | shipped_feature_count | 55 | None |
-| assistant | feature_count | 6 | None |
-| assistant | shipped_feature_count | 55 | None |
-| citations | feature_count | 6 | None |
-| citations | shipped_feature_count | 55 | None |
-| core | feature_count | 6 | None |
-| core | shipped_feature_count | 55 | None |
-| platform-meta | feature_count | 6 | None |
-| platform-meta | shipped_feature_count | 55 | None |
-| state-machines | feature_count | 6 | None |
-| state-machines | shipped_feature_count | 55 | None |
 
 ### erb_feature_statuses
 
@@ -232,32 +217,8 @@
 
 ### test_case
 
-- Fields: 194/388 (50.0%)
+- Fields: 388/388 (100.0%)
 - Computed columns: name, expectation_count
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| tc-endpoint-assistant-ask | expectation_count | 351 | None |
-| tc-endpoint-case-timeline-report | expectation_count | 351 | None |
-| tc-endpoint-citation-advance-state | expectation_count | 351 | None |
-| tc-endpoint-citation-contest | expectation_count | 351 | None |
-| tc-endpoint-citation-dismiss | expectation_count | 351 | None |
-| tc-endpoint-citation-import | expectation_count | 351 | None |
-| tc-endpoint-citation-ocr | expectation_count | 351 | None |
-| tc-endpoint-citation-request-hearing | expectation_count | 351 | None |
-| tc-endpoint-citation-respond | expectation_count | 351 | None |
-| tc-endpoint-citation-withdraw-contest | expectation_count | 351 | None |
-| tc-endpoint-collections-sweep | expectation_count | 351 | None |
-| tc-endpoint-config-drift-check | expectation_count | 351 | None |
-| tc-endpoint-config-save | expectation_count | 351 | None |
-| tc-endpoint-cost-rollup | expectation_count | 351 | None |
-| tc-endpoint-deadline-report | expectation_count | 351 | None |
-| tc-endpoint-determination-issue | expectation_count | 351 | None |
-| tc-endpoint-determination-letter-generate | expectation_count | 351 | None |
-| tc-endpoint-driver-lookup | expectation_count | 351 | None |
-| tc-endpoint-feature-toggle-license | expectation_count | 351 | None |
-| tc-endpoint-hearing-prep | expectation_count | 351 | None |
-| ... | ... | (174 more) | ... |
 
 ### test_expectation
 
