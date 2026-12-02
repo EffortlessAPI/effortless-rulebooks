@@ -13,8 +13,11 @@
     "is_totally_real": false,
     "is_totally_complex": true,
     "is_pid": true,
-    "satisfies_golod_shafarevich": false,
-    "is_algebraic_source_candidate": false,
+    "small_norm_prime_ideal_count": 2,
+    "golod_shafarevich_passing_count": 1,
+    "satisfies_golod_shafarevich": true,
+    "is_algebraic_source_candidate": true,
+    "field_embedding_count": 2,
     "field_embedding_count_matches_signature": false
   },
   {
@@ -31,8 +34,11 @@
     "is_totally_real": false,
     "is_totally_complex": true,
     "is_pid": true,
-    "satisfies_golod_shafarevich": false,
-    "is_algebraic_source_candidate": false,
+    "small_norm_prime_ideal_count": 4,
+    "golod_shafarevich_passing_count": 1,
+    "satisfies_golod_shafarevich": true,
+    "is_algebraic_source_candidate": true,
+    "field_embedding_count": 4,
     "field_embedding_count_matches_signature": false
   }
 ]

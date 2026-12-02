@@ -8,6 +8,8 @@
     "is_diagonal": true,
     "rank_deficient": false,
     "name": "lat-q-sqrt-neg3-gram",
+    "dimension": 2,
+    "lattice_determinant": 1.7320508075688772,
     "encodes_valid_lattice_metric": true
   },
   {
@@ -20,6 +22,8 @@
     "rank_deficient": false,
     "description": "Stylized circulant-pattern Gram for Z[\u03b6_7]; det = 16807 = |disc(K)|. Real entries on the power basis of Z[\u03b6_7] are integer but messier \u2014 this entry is a clean stand-in.",
     "name": "lat-q-zeta-7-gram",
+    "dimension": 6,
+    "lattice_determinant": 129.64181424216494,
     "encodes_valid_lattice_metric": true
   },
   {
@@ -32,6 +36,8 @@
     "rank_deficient": false,
     "description": "Coverage row: non-diagonal but still positive-definite.",
     "name": "lat-q-sqrt-neg3-gram",
+    "dimension": 2,
+    "lattice_determinant": 1.7320508075688772,
     "encodes_valid_lattice_metric": true
   },
   {
@@ -44,6 +50,8 @@
     "rank_deficient": true,
     "description": "Coverage row: singular Gram-like matrix.",
     "name": "lat-q-sqrt-neg3-gram",
+    "dimension": 2,
+    "lattice_determinant": 1.7320508075688772,
     "encodes_valid_lattice_metric": false
   },
   {
@@ -56,6 +64,8 @@
     "rank_deficient": false,
     "description": "Coverage row: unverified.",
     "name": "lat-q-sqrt-neg3-gram",
+    "dimension": 2,
+    "lattice_determinant": 1.7320508075688772,
     "encodes_valid_lattice_metric": false
   }
 ]

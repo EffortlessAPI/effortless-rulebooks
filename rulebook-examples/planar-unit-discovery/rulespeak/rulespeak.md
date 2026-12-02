@@ -1022,9 +1022,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Label | Snapshot Date | Description | Is Historical | Valid Lower Bound Count At This Moment ƒ | Best Known Lower Bound Exponent At This Moment ƒ | Curator Confirmed Best Known Lower Bound Exponent At This Moment ƒ | Pending But Valid by Date Count ƒ | Bounds Validated or Retracted This Moment ƒ |
 |---|---|---|---|---|---|---|---|---|---|
-| erdős-1946-publication | Erdős 1946 publication | 1946-01-01 | Erdős's original 'On sets of distances of n points' establishes U(n) ≥ n^{1+c/loglogn}. The starting line of the lower-bound program. | true | 1 | 1.0 | 1.0 | — | 5 |
-| szemerédi–trotter-1983 | Szemerédi–Trotter 1983 | 1983-01-01 | Szemerédi–Trotter incidence bound published. Sets up the upper-bound side. | true | 1 | 1.0 | 1.0 | — | 5 |
-| spencer–szemerédi–trotter-1984 | Spencer–Szemerédi–Trotter 1984 | 1984-01-01 | Specialization of ST to unit distances: U(n) = O(n^{4/3}). The ceiling. | true | 1 | 1.0 | 1.0 | — | 5 |
+| erdős-1946-publication | Erdős 1946 publication | 1946-01-01 | Erdős's original 'On sets of distances of n points' establishes U(n) ≥ n^{1+c/loglogn}. The starting line of the lower-bound program. | true | 1 | 1.0 | 1.0 | 0 | 5 |
+| szemerédi–trotter-1983 | Szemerédi–Trotter 1983 | 1983-01-01 | Szemerédi–Trotter incidence bound published. Sets up the upper-bound side. | true | 1 | 1.0 | 1.0 | 0 | 5 |
+| spencer–szemerédi–trotter-1984 | Spencer–Szemerédi–Trotter 1984 | 1984-01-01 | Specialization of ST to unit distances: U(n) = O(n^{4/3}). The ceiling. | true | 1 | 1.0 | 1.0 | 0 | 5 |
 
 _ƒ marks a computed column._
 

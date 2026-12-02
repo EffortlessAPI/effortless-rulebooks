@@ -1,0 +1,72 @@
+[
+  {
+    "construction_instance_id": "non-algebraic-sq",
+    "name": "non-algebraic-baseline-n4",
+    "construction_family": "non-algebraic-baseline",
+    "param_n": 4,
+    "point_set": "unit-square",
+    "point_count": 4,
+    "edge_count": 4,
+    "density_exponent_estimate": "1.00000000000000000000",
+    "param_n_matches_point_count": true,
+    "family_is_algebraic": false,
+    "is_explicit_superlinear": false,
+    "is_algebraic_superlinear_witness": false
+  },
+  {
+    "construction_instance_id": "non-algebraic-tri",
+    "name": "non-algebraic-baseline-n3",
+    "construction_family": "non-algebraic-baseline",
+    "param_n": 3,
+    "point_set": "unit-triangle",
+    "point_count": 3,
+    "edge_count": 3,
+    "density_exponent_estimate": "1.00000000000000000000",
+    "param_n_matches_point_count": true,
+    "family_is_algebraic": false,
+    "is_explicit_superlinear": false,
+    "is_algebraic_superlinear_witness": false
+  },
+  {
+    "construction_instance_id": "sqrt-lat-n3",
+    "name": "sqrt-lattice-projection-n3",
+    "construction_family": "sqrt-lattice-projection",
+    "param_n": 3,
+    "point_set": "unit-triangle",
+    "point_count": 3,
+    "edge_count": 3,
+    "density_exponent_estimate": "1.00000000000000000000",
+    "param_n_matches_point_count": true,
+    "family_is_algebraic": true,
+    "is_explicit_superlinear": false,
+    "is_algebraic_superlinear_witness": false
+  },
+  {
+    "construction_instance_id": "sqrt-lat-n4",
+    "name": "sqrt-lattice-projection-n4",
+    "construction_family": "sqrt-lattice-projection",
+    "param_n": 4,
+    "point_set": "unit-square",
+    "point_count": 4,
+    "edge_count": 4,
+    "density_exponent_estimate": "1.00000000000000000000",
+    "param_n_matches_point_count": true,
+    "family_is_algebraic": true,
+    "is_explicit_superlinear": false,
+    "is_algebraic_superlinear_witness": false
+  },
+  {
+    "construction_instance_id": "zeta7-n8-heptagon",
+    "name": "zeta7-sigma1-projection-n8",
+    "construction_family": "zeta7-sigma1-projection",
+    "param_n": 8,
+    "point_set": "heptagon-with-center",
+    "point_count": 8,
+    "edge_count": 7,
+    "density_exponent_estimate": "0.93578497401920132026",
+    "param_n_matches_point_count": true,
+    "family_is_algebraic": true,
+    "is_explicit_superlinear": false,
+    "is_algebraic_superlinear_witness": false
+  }
+]

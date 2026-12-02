@@ -1,1098 +1,354 @@
 [
   {
-    "entity": "PointSets",
-    "field": "DensityExponentEstimate",
-    "formula": "=LOG({{UnitDistancePairCount}})/LOG({{PointCount}})",
-    "record_id": "unit-triangle",
-    "error": "ValueError: Unknown function: LOG",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointSets",
-    "field": "DensityExponentEstimate",
-    "formula": "=LOG({{UnitDistancePairCount}})/LOG({{PointCount}})",
-    "record_id": "unit-square",
-    "error": "ValueError: Unknown function: LOG",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointSets",
-    "field": "DensityExponentEstimate",
-    "formula": "=LOG({{UnitDistancePairCount}})/LOG({{PointCount}})",
-    "record_id": "heptagon-with-center",
-    "error": "ValueError: Unknown function: LOG",
-    "severity": "missing-value"
-  },
-  {
     "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "tri-ab",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=1 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
-    "record_id": "tri-ab",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "tri-ab",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "tri-ab",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "tri-ac",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=0.5 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "tri-ac",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=0.8660254037844386 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "tri-ac",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "tri-ac",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "tri-bc",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=-0.5 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "tri-bc",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=0.8660254037844386 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "tri-bc",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "tri-bc",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "sq-ab",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=1 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
-    "record_id": "sq-ab",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "sq-ab",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "sq-ab",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "sq-bc",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=1 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
-    "record_id": "sq-bc",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "sq-bc",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "sq-bc",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "sq-cd",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=-1 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
-    "record_id": "sq-cd",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "sq-cd",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "sq-cd",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "sq-da",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=-1 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
-    "record_id": "sq-da",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "sq-da",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "sq-da",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "sq-ac",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=1 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "sq-ac",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=1 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "sq-ac",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "sq-ac",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "sq-bd",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=-1 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "sq-bd",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=1 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "sq-bd",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "sq-bd",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "hept-spoke-1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=1 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
-    "record_id": "hept-spoke-1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "hept-spoke-1",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "hept-spoke-1",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "hept-spoke-2",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=0.6234898 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "hept-spoke-2",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=0.7818315 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "hept-spoke-2",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "hept-spoke-2",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "hept-spoke-3",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=-0.2225209 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "hept-spoke-3",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=0.9749279 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "hept-spoke-3",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "hept-spoke-3",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "hept-spoke-4",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=-0.9009689 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "hept-spoke-4",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=0.4338837 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "hept-spoke-4",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "hept-spoke-4",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "hept-spoke-5",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=-0.9009689 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "hept-spoke-5",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=-0.4338837 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "hept-spoke-5",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "hept-spoke-5",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "hept-spoke-6",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=-0.2225209 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "hept-spoke-6",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=-0.9749279 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "hept-spoke-6",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "hept-spoke-6",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "hept-spoke-7",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=0.6234898 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "hept-spoke-7",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=-0.7818315 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "hept-spoke-7",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "hept-spoke-7",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "hept-chord-12",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=-0.3765102 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "hept-chord-12",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=0.7818315 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
+    "field": "DistanceSquared",
+    "formula": "={{DeltaXSquared}}+{{DeltaYSquared}}",
     "record_id": "hept-chord-12",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
+    "error": "drift: stored=0.75302042509629 python-recompute=0.7530204250962901",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "hept-chord-12",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "PointPairs",
-    "field": "DeltaXSquared",
-    "formula": "=POWER({{DeltaX}},2)",
+    "field": "DeltaX",
+    "formula": "={{PointBX}}-{{PointAX}}",
     "record_id": "hept-chord-13",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=-1.2225209 python-recompute=0",
+    "severity": "drift"
   },
   {
     "entity": "PointPairs",
-    "field": "DeltaYSquared",
-    "formula": "=POWER({{DeltaY}},2)",
+    "field": "DeltaY",
+    "formula": "={{PointBY}}-{{PointAY}}",
     "record_id": "hept-chord-13",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=0.9749279 python-recompute=0",
+    "severity": "drift"
   },
   {
-    "entity": "PointPairs",
-    "field": "Distance",
-    "formula": "=SQRT({{DistanceSquared}})",
-    "record_id": "hept-chord-13",
-    "error": "ValueError: Unknown function: SQRT",
-    "severity": "missing-value"
+    "entity": "ShortVectors",
+    "field": "Name",
+    "formula": "=CONCAT({{MinkowskiLattice}}, \"/\", {{CoordsJSON}})",
+    "record_id": "lat-q-sqrt-neg3-v1",
+    "error": "drift: stored='lat-q-sqrt-neg3/[1,0]' python-recompute='lat-q-sqrt-neg3/'",
+    "severity": "drift"
   },
   {
-    "entity": "PointPairs",
-    "field": "DistanceFromUnit",
-    "formula": "=ABS({{DistanceSquared}}-1)",
-    "record_id": "hept-chord-13",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
+    "entity": "ShortVectors",
+    "field": "Name",
+    "formula": "=CONCAT({{MinkowskiLattice}}, \"/\", {{CoordsJSON}})",
+    "record_id": "lat-q-sqrt-neg3-v2",
+    "error": "drift: stored='lat-q-sqrt-neg3/[0,1]' python-recompute='lat-q-sqrt-neg3/'",
+    "severity": "drift"
   },
   {
-    "entity": "UnitDistanceGraphs",
-    "field": "DensityExponentEstimate",
-    "formula": "=LOG({{EdgeCount}})/LOG({{VertexCount}})",
-    "record_id": "g-tri",
-    "error": "ValueError: Unknown function: LOG",
-    "severity": "missing-value"
+    "entity": "ShortVectors",
+    "field": "Name",
+    "formula": "=CONCAT({{MinkowskiLattice}}, \"/\", {{CoordsJSON}})",
+    "record_id": "lat-q-sqrt-neg3-v3",
+    "error": "drift: stored='lat-q-sqrt-neg3/[2,0]' python-recompute='lat-q-sqrt-neg3/'",
+    "severity": "drift"
   },
   {
-    "entity": "UnitDistanceGraphs",
-    "field": "DensityExponentEstimate",
-    "formula": "=LOG({{EdgeCount}})/LOG({{VertexCount}})",
-    "record_id": "g-sq",
-    "error": "ValueError: Unknown function: LOG",
-    "severity": "missing-value"
+    "entity": "ShortVectors",
+    "field": "Name",
+    "formula": "=CONCAT({{MinkowskiLattice}}, \"/\", {{CoordsJSON}})",
+    "record_id": "lat-q-sqrt-neg3-v4",
+    "error": "drift: stored='lat-q-sqrt-neg3/[3,0]' python-recompute='lat-q-sqrt-neg3/'",
+    "severity": "drift"
   },
   {
-    "entity": "UnitDistanceGraphs",
-    "field": "DensityExponentEstimate",
-    "formula": "=LOG({{EdgeCount}})/LOG({{VertexCount}})",
-    "record_id": "g-heptagon-center",
-    "error": "ValueError: Unknown function: LOG",
-    "severity": "missing-value"
+    "entity": "ShortVectors",
+    "field": "Name",
+    "formula": "=CONCAT({{MinkowskiLattice}}, \"/\", {{CoordsJSON}})",
+    "record_id": "lat-q-zeta-7-v-zeta0",
+    "error": "drift: stored='lat-q-zeta-7/[1,0,1,0,1,0]' python-recompute='lat-q-zeta-7/'",
+    "severity": "drift"
   },
   {
-    "entity": "MinkowskiLattices",
-    "field": "DeterminantSquared",
-    "formula": "=POWER({{Determinant}},2)",
-    "record_id": "lat-q-sqrt-neg3",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "entity": "ShortVectors",
+    "field": "Name",
+    "formula": "=CONCAT({{MinkowskiLattice}}, \"/\", {{CoordsJSON}})",
+    "record_id": "lat-q-zeta-7-v-zeta1",
+    "error": "drift: stored='lat-q-zeta-7/[0.6234898,0.7818315,-0.2225209,0.9749279,-0.9009689,0.4338837]' python-recompute='lat-q-zeta-7/'",
+    "severity": "drift"
   },
   {
-    "entity": "MinkowskiLattices",
-    "field": "AbsoluteFieldDiscriminant",
-    "formula": "=ABS({{FieldDiscriminant}})",
-    "record_id": "lat-q-sqrt-neg3",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
+    "entity": "ShortVectors",
+    "field": "Name",
+    "formula": "=CONCAT({{MinkowskiLattice}}, \"/\", {{CoordsJSON}})",
+    "record_id": "lat-q-zeta-7-v-zeta2",
+    "error": "drift: stored='lat-q-zeta-7/[-0.2225209,0.9749279,-0.9009689,-0.4338837,0.6234898,-0.7818315]' python-recompute='lat-q-zeta-7/'",
+    "severity": "drift"
   },
   {
-    "entity": "MinkowskiLattices",
-    "field": "DeterminantSquaredEqualsDiscriminant",
-    "formula": "=ABS({{DeterminantSquared}}-{{AbsoluteFieldDiscriminant}})<0.0001",
-    "record_id": "lat-q-sqrt-neg3",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
+    "entity": "ShortVectors",
+    "field": "Name",
+    "formula": "=CONCAT({{MinkowskiLattice}}, \"/\", {{CoordsJSON}})",
+    "record_id": "lat-q-zeta-7-v-zeta3",
+    "error": "drift: stored='lat-q-zeta-7/[-0.9009689,0.4338837,0.6234898,-0.7818315,-0.2225209,-0.9749279]' python-recompute='lat-q-zeta-7/'",
+    "severity": "drift"
   },
   {
-    "entity": "MinkowskiLattices",
-    "field": "DeterminantSquared",
-    "formula": "=POWER({{Determinant}},2)",
-    "record_id": "lat-q-zeta-7",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "entity": "ShortVectors",
+    "field": "Name",
+    "formula": "=CONCAT({{MinkowskiLattice}}, \"/\", {{CoordsJSON}})",
+    "record_id": "lat-q-zeta-7-v-difference-small",
+    "error": "drift: stored='lat-q-zeta-7/[0.3765102,-0.7818315,1.2225209,-0.9749279,1.9009689,-0.4338837]' python-recompute='lat-q-zeta-7/'",
+    "severity": "drift"
   },
   {
-    "entity": "MinkowskiLattices",
-    "field": "AbsoluteFieldDiscriminant",
-    "formula": "=ABS({{FieldDiscriminant}})",
-    "record_id": "lat-q-zeta-7",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "MinkowskiLattices",
-    "field": "DeterminantSquaredEqualsDiscriminant",
-    "formula": "=ABS({{DeterminantSquared}}-{{AbsoluteFieldDiscriminant}})<0.0001",
-    "record_id": "lat-q-zeta-7",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "Theorems",
-    "field": "AnchorMatchesBoundExponent",
-    "formula": "=ABS({{ClaimedExponent}}-{{AnchoredBoundExponent}})<0.0001",
-    "record_id": "thm-superlinear-unit-distance",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "Theorems",
-    "field": "AnchorMatchesBoundExponent",
-    "formula": "=ABS({{ClaimedExponent}}-{{AnchoredBoundExponent}})<0.0001",
-    "record_id": "thm-erdos-unit-distance-baseline",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "Theorems",
-    "field": "AnchorMatchesBoundExponent",
-    "formula": "=ABS({{ClaimedExponent}}-{{AnchoredBoundExponent}})<0.0001",
-    "record_id": "thm-szemeredi-trotter",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "Theorems",
-    "field": "AnchorMatchesBoundExponent",
-    "formula": "=ABS({{ClaimedExponent}}-{{AnchoredBoundExponent}})<0.0001",
-    "record_id": "thm-spencer-szemeredi-trotter",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "Theorems",
-    "field": "AnchorMatchesBoundExponent",
-    "formula": "=ABS({{ClaimedExponent}}-{{AnchoredBoundExponent}})<0.0001",
-    "record_id": "thm-future-conjectural-improvement",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "Theorems",
-    "field": "AnchorMatchesBoundExponent",
-    "formula": "=ABS({{ClaimedExponent}}-{{AnchoredBoundExponent}})<0.0001",
-    "record_id": "thm-hypothetical-retracted",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
+    "entity": "ShortVectors",
+    "field": "Name",
+    "formula": "=CONCAT({{MinkowskiLattice}}, \"/\", {{CoordsJSON}})",
+    "record_id": "lat-q-zeta-7-v-large",
+    "error": "drift: stored='lat-q-zeta-7/[2,0,2,0,2,0]' python-recompute='lat-q-zeta-7/'",
+    "severity": "drift"
   },
   {
     "entity": "ProjectedShortVectors",
-    "field": "ProjectedXSquared",
-    "formula": "=POWER({{ProjectedX}},2)",
-    "record_id": "psv-v1-first-two",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedYSquared",
-    "formula": "=POWER({{ProjectedY}},2)",
-    "record_id": "psv-v1-first-two",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "DistanceSquaredFromUnit",
-    "formula": "=ABS({{ProjectedNormSquared}}-1)",
-    "record_id": "psv-v1-first-two",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "NormPreservedUnderProjection",
-    "formula": "=ABS({{SourceNormSquared}}-{{ProjectedNormSquared}})<{{UnitTolerance}}",
-    "record_id": "psv-v1-first-two",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedXSquared",
-    "formula": "=POWER({{ProjectedX}},2)",
-    "record_id": "psv-v2-first-two",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedYSquared",
-    "formula": "=POWER({{ProjectedY}},2)",
-    "record_id": "psv-v2-first-two",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "DistanceSquaredFromUnit",
-    "formula": "=ABS({{ProjectedNormSquared}}-1)",
-    "record_id": "psv-v2-first-two",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "NormPreservedUnderProjection",
-    "formula": "=ABS({{SourceNormSquared}}-{{ProjectedNormSquared}})<{{UnitTolerance}}",
-    "record_id": "psv-v2-first-two",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedXSquared",
-    "formula": "=POWER({{ProjectedX}},2)",
-    "record_id": "psv-v3-first-two",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedYSquared",
-    "formula": "=POWER({{ProjectedY}},2)",
-    "record_id": "psv-v3-first-two",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "DistanceSquaredFromUnit",
-    "formula": "=ABS({{ProjectedNormSquared}}-1)",
-    "record_id": "psv-v3-first-two",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "NormPreservedUnderProjection",
-    "formula": "=ABS({{SourceNormSquared}}-{{ProjectedNormSquared}})<{{UnitTolerance}}",
-    "record_id": "psv-v3-first-two",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedXSquared",
-    "formula": "=POWER({{ProjectedX}},2)",
-    "record_id": "psv-v4-first-two",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedYSquared",
-    "formula": "=POWER({{ProjectedY}},2)",
-    "record_id": "psv-v4-first-two",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "DistanceSquaredFromUnit",
-    "formula": "=ABS({{ProjectedNormSquared}}-1)",
-    "record_id": "psv-v4-first-two",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "NormPreservedUnderProjection",
-    "formula": "=ABS({{SourceNormSquared}}-{{ProjectedNormSquared}})<{{UnitTolerance}}",
-    "record_id": "psv-v4-first-two",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedXSquared",
-    "formula": "=POWER({{ProjectedX}},2)",
-    "record_id": "psv-v1-rotated",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedYSquared",
-    "formula": "=POWER({{ProjectedY}},2)",
-    "record_id": "psv-v1-rotated",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "DistanceSquaredFromUnit",
-    "formula": "=ABS({{ProjectedNormSquared}}-1)",
-    "record_id": "psv-v1-rotated",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "NormPreservedUnderProjection",
-    "formula": "=ABS({{SourceNormSquared}}-{{ProjectedNormSquared}})<{{UnitTolerance}}",
-    "record_id": "psv-v1-rotated",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedXSquared",
-    "formula": "=POWER({{ProjectedX}},2)",
-    "record_id": "psv-zeta7-zeta0-sigma1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedYSquared",
-    "formula": "=POWER({{ProjectedY}},2)",
-    "record_id": "psv-zeta7-zeta0-sigma1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "DistanceSquaredFromUnit",
-    "formula": "=ABS({{ProjectedNormSquared}}-1)",
-    "record_id": "psv-zeta7-zeta0-sigma1",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "NormPreservedUnderProjection",
-    "formula": "=ABS({{SourceNormSquared}}-{{ProjectedNormSquared}})<{{UnitTolerance}}",
-    "record_id": "psv-zeta7-zeta0-sigma1",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedXSquared",
-    "formula": "=POWER({{ProjectedX}},2)",
-    "record_id": "psv-zeta7-zeta1-sigma1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedYSquared",
-    "formula": "=POWER({{ProjectedY}},2)",
-    "record_id": "psv-zeta7-zeta1-sigma1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "DistanceSquaredFromUnit",
-    "formula": "=ABS({{ProjectedNormSquared}}-1)",
-    "record_id": "psv-zeta7-zeta1-sigma1",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "NormPreservedUnderProjection",
-    "formula": "=ABS({{SourceNormSquared}}-{{ProjectedNormSquared}})<{{UnitTolerance}}",
-    "record_id": "psv-zeta7-zeta1-sigma1",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedXSquared",
-    "formula": "=POWER({{ProjectedX}},2)",
-    "record_id": "psv-zeta7-zeta2-sigma1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedYSquared",
-    "formula": "=POWER({{ProjectedY}},2)",
-    "record_id": "psv-zeta7-zeta2-sigma1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "DistanceSquaredFromUnit",
-    "formula": "=ABS({{ProjectedNormSquared}}-1)",
-    "record_id": "psv-zeta7-zeta2-sigma1",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "NormPreservedUnderProjection",
-    "formula": "=ABS({{SourceNormSquared}}-{{ProjectedNormSquared}})<{{UnitTolerance}}",
-    "record_id": "psv-zeta7-zeta2-sigma1",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedXSquared",
-    "formula": "=POWER({{ProjectedX}},2)",
-    "record_id": "psv-zeta7-zeta3-sigma1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedYSquared",
-    "formula": "=POWER({{ProjectedY}},2)",
-    "record_id": "psv-zeta7-zeta3-sigma1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "DistanceSquaredFromUnit",
-    "formula": "=ABS({{ProjectedNormSquared}}-1)",
-    "record_id": "psv-zeta7-zeta3-sigma1",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "NormPreservedUnderProjection",
-    "formula": "=ABS({{SourceNormSquared}}-{{ProjectedNormSquared}})<{{UnitTolerance}}",
-    "record_id": "psv-zeta7-zeta3-sigma1",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedXSquared",
-    "formula": "=POWER({{ProjectedX}},2)",
+    "field": "ProjectedNormSquared",
+    "formula": "={{ProjectedXSquared}}+{{ProjectedYSquared}}",
     "record_id": "psv-zeta7-diff-sigma1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedYSquared",
-    "formula": "=POWER({{ProjectedY}},2)",
-    "record_id": "psv-zeta7-diff-sigma1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "DistanceSquaredFromUnit",
-    "formula": "=ABS({{ProjectedNormSquared}}-1)",
-    "record_id": "psv-zeta7-diff-sigma1",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "NormPreservedUnderProjection",
-    "formula": "=ABS({{SourceNormSquared}}-{{ProjectedNormSquared}})<{{UnitTolerance}}",
-    "record_id": "psv-zeta7-diff-sigma1",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedXSquared",
-    "formula": "=POWER({{ProjectedX}},2)",
-    "record_id": "psv-zeta7-large-sigma1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "ProjectedYSquared",
-    "formula": "=POWER({{ProjectedY}},2)",
-    "record_id": "psv-zeta7-large-sigma1",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "DistanceSquaredFromUnit",
-    "formula": "=ABS({{ProjectedNormSquared}}-1)",
-    "record_id": "psv-zeta7-large-sigma1",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "ProjectedShortVectors",
-    "field": "NormPreservedUnderProjection",
-    "formula": "=ABS({{SourceNormSquared}}-{{ProjectedNormSquared}})<{{UnitTolerance}}",
-    "record_id": "psv-zeta7-large-sigma1",
-    "error": "ValueError: Unknown function: ABS",
-    "severity": "missing-value"
+    "error": "drift: stored=0.75302042509629 python-recompute=0.7530204250962901",
+    "severity": "drift"
   },
   {
     "entity": "GolodShafarevichCriteria",
-    "field": "CriterionThreshold",
-    "formula": "=POWER({{MinimalGeneratorCount_d}},2)/4",
-    "record_id": "gs-q-sqrt-neg3",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
-  },
-  {
-    "entity": "GolodShafarevichCriteria",
-    "field": "CriterionThreshold",
-    "formula": "=POWER({{MinimalGeneratorCount_d}},2)/4",
+    "field": "RelationCountExceedsThreshold",
+    "formula": "={{RelationCount_r}}>{{CriterionThreshold}}",
     "record_id": "gs-q-zeta-7",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=True python-recompute=False",
+    "severity": "drift"
   },
   {
     "entity": "GolodShafarevichCriteria",
-    "field": "CriterionThreshold",
-    "formula": "=POWER({{MinimalGeneratorCount_d}},2)/4",
+    "field": "RelationCountExceedsThreshold",
+    "formula": "={{RelationCount_r}}>{{CriterionThreshold}}",
     "record_id": "gs-unknown-test",
-    "error": "ValueError: Unknown function: POWER",
-    "severity": "missing-value"
+    "error": "drift: stored=True python-recompute=False",
+    "severity": "drift"
   }
 ]

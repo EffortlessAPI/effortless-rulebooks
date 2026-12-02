@@ -21,7 +21,7 @@
     "governed_model": "gm-pko-rulebook",
     "documented_release": "pko-release-1.0.0",
     "model_current_release": "pko-release-1.0.0",
-    "is_behind_current_release": true
+    "is_behind_current_release": false
   },
   {
     "model_document_id": "doc-witness-loops",
@@ -33,7 +33,7 @@
     "governed_model": "gm-pko-rulebook",
     "documented_release": "pko-release-1.0.0",
     "model_current_release": "pko-release-1.0.0",
-    "is_behind_current_release": true
+    "is_behind_current_release": false
   },
   {
     "model_document_id": "doc-article-coverage",
@@ -45,7 +45,7 @@
     "governed_model": "gm-pko-rulebook",
     "documented_release": "pko-release-1.0.0",
     "model_current_release": "pko-release-1.0.0",
-    "is_behind_current_release": true
+    "is_behind_current_release": false
   },
   {
     "model_document_id": "doc-changelog",

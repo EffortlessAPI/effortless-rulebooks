@@ -16924,7 +16924,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "UsersName": "Riley Shaw",
         "CreatedAt": "2026-01-12T19:46:59Z",
         "Episode": "",
-        "EpisodeName": "-Episode-0",
+        "EpisodeName": null,
         "EpisodeSeasonTitle": null,
         "Notes": ""
       },
@@ -16940,7 +16940,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "UsersName": "Alex Mercer",
         "CreatedAt": "2026-01-12T19:46:59Z",
         "Episode": "",
-        "EpisodeName": "-Episode-0",
+        "EpisodeName": null,
         "EpisodeSeasonTitle": null,
         "Notes": ""
       },
@@ -16956,7 +16956,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "UsersName": "Drew Patel",
         "CreatedAt": "2026-01-12T19:46:59Z",
         "Episode": "",
-        "EpisodeName": "-Episode-0",
+        "EpisodeName": null,
         "EpisodeSeasonTitle": null,
         "Notes": ""
       },
@@ -16972,7 +16972,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "UsersName": "Avery Chen",
         "CreatedAt": "2026-01-12T19:47:21Z",
         "Episode": "",
-        "EpisodeName": "-Episode-0",
+        "EpisodeName": null,
         "EpisodeSeasonTitle": null,
         "Notes": ""
       },
@@ -16989,7 +16989,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "UsersName": "Alexis Cruz",
         "CreatedAt": "2026-01-13T20:23:19Z",
         "Series": "",
-        "SeriesName": "-",
+        "SeriesName": null,
         "Notes": ""
       },
       {
@@ -17005,7 +17005,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "UsersName": "Morgan Lee",
         "CreatedAt": "2026-01-13T20:23:50Z",
         "Series": "",
-        "SeriesName": "-",
+        "SeriesName": null,
         "Notes": ""
       },
       {
@@ -17021,7 +17021,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "UsersName": "Jamie Fox",
         "CreatedAt": "2026-01-13T20:23:50Z",
         "Series": "",
-        "SeriesName": "-",
+        "SeriesName": null,
         "Notes": ""
       },
       {
@@ -17037,7 +17037,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "UsersName": "Taylor Brooks",
         "CreatedAt": "2026-01-13T20:23:50Z",
         "Series": "",
-        "SeriesName": "-",
+        "SeriesName": null,
         "Notes": ""
       },
       {
@@ -17053,7 +17053,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "UsersName": "Robin Singh",
         "CreatedAt": "2026-01-13T20:23:50Z",
         "Series": "",
-        "SeriesName": "-",
+        "SeriesName": null,
         "Notes": ""
       },
       {
@@ -17069,7 +17069,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "UsersName": "Jordan Kim",
         "CreatedAt": "2026-01-13T20:23:50Z",
         "Series": "",
-        "SeriesName": "-",
+        "SeriesName": null,
         "Notes": ""
       },
       {
@@ -17085,7 +17085,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "UsersName": "Dylan Reed",
         "CreatedAt": "2026-01-13T20:23:50Z",
         "Series": "",
-        "SeriesName": "-",
+        "SeriesName": null,
         "Notes": ""
       },
       {
@@ -17101,7 +17101,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "UsersName": "Casey Morgan",
         "CreatedAt": "2026-01-13T20:23:50Z",
         "Series": "",
-        "SeriesName": "-",
+        "SeriesName": null,
         "Notes": ""
       },
       {
@@ -17117,7 +17117,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "UsersName": "Sydney Park",
         "CreatedAt": "2026-01-13T20:23:50Z",
         "Series": "",
-        "SeriesName": "-",
+        "SeriesName": null,
         "Notes": ""
       }
     ]
@@ -28888,4 +28888,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBCustomizations": "ERB customization"
     }
   }
-}, stamp: "2c45c81491fc2234" };
+}, stamp: "285314241abfb951" };

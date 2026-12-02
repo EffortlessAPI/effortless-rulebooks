@@ -1490,6 +1490,7 @@ talismans-south-park-ontology-explainer-shapes:Graphs_NextFactSortOrder a sh:Nod
                     OPTIONAL { ?child talismans-south-park-ontology-explainer:listedOffUnit ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
                     OPTIONAL { ?child talismans-south-park-ontology-explainer:sortOrder ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(?c2 = 1)
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -1520,6 +1521,7 @@ talismans-south-park-ontology-explainer-shapes:Graphs_MaxActivationSeq a sh:Node
                     ?child talismans-south-park-ontology-explainer:graph $this .
                     OPTIONAL { ?child talismans-south-park-ontology-explainer:activationSeq ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                         } GROUP BY $this ?child
                     } GROUP BY $this
                 }
@@ -1569,6 +1571,7 @@ talismans-south-park-ontology-explainer-shapes:Graphs_MaxListedSortOrder a sh:No
                     OPTIONAL { ?child talismans-south-park-ontology-explainer:listedUnit ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
                     OPTIONAL { ?child talismans-south-park-ontology-explainer:sortOrder ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(?c2 = 1)
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -1617,6 +1620,7 @@ talismans-south-park-ontology-explainer-shapes:Graphs_MaxSortOrder a sh:NodeShap
                     ?child talismans-south-park-ontology-explainer:graph $this .
                     OPTIONAL { ?child talismans-south-park-ontology-explainer:sortOrder ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                         } GROUP BY $this ?child
                     } GROUP BY $this
                 }
@@ -2352,6 +2356,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_LatestSiblingActivatio
                     $this talismans-south-park-ontology-explainer:subjectPropertyKey ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
                     OPTIONAL { ?child talismans-south-park-ontology-explainer:activationSeq ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -2947,6 +2952,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_FirstRoundOneOrderKey 
                     OPTIONAL { ?child talismans-south-park-ontology-explainer:roundOneSingleFiredUnit ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
                     OPTIONAL { ?child talismans-south-park-ontology-explainer:roundOneOrderKey ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(?c2 = 1)
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -3001,6 +3007,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_FirstFiredOrderKey a s
                     OPTIONAL { ?child talismans-south-park-ontology-explainer:firedUnit ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
                     OPTIONAL { ?child talismans-south-park-ontology-explainer:orderKey ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(?c2 = 1)
                         } GROUP BY $this ?child
                     } GROUP BY $this

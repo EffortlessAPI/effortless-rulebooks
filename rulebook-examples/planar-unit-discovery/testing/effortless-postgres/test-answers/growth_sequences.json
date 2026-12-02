@@ -1,0 +1,29 @@
+[
+  {
+    "growth_sequence_id": "non-algebraic-growth",
+    "name": "non-algebraic-baseline-growth",
+    "construction_family": "non-algebraic-baseline",
+    "observed_instance_count": 2,
+    "max_param_n": 4,
+    "max_edge_count": 4,
+    "max_observed_density_exponent_estimate": "1.00000000000000000000"
+  },
+  {
+    "growth_sequence_id": "sqrt-lat-growth",
+    "name": "sqrt-lattice-projection-growth",
+    "construction_family": "sqrt-lattice-projection",
+    "observed_instance_count": 2,
+    "max_param_n": 4,
+    "max_edge_count": 4,
+    "max_observed_density_exponent_estimate": "1.00000000000000000000"
+  },
+  {
+    "growth_sequence_id": "zeta7-sigma1-growth",
+    "name": "zeta7-sigma1-projection-growth",
+    "construction_family": "zeta7-sigma1-projection",
+    "observed_instance_count": 1,
+    "max_param_n": 8,
+    "max_edge_count": 7,
+    "max_observed_density_exponent_estimate": "0.93578497401920132026"
+  }
+]

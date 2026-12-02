@@ -5,9 +5,9 @@
 | Metric | Value |
 |--------|-------|
 | Total Fields Tested | 3961 |
-| Passed | 3948 |
-| Failed | 13 |
-| Score | 99.7% |
+| Passed | 3961 |
+| Failed | 0 |
+| Score | 100.0% |
 | Duration | 5s |
 
 ## Score by Field Class
@@ -15,7 +15,7 @@
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
 | Scalar (calculated) | 1011 | 1011 | 100.0% |
-| Lookup (INDEX/MATCH) | 2849 | 2862 | 99.5% |
+| Lookup (INDEX/MATCH) | 2862 | 2862 | 100.0% |
 | Aggregation (COUNTIFS/SUMIFS) | 88 | 88 | 100.0% |
 
 ## Results by Entity
@@ -47,21 +47,5 @@
 
 ### ratings
 
-- Fields: 52/65 (80.0%)
+- Fields: 65/65 (100.0%)
 - Computed columns: name, display_name, series_name, episode_name, episode_season_title
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| episode-1-tos-season-1-episode-01-alexis-cruz | series_name | - | None |
-| episode-1-tos-season-1-episode-02-morgan-lee | series_name | - | None |
-| episode-1-tos-season-1-episode-03-jamie-fox | series_name | - | None |
-| episode-1-tos-season-1-episode-07-taylor-brooks | series_name | - | None |
-| episode-1-tos-season-1-episode-08-robin-singh | series_name | - | None |
-| episode-1-tos-season-1-episode-09-jordan-kim | series_name | - | None |
-| episode-1-tos-season-1-episode-10-dylan-reed | series_name | - | None |
-| episode-1-tos-season-1-episode-11-casey-morgan | series_name | - | None |
-| episode-1-tos-season-1-episode-12-sydney-park | series_name | - | None |
-| series-1-tos-alex-mercer | episode_name | -Episode-0 | None |
-| series-1-tos-drew-patel | episode_name | -Episode-0 | None |
-| series-1-tos-riley-shaw | episode_name | -Episode-0 | None |
-| series-2-tng-avery-chen | episode_name | -Episode-0 | None |

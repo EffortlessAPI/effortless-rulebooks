@@ -5,7 +5,12 @@
     "temporal_snapshot": "snap-erdos-1946",
     "is_valid_at_this_snapshot": true,
     "name": "erdos-sqrt-bound-at-snap-erdos-1946",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 1,
+    "bound_valid_from": "1946-01-01",
+    "bound_valid_to": null,
+    "snapshot_date": "1946-01-01",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-erdos-1983",
@@ -13,7 +18,12 @@
     "temporal_snapshot": "snap-st-1983",
     "is_valid_at_this_snapshot": true,
     "name": "erdos-sqrt-bound-at-snap-st-1983",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 1,
+    "bound_valid_from": "1946-01-01",
+    "bound_valid_to": null,
+    "snapshot_date": "1983-01-01",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-erdos-1984",
@@ -21,7 +31,12 @@
     "temporal_snapshot": "snap-spencer-st-1984",
     "is_valid_at_this_snapshot": true,
     "name": "erdos-sqrt-bound-at-snap-spencer-st-1984",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 1,
+    "bound_valid_from": "1946-01-01",
+    "bound_valid_to": null,
+    "snapshot_date": "1984-01-01",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-erdos-2024",
@@ -29,7 +44,12 @@
     "temporal_snapshot": "snap-sawin-2026",
     "is_valid_at_this_snapshot": true,
     "name": "erdos-sqrt-bound-at-snap-sawin-2026",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 1,
+    "bound_valid_from": "1946-01-01",
+    "bound_valid_to": null,
+    "snapshot_date": "2026-05-20",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-erdos-future",
@@ -37,7 +57,12 @@
     "temporal_snapshot": "snap-future-projected",
     "is_valid_at_this_snapshot": true,
     "name": "erdos-sqrt-bound-at-snap-future-projected",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 1,
+    "bound_valid_from": "1946-01-01",
+    "bound_valid_to": null,
+    "snapshot_date": "2030-01-01",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-erdos-mid-overclaim",
@@ -45,7 +70,12 @@
     "temporal_snapshot": "snap-mid-overclaim-2025",
     "is_valid_at_this_snapshot": true,
     "name": "erdos-sqrt-bound-at-snap-mid-overclaim-2025",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 1,
+    "bound_valid_from": "1946-01-01",
+    "bound_valid_to": null,
+    "snapshot_date": "2025-07-01",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-erdos-now",
@@ -53,7 +83,12 @@
     "temporal_snapshot": "snap-now",
     "is_valid_at_this_snapshot": true,
     "name": "erdos-sqrt-bound-at-snap-now",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 1,
+    "bound_valid_from": "1946-01-01",
+    "bound_valid_to": null,
+    "snapshot_date": "2026-05-28",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-erdos-openai-day",
@@ -61,7 +96,12 @@
     "temporal_snapshot": "snap-openai-2026-may-20",
     "is_valid_at_this_snapshot": true,
     "name": "erdos-sqrt-bound-at-snap-openai-2026-may-20",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 1,
+    "bound_valid_from": "1946-01-01",
+    "bound_valid_to": null,
+    "snapshot_date": "2026-05-20",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-pending-1946",
@@ -69,6 +109,11 @@
     "temporal_snapshot": "snap-erdos-1946",
     "is_valid_at_this_snapshot": false,
     "name": "pending-bound-unevaluated-at-snap-erdos-1946",
+    "bound_exponent": 1.05,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "1946-01-01",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -77,6 +122,11 @@
     "temporal_snapshot": "snap-st-1983",
     "is_valid_at_this_snapshot": false,
     "name": "pending-bound-unevaluated-at-snap-st-1983",
+    "bound_exponent": 1.05,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "1983-01-01",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -85,6 +135,11 @@
     "temporal_snapshot": "snap-spencer-st-1984",
     "is_valid_at_this_snapshot": false,
     "name": "pending-bound-unevaluated-at-snap-spencer-st-1984",
+    "bound_exponent": 1.05,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "1984-01-01",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -94,6 +149,11 @@
     "is_valid_at_this_snapshot": true,
     "description": "Updated in Loop 5.1: snap-sawin-2026's date moved from 2024-01-01 to 2026-05-20, which coincides with pending bound's ValidFrom; pending is now date-valid at this snapshot (but not curator-confirmed).",
     "name": "pending-bound-unevaluated-at-snap-sawin-2026",
+    "bound_exponent": 1.05,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "2026-05-20",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -102,6 +162,11 @@
     "temporal_snapshot": "snap-future-projected",
     "is_valid_at_this_snapshot": true,
     "name": "pending-bound-unevaluated-at-snap-future-projected",
+    "bound_exponent": 1.05,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "2030-01-01",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -110,6 +175,11 @@
     "temporal_snapshot": "snap-mid-overclaim-2025",
     "is_valid_at_this_snapshot": false,
     "name": "pending-bound-unevaluated-at-snap-mid-overclaim-2025",
+    "bound_exponent": 1.05,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "2025-07-01",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -118,6 +188,11 @@
     "temporal_snapshot": "snap-now",
     "is_valid_at_this_snapshot": true,
     "name": "pending-bound-unevaluated-at-snap-now",
+    "bound_exponent": 1.05,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "2026-05-28",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -127,6 +202,11 @@
     "is_valid_at_this_snapshot": true,
     "description": "Pending bound's ValidFrom=2026-05-20 coincides with OpenAI announcement day; date-valid (but IsCurrentlyValid=null, so excluded from CuratorConfirmed).",
     "name": "pending-bound-unevaluated-at-snap-openai-2026-may-20",
+    "bound_exponent": 1.05,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "2026-05-20",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -135,6 +215,11 @@
     "temporal_snapshot": "snap-erdos-1946",
     "is_valid_at_this_snapshot": false,
     "name": "hypothetical-retracted-overclaim-at-snap-erdos-1946",
+    "bound_exponent": 1.5,
+    "bound_valid_from": "2025-06-15",
+    "bound_valid_to": "2025-08-01",
+    "snapshot_date": "1946-01-01",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -143,6 +228,11 @@
     "temporal_snapshot": "snap-st-1983",
     "is_valid_at_this_snapshot": false,
     "name": "hypothetical-retracted-overclaim-at-snap-st-1983",
+    "bound_exponent": 1.5,
+    "bound_valid_from": "2025-06-15",
+    "bound_valid_to": "2025-08-01",
+    "snapshot_date": "1983-01-01",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -151,6 +241,11 @@
     "temporal_snapshot": "snap-spencer-st-1984",
     "is_valid_at_this_snapshot": false,
     "name": "hypothetical-retracted-overclaim-at-snap-spencer-st-1984",
+    "bound_exponent": 1.5,
+    "bound_valid_from": "2025-06-15",
+    "bound_valid_to": "2025-08-01",
+    "snapshot_date": "1984-01-01",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -159,6 +254,11 @@
     "temporal_snapshot": "snap-sawin-2026",
     "is_valid_at_this_snapshot": false,
     "name": "hypothetical-retracted-overclaim-at-snap-sawin-2026",
+    "bound_exponent": 1.5,
+    "bound_valid_from": "2025-06-15",
+    "bound_valid_to": "2025-08-01",
+    "snapshot_date": "2026-05-20",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -167,6 +267,11 @@
     "temporal_snapshot": "snap-future-projected",
     "is_valid_at_this_snapshot": false,
     "name": "hypothetical-retracted-overclaim-at-snap-future-projected",
+    "bound_exponent": 1.5,
+    "bound_valid_from": "2025-06-15",
+    "bound_valid_to": "2025-08-01",
+    "snapshot_date": "2030-01-01",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -176,6 +281,11 @@
     "is_valid_at_this_snapshot": true,
     "description": "The one moment in time where the overclaim was alive \u2014 visible HERE only.",
     "name": "hypothetical-retracted-overclaim-at-snap-mid-overclaim-2025",
+    "bound_exponent": 1.5,
+    "bound_valid_from": "2025-06-15",
+    "bound_valid_to": "2025-08-01",
+    "snapshot_date": "2025-07-01",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -184,6 +294,11 @@
     "temporal_snapshot": "snap-now",
     "is_valid_at_this_snapshot": false,
     "name": "hypothetical-retracted-overclaim-at-snap-now",
+    "bound_exponent": 1.5,
+    "bound_valid_from": "2025-06-15",
+    "bound_valid_to": "2025-08-01",
+    "snapshot_date": "2026-05-28",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -192,6 +307,11 @@
     "temporal_snapshot": "snap-openai-2026-may-20",
     "is_valid_at_this_snapshot": false,
     "name": "hypothetical-retracted-overclaim-at-snap-openai-2026-may-20",
+    "bound_exponent": 1.5,
+    "bound_valid_from": "2025-06-15",
+    "bound_valid_to": "2025-08-01",
+    "snapshot_date": "2026-05-20",
+    "bound_is_currently_valid": false,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -200,6 +320,11 @@
     "temporal_snapshot": "snap-erdos-1946",
     "is_valid_at_this_snapshot": false,
     "name": "sawin-n1014-at-snap-erdos-1946",
+    "bound_exponent": 1.014,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "1946-01-01",
+    "bound_is_currently_valid": true,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -208,6 +333,11 @@
     "temporal_snapshot": "snap-st-1983",
     "is_valid_at_this_snapshot": false,
     "name": "sawin-n1014-at-snap-st-1983",
+    "bound_exponent": 1.014,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "1983-01-01",
+    "bound_is_currently_valid": true,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -216,6 +346,11 @@
     "temporal_snapshot": "snap-spencer-st-1984",
     "is_valid_at_this_snapshot": false,
     "name": "sawin-n1014-at-snap-spencer-st-1984",
+    "bound_exponent": 1.014,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "1984-01-01",
+    "bound_is_currently_valid": true,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -224,7 +359,12 @@
     "temporal_snapshot": "snap-sawin-2026",
     "is_valid_at_this_snapshot": true,
     "name": "sawin-n1014-at-snap-sawin-2026",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 1.014,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "2026-05-20",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-sawin-future",
@@ -232,7 +372,12 @@
     "temporal_snapshot": "snap-future-projected",
     "is_valid_at_this_snapshot": true,
     "name": "sawin-n1014-at-snap-future-projected",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 1.014,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "2030-01-01",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-sawin-mid-overclaim",
@@ -241,6 +386,11 @@
     "is_valid_at_this_snapshot": false,
     "description": "Updated to FALSE in Loop 5.1: Sawin's bound now has ValidFrom=2026-05-20, so it was NOT yet valid at the 2025-07-01 mid-overclaim moment.",
     "name": "sawin-n1014-at-snap-mid-overclaim-2025",
+    "bound_exponent": 1.014,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "2025-07-01",
+    "bound_is_currently_valid": true,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -249,7 +399,12 @@
     "temporal_snapshot": "snap-now",
     "is_valid_at_this_snapshot": true,
     "name": "sawin-n1014-at-snap-now",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 1.014,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "2026-05-28",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-sawin-openai-day",
@@ -258,7 +413,12 @@
     "is_valid_at_this_snapshot": true,
     "description": "Sawin's bound becomes valid on the SAME DAY as OpenAI's announcement (companion paper); the boundary moment when n^1.014 enters the historical record.",
     "name": "sawin-n1014-at-snap-openai-2026-may-20",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 1.014,
+    "bound_valid_from": "2026-05-20",
+    "bound_valid_to": null,
+    "snapshot_date": "2026-05-20",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-zeta7-1946",
@@ -266,6 +426,11 @@
     "temporal_snapshot": "snap-erdos-1946",
     "is_valid_at_this_snapshot": false,
     "name": "zeta7-witness-bound-at-snap-erdos-1946",
+    "bound_exponent": 0.9,
+    "bound_valid_from": "2026-05-27",
+    "bound_valid_to": null,
+    "snapshot_date": "1946-01-01",
+    "bound_is_currently_valid": true,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -274,6 +439,11 @@
     "temporal_snapshot": "snap-st-1983",
     "is_valid_at_this_snapshot": false,
     "name": "zeta7-witness-bound-at-snap-st-1983",
+    "bound_exponent": 0.9,
+    "bound_valid_from": "2026-05-27",
+    "bound_valid_to": null,
+    "snapshot_date": "1983-01-01",
+    "bound_is_currently_valid": true,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -282,6 +452,11 @@
     "temporal_snapshot": "snap-spencer-st-1984",
     "is_valid_at_this_snapshot": false,
     "name": "zeta7-witness-bound-at-snap-spencer-st-1984",
+    "bound_exponent": 0.9,
+    "bound_valid_from": "2026-05-27",
+    "bound_valid_to": null,
+    "snapshot_date": "1984-01-01",
+    "bound_is_currently_valid": true,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -290,6 +465,11 @@
     "temporal_snapshot": "snap-sawin-2026",
     "is_valid_at_this_snapshot": false,
     "name": "zeta7-witness-bound-at-snap-sawin-2026",
+    "bound_exponent": 0.9,
+    "bound_valid_from": "2026-05-27",
+    "bound_valid_to": null,
+    "snapshot_date": "2026-05-20",
+    "bound_is_currently_valid": true,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -298,7 +478,12 @@
     "temporal_snapshot": "snap-future-projected",
     "is_valid_at_this_snapshot": true,
     "name": "zeta7-witness-bound-at-snap-future-projected",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 0.9,
+    "bound_valid_from": "2026-05-27",
+    "bound_valid_to": null,
+    "snapshot_date": "2030-01-01",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-zeta7-mid-overclaim",
@@ -306,6 +491,11 @@
     "temporal_snapshot": "snap-mid-overclaim-2025",
     "is_valid_at_this_snapshot": false,
     "name": "zeta7-witness-bound-at-snap-mid-overclaim-2025",
+    "bound_exponent": 0.9,
+    "bound_valid_from": "2026-05-27",
+    "bound_valid_to": null,
+    "snapshot_date": "2025-07-01",
+    "bound_is_currently_valid": true,
     "is_curator_confirmed_at_this_snapshot": false
   },
   {
@@ -314,7 +504,12 @@
     "temporal_snapshot": "snap-now",
     "is_valid_at_this_snapshot": true,
     "name": "zeta7-witness-bound-at-snap-now",
-    "is_curator_confirmed_at_this_snapshot": false
+    "bound_exponent": 0.9,
+    "bound_valid_from": "2026-05-27",
+    "bound_valid_to": null,
+    "snapshot_date": "2026-05-28",
+    "bound_is_currently_valid": true,
+    "is_curator_confirmed_at_this_snapshot": true
   },
   {
     "lower_bound_validity_at_snapshot_id": "lbv-zeta7-openai-day",
@@ -322,6 +517,11 @@
     "temporal_snapshot": "snap-openai-2026-may-20",
     "is_valid_at_this_snapshot": false,
     "name": "zeta7-witness-bound-at-snap-openai-2026-may-20",
+    "bound_exponent": 0.9,
+    "bound_valid_from": "2026-05-27",
+    "bound_valid_to": null,
+    "snapshot_date": "2026-05-20",
+    "bound_is_currently_valid": true,
     "is_curator_confirmed_at_this_snapshot": false
   }
 ]

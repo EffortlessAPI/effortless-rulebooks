@@ -33,7 +33,7 @@
     "last_steward_activity_at": "2026-07-18 14:00:00+00:00",
     "days_since_steward_activity": "1",
     "is_unmaintained": false,
-    "documents_behind_count": 5,
+    "documents_behind_count": 2,
     "is_not_kept_current": true,
     "open_practice_drift_count": 0,
     "has_open_practice_drift": false,

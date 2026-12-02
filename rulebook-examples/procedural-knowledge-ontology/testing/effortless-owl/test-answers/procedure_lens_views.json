@@ -12,7 +12,7 @@
     "lens_granularity_rank": 3,
     "view_granularity_rank": 3,
     "is_granularity_misfit": false,
-    "is_disconnected_silo": true,
+    "is_disconnected_silo": false,
     "step_level_procedure_key": "lockout-tagout",
     "category_level_procedure_key": null
   },
@@ -29,7 +29,7 @@
     "lens_granularity_rank": 3,
     "view_granularity_rank": 3,
     "is_granularity_misfit": false,
-    "is_disconnected_silo": true,
+    "is_disconnected_silo": false,
     "step_level_procedure_key": "lockout-tagout",
     "category_level_procedure_key": null
   },
@@ -46,7 +46,7 @@
     "lens_granularity_rank": 2,
     "view_granularity_rank": 2,
     "is_granularity_misfit": false,
-    "is_disconnected_silo": true,
+    "is_disconnected_silo": false,
     "step_level_procedure_key": null,
     "category_level_procedure_key": null
   },
@@ -80,7 +80,7 @@
     "lens_granularity_rank": 1,
     "view_granularity_rank": 3,
     "is_granularity_misfit": true,
-    "is_disconnected_silo": true,
+    "is_disconnected_silo": false,
     "step_level_procedure_key": null,
     "category_level_procedure_key": "lockout-tagout"
   },
@@ -97,7 +97,7 @@
     "lens_granularity_rank": 2,
     "view_granularity_rank": 2,
     "is_granularity_misfit": false,
-    "is_disconnected_silo": true,
+    "is_disconnected_silo": false,
     "step_level_procedure_key": null,
     "category_level_procedure_key": null
   },
@@ -114,7 +114,7 @@
     "lens_granularity_rank": 2,
     "view_granularity_rank": 2,
     "is_granularity_misfit": false,
-    "is_disconnected_silo": true,
+    "is_disconnected_silo": false,
     "step_level_procedure_key": null,
     "category_level_procedure_key": null
   },
@@ -131,7 +131,7 @@
     "lens_granularity_rank": 3,
     "view_granularity_rank": 1,
     "is_granularity_misfit": true,
-    "is_disconnected_silo": true,
+    "is_disconnected_silo": false,
     "step_level_procedure_key": "production-deployment",
     "category_level_procedure_key": null
   },
@@ -164,7 +164,7 @@
     "lens_granularity_rank": 3,
     "view_granularity_rank": 3,
     "is_granularity_misfit": false,
-    "is_disconnected_silo": true,
+    "is_disconnected_silo": false,
     "step_level_procedure_key": "production-deployment",
     "category_level_procedure_key": null
   },
@@ -181,7 +181,7 @@
     "lens_granularity_rank": 3,
     "view_granularity_rank": 3,
     "is_granularity_misfit": false,
-    "is_disconnected_silo": true,
+    "is_disconnected_silo": false,
     "step_level_procedure_key": "conveyor-maintenance",
     "category_level_procedure_key": null
   },
@@ -198,7 +198,7 @@
     "lens_granularity_rank": 2,
     "view_granularity_rank": 2,
     "is_granularity_misfit": false,
-    "is_disconnected_silo": true,
+    "is_disconnected_silo": false,
     "step_level_procedure_key": null,
     "category_level_procedure_key": null
   },
@@ -215,7 +215,7 @@
     "lens_granularity_rank": 3,
     "view_granularity_rank": 3,
     "is_granularity_misfit": false,
-    "is_disconnected_silo": true,
+    "is_disconnected_silo": false,
     "step_level_procedure_key": "press-changeover",
     "category_level_procedure_key": null
   },

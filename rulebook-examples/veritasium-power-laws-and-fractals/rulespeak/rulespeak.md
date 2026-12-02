@@ -33,9 +33,9 @@ _Unifies several classic fractal / power-law phenomena into a single CMCC patter
 
 | Display Name | Class | Base Scale | Scale Factor | Measure Name | Fractal Dimension | Theoretical Log Log Slope | Empirical Fit Quality ƒ | Empirical Slope Deviation ƒ | Measurement Noise Level ƒ | Data Quality Score ƒ | Relative Slope Error ƒ | Is High Quality Fit ƒ | Scale Range Span ƒ | Measure Range Span ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Sierpinski Triangle | fractal | 1 | 0.5 | black_triangle_count | 1.585 | -1.585 | — | 0.014205 | — | 0.0 | 0.008962145110410095 | false | 0 | 0 |
-| Koch Snowflake (edge) | fractal | 1 | 0.3333333333 | edge_length_total | 1.262 | -0.262 | — | 0.008086 | — | 0.0 | 0.030862595419847327 | false | 0 | 0 |
-| Zipf word frequencies | power_law | 1 | 2 | relative_frequency | — | -1 | — | 0.034681 | — | 0.0 | -0.034681 | false | 0 | 0 |
+| Sierpinski Triangle | fractal | 1 | 0.5 | black_triangle_count | 1.585 | -1.585 | 0.998968 | 0.014205 | 0.12 | 0.98477765956 | 0.008962145110410095 | true | 2.1072099696478683 | -3.3473300153169503 |
+| Koch Snowflake (edge) | fractal | 1 | 0.3333333333 | edge_length_total | 1.262 | -0.262 | 0.991272 | 0.008086 | 0.12 | 0.983256574608 | 0.030862595419847327 | true | 3.339848783341643 | -0.8680563618230416 |
+| Zipf word frequencies | power_law | 1 | 2 | relative_frequency | — | -1 | 0.995247 | 0.034681 | 0.18 | 0.960730838793 | -0.034681 | true | 2.1072099696478683 | -2.1191864077192086 |
 
 _ƒ marks a computed column._
 
