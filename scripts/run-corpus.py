@@ -169,6 +169,13 @@ SKIP_REASONS = {
 }
 
 
+def declares_no_substrates(suite: dict) -> bool:
+    """Whether a TestSuites row declares that its project grades nothing: ExpectedSubstrateCount is 0, blank or
+    absent. The number arrives as the rulebook writes it, which has been the text "0" as well as the number 0."""
+    declared = suite.get("ExpectedSubstrateCount")
+    return declared in (None, "") or int(float(declared)) == 0
+
+
 def conformance_verdict(summary: dict) -> tuple:
     """What a project's conformance summary means for the corpus, as (phase status, outcome, error).
 
@@ -303,7 +310,7 @@ def run_one(target: dict, mode: str, status: Status, run_dir: Path) -> None:
         # execution substrates registered at all) is allowed to produce no results.
         # The declaration is what makes that legitimate rather than a silent hole —
         # a suite that should grade substrates and produces none is still an error.
-        expects_none = (target["suite"].get("ExpectedSubstrateCount") or 0) == 0
+        expects_none = declares_no_substrates(target["suite"])
         try:
             summary = run_conformance_for(slug, log, allow_no_substrates=expects_none)
         except SystemExit as e:

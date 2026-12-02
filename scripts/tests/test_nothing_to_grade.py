@@ -169,6 +169,18 @@ class NothingToGrade(unittest.TestCase):
             rc.run_harness, rc.record_rows, sys.argv = saved
         return code, out.getvalue(), None
 
+    def test_a_suite_declares_that_it_grades_nothing_however_the_number_is_written(self):
+        # The registry's ExpectedSubstrateCount reaches the runner as the rulebook writes it, and the root build
+        # had written 0 as the text "0": `("0" or 0) == 0` is False, so a suite that declares it grades nothing
+        # was treated as one that should, and its run was an error (turek-hitchens, 2026-12-02).
+        expects = self.run_corpus.declares_no_substrates
+        self.assertTrue(expects({"ExpectedSubstrateCount": "0"}))
+        self.assertTrue(expects({"ExpectedSubstrateCount": 0}))
+        self.assertTrue(expects({"ExpectedSubstrateCount": None}))
+        self.assertTrue(expects({}))
+        self.assertFalse(expects({"ExpectedSubstrateCount": "3"}))
+        self.assertFalse(expects({"ExpectedSubstrateCount": 3}))
+
     def test_the_example_that_has_only_stored_fields_is_such_a_rulebook(self):
         # The project this was found on. When it gains a derived field this test is to be changed, not the harness.
         rulebook = json.loads((REPO / "rulebook-examples" / "effortless-rulebooks" / "effortless-rulebook" / "effortless-rulebooks-rulebook.json").read_text(encoding="utf-8"))
