@@ -5420,22 +5420,22 @@ $$ LANGUAGE sql STABLE;
 
 -- calc_erb_packages_feature_count
 -- Field: ERBPackages.FeatureCount
--- Type: calculated | DataType: number | Returns: NUMERIC
+-- Type: aggregation | DataType: number | Returns: NUMERIC
 
 
 CREATE OR REPLACE FUNCTION calc_erb_packages_feature_count(p_erb_package_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COUNT(*) FROM erb_packages))::numeric;
+  SELECT ((SELECT COUNT(*) FROM erb_features WHERE erb_package = (SELECT NULLIF(erb_package_id, '') FROM erb_packages WHERE erb_package_id = p_erb_package_id)))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_erb_packages_shipped_feature_count
 -- Field: ERBPackages.ShippedFeatureCount
--- Type: calculated | DataType: number | Returns: NUMERIC
+-- Type: aggregation | DataType: number | Returns: NUMERIC
 
 
 CREATE OR REPLACE FUNCTION calc_erb_packages_shipped_feature_count(p_erb_package_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COUNT(*) FROM erb_features WHERE status = 'shipped'))::numeric;
+  SELECT ((SELECT COUNT(*) FROM erb_features WHERE erb_package = (SELECT NULLIF(erb_package_id, '') FROM erb_packages WHERE erb_package_id = p_erb_package_id) AND status = 'shipped'))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_erb_feature_statuses_name
@@ -7633,7 +7633,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_test_case_expectation_count(p_test_case_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (((SELECT COUNT(*) FROM test_expectation)))::numeric;
+  SELECT ((SELECT COUNT(*) FROM test_expectation WHERE test_case = (SELECT NULLIF(test_case_id, '') FROM test_case WHERE test_case_id = p_test_case_id)))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- get_test_case_title

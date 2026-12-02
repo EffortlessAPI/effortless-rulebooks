@@ -9519,18 +9519,18 @@
       {
         "name": "FeatureCount",
         "datatype": "number",
-        "type": "calculated",
+        "type": "aggregation",
         "nullable": true,
         "Description": "Count of child ERBFeatures rows.",
-        "formula": "=COUNT({{ERBFeatures}})"
+        "formula": "=COUNTIFS(ERBFeatures!{{ERBPackage}}, ERBPackages!{{ERBPackageId}})"
       },
       {
         "name": "ShippedFeatureCount",
         "datatype": "number",
-        "type": "calculated",
+        "type": "aggregation",
         "nullable": true,
         "Description": "Count of child features with Status = SHIPPED.",
-        "formula": "=COUNTIF({{ERBFeatures.Status}}, \"shipped\")"
+        "formula": "=COUNTIFS(ERBFeatures!{{ERBPackage}}, ERBPackages!{{ERBPackageId}}, ERBFeatures!{{Status}}, \"shipped\")"
       },
       {
         "name": "CreatedAt",
@@ -30483,7 +30483,7 @@
         "ERBFieldId": "ERBPackages.FeatureCount",
         "ERBTable": "ERBPackages",
         "FieldName": "FeatureCount",
-        "FieldType": "calculated",
+        "FieldType": "aggregation",
         "Datatype": "number",
         "Description": "Count of child ERBFeatures rows.",
         "CreatedAt": "2026-06-07T00:00:00Z",
@@ -30514,7 +30514,7 @@
         "ERBFieldId": "ERBPackages.ShippedFeatureCount",
         "ERBTable": "ERBPackages",
         "FieldName": "ShippedFeatureCount",
-        "FieldType": "calculated",
+        "FieldType": "aggregation",
         "Datatype": "number",
         "Description": "Count of child features with Status = SHIPPED.",
         "CreatedAt": "2026-06-07T00:00:00Z",
@@ -49265,7 +49265,7 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "Count of child TestExpectations.",
-        "formula": "=COUNT(TestExpectation!{{TestCase}}=TestCaseId)"
+        "formula": "=COUNTIFS(TestExpectation!{{TestCase}}, TestCase!{{TestCaseId}})"
       },
       {
         "name": "CreatedAt",

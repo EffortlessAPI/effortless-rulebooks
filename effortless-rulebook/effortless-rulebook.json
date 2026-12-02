@@ -19129,9 +19129,19 @@
         "Mode": "full",
         "StartedOn": "2026-12-02T14:39:17",
         "FinishedOn": null,
-        "IsLatest": true,
+        "IsLatest": false,
         "TargetCount": 1,
         "StatusPath": "orchestration/corpus-runs/corpus-20261202-143917/status.json",
+        "Notes": ""
+      },
+      {
+        "CorpusRunId": "corpus-20261202-144102",
+        "Mode": "build-only",
+        "StartedOn": "2026-12-02T14:41:02",
+        "FinishedOn": null,
+        "IsLatest": true,
+        "TargetCount": 1,
+        "StatusPath": "orchestration/corpus-runs/corpus-20261202-144102/status.json",
         "Notes": ""
       }
     ]
@@ -26794,6 +26804,22 @@
         "FirstError": null,
         "LogPath": "orchestration/corpus-runs/corpus-20261202-143917/logs/rulebook-compiler.log",
         "ConformanceRun": "run-rulebook-compiler-20261202-143928"
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261202-144102:traffic-ticket-contest",
+        "CorpusRun": "corpus-20261202-144102",
+        "Domain": "domain-traffic-ticket-contest",
+        "Suite": "suite-traffic-ticket-contest",
+        "BuildStatus": "pass",
+        "DbStatus": "pass",
+        "ConformanceStatus": "skipped",
+        "ConformanceOutcome": "skipped",
+        "SubstratesTested": null,
+        "SubstratesPassed": null,
+        "DurationSeconds": 44.8,
+        "FirstError": null,
+        "LogPath": "orchestration/corpus-runs/corpus-20261202-144102/logs/traffic-ticket-contest.log",
+        "ConformanceRun": null
       }
     ]
   },

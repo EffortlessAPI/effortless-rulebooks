@@ -1291,24 +1291,6 @@ def calc_erb_packages_name(erb_package_id):
     return erb_package_id
 
 
-def calc_erb_packages_feature_count(*_args, **_kwargs):
-    """ERROR: Could not parse formula: =COUNT({{ERBFeatures}})
-    Error: Unknown function: COUNT
-    """
-    raise NotImplementedError("calc_erb_packages_feature_count: could not parse formula '=COUNT({{ERBFeatures}})': Unknown function: COUNT")
-
-
-# Level 2
-
-
-def calc_erb_packages_shipped_feature_count(*_args, **_kwargs):
-    """ERROR: Could not parse formula: =COUNTIF({{ERBFeatures.Status}}, "shipped")
-    Error: Unknown function: COUNTIF
-    """
-    raise NotImplementedError('calc_erb_packages_shipped_feature_count: could not parse formula \'=COUNTIF({{ERBFeatures.Status}}, "shipped")\': Unknown function: COUNTIF')
-
-
-
 def compute_erb_packages_fields(record: dict) -> dict:
     """Compute all calculated fields for ERBPackages."""
     result = dict(record)
@@ -1319,18 +1301,6 @@ def compute_erb_packages_fields(record: dict) -> dict:
     except Exception as _field_exc:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
-    try:
-        result['feature_count'] = calc_erb_packages_feature_count(result.get('erb_features'))
-    except Exception as _field_exc:
-        result['feature_count'] = None
-        result.setdefault('_erb_errors', {})['feature_count'] = str(_field_exc)
-
-    # Level 2 calculations
-    try:
-        result['shipped_feature_count'] = calc_erb_packages_shipped_feature_count(result.get('erb_features._status'))
-    except Exception as _field_exc:
-        result['shipped_feature_count'] = None
-        result.setdefault('_erb_errors', {})['shipped_feature_count'] = str(_field_exc)
 
     # Convert empty strings to None for string fields
     for key in ['name']:
@@ -3176,7 +3146,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 147
+CALCULATED_FIELD_COUNT = 145
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -3222,14 +3192,14 @@ ERB_TABLES = [
      'compute': compute_audit_log_entries_fields,
      'fields': ['audit_log_entrie_id', 'name', 'citation', 'actor', 'timestamp', 'action_type', 'from_value', 'to_value', 'reason', 'is_override_action', 'entry_age_hours', 'source', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'is_override_action': 'boolean', 'entry_age_hours': 'integer'},
-     'calculated': {'entry_age_hours', 'name', 'is_override_action'},
+     'calculated': {'is_override_action', 'name', 'entry_age_hours'},
      'lookups': [],
      'aggregations': []},
     {'name': 'PlatformNaviation', 'file': 'platform_naviation', 'rulebook_rows': 40, 'key': 'platform_naviation_id',
      'compute': compute_platform_naviation_fields,
      'fields': ['platform_naviation_id', 'name', 'display_name', 'route', 'description', 'sort_order', 'parent_route_key', 'route_key', 'nav_level', 'role_visibility', 'primary_table', 'erb_package', 'package_is_active', 'package_is_licensed', 'primary_view', 'business_rule_refs', 'build_phase', 'status', 'is_licensed', 'requires_claim_context', 'pin_to_top', 'is_dynamic', 'icon_hint', 'admin_crud', 'manager_crud', 'representative_crud', 'external_llm_crud', 'admin_can_create', 'admin_can_read', 'admin_can_update', 'admin_can_delete', 'manager_can_create', 'manager_can_read', 'manager_can_update', 'manager_can_delete', 'representative_can_create', 'representative_can_read', 'representative_can_update', 'representative_can_delete', 'external_llm_can_create', 'external_llm_can_read', 'external_llm_can_update', 'external_llm_can_delete', 'depth', 'full_path', 'handler_base_name', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'package_is_active': 'boolean', 'package_is_licensed': 'boolean', 'admin_can_create': 'boolean', 'admin_can_read': 'boolean', 'admin_can_update': 'boolean', 'admin_can_delete': 'boolean', 'manager_can_create': 'boolean', 'manager_can_read': 'boolean', 'manager_can_update': 'boolean', 'manager_can_delete': 'boolean', 'representative_can_create': 'boolean', 'representative_can_read': 'boolean', 'representative_can_update': 'boolean', 'representative_can_delete': 'boolean', 'external_llm_can_create': 'boolean', 'external_llm_can_read': 'boolean', 'external_llm_can_update': 'boolean', 'external_llm_can_delete': 'boolean', 'depth': 'integer', 'full_path': 'string', 'handler_base_name': 'string'},
-     'calculated': {'admin_can_delete', 'representative_can_update', 'admin_can_read', 'manager_can_read', 'admin_can_create', 'full_path', 'handler_base_name', 'representative_can_read', 'admin_can_update', 'manager_can_update', 'manager_can_delete', 'depth', 'external_llm_can_read', 'external_llm_can_delete', 'representative_can_delete', 'manager_can_create', 'name', 'representative_can_create', 'external_llm_can_create', 'external_llm_can_update'},
+     'calculated': {'representative_can_read', 'external_llm_can_update', 'admin_can_delete', 'representative_can_delete', 'representative_can_update', 'manager_can_read', 'depth', 'manager_can_update', 'external_llm_can_read', 'manager_can_create', 'external_llm_can_create', 'admin_can_create', 'external_llm_can_delete', 'manager_can_delete', 'handler_base_name', 'full_path', 'representative_can_create', 'admin_can_read', 'name', 'admin_can_update'},
      'lookups': [
         {'field': 'package_is_active', 'target': 'erb_packages', 'return': 'is_active', 'key': 'erb_package', 'match': 'erb_package_id'},
         {'field': 'package_is_licensed', 'target': 'erb_packages', 'return': 'is_licensed', 'key': 'erb_package', 'match': 'erb_package_id'},],
@@ -3238,7 +3208,7 @@ ERB_TABLES = [
      'compute': compute_jurisdictions_fields,
      'fields': ['jurisdiction_id', 'name', 'state', 'notes', 'jurisdiction_type', 'code', 'display_name', 'days_to_respond', 'days_to_pay_after_ruling', 'late_penalty_pct', 'days_late_to_collections', 'point_suspension_threshold', 'point_warning_threshold', 'traffic_school_point_cap', 'parent_jurisdiction', 'parent_jurisdiction_name', 'child_jurisdictions', 'jurisdiction_rules', 'is_root_jurisdiction', 'child_jurisdiction_count', 'relative_path', 'rule_count', 'source_documents', 'source_document_count', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'parent_jurisdiction_name': 'string', 'is_root_jurisdiction': 'integer', 'child_jurisdiction_count': 'integer', 'relative_path': 'string', 'rule_count': 'integer', 'source_document_count': 'integer'},
-     'calculated': {'name', 'is_root_jurisdiction', 'relative_path'},
+     'calculated': {'relative_path', 'is_root_jurisdiction', 'name'},
      'lookups': [
         {'field': 'parent_jurisdiction_name', 'target': 'jurisdictions', 'return': 'name', 'key': 'parent_jurisdiction', 'match': 'jurisdiction_id'},],
      'aggregations': [
@@ -3263,7 +3233,7 @@ ERB_TABLES = [
      'compute': compute_jurisdiction_source_documents_fields,
      'fields': ['jurisdiction_source_document_id', 'name', 'title', 'jurisdiction', 'doc_type', 'relative_file_path', 'source_url', 'extracted_text', 'notes', 'jurisdiction_rules', 'jurisdiction_name', 'relative_path', 'rule_count', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'jurisdiction_name': 'string', 'relative_path': 'string', 'rule_count': 'integer'},
-     'calculated': {'name', 'relative_path'},
+     'calculated': {'relative_path', 'name'},
      'lookups': [
         {'field': 'jurisdiction_name', 'target': 'jurisdictions', 'return': 'name', 'key': 'jurisdiction', 'match': 'jurisdiction_id'},],
      'aggregations': [
@@ -3272,7 +3242,7 @@ ERB_TABLES = [
      'compute': compute_jurisdiction_rules_fields,
      'fields': ['jurisdiction_rule_id', 'name', 'route', 'route_path', 'relative_path', 'rule_number', 'title', 'description', 'category', 'effective_date', 'citation_url', 'ai_version', 'ai_version_updated_at', 'ai_version_model', 'source_document', 'jurisdiction', 'jurisdiction_name', 'jurisdiction_type', 'is_federal', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'route_path': 'string', 'relative_path': 'string', 'jurisdiction_name': 'string', 'jurisdiction_type': 'string', 'is_federal': 'integer'},
-     'calculated': {'name', 'is_federal', 'relative_path'},
+     'calculated': {'relative_path', 'name', 'is_federal'},
      'lookups': [
         {'field': 'route_path', 'target': 'platform_naviation', 'return': 'route', 'key': 'route', 'match': 'platform_naviation_id'},
         {'field': 'jurisdiction_name', 'target': 'jurisdictions', 'return': 'name', 'key': 'jurisdiction', 'match': 'jurisdiction_id'},
@@ -3338,14 +3308,14 @@ ERB_TABLES = [
      'compute': compute_state_transitions_fields,
      'fields': ['state_transition_id', 'name', 'state_machine', 'subject_table_name', 'subject_id', 'from_state_key', 'to_state_key', 'transition_at', 'triggered_by', 'triggered_by_role', 'reason', 'is_forward', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'is_forward': 'boolean'},
-     'calculated': {'name', 'is_forward'},
+     'calculated': {'is_forward', 'name'},
      'lookups': [],
      'aggregations': []},
     {'name': 'WorkQueueItems', 'file': 'work_queue_items', 'rulebook_rows': 4, 'key': 'work_queue_item_id',
      'compute': compute_work_queue_items_fields,
      'fields': ['work_queue_item_id', 'name', 'subject_table_name', 'subject_id', 'item_type', 'current_state_key', 'due_date', 'due_in_days', 'assigned_to', 'is_overdue', 'urgency_bucket', 'is_urgent', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'due_in_days': 'integer', 'is_overdue': 'boolean', 'urgency_bucket': 'string', 'is_urgent': 'boolean'},
-     'calculated': {'is_overdue', 'name', 'urgency_bucket', 'is_urgent', 'due_in_days'},
+     'calculated': {'is_urgent', 'due_in_days', 'is_overdue', 'name', 'urgency_bucket'},
      'lookups': [],
      'aggregations': []},
     {'name': 'AiModels', 'file': 'ai_models', 'rulebook_rows': 3, 'key': 'ai_model_id',
@@ -3371,7 +3341,7 @@ ERB_TABLES = [
      'compute': compute_assistant_turns_fields,
      'fields': ['assistant_turn_id', 'name', 'created_at', 'current_state_key', 'question_kind', 'route_path', 'route_key', 'citation', 'app_user_id', 'ai_model', 'model_pricing_version', 'user_message', 'assistant_reply', 'raw_exchange', 'input_tokens', 'cached_input_tokens', 'output_tokens', 'total_tokens', 'billable_input_tokens', 'ai_model_title', 'input_price_per_m_tok', 'cached_input_price_per_m_tok', 'output_price_per_m_tok', 'input_cost', 'output_cost', 'total_cost', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'total_tokens': 'integer', 'billable_input_tokens': 'integer', 'ai_model_title': 'string', 'input_price_per_m_tok': 'number', 'cached_input_price_per_m_tok': 'number', 'output_price_per_m_tok': 'number', 'input_cost': 'number', 'output_cost': 'number', 'total_cost': 'number'},
-     'calculated': {'total_cost', 'name', 'output_cost', 'input_cost', 'total_tokens', 'billable_input_tokens'},
+     'calculated': {'total_cost', 'billable_input_tokens', 'name', 'input_cost', 'output_cost', 'total_tokens'},
      'lookups': [
         {'field': 'ai_model_title', 'target': 'ai_models', 'return': 'title', 'key': 'ai_model', 'match': 'ai_model_id'},
         {'field': 'input_price_per_m_tok', 'target': 'model_pricing_versions', 'return': 'input_price_per_m_tok', 'key': 'model_pricing_version', 'match': 'model_pricing_version_id'},
@@ -3389,9 +3359,11 @@ ERB_TABLES = [
      'compute': compute_erb_packages_fields,
      'fields': ['erb_package_id', 'name', 'title', 'description', 'status', 'is_active', 'is_licensed', 'sort_order', 'is_key', 'source_text', 'source_files', 'erb_features', 'erb_tables', 'platform_naviation', 'state_machines', 'feature_count', 'shipped_feature_count', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'feature_count': 'number', 'shipped_feature_count': 'number'},
-     'calculated': {'name', 'shipped_feature_count', 'feature_count'},
+     'calculated': {'name'},
      'lookups': [],
-     'aggregations': []},
+     'aggregations': [
+        {'field': 'feature_count', 'op': 'COUNTIFS', 'table': 'erb_features', 'criteria': [('erb_package', 'raw_field', 'erb_package_id')]},
+        {'field': 'shipped_feature_count', 'op': 'COUNTIFS', 'table': 'erb_features', 'criteria': [('erb_package', 'raw_field', 'erb_package_id'), ('status', 'literal', 'shipped')]},]},
     {'name': 'ERBFeatureStatuses', 'file': 'erb_feature_statuses', 'rulebook_rows': 5, 'key': 'erb_feature_status_id',
      'compute': compute_erb_feature_statuses_fields,
      'fields': ['erb_feature_status_id', 'name', 'title', 'description', 'order_index', 'is_active', 'is_terminal', 'erb_features', 'feature_count', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
@@ -3412,7 +3384,7 @@ ERB_TABLES = [
      'compute': compute_erb_features_fields,
      'fields': ['erb_feature_id', 'name', 'route', 'route_path', 'relative_path', 'erb_package', 'is_licensed', 'package_is_licensed', 'title', 'description', 'category', 'category_title', 'status', 'status_title', 'status_description', 'status_is_active', 'sort_order', 'is_key', 'rule_refs', 'source_text', 'source_files', 'image_url', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'route_path': 'string', 'relative_path': 'string', 'package_is_licensed': 'boolean', 'category_title': 'string', 'status_title': 'string', 'status_description': 'string', 'status_is_active': 'string'},
-     'calculated': {'name', 'relative_path'},
+     'calculated': {'relative_path', 'name'},
      'lookups': [
         {'field': 'route_path', 'target': 'platform_naviation', 'return': 'route', 'key': 'route', 'match': 'platform_naviation_id'},
         {'field': 'package_is_licensed', 'target': 'erb_packages', 'return': 'is_licensed', 'key': 'erb_package', 'match': 'erb_package_id'},
@@ -3425,7 +3397,7 @@ ERB_TABLES = [
      'compute': compute_erb_tables_fields,
      'fields': ['erb_table_id', 'name', 'table_name', 'description', 'erb_package', 'platform', 'package_is_active', 'is_licensed', 'package_is_licensed', 'field_count', 'is_catalog', 'admin_crud', 'admin_where', 'manager_crud', 'manager_where', 'representative_crud', 'representative_where', 'external_llm_crud', 'external_llm_where', 'admin_can_create', 'admin_can_read', 'admin_can_update', 'admin_can_delete', 'manager_can_create', 'manager_can_read', 'manager_can_update', 'manager_can_delete', 'representative_can_create', 'representative_can_read', 'representative_can_update', 'representative_can_delete', 'external_llm_can_create', 'external_llm_can_read', 'external_llm_can_update', 'external_llm_can_delete', 'admin_is_redacted', 'manager_is_redacted', 'representative_is_redacted', 'external_llm_is_redacted', 'erb_fields', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'package_is_active': 'boolean', 'package_is_licensed': 'boolean', 'admin_can_create': 'boolean', 'admin_can_read': 'boolean', 'admin_can_update': 'boolean', 'admin_can_delete': 'boolean', 'manager_can_create': 'boolean', 'manager_can_read': 'boolean', 'manager_can_update': 'boolean', 'manager_can_delete': 'boolean', 'representative_can_create': 'boolean', 'representative_can_read': 'boolean', 'representative_can_update': 'boolean', 'representative_can_delete': 'boolean', 'external_llm_can_create': 'boolean', 'external_llm_can_read': 'boolean', 'external_llm_can_update': 'boolean', 'external_llm_can_delete': 'boolean'},
-     'calculated': {'external_llm_can_delete', 'representative_can_delete', 'representative_can_read', 'admin_can_delete', 'manager_can_create', 'name', 'representative_can_update', 'admin_can_update', 'admin_can_read', 'manager_can_read', 'admin_can_create', 'manager_can_update', 'representative_can_create', 'manager_can_delete', 'external_llm_can_create', 'external_llm_can_read', 'external_llm_can_update'},
+     'calculated': {'external_llm_can_create', 'manager_can_update', 'admin_can_create', 'external_llm_can_read', 'manager_can_read', 'representative_can_read', 'representative_can_create', 'manager_can_create', 'external_llm_can_update', 'representative_can_update', 'admin_can_read', 'admin_can_delete', 'name', 'representative_can_delete', 'external_llm_can_delete', 'manager_can_delete', 'admin_can_update'},
      'lookups': [
         {'field': 'package_is_active', 'target': 'erb_packages', 'return': 'is_active', 'key': 'erb_package', 'match': 'erb_package_id'},
         {'field': 'package_is_licensed', 'target': 'erb_packages', 'return': 'is_licensed', 'key': 'erb_package', 'match': 'erb_package_id'},],
@@ -3434,7 +3406,7 @@ ERB_TABLES = [
      'compute': compute_erb_fields_fields,
      'fields': ['erb_field_id', 'name', 'erb_table', 'table_package_is_active', 'field_name', 'field_type', 'datatype', 'description', 'is_calculated', 'admin_crud', 'manager_crud', 'representative_crud', 'external_llm_crud', 'admin_can_create', 'admin_can_read', 'admin_can_update', 'admin_can_delete', 'manager_can_create', 'manager_can_read', 'manager_can_update', 'manager_can_delete', 'representative_can_create', 'representative_can_read', 'representative_can_update', 'representative_can_delete', 'external_llm_can_create', 'external_llm_can_read', 'external_llm_can_update', 'external_llm_can_delete', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'table_package_is_active': 'boolean', 'is_calculated': 'boolean', 'admin_can_create': 'boolean', 'admin_can_read': 'boolean', 'admin_can_update': 'boolean', 'admin_can_delete': 'boolean', 'manager_can_create': 'boolean', 'manager_can_read': 'boolean', 'manager_can_update': 'boolean', 'manager_can_delete': 'boolean', 'representative_can_create': 'boolean', 'representative_can_read': 'boolean', 'representative_can_update': 'boolean', 'representative_can_delete': 'boolean', 'external_llm_can_create': 'boolean', 'external_llm_can_read': 'boolean', 'external_llm_can_update': 'boolean', 'external_llm_can_delete': 'boolean'},
-     'calculated': {'external_llm_can_delete', 'representative_can_delete', 'representative_can_read', 'admin_can_delete', 'manager_can_create', 'name', 'representative_can_update', 'admin_can_update', 'admin_can_read', 'manager_can_read', 'admin_can_create', 'manager_can_update', 'representative_can_create', 'manager_can_delete', 'external_llm_can_create', 'external_llm_can_read', 'external_llm_can_update', 'is_calculated'},
+     'calculated': {'external_llm_can_create', 'manager_can_update', 'admin_can_create', 'external_llm_can_read', 'manager_can_read', 'manager_can_delete', 'representative_can_read', 'representative_can_create', 'manager_can_create', 'external_llm_can_update', 'representative_can_update', 'admin_can_read', 'admin_can_delete', 'name', 'representative_can_delete', 'external_llm_can_delete', 'is_calculated', 'admin_can_update'},
      'lookups': [
         {'field': 'table_package_is_active', 'target': 'erb_tables', 'return': 'package_is_active', 'key': 'erb_table', 'match': 'erb_table_id'},],
      'aggregations': []},
@@ -3466,7 +3438,7 @@ ERB_TABLES = [
      'compute': compute_drivers_fields,
      'fields': ['driver_id', 'name', 'is_mock_data', 'license_number', 'first_name', 'last_name', 'full_name', 'home_jurisdiction', 'home_jurisdiction_label', 'suspension_threshold', 'warning_threshold', 'citations', 'count_of_citations', 'active_points', 'license_status', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'full_name': 'string', 'home_jurisdiction_label': 'string', 'suspension_threshold': 'integer', 'warning_threshold': 'integer', 'count_of_citations': 'integer', 'active_points': 'integer', 'license_status': 'string'},
-     'calculated': {'name', 'full_name', 'license_status'},
+     'calculated': {'full_name', 'license_status', 'name'},
      'lookups': [
         {'field': 'home_jurisdiction_label', 'target': 'jurisdictions', 'return': 'display_name', 'key': 'home_jurisdiction', 'match': 'jurisdiction_id'},
         {'field': 'suspension_threshold', 'target': 'jurisdictions', 'return': 'point_suspension_threshold', 'key': 'home_jurisdiction', 'match': 'jurisdiction_id'},
@@ -3478,7 +3450,7 @@ ERB_TABLES = [
      'compute': compute_citations_fields,
      'fields': ['citation_id', 'name', 'is_mock_data', 'citation_number', 'driver', 'driver_label', 'violation_type', 'violation_label', 'jurisdiction', 'jurisdiction_label', 'base_fine_usd', 'violation_points', 'issued_on', 'as_of_date', 'responded_on', 'contest_requested', 'paid_on', 'amount_paid_usd', 'days_to_respond', 'days_to_pay_after_ruling', 'late_penalty_pct', 'days_late_to_collections', 'response_due_date', 'days_until_response_due', 'is_response_overdue', 'count_of_hearings', 'latest_hearing_outcome', 'contest_status', 'is_dismissed', 'is_guilty', 'amount_due_usd', 'payment_due_date', 'is_payment_late', 'collections_deadline', 'is_in_collections', 'payment_status', 'effective_points', 'citation_status', 'hearings', 'payments', 'case_events', 'created_at', 'created_by', 'modified_at', 'modified_by', 'modified_by_model'],
      'datatypes': {'name': 'string', 'driver_label': 'string', 'violation_label': 'string', 'jurisdiction_label': 'string', 'base_fine_usd': 'decimal', 'violation_points': 'integer', 'days_to_respond': 'integer', 'days_to_pay_after_ruling': 'integer', 'late_penalty_pct': 'decimal', 'days_late_to_collections': 'integer', 'response_due_date': 'date', 'days_until_response_due': 'integer', 'is_response_overdue': 'boolean', 'count_of_hearings': 'integer', 'latest_hearing_outcome': 'string', 'contest_status': 'string', 'is_dismissed': 'boolean', 'is_guilty': 'boolean', 'amount_due_usd': 'decimal', 'payment_due_date': 'date', 'is_payment_late': 'boolean', 'collections_deadline': 'date', 'is_in_collections': 'boolean', 'payment_status': 'string', 'effective_points': 'integer', 'citation_status': 'string'},
-     'calculated': {'effective_points', 'payment_status', 'contest_status', 'is_guilty', 'name', 'is_payment_late', 'is_response_overdue', 'citation_status', 'collections_deadline', 'is_dismissed', 'response_due_date', 'payment_due_date', 'is_in_collections', 'days_until_response_due', 'amount_due_usd'},
+     'calculated': {'is_response_overdue', 'payment_due_date', 'days_until_response_due', 'effective_points', 'is_in_collections', 'is_payment_late', 'amount_due_usd', 'collections_deadline', 'contest_status', 'payment_status', 'response_due_date', 'name', 'is_dismissed', 'is_guilty', 'citation_status'},
      'lookups': [
         {'field': 'driver_label', 'target': 'drivers', 'return': 'full_name', 'key': 'driver', 'match': 'driver_id'},
         {'field': 'violation_label', 'target': 'violation_types', 'return': 'description', 'key': 'violation_type', 'match': 'violation_type_id'},
@@ -3551,7 +3523,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': [
-        {'field': 'expectation_count', 'error': "TestCase.ExpectationCount: aggregation formula '=COUNT(TestExpectation!{{TestCase}}=TestCaseId)' has no aggregate call this compiler can compute"},]},
+        {'field': 'expectation_count', 'op': 'COUNTIFS', 'table': 'test_expectation', 'criteria': [('test_case', 'raw_field', 'test_case_id')]},]},
     {'name': 'TestExpectation', 'file': 'test_expectation', 'rulebook_rows': 351, 'key': 'test_expectation_id',
      'compute': compute_test_expectation_fields,
      'fields': ['test_expectation_id', 'name', 'test_case', 'kind', 'selector', 'operator', 'expected_value', 'order_index', 'created_at', 'created_by', 'modified_at', 'modified_by'],

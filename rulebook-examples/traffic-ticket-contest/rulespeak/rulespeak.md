@@ -177,9 +177,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Timestamp | Action Type | From Value | To Value | Reason | Is Override Action ƒ | Entry Age Hours ƒ | Source | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| audit-c-0002-2026-05-25t14-30-00-status_change | 2026-05-25T14:30:00Z | STATUS_CHANGE | NotContested | HearingRequested | Driver elected to contest the red-light citation. | false | 4585 | PORTAL | 2026-05-25T14:30:00Z | representative-example | 2026-05-25T14:30:00Z | representative-example | — |
-| audit-c-0002-2026-05-26t09-10-00-status_change | 2026-05-26T09:10:00Z | STATUS_CHANGE | HearingRequested | Scheduled | Hearing scheduled for 2026-06-20. | false | 4566 | UI | 2026-05-26T09:10:00Z | manager-example | 2026-05-26T09:10:00Z | manager-example | — |
-| audit-c-0003-2026-04-15t15-00-00-review-decision | 2026-04-15T15:00:00Z | review-decision | Scheduled | Heard | Hearing outcome recorded: Dismissed (no radar calibration records). | false | 5544 | UI | 2026-04-15T15:00:00Z | manager-example | 2026-04-15T15:00:00Z | manager-example | — |
+| audit-c-0002-2026-05-25t14-30-00-status_change | 2026-05-25T14:30:00Z | STATUS_CHANGE | NotContested | HearingRequested | Driver elected to contest the red-light citation. | false | 4590 | PORTAL | 2026-05-25T14:30:00Z | representative-example | 2026-05-25T14:30:00Z | representative-example | — |
+| audit-c-0002-2026-05-26t09-10-00-status_change | 2026-05-26T09:10:00Z | STATUS_CHANGE | HearingRequested | Scheduled | Hearing scheduled for 2026-06-20. | false | 4572 | UI | 2026-05-26T09:10:00Z | manager-example | 2026-05-26T09:10:00Z | manager-example | — |
+| audit-c-0003-2026-04-15t15-00-00-review-decision | 2026-04-15T15:00:00Z | review-decision | Scheduled | Heard | Hearing outcome recorded: Dismissed (no radar calibration records). | false | 5550 | UI | 2026-04-15T15:00:00Z | manager-example | 2026-04-15T15:00:00Z | manager-example | — |
 
 _ƒ marks a computed column._
 
@@ -884,7 +884,7 @@ _ƒ marks a computed column._
 | ERB Tables | A defined attribute. | _Reverse link to ERBTables — tables belonging to this package (1->many)._ |
 | Platform Naviation | A defined attribute. | _Reverse link to PlatformNaviation — routes belonging to this package (1->many)._ |
 | State Machines | A defined attribute. | _Reverse link to StateMachines — state machines belonging to this package (1->many)._ |
-| Feature Count | Computed as the count of the ERB features. | _Count of child ERBFeatures rows._ |
+| Feature Count | The number of ERB features related to the ERB package. | _Count of child ERBFeatures rows._ |
 | Shipped Feature Count | The number of the ERB package's ERB features that have a status of “shipped”. | _Count of child features with Status = SHIPPED._ |
 | Created At | A defined attribute. | _Audit: when this row was first inserted. Auto-stamped by the audit trigger (now() on INSERT); immutable thereafter._ |
 | Created by | A defined attribute. | _Audit: the OWNER — the JWT user (auth.email()) who created this row. Auto-stamped on INSERT; immutable thereafter. NULL for build-time seed rows (no signed-in user)._ |
@@ -897,9 +897,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Title | Description | Status | Is Active | Is Licensed | Sort Order | Is Key | Source Text | Source Files | Feature Count ƒ | Shipped Feature Count ƒ | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| citations | Citations & Contests | Core package: citations, hearings, payments, license points. | active | true | true | 1 | false | — | — | 6 | 55 | — | — | — | — | — |
-| core | Core Platform | Cross-cutting platform machinery shared by all packages: the rulebook-driven permission model, role-specific schemas, the enforced CRUD API, row-level security, the generic state-machine backbone, the work queue, and dev-ops/build tooling. | shipped | true | true | 2 | true | — | — | 6 | 55 | — | — | — | — | — |
-| platform-meta | Platform Meta & Knowledge Base | The self-describing meta layer you usually keep hidden: the feature catalog and statuses, the table/field schema catalog, the custom API-endpoint registry, ERB versions, customizations, the glossary, and the business-rule library. Turn this off and the entire "how the platform describes itself" surface disappears, leaving just the working app. | shipped | true | true | 3 | true | — | — | 6 | 55 | — | — | — | — | — |
+| citations | Citations & Contests | Core package: citations, hearings, payments, license points. | active | true | true | 1 | false | — | — | 16.0 | 11.0 | — | — | — | — | — |
+| core | Core Platform | Cross-cutting platform machinery shared by all packages: the rulebook-driven permission model, role-specific schemas, the enforced CRUD API, row-level security, the generic state-machine backbone, the work queue, and dev-ops/build tooling. | shipped | true | true | 2 | true | — | — | 16.0 | 12.0 | — | — | — | — | — |
+| platform-meta | Platform Meta & Knowledge Base | The self-describing meta layer you usually keep hidden: the feature catalog and statuses, the table/field schema catalog, the custom API-endpoint registry, ERB versions, customizations, the glossary, and the business-rule library. Turn this off and the entire "how the platform describes itself" surface disappears, leaving just the working app. | shipped | true | true | 3 | true | — | — | 19.0 | 15.0 | — | — | — | — | — |
 
 _ƒ marks a computed column._
 
@@ -1504,7 +1504,7 @@ _ƒ marks a computed column._
 | Severity | A defined attribute. | _critical \| high \| medium \| low._ |
 | Is Enabled | True when an empty string. | _Whether the case is active._ |
 | Order Index | A defined attribute. | _Display order._ |
-| Expectation Count | The number of the test case's expectations. | _Count of child TestExpectations._ |
+| Expectation Count | The number of test expectation related to the test case. | _Count of child TestExpectations._ |
 | Created At | A defined attribute. | _Audit: created timestamp._ |
 | Created by | A defined attribute. | _Audit: created by._ |
 | Modified At | A defined attribute. | _Audit: modified timestamp._ |
@@ -1515,9 +1515,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Title | Description | Target Feature | Target Endpoint | Target Table | Target Transition | Business Rule Refs | Severity | Is Enabled | Order Index | Expectation Count ƒ | Created At | Created by | Modified At | Modified by |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| tc-feature-citation-intake | Feature renders: Citation Intake | The Citation Intake feature is reachable at its route and renders without error. | citation-intake | — | — | — | TT-INTAKE-01,TT-INTAKE-02,TT-DEADLINE-01 | high | true | 1 | 351 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
-| tc-feature-driver-response | Feature renders: Driver Response | The Driver Response feature is reachable at its route and renders without error. | driver-response | — | — | — | TT-INTAKE-03,TT-CONTEST-01 | high | true | 2 | 351 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
-| tc-feature-citation-statemachine | Feature renders: Citation Lifecycle Tracker | The Citation Lifecycle Tracker feature is reachable at its route and renders without error. | citation-statemachine | — | — | — | TT-CITATION-01,TT-CITATION-02 | high | true | 3 | 351 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
+| tc-feature-citation-intake | Feature renders: Citation Intake | The Citation Intake feature is reachable at its route and renders without error. | citation-intake | — | — | — | TT-INTAKE-01,TT-INTAKE-02,TT-DEADLINE-01 | high | true | 1 | 2.0 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
+| tc-feature-driver-response | Feature renders: Driver Response | The Driver Response feature is reachable at its route and renders without error. | driver-response | — | — | — | TT-INTAKE-03,TT-CONTEST-01 | high | true | 2 | 2.0 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
+| tc-feature-citation-statemachine | Feature renders: Citation Lifecycle Tracker | The Citation Lifecycle Tracker feature is reachable at its route and renders without error. | citation-statemachine | — | — | — | TT-CITATION-01,TT-CITATION-02 | high | true | 3 | 2.0 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
 
 _ƒ marks a computed column._
 
@@ -2030,7 +2030,7 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-90 Total Cost** | An assistant turn's total cost is computed as the input cost plus the output cost. |
 | **DR-91 Name** | A platform's name is the same as its platform ID. |
 | **DR-92 Name** | An ERB package's name is the same as its ERB package ID. |
-| **DR-93 Feature Count** | An ERB package's feature count is computed as the count of the ERB features. |
+| **DR-93 Feature Count** | An ERB package's feature count is the number of ERB features related to the ERB package. |
 | **DR-94 Shipped Feature Count** | An ERB package's shipped feature count is the number of the ERB package's ERB features that have a status of “shipped”. |
 | **DR-95 Name** | An ERB feature status's name is the same as its ERB feature status ID. |
 | **DR-96 Feature Count** | An ERB feature status's feature count is the number of the ERB feature status's features. |
@@ -2135,7 +2135,7 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-195 Name** | A test surface's name is the same as its test surface ID. |
 | **DR-196 Name** | A test technology's name is the same as its test technology ID. |
 | **DR-197 Name** | A test case's name is the same as its test case ID. |
-| **DR-198 Expectation Count** | A test case's expectation count is the number of the test case's expectations. |
+| **DR-198 Expectation Count** | A test case's expectation count is the number of test expectation related to the test case. |
 | **DR-199 Name** | A test expectation's name is the same as its test expectation ID. |
 | **DR-200 Name** | A test run's name is the same as its test run ID. |
 | **DR-201 Name** | A test result's name is the same as its test result ID. |
@@ -2248,8 +2248,8 @@ the same logic the rulebook stores, written for a business reader._
 | **AssistantTurns.TotalCost** | formula | `InputCost + OutputCost` |
 | **Platforms.Name** | formula | `PlatformId` |
 | **ERBPackages.Name** | formula | `ERBPackageId` |
-| **ERBPackages.FeatureCount** | formula | `Count(ERBFeatures)` |
-| **ERBPackages.ShippedFeatureCount** | formula | `Count(ERBFeatures via Status)` |
+| **ERBPackages.FeatureCount** | rollup | `Count(ERBFeatures via ERBPackage)` |
+| **ERBPackages.ShippedFeatureCount** | rollup | `Count(ERBFeatures via ERBPackage)` |
 | **ERBFeatureStatuses.Name** | formula | `ERBFeatureStatusId` |
 | **ERBFeatureStatuses.FeatureCount** | rollup | — |
 | **ERBFeatureCategories.Name** | formula | `ERBFeatureCategoryId` |
@@ -2353,7 +2353,7 @@ the same logic the rulebook stores, written for a business reader._
 | **TestSurface.Name** | formula | `TestSurfaceId` |
 | **TestTechnology.Name** | formula | `TestTechnologyId` |
 | **TestCase.Name** | formula | `TestCaseId` |
-| **TestCase.ExpectationCount** | rollup | `Count(TestExpectation.TestCase = TestCaseId)` |
+| **TestCase.ExpectationCount** | rollup | `Count(TestExpectation via TestCase)` |
 | **TestExpectation.Name** | formula | `TestExpectationId` |
 | **TestRun.Name** | formula | `TestRunId` |
 | **TestResult.Name** | formula | `TestResultId` |

@@ -9520,18 +9520,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "name": "FeatureCount",
         "datatype": "number",
-        "type": "calculated",
+        "type": "aggregation",
         "nullable": true,
         "Description": "Count of child ERBFeatures rows.",
-        "formula": "=COUNT({{ERBFeatures}})"
+        "formula": "=COUNTIFS(ERBFeatures!{{ERBPackage}}, ERBPackages!{{ERBPackageId}})"
       },
       {
         "name": "ShippedFeatureCount",
         "datatype": "number",
-        "type": "calculated",
+        "type": "aggregation",
         "nullable": true,
         "Description": "Count of child features with Status = SHIPPED.",
-        "formula": "=COUNTIF({{ERBFeatures.Status}}, \"shipped\")"
+        "formula": "=COUNTIFS(ERBFeatures!{{ERBPackage}}, ERBPackages!{{ERBPackageId}}, ERBFeatures!{{Status}}, \"shipped\")"
       },
       {
         "name": "CreatedAt",
@@ -30484,7 +30484,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ERBFieldId": "ERBPackages.FeatureCount",
         "ERBTable": "ERBPackages",
         "FieldName": "FeatureCount",
-        "FieldType": "calculated",
+        "FieldType": "aggregation",
         "Datatype": "number",
         "Description": "Count of child ERBFeatures rows.",
         "CreatedAt": "2026-06-07T00:00:00Z",
@@ -30515,7 +30515,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ERBFieldId": "ERBPackages.ShippedFeatureCount",
         "ERBTable": "ERBPackages",
         "FieldName": "ShippedFeatureCount",
-        "FieldType": "calculated",
+        "FieldType": "aggregation",
         "Datatype": "number",
         "Description": "Count of child features with Status = SHIPPED.",
         "CreatedAt": "2026-06-07T00:00:00Z",
@@ -49266,7 +49266,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "type": "aggregation",
         "nullable": true,
         "Description": "Count of child TestExpectations.",
-        "formula": "=COUNT(TestExpectation!{{TestCase}}=TestCaseId)"
+        "formula": "=COUNTIFS(TestExpectation!{{TestCase}}, TestCase!{{TestCaseId}})"
       },
       {
         "name": "CreatedAt",
@@ -73254,14 +73254,19 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBPackages.FeatureCount": {
         "table": "ERBPackages",
         "field": "FeatureCount",
-        "kind": "formula",
-        "rule": "An ERB package's feature count is computed as the count of the ERB features.",
+        "kind": "rollup",
+        "rule": "An ERB package's feature count is the number of ERB features related to the ERB package.",
         "mechanical": false,
         "refs": [
           {
+            "table": "ERBFeatures",
+            "field": "ERBPackage",
+            "label": "ERB package"
+          },
+          {
             "table": "ERBPackages",
-            "field": "ERBFeatures",
-            "label": "ERB features"
+            "field": "ERBPackageId",
+            "label": "ERB package ID"
           }
         ],
         "structure": null
@@ -73269,10 +73274,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBPackages.ShippedFeatureCount": {
         "table": "ERBPackages",
         "field": "ShippedFeatureCount",
-        "kind": "formula",
+        "kind": "rollup",
         "rule": "An ERB package's shipped feature count is the number of the ERB package's ERB features that have a status of “shipped”.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "ERBFeatures",
+            "field": "ERBPackage",
+            "label": "ERB package"
+          },
+          {
+            "table": "ERBPackages",
+            "field": "ERBPackageId",
+            "label": "ERB package ID"
+          },
           {
             "table": "ERBFeatures",
             "field": "Status",
@@ -76252,13 +76267,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "TestCase",
         "field": "ExpectationCount",
         "kind": "rollup",
-        "rule": "A test case's expectation count is the number of the test case's expectations.",
+        "rule": "A test case's expectation count is the number of test expectation related to the test case.",
         "mechanical": false,
         "refs": [
           {
             "table": "TestExpectation",
             "field": "TestCase",
             "label": "test case"
+          },
+          {
+            "table": "TestCase",
+            "field": "TestCaseId",
+            "label": "test case ID"
           }
         ],
         "structure": null
@@ -76606,4 +76626,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "BuildPhases": "build phase"
     }
   }
-}, stamp: "33edad7b2134ccb7" };
+}, stamp: "094ba207e194df92" };
