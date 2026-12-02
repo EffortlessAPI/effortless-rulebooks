@@ -424,7 +424,7 @@ SELECT
 FROM conformance_runs t;
 
 -- ----------------------------------------------------------------------------
--- vw_conformance_results: One row per substrate graded within a ConformanceRuns run. Mirrors the per-substrate entries of testing/_substrate_results.json (last_run + last_successful_run.test_results) written by orchestration/test-orchestrator.py.
+-- vw_conformance_results: One row per substrate graded within a ConformanceRuns run: what THAT run found (the last_run record of testing/_substrate_results.json, written by orchestration/test-orchestrator.py). scripts/replay-conformance-results.py checks each row against its run's own record.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_conformance_results CASCADE;
@@ -434,11 +434,11 @@ SELECT
   calc_conformance_results_name(t.conformance_result_id) AS name,               -- Order 1. Display alias (calculated).
   t.run,                                                                        -- FK to the conformance run this substrate result belongs to.
   t.substrate_name,                                                             -- Substrate key from _substrate_results.json (postgres, python, golang, owl, ...).
-  t.status,                                                                     -- last_run.status from the harness: success or failure.
-  t.score,                                                                      -- last_run.score (0-100) from the harness.
-  t.fields_tested,                                                              -- last_successful_run.test_results.total_fields_tested.
-  t.fields_passed,                                                              -- last_successful_run.test_results.fields_passed.
-  t.fields_failed,                                                              -- last_successful_run.test_results.fields_failed.
+  t.status,                                                                     -- last_run.status from the harness: success or failure. This run's, whatever an earlier run scored.
+  t.score,                                                                      -- last_run.score (0-100) from the harness. This run's, whatever an earlier run scored.
+  t.fields_tested,                                                              -- last_run.test_results.total_fields_tested: this run's own count. Blank when the harness did not record the run's counts (a run before 2026-12-01 that was not green).
+  t.fields_passed,                                                              -- last_run.test_results.fields_passed: this run's own count. Blank when the harness did not record the run's counts (a run before 2026-12-01 that was not green).
+  t.fields_failed,                                                              -- last_run.test_results.fields_failed: this run's own count. Blank when the harness did not record the run's counts (a run before 2026-12-01 that was not green).
   t.duration_seconds,                                                           -- last_run.duration_seconds.
   calc_conformance_results_is_passing(t.conformance_result_id) AS is_passing,   -- Order 2. True when the harness reported success at a perfect score.
   calc_conformance_results_is_passing_flag(t.conformance_result_id) AS is_passing_flag,-- Order 3. Numeric mirror of IsPassing (1/0) for SUMIFS rollups.
