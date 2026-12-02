@@ -221,11 +221,15 @@
       dag('Statements.IsInEffect', f.statement_id, tripleHtml(f.subject_label, f.property_label, f.object_text, f.is_literal ? f.property_datatype : '')) +
       '</label>' + (f.is_built_in ? '' : `<button type="button" class="x" data-remove="${esc(f.statement_id)}" aria-label="${esc(T('remove-label'))}">${esc(T('remove'))}</button>`) +
       '</li>').join('');
-    $('rules').innerHTML = P.rules.map((r) =>
+    const ruleRow = (r) =>
       `<li><label class="row"><input type="checkbox" data-rule="${esc(r.rule_id)}"${r.is_enabled ? ' checked' : ''}>` +
-      `<span><span class="rule-name">${esc(r.label)}</span><span class="rule-desc">${esc(r.explanation)}</span></span></label></li>`).join('');
+      `<span><span class="rule-name">${esc(r.label)}</span><span class="rule-desc">${esc(r.explanation)}</span></span></label></li>`;
+    $('rules').innerHTML = P.rules.map(ruleRow).join('');
+    // The rules this rebuild added, inside her card and marked as ours: her five stay the list above.
+    $('added-rules').hidden = !P.addedRules.length;
+    $('added-rules-list').innerHTML = P.addedRules.map(ruleRow).join('');
     $('inferred').innerHTML = P.conclusions.length
-      ? '<ul class="rows inferred">' + P.conclusions.map((c) => '<li>' + holds(c.target, tripleHtml(c.target_subject_label, c.target_property_label, c.target_object_text)) +
+      ? '<ul class="rows inferred">' + P.conclusions.map((c) => `<li${c.by_added_rule ? ' class="effortless-note"' : ''}>` + holds(c.target, tripleHtml(c.target_subject_label, c.target_property_label, c.target_object_text)) +
           `<span class="why">${esc(c.card_text)}</span>` + '</li>').join('') + '</ul>'
       : dag('Graphs.ConclusionsMessage', P.graph.graph_id, esc(P.graph.conclusions_message), 'p', 'empty');
     $('alarm').innerHTML = P.alarms.map((a) => dag('DisjointChecks.AlarmText', a.disjoint_check_id, esc(a.alarm_text), 'div', 'alarm')).join('');
@@ -246,7 +250,12 @@
       stated: dag('Graphs.CountOfStatedFacts', P.graph.graph_id, esc(P.graph.count_of_stated_facts)),
       conclusions: dag('Graphs.CountOfConclusions', P.graph.graph_id, esc(P.graph.count_of_conclusions)),
       consistent: dag('Graphs.IsConsistent', P.graph.graph_id, esc(P.graph.is_consistent ? T('hood-consistent') : T('hood-inconsistent'))),
+      complete: dag('Graphs.IsComplete', P.graph.graph_id, esc(P.graph.is_complete ? T('hood-complete') : T('hood-incomplete', { count: P.graph.count_of_pending_conclusions }))),
     });
+    // Said out loud when the rules conclude more than the rounds reach: a conclusion is never passed over in silence.
+    $('incomplete-note').hidden = !!P.graph.is_complete;
+    $('incomplete-note').innerHTML = P.graph.is_complete ? ''
+      : dag('Graphs.CountOfPendingConclusions', P.graph.graph_id, esc(T('incomplete-note', { count: P.graph.count_of_pending_conclusions })));
     renderFocus(info);
   }
 
@@ -264,7 +273,8 @@
                                : T('focus-appears', { name: `<strong>${esc(d.name)}</strong>`, count: mine.length });
       if (!embed && d.thing && d.thing.kind === 'individual') {
         head += `<p class="counts effortless-note">${dag('Things.CountOfChildren', d.thing.thing_id, esc(d.thing.count_of_children))} ${esc(T('focus-children'))} · ` +
-          `${dag('Things.CountOfGrandchildren', d.thing.thing_id, esc(d.thing.count_of_grandchildren))} ${esc(T('focus-grandchildren'))}</p>`;
+          `${dag('Things.CountOfGrandchildren', d.thing.thing_id, esc(d.thing.count_of_grandchildren))} ${esc(T('focus-grandchildren'))} · ` +
+          `${dag('Things.CountOfDescendants', d.thing.thing_id, esc(d.thing.count_of_descendants))} ${esc(T('focus-descendants'))}</p>`;
       }
       if (d.picture) {
         head += `<div class="image-note"><a href="${esc(d.picture.portrait_page)}" target="_blank" rel="noopener noreferrer">${esc(T('fandom-link', { name: d.picture.portrait_name }))}</a>` +

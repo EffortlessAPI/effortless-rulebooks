@@ -94,6 +94,17 @@ ALTER TABLE disjoint_checks DROP CONSTRAINT IF EXISTS fk_disjoint_checks_second;
 ALTER TABLE disjoint_checks ADD CONSTRAINT fk_disjoint_checks_second
   FOREIGN KEY (second) REFERENCES statements (statement_id);
 
+-- VocabularyLinks
+ALTER TABLE vocabulary_links DROP CONSTRAINT IF EXISTS fk_vocabulary_links_thing;
+ALTER TABLE vocabulary_links ADD CONSTRAINT fk_vocabulary_links_thing
+  FOREIGN KEY (thing) REFERENCES things (thing_id);
+ALTER TABLE vocabulary_links DROP CONSTRAINT IF EXISTS fk_vocabulary_links_property;
+ALTER TABLE vocabulary_links ADD CONSTRAINT fk_vocabulary_links_property
+  FOREIGN KEY (property) REFERENCES properties (property_id);
+ALTER TABLE vocabulary_links DROP CONSTRAINT IF EXISTS fk_vocabulary_links_vocabulary;
+ALTER TABLE vocabulary_links ADD CONSTRAINT fk_vocabulary_links_vocabulary
+  FOREIGN KEY (vocabulary) REFERENCES vocabularies (vocabulary_id);
+
 -- Scenarios
 ALTER TABLE scenarios DROP CONSTRAINT IF EXISTS fk_scenarios_graph;
 ALTER TABLE scenarios ADD CONSTRAINT fk_scenarios_graph
@@ -205,4 +216,4 @@ ALTER TABLE erb_story_dependencies DROP CONSTRAINT IF EXISTS fk_erb_story_depend
 ALTER TABLE erb_story_dependencies ADD CONSTRAINT fk_erb_story_dependencies_depends_on_story
   FOREIGN KEY (depends_on_story) REFERENCES erb_user_stories (erb_user_story_id);
 
--- 49 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- 52 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

@@ -416,6 +416,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#en-t-attends">attend</a> <span class="toc-meta">0 rules · 2 links</span></li>
     <li><a href="#en-t-hasage">has Age</a> <span class="toc-meta">0 rules · 1 links</span></li>
     <li><a href="#en-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">0 rules · 2 links</span></li>
+    <li><a href="#en-t-isancestorof">is Ancestor of</a> <span class="toc-meta">0 rules · 2 links</span></li>
     <li><a href="#en-t-portraits">Portrait</a> <span class="toc-meta">1 rules · 0 links</span></li>
     <li><a href="#en-t-erbtables">ERB Table</a> <span class="toc-meta">0 rules · 2 links</span></li>
     <li><a href="#en-t-erbfields">ERB Field</a> <span class="toc-meta">0 rules · 1 links</span></li>
@@ -810,6 +811,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="en-t-isancestorof" data-entity="is Ancestor of" data-links="en-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="en-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="Relationship">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">Relationship</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">A pointer to <a href="#en-t-things">Thing</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="en-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="Relationship">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">Relationship</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">A pointer to <a href="#en-t-things">Thing</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="en-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -978,7 +1009,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="en-t-erbtables" data-entity="ERB Table" data-links="en-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="en-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -1085,6 +1116,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="en-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="en-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
@@ -1139,6 +1179,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="en-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="en-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
@@ -1180,12 +1229,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -1195,6 +1246,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -1230,6 +1283,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -1239,6 +1294,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -1345,6 +1402,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="en-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="en-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
@@ -1408,6 +1474,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="en-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="en-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
@@ -1448,6 +1523,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -1455,6 +1531,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -1466,6 +1543,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -1499,6 +1578,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -1506,6 +1587,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -1622,6 +1705,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#ar-t-attends">attend</a> <span class="toc-meta">القواعد: 0 · الروابط: 2</span></li>
     <li><a href="#ar-t-hasage">has Age</a> <span class="toc-meta">القواعد: 0 · الروابط: 1</span></li>
     <li><a href="#ar-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">القواعد: 0 · الروابط: 2</span></li>
+    <li><a href="#ar-t-isancestorof">is Ancestor of</a> <span class="toc-meta">القواعد: 0 · الروابط: 2</span></li>
     <li><a href="#ar-t-portraits">Portrait</a> <span class="toc-meta">القواعد: 1 · الروابط: 0</span></li>
     <li><a href="#ar-t-erbtables">ERB Table</a> <span class="toc-meta">القواعد: 0 · الروابط: 2</span></li>
     <li><a href="#ar-t-erbfields">ERB Field</a> <span class="toc-meta">القواعد: 0 · الروابط: 1</span></li>
@@ -2016,6 +2100,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="ar-t-isancestorof" data-entity="is Ancestor of" data-links="ar-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="ar-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="علاقة">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">علاقة</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">مؤشّر إلى سجل «<a href="#ar-t-things">Thing</a>». لا يُشتق من أي شيء آخر — فهو الرابط الذي يتعلّق به سائر DAG.</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="ar-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="علاقة">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">علاقة</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">مؤشّر إلى سجل «<a href="#ar-t-things">Thing</a>». لا يُشتق من أي شيء آخر — فهو الرابط الذي يتعلّق به سائر DAG.</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="ar-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -2184,7 +2298,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="ar-t-erbtables" data-entity="ERB Table" data-links="ar-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="ar-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -2291,6 +2405,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="ar-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="بيانات أصلية">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات boolean)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="ar-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="بيانات أصلية">●</span>
@@ -2345,6 +2468,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="ar-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="بيانات أصلية">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات string)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="ar-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="بيانات أصلية">●</span>
@@ -2386,12 +2518,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -2401,6 +2535,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -2436,6 +2572,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -2445,6 +2583,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -2551,6 +2691,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="ar-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="بيانات أصلية">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات boolean)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="ar-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="بيانات أصلية">●</span>
@@ -2614,6 +2763,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="ar-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="بيانات أصلية">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات string)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="ar-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="بيانات أصلية">●</span>
@@ -2654,6 +2812,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -2661,6 +2820,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -2672,6 +2832,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -2705,6 +2867,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -2712,6 +2876,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -2828,6 +2994,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#de-t-attends">attend</a> <span class="toc-meta">0 Regeln · 2 Verknüpfungen</span></li>
     <li><a href="#de-t-hasage">has Age</a> <span class="toc-meta">0 Regeln · 1 Verknüpfungen</span></li>
     <li><a href="#de-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">0 Regeln · 2 Verknüpfungen</span></li>
+    <li><a href="#de-t-isancestorof">is Ancestor of</a> <span class="toc-meta">0 Regeln · 2 Verknüpfungen</span></li>
     <li><a href="#de-t-portraits">Portrait</a> <span class="toc-meta">1 Regeln · 0 Verknüpfungen</span></li>
     <li><a href="#de-t-erbtables">ERB Table</a> <span class="toc-meta">0 Regeln · 2 Verknüpfungen</span></li>
     <li><a href="#de-t-erbfields">ERB Field</a> <span class="toc-meta">0 Regeln · 1 Verknüpfungen</span></li>
@@ -3222,6 +3389,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="de-t-isancestorof" data-entity="is Ancestor of" data-links="de-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="de-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="Beziehung">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">Beziehung</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Ein Zeiger auf <a href="#de-t-things">Thing</a>. Er ist von nichts anderem abgeleitet — er ist die Verknüpfung, an der der Rest des DAG hängt.</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="de-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="Beziehung">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">Beziehung</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Ein Zeiger auf <a href="#de-t-things">Thing</a>. Er ist von nichts anderem abgeleitet — er ist die Verknüpfung, an der der Rest des DAG hängt.</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="de-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -3390,7 +3587,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="de-t-erbtables" data-entity="ERB Table" data-links="de-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="de-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -3497,6 +3694,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="de-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Grundwahrheit">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp boolean); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="de-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="Grundwahrheit">●</span>
@@ -3551,6 +3757,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="de-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Grundwahrheit">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp string); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="de-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Grundwahrheit">●</span>
@@ -3592,12 +3807,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -3607,6 +3824,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -3642,6 +3861,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -3651,6 +3872,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -3757,6 +3980,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="de-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Grundwahrheit">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp boolean); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="de-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="Grundwahrheit">●</span>
@@ -3820,6 +4052,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="de-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Grundwahrheit">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp string); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="de-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Grundwahrheit">●</span>
@@ -3860,6 +4101,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -3867,6 +4109,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -3878,6 +4121,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -3911,6 +4156,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -3918,6 +4165,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -4034,6 +4283,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#es-t-attends">attend</a> <span class="toc-meta">0 reglas · 2 vínculos</span></li>
     <li><a href="#es-t-hasage">has Age</a> <span class="toc-meta">0 reglas · 1 vínculos</span></li>
     <li><a href="#es-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">0 reglas · 2 vínculos</span></li>
+    <li><a href="#es-t-isancestorof">is Ancestor of</a> <span class="toc-meta">0 reglas · 2 vínculos</span></li>
     <li><a href="#es-t-portraits">Portrait</a> <span class="toc-meta">1 reglas · 0 vínculos</span></li>
     <li><a href="#es-t-erbtables">ERB Table</a> <span class="toc-meta">0 reglas · 2 vínculos</span></li>
     <li><a href="#es-t-erbfields">ERB Field</a> <span class="toc-meta">0 reglas · 1 vínculos</span></li>
@@ -4428,6 +4678,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="es-t-isancestorof" data-entity="is Ancestor of" data-links="es-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="es-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="Relación">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">Relación</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Un puntero a <a href="#es-t-things">Thing</a>. No se deriva de nada más — es el vínculo del que cuelga el resto del DAG.</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="es-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="Relación">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">Relación</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Un puntero a <a href="#es-t-things">Thing</a>. No se deriva de nada más — es el vínculo del que cuelga el resto del DAG.</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="es-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -4596,7 +4876,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="es-t-erbtables" data-entity="ERB Table" data-links="es-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="es-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -4703,6 +4983,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="es-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdad fundamental">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo boolean); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="es-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="Verdad fundamental">●</span>
@@ -4757,6 +5046,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="es-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdad fundamental">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo string); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="es-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Verdad fundamental">●</span>
@@ -4798,12 +5096,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -4813,6 +5113,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -4848,6 +5150,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -4857,6 +5161,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -4963,6 +5269,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="es-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdad fundamental">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo boolean); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="es-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="Verdad fundamental">●</span>
@@ -5026,6 +5341,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="es-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdad fundamental">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo string); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="es-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Verdad fundamental">●</span>
@@ -5066,6 +5390,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -5073,6 +5398,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -5084,6 +5410,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -5117,6 +5445,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -5124,6 +5454,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -5240,6 +5572,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#fr-t-attends">attend</a> <span class="toc-meta">0 règles · 2 liens</span></li>
     <li><a href="#fr-t-hasage">has Age</a> <span class="toc-meta">0 règles · 1 liens</span></li>
     <li><a href="#fr-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">0 règles · 2 liens</span></li>
+    <li><a href="#fr-t-isancestorof">is Ancestor of</a> <span class="toc-meta">0 règles · 2 liens</span></li>
     <li><a href="#fr-t-portraits">Portrait</a> <span class="toc-meta">1 règles · 0 liens</span></li>
     <li><a href="#fr-t-erbtables">ERB Table</a> <span class="toc-meta">0 règles · 2 liens</span></li>
     <li><a href="#fr-t-erbfields">ERB Field</a> <span class="toc-meta">0 règles · 1 liens</span></li>
@@ -5634,6 +5967,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="fr-t-isancestorof" data-entity="is Ancestor of" data-links="fr-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="fr-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="Relation">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">Relation</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Un pointeur vers <a href="#fr-t-things">Thing</a>. Il n'est dérivé de rien d'autre — c'est le lien auquel le reste du DAG est suspendu.</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="fr-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="Relation">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">Relation</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Un pointeur vers <a href="#fr-t-things">Thing</a>. Il n'est dérivé de rien d'autre — c'est le lien auquel le reste du DAG est suspendu.</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="fr-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -5802,7 +6165,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="fr-t-erbtables" data-entity="ERB Table" data-links="fr-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="fr-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -5909,6 +6272,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="fr-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Vérité de base">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type boolean) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="fr-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="Vérité de base">●</span>
@@ -5963,6 +6335,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="fr-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Vérité de base">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type string) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="fr-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Vérité de base">●</span>
@@ -6004,12 +6385,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -6019,6 +6402,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -6054,6 +6439,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -6063,6 +6450,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -6169,6 +6558,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="fr-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Vérité de base">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type boolean) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="fr-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="Vérité de base">●</span>
@@ -6232,6 +6630,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="fr-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Vérité de base">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type string) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="fr-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Vérité de base">●</span>
@@ -6272,6 +6679,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -6279,6 +6687,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -6290,6 +6699,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -6323,6 +6734,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -6330,6 +6743,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -6446,6 +6861,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#hi-t-attends">attend</a> <span class="toc-meta">0 नियम · 2 कड़ियाँ</span></li>
     <li><a href="#hi-t-hasage">has Age</a> <span class="toc-meta">0 नियम · 1 कड़ियाँ</span></li>
     <li><a href="#hi-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">0 नियम · 2 कड़ियाँ</span></li>
+    <li><a href="#hi-t-isancestorof">is Ancestor of</a> <span class="toc-meta">0 नियम · 2 कड़ियाँ</span></li>
     <li><a href="#hi-t-portraits">Portrait</a> <span class="toc-meta">1 नियम · 0 कड़ियाँ</span></li>
     <li><a href="#hi-t-erbtables">ERB Table</a> <span class="toc-meta">0 नियम · 2 कड़ियाँ</span></li>
     <li><a href="#hi-t-erbfields">ERB Field</a> <span class="toc-meta">0 नियम · 1 कड़ियाँ</span></li>
@@ -6840,6 +7256,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="hi-t-isancestorof" data-entity="is Ancestor of" data-links="hi-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="hi-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="संबंध">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">संबंध</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">एक संकेतक <a href="#hi-t-things">Thing</a> की ओर। यह किसी और से नहीं निकाला जाता — यही वह कड़ी है जिस पर शेष DAG टिका है।</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="hi-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="संबंध">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">संबंध</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">एक संकेतक <a href="#hi-t-things">Thing</a> की ओर। यह किसी और से नहीं निकाला जाता — यही वह कड़ी है जिस पर शेष DAG टिका है।</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="hi-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -7008,7 +7454,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="hi-t-erbtables" data-entity="ERB Table" data-links="hi-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="hi-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -7115,6 +7561,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="hi-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार boolean); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="hi-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="प्राथमिक सत्य">●</span>
@@ -7169,6 +7624,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="hi-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार string); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="hi-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="प्राथमिक सत्य">●</span>
@@ -7210,12 +7674,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -7225,6 +7691,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -7260,6 +7728,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -7269,6 +7739,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -7375,6 +7847,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="hi-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार boolean); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="hi-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="प्राथमिक सत्य">●</span>
@@ -7438,6 +7919,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="hi-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार string); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="hi-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="प्राथमिक सत्य">●</span>
@@ -7478,6 +7968,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -7485,6 +7976,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -7496,6 +7988,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -7529,6 +8023,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -7536,6 +8032,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -7652,6 +8150,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#id-t-attends">attend</a> <span class="toc-meta">0 aturan · 2 tautan</span></li>
     <li><a href="#id-t-hasage">has Age</a> <span class="toc-meta">0 aturan · 1 tautan</span></li>
     <li><a href="#id-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">0 aturan · 2 tautan</span></li>
+    <li><a href="#id-t-isancestorof">is Ancestor of</a> <span class="toc-meta">0 aturan · 2 tautan</span></li>
     <li><a href="#id-t-portraits">Portrait</a> <span class="toc-meta">1 aturan · 0 tautan</span></li>
     <li><a href="#id-t-erbtables">ERB Table</a> <span class="toc-meta">0 aturan · 2 tautan</span></li>
     <li><a href="#id-t-erbfields">ERB Field</a> <span class="toc-meta">0 aturan · 1 tautan</span></li>
@@ -8046,6 +8545,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="id-t-isancestorof" data-entity="is Ancestor of" data-links="id-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="id-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="Relasi">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">Relasi</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Penunjuk ke <a href="#id-t-things">Thing</a>. Nilai ini tidak diturunkan dari apa pun — inilah tautan tempat seluruh bagian lain DAG bergantung.</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="id-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="Relasi">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">Relasi</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Penunjuk ke <a href="#id-t-things">Thing</a>. Nilai ini tidak diturunkan dari apa pun — inilah tautan tempat seluruh bagian lain DAG bergantung.</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="id-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -8214,7 +8743,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="id-t-erbtables" data-entity="ERB Table" data-links="id-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="id-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -8321,6 +8850,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="id-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Fakta dasar">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data boolean); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="id-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="Fakta dasar">●</span>
@@ -8375,6 +8913,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="id-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Fakta dasar">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data string); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="id-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Fakta dasar">●</span>
@@ -8416,12 +8963,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -8431,6 +8980,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -8466,6 +9017,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -8475,6 +9028,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -8581,6 +9136,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="id-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Fakta dasar">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data boolean); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="id-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="Fakta dasar">●</span>
@@ -8644,6 +9208,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="id-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Fakta dasar">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data string); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="id-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Fakta dasar">●</span>
@@ -8684,6 +9257,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -8691,6 +9265,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -8702,6 +9277,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -8735,6 +9312,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -8742,6 +9321,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -8858,6 +9439,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#it-t-attends">attend</a> <span class="toc-meta">0 regole · 2 collegamenti</span></li>
     <li><a href="#it-t-hasage">has Age</a> <span class="toc-meta">0 regole · 1 collegamenti</span></li>
     <li><a href="#it-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">0 regole · 2 collegamenti</span></li>
+    <li><a href="#it-t-isancestorof">is Ancestor of</a> <span class="toc-meta">0 regole · 2 collegamenti</span></li>
     <li><a href="#it-t-portraits">Portrait</a> <span class="toc-meta">1 regole · 0 collegamenti</span></li>
     <li><a href="#it-t-erbtables">ERB Table</a> <span class="toc-meta">0 regole · 2 collegamenti</span></li>
     <li><a href="#it-t-erbfields">ERB Field</a> <span class="toc-meta">0 regole · 1 collegamenti</span></li>
@@ -9252,6 +9834,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="it-t-isancestorof" data-entity="is Ancestor of" data-links="it-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="it-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="Relazione">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">Relazione</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Un puntatore a <a href="#it-t-things">Thing</a>. Non deriva da nient'altro — è il collegamento a cui è appeso il resto del DAG.</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="it-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="Relazione">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">Relazione</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Un puntatore a <a href="#it-t-things">Thing</a>. Non deriva da nient'altro — è il collegamento a cui è appeso il resto del DAG.</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="it-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -9420,7 +10032,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="it-t-erbtables" data-entity="ERB Table" data-links="it-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="it-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -9527,6 +10139,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="it-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Verità di base">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo boolean); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="it-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="Verità di base">●</span>
@@ -9581,6 +10202,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="it-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Verità di base">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo string); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="it-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Verità di base">●</span>
@@ -9622,12 +10252,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -9637,6 +10269,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -9672,6 +10306,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -9681,6 +10317,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -9787,6 +10425,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="it-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Verità di base">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo boolean); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="it-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="Verità di base">●</span>
@@ -9850,6 +10497,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="it-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Verità di base">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo string); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="it-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Verità di base">●</span>
@@ -9890,6 +10546,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -9897,6 +10554,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -9908,6 +10566,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -9941,6 +10601,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -9948,6 +10610,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -10064,6 +10728,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#ja-t-attends">attend</a> <span class="toc-meta">ルール 0 件 · リンク 2 件</span></li>
     <li><a href="#ja-t-hasage">has Age</a> <span class="toc-meta">ルール 0 件 · リンク 1 件</span></li>
     <li><a href="#ja-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">ルール 0 件 · リンク 2 件</span></li>
+    <li><a href="#ja-t-isancestorof">is Ancestor of</a> <span class="toc-meta">ルール 0 件 · リンク 2 件</span></li>
     <li><a href="#ja-t-portraits">Portrait</a> <span class="toc-meta">ルール 1 件 · リンク 0 件</span></li>
     <li><a href="#ja-t-erbtables">ERB Table</a> <span class="toc-meta">ルール 0 件 · リンク 2 件</span></li>
     <li><a href="#ja-t-erbfields">ERB Field</a> <span class="toc-meta">ルール 0 件 · リンク 1 件</span></li>
@@ -10458,6 +11123,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="ja-t-isancestorof" data-entity="is Ancestor of" data-links="ja-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="ja-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="関係">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">関係</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">ポインター(<a href="#ja-t-things">Thing</a> へ)。他の何からも導出されません — DAG の残り全体がぶら下がるリンクです。</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="ja-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="関係">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">関係</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">ポインター(<a href="#ja-t-things">Thing</a> へ)。他の何からも導出されません — DAG の残り全体がぶら下がるリンクです。</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="ja-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -10626,7 +11321,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="ja-t-erbtables" data-entity="ERB Table" data-links="ja-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="ja-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -10733,6 +11428,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="ja-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="グラウンドトゥルース">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 boolean)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="ja-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="グラウンドトゥルース">●</span>
@@ -10787,6 +11491,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="ja-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="グラウンドトゥルース">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 string)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="ja-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="グラウンドトゥルース">●</span>
@@ -10828,12 +11541,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -10843,6 +11558,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -10878,6 +11595,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -10887,6 +11606,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -10993,6 +11714,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="ja-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="グラウンドトゥルース">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 boolean)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="ja-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="グラウンドトゥルース">●</span>
@@ -11056,6 +11786,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="ja-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="グラウンドトゥルース">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 string)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="ja-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="グラウンドトゥルース">●</span>
@@ -11096,6 +11835,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -11103,6 +11843,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -11114,6 +11855,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -11147,6 +11890,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -11154,6 +11899,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -11270,6 +12017,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#ko-t-attends">attend</a> <span class="toc-meta">규칙 0개 · 링크 2개</span></li>
     <li><a href="#ko-t-hasage">has Age</a> <span class="toc-meta">규칙 0개 · 링크 1개</span></li>
     <li><a href="#ko-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">규칙 0개 · 링크 2개</span></li>
+    <li><a href="#ko-t-isancestorof">is Ancestor of</a> <span class="toc-meta">규칙 0개 · 링크 2개</span></li>
     <li><a href="#ko-t-portraits">Portrait</a> <span class="toc-meta">규칙 1개 · 링크 0개</span></li>
     <li><a href="#ko-t-erbtables">ERB Table</a> <span class="toc-meta">규칙 0개 · 링크 2개</span></li>
     <li><a href="#ko-t-erbfields">ERB Field</a> <span class="toc-meta">규칙 0개 · 링크 1개</span></li>
@@ -11664,6 +12412,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="ko-t-isancestorof" data-entity="is Ancestor of" data-links="ko-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="ko-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="관계">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">관계</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">참조 포인터(<a href="#ko-t-things">Thing</a> 레코드를 가리킴)입니다. 다른 값에서 파생되지 않으며, DAG의 나머지 부분이 이 링크에 연결됩니다.</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="ko-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="관계">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">관계</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">참조 포인터(<a href="#ko-t-things">Thing</a> 레코드를 가리킴)입니다. 다른 값에서 파생되지 않으며, DAG의 나머지 부분이 이 링크에 연결됩니다.</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="ko-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -11832,7 +12610,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="ko-t-erbtables" data-entity="ERB Table" data-links="ko-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="ko-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -11939,6 +12717,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="ko-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="원천 데이터">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 boolean), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="ko-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="원천 데이터">●</span>
@@ -11993,6 +12780,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="ko-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="원천 데이터">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 string), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="ko-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="원천 데이터">●</span>
@@ -12034,12 +12830,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -12049,6 +12847,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -12084,6 +12884,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -12093,6 +12895,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -12199,6 +13003,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="ko-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="원천 데이터">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 boolean), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="ko-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="원천 데이터">●</span>
@@ -12262,6 +13075,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="ko-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="원천 데이터">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 string), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="ko-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="원천 데이터">●</span>
@@ -12302,6 +13124,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -12309,6 +13132,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -12320,6 +13144,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -12353,6 +13179,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -12360,6 +13188,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -12476,6 +13306,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#nl-t-attends">attend</a> <span class="toc-meta">0 regels · 2 koppelingen</span></li>
     <li><a href="#nl-t-hasage">has Age</a> <span class="toc-meta">0 regels · 1 koppelingen</span></li>
     <li><a href="#nl-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">0 regels · 2 koppelingen</span></li>
+    <li><a href="#nl-t-isancestorof">is Ancestor of</a> <span class="toc-meta">0 regels · 2 koppelingen</span></li>
     <li><a href="#nl-t-portraits">Portrait</a> <span class="toc-meta">1 regels · 0 koppelingen</span></li>
     <li><a href="#nl-t-erbtables">ERB Table</a> <span class="toc-meta">0 regels · 2 koppelingen</span></li>
     <li><a href="#nl-t-erbfields">ERB Field</a> <span class="toc-meta">0 regels · 1 koppelingen</span></li>
@@ -12870,6 +13701,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="nl-t-isancestorof" data-entity="is Ancestor of" data-links="nl-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="nl-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="Relatie">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">Relatie</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Een verwijzing naar <a href="#nl-t-things">Thing</a>. Hij is nergens van afgeleid — het is de koppeling waaraan de rest van de DAG hangt.</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="nl-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="Relatie">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">Relatie</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Een verwijzing naar <a href="#nl-t-things">Thing</a>. Hij is nergens van afgeleid — het is de koppeling waaraan de rest van de DAG hangt.</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="nl-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -13038,7 +13899,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="nl-t-erbtables" data-entity="ERB Table" data-links="nl-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="nl-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -13145,6 +14006,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="nl-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Grondwaarheid">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype boolean); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="nl-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="Grondwaarheid">●</span>
@@ -13199,6 +14069,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="nl-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Grondwaarheid">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype string); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="nl-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Grondwaarheid">●</span>
@@ -13240,12 +14119,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -13255,6 +14136,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -13290,6 +14173,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -13299,6 +14184,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -13405,6 +14292,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="nl-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Grondwaarheid">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype boolean); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="nl-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="Grondwaarheid">●</span>
@@ -13468,6 +14364,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="nl-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Grondwaarheid">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype string); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="nl-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Grondwaarheid">●</span>
@@ -13508,6 +14413,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -13515,6 +14421,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -13526,6 +14433,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -13559,6 +14468,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -13566,6 +14477,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -13682,6 +14595,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#pt-t-attends">attend</a> <span class="toc-meta">0 regras · 2 vínculos</span></li>
     <li><a href="#pt-t-hasage">has Age</a> <span class="toc-meta">0 regras · 1 vínculos</span></li>
     <li><a href="#pt-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">0 regras · 2 vínculos</span></li>
+    <li><a href="#pt-t-isancestorof">is Ancestor of</a> <span class="toc-meta">0 regras · 2 vínculos</span></li>
     <li><a href="#pt-t-portraits">Portrait</a> <span class="toc-meta">1 regras · 0 vínculos</span></li>
     <li><a href="#pt-t-erbtables">ERB Table</a> <span class="toc-meta">0 regras · 2 vínculos</span></li>
     <li><a href="#pt-t-erbfields">ERB Field</a> <span class="toc-meta">0 regras · 1 vínculos</span></li>
@@ -14076,6 +14990,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="pt-t-isancestorof" data-entity="is Ancestor of" data-links="pt-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="pt-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="Relação">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">Relação</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Um ponteiro para <a href="#pt-t-things">Thing</a>. Não deriva de nada mais — é o vínculo do qual pende o resto do DAG.</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="pt-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="Relação">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">Relação</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Um ponteiro para <a href="#pt-t-things">Thing</a>. Não deriva de nada mais — é o vínculo do qual pende o resto do DAG.</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="pt-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -14244,7 +15188,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="pt-t-erbtables" data-entity="ERB Table" data-links="pt-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="pt-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -14351,6 +15295,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="pt-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdade fundamental">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo boolean); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="pt-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="Verdade fundamental">●</span>
@@ -14405,6 +15358,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="pt-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdade fundamental">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo string); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="pt-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Verdade fundamental">●</span>
@@ -14446,12 +15408,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -14461,6 +15425,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -14496,6 +15462,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -14505,6 +15473,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -14611,6 +15581,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="pt-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdade fundamental">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo boolean); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="pt-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="Verdade fundamental">●</span>
@@ -14674,6 +15653,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="pt-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdade fundamental">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo string); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="pt-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Verdade fundamental">●</span>
@@ -14714,6 +15702,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -14721,6 +15710,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -14732,6 +15722,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -14765,6 +15757,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -14772,6 +15766,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -14888,6 +15884,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#ru-t-attends">attend</a> <span class="toc-meta">0 правил · 2 связей</span></li>
     <li><a href="#ru-t-hasage">has Age</a> <span class="toc-meta">0 правил · 1 связей</span></li>
     <li><a href="#ru-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">0 правил · 2 связей</span></li>
+    <li><a href="#ru-t-isancestorof">is Ancestor of</a> <span class="toc-meta">0 правил · 2 связей</span></li>
     <li><a href="#ru-t-portraits">Portrait</a> <span class="toc-meta">1 правил · 0 связей</span></li>
     <li><a href="#ru-t-erbtables">ERB Table</a> <span class="toc-meta">0 правил · 2 связей</span></li>
     <li><a href="#ru-t-erbfields">ERB Field</a> <span class="toc-meta">0 правил · 1 связей</span></li>
@@ -15282,6 +16279,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="ru-t-isancestorof" data-entity="is Ancestor of" data-links="ru-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="ru-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="Отношение">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">Отношение</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Указатель на <a href="#ru-t-things">Thing</a>. Он ни из чего не выводится — это связь, на которой держится остальной DAG.</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="ru-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="Отношение">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">Отношение</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Указатель на <a href="#ru-t-things">Thing</a>. Он ни из чего не выводится — это связь, на которой держится остальной DAG.</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="ru-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -15450,7 +16477,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="ru-t-erbtables" data-entity="ERB Table" data-links="ru-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="ru-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -15557,6 +16584,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="ru-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Первичная истина">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип boolean); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="ru-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="Первичная истина">●</span>
@@ -15611,6 +16647,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="ru-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Первичная истина">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип string); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="ru-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Первичная истина">●</span>
@@ -15652,12 +16697,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -15667,6 +16714,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -15702,6 +16751,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -15711,6 +16762,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -15817,6 +16870,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="ru-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Первичная истина">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип boolean); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="ru-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="Первичная истина">●</span>
@@ -15880,6 +16942,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="ru-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Первичная истина">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип string); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="ru-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Первичная истина">●</span>
@@ -15920,6 +16991,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -15927,6 +16999,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -15938,6 +17011,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -15971,6 +17046,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -15978,6 +17055,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -16094,6 +17173,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#tr-t-attends">attend</a> <span class="toc-meta">0 kural · 2 bağlantı</span></li>
     <li><a href="#tr-t-hasage">has Age</a> <span class="toc-meta">0 kural · 1 bağlantı</span></li>
     <li><a href="#tr-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">0 kural · 2 bağlantı</span></li>
+    <li><a href="#tr-t-isancestorof">is Ancestor of</a> <span class="toc-meta">0 kural · 2 bağlantı</span></li>
     <li><a href="#tr-t-portraits">Portrait</a> <span class="toc-meta">1 kural · 0 bağlantı</span></li>
     <li><a href="#tr-t-erbtables">ERB Table</a> <span class="toc-meta">0 kural · 2 bağlantı</span></li>
     <li><a href="#tr-t-erbfields">ERB Field</a> <span class="toc-meta">0 kural · 1 bağlantı</span></li>
@@ -16488,6 +17568,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="tr-t-isancestorof" data-entity="is Ancestor of" data-links="tr-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="tr-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="İlişki">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">İlişki</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Bir referans (hedef: <a href="#tr-t-things">Thing</a>). Başka hiçbir şeyden türetilmez — DAG yapısının geri kalanının bağlandığı bağlantıdır.</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="tr-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="İlişki">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">İlişki</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Bir referans (hedef: <a href="#tr-t-things">Thing</a>). Başka hiçbir şeyden türetilmez — DAG yapısının geri kalanının bağlandığı bağlantıdır.</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="tr-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -16656,7 +17766,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="tr-t-erbtables" data-entity="ERB Table" data-links="tr-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="tr-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -16763,6 +17873,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="tr-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Temel veri">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü boolean); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="tr-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="Temel veri">●</span>
@@ -16817,6 +17936,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="tr-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Temel veri">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü string); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="tr-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Temel veri">●</span>
@@ -16858,12 +17986,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -16873,6 +18003,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -16908,6 +18040,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -16917,6 +18051,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -17023,6 +18159,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="tr-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Temel veri">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü boolean); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="tr-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="Temel veri">●</span>
@@ -17086,6 +18231,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="tr-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Temel veri">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü string); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="tr-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Temel veri">●</span>
@@ -17126,6 +18280,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -17133,6 +18288,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -17144,6 +18300,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -17177,6 +18335,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -17184,6 +18344,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -17300,6 +18462,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#vi-t-attends">attend</a> <span class="toc-meta">0 quy tắc · 2 liên kết</span></li>
     <li><a href="#vi-t-hasage">has Age</a> <span class="toc-meta">0 quy tắc · 1 liên kết</span></li>
     <li><a href="#vi-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">0 quy tắc · 2 liên kết</span></li>
+    <li><a href="#vi-t-isancestorof">is Ancestor of</a> <span class="toc-meta">0 quy tắc · 2 liên kết</span></li>
     <li><a href="#vi-t-portraits">Portrait</a> <span class="toc-meta">1 quy tắc · 0 liên kết</span></li>
     <li><a href="#vi-t-erbtables">ERB Table</a> <span class="toc-meta">0 quy tắc · 2 liên kết</span></li>
     <li><a href="#vi-t-erbfields">ERB Field</a> <span class="toc-meta">0 quy tắc · 1 liên kết</span></li>
@@ -17694,6 +18857,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="vi-t-isancestorof" data-entity="is Ancestor of" data-links="vi-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="vi-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="Quan hệ">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">Quan hệ</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Một con trỏ tới <a href="#vi-t-things">Thing</a>. Nó không được suy ra từ bất kỳ giá trị nào khác — đây là mối liên kết mà phần còn lại của DAG bám vào.</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="vi-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="Quan hệ">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">Quan hệ</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">Một con trỏ tới <a href="#vi-t-things">Thing</a>. Nó không được suy ra từ bất kỳ giá trị nào khác — đây là mối liên kết mà phần còn lại của DAG bám vào.</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="vi-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -17862,7 +19055,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="vi-t-erbtables" data-entity="ERB Table" data-links="vi-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="vi-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -17969,6 +19162,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="vi-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Dữ liệu gốc">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu boolean); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="vi-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="Dữ liệu gốc">●</span>
@@ -18023,6 +19225,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="vi-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Dữ liệu gốc">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu string); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="vi-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Dữ liệu gốc">●</span>
@@ -18064,12 +19275,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -18079,6 +19292,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -18114,6 +19329,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -18123,6 +19340,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -18229,6 +19448,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="vi-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="Dữ liệu gốc">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu boolean); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="vi-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="Dữ liệu gốc">●</span>
@@ -18292,6 +19520,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="vi-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="Dữ liệu gốc">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu string); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="vi-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="Dữ liệu gốc">●</span>
@@ -18332,6 +19569,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -18339,6 +19577,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -18350,6 +19589,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -18383,6 +19624,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -18390,6 +19633,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -18506,6 +19751,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#zh-t-attends">attend</a> <span class="toc-meta">0 条规则 · 2 个关联</span></li>
     <li><a href="#zh-t-hasage">has Age</a> <span class="toc-meta">0 条规则 · 1 个关联</span></li>
     <li><a href="#zh-t-isgrandparentof">is Grandparent of</a> <span class="toc-meta">0 条规则 · 2 个关联</span></li>
+    <li><a href="#zh-t-isancestorof">is Ancestor of</a> <span class="toc-meta">0 条规则 · 2 个关联</span></li>
     <li><a href="#zh-t-portraits">Portrait</a> <span class="toc-meta">1 条规则 · 0 个关联</span></li>
     <li><a href="#zh-t-erbtables">ERB Table</a> <span class="toc-meta">0 条规则 · 2 个关联</span></li>
     <li><a href="#zh-t-erbfields">ERB Field</a> <span class="toc-meta">0 条规则 · 1 个关联</span></li>
@@ -18900,6 +20146,36 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
+<section class="entity" id="zh-t-isancestorof" data-entity="is Ancestor of" data-links="zh-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">is Ancestor of</h2>
+    <p class="entity-synopsis">is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="zh-f-isancestorof-subject" data-entity="is Ancestor of" data-field="Subject">
+    <div class="field-head">
+      <span class="field-glyph" title="关系">⇢</span>
+      <span class="field-name">Subject</span>
+      <span class="pill pill-type">关系</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">一个指针(指向 <a href="#zh-t-things">Thing</a>)。它不由任何东西推导——它是整个 DAG 悬挂其上的关联。</p>
+    </div>
+    </article>
+  <article class="field tone-rel" id="zh-f-isancestorof-object" data-entity="is Ancestor of" data-field="Object">
+    <div class="field-head">
+      <span class="field-glyph" title="关系">⇢</span>
+      <span class="field-name">Object</span>
+      <span class="pill pill-type">关系</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
+    <div class="gt">
+      <p class="gt-body">一个指针(指向 <a href="#zh-t-things">Thing</a>)。它不由任何东西推导——它是整个 DAG 悬挂其上的关联。</p>
+    </div>
+    </article>
+</section>
 <section class="entity" id="zh-t-portraits" data-entity="Portrait" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Portrait</h2>
@@ -19068,7 +20344,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
 <section class="entity" id="zh-t-erbtables" data-entity="ERB Table" data-links="zh-t-portraits" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">ERB Table</h2>
-    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
+    <p class="entity-synopsis">One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.</p>
   </header>
   <article class="field tone-raw" id="zh-f-erbtables-tablename" data-entity="ERB Table" data-field="Table Name">
     <div class="field-head">
@@ -19175,6 +20451,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="zh-f-erbtables-istransitive" data-entity="ERB Table" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="基础事实">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 boolean);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="zh-f-erbtables-valuenodelabel" data-entity="ERB Table" data-field="Value Node Label">
     <div class="field-head">
       <span class="field-glyph" title="基础事实">●</span>
@@ -19229,6 +20514,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="zh-f-erbtables-subpropertyof" data-entity="ERB Table" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="基础事实">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 string);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="zh-f-erbtables-chainfirst" data-entity="ERB Table" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="基础事实">●</span>
@@ -19270,12 +20564,14 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
         <th>Input Name</th>
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -19285,6 +20581,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Things</td>
           <td>Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.</td>
           <td>false</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -19320,6 +20618,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>School</td>
@@ -19329,6 +20629,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>9</td>
           <td>School</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -19435,6 +20737,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a property: The symmetric rule makes this link true in both directions.</p>
     </article>
+  <article class="field tone-raw" id="zh-f-erbfields-istransitive" data-entity="ERB Field" data-field="Is Transitive">
+    <div class="field-head">
+      <span class="field-glyph" title="基础事实">●</span>
+      <span class="field-name">Is Transitive</span>
+      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 boolean);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).</p>
+    </article>
   <article class="field tone-raw" id="zh-f-erbfields-sortorder" data-entity="ERB Field" data-field="Sort Order">
     <div class="field-head">
       <span class="field-glyph" title="基础事实">●</span>
@@ -19498,6 +20809,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property.</p>
     </article>
+  <article class="field tone-raw" id="zh-f-erbfields-subpropertyof" data-entity="ERB Field" data-field="Sub Property of">
+    <div class="field-head">
+      <span class="field-glyph" title="基础事实">●</span>
+      <span class="field-name">Sub Property of</span>
+      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 string);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '.</p>
+    </article>
   <article class="field tone-raw" id="zh-f-erbfields-chainfirst" data-entity="ERB Field" data-field="Chain First">
     <div class="field-head">
       <span class="field-glyph" title="基础事实">●</span>
@@ -19538,6 +20858,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Is User Addable</th>
         <th>Is Symmetric</th>
+        <th>Is Transitive</th>
         <th>Sort Order</th>
         <th>Value Node Label</th>
         <th>Current Value Wording</th>
@@ -19545,6 +20866,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Record Kind</th>
         <th>Record Order</th>
         <th>Inverse of</th>
+        <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
         <th>Disjoint With</th>
@@ -19556,6 +20878,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>string</td>
           <td>true</td>
           <td>Key of the thing; also its local name in the model namespace.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -19589,6 +20913,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>SortOrder</td>
@@ -19596,6 +20922,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>integer</td>
           <td>false</td>
           <td>Position in the cast.</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>

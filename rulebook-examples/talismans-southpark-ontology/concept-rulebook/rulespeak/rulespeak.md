@@ -112,6 +112,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
+| **is Ancestor of** | is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | A defined attribute. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | A defined attribute. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
 | **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
 | Display Name | A defined attribute. | _The name on the portrait's Fandom page._ |
 | Page | A defined attribute. | _The Fandom page credited for the portrait._ |
@@ -137,7 +143,7 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **ERB Table** | One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to. | — |
+| **ERB Table** | One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to. | — |
 | Table Name | A defined attribute. | _The table's name again, as a plain column._ |
 | Description | A defined attribute. | _What the table holds. Follows the table._ |
 | Is Meta Table | True when an empty string. | _True for a table that serves the rulebook itself (ERBTables, ERBFields) and not the ontology._ |
@@ -149,12 +155,14 @@ _ƒ marks a computed column._
 | Portrait | A defined attribute. | _For a class: The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Is User Addable | True when an empty string. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | True when an empty string. | _For a property: The symmetric rule makes this link true in both directions._ |
+| Is Transitive | True when an empty string. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Value Node Label | A defined attribute. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | A defined attribute. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
 | Input Name | A defined attribute. | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | A defined attribute. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | A defined attribute. | _For a property: Position of this property in the current-record summary._ |
 | Inverse of | A defined attribute. | _The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property._ |
+| Sub Property of | A defined attribute. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | A defined attribute. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | A defined attribute. | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | A defined attribute. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
@@ -162,11 +170,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Is User Addable | Is Symmetric | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Is User Addable | Is Symmetric | Is Transitive | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -182,6 +190,7 @@ _ƒ marks a computed column._
 | Label | A defined attribute. | _For a property: The property's wording on the page._ |
 | Is User Addable | True when an empty string. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | True when an empty string. | _For a property: The symmetric rule makes this link true in both directions._ |
+| Is Transitive | True when an empty string. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Sort Order | A defined attribute. | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | A defined attribute. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | A defined attribute. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
@@ -189,6 +198,7 @@ _ƒ marks a computed column._
 | Record Kind | A defined attribute. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | A defined attribute. | _For a property: Position of this property in the current-record summary._ |
 | Inverse of | A defined attribute. | _The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property._ |
+| Sub Property of | A defined attribute. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | A defined attribute. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | A defined attribute. | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | A defined attribute. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
@@ -196,11 +206,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -217,6 +227,7 @@ _ƒ marks a computed column._
 - an **attend** references exactly one **school**
 - a **has age** references exactly one **thing**
 - an **is grandparent of** references exactly one **thing**
+- an **is ancestor of** references exactly one **thing**
 - an **ERB table** may reference one **ERB table**
 - an **ERB table** may reference one **portrait**
 - an **ERB field** may reference one **ERB table**
@@ -249,6 +260,8 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A has age **must** have a value.
 - An is grandparent of **must** reference exactly one thing as its subject.
 - An is grandparent of **must** reference exactly one thing as its object.
+- An is ancestor of **must** reference exactly one thing as its subject.
+- An is ancestor of **must** reference exactly one thing as its object.
 - A portrait **must** have a display name; a page; an image; a crop; a width; a height; and a sort order.
 
 ## 4 Definitional Rules

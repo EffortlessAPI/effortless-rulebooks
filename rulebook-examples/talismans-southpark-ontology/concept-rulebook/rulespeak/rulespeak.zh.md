@@ -111,6 +111,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
+| **is Ancestor of** | is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
 | **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
 | Display Name | 一个已定义的属性。 | _The name on the portrait's Fandom page._ |
 | Page | 一个已定义的属性。 | _The Fandom page credited for the portrait._ |
@@ -136,7 +142,7 @@ _ƒ 表示计算列。_
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
-| **ERB Table** | One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric, and its inverse, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to. | — |
+| **ERB Table** | One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to. | — |
 | Table Name | 一个已定义的属性。 | _The table's name again, as a plain column._ |
 | Description | 一个已定义的属性。 | _What the table holds. Follows the table._ |
 | Is Meta Table | 当空字符串时为真。 | _True for a table that serves the rulebook itself (ERBTables, ERBFields) and not the ontology._ |
@@ -148,12 +154,14 @@ _ƒ 表示计算列。_
 | Portrait | 一个已定义的属性。 | _For a class: The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Is User Addable | 当空字符串时为真。 | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | 当空字符串时为真。 | _For a property: The symmetric rule makes this link true in both directions._ |
+| Is Transitive | 当空字符串时为真。 | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Value Node Label | 一个已定义的属性。 | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | 一个已定义的属性。 | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
 | Input Name | 一个已定义的属性。 | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | 一个已定义的属性。 | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | 一个已定义的属性。 | _For a property: Position of this property in the current-record summary._ |
 | Inverse of | 一个已定义的属性。 | _The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property._ |
+| Sub Property of | 一个已定义的属性。 | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | 一个已定义的属性。 | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | 一个已定义的属性。 | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | 一个已定义的属性。 | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
@@ -161,11 +169,11 @@ _ƒ 表示计算列。_
 <details open>
 <summary>示例数据</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Is User Addable | Is Symmetric | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Is User Addable | Is Symmetric | Is Transitive | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -181,6 +189,7 @@ _ƒ 表示计算列。_
 | Label | 一个已定义的属性。 | _For a property: The property's wording on the page._ |
 | Is User Addable | 当空字符串时为真。 | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | 当空字符串时为真。 | _For a property: The symmetric rule makes this link true in both directions._ |
+| Is Transitive | 当空字符串时为真。 | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Sort Order | 一个已定义的属性。 | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | 一个已定义的属性。 | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | 一个已定义的属性。 | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
@@ -188,6 +197,7 @@ _ƒ 表示计算列。_
 | Record Kind | 一个已定义的属性。 | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | 一个已定义的属性。 | _For a property: Position of this property in the current-record summary._ |
 | Inverse of | 一个已定义的属性。 | _The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property._ |
+| Sub Property of | 一个已定义的属性。 | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | 一个已定义的属性。 | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | 一个已定义的属性。 | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | 一个已定义的属性。 | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
@@ -195,11 +205,11 @@ _ƒ 表示计算列。_
 <details open>
 <summary>示例数据</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -216,6 +226,7 @@ _ƒ 表示计算列。_
 - **attend**恰好引用一个**school**
 - **has age**恰好引用一个**thing**
 - **is grandparent of**恰好引用一个**thing**
+- **is ancestor of**恰好引用一个**thing**
 - **ERB table**可引用一个**ERB table**
 - **ERB table**可引用一个**portrait**
 - **ERB field**可引用一个**ERB table**
@@ -247,6 +258,8 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - has age**必须**具有value。
 - is grandparent of**必须**恰好引用一个“thing”作为其subject。
 - is grandparent of**必须**恰好引用一个“thing”作为其object。
+- is ancestor of**必须**恰好引用一个“thing”作为其subject。
+- is ancestor of**必须**恰好引用一个“thing”作为其object。
 - portrait**必须**具有display name、page、image、crop、width、height,且sort order。
 
 ## 4 定义性规则

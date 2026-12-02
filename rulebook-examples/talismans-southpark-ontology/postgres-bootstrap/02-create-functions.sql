@@ -175,6 +175,26 @@ RETURNS BOOLEAN AS $$
   SELECT (COALESCE((calc_graphs_count_of_violations(p_graph_id))::NUMERIC, 0) = 0)::boolean;
 $$ LANGUAGE sql STABLE;
 
+-- calc_graphs_count_of_pending_conclusions
+-- Field: Graphs.CountOfPendingConclusions
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_graphs_count_of_pending_conclusions__compute(p_graph_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN COALESCE((calc_statements_count_of_pending_firings(erb_r1.statement_id))::NUMERIC, 0) > 0 THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM statements erb_r1 WHERE graph = p_graph_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_graphs_is_complete
+-- Field: Graphs.IsComplete
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_graphs_is_complete(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (COALESCE((calc_graphs_count_of_pending_conclusions(p_graph_id))::NUMERIC, 0) = 0)::boolean;
+$$ LANGUAGE sql STABLE;
+
 -- calc_graphs_conclusions_message
 -- Field: Graphs.ConclusionsMessage
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -292,7 +312,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rules_count_of_firings(p_rule_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_inverse_fired_unit(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_symmetric_fired_unit(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_chain_fired_unit(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_type_fired_unit(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE rule = p_rule_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (calc_firings_fired_in_round6_unit(erb_r1.firing_id))::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE rule = p_rule_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_firing_kinds_rule_enabled
@@ -340,6 +360,15 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_rules_sort_order(p_rule_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (SELECT sort_order FROM rules WHERE rule_id = p_rule_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_rules_is_addition
+-- Helper function: Get IsAddition from Rules by RuleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_rules_is_addition(p_rule_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_addition FROM rules WHERE rule_id = p_rule_id);
 $$ LANGUAGE sql STABLE;
 
 -- calc_firing_kinds_name
@@ -521,6 +550,16 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_statements_holds(erb_r1.statement_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.property, ''), '') = 'isGrandparentOf', FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM statements erb_r1 WHERE subject = p_thing_id))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_things_count_of_descendants
+-- Field: Things.CountOfDescendants
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_things_count_of_descendants__compute(p_thing_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_statements_holds(erb_r1.statement_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.property, ''), '') = 'isAncestorOf', FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM statements erb_r1 WHERE subject = p_thing_id))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_things_count_as_place
 -- Field: Things.CountAsPlace
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -698,6 +737,15 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_properties_is_symmetric(p_property_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (SELECT is_symmetric FROM properties WHERE property_id = p_property_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_properties_is_transitive
+-- Helper function: Get IsTransitive from Properties by PropertyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_properties_is_transitive(p_property_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_transitive FROM properties WHERE property_id = p_property_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_properties_sort_order
@@ -1113,64 +1161,124 @@ RETURNS BOOLEAN AS $$
   SELECT ((COALESCE(COALESCE((calc_statements_listed_off_unit(p_statement_id))::NUMERIC, 0) = 1, FALSE) AND COALESCE(COALESCE((SELECT sort_order FROM statements WHERE statement_id = p_statement_id), 0) = COALESCE(calc_statements_next_fact_sort_order(p_statement_id), 0), FALSE)));
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_count_of_inverse_firings
--- Field: Statements.CountOfInverseFirings
+-- calc_statements_count_of_firings_in_round1
+-- Field: Statements.CountOfFiringsInRound1
 -- Type: aggregation | DataType: integer | Returns: INTEGER
 
 
-CREATE OR REPLACE FUNCTION calc_statements_count_of_inverse_firings__compute(p_statement_id TEXT)
+CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round1__compute(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.kind, ''), '') = 'inverse', FALSE) AND COALESCE(calc_firings_first_is_in_effect(erb_r1.firing_id), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE(calc_firings_first_is_in_effect(erb_r1.firing_id), FALSE) AND COALESCE((COALESCE(((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = ''), FALSE) OR COALESCE(calc_firings_second_is_in_effect(erb_r1.firing_id), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_count_of_symmetric_firings
--- Field: Statements.CountOfSymmetricFirings
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_statements_count_of_symmetric_firings__compute(p_statement_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.kind, ''), '') = 'symmetric', FALSE) AND COALESCE(calc_firings_first_is_in_effect(erb_r1.firing_id), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_statements_holds_before_chain
--- Field: Statements.HoldsBeforeChain
+-- calc_statements_holds_after_round1
+-- Field: Statements.HoldsAfterRound1
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_statements_holds_before_chain(p_statement_id TEXT)
+CREATE OR REPLACE FUNCTION calc_statements_holds_after_round1(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_statements_is_in_effect(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_inverse_firings(p_statement_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_statements_count_of_symmetric_firings(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_statements_is_in_effect(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round1(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_count_of_chain_firings
--- Field: Statements.CountOfChainFirings
+-- calc_statements_count_of_firings_in_round2
+-- Field: Statements.CountOfFiringsInRound2
 -- Type: aggregation | DataType: integer | Returns: INTEGER
 
 
-CREATE OR REPLACE FUNCTION calc_statements_count_of_chain_firings__compute(p_statement_id TEXT)
+CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round2__compute(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.kind, ''), '') = 'chain', FALSE) AND COALESCE(calc_firings_first_holds_before_chain(erb_r1.firing_id), FALSE) AND COALESCE(calc_firings_second_holds_before_chain(erb_r1.firing_id), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round1(erb_r1.firing_id) = 'true'), FALSE) AND COALESCE((COALESCE(((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round1(erb_r1.firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_holds_before_typing
--- Field: Statements.HoldsBeforeTyping
+-- calc_statements_holds_after_round2
+-- Field: Statements.HoldsAfterRound2
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_statements_holds_before_typing(p_statement_id TEXT)
+CREATE OR REPLACE FUNCTION calc_statements_holds_after_round2(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_statements_holds_before_chain(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_chain_firings(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE((calc_statements_holds_after_round1(p_statement_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round2(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_count_of_type_firings
--- Field: Statements.CountOfTypeFirings
+-- calc_statements_count_of_firings_in_round3
+-- Field: Statements.CountOfFiringsInRound3
 -- Type: aggregation | DataType: integer | Returns: INTEGER
 
 
-CREATE OR REPLACE FUNCTION calc_statements_count_of_type_firings__compute(p_statement_id TEXT)
+CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round3__compute(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE((COALESCE(COALESCE(NULLIF(erb_r1.kind, ''), '') = 'domain', FALSE) OR COALESCE(COALESCE(NULLIF(erb_r1.kind, ''), '') = 'range', FALSE)), FALSE) AND COALESCE(calc_firings_first_holds_before_typing(erb_r1.firing_id), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round2(erb_r1.firing_id) = 'true'), FALSE) AND COALESCE((COALESCE(((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round2(erb_r1.firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_holds_after_round3
+-- Field: Statements.HoldsAfterRound3
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_statements_holds_after_round3(p_statement_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE((calc_statements_holds_after_round2(p_statement_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round3(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_count_of_firings_in_round4
+-- Field: Statements.CountOfFiringsInRound4
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round4__compute(p_statement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round3(erb_r1.firing_id) = 'true'), FALSE) AND COALESCE((COALESCE(((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round3(erb_r1.firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_holds_after_round4
+-- Field: Statements.HoldsAfterRound4
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_statements_holds_after_round4(p_statement_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE((calc_statements_holds_after_round3(p_statement_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round4(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_count_of_firings_in_round5
+-- Field: Statements.CountOfFiringsInRound5
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round5__compute(p_statement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round4(erb_r1.firing_id) = 'true'), FALSE) AND COALESCE((COALESCE(((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round4(erb_r1.firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_holds_after_round5
+-- Field: Statements.HoldsAfterRound5
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_statements_holds_after_round5(p_statement_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE((calc_statements_holds_after_round4(p_statement_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round5(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_count_of_firings_in_round6
+-- Field: Statements.CountOfFiringsInRound6
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round6__compute(p_statement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round5(erb_r1.firing_id) = 'true'), FALSE) AND COALESCE((COALESCE(((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round5(erb_r1.firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_holds_after_round6
+-- Field: Statements.HoldsAfterRound6
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_statements_holds_after_round6(p_statement_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE((calc_statements_holds_after_round5(p_statement_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round6(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_holds
@@ -1180,7 +1288,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_holds(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_statements_holds_before_typing(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_type_firings(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (calc_statements_holds_after_round6(p_statement_id) = 'true') THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_is_conclusion
@@ -1213,6 +1321,26 @@ RETURNS INTEGER AS $$
   SELECT (CASE WHEN calc_statements_is_conclusion(p_statement_id) THEN (1)::text ELSE (0)::text END)::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_statements_concluded_round
+-- Field: Statements.ConcludedRound
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_statements_concluded_round(p_statement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN calc_statements_is_in_effect(p_statement_id) THEN (0)::text ELSE (CASE WHEN (calc_statements_holds_after_round1(p_statement_id) = 'true') THEN (1)::text ELSE (CASE WHEN (calc_statements_holds_after_round2(p_statement_id) = 'true') THEN (2)::text ELSE (CASE WHEN (calc_statements_holds_after_round3(p_statement_id) = 'true') THEN (3)::text ELSE (CASE WHEN (calc_statements_holds_after_round4(p_statement_id) = 'true') THEN (4)::text ELSE (CASE WHEN (calc_statements_holds_after_round5(p_statement_id) = 'true') THEN (5)::text ELSE (CASE WHEN (calc_statements_holds_after_round6(p_statement_id) = 'true') THEN (6)::text ELSE (0)::text END)::text END)::text END)::text END)::text END)::text END)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_ancestor_unit
+-- Field: Statements.AncestorUnit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_statements_ancestor_unit(p_statement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(calc_statements_holds(p_statement_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(property, '') FROM statements WHERE statement_id = p_statement_id), '') = 'isAncestorOf', FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_statements_parent_unit
 -- Field: Statements.ParentUnit
 -- Type: calculated | DataType: integer | Returns: INTEGER
@@ -1243,14 +1371,14 @@ RETURNS INTEGER AS $$
   SELECT (CASE WHEN (COALESCE(calc_statements_holds(p_statement_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(property, '') FROM statements WHERE statement_id = p_statement_id), '') = 'attends', FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_first_pre_chain_order_key
--- Field: Statements.FirstPreChainOrderKey
+-- calc_statements_first_round_one_order_key
+-- Field: Statements.FirstRoundOneOrderKey
 -- Type: aggregation | DataType: number | Returns: NUMERIC
 
 
-CREATE OR REPLACE FUNCTION calc_statements_first_pre_chain_order_key(p_statement_id TEXT)
+CREATE OR REPLACE FUNCTION calc_statements_first_round_one_order_key__compute(p_statement_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COALESCE(MIN((((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_first_sort_order(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(10, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_kind_sort_order(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0)))::numeric))::numeric)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id AND ((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_inverse_fired_unit(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_symmetric_fired_unit(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0)))::integer))::integer = 1))::numeric;
+  SELECT ((SELECT COALESCE(MIN((((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_first_sort_order(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(10, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_kind_sort_order(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0)))::numeric))::numeric)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id AND ((SELECT (CASE WHEN (COALESCE(COALESCE((calc_firings_fired_in_round1_unit(erb_r1.firing_id))::NUMERIC, 0) = 1, FALSE) AND COALESCE(((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = ''), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer = 1))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_snap_position
@@ -1260,7 +1388,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_snap_position(p_statement_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (CASE WHEN calc_statements_is_in_effect(p_statement_id) THEN ((SELECT sort_order FROM statements WHERE statement_id = p_statement_id))::text ELSE (CASE WHEN calc_statements_holds_before_chain(p_statement_id) THEN ((COALESCE(100000, 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_statements_first_pre_chain_order_key(p_statement_id)) AS v OFFSET 0) __safe_numeric), 0)))::text ELSE (0)::text END)::text END)::numeric;
+  WITH __erb_dedup_v1 AS (SELECT calc_statements_first_round_one_order_key(p_statement_id) AS val) SELECT (CASE WHEN calc_statements_is_in_effect(p_statement_id) THEN ((SELECT sort_order FROM statements WHERE statement_id = p_statement_id))::text ELSE (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 0 THEN ((COALESCE(100000, 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT val FROM __erb_dedup_v1)) AS v OFFSET 0) __safe_numeric), 0)))::text ELSE (CASE WHEN calc_statements_holds(p_statement_id) THEN ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_statements_concluded_round(p_statement_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(1000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT sort_order FROM statements WHERE statement_id = p_statement_id)) AS v OFFSET 0) __safe_numeric), 0)))::text ELSE (0)::text END)::text END)::text END)::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_first_fired_order_key
@@ -1268,9 +1396,9 @@ $$ LANGUAGE sql STABLE;
 -- Type: aggregation | DataType: number | Returns: NUMERIC
 
 
-CREATE OR REPLACE FUNCTION calc_statements_first_fired_order_key(p_statement_id TEXT)
+CREATE OR REPLACE FUNCTION calc_statements_first_fired_order_key__compute(p_statement_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COALESCE(MIN((((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_round(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(1000000000000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_first_snap_position(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(100000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_kind_sort_order(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(10000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN ((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = '') THEN (0)::text ELSE (calc_firings_second_snap_position(erb_r1.firing_id))::text END) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::numeric))::numeric)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id AND ((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_inverse_fired_unit(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_symmetric_fired_unit(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_chain_fired_unit(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_type_fired_unit(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer))::integer = 1))::numeric;
+  SELECT ((SELECT COALESCE(MIN((((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_round(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(1000000000000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_first_snap_position(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(100000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_kind_sort_order(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(10000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN ((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = '') THEN (0)::text ELSE (calc_firings_second_snap_position(erb_r1.firing_id))::text END) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::numeric))::numeric)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id AND ((SELECT (calc_firings_fired_in_round6_unit(erb_r1.firing_id))::integer))::integer = 1))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_count_of_chosen_firings
@@ -1341,6 +1469,26 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_statements_is_in_contradiction(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT ((COALESCE(COALESCE((calc_statements_count_of_violations_as_first(p_statement_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_statements_count_of_violations_as_second(p_statement_id))::NUMERIC, 0) > 0, FALSE)));
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_count_of_pending_firings
+-- Field: Statements.CountOfPendingFirings
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_statements_count_of_pending_firings__compute(p_statement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE(calc_firings_first_holds(erb_r1.firing_id), FALSE) AND COALESCE((COALESCE(((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = ''), FALSE) OR COALESCE(calc_firings_second_holds(erb_r1.firing_id), FALSE)), FALSE) AND COALESCE(NOT (COALESCE(calc_firings_target_holds(erb_r1.firing_id), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_pending_unit
+-- Field: Statements.PendingUnit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_statements_pending_unit(p_statement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN COALESCE((calc_statements_count_of_pending_firings(p_statement_id))::NUMERIC, 0) > 0 THEN (1)::text ELSE (0)::text END)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_rule_enabled
@@ -1497,39 +1645,6 @@ RETURNS BOOLEAN AS $$
   SELECT calc_statements_is_in_effect((SELECT first FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_firings_first_holds_before_chain
--- Field: Firings.FirstHoldsBeforeChain
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: HoldsBeforeChain from related Statements
-
-
-CREATE OR REPLACE FUNCTION calc_firings_first_holds_before_chain(p_firing_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds_before_chain((SELECT first FROM firings WHERE firing_id = p_firing_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_firings_second_holds_before_chain
--- Field: Firings.SecondHoldsBeforeChain
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: HoldsBeforeChain from related Statements
-
-
-CREATE OR REPLACE FUNCTION calc_firings_second_holds_before_chain(p_firing_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds_before_chain((SELECT second FROM firings WHERE firing_id = p_firing_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_firings_first_holds_before_typing
--- Field: Firings.FirstHoldsBeforeTyping
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: HoldsBeforeTyping from related Statements
-
-
-CREATE OR REPLACE FUNCTION calc_firings_first_holds_before_typing(p_firing_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds_before_typing((SELECT first FROM firings WHERE firing_id = p_firing_id));
-$$ LANGUAGE sql STABLE;
-
 -- calc_firings_first_property
 -- Field: Firings.FirstProperty
 -- Type: lookup | DataType: string | Returns: TEXT
@@ -1583,6 +1698,160 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_firings_second_is_in_effect(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT calc_statements_is_in_effect((SELECT second FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_first_holds_after_round1
+-- Field: Firings.FirstHoldsAfterRound1
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound1 from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_first_holds_after_round1(p_firing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_statements_holds_after_round1((SELECT first FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_second_holds_after_round1
+-- Field: Firings.SecondHoldsAfterRound1
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound1 from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_second_holds_after_round1(p_firing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_statements_holds_after_round1((SELECT second FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_first_holds_after_round2
+-- Field: Firings.FirstHoldsAfterRound2
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound2 from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_first_holds_after_round2(p_firing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_statements_holds_after_round2((SELECT first FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_second_holds_after_round2
+-- Field: Firings.SecondHoldsAfterRound2
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound2 from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_second_holds_after_round2(p_firing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_statements_holds_after_round2((SELECT second FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_first_holds_after_round3
+-- Field: Firings.FirstHoldsAfterRound3
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound3 from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_first_holds_after_round3(p_firing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_statements_holds_after_round3((SELECT first FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_second_holds_after_round3
+-- Field: Firings.SecondHoldsAfterRound3
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound3 from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_second_holds_after_round3(p_firing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_statements_holds_after_round3((SELECT second FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_first_holds_after_round4
+-- Field: Firings.FirstHoldsAfterRound4
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound4 from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_first_holds_after_round4(p_firing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_statements_holds_after_round4((SELECT first FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_second_holds_after_round4
+-- Field: Firings.SecondHoldsAfterRound4
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound4 from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_second_holds_after_round4(p_firing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_statements_holds_after_round4((SELECT second FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_first_holds_after_round5
+-- Field: Firings.FirstHoldsAfterRound5
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound5 from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_first_holds_after_round5(p_firing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_statements_holds_after_round5((SELECT first FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_second_holds_after_round5
+-- Field: Firings.SecondHoldsAfterRound5
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound5 from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_second_holds_after_round5(p_firing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_statements_holds_after_round5((SELECT second FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_first_holds
+-- Field: Firings.FirstHolds
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: Holds from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_first_holds(p_firing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_statements_holds((SELECT first FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_second_holds
+-- Field: Firings.SecondHolds
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: Holds from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_second_holds(p_firing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_statements_holds((SELECT second FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_target_holds
+-- Field: Firings.TargetHolds
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: Holds from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_target_holds(p_firing_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_statements_holds((SELECT target FROM firings WHERE firing_id = p_firing_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_target_property
+-- Field: Firings.TargetProperty
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Property from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_firings_target_property(p_firing_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT property::text FROM statements WHERE statement_id = (SELECT target FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_first_snap_position
@@ -1670,44 +1939,94 @@ RETURNS INTEGER AS $$
   SELECT (SELECT sort_order FROM statements WHERE statement_id = p_statement_id);
 $$ LANGUAGE sql STABLE;
 
--- calc_firings_inverse_fired_unit
--- Field: Firings.InverseFiredUnit
+-- calc_firings_fired_in_round1_unit
+-- Field: Firings.FiredInRound1Unit
 -- Type: calculated | DataType: integer | Returns: INTEGER
 
 
-CREATE OR REPLACE FUNCTION calc_firings_inverse_fired_unit(p_firing_id TEXT)
+CREATE OR REPLACE FUNCTION calc_firings_fired_in_round1_unit(p_firing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'inverse', FALSE) AND COALESCE(calc_firings_first_is_in_effect(p_firing_id), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE(calc_firings_first_is_in_effect(p_firing_id), FALSE) AND COALESCE((COALESCE((((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id)) IS NULL OR ((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id))::text = ''), FALSE) OR COALESCE(calc_firings_second_is_in_effect(p_firing_id), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_firings_symmetric_fired_unit
--- Field: Firings.SymmetricFiredUnit
+-- calc_firings_fired_in_round2_unit
+-- Field: Firings.FiredInRound2Unit
 -- Type: calculated | DataType: integer | Returns: INTEGER
 
 
-CREATE OR REPLACE FUNCTION calc_firings_symmetric_fired_unit(p_firing_id TEXT)
+CREATE OR REPLACE FUNCTION calc_firings_fired_in_round2_unit(p_firing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'symmetric', FALSE) AND COALESCE(calc_firings_first_is_in_effect(p_firing_id), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round1(p_firing_id) = 'true'), FALSE) AND COALESCE((COALESCE((((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id)) IS NULL OR ((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round1(p_firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_firings_chain_fired_unit
--- Field: Firings.ChainFiredUnit
+-- calc_firings_fired_in_round3_unit
+-- Field: Firings.FiredInRound3Unit
 -- Type: calculated | DataType: integer | Returns: INTEGER
 
 
-CREATE OR REPLACE FUNCTION calc_firings_chain_fired_unit(p_firing_id TEXT)
+CREATE OR REPLACE FUNCTION calc_firings_fired_in_round3_unit(p_firing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'chain', FALSE) AND COALESCE(calc_firings_first_holds_before_chain(p_firing_id), FALSE) AND COALESCE(calc_firings_second_holds_before_chain(p_firing_id), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round2(p_firing_id) = 'true'), FALSE) AND COALESCE((COALESCE((((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id)) IS NULL OR ((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round2(p_firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_firings_type_fired_unit
--- Field: Firings.TypeFiredUnit
+-- calc_firings_fired_in_round4_unit
+-- Field: Firings.FiredInRound4Unit
 -- Type: calculated | DataType: integer | Returns: INTEGER
 
 
-CREATE OR REPLACE FUNCTION calc_firings_type_fired_unit(p_firing_id TEXT)
+CREATE OR REPLACE FUNCTION calc_firings_fired_in_round4_unit(p_firing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE((COALESCE(COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'domain', FALSE) OR COALESCE(COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'range', FALSE)), FALSE) AND COALESCE(calc_firings_first_holds_before_typing(p_firing_id), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round3(p_firing_id) = 'true'), FALSE) AND COALESCE((COALESCE((((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id)) IS NULL OR ((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round3(p_firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_fired_in_round5_unit
+-- Field: Firings.FiredInRound5Unit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_firings_fired_in_round5_unit(p_firing_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round4(p_firing_id) = 'true'), FALSE) AND COALESCE((COALESCE((((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id)) IS NULL OR ((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round4(p_firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_fired_in_round6_unit
+-- Field: Firings.FiredInRound6Unit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_firings_fired_in_round6_unit(p_firing_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round5(p_firing_id) = 'true'), FALSE) AND COALESCE((COALESCE((((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id)) IS NULL OR ((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round5(p_firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_round_one_single_fired_unit
+-- Field: Firings.RoundOneSingleFiredUnit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_firings_round_one_single_fired_unit(p_firing_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((calc_firings_fired_in_round1_unit(p_firing_id))::NUMERIC, 0) = 1, FALSE) AND COALESCE((((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id)) IS NULL OR ((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id))::text = ''), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_round_one_order_key
+-- Field: Firings.RoundOneOrderKey
+-- Type: calculated | DataType: number | Returns: NUMERIC
+
+
+CREATE OR REPLACE FUNCTION calc_firings_round_one_order_key(p_firing_id TEXT)
+RETURNS NUMERIC AS $$
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_first_sort_order(p_firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(10, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_kind_sort_order(p_firing_id)) AS v OFFSET 0) __safe_numeric), 0)))::numeric;
+$$ LANGUAGE sql STABLE;
+
+-- calc_firings_pending_unit
+-- Field: Firings.PendingUnit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_firings_pending_unit(p_firing_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE(calc_firings_first_holds(p_firing_id), FALSE) AND COALESCE((COALESCE((((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id)) IS NULL OR ((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id))::text = ''), FALSE) OR COALESCE(calc_firings_second_holds(p_firing_id), FALSE)), FALSE) AND COALESCE(NOT (COALESCE(calc_firings_target_holds(p_firing_id), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_fired_unit
@@ -1717,27 +2036,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_fired_unit(p_firing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_inverse_fired_unit(p_firing_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_symmetric_fired_unit(p_firing_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_chain_fired_unit(p_firing_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_type_fired_unit(p_firing_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_firings_pre_chain_fired_unit
--- Field: Firings.PreChainFiredUnit
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_firings_pre_chain_fired_unit(p_firing_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_inverse_fired_unit(p_firing_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_symmetric_fired_unit(p_firing_id)) AS v OFFSET 0) __safe_numeric), 0)))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_firings_pre_chain_order_key
--- Field: Firings.PreChainOrderKey
--- Type: calculated | DataType: number | Returns: NUMERIC
-
-
-CREATE OR REPLACE FUNCTION calc_firings_pre_chain_order_key(p_firing_id TEXT)
-RETURNS NUMERIC AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_first_sort_order(p_firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(10, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_kind_sort_order(p_firing_id)) AS v OFFSET 0) __safe_numeric), 0)))::numeric;
+  SELECT (calc_firings_fired_in_round6_unit(p_firing_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_round
@@ -1747,7 +2046,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_round(p_firing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'chain', FALSE) AND COALESCE(NOT (COALESCE((COALESCE(calc_firings_first_is_in_effect(p_firing_id), FALSE) AND COALESCE(calc_firings_second_is_in_effect(p_firing_id), FALSE)), FALSE)), FALSE)) THEN (2)::text ELSE (1)::text END)::integer;
+  SELECT (CASE WHEN COALESCE((calc_firings_fired_in_round1_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (1)::text ELSE (CASE WHEN COALESCE((calc_firings_fired_in_round2_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (2)::text ELSE (CASE WHEN COALESCE((calc_firings_fired_in_round3_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (3)::text ELSE (CASE WHEN COALESCE((calc_firings_fired_in_round4_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (4)::text ELSE (CASE WHEN COALESCE((calc_firings_fired_in_round5_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (5)::text ELSE (CASE WHEN COALESCE((calc_firings_fired_in_round6_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (6)::text ELSE (0)::text END)::text END)::text END)::text END)::text END)::text END)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_order_key
@@ -1787,7 +2086,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_card_text(p_firing_id TEXT)
 RETURNS TEXT AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_firings_first_property(p_firing_id) AS val) SELECT (CASE WHEN calc_firings_is_chosen(p_firing_id) THEN (CONCAT('Worked out by the ', calc_firings_kind_wording(p_firing_id), ' from “', calc_firings_first_words(p_firing_id), '”', CASE WHEN COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'chain' THEN (CONCAT(' and “', calc_firings_second_words(p_firing_id), '”'))::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'domain' THEN (CONCAT(' and “', (SELECT val FROM __erb_dedup_v1), ' has domain ', calc_firings_first_property_domain_class(p_firing_id), '”'))::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'range' THEN (CONCAT(' and “', (SELECT val FROM __erb_dedup_v1), ' has range ', calc_firings_first_property_range_class(p_firing_id), '”'))::text ELSE ('')::text END)::text END)::text END, '.'))::text ELSE ('')::text END)::text;
+  WITH __erb_dedup_v1 AS (SELECT calc_firings_first_property(p_firing_id) AS val) SELECT (CASE WHEN calc_firings_is_chosen(p_firing_id) THEN (CONCAT('Worked out by the ', calc_firings_kind_wording(p_firing_id), ' from “', calc_firings_first_words(p_firing_id), '”', CASE WHEN (COALESCE(COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'chain', FALSE) OR COALESCE(COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'transitive', FALSE)) THEN (CONCAT(' and “', calc_firings_second_words(p_firing_id), '”'))::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'domain' THEN (CONCAT(' and “', (SELECT val FROM __erb_dedup_v1), ' has domain ', calc_firings_first_property_domain_class(p_firing_id), '”'))::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'range' THEN (CONCAT(' and “', (SELECT val FROM __erb_dedup_v1), ' has range ', calc_firings_first_property_range_class(p_firing_id), '”'))::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(kind, '') FROM firings WHERE firing_id = p_firing_id), '') = 'subproperty' THEN (CONCAT(' and “', (SELECT val FROM __erb_dedup_v1), ' is a subproperty of ', calc_firings_target_property(p_firing_id), '”'))::text ELSE ('')::text END)::text END)::text END)::text END, '.'))::text ELSE ('')::text END)::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_name
@@ -1883,6 +2182,135 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_disjoint_checks_name(p_disjoint_check_id TEXT)
 RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(disjoint_check_id, '') FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_vocabularies_name
+-- Field: Vocabularies.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_vocabularies_name(p_vocabulary_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM vocabularies WHERE vocabulary_id = p_vocabulary_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_vocabularies_count_of_links
+-- Field: Vocabularies.CountOfLinks
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_vocabularies_count_of_links(p_vocabulary_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM vocabulary_links WHERE vocabulary = (SELECT NULLIF(vocabulary_id, '') FROM vocabularies WHERE vocabulary_id = p_vocabulary_id)))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_vocabulary_links_namespace
+-- Field: VocabularyLinks.Namespace
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Namespace from related Vocabularies
+
+
+CREATE OR REPLACE FUNCTION calc_vocabulary_links_namespace(p_vocabulary_link_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT namespace::text FROM vocabularies WHERE vocabulary_id = (SELECT vocabulary FROM vocabulary_links WHERE vocabulary_link_id = p_vocabulary_link_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_vocabulary_links_thing_label
+-- Field: VocabularyLinks.ThingLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Label from related Things
+
+
+CREATE OR REPLACE FUNCTION calc_vocabulary_links_thing_label(p_vocabulary_link_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label::text FROM things WHERE thing_id = (SELECT thing FROM vocabulary_links WHERE vocabulary_link_id = p_vocabulary_link_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_vocabulary_links_property_label
+-- Field: VocabularyLinks.PropertyLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Label from related Properties
+
+
+CREATE OR REPLACE FUNCTION calc_vocabulary_links_property_label(p_vocabulary_link_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label::text FROM properties WHERE property_id = (SELECT property FROM vocabulary_links WHERE vocabulary_link_id = p_vocabulary_link_id));
+$$ LANGUAGE sql STABLE;
+
+-- get_vocabularies_label
+-- Helper function: Get Label from Vocabularies by VocabularyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_vocabularies_label(p_vocabulary_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_vocabularies_namespace
+-- Helper function: Get Namespace from Vocabularies by VocabularyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_vocabularies_namespace(p_vocabulary_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT namespace FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_vocabularies_homepage
+-- Helper function: Get Homepage from Vocabularies by VocabularyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_vocabularies_homepage(p_vocabulary_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT homepage FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_vocabularies_sort_order
+-- Helper function: Get SortOrder from Vocabularies by VocabularyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_vocabularies_sort_order(p_vocabulary_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
+$$ LANGUAGE sql STABLE;
+
+-- calc_vocabulary_links_iri
+-- Field: VocabularyLinks.Iri
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_vocabulary_links_iri(p_vocabulary_link_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT(calc_vocabulary_links_namespace(p_vocabulary_link_id), (SELECT NULLIF(local_name, '') FROM vocabulary_links WHERE vocabulary_link_id = p_vocabulary_link_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_vocabulary_links_curie
+-- Field: VocabularyLinks.Curie
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_vocabulary_links_curie(p_vocabulary_link_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT((SELECT NULLIF(vocabulary, '') FROM vocabulary_links WHERE vocabulary_link_id = p_vocabulary_link_id), ':', (SELECT NULLIF(local_name, '') FROM vocabulary_links WHERE vocabulary_link_id = p_vocabulary_link_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_vocabulary_links_term_label
+-- Field: VocabularyLinks.TermLabel
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_vocabulary_links_term_label(p_vocabulary_link_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CASE WHEN (((SELECT NULLIF(thing, '') FROM vocabulary_links WHERE vocabulary_link_id = p_vocabulary_link_id)) IS NULL OR ((SELECT NULLIF(thing, '') FROM vocabulary_links WHERE vocabulary_link_id = p_vocabulary_link_id))::text = '') THEN (calc_vocabulary_links_property_label(p_vocabulary_link_id))::text ELSE (calc_vocabulary_links_thing_label(p_vocabulary_link_id))::text END)::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_vocabulary_links_name
+-- Field: VocabularyLinks.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_vocabulary_links_name(p_vocabulary_link_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT(calc_vocabulary_links_term_label(p_vocabulary_link_id), ' ', (SELECT NULLIF(relation, '') FROM vocabulary_links WHERE vocabulary_link_id = p_vocabulary_link_id), ' ', calc_vocabulary_links_curie(p_vocabulary_link_id)))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_scenarios_graph_has_facts_to_add
@@ -2662,36 +3090,76 @@ RETURNS BOOLEAN AS $$
               ELSE calc_statements_is_in_effect__compute(p_statement_id) END;
 $$ LANGUAGE sql STABLE;
 
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_inverse_firings (id TEXT PRIMARY KEY, val INTEGER);
-CREATE OR REPLACE FUNCTION calc_statements_count_of_inverse_firings(p_statement_id TEXT)
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_firings_in_round1 (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round1(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_inverse_firings WHERE id = p_statement_id::text)
-              THEN (SELECT val FROM erb_memo_statements_count_of_inverse_firings WHERE id = p_statement_id::text)
-              ELSE calc_statements_count_of_inverse_firings__compute(p_statement_id) END;
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round1 WHERE id = p_statement_id::text)
+              THEN (SELECT val FROM erb_memo_statements_count_of_firings_in_round1 WHERE id = p_statement_id::text)
+              ELSE calc_statements_count_of_firings_in_round1__compute(p_statement_id) END;
 $$ LANGUAGE sql STABLE;
 
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_symmetric_firings (id TEXT PRIMARY KEY, val INTEGER);
-CREATE OR REPLACE FUNCTION calc_statements_count_of_symmetric_firings(p_statement_id TEXT)
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_firings_in_round2 (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round2(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_symmetric_firings WHERE id = p_statement_id::text)
-              THEN (SELECT val FROM erb_memo_statements_count_of_symmetric_firings WHERE id = p_statement_id::text)
-              ELSE calc_statements_count_of_symmetric_firings__compute(p_statement_id) END;
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round2 WHERE id = p_statement_id::text)
+              THEN (SELECT val FROM erb_memo_statements_count_of_firings_in_round2 WHERE id = p_statement_id::text)
+              ELSE calc_statements_count_of_firings_in_round2__compute(p_statement_id) END;
 $$ LANGUAGE sql STABLE;
 
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_chain_firings (id TEXT PRIMARY KEY, val INTEGER);
-CREATE OR REPLACE FUNCTION calc_statements_count_of_chain_firings(p_statement_id TEXT)
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_firings_in_round3 (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round3(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_chain_firings WHERE id = p_statement_id::text)
-              THEN (SELECT val FROM erb_memo_statements_count_of_chain_firings WHERE id = p_statement_id::text)
-              ELSE calc_statements_count_of_chain_firings__compute(p_statement_id) END;
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round3 WHERE id = p_statement_id::text)
+              THEN (SELECT val FROM erb_memo_statements_count_of_firings_in_round3 WHERE id = p_statement_id::text)
+              ELSE calc_statements_count_of_firings_in_round3__compute(p_statement_id) END;
 $$ LANGUAGE sql STABLE;
 
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_type_firings (id TEXT PRIMARY KEY, val INTEGER);
-CREATE OR REPLACE FUNCTION calc_statements_count_of_type_firings(p_statement_id TEXT)
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_firings_in_round4 (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round4(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_type_firings WHERE id = p_statement_id::text)
-              THEN (SELECT val FROM erb_memo_statements_count_of_type_firings WHERE id = p_statement_id::text)
-              ELSE calc_statements_count_of_type_firings__compute(p_statement_id) END;
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round4 WHERE id = p_statement_id::text)
+              THEN (SELECT val FROM erb_memo_statements_count_of_firings_in_round4 WHERE id = p_statement_id::text)
+              ELSE calc_statements_count_of_firings_in_round4__compute(p_statement_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_firings_in_round5 (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round5(p_statement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round5 WHERE id = p_statement_id::text)
+              THEN (SELECT val FROM erb_memo_statements_count_of_firings_in_round5 WHERE id = p_statement_id::text)
+              ELSE calc_statements_count_of_firings_in_round5__compute(p_statement_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_firings_in_round6 (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round6(p_statement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round6 WHERE id = p_statement_id::text)
+              THEN (SELECT val FROM erb_memo_statements_count_of_firings_in_round6 WHERE id = p_statement_id::text)
+              ELSE calc_statements_count_of_firings_in_round6__compute(p_statement_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_count_of_pending_firings (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_statements_count_of_pending_firings(p_statement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_count_of_pending_firings WHERE id = p_statement_id::text)
+              THEN (SELECT val FROM erb_memo_statements_count_of_pending_firings WHERE id = p_statement_id::text)
+              ELSE calc_statements_count_of_pending_firings__compute(p_statement_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_first_round_one_order_key (id TEXT PRIMARY KEY, val NUMERIC);
+CREATE OR REPLACE FUNCTION calc_statements_first_round_one_order_key(p_statement_id TEXT)
+RETURNS NUMERIC AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_first_round_one_order_key WHERE id = p_statement_id::text)
+              THEN (SELECT val FROM erb_memo_statements_first_round_one_order_key WHERE id = p_statement_id::text)
+              ELSE calc_statements_first_round_one_order_key__compute(p_statement_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_statements_first_fired_order_key (id TEXT PRIMARY KEY, val NUMERIC);
+CREATE OR REPLACE FUNCTION calc_statements_first_fired_order_key(p_statement_id TEXT)
+RETURNS NUMERIC AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_statements_first_fired_order_key WHERE id = p_statement_id::text)
+              THEN (SELECT val FROM erb_memo_statements_first_fired_order_key WHERE id = p_statement_id::text)
+              ELSE calc_statements_first_fired_order_key__compute(p_statement_id) END;
 $$ LANGUAGE sql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_things_count_as_place (id TEXT PRIMARY KEY, val INTEGER);
@@ -2716,6 +3184,14 @@ RETURNS INTEGER AS $$
   SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_things_count_of_grandchildren WHERE id = p_thing_id::text)
               THEN (SELECT val FROM erb_memo_things_count_of_grandchildren WHERE id = p_thing_id::text)
               ELSE calc_things_count_of_grandchildren__compute(p_thing_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_things_count_of_descendants (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_things_count_of_descendants(p_thing_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_things_count_of_descendants WHERE id = p_thing_id::text)
+              THEN (SELECT val FROM erb_memo_things_count_of_descendants WHERE id = p_thing_id::text)
+              ELSE calc_things_count_of_descendants__compute(p_thing_id) END;
 $$ LANGUAGE sql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_things_count_as_subject (id TEXT PRIMARY KEY, val INTEGER);
@@ -2756,6 +3232,14 @@ RETURNS INTEGER AS $$
   SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_violations WHERE id = p_graph_id::text)
               THEN (SELECT val FROM erb_memo_graphs_count_of_violations WHERE id = p_graph_id::text)
               ELSE calc_graphs_count_of_violations__compute(p_graph_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_graphs_count_of_pending_conclusions (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_graphs_count_of_pending_conclusions(p_graph_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_pending_conclusions WHERE id = p_graph_id::text)
+              THEN (SELECT val FROM erb_memo_graphs_count_of_pending_conclusions WHERE id = p_graph_id::text)
+              ELSE calc_graphs_count_of_pending_conclusions__compute(p_graph_id) END;
 $$ LANGUAGE sql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_graphs_count_of_facts_to_add (id TEXT PRIMARY KEY, val INTEGER);
@@ -2802,18 +3286,25 @@ CREATE OR REPLACE FUNCTION erb_memo_invalidate() RETURNS trigger LANGUAGE plpgsq
 BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_firings_rule_enabled) THEN DELETE FROM erb_memo_firings_rule_enabled; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_statements_is_in_effect) THEN DELETE FROM erb_memo_statements_is_in_effect; END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_statements_count_of_inverse_firings) THEN DELETE FROM erb_memo_statements_count_of_inverse_firings; END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_statements_count_of_symmetric_firings) THEN DELETE FROM erb_memo_statements_count_of_symmetric_firings; END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_statements_count_of_chain_firings) THEN DELETE FROM erb_memo_statements_count_of_chain_firings; END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_statements_count_of_type_firings) THEN DELETE FROM erb_memo_statements_count_of_type_firings; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round1) THEN DELETE FROM erb_memo_statements_count_of_firings_in_round1; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round2) THEN DELETE FROM erb_memo_statements_count_of_firings_in_round2; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round3) THEN DELETE FROM erb_memo_statements_count_of_firings_in_round3; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round4) THEN DELETE FROM erb_memo_statements_count_of_firings_in_round4; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round5) THEN DELETE FROM erb_memo_statements_count_of_firings_in_round5; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_statements_count_of_firings_in_round6) THEN DELETE FROM erb_memo_statements_count_of_firings_in_round6; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_statements_count_of_pending_firings) THEN DELETE FROM erb_memo_statements_count_of_pending_firings; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_statements_first_round_one_order_key) THEN DELETE FROM erb_memo_statements_first_round_one_order_key; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_statements_first_fired_order_key) THEN DELETE FROM erb_memo_statements_first_fired_order_key; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_things_count_as_place) THEN DELETE FROM erb_memo_things_count_as_place; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_things_count_of_children) THEN DELETE FROM erb_memo_things_count_of_children; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_things_count_of_grandchildren) THEN DELETE FROM erb_memo_things_count_of_grandchildren; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_things_count_of_descendants) THEN DELETE FROM erb_memo_things_count_of_descendants; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_things_count_as_subject) THEN DELETE FROM erb_memo_things_count_as_subject; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_things_count_as_object) THEN DELETE FROM erb_memo_things_count_as_object; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_stated_facts) THEN DELETE FROM erb_memo_graphs_count_of_stated_facts; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_conclusions) THEN DELETE FROM erb_memo_graphs_count_of_conclusions; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_violations) THEN DELETE FROM erb_memo_graphs_count_of_violations; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_pending_conclusions) THEN DELETE FROM erb_memo_graphs_count_of_pending_conclusions; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_graphs_count_of_facts_to_add) THEN DELETE FROM erb_memo_graphs_count_of_facts_to_add; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_graphs_next_fact_sort_order) THEN DELETE FROM erb_memo_graphs_next_fact_sort_order; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_graphs_max_activation_seq) THEN DELETE FROM erb_memo_graphs_max_activation_seq; END IF;
@@ -2851,6 +3342,8 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON firings;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON firings FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON disjoint_checks;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON disjoint_checks FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON vocabularies;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON vocabulary_links;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenarios;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_fact_changes;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_rule_settings;
