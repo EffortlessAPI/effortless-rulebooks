@@ -376,6 +376,94 @@ from shared import (
 )
 
 
+# =============================================================================
+# THE CLOCK: every substrate is run at the instant the answer key is as of
+# =============================================================================
+# A field that reads NOW() or TODAY() has a different right answer every day. The rulebook records the instant
+# its stored answers are as of (`__meta__` answer-key-as-of, orchestration/answer_key_clock.py, written by
+# regenerate-answer-keys.sh), and every substrate is run pinned to it. Until 2026-12-02 nothing was pinned and
+# nothing recorded the instant, so such a cell was green on the day the key was made and never again
+# (scripts/tests/test_answer_key_clock.py; root finding cr-27-11).
+import answer_key_clock
+
+_CLOCK_UNREAD = object()
+# The instant this run is pinned to; None when the rulebook records none. Read once, from the rulebook itself.
+ANSWER_KEY_AS_OF = _CLOCK_UNREAD
+
+# Engines whose clock is fixed when their step is BUILT: the workbook's stored values are calculated by the tool,
+# and the OWL rules carry NOW() as the tool wrote it. They are pinned only when the step was built with
+# -p formula_now=<the same instant>; a run cannot pin them.
+CLOCK_FIXED_AT_BUILD = {"effortless-xlsx", "effortless-owl"}
+# Engines known to read the pin at run time: Postgres reads erb.now, the generated runtimes read FORMULA_NOW.
+CLOCK_READ_AT_RUN = {"effortless-postgres", "effortless-python", "effortless-golang", "effortless-typescript",
+                     "effortless-entity-framework", "effortless-cobol"}
+
+
+def answer_key_instant(rulebook: dict):
+    """The instant the rulebook's stored answers are as of, or None. A row that is not an instant is an error."""
+    return answer_key_clock.read(rulebook)
+
+
+def pinned_instant():
+    global ANSWER_KEY_AS_OF
+    if ANSWER_KEY_AS_OF is _CLOCK_UNREAD:
+        ANSWER_KEY_AS_OF = answer_key_instant(load_rulebook())
+    return ANSWER_KEY_AS_OF
+
+
+def clock_environment(instant, env) -> dict:
+    """What a substrate's environment gains so that it computes at `instant`: FORMULA_NOW for the generated
+    runtimes and the formula engine, and erb.now on every Postgres connection the substrate opens (PGOPTIONS:
+    that session only; the project's database is never altered, the running app reads it)."""
+    if not instant:
+        return {}
+    pin = f"-c erb.now={instant}"
+    already = (env.get("PGOPTIONS") or "").strip()
+    return {"FORMULA_NOW": instant, "PGOPTIONS": f"{already} {pin}".strip() if pin not in already else already}
+
+
+def say_how_the_clock_is_pinned(rulebook: dict, steps) -> None:
+    """Say, once and before anything is graded, how this run stands with the clock. Nothing is said for a
+    rulebook that never reads it."""
+    fields = answer_key_clock.clock_fields(rulebook)
+    hand_written = answer_key_clock.unpinned_customizations(rulebook)
+    if not fields and not hand_written:
+        return
+    instant = answer_key_instant(rulebook)
+    shown = ", ".join(fields[:12]) + (f" and {len(fields) - 12} more" if len(fields) > 12 else "")
+    if fields and not instant:
+        print(f"CLOCK: {len(fields)} field(s) read NOW() or TODAY() and the rulebook records no {answer_key_clock.KEY}: {shown}.", flush=True)
+        print("  Their stored answers are as of an instant nobody recorded, so no substrate can be asked the same question:", flush=True)
+        print("  expect them to differ. `ERB_DOMAIN=<slug> bash orchestration/regenerate-answer-keys.sh` computes the answers", flush=True)
+        print("  at one instant and records it.", flush=True)
+    elif fields:
+        pinned, not_pinned, told = [], [], []
+        for step in steps:
+            command = (step.step.get("CommandLine") or "")
+            if step.substrate in CLOCK_READ_AT_RUN:
+                pinned.append(step.substrate)
+            elif step.substrate in CLOCK_FIXED_AT_BUILD:
+                if f"formula_now={instant}" in command:
+                    pinned.append(f"{step.substrate} (built with formula_now={instant})")
+                else:
+                    not_pinned.append(f"{step.substrate} (its clock is fixed when its step is built: name "
+                                      f"-p formula_now={instant} on the {step.tool} step and build it)")
+            else:
+                told.append(step.substrate)
+        print(f"CLOCK: {len(fields)} field(s) read NOW() or TODAY(): {shown}. The answer key is as of {instant}.", flush=True)
+        if pinned:
+            print(f"  pinned to it: {', '.join(pinned)}", flush=True)
+        if not_pinned:
+            print(f"  NOT pinned: {'; '.join(not_pinned)}", flush=True)
+        if told:
+            print(f"  given it, and not known to read it (open-source engines): {', '.join(told)}", flush=True)
+    if hand_written:
+        print(f"CLOCK: {len(hand_written)} customization(s) read the database's clock themselves and cannot be pinned: "
+              f"{', '.join(hand_written[:12])}. Hand-written SQL that is to be pinned reads the clock as the generated SQL does "
+              f"(erb.now first).", flush=True)
+    print(flush=True)
+
+
 def discover_views(conn) -> list:
     """Query postgres for all vw_* views"""
     cur = conn.cursor()
@@ -906,6 +994,8 @@ def run_substrate_test(substrate_name: str) -> tuple:
         # _resolve_rulebook_path above has already rejected an absent or
         # ambiguous hub, so this is the resolved answer rather than a hint.
         env["ERB_RULEBOOK_PATH"] = RULEBOOK_PATH
+        # The substrate computes at the instant the answer key is as of (see THE CLOCK above).
+        env.update(clock_environment(pinned_instant(), env))
         result = subprocess.run(
             ["bash", script_path],
             cwd=substrate_dir,
@@ -2288,6 +2378,17 @@ def main():
         print("NOTHING TO GRADE: this rulebook has no calculated, lookup or aggregation field on a table that has a row.", flush=True)
         print("No substrate was run, and no result is recorded.", flush=True)
         sys.exit(EXIT_NOTHING_TO_GRADE)
+
+    # The clock: which fields read it, the instant the answer key is as of, and which engines the pin reaches.
+    global ANSWER_KEY_AS_OF
+    ANSWER_KEY_AS_OF = answer_key_instant(rulebook)
+    sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
+    import erb_project
+    from pathlib import Path
+    say_how_the_clock_is_pinned(rulebook, erb_project.graded_steps(Path(DOMAIN_DIR)))
+    if ANSWER_KEY_AS_OF:
+        # The harness's own recompute (formula_parser) reads the same pin.
+        os.environ["FORMULA_NOW"] = ANSWER_KEY_AS_OF
 
     # Step 1: Generate answer keys directly from rulebook (no database needed)
     # The rulebook contains all data including expected computed field values.

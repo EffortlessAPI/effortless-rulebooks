@@ -324,6 +324,24 @@ guess back from the snake-case name (2026-12-02).** `effortless-xlsx/take-test.p
 graded as missing; its own copy of the rule also split `形状Id` differently from the answer key. `cr-26-02` was the same
 mistake in the Postgres grader. Test: `scripts/tests/test_effortless_xlsx_reads_every_sheet.py`.
 
+**The answer key says the instant it is as of, and every substrate is run at that instant (2026-12-02).** A field
+that reads `NOW()` or `TODAY()` has a different right answer every day; until this date nothing recorded when a
+rulebook's stored answers were computed, so such a cell was green on the day the key was made and never again
+(finding `cr-27-11`). The instant is a row of the rulebook's `__meta__`: MetaKey `answer-key-as-of`, ValueType
+`string`, StringValue an ISO-8601 instant in UTC (`orchestration/answer_key_clock.py` reads and writes it, in the
+file's own layout). `orchestration/regenerate-answer-keys.sh` picks it when it runs, pins its ephemeral database to it
+before anything is loaded (`ALTER DATABASE ... SET erb.now`) and writes the row; a rulebook that never reads the clock
+gets neither. `test-orchestrator.py` runs every substrate with `FORMULA_NOW=<instant>` and with `erb.now` on the
+substrate's own Postgres connections (`PGOPTIONS`; the project's database is never altered, the running app reads it),
+and says before it grades which engines that reaches:
+- **reached at run time**: Postgres, and the generated Python, Go, TypeScript, Entity Framework and COBOL;
+- **fixed when the step is built**: the workbook (its stored values) and the OWL rules. They are pinned only when
+  their step names `-p formula_now=<the same instant>`; the run says "NOT pinned" otherwise;
+- **never**: an `ERBCustomizations` row whose SQL calls `now()` or `CURRENT_DATE` itself. Hand-written SQL that is to
+  be pinned reads the clock as the generated SQL does (`erb.now` first). The run names such rows.
+A rulebook that reads the clock and records no instant: the run names the fields, once. Never set `erb.now` on a
+project's own database, and never hand-write the row: run the refresh. Test: `scripts/tests/test_answer_key_clock.py`.
+
 `orchestration/corpus-runs/<run-id>/status.json` is the live artifact, rewritten
 atomically after every phase transition; the explorer's `/corpus` page launches
 the runner **detached** and polls that file, so a fan-out survives a page reload,
