@@ -56,7 +56,8 @@
       {"RuleId": "domain", "Label": "Domain and range", "Explanation": "An attends, has grade level or has role statement implies that its subject is a Person. The place attended is a School. This rule adds no role or grade value.", "IsEnabled": false, "SortOrder": 4, "IsAddition": false},
       {"RuleId": "disjoint", "Label": "Disjoint", "Explanation": "In this example, no person is both the parent and the spouse of the same person.", "IsEnabled": false, "SortOrder": 5, "IsAddition": false},
       {"RuleId": "subproperty", "Label": "Subproperty", "Explanation": "A parent is also an ancestor.", "IsEnabled": false, "SortOrder": 6, "IsAddition": true},
-      {"RuleId": "transitive", "Label": "Transitive", "Explanation": "An ancestor of an ancestor is an ancestor.", "IsEnabled": false, "SortOrder": 7, "IsAddition": true}
+      {"RuleId": "transitive", "Label": "Transitive", "Explanation": "An ancestor of an ancestor is an ancestor.", "IsEnabled": false, "SortOrder": 7, "IsAddition": true},
+      {"RuleId": "subclass", "Label": "Subclass", "Explanation": "A member of a class is a member of the class it is a kind of.", "IsEnabled": false, "SortOrder": 8, "IsAddition": true}
     ]
   },
   "FiringKinds": {
@@ -77,7 +78,8 @@
       {"FiringKindId": "range", "Rule": "domain", "Wording": "range rule", "SortOrder": 5},
       {"FiringKindId": "disjoint", "Rule": "disjoint", "Wording": "disjoint rule", "SortOrder": 6},
       {"FiringKindId": "subproperty", "Rule": "subproperty", "Wording": "subproperty rule", "SortOrder": 7},
-      {"FiringKindId": "transitive", "Rule": "transitive", "Wording": "transitive rule", "SortOrder": 8}
+      {"FiringKindId": "transitive", "Rule": "transitive", "Wording": "transitive rule", "SortOrder": 8},
+      {"FiringKindId": "subclass", "Rule": "subclass", "Wording": "subclass rule", "SortOrder": 9}
     ]
   },
   "Things": {
@@ -88,6 +90,7 @@
       {"name": "Kind", "datatype": "string", "type": "raw", "nullable": false, "Description": "'individual' or 'class'."},
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the cast."},
       {"name": "Portrait", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The portrait drawn for this thing; set when its name matches a portrait alias.", "RelatedTo": "Portraits"},
+      {"name": "SubClassOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here."},
       {"name": "PortraitName", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Order 1. The name on the portrait's Fandom page.", "formula": "=INDEX(Portraits!{{DisplayName}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
       {"name": "PortraitPage", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Order 1. The Fandom page credited for the portrait.", "formula": "=INDEX(Portraits!{{Page}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
       {"name": "PortraitImage", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Order 1. The original Fandom image.", "formula": "=INDEX(Portraits!{{Image}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},

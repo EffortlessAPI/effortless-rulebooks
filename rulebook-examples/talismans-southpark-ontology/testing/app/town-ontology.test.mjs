@@ -68,3 +68,57 @@ test('the town as an ontology, in the page: the tab draws the properties and a c
     await page.close();
   }
 });
+
+// The town model is the whole truth (owner, 2026-12-02): a fact the town's file states and her ontology's file does
+// not is a fact of her page when the app starts, stated by the town.
+test('the town is the model: a fact only the town file states is on her page', async () => {
+  const dir = tempDir('southpark-town-first-');
+  const hub = path.join(dir, path.basename(HUB));
+  fs.copyFileSync(HUB, hub);
+  const source = process.env.SOUTHPARK_SDLAF ? path.resolve(process.env.SOUTHPARK_SDLAF)
+    : path.join(path.dirname(HUB), '..', 'talismans-southpark-sdlaf', 'effortless-rulebook', 'talismans-southpark-sdlaf-rulebook.json');
+  const town = JSON.parse(fs.readFileSync(source, 'utf8'));
+  town.Friendships.data.push({ FriendshipId: 'Kyle|isFriendOf|Shelly', Reasoning: 'south-park', FriendA: 'Kyle', FriendB: 'Shelly' });
+  fs.writeFileSync(path.join(dir, path.basename(source)), JSON.stringify(town, null, 1));
+  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+  try {
+    const page = await app.api('GET', '/api/page');
+    assert.ok(page.facts.some((f) => f.statement_id === 'Kyle|isFriendOf|Shelly' && f.is_in_effect), 'her page states what the town states');
+    const changes = await app.api('GET', '/api/admin/changes');
+    assert.equal(changes.unsavedTotal, 0, 'and it is version 1, not an unsaved change');
+  } finally {
+    app.stop();
+  }
+});
+
+// Drag and drop on the town's graph (owner, 2026-12-02): drop one person on another and pick what links them; click
+// a stated link to change it or take it away. Each is an edit of the town's rows, stated as her facts.
+test('the town graph: drag a person onto another to link them, click the link to change it', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
+  const centre = (id) => `(() => { const r = document.querySelector('#graph [data-node="${id}"] circle.shape').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`;
+  const fire = (type, at, target) => `(() => { const [x, y] = ${at}; document.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); })()`;
+  try {
+    await page.until(`document.querySelectorAll('#graph [data-node]').length === 7`, 'the graph has its seven people');
+    const kyle = centre('Kyle'), shelly = centre('Shelly');
+    await page.run(fire('pointerdown', kyle, '#graph [data-node="Kyle"] circle.shape'));
+    await page.run(fire('pointermove', `(() => { const [x, y] = ${kyle}; return [x + 30, y + 30]; })()`, '#graph'));
+    await page.run(fire('pointermove', shelly, '#graph'));
+    await page.run(fire('pointerup', shelly, '#graph'));
+    await page.until(`!document.getElementById('link-menu')?.hidden && /What is Kyle to Shelly/.test(document.getElementById('link-menu').textContent)`, 'the menu asks what Kyle is to Shelly');
+    await page.run(`[...document.querySelectorAll('#link-menu button')].find((b) => /is friend of/.test(b.textContent)).click()`);
+    await page.until(`!!document.querySelector('#graph [data-edge="Kyle|isFriendOf|Shelly"][data-state="stated"]')`, 'a stated link from Kyle to Shelly');
+    assert.ok((await app.api('GET', '/api/page')).facts.some((f) => f.statement_id === 'Kyle|isFriendOf|Shelly' && f.is_in_effect), 'her page states it');
+
+    await page.run(`document.querySelector('#graph [data-edge="Kyle|isFriendOf|Shelly"] path.hit').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+    await page.until(`!document.getElementById('link-menu').hidden && /change it to/.test(document.getElementById('link-menu').textContent)`, 'the menu offers what it can become');
+    await page.run(`[...document.querySelectorAll('#link-menu button')].find((b) => /is spouse of/.test(b.textContent)).click()`);
+    await page.until(`!!document.querySelector('#graph [data-edge="Kyle|isSpouseOf|Shelly"][data-state="stated"]') && !document.querySelector('#graph [data-edge="Kyle|isFriendOf|Shelly"][data-state="stated"]')`, 'the friendship is now a marriage');
+    const facts = (await app.api('GET', '/api/page')).facts;
+    assert.ok(facts.some((f) => f.statement_id === 'Kyle|isSpouseOf|Shelly' && f.is_in_effect));
+    assert.ok(!facts.some((f) => f.statement_id === 'Kyle|isFriendOf|Shelly' && f.is_in_effect));
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});

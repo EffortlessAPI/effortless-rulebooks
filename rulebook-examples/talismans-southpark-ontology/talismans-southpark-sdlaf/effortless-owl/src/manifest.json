@@ -102,6 +102,7 @@
         "DomainRangeIsOn": "https://example.org/south-park-ontology-in-sdlaf#domainRangeIsOn",
         "IsAssertedPerson": "https://example.org/south-park-ontology-in-sdlaf#isAssertedPerson",
         "IsAssertedSchool": "https://example.org/south-park-ontology-in-sdlaf#isAssertedSchool",
+        "IsAssertedStudent": "https://example.org/south-park-ontology-in-sdlaf#isAssertedStudent",
         "Age": "https://example.org/south-park-ontology-in-sdlaf#age",
         "HasAge": "https://example.org/south-park-ontology-in-sdlaf#hasAge",
         "StatedFactCount": "https://example.org/south-park-ontology-in-sdlaf#statedFactCount",
@@ -474,7 +475,8 @@
         "OntologyRole": "https://example.org/south-park-ontology-in-sdlaf#ontologyRole",
         "OntologyLabel": "https://example.org/south-park-ontology-in-sdlaf#ontologyLabel",
         "TypeOf": "https://example.org/south-park-ontology-in-sdlaf#typeOf",
-        "ValueField": "https://example.org/south-park-ontology-in-sdlaf#valueField"
+        "ValueField": "https://example.org/south-park-ontology-in-sdlaf#valueField",
+        "SubClassOf": "https://example.org/south-park-ontology-in-sdlaf#subClassOf"
       }
     },
     "Vocabularies": {

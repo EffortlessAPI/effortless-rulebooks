@@ -36,6 +36,9 @@ VALUES ('subproperty', 'Subproperty', 'A parent is also an ancestor.', FALSE, 6,
 INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
 VALUES ('transitive', 'Transitive', 'An ancestor of an ancestor is an ancestor.', FALSE, 7, TRUE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
+INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
+VALUES ('subclass', 'Subclass', 'A member of a class is a member of the class it is a kind of.', FALSE, 8, TRUE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
+
 -- ----------------------------------------------------------------------------
 -- FiringKinds: The ways a rule can apply. Domain and range belong to one rule but are worded apart; 'disjoint' names the rule the disjointness checks answer to; 'subproperty' and 'transitive' are the two kinds this rebuild added.
 -- ----------------------------------------------------------------------------
@@ -63,35 +66,38 @@ VALUES ('subproperty', 'subproperty', 'subproperty rule', 7) ON CONFLICT (firing
 INSERT INTO firing_kinds (firing_kind_id, rule, wording, sort_order)
 VALUES ('transitive', 'transitive', 'transitive rule', 8) ON CONFLICT (firing_kind_id) DO UPDATE SET rule = EXCLUDED.rule, wording = EXCLUDED.wording, sort_order = EXCLUDED.sort_order;
 
+INSERT INTO firing_kinds (firing_kind_id, rule, wording, sort_order)
+VALUES ('subclass', 'subclass', 'subclass rule', 9) ON CONFLICT (firing_kind_id) DO UPDATE SET rule = EXCLUDED.rule, wording = EXCLUDED.wording, sort_order = EXCLUDED.sort_order;
+
 -- ----------------------------------------------------------------------------
 -- Things: Every individual and class the page can draw.
 -- ----------------------------------------------------------------------------
-INSERT INTO things (thing_id, label, kind, sort_order, portrait)
-VALUES ('Marvin', 'Marvin', 'individual', 1, 'Marvin') ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
+VALUES ('Marvin', 'Marvin', 'individual', 1, 'Marvin', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait)
-VALUES ('Randy', 'Randy', 'individual', 2, 'Randy') ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
+VALUES ('Randy', 'Randy', 'individual', 2, 'Randy', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait)
-VALUES ('Sharon', 'Sharon', 'individual', 3, 'Sharon') ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
+VALUES ('Sharon', 'Sharon', 'individual', 3, 'Sharon', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait)
-VALUES ('Stan', 'Stan', 'individual', 4, 'Stan') ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
+VALUES ('Stan', 'Stan', 'individual', 4, 'Stan', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait)
-VALUES ('Shelly', 'Shelly', 'individual', 5, 'Shelly') ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
+VALUES ('Shelly', 'Shelly', 'individual', 5, 'Shelly', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait)
-VALUES ('Kyle', 'Kyle', 'individual', 6, 'Kyle') ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
+VALUES ('Kyle', 'Kyle', 'individual', 6, 'Kyle', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait)
-VALUES ('SouthParkElementary', 'South Park Elementary', 'individual', 7, 'SouthParkElementary') ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
+VALUES ('SouthParkElementary', 'South Park Elementary', 'individual', 7, 'SouthParkElementary', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait)
-VALUES ('Person', 'Person', 'class', 8, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
+VALUES ('Person', 'Person', 'class', 8, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait)
-VALUES ('School', 'School', 'class', 9, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
+VALUES ('School', 'School', 'class', 9, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
 -- ----------------------------------------------------------------------------
 -- Portraits: The page's Fandom portraits, including those for characters a reader may add.
@@ -3671,6 +3677,12 @@ VALUES ('grade-example:subproperty', 'grade-example', 'subproperty', FALSE) ON C
 
 INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
 VALUES ('grade-example:transitive', 'grade-example', 'transitive', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('reset-original:subclass', 'reset-original', 'subclass', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('grade-example:subclass', 'grade-example', 'subclass', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
 
 -- ----------------------------------------------------------------------------
 -- NodeLayouts: Node positions in the graph's 380 by 480 drawing, one set per layout.

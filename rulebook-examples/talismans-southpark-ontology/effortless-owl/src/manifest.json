@@ -88,6 +88,7 @@
         "Kind": "https://example.org/talismans-south-park-ontology-explainer#kind_Things",
         "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder",
         "Portrait": "https://example.org/talismans-south-park-ontology-explainer#portrait",
+        "SubClassOf": "https://example.org/talismans-south-park-ontology-explainer#subClassOf",
         "PortraitName": "https://example.org/talismans-south-park-ontology-explainer#portraitName",
         "PortraitPage": "https://example.org/talismans-south-park-ontology-explainer#portraitPage",
         "PortraitImage": "https://example.org/talismans-south-park-ontology-explainer#portraitImage",

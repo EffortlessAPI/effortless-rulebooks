@@ -269,9 +269,26 @@ the closed-world one (SHACL over the rows in hand, before and after the conclusi
 the town: each makes its `Edits` on a copy and asks both readings. Its words are the town's `PageTexts`.
 `node --test testing/app/town-ontology.test.mjs` holds it.
 
-Not done yet (the flip): the app still keeps her ontology rulebook as the store of facts and re-makes the town from
-it (`town.level()`); the town is the source for the OWL, not yet for her page. Subclass reasoning in her explainer
-(tab 1) is not built.
+**The town's file is where the facts come from.** The project's build starts with the step `townfacts`
+(`talismans-southpark-sdlaf/tools/sdlaf-to-ontology.mjs`): her ontology rulebook's facts, cast and rule switches are
+written from the town file before anything is built from it. The app's first look (`firstLook` in `server.js`) lays
+the town file's facts over the rows before the first answer: when the two files are level nothing changes; when the
+town says more, her ontology follows, as version 1. While the app runs, an edit on any tab is the same facts in both
+(`town.edit` states the town's rows as her facts; an edit on tabs 1-3 is re-made into the town by `town.level()`),
+and Make v1 writes both files. `testing/app/town-ontology.test.mjs` holds that a fact only the town file states is on
+her page.
+
+**Subclass (2026-12-02).** Her ontology's `Things.SubClassOf` names a class's broader class, and the Subclass rule
+(our addition, off in her seed, `Rules.IsAddition`) concludes "x is a D" from "x is a C" when C is a kind of D
+(`app/lib/candidates.mjs` writes its rule applications). Her seed has no class with a broader class, so tab 1 is hers
+screen for screen; a class added on tabs 2-3 or in OWL (`rdfs:subClassOf` between two of the ontology's own classes,
+read by `ontology_owl`) brings it in. The town says it in `ERBFields` (`Individuals.IsAssertedStudent` is a type field
+of the class Student, SubClassOf Person), which reaches the town's OWL and its open-world reading (the case "A kind of
+a kind"), not her page: Student is not one of her classes.
+
+**Drag and drop on tab 4's graph.** Drop one person on another and pick what links them (a link pattern of
+`FactPatterns`); click a stated link to change it or take it away. Each is a `town.edit`, stated as her facts.
+Its words are the town's `PageTexts` (`link-*`). `testing/app/town-ontology.test.mjs` drives it in headless Chrome.
 
 ## Four tabs, four sides of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-29)
 
@@ -307,10 +324,10 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **`FactPatterns` (a table of the SDLAF rulebook) is the contract**: where each kind of fact
   lives and which flag shows each kind of conclusion. The mapping, the page and the tests read
   those rows. Never name an SDLAF table or field in `app/` code; add or change a pattern row.
-- **The ontology rulebook stays the store of facts.** The model's rows (`model` in
-  `server.js`) are re-made from it whenever it changes (`town.level()`); an edit to the
-  model's rows is stated back at once (`town.edit`), and what her ontology refuses changes
-  neither. The SDLAF file keeps what is its own: its schema, its formulas, `FactPatterns`,
+- **The town's file is where the facts come from; the two stay level while the app runs.** The model's
+  rows (`model` in `server.js`) are re-made from her ontology's rows whenever they change (`town.level()`);
+  an edit to the model's rows is stated back at once (`town.edit`), and what her ontology refuses changes
+  neither. At start and at build, the town file is laid first (see "The town model is the whole truth"). The SDLAF file keeps what is its own: its schema, its formulas, `FactPatterns`,
   its page's words (`PageTexts`) and any column no pattern names.
 - **Make v1 writes both files** (and the concept file); Save writes none (see "The rulebook's
   versions"). `node tools/ontology-to-sdlaf.mjs --check` in the SDLAF folder says whether the two

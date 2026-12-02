@@ -40,8 +40,8 @@ The app is four tabs over the same facts, from her page to the model. The header
 every page switches between them.
 
 1. **Talisman's explainer.** Her page as she built it: the facts, the five rules, the conclusions,
-   computed from the ontology rulebook. Hover a dotted value for the rule behind it. Two rules this
-   rebuild added (Subproperty, Transitive) are listed under hers, marked as ours and switched off.
+   computed from the ontology rulebook. Hover a dotted value for the rule behind it. Three rules this
+   rebuild added (Subproperty, Transitive, Subclass) are listed under hers, marked as ours and switched off.
 2. **The ontology form.** Every table of the ontology rulebook: things, properties, statements.
 3. **The concept form.** The same ontology as ordinary tables: a table per class, a table or a
    column per property.
@@ -198,8 +198,11 @@ is one (and the concept form lists it in School with `IsAsserted` false). Every 
 Her page has five rules and ten properties, and says of itself that it does not perform full OWL reasoning. Three
 things were added, each marked as an addition wherever it shows, and each switched off until a reader turns it on:
 
-- **Subproperty** (`rdfs:subPropertyOf`) and **Transitive** (`owl:TransitiveProperty`), as two more rule switches.
-  Tab 1 lists them under her five, tagged as ours; with both off the page is hers, screen for screen.
+- **Subproperty** (`rdfs:subPropertyOf`), **Transitive** (`owl:TransitiveProperty`) and **Subclass**
+  (`rdfs:subClassOf`: a class's broader class is `Things.SubClassOf`, and a member of the class is concluded to be a
+  member of the broader one), as three more rule switches. Tab 1 lists them under her five, tagged as ours; with them
+  off the page is hers, screen for screen. Her seed has no class with a broader class, so Subclass concludes nothing
+  until a reader adds one (tabs 2 and 3, or an OWL file).
 - **`isAncestorOf`**, transitive, with `isParentOf` a subproperty of it: a parent is an ancestor, and an ancestor of an
   ancestor is an ancestor, however many parents away. Her grandparent chain is untouched.
 - **The links to outside vocabularies** above.
@@ -562,8 +565,8 @@ the cube of the cast, once for the property chain and once for each transitive p
 | Table | Rows | What it holds |
 |---|---|---|
 | `Graphs` | 1 | Wording variables and totals, and the next numbers a write needs |
-| `Rules` | 7 | Inverse, Symmetric, Property chain, Domain and range, Disjoint, and the two this rebuild added (`IsAddition`): Subproperty, Transitive; `IsEnabled` is the checkbox |
-| `FiringKinds` | 8 | How each rule names itself on a conclusion card |
+| `Rules` | 8 | Inverse, Symmetric, Property chain, Domain and range, Disjoint, and the three this rebuild added (`IsAddition`): Subproperty, Transitive, Subclass; `IsEnabled` is the checkbox |
+| `FiringKinds` | 9 | How each rule names itself on a conclusion card |
 | `Things` | 9 | The individuals and classes; a new name becomes a row here |
 | `Portraits`, `PortraitAliases` | 13, 32 | Her Fandom portraits and the names each answers to |
 | `Properties`, `PropertyAxioms` | 11, 5 | Her ten properties and `isAncestorOf`, and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
@@ -571,7 +574,7 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Statements` | 312 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
 | `Firings` | 717 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
 | `DisjointChecks` | 42 | Every pair the disjoint rule watches |
-| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings` | 7, 6, 14 | Her seven buttons |
+| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings` | 7, 6, 16 | Her seven buttons |
 | `NodeLayouts`, `LayoutSlots` | 26, 8 | Where the graph draws each node |
 | `PageTexts` | about 320 | Every string on the page and in the admin |
 | `Engines`, `RulebookTools` | 3, 25 | The engine switcher and each form's tools |

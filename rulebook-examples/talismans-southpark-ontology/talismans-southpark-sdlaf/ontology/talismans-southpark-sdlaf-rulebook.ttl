@@ -31,6 +31,10 @@ explainer:School a owl:Class ;
     rdfs:label "School" ;
     rdfs:subClassOf schema:School .
 
+southpark:Student a owl:Class ;
+    rdfs:label "Student" ;
+    rdfs:subClassOf explainer:Person .
+
 # Properties
 
 southpark:hasAge a owl:DatatypeProperty, owl:FunctionalProperty ;
@@ -94,6 +98,7 @@ explainer:SouthParkElementary rdfs:seeAlso <https://southpark.fandom.com/wiki/So
 
 explainer:Person erb:derivedFrom "ERBFields Individuals.IsAssertedPerson" .
 explainer:School erb:derivedFrom "ERBFields Individuals.IsAssertedSchool" .
+southpark:Student erb:derivedFrom "ERBFields Individuals.IsAssertedStudent" .
 southpark:hasAge erb:derivedFrom "ERBFields Individuals.Age" .
 southpark:isParentOf erb:derivedFrom "ERBTables Parenthoods: a relationship table" .
 southpark:isChildOf erb:derivedFrom "ERBTables Parenthoods: a relationship table" .

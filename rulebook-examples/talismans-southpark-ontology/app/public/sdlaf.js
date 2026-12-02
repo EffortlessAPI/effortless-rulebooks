@@ -936,12 +936,60 @@
     moved[drag.id] = [Math.round(pt[0] + drag.dx), Math.round(pt[1] + drag.dy)];
     drawGraph();
   });
-  svg.addEventListener('pointerup', () => {
+  svg.addEventListener('pointerup', (e) => {
     if (!drag) return;
     const { id, moved: wasMoved } = drag;
     drag = null;
-    if (!wasMoved) select(id, 'graph');
+    if (!wasMoved) return select(id, 'graph');
+    // Dropped onto somebody else: link the two (the person goes back to where they stood).
+    const [px, py] = svgPoint(e);
+    const onto = Object.keys(G.pos).find((other) => other !== id && Math.hypot(G.pos[other][0] - px, G.pos[other][1] - py) <= G.radius[other] + 6);
+    if (!onto) return;
+    delete moved[id];
+    drawGraph();
+    linkMenu(id, onto, e);
   });
+  // A link clicked: change what it is, or take it away.
+  svg.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-edge]');
+    if (!g || g.dataset.state !== 'stated') return;
+    const fact = F.facts.find((f) => f.id === g.dataset.edge && f.state === 'stated');
+    if (fact) linkMenu(fact.s, fact.o, e, fact);
+  });
+
+  // ---- the menu a drop or a click opens: every kind of link the town has (FactPatterns kind link), from
+  // the first to the second; for a link already stated, the others it can become, and taking it away.
+  function linkMenu(s, o, e, fact = null) {
+    let menu = document.getElementById('link-menu');
+    if (!menu) {
+      menu = document.createElement('div');
+      menu.id = 'link-menu';
+      menu.className = 'link-menu card';
+      document.body.appendChild(menu);
+    }
+    const options = kind('link').filter((p) => !fact || p.FactPatternId !== fact.p.FactPatternId);
+    menu.innerHTML = `<p class="menu-title">${esc(fact ? T('link-change-title', { sentence: `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` }) : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</p>` +
+      options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') +
+      (fact ? `<button type="button" class="danger" data-link-remove="1">${esc(T('link-remove'))}</button>` : '') +
+      `<button type="button" data-link-cancel="1">${esc(T('link-cancel'))}</button>`;
+    menu.style.left = `${Math.min(window.innerWidth - 280, e.clientX + 8) + window.scrollX}px`;
+    menu.style.top = `${e.clientY + 8 + window.scrollY}px`;
+    menu.hidden = false;
+    menu.onclick = (ev) => {
+      const b = ev.target.closest('button');
+      if (!b) return;
+      menu.hidden = true;
+      if (b.dataset.linkCancel) return null;
+      const edits = [];
+      if (fact) edits.push(isBlank(fact.p.FlagField) ? { op: 'remove', table: fact.p.TableName, key: fact.key }
+        : { op: 'patch', table: fact.p.TableName, key: fact.key, values: { [fact.p.FlagField]: false } });
+      if (b.dataset.linkAs) {
+        try { stateLink(kind('link').find((p) => p.FactPatternId === b.dataset.linkAs), s, o, edits); } catch (err) { return say(err.message, true); }
+      }
+      return edits.length ? edit(edits) : null;
+    };
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const m = document.getElementById('link-menu'); if (m) m.hidden = true; } });
   svg.addEventListener('pointercancel', () => { drag = null; });
   svg.addEventListener('keydown', (e) => {
     const g = e.target.closest('[data-node]');

@@ -1928,6 +1928,13 @@ talismans-south-park-ontology-explainer:FiringKinds-transitive a talismans-south
     talismans-south-park-ontology-explainer:wording "transitive rule" ;
     talismans-south-park-ontology-explainer:sortOrder 8 .
 
+talismans-south-park-ontology-explainer:FiringKinds-subclass a talismans-south-park-ontology-explainer:FiringKinds ;
+    erb:key "subclass" ;
+    talismans-south-park-ontology-explainer:firingKindId "subclass" ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
+    talismans-south-park-ontology-explainer:wording "subclass rule" ;
+    talismans-south-park-ontology-explainer:sortOrder 9 .
+
 # === Individuals: Firings ===
 
 talismans-south-park-ontology-explainer:inverse-Marvin-isParentOf-Randy-Randy-isChildOf-Marvin a talismans-south-park-ontology-explainer:Firings ;
@@ -10734,6 +10741,15 @@ talismans-south-park-ontology-explainer:Rules-transitive a talismans-south-park-
     talismans-south-park-ontology-explainer:sortOrder 7 ;
     talismans-south-park-ontology-explainer:isAddition true .
 
+talismans-south-park-ontology-explainer:Rules-subclass a talismans-south-park-ontology-explainer:Rules ;
+    erb:key "subclass" ;
+    talismans-south-park-ontology-explainer:ruleId "subclass" ;
+    talismans-south-park-ontology-explainer:label "Subclass" ;
+    talismans-south-park-ontology-explainer:explanation "A member of a class is a member of the class it is a kind of." ;
+    talismans-south-park-ontology-explainer:isEnabled false ;
+    talismans-south-park-ontology-explainer:sortOrder 8 ;
+    talismans-south-park-ontology-explainer:isAddition true .
+
 # === Individuals: ScenarioFactChanges ===
 
 talismans-south-park-ontology-explainer:stan-grade-five-Stan-isA-Person a talismans-south-park-ontology-explainer:ScenarioFactChanges ;
@@ -10897,6 +10913,20 @@ talismans-south-park-ontology-explainer:grade-example-transitive a talismans-sou
     talismans-south-park-ontology-explainer:scenarioRuleSettingId "grade-example:transitive" ;
     talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:grade-example ;
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-transitive ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
+talismans-south-park-ontology-explainer:reset-original-subclass a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "reset-original:subclass" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "reset-original:subclass" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:reset-original ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
+talismans-south-park-ontology-explainer:grade-example-subclass a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "grade-example:subclass" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "grade-example:subclass" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:grade-example ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
     talismans-south-park-ontology-explainer:isEnabled false .
 
 # === Individuals: Scenarios ===

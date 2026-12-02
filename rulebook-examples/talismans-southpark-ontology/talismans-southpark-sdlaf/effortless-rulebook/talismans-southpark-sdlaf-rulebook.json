@@ -121,6 +121,7 @@
       {"name": "DomainRangeIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "The Domain and range rule's switch.", "formula": "=INDEX(Reasoning!{{DomainRangeIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
       {"name": "IsAssertedPerson", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Stated: this individual is a Person (her isA Person)."},
       {"name": "IsAssertedSchool", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Stated: this individual is a School (her isA School)."},
+      {"name": "IsAssertedStudent", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Stated to be a Student: a class her ontology does not have, which the town says is a kind of Person (ERBFields). Read as an ontology, the subclass rule makes every Student a Person."},
       {"name": "Age", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Stated age (her hasAge)."},
       {"name": "HasAge", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "An age is stated.", "formula": "={{Age}} <> \"\""},
       {"name": "StatedFactCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Facts stated on this row itself.", "formula": "=IF({{IsAssertedPerson}}, 1, 0) + IF({{IsAssertedSchool}}, 1, 0) + IF({{HasAge}}, 1, 0)"},
@@ -168,13 +169,13 @@
       {"name": "FriendCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Friends, whichever of the two stated the friendship.", "formula": "={{StatedFriendCount}} + {{FriendStatedOnlyByOtherCount}}"}
     ],
     "data": [
-      {"IndividualId": "Marvin", "Label": "Marvin", "SortOrder": 1, "Reasoning": "south-park", "Portrait": "Marvin", "IsAssertedPerson": false, "IsAssertedSchool": false, "Age": null},
-      {"IndividualId": "Randy", "Label": "Randy", "SortOrder": 2, "Reasoning": "south-park", "Portrait": "Randy", "IsAssertedPerson": false, "IsAssertedSchool": false, "Age": null},
-      {"IndividualId": "Sharon", "Label": "Sharon", "SortOrder": 3, "Reasoning": "south-park", "Portrait": "Sharon", "IsAssertedPerson": false, "IsAssertedSchool": false, "Age": null},
-      {"IndividualId": "Stan", "Label": "Stan", "SortOrder": 4, "Reasoning": "south-park", "Portrait": "Stan", "IsAssertedPerson": true, "IsAssertedSchool": false, "Age": 10},
-      {"IndividualId": "Shelly", "Label": "Shelly", "SortOrder": 5, "Reasoning": "south-park", "Portrait": "Shelly", "IsAssertedPerson": false, "IsAssertedSchool": false, "Age": null},
-      {"IndividualId": "Kyle", "Label": "Kyle", "SortOrder": 6, "Reasoning": "south-park", "Portrait": "Kyle", "IsAssertedPerson": false, "IsAssertedSchool": false, "Age": null},
-      {"IndividualId": "SouthParkElementary", "Label": "South Park Elementary", "SortOrder": 7, "Reasoning": "south-park", "Portrait": "SouthParkElementary", "IsAssertedPerson": false, "IsAssertedSchool": false, "Age": null}
+      {"IndividualId": "Marvin", "Label": "Marvin", "SortOrder": 1, "Reasoning": "south-park", "Portrait": "Marvin", "IsAssertedPerson": false, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": null},
+      {"IndividualId": "Randy", "Label": "Randy", "SortOrder": 2, "Reasoning": "south-park", "Portrait": "Randy", "IsAssertedPerson": false, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": null},
+      {"IndividualId": "Sharon", "Label": "Sharon", "SortOrder": 3, "Reasoning": "south-park", "Portrait": "Sharon", "IsAssertedPerson": false, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": null},
+      {"IndividualId": "Stan", "Label": "Stan", "SortOrder": 4, "Reasoning": "south-park", "Portrait": "Stan", "IsAssertedPerson": true, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": 10},
+      {"IndividualId": "Shelly", "Label": "Shelly", "SortOrder": 5, "Reasoning": "south-park", "Portrait": "Shelly", "IsAssertedPerson": false, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": null},
+      {"IndividualId": "Kyle", "Label": "Kyle", "SortOrder": 6, "Reasoning": "south-park", "Portrait": "Kyle", "IsAssertedPerson": false, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": null},
+      {"IndividualId": "SouthParkElementary", "Label": "South Park Elementary", "SortOrder": 7, "Reasoning": "south-park", "Portrait": "SouthParkElementary", "IsAssertedPerson": false, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": null}
     ]
   },
   "Parenthoods": {
@@ -864,7 +865,7 @@
       {"PageTextId": "key-stated", "Text": "stated by someone"},
       {"PageTextId": "key-concluded", "Text": "concluded by a rule"},
       {"PageTextId": "key-contradiction", "Text": "a contradiction"},
-      {"PageTextId": "key-help", "Text": "Tap someone to find their profile. Drag to move them."},
+      {"PageTextId": "key-help", "Text": "Tap someone to find their profile. Drag to move them. Drag one person onto another to link them; click a link to change or remove it."},
       {"PageTextId": "stated-tag", "Text": "stated"},
       {"PageTextId": "concluded-by", "Text": "Concluded by the {rule} rule."},
       {"PageTextId": "rule-effects", "Text": "What the {rule} rule concludes right now"},
@@ -948,7 +949,11 @@
       {"PageTextId": "case-as-is", "Text": "The town as it is."},
       {"PageTextId": "case-added", "Text": "Concluded now that was not before"},
       {"PageTextId": "case-gone", "Text": "No longer concluded"},
-      {"PageTextId": "case-violations-now", "Text": "Violations"}
+      {"PageTextId": "case-violations-now", "Text": "Violations"},
+      {"PageTextId": "link-menu-title", "Text": "What is {s} to {o}?"},
+      {"PageTextId": "link-change-title", "Text": "{sentence}: change it to"},
+      {"PageTextId": "link-remove", "Text": "Remove this link"},
+      {"PageTextId": "link-cancel", "Text": "Cancel"}
     ]
   },
   "ERBTables": {
@@ -1001,16 +1006,18 @@
       {"name": "OntologyRole", "datatype": "string", "type": "raw", "nullable": true, "Description": "What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology)."},
       {"name": "OntologyLabel", "datatype": "string", "type": "raw", "nullable": true, "Description": "The property the field is in the ontology, and so its IRI."},
       {"name": "TypeOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a type field: the class a TRUE value says the individual belongs to."},
-      {"name": "ValueField", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a seeAlso link: the field of the linked row holding the page."}
+      {"name": "ValueField", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a seeAlso link: the field of the linked row holding the page."},
+      {"name": "SubClassOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a type field: the class its class is a kind of (rdfs:subClassOf)."}
     ],
     "data": [
-      {"ERBFieldId": "Individuals.Label", "ERBTable": "Individuals", "FieldName": "Label", "OntologyRole": "label", "OntologyLabel": null, "TypeOf": null, "ValueField": null},
-      {"ERBFieldId": "Individuals.IsAssertedPerson", "ERBTable": "Individuals", "FieldName": "IsAssertedPerson", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Person", "ValueField": null},
-      {"ERBFieldId": "Individuals.IsAssertedSchool", "ERBTable": "Individuals", "FieldName": "IsAssertedSchool", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "School", "ValueField": null},
-      {"ERBFieldId": "Individuals.Age", "ERBTable": "Individuals", "FieldName": "Age", "OntologyRole": "property", "OntologyLabel": "hasAge", "TypeOf": null, "ValueField": null},
-      {"ERBFieldId": "Individuals.Portrait", "ERBTable": "Individuals", "FieldName": "Portrait", "OntologyRole": "seeAlso", "OntologyLabel": null, "TypeOf": null, "ValueField": "Page"},
-      {"ERBFieldId": "Individuals.SortOrder", "ERBTable": "Individuals", "FieldName": "SortOrder", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null},
-      {"ERBFieldId": "Individuals.Reasoning", "ERBTable": "Individuals", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null}
+      {"ERBFieldId": "Individuals.Label", "ERBTable": "Individuals", "FieldName": "Label", "OntologyRole": "label", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null},
+      {"ERBFieldId": "Individuals.IsAssertedPerson", "ERBTable": "Individuals", "FieldName": "IsAssertedPerson", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Person", "ValueField": null, "SubClassOf": null},
+      {"ERBFieldId": "Individuals.IsAssertedSchool", "ERBTable": "Individuals", "FieldName": "IsAssertedSchool", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "School", "ValueField": null, "SubClassOf": null},
+      {"ERBFieldId": "Individuals.Age", "ERBTable": "Individuals", "FieldName": "Age", "OntologyRole": "property", "OntologyLabel": "hasAge", "TypeOf": null, "ValueField": null, "SubClassOf": null},
+      {"ERBFieldId": "Individuals.Portrait", "ERBTable": "Individuals", "FieldName": "Portrait", "OntologyRole": "seeAlso", "OntologyLabel": null, "TypeOf": null, "ValueField": "Page", "SubClassOf": null},
+      {"ERBFieldId": "Individuals.SortOrder", "ERBTable": "Individuals", "FieldName": "SortOrder", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null},
+      {"ERBFieldId": "Individuals.Reasoning", "ERBTable": "Individuals", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null},
+      {"ERBFieldId": "Individuals.IsAssertedStudent", "ERBTable": "Individuals", "FieldName": "IsAssertedStudent", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Student", "ValueField": null, "SubClassOf": "Person"}
     ]
   },
   "Vocabularies": {
@@ -1078,7 +1085,8 @@
       {"WorldCaseId": "only-child", "Title": "Absence is not a no", "Question": "Is Kyle an only child?", "Edits": "", "OpenWorldSays": "Not known. Nothing states or concludes a sibling of Kyle, and nothing follows from a fact being absent.", "ClosedWorldSays": "Yes, of the rows in hand: Kyle has no parent row, so a count of his siblings is 0.", "Lesson": "A count over the rows in hand answers for the data, not for the world. The ontology never turns \"not stated\" into \"false\".", "SortOrder": 2},
       {"WorldCaseId": "two-grades", "Title": "Two current grades", "Question": "What if Stan is put in grade 5 while grade 4 stays switched on?", "Edits": "[{\"op\": \"insert\", \"table\": \"GradeLevelRecords\", \"values\": {\"GradeLevelRecordId\": \"Stan|hasGradeLevel|case-5\", \"Individual\": \"Stan\", \"GradeLevel\": 5, \"StatedSeq\": 99, \"IsOn\": true}}]", "OpenWorldSays": "Stan has grade 4 and grade 5: both are stated, and \"one current grade\" is the page's policy, not an axiom.", "ClosedWorldSays": "A violation: the shapes allow one grade level per person (sh:maxCount 1).", "Lesson": "One value in effect is a rule about the data you keep, so it is a check, never an OWL axiom.", "SortOrder": 3},
       {"WorldCaseId": "adding-never-retracts", "Title": "Adding a fact never takes one away", "Question": "What if Sharon is also stated as Stan's parent?", "Edits": "[{\"op\": \"insert\", \"table\": \"Parenthoods\", \"values\": {\"ParenthoodId\": \"Sharon|isParentOf|Stan\", \"Parent\": \"Sharon\", \"Child\": \"Stan\", \"IsStatedAsParentOf\": true, \"IsStatedAsChildOf\": false}}]", "OpenWorldSays": "Every earlier conclusion still holds, and new ones follow (Stan is Sharon's child; Sharon is his ancestor).", "ClosedWorldSays": "Every check that passed still passes.", "Lesson": "Open-world reasoning is monotonic: more facts give more conclusions, never fewer.", "SortOrder": 4},
-      {"WorldCaseId": "disjoint-contradiction", "Title": "A contradiction", "Question": "What if Randy is also stated as Stan's spouse?", "Edits": "[{\"op\": \"insert\", \"table\": \"Marriages\", \"values\": {\"MarriageId\": \"Randy|isSpouseOf|Stan\", \"PartnerA\": \"Randy\", \"PartnerB\": \"Stan\"}}]", "OpenWorldSays": "Inconsistent: isParentOf and isSpouseOf are disjoint, and Randy is now both to Stan.", "ClosedWorldSays": "No shape forbids it: a database would store the row.", "Lesson": "A contradiction is the one thing the open world can prove wrong; the closed-world checks only test the shape of each row.", "SortOrder": 5}
+      {"WorldCaseId": "disjoint-contradiction", "Title": "A contradiction", "Question": "What if Randy is also stated as Stan's spouse?", "Edits": "[{\"op\": \"insert\", \"table\": \"Marriages\", \"values\": {\"MarriageId\": \"Randy|isSpouseOf|Stan\", \"PartnerA\": \"Randy\", \"PartnerB\": \"Stan\"}}]", "OpenWorldSays": "Inconsistent: isParentOf and isSpouseOf are disjoint, and Randy is now both to Stan.", "ClosedWorldSays": "No shape forbids it: a database would store the row.", "Lesson": "A contradiction is the one thing the open world can prove wrong; the closed-world checks only test the shape of each row.", "SortOrder": 5},
+      {"WorldCaseId": "a-student-is-a-person", "Title": "A kind of a kind", "Question": "What if Kyle is stated to be a Student?", "Edits": "[{\"op\": \"patch\", \"table\": \"Individuals\", \"key\": \"Kyle\", \"values\": {\"IsAssertedStudent\": true}}]", "OpenWorldSays": "Kyle is a Person too: a Student is a kind of Person (rdfs:subClassOf), and OWL 2 RL's subclass rule (cax-sco) concludes it.", "ClosedWorldSays": "Nothing new to check: the rows hold only that Kyle is a Student.", "Lesson": "A class hierarchy is the core of most ontologies: membership flows up it in the open world, and a check over the rows sees only what was stated.", "SortOrder": 6}
     ]
   }
 }

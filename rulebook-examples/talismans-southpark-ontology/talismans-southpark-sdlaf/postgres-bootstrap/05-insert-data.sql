@@ -57,26 +57,26 @@ VALUES ('Gerald', 'Gerald Broflovski', 'https://southpark.fandom.com/wiki/Gerald
 -- ----------------------------------------------------------------------------
 -- Individuals: Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, and whether it is asserted to be a Person or a School. Whether it IS a Person or a School is a formula, because the Domain and range rule can conclude it. Everything it is linked to (parents, children, grandchildren, descendants, spouses, friends, schools, students) rolls up here.
 -- ----------------------------------------------------------------------------
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
-VALUES ('Marvin', 'Marvin', 1, 'south-park', 'Marvin', FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, is_asserted_student, age)
+VALUES ('Marvin', 'Marvin', 1, 'south-park', 'Marvin', FALSE, FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
 
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
-VALUES ('Randy', 'Randy', 2, 'south-park', 'Randy', FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, is_asserted_student, age)
+VALUES ('Randy', 'Randy', 2, 'south-park', 'Randy', FALSE, FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
 
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
-VALUES ('Sharon', 'Sharon', 3, 'south-park', 'Sharon', FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, is_asserted_student, age)
+VALUES ('Sharon', 'Sharon', 3, 'south-park', 'Sharon', FALSE, FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
 
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
-VALUES ('Stan', 'Stan', 4, 'south-park', 'Stan', TRUE, FALSE, 10) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, is_asserted_student, age)
+VALUES ('Stan', 'Stan', 4, 'south-park', 'Stan', TRUE, FALSE, FALSE, 10) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
 
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
-VALUES ('Shelly', 'Shelly', 5, 'south-park', 'Shelly', FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, is_asserted_student, age)
+VALUES ('Shelly', 'Shelly', 5, 'south-park', 'Shelly', FALSE, FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
 
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
-VALUES ('Kyle', 'Kyle', 6, 'south-park', 'Kyle', FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, is_asserted_student, age)
+VALUES ('Kyle', 'Kyle', 6, 'south-park', 'Kyle', FALSE, FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
 
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, age)
-VALUES ('SouthParkElementary', 'South Park Elementary', 7, 'south-park', 'SouthParkElementary', FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, age = EXCLUDED.age;
+INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, is_asserted_student, age)
+VALUES ('SouthParkElementary', 'South Park Elementary', 7, 'south-park', 'SouthParkElementary', FALSE, FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
 
 -- ----------------------------------------------------------------------------
 -- Parenthoods: One row per parenthood: a parent and a child. Her ontology states it from either end (isParentOf, isChildOf), so the row says which end stated it, and her Inverse rule is the row read from the other end: nothing more is stored. A person has many children and a child more than one parent, so the link is an entity of its own.
@@ -1270,7 +1270,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('key-contradiction', 'a contradiction') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('key-help', 'Tap someone to find their profile. Drag to move them.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('key-help', 'Tap someone to find their profile. Drag to move them. Drag one person onto another to link them; click a link to change or remove it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stated-tag', 'stated') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -1524,6 +1524,18 @@ VALUES ('case-gone', 'No longer concluded') ON CONFLICT (page_text_id) DO UPDATE
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('case-violations-now', 'Violations') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('link-menu-title', 'What is {s} to {o}?') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('link-change-title', '{sentence}: change it to') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('link-remove', 'Remove this link') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('link-cancel', 'Cancel') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- ERBTables: The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts).
 -- ----------------------------------------------------------------------------
@@ -1581,26 +1593,29 @@ VALUES ('WorldCases', 'WorldCases', 'none', NULL, NULL, NULL, NULL, NULL, NULL, 
 -- ----------------------------------------------------------------------------
 -- ERBFields: The Schema module's row per field, with what each field is in the ontology, where the structure does not say it.
 -- ----------------------------------------------------------------------------
-INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
-VALUES ('Individuals.Label', 'Individuals', 'Label', 'label', NULL, NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field, sub_class_of)
+VALUES ('Individuals.Label', 'Individuals', 'Label', 'label', NULL, NULL, NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
-VALUES ('Individuals.IsAssertedPerson', 'Individuals', 'IsAssertedPerson', 'type', NULL, 'Person', NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field, sub_class_of)
+VALUES ('Individuals.IsAssertedPerson', 'Individuals', 'IsAssertedPerson', 'type', NULL, 'Person', NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
-VALUES ('Individuals.IsAssertedSchool', 'Individuals', 'IsAssertedSchool', 'type', NULL, 'School', NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field, sub_class_of)
+VALUES ('Individuals.IsAssertedSchool', 'Individuals', 'IsAssertedSchool', 'type', NULL, 'School', NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
-VALUES ('Individuals.Age', 'Individuals', 'Age', 'property', 'hasAge', NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field, sub_class_of)
+VALUES ('Individuals.Age', 'Individuals', 'Age', 'property', 'hasAge', NULL, NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
-VALUES ('Individuals.Portrait', 'Individuals', 'Portrait', 'seeAlso', NULL, NULL, 'Page') ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field, sub_class_of)
+VALUES ('Individuals.Portrait', 'Individuals', 'Portrait', 'seeAlso', NULL, NULL, 'Page', NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
-VALUES ('Individuals.SortOrder', 'Individuals', 'SortOrder', 'none', NULL, NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field, sub_class_of)
+VALUES ('Individuals.SortOrder', 'Individuals', 'SortOrder', 'none', NULL, NULL, NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field, sub_class_of = EXCLUDED.sub_class_of;
 
-INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field)
-VALUES ('Individuals.Reasoning', 'Individuals', 'Reasoning', 'none', NULL, NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field;
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field, sub_class_of)
+VALUES ('Individuals.Reasoning', 'Individuals', 'Reasoning', 'none', NULL, NULL, NULL, NULL) ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field, sub_class_of = EXCLUDED.sub_class_of;
+
+INSERT INTO erb_fields (erb_field_id, erb_table, field_name, ontology_role, ontology_label, type_of, value_field, sub_class_of)
+VALUES ('Individuals.IsAssertedStudent', 'Individuals', 'IsAssertedStudent', 'type', NULL, 'Student', NULL, 'Person') ON CONFLICT (erb_field_id) DO UPDATE SET erb_table = EXCLUDED.erb_table, field_name = EXCLUDED.field_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, type_of = EXCLUDED.type_of, value_field = EXCLUDED.value_field, sub_class_of = EXCLUDED.sub_class_of;
 
 -- ----------------------------------------------------------------------------
 -- Vocabularies: The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none.
@@ -1691,4 +1706,7 @@ VALUES ('adding-never-retracts', 'Adding a fact never takes one away', 'What if 
 
 INSERT INTO world_cases (world_case_id, title, question, edits, open_world_says, closed_world_says, lesson, sort_order)
 VALUES ('disjoint-contradiction', 'A contradiction', 'What if Randy is also stated as Stan''s spouse?', '[{"op": "insert", "table": "Marriages", "values": {"MarriageId": "Randy|isSpouseOf|Stan", "PartnerA": "Randy", "PartnerB": "Stan"}}]', 'Inconsistent: isParentOf and isSpouseOf are disjoint, and Randy is now both to Stan.', 'No shape forbids it: a database would store the row.', 'A contradiction is the one thing the open world can prove wrong; the closed-world checks only test the shape of each row.', 5) ON CONFLICT (world_case_id) DO UPDATE SET title = EXCLUDED.title, question = EXCLUDED.question, edits = EXCLUDED.edits, open_world_says = EXCLUDED.open_world_says, closed_world_says = EXCLUDED.closed_world_says, lesson = EXCLUDED.lesson, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO world_cases (world_case_id, title, question, edits, open_world_says, closed_world_says, lesson, sort_order)
+VALUES ('a-student-is-a-person', 'A kind of a kind', 'What if Kyle is stated to be a Student?', '[{"op": "patch", "table": "Individuals", "key": "Kyle", "values": {"IsAssertedStudent": true}}]', 'Kyle is a Person too: a Student is a kind of Person (rdfs:subClassOf), and OWL 2 RL''s subclass rule (cax-sco) concludes it.', 'Nothing new to check: the rows hold only that Kyle is a Student.', 'A class hierarchy is the core of most ontologies: membership flows up it in the open world, and a check over the rows sees only what was stated.', 6) ON CONFLICT (world_case_id) DO UPDATE SET title = EXCLUDED.title, question = EXCLUDED.question, edits = EXCLUDED.edits, open_world_says = EXCLUDED.open_world_says, closed_world_says = EXCLUDED.closed_world_says, lesson = EXCLUDED.lesson, sort_order = EXCLUDED.sort_order;
 

@@ -131,6 +131,7 @@ SELECT
   t.kind,                                                                       -- 'individual' or 'class'.
   t.sort_order,                                                                 -- Position in the cast.
   t.portrait,                                                                   -- The portrait drawn for this thing; set when its name matches a portrait alias.
+  t.sub_class_of,                                                               -- For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.
   calc_things_portrait_name(t.thing_id) AS portrait_name,                       -- Order 1. The name on the portrait's Fandom page.
   calc_things_portrait_page(t.thing_id) AS portrait_page,                       -- Order 1. The Fandom page credited for the portrait.
   calc_things_portrait_image(t.thing_id) AS portrait_image,                     -- Order 1. The original Fandom image.

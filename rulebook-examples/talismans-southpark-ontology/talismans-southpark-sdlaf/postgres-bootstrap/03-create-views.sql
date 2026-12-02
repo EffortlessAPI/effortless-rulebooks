@@ -121,6 +121,7 @@ SELECT
   calc_individuals_domain_range_is_on(t.individual_id) AS domain_range_is_on,   -- The Domain and range rule's switch.
   t.is_asserted_person,                                                         -- Stated: this individual is a Person (her isA Person).
   t.is_asserted_school,                                                         -- Stated: this individual is a School (her isA School).
+  t.is_asserted_student,                                                        -- Stated to be a Student: a class her ontology does not have, which the town says is a kind of Person (ERBFields). Read as an ontology, the subclass rule makes every Student a Person.
   t.age,                                                                        -- Stated age (her hasAge).
   calc_individuals_has_age(t.individual_id) AS has_age,                         -- An age is stated.
   calc_individuals_stated_fact_count(t.individual_id) AS stated_fact_count,     -- Facts stated on this row itself.
@@ -537,7 +538,8 @@ SELECT
   t.ontology_role,                                                              -- What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology).
   t.ontology_label,                                                             -- The property the field is in the ontology, and so its IRI.
   t.type_of,                                                                    -- For a type field: the class a TRUE value says the individual belongs to.
-  t.value_field                                                                 -- For a seeAlso link: the field of the linked row holding the page.
+  t.value_field,                                                                -- For a seeAlso link: the field of the linked row holding the page.
+  t.sub_class_of                                                                -- For a type field: the class its class is a kind of (rdfs:subClassOf).
 FROM erb_fields t;
 
 -- ----------------------------------------------------------------------------

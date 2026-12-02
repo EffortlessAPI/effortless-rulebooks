@@ -39,7 +39,7 @@ as further triples.
   OntologyRole       property (the default for a stated field), type (a yes/no field: TRUE states that the row is
                      of the class TypeOf), label (the individual's rdfs:label), seeAlso (a page about it: the
                      field's text, or for a link the ValueField of the row it names), none
-  OntologyLabel, TypeOf, ValueField, RdfsLabel (of the property, or of a type field's class; empty: none), InverseOf, IsSymmetric, IsTransitive, IsFunctional, SubPropertyOf, DisjointWith,
+  OntologyLabel, TypeOf, SubClassOf (for a type field: the class TypeOf is a kind of), ValueField, RdfsLabel (of the property, or of a type field's class; empty: none), InverseOf, IsSymmetric, IsTransitive, IsFunctional, SubPropertyOf, DisjointWith,
   DomainClass, RangeClass
 
 ``ERBOntologyAxioms`` (optional): Subject, Predicate, Object (CURIEs with the ontology's prefixes or full IRIs),
@@ -157,6 +157,14 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         elif thing_ids[cid] != "class":
             raise OntologyFormError(f"{cid} is both an individual and a class")
 
+    def broader(cid: str, sup: str):
+        """A class's broader class: Things.SubClassOf (the subclass rule reads it); a second one is an axiom as it is."""
+        row = next(t for t in things if t["ThingId"] == cid)
+        if row.get("SubClassOf") in (None, sup):
+            row["SubClassOf"] = sup
+        else:
+            extra.append((f"{{{cid}}}", "rdfs:subClassOf", f"{{{sup}}}"))
+
     def add_property(pid: str, kind: str, source: str, **values):
         if pid in properties:
             p = properties[pid]
@@ -225,7 +233,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             add_class(said.table(name, "OntologyLabel") or name, f"ERBTables {name}: a table of individuals")
             for sup in _list(said.table(name, "SubClassOf")):
                 add_class(sup, f"ERBTables {name}: SubClassOf")
-                extra.append((f"{{{said.table(name, 'OntologyLabel') or name}}}", "rdfs:subClassOf", f"{{{sup}}}"))
+                broader(said.table(name, "OntologyLabel") or name, sup)
             for other in _list(said.table(name, "DisjointClasses")):
                 add_class(other, f"ERBTables {name}: DisjointClasses")
                 extra.append((f"{{{said.table(name, 'OntologyLabel') or name}}}", "owl:disjointWith", f"{{{other}}}"))
@@ -293,6 +301,9 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                     if not cls:
                         raise OntologyFormError(f"ERBFields {name}.{fname} is a type field and names no class (TypeOf)")
                     add_class(cls, source)
+                    for sup in _list(said.field(name, fname, "SubClassOf")):
+                        add_class(sup, f"{source}: SubClassOf")
+                        broader(cls, sup)
                     for row in table["data"]:
                         if row.get(fname) is True:
                             state(row[key], TYPE_PROPERTY, cls, None)

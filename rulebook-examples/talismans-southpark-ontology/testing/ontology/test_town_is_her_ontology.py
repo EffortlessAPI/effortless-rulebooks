@@ -14,7 +14,7 @@ Run from the project folder: python3 testing/ontology/test_town_is_her_ontology.
 import sys
 from pathlib import Path
 
-from rdflib import Graph, Namespace, OWL, RDF
+from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS
 from rdflib.compare import graph_diff, to_isomorphic
 
 PROJECT = Path(__file__).resolve().parents[2]
@@ -22,9 +22,13 @@ TOWN = PROJECT / "talismans-southpark-sdlaf" / "ontology"
 HERS = PROJECT / "ontology" / "effortless-rulebook.ttl"
 ERB = "https://effortlessapi.com/ns/erb#"
 SP = Namespace("https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#")
+EX = Namespace("https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#")
 # What the town says beyond her ontology, and why.
 ADDED = {
     (SP.hasAge, RDF.type, OWL.FunctionalProperty),   # one cell per individual: one age
+    (SP.Student, RDF.type, OWL.Class),               # a class the town adds (Individuals.IsAssertedStudent)
+    (SP.Student, RDFS.label, Literal("Student")),
+    (SP.Student, RDFS.subClassOf, EX.Person),        # ...which it says is a kind of her Person
 }
 
 
