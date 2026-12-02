@@ -128,6 +128,12 @@ a folder to get out of it. Owner: "use commercial tools, do not update the oss t
 name; `effortless-xlsx` reads the workbook the step writes (its `-o`, or the rulebook's Name as the tool spells a file),
 never the first `*.xlsx` by alphabet. Test: `scripts/tests/test_step_is_graded_as_its_tool.py`.
 
+**Which results must be green (owner, 2026-12-02).** The commercial tools are the licensed ones: they must be green on
+every project of the corpus, and a red one is a tool to fix. The open-source tools (`oss-*`) are for demonstration and
+are not semantically complete; they are not fixed to make a project green, and their results still count, so a project
+graded on one may stay red: that red says the open-source tool is incomplete. Never make an open-source result
+"informational" to hide it. The one exception is `acme-llc`, which must be green on every engine, open-source included.
+
 ## Consistency governance
 
 Inconsistency is pruned by working `ConsistencyFindings` to zero — not by editing prose. When you discover a repeatable trap, the fix goes to a place the whole team sees: a rule row + finding rows in the root rulebook, a guard in code, or this file. When you fix a finding, mark its `Status` `fixed` (never delete witnessed rows); when a rule was wrong, correct the rule and record that as a `cr-15` finding. Re-run `python3 scripts/scan-project-slots.py effortless-rulebook/effortless-rulebook.json .` after moving or creating projects; it refreshes `ProjectSlotWitnesses`, preserves finding history, and exits nonzero on malformed or ambiguous project artifacts.
