@@ -110,6 +110,12 @@ fact, with only the axioms of the rules that are switched on. HermiT is the answ
 rule itself: what it cannot attribute (a fact that may follow from a self link) it lists as such. The South Park app's
 "Ask HermiT" and `testing/app/owl-reasoner.test.mjs` there are its two callers.
 
+**A build step's folder name is the substrate the harness grades.** `get_active_project_substrates`
+(`orchestration/shared.py`) takes the last segment of each step's `RelativePath`, so a step that writes into `/owl`,
+`/python`, `/xlsx`, `/uml` or `/csv` has that open-source substrate run and graded against the project, whatever tool
+the step names. The South Park ontology's OWL step writes into `/ontology` for that reason (2026-12-01: as `/owl` it
+scored 74.8% on a substrate the project never asked for, and rewrote the shared `execution-substrates/owl/` copy).
+
 ## Consistency governance
 
 Inconsistency is pruned by working `ConsistencyFindings` to zero — not by editing prose. When you discover a repeatable trap, the fix goes to a place the whole team sees: a rule row + finding rows in the root rulebook, a guard in code, or this file. When you fix a finding, mark its `Status` `fixed` (never delete witnessed rows); when a rule was wrong, correct the rule and record that as a `cr-15` finding. Re-run `python3 scripts/scan-project-slots.py effortless-rulebook/effortless-rulebook.json .` after moving or creating projects; it refreshes `ProjectSlotWitnesses`, preserves finding history, and exits nonzero on malformed or ambiguous project artifacts.
@@ -271,10 +277,25 @@ Green-ness is a formula everywhere — `IsGreen` / `IsFullyGreen` per attempt,
 `GreenPercent` / `OverallStatus` per fan-out, `CorpusTestState` per project. Never
 recompute any of it; `SELECT` it.
 
-`ConformanceStatus` is `pass` only when **every** graded substrate scored 100.
-The harness exiting 0 means it ran, not that it agreed — `ConformanceOutcome`
+`ConformanceStatus` is `pass` only when **every** graded substrate scored 100
+(since 2026-12-01 the harness also exits 2 when one did not; see below) — `ConformanceOutcome`
 carries the distinction (`all-substrates-passed` | `substrate-mismatch` |
 `harness-error` | `tests-passed` / `tests-failed` | `skipped`).
+
+**A conformance result is its own run's (2026-12-01).** `ConformanceResults.Status`, `Score` and the field counts
+are the harness's `last_run` record of that run. Until this date `run-conformance.py` took them from
+`last_successful_run` whenever a substrate had one, so a substrate that had ever scored 100 was recorded green for
+ever with another run's numbers, and a substrate whose script failed before grading recorded nothing at all (the
+previous run's entry stayed). Both are fixed (`scripts/tests/test_conformance_records_this_run.py`). Never read a
+score from `last_successful_run` to describe a run: it is the last green run, kept so a failure does not lose it.
+`python3 scripts/replay-conformance-results.py` lists stored rows that are not their own run's (finding `cr-23-05`:
+38 were recorded green for runs that were not, and were corrected from each run's own record on 2026-12-01).
+
+**A run that is not green fails (2026-12-01).** `orchestration/test-orchestrator.py` and `scripts/run-conformance.py`
+exit 2 when the run was made and at least one substrate did not score 100: after the run is recorded, and with the
+JSON summary still the last line (it names them under `not_green`). 1 stays "the run could not be made". The corpus
+runner and the explorer take 2 as a result (`substrate-mismatch`), not as a crash. Finding `cr-27-06` is the list of
+substrates that were not green in each project's latest run on that date: the tools to fix.
 
 `orchestration/corpus-runs/<run-id>/status.json` is the live artifact, rewritten
 atomically after every phase transition; the explorer's `/corpus` page launches

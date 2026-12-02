@@ -77,6 +77,16 @@ class WhichScriptRuns(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("go: build failed", error)
 
+    def test_a_failure_says_why_even_when_the_script_said_it_on_stdout(self):
+        d = self.substrate("xlsx", inject=True)
+        (d / "inject-substrate.sh").write_text("echo 'ERROR: the tool answered with no files'\nexit 1\n")
+        ok, error, _, _ = self.to.run_substrate_test("xlsx")
+        self.assertFalse(ok)
+        self.assertIn("the tool answered with no files", error)
+        (d / "inject-substrate.sh").write_text("exit 3\n")
+        ok, error, _, _ = self.to.run_substrate_test("xlsx")
+        self.assertIn("exit code 3", error)
+
 
 if __name__ == "__main__":
     unittest.main()

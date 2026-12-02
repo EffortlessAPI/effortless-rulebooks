@@ -5,6 +5,7 @@
     "explanation": "A parent link also gives a child link between the same two people.",
     "is_enabled": false,
     "sort_order": 1,
+    "is_addition": false,
     "name": "Inverse",
     "count_of_firings": 0.0
   },
@@ -14,6 +15,7 @@
     "explanation": "A friend link or a spouse link is true for both people.",
     "is_enabled": false,
     "sort_order": 2,
+    "is_addition": false,
     "name": "Symmetric",
     "count_of_firings": 0.0
   },
@@ -23,6 +25,7 @@
     "explanation": "A parent of a parent is a grandparent.",
     "is_enabled": false,
     "sort_order": 3,
+    "is_addition": false,
     "name": "Property chain",
     "count_of_firings": 0.0
   },
@@ -32,6 +35,7 @@
     "explanation": "An attends, has grade level or has role statement implies that its subject is a Person. The place attended is a School. This rule adds no role or grade value.",
     "is_enabled": false,
     "sort_order": 4,
+    "is_addition": false,
     "name": "Domain and range",
     "count_of_firings": 0.0
   },
@@ -41,7 +45,28 @@
     "explanation": "In this example, no person is both the parent and the spouse of the same person.",
     "is_enabled": false,
     "sort_order": 5,
+    "is_addition": false,
     "name": "Disjoint",
     "count_of_firings": 0
+  },
+  {
+    "rule_id": "subproperty",
+    "label": "Subproperty",
+    "explanation": "A parent is also an ancestor.",
+    "is_enabled": false,
+    "sort_order": 6,
+    "is_addition": true,
+    "name": "Subproperty",
+    "count_of_firings": 0.0
+  },
+  {
+    "rule_id": "transitive",
+    "label": "Transitive",
+    "explanation": "An ancestor of an ancestor is an ancestor.",
+    "is_enabled": false,
+    "sort_order": 7,
+    "is_addition": true,
+    "name": "Transitive",
+    "count_of_firings": 0.0
   }
 ]

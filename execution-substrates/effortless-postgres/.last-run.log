@@ -4,7 +4,48 @@ effortless-postgres: Starting test...
 effortless-postgres: Connecting to database and querying views...
 PostgreSQL Substrate: Starting test...
 PostgreSQL Substrate: Connected to database
-PostgreSQL Substrate: Found 1 views
-  -> hello_whos: 3 records
-PostgreSQL Substrate: Processed 1 views, 3 total records
+PostgreSQL Substrate: Found 42 views
+  -> disjoint_checks: 42 records
+  -> engines: 3 records
+  -> erb_acceptance_criteria: 83 records
+  -> erb_build_phases: 1 records
+  -> erb_context_variables: 3 records
+  -> erb_delivery_disciplines: 2 records
+  -> erb_discount_tiers: 0 records
+  -> erb_effort_classes: 3 records
+  -> erb_epics: 7 records
+  -> erb_features: 0 records
+  -> erb_fields: 0 records
+  -> erb_packages: 0 records
+  -> erb_proposal_lines: 0 records
+  -> erb_proposal_sections: 2 records
+  -> erb_role_field_permissions: 0 records
+  -> erb_role_table_permissions: 0 records
+  -> erb_roles: 4 records
+  -> erb_status_snapshots: 0 records
+  -> erb_story_dependencies: 3 records
+  -> erb_tables: 0 records
+  -> erb_user_stories: 32 records
+  -> erb_users: 1 records
+  -> firing_kinds: 8 records
+  -> firings: 717 records
+  -> graphs: 1 records
+  -> layout_slots: 8 records
+  -> node_layouts: 26 records
+  -> page_texts: 314 records
+  -> portrait_aliases: 32 records
+  -> portraits: 13 records
+  -> properties: 11 records
+  -> property_axioms: 5 records
+  -> rulebook_tools: 25 records
+  -> rulebook_versions: 0 records
+  -> rules: 7 records
+  -> scenario_fact_changes: 6 records
+  -> scenario_rule_settings: 14 records
+  -> scenarios: 7 records
+  -> statements: 312 records
+  -> things: 9 records
+  -> vocabularies: 4 records
+  -> vocabulary_links: 18 records
+PostgreSQL Substrate: Processed 42 views, 1723 total records
 

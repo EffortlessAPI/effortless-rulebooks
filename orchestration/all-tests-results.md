@@ -2,30 +2,30 @@
 
 ## Configuration
 
-- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/a1-effortless-init-sample/effortless-rulebook/effortless-rulebook.json`
+- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/effortless-rulebook/effortless-rulebook.json`
 - **Substrates Tested:** 5
-- **Computed Columns Tested:** 1
+- **Computed Columns Tested:** 150
 
 ## Summary by Substrate
 
 | Substrate | Passed | Failed | Total | Score | Duration | Status |
 |-----------|--------|--------|-------|-------|----------|--------|
-| python | 3 | 0 | 3 | 100.0% | < 1s | PASS |
-| owl | 3 | 0 | 3 | 100.0% | < 1s | PASS |
-| xlsx | 3 | 0 | 3 | 100.0% | 1s | PASS |
-| effortless-postgres | 3 | 0 | 3 | 100.0% | 5s | PASS |
-| effortless-entity-framework | 0 | 3 | 3 | 0.0% | 2s | ERROR: Script failed:  |
+| effortless-python | 56426 | 0 | 56426 | 100.0% | 3s | PASS |
+| effortless-typescript | 56426 | 0 | 56426 | 100.0% | 3s | PASS |
+| effortless-xlsx | 56426 | 0 | 56426 | 100.0% | 17s | PASS |
+| effortless-owl | 56426 | 0 | 56426 | 100.0% | 26s | PASS |
+| effortless-postgres | 56426 | 0 | 56426 | 100.0% | 3m 39s | PASS |
 
 ## Overall Statistics
 
 | Metric | Value |
 |--------|-------|
 | Total Substrates | 5 |
-| Total Fields Tested | 15 |
-| Total Passed | 12 |
-| Total Failed | 3 |
-| Overall Score | 80.0% |
-| Total Duration | 8s |
+| Total Fields Tested | 282130 |
+| Total Passed | 282130 |
+| Total Failed | 0 |
+| Overall Score | 100.0% |
+| Total Duration | 4m 29s |
 
 ---
 

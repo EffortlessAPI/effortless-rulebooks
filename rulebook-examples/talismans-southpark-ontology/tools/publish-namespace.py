@@ -6,7 +6,7 @@ https://effortlessapi.github.io/effortless-rulebooks/ns/southpark# , and the rep
 GitHub Pages serves at that address. So docs/ns/southpark/ holds:
 
     southpark.ttl   the ontology as OWL 2 in Turtle: the platform's export of the rulebook (orchestration/ontology_owl.py),
-                    byte for byte the file the build writes into owl/
+                    byte for byte the file the build writes into ontology/
     index.html      the same terms for a person: each class, property and individual under its own anchor, so that
                     .../ns/southpark#isAncestorOf lands on "is ancestor of"
 

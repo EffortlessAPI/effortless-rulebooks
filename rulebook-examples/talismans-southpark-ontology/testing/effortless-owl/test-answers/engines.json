@@ -3,7 +3,7 @@
     "engine_id": "postgres",
     "label": "Postgres views",
     "substrate": "effortless-postgres",
-    "is_default": true,
+    "is_default": false,
     "description": "Every value is a column of a generated view; the database computes it when the page reads it.",
     "sort_order": 1,
     "name": "Postgres views"
@@ -12,7 +12,7 @@
     "engine_id": "typescript",
     "label": "TypeScript",
     "substrate": "effortless-typescript",
-    "is_default": false,
+    "is_default": true,
     "description": "The generated TypeScript computes every field from the same rows, with no database.",
     "sort_order": 2,
     "name": "TypeScript"

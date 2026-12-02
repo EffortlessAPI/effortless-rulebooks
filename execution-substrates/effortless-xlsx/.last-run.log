@@ -3,10 +3,31 @@
 Effortless-XLSX Substrate Test Runner
 ==================================================
 
-Workbook: toy-rulebooks/acme-llc/effortless-xlsx/acme-llc.xlsx
-Sheets: ['Customers', '_original_json']
+Workbook: rulebook-examples/talismans-southpark-ontology/effortless-xlsx/talisman-s-south-park-ontology-explainer.xlsx
+  Formula values recalculated by LibreOffice
+Sheets: ['Graphs', 'Rules', 'FiringKinds', 'Things', 'Portraits', 'PortraitAliases', 'Properties', 'PropertyAxioms', 'Statements', 'Firings', 'DisjointChecks', 'Vocabularies', 'VocabularyLinks', 'Scenarios', 'ScenarioFactChanges', 'ScenarioRuleSettings', 'NodeLayouts', 'LayoutSlots', 'PageTexts', 'Engines', 'RulebookTools', 'RulebookVersions', 'ERBTables', 'ERBFields', 'ERBRoles', 'ERBUsers', 'ERBRoleTablePermissions', 'ERBRoleFieldPermissions', 'ERBContextVariables', 'ERBPackages', 'ERBEpics', 'ERBFeatures', 'ERBEffortClasses', 'ERBDeliveryDisciplines', 'ERBBuildPhases', 'ERBUserStories', 'ERBAcceptanceCriteria', 'ERBProposalSections', 'ERBStatusSnapshots', 'ERBStoryDependencies', 'ERBProposalLines', 'ERBDiscountTiers', '_original_json']
 
-  -> customers: 3 records
+  -> disjoint_checks: 42 records
+  -> engines: 3 records
+  -> firing_kinds: 8 records
+  -> firings: 717 records
+  -> graphs: 1 records
+  -> layout_slots: 8 records
+  -> node_layouts: 26 records
+  -> page_texts: 314 records
+  -> portrait_aliases: 32 records
+  -> portraits: 13 records
+  -> properties: 11 records
+  -> property_axioms: 5 records
+  -> rulebook_tools: 25 records
+  -> rules: 7 records
+  -> scenario_fact_changes: 6 records
+  -> scenario_rule_settings: 14 records
+  -> scenarios: 7 records
+  -> statements: 312 records
+  -> things: 9 records
+  -> vocabularies: 4 records
+  -> vocabulary_links: 18 records
 
-effortless-xlsx: Processed 1 entities, 3 total records
+effortless-xlsx: Processed 21 entities, 1582 total records
 

@@ -7,6 +7,8 @@
       "count_of_conclusions",
       "count_of_violations",
       "is_consistent",
+      "count_of_pending_conclusions",
+      "is_complete",
       "conclusions_message",
       "count_of_facts_to_add",
       "has_facts_to_add",
@@ -26,7 +28,7 @@
       "name",
       "count_of_firings"
     ],
-    "record_count": 5
+    "record_count": 7
   },
   "firing_kinds": {
     "primary_key": "firing_kind_id",
@@ -34,7 +36,7 @@
       "name",
       "rule_enabled"
     ],
-    "record_count": 6
+    "record_count": 8
   },
   "things": {
     "primary_key": "thing_id",
@@ -49,6 +51,7 @@
       "node_key",
       "count_of_children",
       "count_of_grandchildren",
+      "count_of_descendants",
       "count_as_place",
       "count_as_subject",
       "count_as_object",
@@ -76,14 +79,14 @@
     "computed_columns": [
       "name"
     ],
-    "record_count": 10
+    "record_count": 11
   },
   "property_axioms": {
     "primary_key": "property_axiom_id",
     "computed_columns": [
       "name"
     ],
-    "record_count": 4
+    "record_count": 5
   },
   "statements": {
     "primary_key": "statement_id",
@@ -107,25 +110,33 @@
       "source",
       "subject_property_key",
       "latest_sibling_activation_seq",
+      "is_in_effect_when_stated",
       "is_in_effect",
       "listed_unit",
       "in_effect_unit",
       "listed_off_unit",
       "is_next_to_add",
-      "count_of_inverse_firings",
-      "count_of_symmetric_firings",
-      "holds_before_chain",
-      "count_of_chain_firings",
-      "holds_before_typing",
-      "count_of_type_firings",
+      "count_of_firings_in_round1",
+      "holds_after_round1",
+      "count_of_firings_in_round2",
+      "holds_after_round2",
+      "count_of_firings_in_round3",
+      "holds_after_round3",
+      "count_of_firings_in_round4",
+      "holds_after_round4",
+      "count_of_firings_in_round5",
+      "holds_after_round5",
+      "count_of_firings_in_round6",
       "holds",
       "is_conclusion",
       "holds_unit",
       "conclusion_unit",
+      "concluded_round",
+      "ancestor_unit",
       "parent_unit",
       "grandparent_unit",
       "place_unit",
-      "first_pre_chain_order_key",
+      "first_round_one_order_key",
       "snap_position",
       "first_fired_order_key",
       "count_of_chosen_firings",
@@ -137,9 +148,11 @@
       "object_value_node_label",
       "count_of_violations_as_first",
       "count_of_violations_as_second",
-      "is_in_contradiction"
+      "is_in_contradiction",
+      "count_of_pending_firings",
+      "pending_unit"
     ],
-    "record_count": 270
+    "record_count": 312
   },
   "firings": {
     "primary_key": "firing_id",
@@ -158,23 +171,37 @@
       "first_words",
       "second_words",
       "first_is_in_effect",
-      "first_holds_before_chain",
-      "second_holds_before_chain",
-      "first_holds_before_typing",
       "first_property",
       "first_property_domain_class",
       "first_property_range_class",
       "first_sort_order",
       "second_is_in_effect",
+      "first_holds_after_round1",
+      "second_holds_after_round1",
+      "first_holds_after_round2",
+      "second_holds_after_round2",
+      "first_holds_after_round3",
+      "second_holds_after_round3",
+      "first_holds_after_round4",
+      "second_holds_after_round4",
+      "first_holds_after_round5",
+      "second_holds_after_round5",
+      "first_holds",
+      "second_holds",
+      "target_holds",
+      "target_property",
       "first_snap_position",
       "second_snap_position",
-      "inverse_fired_unit",
-      "symmetric_fired_unit",
-      "chain_fired_unit",
-      "type_fired_unit",
+      "fired_in_round1_unit",
+      "fired_in_round2_unit",
+      "fired_in_round3_unit",
+      "fired_in_round4_unit",
+      "fired_in_round5_unit",
+      "fired_in_round6_unit",
+      "round_one_single_fired_unit",
+      "round_one_order_key",
+      "pending_unit",
       "fired_unit",
-      "pre_chain_fired_unit",
-      "pre_chain_order_key",
       "round",
       "order_key",
       "is_chosen",
@@ -182,7 +209,7 @@
       "card_text",
       "name"
     ],
-    "record_count": 465
+    "record_count": 717
   },
   "disjoint_checks": {
     "primary_key": "disjoint_check_id",
@@ -197,6 +224,27 @@
       "name"
     ],
     "record_count": 42
+  },
+  "vocabularies": {
+    "primary_key": "vocabulary_id",
+    "computed_columns": [
+      "name",
+      "count_of_links"
+    ],
+    "record_count": 4
+  },
+  "vocabulary_links": {
+    "primary_key": "vocabulary_link_id",
+    "computed_columns": [
+      "namespace",
+      "thing_label",
+      "property_label",
+      "iri",
+      "curie",
+      "term_label",
+      "name"
+    ],
+    "record_count": 18
   },
   "scenarios": {
     "primary_key": "scenario_id",
@@ -219,7 +267,7 @@
     "computed_columns": [
       "name"
     ],
-    "record_count": 10
+    "record_count": 14
   },
   "node_layouts": {
     "primary_key": "node_layout_id",
@@ -240,7 +288,7 @@
     "computed_columns": [
       "name"
     ],
-    "record_count": 102
+    "record_count": 314
   },
   "engines": {
     "primary_key": "engine_id",
@@ -254,6 +302,6 @@
     "computed_columns": [
       "name"
     ],
-    "record_count": 8
+    "record_count": 25
   }
 }

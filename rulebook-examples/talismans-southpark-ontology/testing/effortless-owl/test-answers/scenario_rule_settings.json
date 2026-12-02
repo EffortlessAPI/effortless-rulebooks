@@ -68,5 +68,33 @@
     "scenario": "grade-example",
     "rule": "disjoint",
     "name": "grade-example:disjoint"
+  },
+  {
+    "scenario_rule_setting_id": "reset-original:subproperty",
+    "is_enabled": false,
+    "scenario": "reset-original",
+    "rule": "subproperty",
+    "name": "reset-original:subproperty"
+  },
+  {
+    "scenario_rule_setting_id": "reset-original:transitive",
+    "is_enabled": false,
+    "scenario": "reset-original",
+    "rule": "transitive",
+    "name": "reset-original:transitive"
+  },
+  {
+    "scenario_rule_setting_id": "grade-example:subproperty",
+    "is_enabled": false,
+    "scenario": "grade-example",
+    "rule": "subproperty",
+    "name": "grade-example:subproperty"
+  },
+  {
+    "scenario_rule_setting_id": "grade-example:transitive",
+    "is_enabled": false,
+    "scenario": "grade-example",
+    "rule": "transitive",
+    "name": "grade-example:transitive"
   }
 ]

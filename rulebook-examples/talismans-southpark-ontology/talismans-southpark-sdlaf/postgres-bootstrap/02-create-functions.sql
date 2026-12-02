@@ -1046,6 +1046,26 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM ancestries erb_r1 WHERE descendant = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (calc_ancestries_holds_after_round6(erb_r1.ancestry_id) = 'true') THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_recorded_descendant_count
+-- Field: Individuals.RecordedDescendantCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_recorded_descendant_count(p_individual_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM vw_parenthoods_closure WHERE from_id = (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_individuals_recorded_ancestor_count
+-- Field: Individuals.RecordedAncestorCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_recorded_ancestor_count(p_individual_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM vw_parenthoods_closure WHERE to_id = (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_individuals_stated_spouse_count
 -- Field: Individuals.StatedSpouseCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER

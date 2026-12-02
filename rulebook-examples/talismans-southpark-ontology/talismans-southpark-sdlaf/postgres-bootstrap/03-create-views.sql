@@ -149,6 +149,8 @@ SELECT
   calc_individuals_grandparent_count(t.individual_id) AS grandparent_count,     -- Grandparents the Property chain rule concludes.
   calc_individuals_descendant_count(t.individual_id) AS descendant_count,       -- Everybody this individual is an ancestor of, stated or concluded by the Subproperty and Transitive rules: with both off and nothing stated, nobody.
   calc_individuals_ancestor_count(t.individual_id) AS ancestor_count,           -- Everybody who is an ancestor of this individual, stated or concluded by the Subproperty and Transitive rules.
+  calc_individuals_recorded_descendant_count(t.individual_id) AS recorded_descendant_count,-- Everybody below this individual in the family tree as recorded, at any depth: the closure of the parenthood rows (Parenthoods.LineageClosure), whatever the rule switches say. With Inverse, Subproperty and Transitive on and no ancestor stated outright it equals DescendantCount, which is the same answer reached in rounds: a test holds the two to each other.
+  calc_individuals_recorded_ancestor_count(t.individual_id) AS recorded_ancestor_count,-- Everybody above this individual in the family tree as recorded, at any depth: the closure of the parenthood rows, whatever the rule switches say.
   calc_individuals_stated_spouse_count(t.individual_id) AS stated_spouse_count, -- Marriages this individual stated.
   calc_individuals_mirrored_spouse_count(t.individual_id) AS mirrored_spouse_count,-- Marriages stated by the other partner that the Symmetric rule mirrors to this one.
   calc_individuals_is_spouse_of_fact_count(t.individual_id) AS is_spouse_of_fact_count,-- Her isSpouseOf facts about this individual that hold.
@@ -490,4 +492,55 @@ SELECT
   calc_page_texts_name(t.page_text_id) AS name,                                 -- The text's key.
   t.text                                                                        -- The words.
 FROM page_texts t;
+
+-- ----------------------------------------------------------------------------
+-- vw_parenthoods_closure: The family tree as recorded: everybody a parenthood row leads to, at any depth (vw_parenthoods_closure: from_id, to_id, hop_distance, is_inferred). A true transitive closure, which each engine computes by its own means, with no rounds and no limit of depth. It reads every parenthood on record, whichever end stated it, and asks no rule. The Transitive RULE, which a switch turns on and off and which also reads stated ancestors, is Ancestries.
+-- Cycle-safe transitive closure of parenthoods(parent -> child) [junction edge table].
+-- Columns: from_id, to_id, hop_distance (shortest derivation), is_inferred
+--          (TRUE iff no direct hop-1 edge asserts the pair).
+-- ----------------------------------------------------------------------------
+DROP VIEW IF EXISTS vw_parenthoods_closure CASCADE;
+CREATE VIEW vw_parenthoods_closure WITH (security_invoker = ON) AS
+WITH RECURSIVE edges AS (
+    SELECT parent AS from_id, child AS to_id
+    FROM parenthoods
+    -- Treat NULL and empty-string FKs as 'no edge' (the transpiler stores absent
+    -- relationship values as '' rather than NULL, so both must be excluded).
+    WHERE parent IS NOT NULL AND parent <> '' AND child IS NOT NULL AND child <> ''
+),
+closure AS (
+    -- Base: the directly-asserted edges (hop 1).
+    SELECT
+        e.from_id,
+        e.to_id,
+        1 AS hop_distance,
+        ARRAY[e.from_id, e.to_id] AS path
+    FROM edges e
+    UNION ALL
+    -- Step: extend each path by one asserted edge. Interior nodes are never
+    -- revisited, so cyclic edge sets terminate (cycle-safe). Returning to the
+    -- path's own origin IS allowed, exactly once: it emits (x, x) for every x
+    -- that lies on a cycle, which is what transitive closure means. A path that
+    -- has closed back on its origin is complete and is not extended further.
+    SELECT
+        cl.from_id,
+        e.to_id,
+        cl.hop_distance + 1,
+        cl.path || e.to_id
+    FROM closure cl
+    JOIN edges e ON e.from_id = cl.to_id
+    WHERE cl.to_id <> cl.from_id
+      AND NOT (e.to_id = ANY(cl.path[2:]))
+)
+SELECT
+    cl.from_id,
+    cl.to_id,
+    MIN(cl.hop_distance) AS hop_distance,
+    NOT EXISTS (
+        SELECT 1 FROM edges e2
+        WHERE e2.from_id = cl.from_id AND e2.to_id = cl.to_id
+    ) AS is_inferred
+FROM closure cl
+GROUP BY cl.from_id, cl.to_id;
+
 

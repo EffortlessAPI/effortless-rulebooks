@@ -28,11 +28,25 @@
     "name": "grade-example:inverse"
   },
   {
+    "scenario_rule_setting_id": "grade-example:subproperty",
+    "scenario": "grade-example",
+    "rule": "subproperty",
+    "is_enabled": false,
+    "name": "grade-example:subproperty"
+  },
+  {
     "scenario_rule_setting_id": "grade-example:symmetric",
     "scenario": "grade-example",
     "rule": "symmetric",
     "is_enabled": false,
     "name": "grade-example:symmetric"
+  },
+  {
+    "scenario_rule_setting_id": "grade-example:transitive",
+    "scenario": "grade-example",
+    "rule": "transitive",
+    "is_enabled": false,
+    "name": "grade-example:transitive"
   },
   {
     "scenario_rule_setting_id": "reset-original:chain",
@@ -63,10 +77,24 @@
     "name": "reset-original:inverse"
   },
   {
+    "scenario_rule_setting_id": "reset-original:subproperty",
+    "scenario": "reset-original",
+    "rule": "subproperty",
+    "is_enabled": false,
+    "name": "reset-original:subproperty"
+  },
+  {
     "scenario_rule_setting_id": "reset-original:symmetric",
     "scenario": "reset-original",
     "rule": "symmetric",
     "is_enabled": false,
     "name": "reset-original:symmetric"
+  },
+  {
+    "scenario_rule_setting_id": "reset-original:transitive",
+    "scenario": "reset-original",
+    "rule": "transitive",
+    "is_enabled": false,
+    "name": "reset-original:transitive"
   }
 ]

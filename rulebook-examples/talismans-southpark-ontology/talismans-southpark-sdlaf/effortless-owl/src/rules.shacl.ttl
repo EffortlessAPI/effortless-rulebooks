@@ -2745,6 +2745,52 @@ south-park-ontology-in-sdlaf-shapes:Individuals_AncestorCount a sh:NodeShape ;
             }
         """ ;
     ] .
+south-park-ontology-in-sdlaf-shapes:Individuals_RecordedDescendantCount a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_RecordedDescendantCount" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:recordedDescendantCount ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Individuals .
+                OPTIONAL {
+                    SELECT $this (COUNT(*) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Individuals .
+                        $this south-park-ontology-in-sdlaf:lineage+ ?b .
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Individuals_RecordedAncestorCount a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_RecordedAncestorCount" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:recordedAncestorCount ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Individuals .
+                OPTIONAL {
+                    SELECT $this (COUNT(*) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Individuals .
+                        ?a south-park-ontology-in-sdlaf:lineage+ $this .
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
 south-park-ontology-in-sdlaf-shapes:Individuals_StatedSpouseCount a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
     sh:order 1 ;
@@ -4611,4 +4657,4 @@ south-park-ontology-in-sdlaf-shapes:RoleRecordsCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:RoleRecords ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:individual ; sh:maxCount 1 ] .
 
-# Generated 211 SHACL rules
+# Generated 213 SHACL rules

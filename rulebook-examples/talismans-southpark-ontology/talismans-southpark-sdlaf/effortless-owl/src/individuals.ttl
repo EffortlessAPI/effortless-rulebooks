@@ -3765,3 +3765,8 @@ south-park-ontology-in-sdlaf:Stan-hasRole-9 a south-park-ontology-in-sdlaf:RoleR
     south-park-ontology-in-sdlaf:role "Student" ;
     south-park-ontology-in-sdlaf:statedSeq 9 ;
     south-park-ontology-in-sdlaf:isOn true .
+
+# === Junction-projected base edges (transitive closure seeds) ===
+south-park-ontology-in-sdlaf:Individuals-Marvin south-park-ontology-in-sdlaf:lineage south-park-ontology-in-sdlaf:Individuals-Randy .
+south-park-ontology-in-sdlaf:Individuals-Randy south-park-ontology-in-sdlaf:lineage south-park-ontology-in-sdlaf:Individuals-Stan .
+south-park-ontology-in-sdlaf:Individuals-Randy south-park-ontology-in-sdlaf:lineage south-park-ontology-in-sdlaf:Individuals-Shelly .

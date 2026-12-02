@@ -40,11 +40,27 @@
     "rule_enabled": false
   },
   {
+    "firing_kind_id": "subproperty",
+    "rule": "subproperty",
+    "wording": "subproperty rule",
+    "sort_order": 7,
+    "name": "subproperty rule",
+    "rule_enabled": false
+  },
+  {
     "firing_kind_id": "symmetric",
     "rule": "symmetric",
     "wording": "symmetric rule",
     "sort_order": 2,
     "name": "symmetric rule",
+    "rule_enabled": false
+  },
+  {
+    "firing_kind_id": "transitive",
+    "rule": "transitive",
+    "wording": "transitive rule",
+    "sort_order": 8,
+    "name": "transitive rule",
     "rule_enabled": false
   }
 ]

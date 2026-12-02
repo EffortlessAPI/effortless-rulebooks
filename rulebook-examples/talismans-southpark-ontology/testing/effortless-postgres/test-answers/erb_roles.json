@@ -1,0 +1,42 @@
+[
+  {
+    "erb_role_id": "admin",
+    "title": "Administrator",
+    "description": "Sees and changes everything. The project owner holds it.",
+    "default_crud": "CRUD",
+    "default_row_filter": null,
+    "is_admin_equivalent": true,
+    "is_tenant_exempt": true,
+    "sort_order": 1
+  },
+  {
+    "erb_role_id": "customer",
+    "title": "Reader",
+    "description": "A visitor who explores the ontology, adds facts and switches rules to see what follows.",
+    "default_crud": "CRUD",
+    "default_row_filter": null,
+    "is_admin_equivalent": false,
+    "is_tenant_exempt": false,
+    "sort_order": 2
+  },
+  {
+    "erb_role_id": "modeller",
+    "title": "Modeller",
+    "description": "Works with the town as one model and edits the idea in the rulebook editor.",
+    "default_crud": "CRUD",
+    "default_row_filter": null,
+    "is_admin_equivalent": false,
+    "is_tenant_exempt": false,
+    "sort_order": 4
+  },
+  {
+    "erb_role_id": "ontology-editor",
+    "title": "Ontology editor",
+    "description": "The person who keeps the cast, facts and rules up to date.",
+    "default_crud": "CRUD",
+    "default_row_filter": null,
+    "is_admin_equivalent": false,
+    "is_tenant_exempt": false,
+    "sort_order": 3
+  }
+]

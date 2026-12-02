@@ -1,0 +1,832 @@
+[
+  {
+    "erb_acceptance_criterion_id": "US-001-AC1",
+    "erb_user_story": "US-001",
+    "criterion": "Every person and place in the cast appears as a node with a portrait or a label.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-001-AC2",
+    "erb_user_story": "US-001",
+    "criterion": "Each stated fact is drawn as a labelled link between its two nodes.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-001-AC3",
+    "erb_user_story": "US-001",
+    "criterion": "The graph fits and is readable on a phone screen 360px wide.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-002-AC1",
+    "erb_user_story": "US-002",
+    "criterion": "A reader can choose a subject, a property and an object and state the fact.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-002-AC2",
+    "erb_user_story": "US-002",
+    "criterion": "The new fact appears in the graph without reloading the page.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-002-AC3",
+    "erb_user_story": "US-002",
+    "criterion": "Anything newly concluded from it is marked as concluded, not stated.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-003-AC1",
+    "erb_user_story": "US-003",
+    "criterion": "Each rule has its own switch with its explanation beside it.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-003-AC2",
+    "erb_user_story": "US-003",
+    "criterion": "Turning a rule off removes the conclusions that only that rule produced.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-003-AC3",
+    "erb_user_story": "US-003",
+    "criterion": "Turning it back on restores the same conclusions.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-004-AC1",
+    "erb_user_story": "US-004",
+    "criterion": "Every concluded fact shows the rule that worked it out.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-004-AC2",
+    "erb_user_story": "US-004",
+    "criterion": "The note names the facts the conclusion started from.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-005-AC1",
+    "erb_user_story": "US-005",
+    "criterion": "Recording two people as both parent and spouse shows a contradiction alert naming them.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-005-AC2",
+    "erb_user_story": "US-005",
+    "criterion": "The alert disappears when one of the two facts is removed.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-005-AC3",
+    "erb_user_story": "US-005",
+    "criterion": "No alert shows while the disjointness rule is switched off.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-006-AC1",
+    "erb_user_story": "US-006",
+    "criterion": "A button returns the facts and rules to their starting state.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-006-AC2",
+    "erb_user_story": "US-006",
+    "criterion": "A button adds the next listed fact and the page updates.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-007-AC1",
+    "erb_user_story": "US-007",
+    "criterion": "Hovering a count or conclusion shows its rule in plain words.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-007-AC2",
+    "erb_user_story": "US-007",
+    "criterion": "The hover also shows the values it was worked out from.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-008-AC1",
+    "erb_user_story": "US-008",
+    "criterion": "Each kind of record has a grid an editor can add a row to and change.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-008-AC2",
+    "erb_user_story": "US-008",
+    "criterion": "A change made in a grid shows on the explainer page at once.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-008-AC3",
+    "erb_user_story": "US-008",
+    "criterion": "Calculated columns are shown but cannot be typed over.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-009-AC1",
+    "erb_user_story": "US-009",
+    "criterion": "Save keeps the current facts as the next numbered version and reports its number.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-009-AC2",
+    "erb_user_story": "US-009",
+    "criterion": "The rulebook file is not rewritten until the editor chooses to make a version the new starting point.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-010-AC1",
+    "erb_user_story": "US-010",
+    "criterion": "Export gives a workbook with every table and every rule as a live formula.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-010-AC2",
+    "erb_user_story": "US-010",
+    "criterion": "Changing one cell and importing the workbook changes that value on the page.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-010-AC3",
+    "erb_user_story": "US-010",
+    "criterion": "An import with an unknown name is refused with a message, and nothing changes.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-011-AC1",
+    "erb_user_story": "US-011",
+    "criterion": "An editor can add a person, place, class or relationship from the table-style view.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-011-AC2",
+    "erb_user_story": "US-011",
+    "criterion": "The new item appears in the graph and in the list of facts that can be stated.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-011-AC3",
+    "erb_user_story": "US-011",
+    "criterion": "Rules apply to the new item as they do to the original cast.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-012-AC1",
+    "erb_user_story": "US-012",
+    "criterion": "The page can be computed by each of the three engines and shows which is in use.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-012-AC2",
+    "erb_user_story": "US-012",
+    "criterion": "A comparison view lists every value where two engines disagree, or says none do.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-012-AC3",
+    "erb_user_story": "US-012",
+    "criterion": "The time shown beside each engine is the time it took to compute.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-013-AC1",
+    "erb_user_story": "US-013",
+    "criterion": "Every fact appears as one statement with a subject, a property and an object.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-013-AC2",
+    "erb_user_story": "US-013",
+    "criterion": "Each statement says whether it was stated or concluded.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-013-AC3",
+    "erb_user_story": "US-013",
+    "criterion": "Switching a statement off removes it from the explainer page, and switching it on brings it back.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-014-AC1",
+    "erb_user_story": "US-014",
+    "criterion": "Rules, properties and their axioms each have a grid an editor can change.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-014-AC2",
+    "erb_user_story": "US-014",
+    "criterion": "A change to a rule's wording shows on the explainer page.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-015-AC1",
+    "erb_user_story": "US-015",
+    "criterion": "A table lists the individuals, and each class has its own table.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-015-AC2",
+    "erb_user_story": "US-015",
+    "criterion": "Each property appears as a column, or as a table when it links two things.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-015-AC3",
+    "erb_user_story": "US-015",
+    "criterion": "The concept tables show the same facts as the explainer page and the statement grid.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-016-AC1",
+    "erb_user_story": "US-016",
+    "criterion": "Changing a cell changes the matching fact in the statement grid.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-016-AC2",
+    "erb_user_story": "US-016",
+    "criterion": "Adding a row to a class table adds that individual to the cast.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-016-AC3",
+    "erb_user_story": "US-016",
+    "criterion": "The explainer page shows the change at its next read.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-017-AC1",
+    "erb_user_story": "US-017",
+    "criterion": "Adding a class makes a table for it and a place for it in the graph.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-017-AC2",
+    "erb_user_story": "US-017",
+    "criterion": "Adding a property makes a column or a table, and the facts that can be stated with it.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-017-AC3",
+    "erb_user_story": "US-017",
+    "criterion": "Pointing a property at another class updates the facts that can be stated with it.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-018-AC1",
+    "erb_user_story": "US-018",
+    "criterion": "The More menu lists the same tools on the ontology form and the concept form.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-018-AC2",
+    "erb_user_story": "US-018",
+    "criterion": "Every listed link opens a page.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-019-AC1",
+    "erb_user_story": "US-019",
+    "criterion": "Individuals, facts and rules appear together on one page with their totals.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-019-AC2",
+    "erb_user_story": "US-019",
+    "criterion": "Each group of the model is named in plain words.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-019-AC3",
+    "erb_user_story": "US-019",
+    "criterion": "The model shows the same facts as the other three tabs.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-020-AC1",
+    "erb_user_story": "US-020",
+    "criterion": "Changing a fact in the model changes it on the explainer page.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-020-AC2",
+    "erb_user_story": "US-020",
+    "criterion": "A change the ontology would refuse is rejected with a message, and nothing changes.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-021-AC1",
+    "erb_user_story": "US-021",
+    "criterion": "Every conclusion on the explainer page shows as a flag in the model.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-021-AC2",
+    "erb_user_story": "US-021",
+    "criterion": "Each flag names the rule that answers for it.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-022-AC1",
+    "erb_user_story": "US-022",
+    "criterion": "An individual with a portrait shows it in the model.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-022-AC2",
+    "erb_user_story": "US-022",
+    "criterion": "The page is readable on a phone screen 360px wide.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-023-AC1",
+    "erb_user_story": "US-023",
+    "criterion": "A fact stated on the explainer page appears in the statement grid, the concept tables and the model.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-023-AC2",
+    "erb_user_story": "US-023",
+    "criterion": "A cell edited in a concept table changes the explainer page.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-023-AC3",
+    "erb_user_story": "US-023",
+    "criterion": "An edit in the model is stated back, and the other tabs show it.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-024-AC1",
+    "erb_user_story": "US-024",
+    "criterion": "A tab shows a dot after a change made on another tab.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-024-AC2",
+    "erb_user_story": "US-024",
+    "criterion": "The dot goes away once the tab is visited.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-025-AC1",
+    "erb_user_story": "US-025",
+    "criterion": "The graph opens beside the ontology, concept and model tabs.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-025-AC2",
+    "erb_user_story": "US-025",
+    "criterion": "The graph redraws after an edit without a reload.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-026-AC1",
+    "erb_user_story": "US-026",
+    "criterion": "The home tab keeps its layout, cards and wording after edits on any other tab.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-026-AC2",
+    "erb_user_story": "US-026",
+    "criterion": "The page says it is a rebuild and links to the original.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-027-AC1",
+    "erb_user_story": "US-027",
+    "criterion": "Every page shows the four tabs, the engine switch and Save.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-027-AC2",
+    "erb_user_story": "US-027",
+    "criterion": "Save lists what is unsaved, from any tab.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-027-AC3",
+    "erb_user_story": "US-027",
+    "criterion": "The More menu offers the Excel and rulebook-editor links for the form I am on.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-028-AC1",
+    "erb_user_story": "US-028",
+    "criterion": "Exporting from the concept form gives a table for people, one for schools and one for parenthood.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-028-AC2",
+    "erb_user_story": "US-028",
+    "criterion": "Importing that workbook shows the same concept tables.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-028-AC3",
+    "erb_user_story": "US-028",
+    "criterion": "The explainer page shows any cell changed in Excel.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-029-AC1",
+    "erb_user_story": "US-029",
+    "criterion": "The More menu opens the rulebook editor for the form I am on.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-029-AC2",
+    "erb_user_story": "US-029",
+    "criterion": "The editor starts by itself when it is not running.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-029-AC3",
+    "erb_user_story": "US-029",
+    "criterion": "For the concept form the editor shows the concept tables.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-030-AC1",
+    "erb_user_story": "US-030",
+    "criterion": "A change saved in the editor appears on the explainer page without restarting the app.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-030-AC2",
+    "erb_user_story": "US-030",
+    "criterion": "With no unsaved changes, the editor's save becomes the next version.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-030-AC3",
+    "erb_user_story": "US-030",
+    "criterion": "With unsaved changes, the app asks which to keep and loses neither silently.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-031-AC1",
+    "erb_user_story": "US-031",
+    "criterion": "The versions page lists each saved version by number.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-031-AC2",
+    "erb_user_story": "US-031",
+    "criterion": "Switching to a version shows its facts on every tab.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-032-AC1",
+    "erb_user_story": "US-032",
+    "criterion": "The page offers keeping my changes or keeping the file's.",
+    "sort_order": 1,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-032-AC2",
+    "erb_user_story": "US-032",
+    "criterion": "Keeping the file drops only my unsaved changes.",
+    "sort_order": 2,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  },
+  {
+    "erb_acceptance_criterion_id": "US-032-AC3",
+    "erb_user_story": "US-032",
+    "criterion": "Keeping mine saves my changes as the next version.",
+    "sort_order": 3,
+    "depends_on_criterion": null,
+    "is_accepted": false,
+    "accepted_at": null,
+    "accepted_by": null
+  }
+]

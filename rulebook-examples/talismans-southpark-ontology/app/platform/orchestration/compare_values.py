@@ -2,7 +2,7 @@
 
 The harness file itself needs Postgres and the formula parser at import, so what two substrates'
 values being "the same value" means is carried here: everything below the marker line is that file's
-lines 965-1181, unchanged (testing/app/platform-copies.test.mjs fails when they differ). The two
+lines from _NULL_STRINGS to the end of compare_values, unchanged (testing/app/platform-copies.test.mjs fails when they differ). The two
 settings (erbBlankLogic and erbBlankValue) are read the way the harness reads them: from the project's
 effortless.json, found through ERB_DOMAIN_DIR.
 """

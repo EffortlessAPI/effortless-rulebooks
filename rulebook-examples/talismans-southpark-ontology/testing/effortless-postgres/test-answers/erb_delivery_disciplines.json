@@ -1,0 +1,18 @@
+[
+  {
+    "erb_delivery_discipline_id": "assure",
+    "title": "Assurance",
+    "share_percent": "30",
+    "description": "Testing and acceptance.",
+    "client_visible": true,
+    "sort_order": 2
+  },
+  {
+    "erb_delivery_discipline_id": "build",
+    "title": "Build",
+    "share_percent": "70",
+    "description": "Modelling and generation.",
+    "client_visible": true,
+    "sort_order": 1
+  }
+]

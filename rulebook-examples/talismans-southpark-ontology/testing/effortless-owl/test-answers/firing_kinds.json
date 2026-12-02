@@ -46,5 +46,21 @@
     "rule": "disjoint",
     "name": "disjoint rule",
     "rule_enabled": false
+  },
+  {
+    "firing_kind_id": "subproperty",
+    "wording": "subproperty rule",
+    "sort_order": 7,
+    "rule": "subproperty",
+    "name": "subproperty rule",
+    "rule_enabled": false
+  },
+  {
+    "firing_kind_id": "transitive",
+    "wording": "transitive rule",
+    "sort_order": 8,
+    "rule": "transitive",
+    "name": "transitive rule",
+    "rule_enabled": false
   }
 ]

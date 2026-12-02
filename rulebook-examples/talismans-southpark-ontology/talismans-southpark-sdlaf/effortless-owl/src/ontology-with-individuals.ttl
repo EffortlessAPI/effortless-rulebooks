@@ -941,6 +941,10 @@ south-park-ontology-in-sdlaf:latestRoleSeq a owl:DatatypeProperty ;
     rdfs:label "LatestRoleSeq" ;
     rdfs:comment "When the latest hasRole record was stated." .
 
+# south-park-ontology-in-sdlaf:lineage holds the edges whose transitive closure the rulebook counts
+south-park-ontology-in-sdlaf:lineage a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "Lineage" .
+
 south-park-ontology-in-sdlaf:links a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Grandparenthoods ;
     rdfs:range xsd:boolean ;
@@ -1258,6 +1262,18 @@ south-park-ontology-in-sdlaf:reasoningId a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "ReasoningId" ;
     rdfs:comment "Key of the world." .
+
+south-park-ontology-in-sdlaf:recordedAncestorCount a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
+    rdfs:range xsd:integer ;
+    rdfs:label "RecordedAncestorCount" ;
+    rdfs:comment "Everybody above this individual in the family tree as recorded, at any depth: the closure of the parenthood rows, whatever the rule switches say." .
+
+south-park-ontology-in-sdlaf:recordedDescendantCount a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
+    rdfs:range xsd:integer ;
+    rdfs:label "RecordedDescendantCount" ;
+    rdfs:comment "Everybody below this individual in the family tree as recorded, at any depth: the closure of the parenthood rows (Parenthoods.LineageClosure), whatever the rule switches say. With Inverse, Subproperty and Transitive on and no ancestor stated outright it equals DescendantCount, which is the same answer reached in rounds: a test holds the two to each other." .
 
 south-park-ontology-in-sdlaf:reverseIsStated a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
@@ -5407,3 +5423,8 @@ south-park-ontology-in-sdlaf:Stan-hasRole-9 a owl:NamedIndividual , south-park-o
     south-park-ontology-in-sdlaf:role "Student" ;
     south-park-ontology-in-sdlaf:statedSeq 9 ;
     south-park-ontology-in-sdlaf:isOn true .
+
+# === Junction-projected base edges (transitive closure seeds) ===
+south-park-ontology-in-sdlaf:Individuals-Marvin south-park-ontology-in-sdlaf:lineage south-park-ontology-in-sdlaf:Individuals-Randy .
+south-park-ontology-in-sdlaf:Individuals-Randy south-park-ontology-in-sdlaf:lineage south-park-ontology-in-sdlaf:Individuals-Stan .
+south-park-ontology-in-sdlaf:Individuals-Randy south-park-ontology-in-sdlaf:lineage south-park-ontology-in-sdlaf:Individuals-Shelly .

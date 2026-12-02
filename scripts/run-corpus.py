@@ -187,7 +187,10 @@ def run_conformance_for(slug: str, log, allow_no_substrates: bool = False) -> di
                     pass
         log(line)
     code = proc.wait()
-    if code != 0:
+    # 2 (run-conformance's EXIT_NOT_GREEN): the run was made and recorded, and at least one substrate
+    # did not score 100. That is a result: its summary says how many passed, and the caller records a
+    # substrate-mismatch. Any other non-zero code is a run that could not be made.
+    if code not in (0, 2) or (code == 2 and last_json is None):
         raise SystemExit(f"run-conformance.py exited {code}: {first_error(lines, last)}")
     if last_json is None:
         raise SystemExit("run-conformance.py exited 0 but printed no summary JSON — refusing to record a guess.")

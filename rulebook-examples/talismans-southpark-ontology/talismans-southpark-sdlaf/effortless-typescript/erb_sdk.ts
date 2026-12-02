@@ -499,6 +499,10 @@ export interface IndividualsRow {
   descendant_count: number | null;
   /** Everybody who is an ancestor of this individual, stated or concluded by the Subproperty and Transitive rules. */
   ancestor_count: number | null;
+  /** Everybody below this individual in the family tree as recorded, at any depth: the closure of the parenthood rows (Parenthoods.LineageClosure), whatever the rule switches say. With Inverse, Subproperty and Transitive on and no ancestor stated outright it equals DescendantCount, which is the same answer reached in rounds: a test holds the two to each other. */
+  recorded_descendant_count: number | null;
+  /** Everybody above this individual in the family tree as recorded, at any depth: the closure of the parenthood rows, whatever the rule switches say. */
+  recorded_ancestor_count: number | null;
   /** Marriages this individual stated. */
   stated_spouse_count: number | null;
   /** Marriages stated by the other partner that the Symmetric rule mirrors to this one. */
@@ -572,6 +576,8 @@ const individualsFieldTypes: Record<string, FieldType> = {
   grandparent_count: "*int",
   descendant_count: "*int",
   ancestor_count: "*int",
+  recorded_descendant_count: "*int",
+  recorded_ancestor_count: "*int",
   stated_spouse_count: "*int",
   mirrored_spouse_count: "*int",
   is_spouse_of_fact_count: "*int",
@@ -803,6 +809,8 @@ export interface ParenthoodsRow {
   parent_is_spouse_of_child: boolean | null;
   /** The Disjoint rule objects: the parent is also the spouse of the same person. */
   is_contradiction: boolean | null;
+  /** The family tree as recorded: everybody a parenthood row leads to, at any depth (vw_parenthoods_closure: from_id, to_id, hop_distance, is_inferred). A true transitive closure, which each engine computes by its own means, with no rounds and no limit of depth. It reads every parenthood on record, whichever end stated it, and asks no rule. The Transitive RULE, which a switch turns on and off and which also reads stated ancestors, is Ancestries. */
+  lineage_closure: unknown;
   _erb_errors?: Record<string, string>;
 }
 
@@ -830,6 +838,7 @@ const parenthoodsFieldTypes: Record<string, FieldType> = {
   spouse_as_mirrored_count: "*int",
   parent_is_spouse_of_child: "*bool",
   is_contradiction: "*bool",
+  lineage_closure: "any",
 };
 
 /** Computes the Name calculated field.
@@ -2300,7 +2309,7 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Individuals", file: "individuals", rulebookRows: 7, fields: individualsFieldTypes,
-    columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_crop: "PortraitCrop", portrait_width: "PortraitWidth", portrait_height: "PortraitHeight", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_person_evidence: "HasPersonEvidence", is_person_by_domain: "IsPersonByDomain", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", is_parent_of_fact_count: "IsParentOfFactCount", is_child_of_fact_count: "IsChildOfFactCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", is_spouse_of_fact_count: "IsSpouseOfFactCount", spouse_stated_only_by_other_count: "SpouseStatedOnlyByOtherCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", is_friend_of_fact_count: "IsFriendOfFactCount", friend_stated_only_by_other_count: "FriendStatedOnlyByOtherCount", friend_count: "FriendCount" },
+    columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_crop: "PortraitCrop", portrait_width: "PortraitWidth", portrait_height: "PortraitHeight", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_person_evidence: "HasPersonEvidence", is_person_by_domain: "IsPersonByDomain", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", is_parent_of_fact_count: "IsParentOfFactCount", is_child_of_fact_count: "IsChildOfFactCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", recorded_descendant_count: "RecordedDescendantCount", recorded_ancestor_count: "RecordedAncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", is_spouse_of_fact_count: "IsSpouseOfFactCount", spouse_stated_only_by_other_count: "SpouseStatedOnlyByOtherCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", is_friend_of_fact_count: "IsFriendOfFactCount", friend_stated_only_by_other_count: "FriendStatedOnlyByOtherCount", friend_count: "FriendCount" },
     stored: ["individual_id", "label", "sort_order", "reasoning", "portrait", "is_asserted_person", "is_asserted_school", "age"],
     compute: (row: any) => computeIndividuals(row as IndividualsRow),
     lookups: [
@@ -2331,6 +2340,8 @@ export const erbTables: TableSpec[] = [
       { field: "grandparent_count", op: "COUNTIFS", table: "grandparenthoods", criteria: [{ range: "grandchild", kind: "field", field: "individual_id" }, { range: "is_concluded", kind: "literal", literal: vB(true) }] },
       { field: "descendant_count", op: "COUNTIFS", table: "ancestries", criteria: [{ range: "ancestor", kind: "field", field: "individual_id" }, { range: "holds", kind: "literal", literal: vB(true) }] },
       { field: "ancestor_count", op: "COUNTIFS", table: "ancestries", criteria: [{ range: "descendant", kind: "field", field: "individual_id" }, { range: "holds", kind: "literal", literal: vB(true) }] },
+      { field: "recorded_descendant_count", op: "COUNTIFS", table: "vw_parenthoods_closure", criteria: [{ range: "from_id", kind: "field", field: "individual_id" }] },
+      { field: "recorded_ancestor_count", op: "COUNTIFS", table: "vw_parenthoods_closure", criteria: [{ range: "to_id", kind: "field", field: "individual_id" }] },
       { field: "stated_spouse_count", op: "COUNTIFS", table: "marriages", criteria: [{ range: "partner_a", kind: "field", field: "individual_id" }] },
       { field: "mirrored_spouse_count", op: "COUNTIFS", table: "marriages", criteria: [{ range: "partner_b", kind: "field", field: "individual_id" }, { range: "mirror_is_concluded", kind: "literal", literal: vB(true) }] },
       { field: "spouse_stated_only_by_other_count", op: "COUNTIFS", table: "marriages", criteria: [{ range: "partner_b", kind: "field", field: "individual_id" }, { range: "is_only_statement", kind: "literal", literal: vB(true) }] },
@@ -2338,7 +2349,7 @@ export const erbTables: TableSpec[] = [
       { field: "mirrored_friend_count", op: "COUNTIFS", table: "friendships", criteria: [{ range: "friend_b", kind: "field", field: "individual_id" }, { range: "mirror_is_concluded", kind: "literal", literal: vB(true) }] },
       { field: "friend_stated_only_by_other_count", op: "COUNTIFS", table: "friendships", criteria: [{ range: "friend_b", kind: "field", field: "individual_id" }, { range: "is_only_statement", kind: "literal", literal: vB(true) }] },] },
   { name: "Parenthoods", file: "parenthoods", rulebookRows: 3, fields: parenthoodsFieldTypes,
-    columns: { parenthood_id: "ParenthoodId", name: "Name", reasoning: "Reasoning", parent: "Parent", child: "Child", is_stated_as_parent_of: "IsStatedAsParentOf", is_stated_as_child_of: "IsStatedAsChildOf", parent_label: "ParentLabel", child_label: "ChildLabel", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", disjoint_is_on: "DisjointIsOn", parent_of_holds: "ParentOfHolds", child_of_holds: "ChildOfHolds", parent_of_is_concluded: "ParentOfIsConcluded", child_of_is_concluded: "ChildOfIsConcluded", child_of_sentence: "ChildOfSentence", parent_child_key: "ParentChildKey", child_parent_key: "ChildParentKey", spouse_as_stated_count: "SpouseAsStatedCount", spouse_as_mirrored_count: "SpouseAsMirroredCount", parent_is_spouse_of_child: "ParentIsSpouseOfChild", is_contradiction: "IsContradiction" },
+    columns: { parenthood_id: "ParenthoodId", name: "Name", reasoning: "Reasoning", parent: "Parent", child: "Child", is_stated_as_parent_of: "IsStatedAsParentOf", is_stated_as_child_of: "IsStatedAsChildOf", parent_label: "ParentLabel", child_label: "ChildLabel", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", disjoint_is_on: "DisjointIsOn", parent_of_holds: "ParentOfHolds", child_of_holds: "ChildOfHolds", parent_of_is_concluded: "ParentOfIsConcluded", child_of_is_concluded: "ChildOfIsConcluded", child_of_sentence: "ChildOfSentence", parent_child_key: "ParentChildKey", child_parent_key: "ChildParentKey", spouse_as_stated_count: "SpouseAsStatedCount", spouse_as_mirrored_count: "SpouseAsMirroredCount", parent_is_spouse_of_child: "ParentIsSpouseOfChild", is_contradiction: "IsContradiction", lineage_closure: "LineageClosure" },
     stored: ["parenthood_id", "reasoning", "parent", "child", "is_stated_as_parent_of", "is_stated_as_child_of"],
     compute: (row: any) => computeParenthoods(row as ParenthoodsRow),
     lookups: [
@@ -2481,6 +2492,7 @@ export const erbTables: TableSpec[] = [
 
 /** Materializes each vw_<entity>_closure view aggregations read. */
 export const erbClosures: ClosureSpec[] = [
+  { view: "vw_parenthoods_closure", source: "parenthoods", from: "parent", to: "child", filter: null },
 ];
 
 /**

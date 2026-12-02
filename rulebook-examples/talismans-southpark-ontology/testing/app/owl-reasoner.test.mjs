@@ -106,7 +106,7 @@ async function walk(app, engine, seed, tally, steps) {
     log.push(action);
     const where = `${engine}, seed ${seed}, after: ${log.slice(-10).join(' > ')}`;
     let r = await check();
-    tally.checks++;
+    tally.towns++;
     if (!r.ran) {
       assert.match(r.reason, NOT_DL, `HermiT could not be asked, and not because the file is outside OWL 2 DL: ${r.reason}\n${where}`);
       tally.refusedByHermit++;
@@ -115,12 +115,12 @@ async function walk(app, engine, seed, tally, steps) {
     assert.ok(r.agree, `HermiT and the rulebook differ.\nonly HermiT: ${JSON.stringify(r.onlyReasoner)}\nonly here: ${JSON.stringify(r.onlyHere)}\nconsistent: HermiT ${r.consistent}, here ${r.here.consistent}\n${where}`);
     if (!r.consistent) { tally.contradictions++; continue; }
     if (r.pending.length) {
-      tally.pending++;
+      tally.moreToConclude++;
       assert.equal(r.here.complete, false, `a fact is pending and the rulebook calls itself complete\n${where}`);
     } else if (!r.selfLinks.length) {
       assert.equal(r.here.complete, true, `HermiT has nothing more, and the rulebook says something is pending\n${where}`);
     }
-    if (r.exact) { tally.exact++; tally.facts += r.facts; continue; }
+    if (r.exact) { tally.sameFacts++; tally.facts += r.facts; continue; }
     if (!r.selfLinks.length) continue;
     // HermiT concluded links from a thing to itself. State them here, as a reader could, and ask again: with the same
     // self links on both sides the two must agree exactly.
@@ -138,28 +138,92 @@ async function walk(app, engine, seed, tally, steps) {
         else await api('POST', '/api/admin/tables/Statements/rows', { StatementId: id, Graph: all[0].Graph, Subject: s, Property: p, ObjectThing: o, ObjectValue: null, IsListed: false, IsBuiltIn: false, IsDetail: false, IsStated: true, ActivationSeq: seq, SortOrder: sort });
       }
       r = await check();
-      tally.checks++;
     }
     log.push(`state the self links HermiT concluded (${stated.join(', ')})`);
     const then = `${engine}, seed ${seed}, after: ${log.slice(-10).join(' > ')}`;
     if (!r.ran) { assert.match(r.reason, NOT_DL, then); tally.refusedByHermit++; continue; }
     assert.ok(r.agree && !r.afterSelfLinks.length && !r.onlyReasoner.length && !r.onlyHere.length,
       `with HermiT's self links stated the two still differ.\nonly HermiT: ${JSON.stringify([...r.onlyReasoner, ...r.afterSelfLinks])}\nonly here: ${JSON.stringify(r.onlyHere)}\n${then}`);
-    if (r.consistent && !r.pending.length) tally.exactOnceSelfLinksStated++;
+    if (r.consistent && !r.pending.length) { tally.sameFactsOnceSelfLinksStated++; tally.facts += r.facts; }
   }
 }
 
 const why = hermitHere();
+const skip = why ? `HermiT cannot be asked here: ${why}` : false;
+
+// The cases a random walk may never reach, each made on purpose.
+test('a contradiction here is an inconsistency for HermiT, and only then', { skip }, async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT });
+  try {
+    const { api } = app;
+    const check = () => api('POST', '/api/owl/check');
+    await api('POST', '/api/rules/disjoint/switch', { on: true });
+    let r = await check();
+    assert.deepEqual([r.consistent, r.here.consistent, r.agree], [true, true, true], 'her starting facts: no one is parent and spouse of the same person');
+    // Sharon is parent of Randy, and Randy (not Sharon) is the one stated as spouse: no clash until the symmetric rule says Sharon is spouse of Randy.
+    await api('POST', '/api/facts', { subject: 'Sharon', property: 'isParentOf', object: 'Randy' });
+    r = await check();
+    assert.deepEqual([r.consistent, r.here.consistent, r.agree], [true, true, true], 'the spouse link runs the other way, and nothing turns it round');
+    await api('POST', '/api/rules/symmetric/switch', { on: true });
+    r = await check();
+    assert.deepEqual([r.consistent, r.here.consistent, r.agree], [false, false, true], 'a concluded spouse link clashes: both find it');
+    assert.match(r.message, /finds it inconsistent: the contradiction this page shows/);
+    assert.equal((await api('GET', '/api/page')).alarms.length, 1);
+    // With the disjoint rule off the axiom is not in the file HermiT reads, and the page raises no alarm.
+    await api('POST', '/api/rules/disjoint/switch', { on: false });
+    r = await check();
+    assert.deepEqual([r.consistent, r.here.consistent, r.agree, r.exact], [true, true, true, true]);
+  } finally { app.stop(); }
+});
+
+test('a symmetric and transitive property: HermiT links each thing to itself, this page does not, and that is all that differs', { skip }, async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT });
+  try {
+    const { api } = app;
+    await api('PATCH', '/api/admin/tables/Properties/rows/isFriendOf', { IsTransitive: true });
+    await api('POST', '/api/rules/symmetric/switch', { on: true });
+    await api('POST', '/api/rules/transitive/switch', { on: true });
+    const r = await api('POST', '/api/owl/check');
+    assert.deepEqual([r.agree, r.exact], [true, false]);
+    assert.deepEqual(r.selfLinks, [['Kyle', 'isFriendOf', 'Kyle'], ['Stan', 'isFriendOf', 'Stan']]);
+    assert.deepEqual([r.onlyHere, r.onlyReasoner, r.afterSelfLinks, r.pending], [[], [], [], []]);
+    assert.match(r.message, /HermiT also concludes 2 links from a thing to itself \(Kyle isFriendOf Kyle; Stan isFriendOf Stan\)/);
+  } finally { app.stop(); }
+});
+
+test('what OWL 2 DL forbids, HermiT refuses in its own words, and the page still concludes', { skip }, async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT });
+  try {
+    const { api } = app;
+    // isParentOf is disjoint with isSpouseOf; make isSpouseOf transitive and both rules on: a disjoint pair on a non-simple property.
+    await api('PATCH', '/api/admin/tables/Properties/rows/isSpouseOf', { IsTransitive: true });
+    await api('POST', '/api/rules/transitive/switch', { on: true });
+    let r = await api('POST', '/api/owl/check');
+    assert.equal(r.ran, true, 'with the disjoint rule off the axiom is not in the file, and HermiT reasons');
+    await api('POST', '/api/rules/disjoint/switch', { on: true });
+    r = await api('POST', '/api/owl/check');
+    assert.equal(r.ran, false);
+    assert.match(r.reason, NOT_DL);
+    assert.match(r.message, /^HermiT could not be asked: HermiT did not reason over the file: Non-simple property/);
+    const page = await api('GET', '/api/page');
+    assert.equal(page.graph.is_consistent, true, 'the rulebook has no such restriction, and goes on computing');
+  } finally { app.stop(); }
+});
+
 for (const engine of ['typescript', 'postgres', 'owl']) {
   // The slow engine takes one short walk: the three are held to each other, value for value, by Compare.
   const walks = engine === 'typescript' ? WALKS : 1, steps = engine === 'owl' ? Math.min(STEPS, 12) : STEPS;
-  test(`${engine}: HermiT entails what the rulebook concludes, over ${walks} random walk${walks > 1 ? 's' : ''}`, { skip: why ? `HermiT cannot be asked here: ${why}` : false }, async () => {
-    const tally = { checks: 0, exact: 0, facts: 0, pending: 0, selfLinks: 0, exactOnceSelfLinksStated: 0, contradictions: 0, refusedByHermit: 0 };
+  test(`${engine}: HermiT entails what the rulebook concludes, over ${walks} random walk${walks > 1 ? 's' : ''}`, { skip }, async () => {
+    // towns: states compared. sameFacts: HermiT and the rulebook hold exactly the same facts (facts: how many, in all).
+    // moreToConclude: the rulebook said its rounds were not enough, and HermiT's extra facts were the ones it named.
+    // selfLinks: HermiT concluded links from a thing to itself; sameFactsOnceSelfLinksStated: of those, the towns that
+    // then agreed exactly (the rest also had more to conclude, or became a contradiction).
+    const tally = { towns: 0, sameFacts: 0, facts: 0, moreToConclude: 0, selfLinks: 0, sameFactsOnceSelfLinksStated: 0, contradictions: 0, refusedByHermit: 0 };
     for (let w = 0; w < walks; w++) {
       const app = await startApp({ engine, port: PORT });
       try { await walk(app, engine, SEED + w * 1000 + (engine === 'typescript' ? 0 : 17), tally, steps); } finally { app.stop(); }
     }
     console.log(`${engine}: ${JSON.stringify(tally)}`);
-    assert.ok(tally.exact > 0, 'no state was compared exactly');
+    assert.ok(tally.sameFacts > 0, 'no state was compared exactly');
   });
 }

@@ -100,7 +100,8 @@ class AProjectInsideAProject(unittest.TestCase):
 
 class AClosureOnLiveRows(unittest.TestCase):
     """Found 2026-11-27 on the same project: its rulebook counts the transitive closure of parenthood
-    (Individuals.DescendantCount, AncestorCount). rulebook-to-owl counts a closure against edge triples
+    (Individuals.RecordedDescendantCount, RecordedAncestorCount; until 2026-12-01 DescendantCount and
+    AncestorCount, which are now the ancestries the rules conclude). rulebook-to-owl counts a closure against edge triples
     that are no field's own property, and manifest.json did not name them, so the individuals written
     here from live rows carried none: every count over the closure read 0 while everything else agreed.
     The manifest now names each closure's edges and they are written; one it does not name is refused."""
@@ -112,7 +113,7 @@ class AClosureOnLiveRows(unittest.TestCase):
         cls.answers = {s: live.evaluate(NESTED, s, cls.rows)["tables"] for s in ("effortless-typescript", "effortless-owl")}
 
     def test_owl_counts_the_closure(self):
-        counts = {r["IndividualId"]: (int(r["DescendantCount"]), int(r["AncestorCount"])) for r in self.answers["effortless-owl"]["Individuals"]}
+        counts = {r["IndividualId"]: (int(r["RecordedDescendantCount"]), int(r["RecordedAncestorCount"])) for r in self.answers["effortless-owl"]["Individuals"]}
         self.assertEqual(counts["Marvin"], (3, 0))
         self.assertEqual(counts["Stan"], (0, 2))
 
@@ -125,7 +126,7 @@ class AClosureOnLiveRows(unittest.TestCase):
         src = NESTED / "effortless-owl" / "src"
         manifest = json.loads((src / "manifest.json").read_text())
         manifest.pop("closures")
-        with self.assertRaisesRegex(live.LiveSubstrateError, "does not name the edges of the closure Parenthoods.AncestryClosure"):
+        with self.assertRaisesRegex(live.LiveSubstrateError, "does not name the edges of the closure Parenthoods.LineageClosure"):
             live.individuals_from_rows(self.rulebook, self.rows, manifest)
 
 

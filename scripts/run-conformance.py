@@ -29,6 +29,10 @@ Usage:
 a directory under rulebook-examples/ or toy-rulebooks/ that test-orchestrator.py
 can run against (an Effortless project with a conformance-enabled effortless.json).
 
+Exit code: 0 when every graded substrate scored 100; 2 when the run was made and recorded and at
+least one substrate did not (the last line of output is still the JSON summary, which names them
+under "not_green"); 1 when the run could not be made at all, and nothing is recorded.
+
 --skip-build records the rulebook rows but does not run `effortless build` — use
 this only when the caller (e.g. the explorer's trigger endpoint) will run the
 build itself right after, to avoid running it twice.
@@ -128,7 +132,9 @@ def run_harness(slug: str, domain_dir: Path, allow_no_substrates: bool = False) 
         cwd=str(ORCHESTRATOR_DIR),
         env=env,
     )
-    if result.returncode != 0:
+    # 0: every substrate green. EXIT_NOT_GREEN: it graded them all and at least one is not, which is a
+    # result and is recorded. Anything else: the harness itself did not finish, and there is no result.
+    if result.returncode not in (0, EXIT_NOT_GREEN):
         raise SystemExit(
             f"test-orchestrator.py exited {result.returncode} for ERB_DOMAIN={slug}. "
             f"Not recording a partial/guessed result — fix the harness failure and rerun."
@@ -190,6 +196,19 @@ def print_curated_report_list(domain_dir: Path, aggregate_report: Path) -> None:
     print(flush=True)
 
 
+# What this script exits with when the run is recorded and at least one substrate is not green (the
+# harness's own code for the same thing). 0 is every substrate at 100; 1 is a run that could not be made.
+EXIT_NOT_GREEN = 2
+
+
+def not_green(result_rows: list[dict]) -> list[str]:
+    """The substrates of a recorded run that did not finish green (the bar ConformanceResults.IsPassing
+    applies: success at 100), each with what it did."""
+    return [f"{r['SubstrateName']} ({r['Status'] or 'no status'}, "
+            f"{'no score' if r['Score'] is None else format(float(r['Score']), '.1f')})"
+            for r in result_rows if not (r["Status"] == "success" and float(r["Score"] or 0) >= 100)]
+
+
 def build_rows(domain_id: str, slug: str, results: dict, ran_on: str) -> tuple[dict, list[dict]]:
     run_id = f"run-{slug}-{ran_on.replace(':', '').replace('-', '').replace('T', '-')}"
     run_row = {
@@ -200,32 +219,29 @@ def build_rows(domain_id: str, slug: str, results: dict, ran_on: str) -> tuple[d
     }
     result_rows = []
     for substrate_name, substrate in sorted(results.items()):
-        # last_run reflects the most recent attempt, which can be a transient
-        # infra error (a cold cloud transpiler timing out) even when the
-        # substrate's own translation is correct. last_successful_run is the
-        # harness's own durable record of the last attempt that actually
-        # graded the substrate's output — that is what a conformance SCORE
-        # means, so record scoring fields from it, not from last_run.
+        # The row is THIS run's: its status, its score, its duration and its counts, which is what
+        # ConformanceResults says of each field. last_run is the record of the run just made.
+        #
+        # Until 2026-12-01 the row was scored from last_successful_run whenever there was one (the
+        # last run that scored 100, which the harness keeps so a later failure does not lose it),
+        # on the reasoning that a failure might be a cold cloud tool timing out. The effect was that
+        # a substrate that had ever been green was recorded green for ever, with another run's
+        # numbers: a regression could not show. A transient failure is still a failure of this run;
+        # run it again and the next row says what that run found.
+        # (scripts/tests/test_conformance_records_this_run.py)
         last_run = substrate.get("last_run") or {}
-        # The harness only writes last_successful_run when a substrate scored a
-        # full 100 (test-orchestrator.update_run_metadata), so it is null for
-        # every substrate that has never been perfect. When it IS present it is
-        # the record to score from: last_run can be a transient infra error (a
-        # cold cloud transpiler timing out) on a substrate whose translation is
-        # correct. When it is absent the substrate has genuinely never passed,
-        # and last_run carries the real status and score — the per-field counts
-        # simply do not exist in that record, so they are recorded as null
-        # rather than invented.
         last_success = substrate.get("last_successful_run") or {}
-        test_results = last_success.get("test_results") or {}
-        if last_success:
-            status = last_success.get("status", "")
-            score = test_results.get("score", last_success.get("score"))
-            duration = last_success.get("duration_seconds")
-        else:
-            status = last_run.get("status", "")
-            score = last_run.get("score")
-            duration = last_run.get("duration_seconds")
+        status = last_run.get("status", "")
+        score = last_run.get("score")
+        duration = last_run.get("duration_seconds")
+        # The run's own field counts. The harness writes them into last_run (since 2026-12-01). A
+        # results file from before that has counts only in last_successful_run, which is this run's
+        # record exactly when this run succeeded at 100; otherwise they are not known, and are
+        # recorded as null rather than borrowed from another run.
+        test_results = last_run.get("test_results")
+        if test_results is None and status == "success" and (score or 0) >= 100:
+            test_results = last_success.get("test_results")
+        test_results = test_results or {}
         result_rows.append({
             "ConformanceResultId": f"{run_id}:{substrate_name}",
             "Run": run_id,
@@ -313,13 +329,21 @@ def main() -> None:
     # (the explorer's SSE plugin and scripts/run-corpus.py). substrates_passed
     # counts substrates that scored a full 100 — the same bar ConformanceResults.
     # IsPassing applies, so the corpus row and the view agree.
-    passed = sum(1 for r in result_rows if r["Status"] == "success" and (r["Score"] or 0) >= 100)
+    failing = not_green(result_rows)
+    if failing:
+        print(f"[run-conformance] NOT GREEN: {len(failing)} of {len(result_rows)} substrates did not score 100: "
+              f"{', '.join(failing)}", flush=True)
     print(json.dumps({
         "run_id": run_row["ConformanceRunId"],
         "substrates": len(result_rows),
-        "substrates_passed": passed,
+        "substrates_passed": len(result_rows) - len(failing),
+        "not_green": failing,
         "report_path": str(aggregate_report),
-    }))
+    }), flush=True)
+    # A run in which a substrate did not pass fails, after it is recorded. Until 2026-12-01 this exited
+    # 0 whatever the scores were, and a caller had to read the summary to learn the run had not passed.
+    if failing:
+        sys.exit(EXIT_NOT_GREEN)
 
 
 if __name__ == "__main__":

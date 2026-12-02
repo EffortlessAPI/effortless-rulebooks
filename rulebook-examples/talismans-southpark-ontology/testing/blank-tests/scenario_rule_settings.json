@@ -28,9 +28,23 @@
     "name": null
   },
   {
+    "scenario_rule_setting_id": "grade-example:subproperty",
+    "scenario": "grade-example",
+    "rule": "subproperty",
+    "is_enabled": false,
+    "name": null
+  },
+  {
     "scenario_rule_setting_id": "grade-example:symmetric",
     "scenario": "grade-example",
     "rule": "symmetric",
+    "is_enabled": false,
+    "name": null
+  },
+  {
+    "scenario_rule_setting_id": "grade-example:transitive",
+    "scenario": "grade-example",
+    "rule": "transitive",
     "is_enabled": false,
     "name": null
   },
@@ -63,9 +77,23 @@
     "name": null
   },
   {
+    "scenario_rule_setting_id": "reset-original:subproperty",
+    "scenario": "reset-original",
+    "rule": "subproperty",
+    "is_enabled": false,
+    "name": null
+  },
+  {
     "scenario_rule_setting_id": "reset-original:symmetric",
     "scenario": "reset-original",
     "rule": "symmetric",
+    "is_enabled": false,
+    "name": null
+  },
+  {
+    "scenario_rule_setting_id": "reset-original:transitive",
+    "scenario": "reset-original",
+    "rule": "transitive",
     "is_enabled": false,
     "name": null
   }

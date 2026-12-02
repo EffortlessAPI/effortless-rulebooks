@@ -41,8 +41,11 @@ test('a new individual gets its candidates, and loses them when it goes', () => 
   const before = { s: ws.rows('Statements').length, f: ws.rows('Firings').length, d: ws.rows('DisjointChecks').length };
   ws.insert('Things', { ThingId: 'Wendy', Label: 'Wendy', Kind: 'individual', SortOrder: 99, Portrait: null });
   const added = syncCandidates(ws, 500000);
-  // 7 individuals before: 6 object properties in both directions with each of them, and membership of 2 classes.
-  assert.equal(ws.rows('Statements').length - before.s, 6 * 2 * 7 + 2);
+  // 7 individuals before: 7 object properties (her six, and isAncestorOf) in both directions with each of them,
+  // and membership of 2 classes.
+  assert.equal(ws.rows('Statements').length - before.s, 7 * 2 * 7 + 2);
+  assert.ok(ws.get('Firings', 'subproperty:Randy|isParentOf|Wendy>Randy|isAncestorOf|Wendy'), 'a parent is an ancestor');
+  assert.ok(ws.get('Firings', 'transitive:Marvin|isAncestorOf|Randy+Randy|isAncestorOf|Wendy>Marvin|isAncestorOf|Wendy'), 'and an ancestor of an ancestor');
   assert.equal(ws.rows('DisjointChecks').length - before.d, 2 * 7);
   assert.ok(ws.get('Firings', 'chain:Marvin|isParentOf|Randy+Randy|isParentOf|Wendy>Marvin|isGrandparentOf|Wendy'));
   assert.equal(ws.get('Statements', 'Wendy|isFriendOf|Stan').SortOrder >= 500000, true);

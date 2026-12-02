@@ -56,7 +56,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       assert.equal(view.changes.total, 0);
       assert.deepEqual(Object.keys(view.concepts).filter((k) => view.concepts[k].schema),
         ['__meta__', 'Things', 'Person', 'School', 'isParentOf', 'isChildOf', 'isSpouseOf', 'isFriendOf', 'attends', 'hasAge',
-          'isGrandparentOf', 'Portraits', 'ERBTables', 'ERBFields']);
+          'isGrandparentOf', 'isAncestorOf', 'Portraits', 'ERBTables', 'ERBFields']);
       assert.deepEqual([role(view, 'Things'), role(view, 'Person'), role(view, 'isParentOf'), role(view, 'hasAge'), role(view, 'ERBTables')],
         ['individuals', 'class', 'relationship', 'values', 'attributes']);
       assert.deepEqual(rows(view, 'isParentOf').map((r) => `${r.Subject}>${r.Object}`), ['Marvin>Randy', 'Randy>Stan', 'Randy>Shelly']);
@@ -64,6 +64,9 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       const parent = row(view, 'ERBTables', 'isParentOf');
       assert.deepEqual([parent.Label, parent.InverseOf, parent.DisjointWith, parent.IsSymmetric], ['is parent of', 'isChildOf', 'isSpouseOf', false]);
       assert.equal(row(view, 'ERBTables', 'isSpouseOf').IsSymmetric, true);
+      // What this rebuild added: a parent is a kind of ancestor, and an ancestor of an ancestor is one (nobody has stated an ancestor).
+      assert.deepEqual([parent.SubPropertyOf, parent.IsTransitive], ['isAncestorOf', false]);
+      assert.deepEqual([role(view, 'isAncestorOf'), row(view, 'ERBTables', 'isAncestorOf').IsTransitive, rows(view, 'isAncestorOf').length], ['relationship', true, 0]);
       assert.deepEqual(rows(view, '__meta__').filter((r) => r.MetaKey === 'ontology-form').map((r) => [r.ValueType, r.StringValue, r.JsonValue]),
         [['string', 'concepts-of-an-ontology', null]], 'the one thing __meta__ says of the form is its name');
       const laid = await api('POST', '/api/concepts/rulebook', view.concepts);
@@ -112,6 +115,26 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       page = await api('GET', '/api/page');
       assert.ok(!conclusions(page).includes('Shelly is sibling of Stan'), 'no longer symmetric');
       await api('POST', '/api/rules/symmetric/switch', { on: false });
+
+      // 4b. The two axioms this rebuild added, made from the concept form like the others: a sibling is a kind of
+      // relative, and being a relative carries along itself.
+      r = await edit(
+        { op: 'addProperty', name: 'isRelativeOf', label: 'is relative of' },
+        { op: 'patch', table: 'ERBTables', key: 'isSiblingOf', values: { SubPropertyOf: 'isRelativeOf' } },
+        { op: 'patch', table: 'ERBTables', key: 'isRelativeOf', values: { IsTransitive: true } },
+        { op: 'insert', table: 'isRelativeOf', values: { Subject: 'Shelly', Object: 'Butters' } });
+      assert.deepEqual([row(r, 'ERBTables', 'isSiblingOf').SubPropertyOf, row(r, 'ERBTables', 'isRelativeOf').IsTransitive], ['isRelativeOf', true]);
+      await api('POST', '/api/rules/subproperty/switch', { on: true });
+      page = (await api('POST', '/api/rules/transitive/switch', { on: true })).page;
+      assert.ok(conclusions(page).includes('Stan is relative of Shelly'), 'a sibling is a relative');
+      assert.ok(conclusions(page).includes('Stan is relative of Butters'), 'and a relative of a relative is one');
+      assert.equal(page.graph.is_complete, true);
+      r = await edit({ op: 'patch', table: 'ERBTables', key: 'isSiblingOf', values: { SubPropertyOf: null } });
+      page = await api('GET', '/api/page');
+      assert.ok(!conclusions(page).includes('Stan is relative of Shelly'), 'no longer a kind of relative');
+      await assert.rejects(() => edit({ op: 'patch', table: 'ERBTables', key: 'isSiblingOf', values: { SubPropertyOf: 'isSiblingOf' } }), /a broader property is another property/);
+      await api('POST', '/api/rules/subproperty/switch', { on: false });
+      await api('POST', '/api/rules/transitive/switch', { on: false });
 
       // 5. A column: another fact about a person, with one current value.
       r = await edit(
