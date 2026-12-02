@@ -97,64 +97,44 @@ def load_rulebook():
 
 
 def get_active_project_substrates(domain=None):
-    """Return the ordered list of execution substrate names declared by the
-    active project's effortless.json.
+    """Return the ordered list of execution substrate names that grade the active project's build steps.
 
-    The mapping is: take the last path segment of each transpiler's
-    RelativePath. The Airtable in/out transpilers both map to the airtable
-    substrate; transpilers under /effortless-* RelativePaths map to their
-    effortless-prefixed substrate folders. Disabled transpilers are skipped.
+    A step is graded as the tool its CommandLine names, never as the name of the folder it writes into: a
+    commercial catalog tool by its effortless-<tech> grader, a repo-local oss-rulebook-to-<x> route by the
+    open-source substrate <x>, anything else (an -exec step, an editor, documentation, an explainer) by nothing.
+    scripts/erb_project.py graded_steps is the one reader of a project's steps; this asks it. (Until 2026-12-02
+    this took the last segment of each step's RelativePath, so rulebook-to-owl writing into /owl was graded by the
+    open-source owl substrate: scripts/tests/test_step_is_graded_as_its_tool.py.)
 
-    Fails loudly if the project has no effortless.json or it can't be parsed —
-    every active domain MUST be a valid Effortless project.
+    The project's folder is ERB_DOMAIN_DIR when the caller set it and it is that project's folder (a project
+    inside a project is not directly under an area), otherwise rulebook-examples/<domain> or toy-rulebooks/<domain>.
+    Fails loudly if the project has no effortless.json or it can't be parsed — every active domain MUST be a
+    valid Effortless project.
     """
+    import sys
     if domain is None:
         domain = get_active_domain()
     project_root = Path(__file__).parent.parent  # repo root: orchestration/ lives directly under the repo root
-    domain_root = find_domain_root(domain, project_root)
+    scripts_dir = str(project_root / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    import erb_project
+    explicit = os.environ.get("ERB_DOMAIN_DIR", "").strip()
+    if explicit and Path(explicit).resolve().name == domain:
+        domain_root = Path(explicit)
+    else:
+        domain_root = find_domain_root(domain, project_root)
     ej = domain_root / "effortless.json"
     if not ej.exists():
         raise FileNotFoundError(
             f"effortless.json not found at {ej}. "
             f"Domain '{domain}' is not a valid Effortless project."
         )
-    with open(ej, 'r', encoding='utf-8') as f:
-        cfg = json.load(f)
-
-    substrates = []
-    seen = set()
-    for t in cfg.get("ProjectTranspilers", []):
-        if t.get("IsDisabled"):
-            continue
-        rp = (t.get("RelativePath") or "").strip("/")
-        # Airtable in/out spokes both live under /effortless-rulebook[/...].
-        # They aren't computation substrates by themselves — they map to the
-        # airtable oracle substrate.
-        if rp.startswith("effortless-rulebook"):
-            substrate = "airtable"
-        else:
-            # Last segment of the relative path is the substrate folder name
-            # (e.g. /python -> python, /effortless-xlsx -> effortless-xlsx,
-            #  /entity-framework -> effortless-entity-framework via the table
-            #  below).
-            substrate = rp.rsplit("/", 1)[-1] if rp else ""
-
-        # The Effortless-licensed transpilers write to per-domain folders like
-        # /postgres-bootstrap, /effortless-xlsx, /entity-framework, but the
-        # conformance test runners live under the effortless-prefixed folders
-        # in execution-substrates/. Apply the small alias table.
-        EFFORTLESS_ALIASES = {
-            "postgres":           "effortless-postgres",   # legacy folder name
-            "postgres-bootstrap": "effortless-postgres",   # current folder name post rulebook-as-HEAD refactor
-            "entity-framework":   "effortless-entity-framework",
-        }
-        substrate = EFFORTLESS_ALIASES.get(substrate, substrate)
-
-        if substrate and substrate not in seen:
-            seen.add(substrate)
-            substrates.append(substrate)
-
-    return substrates
+    try:
+        return [step.substrate for step in erb_project.graded_steps(domain_root)]
+    except SystemExit as refused:
+        # erb_project speaks as a command line does; a library caller gets an exception it can catch.
+        raise RuntimeError(str(refused)) from None
 
 
 def ensure_output_folder():

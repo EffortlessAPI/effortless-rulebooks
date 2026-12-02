@@ -7,7 +7,7 @@ set -o pipefail  # Catch errors in pipes
 # Compiles and runs the COMMERCIAL rulebook-to-typescript output for the active
 # domain, the way effortless-golang compiles and runs rulebook-to-go's.
 #
-# The generated program is read from $ERB_DOMAIN_DIR/effortless-typescript/ and
+# The generated program is read from the folder the project's rulebook-to-typescript step writes and
 # built there: erb_sdk.ts (every formula compiled), erb_runtime.ts (the tool's
 # runtime), main.ts (the runner), package.json and tsconfig.json. `tsc` is the
 # first real gate. The program computes every field over the whole dataset on
@@ -29,7 +29,11 @@ if [ -z "$ERB_DOMAIN_DIR" ] || [ ! -d "$ERB_DOMAIN_DIR" ]; then
     exit 1
 fi
 
-TS_OUT_DIR="$ERB_DOMAIN_DIR/effortless-typescript"
+# The folder this project's rulebook-to-typescript step writes to, whatever the project calls it: read off its
+# effortless.json by the one resolver every runner uses (scripts/erb_project.py graded_steps). A grader that
+# built the path from its own name read only projects that named their folder after it
+# (scripts/tests/test_step_is_graded_as_its_tool.py).
+TS_OUT_DIR="$(python3 "$PROJECT_ROOT/scripts/erb_project.py" "$(basename "$ERB_DOMAIN_DIR")" --output-dir effortless-typescript)"
 
 {
     echo "=== Effortless TypeScript Substrate Test Run ==="
@@ -39,8 +43,7 @@ TS_OUT_DIR="$ERB_DOMAIN_DIR/effortless-typescript"
 
     if [[ ! -f "$TS_OUT_DIR/erb_sdk.ts" ]]; then
         echo "FATAL: $TS_OUT_DIR/erb_sdk.ts not found." >&2
-        echo "  Register rulebook-to-typescript in this project's effortless.json with" >&2
-        echo "  RelativePath /effortless-typescript and run \`effortless build\`." >&2
+        echo "  Run \`effortless build\` in the project: its rulebook-to-typescript step writes it." >&2
         exit 1
     fi
 

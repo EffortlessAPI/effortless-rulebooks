@@ -2,7 +2,7 @@
 """take-test.py for the effortless-owl execution substrate.
 
 Reasons over the COMMERCIAL rulebook-to-owl output for the active domain
-($ERB_DOMAIN_DIR/effortless-owl/src/) and writes test-answers for grading.
+(src/ in the folder the project's rulebook-to-owl step writes) and writes test-answers for grading.
 
 The licensed counterpart to the open-source `owl` substrate, mirroring how
 effortless-python relates to python. The open-source `owl` substrate grades
@@ -38,9 +38,17 @@ spec = importlib.util.spec_from_file_location("owl_take_test", owl_runner_path)
 owl_runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(owl_runner)
 
+# The folder the project's rulebook-to-owl step writes, whatever it is called (/effortless-owl, /owl): read off its
+# effortless.json by the one resolver every runner uses (scripts/tests/test_step_is_graded_as_its_tool.py).
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "scripts"))
+from erb_project import substrate_output_dir  # noqa: E402
+
+owl_out_dir = substrate_output_dir(Path(domain_dir), "effortless-owl")
+if owl_out_dir is None:
+    raise SystemExit(f"{domain_dir} has no enabled rulebook-to-owl step that reads its rulebook, "
+                     "so there is nothing for effortless-owl to grade.")
 owl_runner.main(
-    Path(domain_dir) / "effortless-owl" / "src",
+    owl_out_dir / "src",
     "effortless-owl",
-    "Register rulebook-to-owl in this project's effortless.json with "
-    "RelativePath /effortless-owl and run `effortless build`.",
+    "Run `effortless build` in the project: its rulebook-to-owl step writes src/.",
 )

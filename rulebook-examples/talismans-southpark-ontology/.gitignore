@@ -1,6 +1,6 @@
 .run/
 .DS_Store
-rulespeak/documentation.html
+app/public/rulespeak/documentation.html
 orchestration-report.html
 # This machine's saved versions of the rulebook (app/lib/versions.mjs); version 1 is the committed file.
 .rulebook-versions/

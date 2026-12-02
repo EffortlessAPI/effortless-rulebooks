@@ -110,11 +110,23 @@ fact, with only the axioms of the rules that are switched on. HermiT is the answ
 rule itself: what it cannot attribute (a fact that may follow from a self link) it lists as such. The South Park app's
 "Ask HermiT" and `testing/app/owl-reasoner.test.mjs` there are its two callers.
 
-**A build step's folder name is the substrate the harness grades.** `get_active_project_substrates`
-(`orchestration/shared.py`) takes the last segment of each step's `RelativePath`, so a step that writes into `/owl`,
-`/python`, `/xlsx`, `/uml` or `/csv` has that open-source substrate run and graded against the project, whatever tool
-the step names. The South Park ontology's OWL step writes into `/ontology` for that reason (2026-12-01: as `/owl` it
-scored 74.8% on a substrate the project never asked for, and rewrote the shared `execution-substrates/owl/` copy).
+**A build step is graded as the tool it names, never as its folder's name (2026-12-02).** `graded_steps` in
+`scripts/erb_project.py` is the one reader of a project's steps, and `get_active_project_substrates`
+(`orchestration/shared.py`), the menu and every grader ask it. A step whose `CommandLine` names a commercial catalog
+tool is graded by that tool's grader, which reads the folder the step writes (`rulebook-to-postgres` by
+`effortless-postgres`, `-owl`, `-xlsx`, `-python`, `-typescript`, `-entity-framework` likewise, `rulebook-to-go` by
+`effortless-golang`, `rulebook-to-cobol` by `effortless-cobol`); a step that names a repo-local route
+(`http://127.0.0.1:4242/oss-rulebook-to-<x>`) by the open-source substrate `<x>`; an `-exec` step, an editor,
+documentation or an explainer by nothing. When a project names one tool in several
+folders, the graded step is the one that reads the project's own rulebook and does not write inside another step's
+folder (South Park's explainer and concept rulebook carry TypeScript of their own); steps still several after that
+are refused by name. Until this date the harness took the last segment of `RelativePath`, so
+`rulebook-to-owl` writing into `/owl` was graded by the open-source `owl` substrate, which regenerates a copy of its
+own and never reads the project's output: nine steps in six projects (finding `cr-26-03`), and South Park had to rename
+a folder to get out of it. Owner: "use commercial tools, do not update the oss tools". A grader gets its folder from
+`python3 scripts/erb_project.py <slug> --output-dir <substrate>` (`--substrates` lists a project's), never from its own
+name; `effortless-xlsx` reads the workbook the step writes (its `-o`, or the rulebook's Name as the tool spells a file),
+never the first `*.xlsx` by alphabet. Test: `scripts/tests/test_step_is_graded_as_its_tool.py`.
 
 ## Consistency governance
 
@@ -280,7 +292,8 @@ recompute any of it; `SELECT` it.
 `ConformanceStatus` is `pass` only when **every** graded substrate scored 100
 (since 2026-12-01 the harness also exits 2 when one did not; see below) — `ConformanceOutcome`
 carries the distinction (`all-substrates-passed` | `substrate-mismatch` |
-`harness-error` | `tests-passed` / `tests-failed` | `skipped`).
+`harness-error` | `tests-passed` / `tests-failed` | `skipped` | `no-substrates` |
+`nothing-to-grade`).
 
 **A conformance result is its own run's (2026-12-01).** `ConformanceResults.Status`, `Score` and the field counts
 are the harness's `last_run` record of that run. Until this date `run-conformance.py` took them from
@@ -296,6 +309,44 @@ exit 2 when the run was made and at least one substrate did not score 100: after
 JSON summary still the last line (it names them under `not_green`). 1 stays "the run could not be made". The corpus
 runner and the explorer take 2 as a result (`substrate-mismatch`), not as a crash. Finding `cr-27-06` is the list of
 substrates that were not green in each project's latest run on that date: the tools to fix.
+
+**A record a substrate gave no answer for fails in every field (2026-12-02).** Its absent values used to be compared
+like blanks, so a field whose expected value is blank, 0 or FALSE passed for a row, or a whole table, that was not
+there: the open-source Python engine scored 73.7 on traffic-ticket-contest with 46 tables it gave no answers for.
+Reported with tests by Andrey Ekhmenin (pull request #8, whose own one-line change had lost its indentation and did not
+compile). Test: `orchestration/tests/test_missing_record_grading.py`.
+
+**A rulebook with nothing derived has nothing to grade, and says so (2026-12-02).** The grade's denominator is every
+(row x calculated, lookup or aggregation field) of the answer keys. `rulebook-examples/effortless-rulebooks` has only
+stored fields, so every substrate was graded on 0 of 0, scored 0.0 and was recorded as failing: the worst score in the
+corpus, for a project with nothing to get wrong. `test-orchestrator.py` now stops before it runs a substrate and exits 3
+(`derived_fields_to_grade`); `run-conformance.py` records no run and says `nothing_to_grade` in its summary; the corpus
+marks the phase `skipped` with the outcome `nothing-to-grade` (`conformance_verdict` in `run-corpus.py`, the one place a
+summary becomes a phase status). A skip with its reason, never a pass. Test: `scripts/tests/test_nothing_to_grade.py`.
+
+**A grader names a table as the harness does: `to_snake_case` in `orchestration/shared.py`, never a copy and never a
+guess back from the snake-case name (2026-12-02).** `effortless-xlsx/take-test.py` looked for the sheet of `fa_qs` as
+`fa_qs`, `Fa_Qs` and `FaQs`, found none (the sheet is `FAQs`), printed "Skipping", and every value of the table was
+graded as missing; its own copy of the rule also split `形状Id` differently from the answer key. `cr-26-02` was the same
+mistake in the Postgres grader. Test: `scripts/tests/test_effortless_xlsx_reads_every_sheet.py`.
+
+**The answer key says the instant it is as of, and every substrate is run at that instant (2026-12-02).** A field
+that reads `NOW()` or `TODAY()` has a different right answer every day; until this date nothing recorded when a
+rulebook's stored answers were computed, so such a cell was green on the day the key was made and never again
+(finding `cr-27-11`). The instant is a row of the rulebook's `__meta__`: MetaKey `answer-key-as-of`, ValueType
+`string`, StringValue an ISO-8601 instant in UTC (`orchestration/answer_key_clock.py` reads and writes it, in the
+file's own layout). `orchestration/regenerate-answer-keys.sh` picks it when it runs, pins its ephemeral database to it
+before anything is loaded (`ALTER DATABASE ... SET erb.now`) and writes the row; a rulebook that never reads the clock
+gets neither. `test-orchestrator.py` runs every substrate with `FORMULA_NOW=<instant>` and with `erb.now` on the
+substrate's own Postgres connections (`PGOPTIONS`; the project's database is never altered, the running app reads it),
+and says before it grades which engines that reaches:
+- **reached at run time**: Postgres, and the generated Python, Go, TypeScript, Entity Framework and COBOL;
+- **fixed when the step is built**: the workbook (its stored values) and the OWL rules. They are pinned only when
+  their step names `-p formula_now=<the same instant>`; the run says "NOT pinned" otherwise;
+- **never**: an `ERBCustomizations` row whose SQL calls `now()` or `CURRENT_DATE` itself. Hand-written SQL that is to
+  be pinned reads the clock as the generated SQL does (`erb.now` first). The run names such rows.
+A rulebook that reads the clock and records no instant: the run names the fields, once. Never set `erb.now` on a
+project's own database, and never hand-write the row: run the refresh. Test: `scripts/tests/test_answer_key_clock.py`.
 
 `orchestration/corpus-runs/<run-id>/status.json` is the live artifact, rewritten
 atomically after every phase transition; the explorer's `/corpus` page launches

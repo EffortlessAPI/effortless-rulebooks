@@ -29,7 +29,8 @@ Usage:
 a directory under rulebook-examples/ or toy-rulebooks/ that test-orchestrator.py
 can run against (an Effortless project with a conformance-enabled effortless.json).
 
-Exit code: 0 when every graded substrate scored 100; 2 when the run was made and recorded and at
+Exit code: 0 when every graded substrate scored 100, and when the rulebook has nothing derived to grade (the
+summary then says "nothing_to_grade" and no run is recorded); 2 when the run was made and recorded and at
 least one substrate did not (the last line of output is still the JSON summary, which names them
 under "not_green"); 1 when the run could not be made at all, and nothing is recorded.
 
@@ -133,7 +134,11 @@ def run_harness(slug: str, domain_dir: Path, allow_no_substrates: bool = False) 
         env=env,
     )
     # 0: every substrate green. EXIT_NOT_GREEN: it graded them all and at least one is not, which is a
-    # result and is recorded. Anything else: the harness itself did not finish, and there is no result.
+    # result and is recorded. EXIT_NOTHING_TO_GRADE: the rulebook has nothing derived, so no substrate was
+    # run. Anything else: the harness itself did not finish, and there is no result.
+    if result.returncode == EXIT_NOTHING_TO_GRADE:
+        print(f"[run-conformance] {slug} has nothing derived to grade; no run is recorded", flush=True)
+        return NOTHING_TO_GRADE
     if result.returncode not in (0, EXIT_NOT_GREEN):
         raise SystemExit(
             f"test-orchestrator.py exited {result.returncode} for ERB_DOMAIN={slug}. "
@@ -199,6 +204,10 @@ def print_curated_report_list(domain_dir: Path, aggregate_report: Path) -> None:
 # What this script exits with when the run is recorded and at least one substrate is not green (the
 # harness's own code for the same thing). 0 is every substrate at 100; 1 is a run that could not be made.
 EXIT_NOT_GREEN = 2
+# The harness's exit code for a rulebook with nothing derived (test-orchestrator.EXIT_NOTHING_TO_GRADE), and what
+# run_harness answers for it: no result to record, and not a failure.
+EXIT_NOTHING_TO_GRADE = 3
+NOTHING_TO_GRADE = object()
 
 
 def not_green(result_rows: list[dict]) -> list[str]:
@@ -304,6 +313,12 @@ def main() -> None:
         reset_db(args.slug, domain_dir, log)
 
     results_path = run_harness(args.slug, domain_dir, args.allow_no_substrates)
+    if results_path is NOTHING_TO_GRADE:
+        # The rulebook has no derived field: nothing was graded, nothing could have been, and a run that
+        # graded nothing is not evidence. The caller is told why, and marks it skipped.
+        print(json.dumps({"run_id": None, "substrates": 0, "substrates_passed": 0,
+                          "nothing_to_grade": True, "not_green": [], "report_path": None}))
+        return
     if results_path is None:
         # Nothing was graded and nothing was supposed to be. Report it plainly and
         # record no ConformanceRuns row — a run with no substrates is not evidence.

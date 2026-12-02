@@ -414,29 +414,24 @@ run_project_transpilers() {
     return 0
 }
 
-# Given a transpiler name from effortless.json, return the substrate folder
-# name (= last path segment of RelativePath, with leading slash stripped).
-# Empty string if not a substrate-y transpiler (e.g. airtable-to-rulebook).
+# Given a step's Name from effortless.json, print the substrate that grades it: the grader of the tool the
+# step names (rulebook-to-owl -> effortless-owl, an oss-rulebook-to-<x> route -> <x>), from the one reader of
+# a project's steps (scripts/erb_project.py graded_steps). Empty for a step that names no graded tool (an
+# editor, documentation, an -exec step). The folder a step writes into decides nothing: until 2026-12-02 this
+# printed the folder's name (scripts/tests/test_step_is_graded_as_its_tool.py).
 transpiler_to_substrate() {
     local transpiler_name="$1"
     local ej
     ej=$(get_active_effortless_json)
     [ -z "$ej" ] && return 0
-    python3 - "$ej" "$transpiler_name" <<'PYEOF'
-import json, sys, os
-ej_path, name = sys.argv[1], sys.argv[2]
-with open(ej_path) as f:
-    cfg = json.load(f)
-t = next((x for x in cfg.get("ProjectTranspilers", []) if x["Name"] == name), None)
-if not t:
-    sys.exit(0)
-rel = t.get("RelativePath", "").strip("/")
-# A substrate-y transpiler writes into a folder that exists under
-# execution-substrates/ in the repo root. RelativePath is the substrate folder.
-repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) if False else None
-# We can't easily know REPO_ROOT here; emit the candidate and let bash check.
-if rel and "/" not in rel and not rel.startswith("effortless-rulebook"):
-    print(rel)
+    python3 - "$(dirname "$ej")" "$transpiler_name" "$REPO_ROOT/scripts" <<'PYEOF'
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[3])
+import erb_project
+for step in erb_project.graded_steps(Path(sys.argv[1])):
+    if step.step.get("Name") == sys.argv[2]:
+        print(step.substrate)
 PYEOF
 }
 
@@ -1285,7 +1280,14 @@ run_substrates() {
     # Ensure the per-domain DB exists with current schema before tests query it.
     # Every domain has rulebooktopostgres registered now, so this script must
     # exist after a build — fail loudly if it doesn't.
-    local _init_script="$ERB_DOMAIN_DIR/postgres-bootstrap/reset-rulebook-db.sh"
+    # The folder the project's rulebook-to-postgres step writes (postgres-bootstrap/, postgres/ or
+    # effortless-postgres/), from the one resolver every runner uses; never a folder named here.
+    local _pg_dir
+    if ! _pg_dir="$(python3 "$REPO_ROOT/scripts/erb_project.py" "$_domain" --postgres-dir)"; then
+        echo -e "${RED}FAIL: '${_domain}' has no enabled rulebook-to-postgres step, so there is no database to load.${NC}"
+        return 1
+    fi
+    local _init_script="$_pg_dir/reset-rulebook-db.sh"
     if [ ! -f "$_init_script" ]; then
         echo -e "${RED}FAIL: per-domain reset-rulebook-db.sh missing for '${_domain}'.${NC}"
         echo -e "${RED}Expected: ${_init_script}${NC}"
@@ -2053,8 +2055,8 @@ while true; do
                             # take-test.sh, that's a bug to fix — fail loudly.
                             CANDIDATE_SUB=$(transpiler_to_substrate "$SELECTED_NAME")
                             if [ -z "$CANDIDATE_SUB" ]; then
-                                echo -e "${RED}FAIL: transpiler '${SELECTED_NAME}' does not map to a substrate folder.${NC}"
-                                echo -e "${RED}Every project transpiler must write into a substrate under execution-substrates/.${NC}"
+                                echo -e "${RED}FAIL: step '${SELECTED_NAME}' names no tool that a conformance substrate grades.${NC}"
+                                echo -e "${RED}A graded step names a commercial rulebook-to-<tech> tool or an oss-rulebook-to-<x> route (scripts/erb_project.py).${NC}"
                                 exit 1
                             fi
                             if [ ! -f "$SUBSTRATES_DIR/$CANDIDATE_SUB/take-test.sh" ]; then

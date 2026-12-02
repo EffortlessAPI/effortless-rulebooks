@@ -16,12 +16,12 @@
     <AssemblyName>EffortlessEntityFrameworkRunner</AssemblyName>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <NoWarn>$(NoWarn);CS0108;CS0114;CS0169;CS0649;CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8622;CS8625;CS8632</NoWarn>
-    <!-- take-test.sh always passes -p:EF_TOOL_DIR=<project>/effortless-entity-framework. -->
+    <!-- take-test.sh always passes -p:EF_TOOL_DIR=<the folder the project's rulebook-to-entity-framework step writes>. -->
     <GeneratedSrc>$(EF_TOOL_DIR)</GeneratedSrc>
   </PropertyGroup>
 
   <Target Name="RequireGeneratedSrc" BeforeTargets="CollectPackageReferences;BeforeBuild">
-    <Error Condition="'$(EF_TOOL_DIR)' == ''" Text="EF_TOOL_DIR is not set; pass -p:EF_TOOL_DIR=&lt;project&gt;/effortless-entity-framework" />
+    <Error Condition="'$(EF_TOOL_DIR)' == ''" Text="EF_TOOL_DIR is not set; pass -p:EF_TOOL_DIR=&lt;the folder the project's rulebook-to-entity-framework step writes&gt;" />
     <Error Condition="!Exists('$(GeneratedSrc)/DataClasses/SoAEFContext.cs')" Text="No generated SoAEFContext.cs under $(GeneratedSrc)/DataClasses" />
     <Error Condition="!Exists('$(GeneratedSrc)/SqlOnAir/DotNet/Lib/DataExtensions.cs')" Text="No generated DataExtensions.cs under $(GeneratedSrc)/SqlOnAir/DotNet/Lib" />
     <!-- The tool writes DataClasses/SoAEntityBase.cs with overwrite-Never, so a project first

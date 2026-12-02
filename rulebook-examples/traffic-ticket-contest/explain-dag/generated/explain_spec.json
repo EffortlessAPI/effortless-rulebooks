@@ -2,7 +2,7 @@
   "schema_version": "erb.explain_spec.v1",
   "rulebook": {
     "name": "traffic-ticket-contest",
-    "rulebook_hash": "sha256:5cbde7587d4157515b5559c21cf85598"
+    "rulebook_hash": "sha256:368476e27057f117a5d43d76f178ea55"
   },
   "semantics": {
     "profile": "excel",
@@ -8121,13 +8121,13 @@
         },
         "ShippedFeatureCount": {
           "formula_source": "=COUNTIF({{ERBFeatures.Status}}, \"shipped\")",
-          "template_hash": "sha256:c0d669f4f0863da2",
+          "template_hash": "sha256:d012e854d8a71d40",
           "root_node": "n_result_ShippedFeatureCount",
           "nodes": {
             "n_ref_1": {
               "kind": "field_ref",
               "field": "ERBFeatures.Status",
-              "field_snake": "erb_features._status"
+              "field_snake": "erb_features.status"
             },
             "n_const_2": {
               "kind": "const",

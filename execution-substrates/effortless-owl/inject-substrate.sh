@@ -19,7 +19,12 @@ if [ -z "$ERB_DOMAIN_DIR" ] || [ ! -d "$ERB_DOMAIN_DIR" ]; then
     exit 1
 fi
 
-OWL_OUT_DIR="$ERB_DOMAIN_DIR/effortless-owl"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+# The folder this project's rulebook-to-owl step writes to, whatever the project calls it: read off its
+# effortless.json by the one resolver every runner uses (scripts/erb_project.py graded_steps). A grader that
+# built the path from its own name read only projects that named their folder after it
+# (scripts/tests/test_step_is_graded_as_its_tool.py).
+OWL_OUT_DIR="$(python3 "$PROJECT_ROOT/scripts/erb_project.py" "$(basename "$ERB_DOMAIN_DIR")" --output-dir effortless-owl)"
 GENERATED="$OWL_OUT_DIR/src/rules.shacl.ttl"
 
 echo "=== Effortless-OWL Substrate: Regenerating from rulebook ==="
