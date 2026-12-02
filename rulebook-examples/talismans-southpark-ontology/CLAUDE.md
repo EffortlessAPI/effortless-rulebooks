@@ -142,7 +142,9 @@ of a symmetric property, a chain over a chained property) gave a wrong answer in
 - **No rule concludes that a thing is linked to itself** (her reasoner refuses those: `add` returns
   when subject and object are the same). OWL does conclude such links, and what follows from them.
   That is the one place this ontology and an OWL reasoner part ways, and it is written down in the
-  README and counted by the reasoner test, never hidden.
+  README and counted by the reasoner test, never hidden. It is decided (owner, 2026-12-01, asked whether
+  to keep her rule or conclude self links like OWL: "just follow hers"): do not add self links, and do
+  not offer to.
 
 ## What this rebuild added to her ontology (2026-12-01)
 
@@ -405,9 +407,14 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **Loading the database**: the build's last step (`init-db`, `scripts/reset-project-db.py`) drops, creates and
   loads `erb_talismans_southpark_ontology`; `python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db`
   does the same without a build. (Until 2026-11-26 the step failed on most builds; this note said so until 2026-12-01.)
-- **The documentation step calls `rulebook-to-documentation` itself** and writes `rulespeak/documentation.*`: the
-  forwarding `rulebook-to-rulespeak` answers "no files" for all 16 languages of this rulebook (root finding `cr-29-03`).
-  The step keeps the name `rulebooktorulespeak`, which the canonical project shape looks for.
+- **The documentation step writes inside the app's folder** (`app/public/rulespeak/`, served at `/rulespeak/`): the
+  28 MB page is not committed, and a published stage has only what is committed plus what the steps inside the app's
+  folder make at publish. Written to the project root it answered 404 on the published site (2026-12-02). Anything
+  generated, not committed and served by the app goes inside `app/`.
+- **The documentation step calls `rulebook-to-documentation` itself** and writes `documentation.*` there: the
+  forwarding `rulebook-to-rulespeak` answered "no files" for all 16 languages of this rulebook (root finding `cr-29-03`:
+  it ran out of memory; fixed and published as v2026.12.01.2346, which hands back all 16). The step stays as it is: it
+  is the same tool, called directly. It keeps the name `rulebooktorulespeak`, which the canonical project shape looks for.
 - **Start the app in the foreground** (`./start.sh`). A detached server is refused by
   Postgres.app's client check and the Postgres engine reports itself unavailable.
 - **The rulebook editor** runs in its own container with its own database, on ports
@@ -477,12 +484,13 @@ store and no rule engine. Its README maps each fact and rule to its field.
 ## Folders
 
 - `talismans-southpark-sdlaf/` the SDLAF model, a project of its own (see above).
-- `ontology/` the ontology as OWL (a build output; never name a step's folder after a conformance substrate, such as
-  `owl`, `python` or `xlsx`: the harness takes the folder's name for the substrate to grade, and on 2026-12-01 a folder
-  named `owl` had the open-source owl substrate graded against this project at 74.8%). `tools/` this project's own scripts: `sync-candidates.mjs`,
-  `set-rounds.py`, `publish-namespace.py`.
+- `ontology/` the ontology as OWL (a build output of `oss-ontology-rulebook-to-owl`, which no conformance substrate
+  grades). It was `owl/` for a few hours on 2026-12-01 and the open-source owl substrate was graded against this
+  project at 74.8%, because the harness then took a step's folder name for the substrate; since 2026-12-02 a step is
+  graded as the tool it names (root CLAUDE.md), so a folder's name decides nothing. `tools/` this project's own
+  scripts: `sync-candidates.mjs`, `set-rounds.py`, `publish-namespace.py`.
 - `app/` the server, the page and the admin. `testing/` the tests. `effortless-*/`,
-  `postgres-bootstrap/`, `rulespeak/`, `explainer/`, `concept-rulebook/` are build outputs;
+  `postgres-bootstrap/`, `app/public/rulespeak/`, `explainer/`, `concept-rulebook/` are build outputs;
   never edit them.
 - `bootstrap/` is the earlier chat session's output (a first rulebook read off a
   screenshot, its workbook, docs and OWL). It is history, not input to the build.

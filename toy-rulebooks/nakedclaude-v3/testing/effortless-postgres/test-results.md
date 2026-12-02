@@ -8,7 +8,7 @@
 | Passed | 275 |
 | Failed | 34 |
 | Score | 89.0% |
-| Duration | 6s |
+| Duration | 5s |
 
 ## Score by Field Class
 
@@ -28,23 +28,23 @@
 | PK | Field | Expected | Actual |
 |-----|-------|----------|--------|
 | alice-johnson | average_order_value | Unable to generate formula | 4770.44 |
-| alice-johnson | customer_since_days | 266 | 452 |
-| alice-johnson | days_since_last_order | Unable to generate formula | 418 |
+| alice-johnson | customer_since_days | 266 | 456 |
+| alice-johnson | days_since_last_order | Unable to generate formula | 422 |
 | bobby | average_order_value | Unable to generate formula | 145.63 |
-| bobby | customer_since_days | 285 | 471 |
-| bobby | days_since_last_order | Unable to generate formula | 280 |
+| bobby | customer_since_days | 285 | 475 |
+| bobby | days_since_last_order | Unable to generate formula | 284 |
 | bobby | count_of_multiple_payment_orders | 0 | 2 |
 | brian-lee | average_order_value | Unable to generate formula | 649.51 |
-| brian-lee | customer_since_days | 227 | 413 |
-| brian-lee | days_since_last_order | Unable to generate formula | 380 |
+| brian-lee | customer_since_days | 227 | 417 |
+| brian-lee | days_since_last_order | Unable to generate formula | 384 |
 | brian-lee | count_of_multiple_payment_orders | 0 | 1 |
 | carla-smith | average_order_value | Unable to generate formula | 221.70 |
-| carla-smith | customer_since_days | 185 | 371 |
-| carla-smith | days_since_last_order | Unable to generate formula | 303 |
+| carla-smith | customer_since_days | 185 | 375 |
+| carla-smith | days_since_last_order | Unable to generate formula | 307 |
 | carla-smith | count_of_multiple_payment_orders | 0 | 2 |
 | caroline | average_order_value | Unable to generate formula | 126.82 |
-| caroline | customer_since_days | 138 | 324 |
-| caroline | days_since_last_order | Unable to generate formula | 260 |
+| caroline | customer_since_days | 138 | 328 |
+| caroline | days_since_last_order | Unable to generate formula | 264 |
 
 ### statuses
 

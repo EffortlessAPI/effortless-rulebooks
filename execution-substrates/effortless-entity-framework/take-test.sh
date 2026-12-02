@@ -34,7 +34,8 @@ mkdir -p "$SCRIPT_DIR/test-answers"
     # it the csproj fell back to a global legacy path that no longer exists.
     if [ -z "$EF_TOOL_DIR" ]; then
         : "${ERB_DOMAIN_DIR:?ERB_DOMAIN_DIR must be set to the active project directory}"
-        EF_TOOL_DIR="$ERB_DOMAIN_DIR/effortless-entity-framework"
+        # The folder the project's rulebook-to-entity-framework step writes, from the one resolver every runner uses.
+        EF_TOOL_DIR="$(python3 "$PROJECT_ROOT/scripts/erb_project.py" "$(basename "$ERB_DOMAIN_DIR")" --output-dir effortless-entity-framework)"
     fi
     if [ ! -f "$EF_TOOL_DIR/DataClasses/SoAEFContext.cs" ]; then
         echo "FATAL: no rulebook-to-entity-framework output at $EF_TOOL_DIR (run effortless build)" >&2

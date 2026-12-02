@@ -281,11 +281,7 @@ CREATE INDEX IF NOT EXISTS idx_clients_addresses ON clients (addresses);
 CREATE INDEX IF NOT EXISTS idx_client_approvals_client ON client_approvals (client);
 CREATE INDEX IF NOT EXISTS idx_client_approvals_approved_by ON client_approvals (approved_by);
 
--- Statuses
-CREATE INDEX IF NOT EXISTS idx_statuses_display_name ON statuses (display_name);
-
 -- Products
-CREATE INDEX IF NOT EXISTS idx_products_sku ON products (sku);
 CREATE INDEX IF NOT EXISTS idx_products_inventory_adjustments ON products (inventory_adjustments);
 
 -- Invoices
@@ -306,4 +302,4 @@ CREATE INDEX IF NOT EXISTS idx_addresses_clients ON addresses (clients);
 CREATE INDEX IF NOT EXISTS idx_addresses_type_of_address ON addresses (type_of_address);
 CREATE INDEX IF NOT EXISTS idx_addresses_state ON addresses (state);
 
--- 16 FK index(es) declared.
+-- 14 FK index(es) declared.

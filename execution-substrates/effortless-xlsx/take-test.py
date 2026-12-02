@@ -2,8 +2,8 @@
 """
 effortless-xlsx test runner.
 
-Reads the workbook produced by the LICENSED rulebook-to-xlsx transpiler at
-licensed-effortless-tools/xlsx/ and emits test-answers/*.json. The cached
+Reads the workbook the project's own rulebook-to-xlsx step wrote, in the folder that step writes to
+(whatever the project calls it: /effortless-xlsx, /xlsx), and emits test-answers/*.json. The cached
 formula values stored in the workbook are produced by the Effortless tool
 itself; if they are missing, we ask LibreOffice (if installed) to recalc.
 
@@ -14,11 +14,7 @@ licensed Effortless tool's output, not to reimplement Excel evaluation
 locally.
 """
 
-import glob
 import json
-import re
-import shutil
-import subprocess
 import sys
 from pathlib import Path
 
@@ -42,12 +38,19 @@ if not _ERB_DOMAIN:
         "by the orchestrator with ERB_DOMAIN_DIR pointing at the active domain's "
         "directory (e.g. rulebook-examples/acme-llc)."
     )
-XLSX_TOOL_DIR = Path(_ERB_DOMAIN) / "effortless-xlsx"
-if not XLSX_TOOL_DIR.exists():
-    raise FileNotFoundError(
-        f"effortless-xlsx tool dir not found at {XLSX_TOOL_DIR}. "
-        f"Run 'effortless build' in {_ERB_DOMAIN} with rulebooktoxlsx enabled."
-    )
+# The step this substrate grades, and the folder it writes to, from the one reader of a project's steps
+# (scripts/erb_project.py graded_steps): the folder's name decides nothing. Until 2026-12-02 this read
+# $ERB_DOMAIN_DIR/effortless-xlsx, so a project whose step writes into /xlsx was graded by the open-source
+# xlsx substrate instead (scripts/tests/test_step_is_graded_as_its_tool.py).
+sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+from erb_project import graded_steps  # noqa: E402
+
+XLSX_STEP = next((step for step in graded_steps(Path(_ERB_DOMAIN)) if step.substrate == SCRIPT_DIR.name), None)
+if XLSX_STEP is None:
+    raise SystemExit(
+        f"{_ERB_DOMAIN} has no enabled rulebook-to-xlsx step that reads its rulebook, so there is nothing "
+        f"for {SCRIPT_DIR.name} to grade.")
+XLSX_TOOL_DIR = XLSX_STEP.folder
 
 _ERB_TESTING = os.environ.get("ERB_TESTING_DIR")
 if not _ERB_TESTING:
@@ -60,18 +63,40 @@ BLANK_TESTS_DIR = Path(_ERB_TESTING) / "blank-tests"
 TEST_ANSWERS_DIR = Path(_ERB_TESTING) / SCRIPT_DIR.name / "test-answers"
 
 
-def to_snake_case(name: str) -> str:
-    s1 = re.sub('([^_])([A-Z][a-z]+)', r'\1_\2', name)
-    return re.sub('([a-z0-9])([A-Z])', r'\1_\2', s1).lower()
+# A name is spelled as the harness spells it: one rule (orchestration/shared.py). This file had a copy of
+# its own until 2026-12-01, which split 形状Id into 形状_id where the answer key says 形状id.
+sys.path.insert(0, str(PROJECT_ROOT / "orchestration"))
+from shared import to_snake_case  # noqa: E402
+
+
+def workbook_name() -> str:
+    """The file the step writes, as rulebook-to-xlsx names it: what its -o says, otherwise the rulebook's Name
+    in lower case with every run of other characters a dash, otherwise output.xlsx."""
+    import re
+    import shlex
+    args = shlex.split(XLSX_STEP.step.get("CommandLine") or "")
+
+    def arg(flag):
+        return args[args.index(flag) + 1] if flag in args and args.index(flag) + 1 < len(args) else None
+
+    if arg("-o"):
+        return Path(arg("-o")).name
+    rulebook = json.loads((XLSX_TOOL_DIR / arg("-i").split(",")[0]).read_text(encoding="utf-8"))
+    slug = re.sub(r"[^a-z0-9]+", "-", str(rulebook.get("model_name") or rulebook.get("Name") or "").lower()).strip("-")
+    return f"{slug}.xlsx" if slug else "output.xlsx"
 
 
 def find_workbook() -> Path:
-    candidates = sorted(XLSX_TOOL_DIR.glob("*.xlsx"))
-    if not candidates:
-        print(f"FATAL: no .xlsx file in {XLSX_TOOL_DIR}", file=sys.stderr)
-        print("  Run: effortless build (with rulebooktoxlsx enabled)", file=sys.stderr)
-        sys.exit(1)
-    return candidates[0]
+    """The workbook the project's step writes, by name. This took the first *.xlsx of the folder by alphabet:
+    job-search-rag's folder holds four ('Job Search RAG.xlsx' sorts first and is not the build's), customer-crm's
+    holds cell-by-cell-test.xlsx before rulebook.xlsx."""
+    path = XLSX_TOOL_DIR / workbook_name()
+    if not path.is_file():
+        raise SystemExit(
+            f"FATAL: {path} does not exist. Run `effortless build` in {_ERB_DOMAIN}: its rulebook-to-xlsx step "
+            f"writes that workbook. (Other workbooks in the folder are not read: "
+            f"{sorted(p.name for p in XLSX_TOOL_DIR.glob('*.xlsx')) if XLSX_TOOL_DIR.is_dir() else 'the folder is not there'}.)")
+    return path
 
 
 def recalculated(workbook_path: Path) -> Path:
@@ -162,6 +187,7 @@ def main():
     TEST_ANSWERS_DIR.mkdir(exist_ok=True)
     total_records = 0
     entity_count = 0
+    sheets_by_table = {to_snake_case(name): wb[name] for name in wb.sheetnames}
 
     for blank_path in sorted(BLANK_TESTS_DIR.glob("*.json")):
         entity = blank_path.stem
@@ -170,24 +196,10 @@ def main():
         if not blank_records:
             continue
 
-        # Find the worksheet for this entity. Try several name variants.
-        candidates = [
-            entity,
-            entity.title(),
-            entity.capitalize(),
-            ''.join(p.capitalize() for p in entity.split('_')),
-        ]
-        ws = None
-        for name in candidates:
-            if name in wb.sheetnames:
-                ws = wb[name]
-                break
-        if ws is None:
-            # Match case-insensitively
-            for sn in wb.sheetnames:
-                if sn.lower() == entity.lower():
-                    ws = wb[sn]
-                    break
+        # A table's sheet is the one whose name the harness spells as this table's. The name used to be
+        # guessed back from the snake-case one (fa_qs, Fa_Qs, FaQs), which never finds a sheet named FAQs:
+        # that table was skipped and every value of it graded as missing.
+        ws = sheets_by_table.get(entity)
         if ws is None:
             print(f"  Skipping {entity} (no matching sheet in workbook)")
             continue

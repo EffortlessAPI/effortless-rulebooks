@@ -8933,6 +8933,54 @@
         "Domain": "domain-talismans-southpark-ontology",
         "RanOn": "2026-12-01T21:24:10",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 7.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 7.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 21.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 21.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-effortless-banking-20261201-235326",
+        "Domain": "domain-effortless-banking",
+        "RanOn": "2026-12-01T23:53:26",
+        "RawResultsJson": "{\"cobol\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 39.48717948717949, \"test_results\": {\"total_fields_tested\": 390, \"fields_passed\": 154, \"fields_failed\": 236, \"score\": 39.48717948717949}}, \"last_successful_run\": null}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 390, \"fields_passed\": 390, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 390, \"fields_passed\": 390, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-effortless-rulebooks-20261201-235338",
+        "Domain": "domain-effortless-rulebooks",
+        "RanOn": "2026-12-01T23:53:38",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 0.0}, \"last_successful_run\": null}}"
+      },
+      {
+        "ConformanceRunId": "run-guessing-game-20261201-235351",
+        "Domain": "domain-guessing-game",
+        "RanOn": "2026-12-01T23:53:51",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 88.88888888888889, \"test_results\": {\"total_fields_tested\": 81, \"fields_passed\": 72, \"fields_failed\": 9, \"score\": 88.88888888888889}}, \"last_successful_run\": null}}"
+      },
+      {
+        "ConformanceRunId": "run-is-everything-a-language-20261201-235405",
+        "Domain": "domain-is-everything-a-language",
+        "RanOn": "2026-12-01T23:54:05",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 82.82009724473258, \"test_results\": {\"total_fields_tested\": 617, \"fields_passed\": 511, \"fields_failed\": 106, \"score\": 82.82009724473258}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 617, \"fields_passed\": 617, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-job-search-rag-20261201-235421",
+        "Domain": "domain-job-search-rag",
+        "RanOn": "2026-12-01T23:54:21",
+        "RawResultsJson": "{\"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 77.77777777777779, \"test_results\": {\"total_fields_tested\": 18, \"fields_passed\": 14, \"fields_failed\": 4, \"score\": 77.77777777777779}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 18, \"fields_passed\": 18, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 18, \"fields_passed\": 18, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 18, \"fields_passed\": 18, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-nakedclaude-v3-20261201-235435",
+        "Domain": "domain-nakedclaude-v3",
+        "RanOn": "2026-12-01T23:54:35",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 88.9967637540453, \"test_results\": {\"total_fields_tested\": 309, \"fields_passed\": 275, \"fields_failed\": 34, \"score\": 88.9967637540453}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 309, \"fields_passed\": 309, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-nakedclaude-v4-20261201-235449",
+        "Domain": "domain-nakedclaude-v4",
+        "RanOn": "2026-12-01T23:54:49",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 90.87193460490464, \"test_results\": {\"total_fields_tested\": 734, \"fields_passed\": 667, \"fields_failed\": 67, \"score\": 90.87193460490464}}, \"last_successful_run\": null}}"
+      },
+      {
+        "ConformanceRunId": "run-traffic-ticket-contest-20261201-235959",
+        "Domain": "domain-traffic-ticket-contest",
+        "RanOn": "2026-12-01T23:59:59",
+        "RawResultsJson": "{\"python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 73.67532193371332, \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 17450, \"fields_failed\": 6235, \"score\": 73.67532193371332}}, \"last_successful_run\": null}, \"explain-dag\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 86.56955879248468, \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 20504, \"fields_failed\": 3181, \"score\": 86.56955879248468}}, \"last_successful_run\": null}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 99.9535571036521, \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 23674, \"fields_failed\": 11, \"score\": 99.9535571036521}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 23685, \"fields_failed\": 0, \"score\": 100.0}}}}"
       }
     ]
   },
@@ -14517,6 +14565,138 @@
         "FieldsPassed": 56426,
         "FieldsFailed": 0,
         "DurationSeconds": 7.0
+      },
+      {
+        "ConformanceResultId": "run-effortless-banking-20261201-235326:cobol",
+        "Run": "run-effortless-banking-20261201-235326",
+        "SubstrateName": "cobol",
+        "Status": "success",
+        "Score": 39.48717948717949,
+        "FieldsTested": 390,
+        "FieldsPassed": 154,
+        "FieldsFailed": 236,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-effortless-banking-20261201-235326:effortless-postgres",
+        "Run": "run-effortless-banking-20261201-235326",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 390,
+        "FieldsPassed": 390,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-effortless-rulebooks-20261201-235338:effortless-postgres",
+        "Run": "run-effortless-rulebooks-20261201-235338",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 0.0,
+        "FieldsTested": null,
+        "FieldsPassed": null,
+        "FieldsFailed": null,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-guessing-game-20261201-235351:effortless-postgres",
+        "Run": "run-guessing-game-20261201-235351",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 88.88888888888889,
+        "FieldsTested": 81,
+        "FieldsPassed": 72,
+        "FieldsFailed": 9,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-is-everything-a-language-20261201-235405:effortless-postgres",
+        "Run": "run-is-everything-a-language-20261201-235405",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 82.82009724473258,
+        "FieldsTested": 617,
+        "FieldsPassed": 511,
+        "FieldsFailed": 106,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-job-search-rag-20261201-235421:effortless-postgres",
+        "Run": "run-job-search-rag-20261201-235421",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 18,
+        "FieldsPassed": 18,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-job-search-rag-20261201-235421:xlsx",
+        "Run": "run-job-search-rag-20261201-235421",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 77.77777777777779,
+        "FieldsTested": 18,
+        "FieldsPassed": 14,
+        "FieldsFailed": 4,
+        "DurationSeconds": 2.0
+      },
+      {
+        "ConformanceResultId": "run-nakedclaude-v3-20261201-235435:effortless-postgres",
+        "Run": "run-nakedclaude-v3-20261201-235435",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 88.9967637540453,
+        "FieldsTested": 309,
+        "FieldsPassed": 275,
+        "FieldsFailed": 34,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-nakedclaude-v4-20261201-235449:effortless-postgres",
+        "Run": "run-nakedclaude-v4-20261201-235449",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 90.87193460490464,
+        "FieldsTested": 734,
+        "FieldsPassed": 667,
+        "FieldsFailed": 67,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-traffic-ticket-contest-20261201-235959:effortless-postgres",
+        "Run": "run-traffic-ticket-contest-20261201-235959",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 99.9535571036521,
+        "FieldsTested": 23685,
+        "FieldsPassed": 23674,
+        "FieldsFailed": 11,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-traffic-ticket-contest-20261201-235959:explain-dag",
+        "Run": "run-traffic-ticket-contest-20261201-235959",
+        "SubstrateName": "explain-dag",
+        "Status": "success",
+        "Score": 86.56955879248468,
+        "FieldsTested": 23685,
+        "FieldsPassed": 20504,
+        "FieldsFailed": 3181,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-traffic-ticket-contest-20261201-235959:python",
+        "Run": "run-traffic-ticket-contest-20261201-235959",
+        "SubstrateName": "python",
+        "Status": "success",
+        "Score": 73.67532193371332,
+        "FieldsTested": 23685,
+        "FieldsPassed": 17450,
+        "FieldsFailed": 6235,
+        "DurationSeconds": 0.0
       }
     ]
   },
@@ -16162,10 +16342,20 @@
         "Mode": "build-only",
         "StartedOn": "2026-11-27T17:59:24",
         "FinishedOn": null,
-        "IsLatest": true,
+        "IsLatest": false,
         "TargetCount": 36,
         "StatusPath": "orchestration/corpus-runs/corpus-20261127-175924/status.json",
         "Notes": "fix all the keys, step 1: every project built with today's tools before its answer keys are recomputed"
+      },
+      {
+        "CorpusRunId": "corpus-20261201-234955",
+        "Mode": "full",
+        "StartedOn": "2026-12-01T23:49:55",
+        "FinishedOn": null,
+        "IsLatest": true,
+        "TargetCount": 10,
+        "StatusPath": "orchestration/corpus-runs/corpus-20261201-234955/status.json",
+        "Notes": "cr-27-06: today's grade of the ten projects whose last run was not green"
       }
     ]
   },
@@ -22067,6 +22257,166 @@
         "FirstError": null,
         "LogPath": "orchestration/corpus-runs/corpus-20261127-175924/logs/wedding-seating-optimizer.log",
         "ConformanceRun": null
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261201-234955:causal-autoimmune-architecture",
+        "CorpusRun": "corpus-20261201-234955",
+        "Domain": "domain-causal-autoimmune-architecture",
+        "Suite": "suite-causal-autoimmune-architecture",
+        "BuildStatus": "fail",
+        "DbStatus": "pending",
+        "ConformanceStatus": "pending",
+        "ConformanceOutcome": null,
+        "SubstratesTested": null,
+        "SubstratesPassed": null,
+        "DurationSeconds": 130.7,
+        "FirstError": "build finished with 1 failed step(s): rulebooktoxlsx  (/xlsx)",
+        "LogPath": "orchestration/corpus-runs/corpus-20261201-234955/logs/causal-autoimmune-architecture.log",
+        "ConformanceRun": null
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261201-234955:effortless-banking",
+        "CorpusRun": "corpus-20261201-234955",
+        "Domain": "domain-effortless-banking",
+        "Suite": "suite-effortless-banking",
+        "BuildStatus": "pass",
+        "DbStatus": "pass",
+        "ConformanceStatus": "fail",
+        "ConformanceOutcome": "substrate-mismatch",
+        "SubstratesTested": 2,
+        "SubstratesPassed": 1,
+        "DurationSeconds": 80.6,
+        "FirstError": "1 of 2 substrates did not score 100",
+        "LogPath": "orchestration/corpus-runs/corpus-20261201-234955/logs/effortless-banking.log",
+        "ConformanceRun": "run-effortless-banking-20261201-235326"
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261201-234955:effortless-rulebooks",
+        "CorpusRun": "corpus-20261201-234955",
+        "Domain": "domain-effortless-rulebooks",
+        "Suite": "suite-effortless-rulebooks",
+        "BuildStatus": "pass",
+        "DbStatus": "pass",
+        "ConformanceStatus": "fail",
+        "ConformanceOutcome": "substrate-mismatch",
+        "SubstratesTested": 1,
+        "SubstratesPassed": 0,
+        "DurationSeconds": 12.2,
+        "FirstError": "1 of 1 substrates did not score 100",
+        "LogPath": "orchestration/corpus-runs/corpus-20261201-234955/logs/effortless-rulebooks.log",
+        "ConformanceRun": "run-effortless-rulebooks-20261201-235338"
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261201-234955:guessing-game",
+        "CorpusRun": "corpus-20261201-234955",
+        "Domain": "domain-guessing-game",
+        "Suite": "suite-guessing-game",
+        "BuildStatus": "pass",
+        "DbStatus": "pass",
+        "ConformanceStatus": "fail",
+        "ConformanceOutcome": "substrate-mismatch",
+        "SubstratesTested": 1,
+        "SubstratesPassed": 0,
+        "DurationSeconds": 12.6,
+        "FirstError": "1 of 1 substrates did not score 100",
+        "LogPath": "orchestration/corpus-runs/corpus-20261201-234955/logs/guessing-game.log",
+        "ConformanceRun": "run-guessing-game-20261201-235351"
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261201-234955:is-everything-a-language",
+        "CorpusRun": "corpus-20261201-234955",
+        "Domain": "domain-is-everything-a-language",
+        "Suite": "suite-is-everything-a-language",
+        "BuildStatus": "pass",
+        "DbStatus": "pass",
+        "ConformanceStatus": "fail",
+        "ConformanceOutcome": "substrate-mismatch",
+        "SubstratesTested": 1,
+        "SubstratesPassed": 0,
+        "DurationSeconds": 13.7,
+        "FirstError": "1 of 1 substrates did not score 100",
+        "LogPath": "orchestration/corpus-runs/corpus-20261201-234955/logs/is-everything-a-language.log",
+        "ConformanceRun": "run-is-everything-a-language-20261201-235405"
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261201-234955:job-search-rag",
+        "CorpusRun": "corpus-20261201-234955",
+        "Domain": "domain-job-search-rag",
+        "Suite": "suite-job-search-rag",
+        "BuildStatus": "pass",
+        "DbStatus": "pass",
+        "ConformanceStatus": "fail",
+        "ConformanceOutcome": "substrate-mismatch",
+        "SubstratesTested": 2,
+        "SubstratesPassed": 1,
+        "DurationSeconds": 16.6,
+        "FirstError": "1 of 2 substrates did not score 100",
+        "LogPath": "orchestration/corpus-runs/corpus-20261201-234955/logs/job-search-rag.log",
+        "ConformanceRun": "run-job-search-rag-20261201-235421"
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261201-234955:nakedclaude-v3",
+        "CorpusRun": "corpus-20261201-234955",
+        "Domain": "domain-nakedclaude-v3",
+        "Suite": "suite-nakedclaude-v3",
+        "BuildStatus": "pass",
+        "DbStatus": "pass",
+        "ConformanceStatus": "fail",
+        "ConformanceOutcome": "substrate-mismatch",
+        "SubstratesTested": 1,
+        "SubstratesPassed": 0,
+        "DurationSeconds": 13.8,
+        "FirstError": "1 of 1 substrates did not score 100",
+        "LogPath": "orchestration/corpus-runs/corpus-20261201-234955/logs/nakedclaude-v3.log",
+        "ConformanceRun": "run-nakedclaude-v3-20261201-235435"
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261201-234955:nakedclaude-v4",
+        "CorpusRun": "corpus-20261201-234955",
+        "Domain": "domain-nakedclaude-v4",
+        "Suite": "suite-nakedclaude-v4",
+        "BuildStatus": "pass",
+        "DbStatus": "pass",
+        "ConformanceStatus": "fail",
+        "ConformanceOutcome": "substrate-mismatch",
+        "SubstratesTested": 1,
+        "SubstratesPassed": 0,
+        "DurationSeconds": 14.5,
+        "FirstError": "1 of 1 substrates did not score 100",
+        "LogPath": "orchestration/corpus-runs/corpus-20261201-234955/logs/nakedclaude-v4.log",
+        "ConformanceRun": "run-nakedclaude-v4-20261201-235449"
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261201-234955:procedural-knowledge-ontology",
+        "CorpusRun": "corpus-20261201-234955",
+        "Domain": "domain-procedural-knowledge-ontology",
+        "Suite": "suite-procedural-knowledge-ontology",
+        "BuildStatus": "fail",
+        "DbStatus": "pending",
+        "ConformanceStatus": "pending",
+        "ConformanceOutcome": null,
+        "SubstratesTested": null,
+        "SubstratesPassed": null,
+        "DurationSeconds": 285.4,
+        "FirstError": "build finished with 1 failed step(s): rulebook-to-xlsx  (/effortless-xlsx)",
+        "LogPath": "orchestration/corpus-runs/corpus-20261201-234955/logs/procedural-knowledge-ontology.log",
+        "ConformanceRun": null
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261201-234955:traffic-ticket-contest",
+        "CorpusRun": "corpus-20261201-234955",
+        "Domain": "domain-traffic-ticket-contest",
+        "Suite": "suite-traffic-ticket-contest",
+        "BuildStatus": "pass",
+        "DbStatus": "pass",
+        "ConformanceStatus": "fail",
+        "ConformanceOutcome": "substrate-mismatch",
+        "SubstratesTested": 3,
+        "SubstratesPassed": 0,
+        "DurationSeconds": 24.5,
+        "FirstError": "3 of 3 substrates did not score 100",
+        "LogPath": "orchestration/corpus-runs/corpus-20261201-234955/logs/traffic-ticket-contest.log",
+        "ConformanceRun": "run-traffic-ticket-contest-20261201-235959"
       }
     ]
   },
@@ -42072,8 +42422,88 @@
         "Rule": "cr-29",
         "Domain": "domain-talismans-southpark-ontology",
         "Detail": "rulebook-to-rulespeak v2026.11.22.1524 (since 2026-11-22 one call to rulebook-to-documentation with rulespeak=true) fails with 'rulebook-to-documentation answered with no files' when the documents it has to hand back are large. Measured 2026-12-01 on this project's rulebook: 14 languages (a 24.2 MB rulespeak.html) come back, all 16 (27.6 MB) do not, while the same request sent to rulebook-to-documentation itself answers in 62 seconds with every file. Cause, reproduced the same day by running the tool with its heap held to its workload's 256Mi: the documentation tool had answered; the forwarder ran out of memory unpacking the answer (it needs about 520 MB for a 28 MB document), its PeerToolClient swallowed the OutOfMemoryException, and the empty list of files was reported as the other tool's fault. Fixed in source (Versioned-Stable-SSoTme-Tools 8264de6e: the error is thrown with the size and the cause, both forwarding tools get 2Gi, tests/large-answer.mjs fails on the old code; rulebook-to-react-explainer-dag had the same defect). NOT PUBLISHED: until rulebook-to-rulespeak is published again the hosted tool still fails, and this project's step rulebooktorulespeak names rulebook-to-documentation itself (files documentation.* in the same folder).",
-        "Status": "open",
+        "Status": "fixed",
         "DetectedOn": "2026-12-01"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-07",
+        "Rule": "cr-27",
+        "Domain": "domain-effortless-rulebooks",
+        "Detail": "effortless-postgres 0.0 on this project was no failure. Its rulebook has only stored fields, so the grade's denominator (row x derived field) is empty: the substrate was graded on 0 of 0 and scored 0.0, the worst score in the corpus. Fixed 2026-12-02 in the harness: orchestration/test-orchestrator.py stops before it runs a substrate (exit 3, derived_fields_to_grade), scripts/run-conformance.py records no run and says nothing_to_grade, and the corpus marks the phase skipped with the outcome nothing-to-grade. Test: scripts/tests/test_nothing_to_grade.py.",
+        "Status": "fixed",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-08",
+        "Rule": "cr-27",
+        "Domain": "domain-procedural-knowledge-ontology",
+        "Detail": "execution-substrates/effortless-xlsx/take-test.py did not find the sheet FAQs: it guessed a sheet's name back from the harness's snake-case name (fa_qs, Fa_Qs, FaQs), printed 'Skipping fa_qs', and all 8 values of the table were graded as missing. Its own copy of to_snake_case also split 形状Id as 形状_id. Fixed 2026-12-02: a sheet is the table whose name orchestration/shared.py to_snake_case gives it. Test: scripts/tests/test_effortless_xlsx_reads_every_sheet.py. (cr-26-02 was the same mistake in the Postgres grader.)",
+        "Status": "fixed",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-09",
+        "Rule": "cr-27",
+        "Domain": "domain-causal-autoimmune-architecture",
+        "Detail": "rulebook-to-xlsx v2026.11.29.1336, eight causes, each fixed in the tool's source on 2026-12-02 (Versioned-Stable-SSoTme-Tools f8553ad2, tests/FormulaContractTest 150 checks) and NOT YET PUBLISHED. (1) and (2) are cr-27-05: a closure whose relation name is over 31 characters, and one over a computed endpoint or filter, each refused the whole rulebook, so this project and procedural-knowledge-ontology could not be built at all. (3) A lookup into the table's own rows read its own row (INDEX(E3, MATCH(K3, A3, 0))): every 'prior observation' value here was blank, and 123 cells downstream. (4) MAXIFS/MINIFS over dates answered 0, which is a date, when no row matched. (5) Hours, minutes and seconds between two instants carried floating-point noise (3.99999999208376). (6) FIND answered 1 for a blank text and #VALUE! for a text that is not there. (7) ISBLANK is FALSE for a formula's blank in Excel and LibreOffice (TRUE only in EPPlus, which computes the stored values), so the workbook was wrong wherever it was recalculated. (8) A formula's blank is the text \"\", which is greater than every number in Excel, so a blank computed number passed '> 0'. Graded locally with the harness's own reader and grader on the fixed tool: this project 4,731 of 4,731 (it could not be built before); procedural-knowledge-ontology 276,636 of 276,656 (98.9 before; the 20 are cr-27-10); talismans-southpark-ontology 56,426 of 56,426, unchanged. Open until the tool is published and the corpus grades both projects.",
+        "Status": "open",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-10",
+        "Rule": "cr-27",
+        "Domain": "domain-procedural-knowledge-ontology",
+        "Detail": "A lookup through an empty link: the engines do not agree, and Postgres does not agree with itself. For ProcedureTypes.BroaderIsDetached on a type with no broader type, calc_procedure_types_broader_is_detached() answers TRUE (the target's formula on a blank row, which is also what Python, TypeScript and the answer key give), while vw_procedure_types answers blank: for a table that looks up its own rows rulebook-to-postgres writes the view over a 'settled' accumulator and reads the neighbour's value from it by key, and an empty key reads nothing (6 cells, the whole of this project's Postgres shortfall). The workbook and the OWL rules also give blank (20 and 8+ cells: SnapshotAssertions.SourceAssignmentIsCurrent, FailureModes.EscalationRoleHasNoHolder, GovernedModels.ProcedureHasNoExplicitSteps...), Entity Framework gives FALSE, and Airtable, which vw_<table> is meant to behave like, gives blank. docs/ERB-BUILD-PARAMETERS.md does not say which is right; cr-27-04 took 'the formula on a blank row' as right. Needs the owner's decision (blank, or the target's formula on a blank row), then one line in the contract and every tool made to follow. Until then these cells cannot be green on every engine at once.",
+        "Status": "open",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-11",
+        "Rule": "cr-27",
+        "Domain": null,
+        "Detail": "Cells that read NOW() or TODAY() are graded against a value frozen when the rulebook was last computed, and nothing records when that was. nakedclaude-v3 and v4 (customer_since_days: 266 expected, 456 today; has_recent_invoices and what reads it), traffic-ticket-contest (audit_log_entries.entry_age_hours, work_queue_items.due_in_days: its whole Postgres shortfall, 11 of 23,685). Every tool can be pinned (Postgres: ALTER DATABASE SET erb.now; Python, Go, TypeScript: FORMULA_NOW; compile-rulebook and rulebook-to-xlsx: formula_now), but the harness pins none, and a rulebook has no row saying the instant its computed values are as of. Needs: that instant recorded with the answer key (a __meta__ row written by whatever computes the values), and the harness pinning every substrate to it.",
+        "Status": "open",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-12",
+        "Rule": "cr-27",
+        "Domain": "domain-is-everything-a-language",
+        "Detail": "106 of 617 Postgres cells. HockettAssessments.LanguageCandidate and .HockettFeature hold the linked row's Name, not its id, and four formulas read the link as text (COUNTIFS(HockettAssessments!{{HockettFeature}}, {{Name}}), {{LanguageCandidate}} & \" / \" & {{HockettFeature}}). rulebook-to-postgres loads a link as the key of the row it names, so that joins resolve; those formulas then see 'bonobo-lexigram-keyboard-communication' where the answer key has the name, and every count is 0. This is cr-25's shape in the one project of the corpus that still has it. The rulebook is what is wrong (the links should hold ids and the counts match on the id); nakedclaude-v4 has the same in ClientApprovals.Name and Clients.ShippingAddress. A project's rulebook is changed only on the owner's word.",
+        "Status": "open",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-13",
+        "Rule": "cr-27",
+        "Domain": "domain-guessing-game",
+        "Detail": "9 of 81 Postgres cells. 形状.边标签, 边长 and 边角 are lookup fields with no formula (the lists of a shape's edges' labels, lengths and angles, as Airtable exported them: '阿, 比, 西'). No tool can compute a field that has no formula; Postgres answers blank. The rulebook needs the formulas (ARRAYJOIN over 边), or the fields are stored values and not lookups. A project's rulebook is changed only on the owner's word.",
+        "Status": "open",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-14",
+        "Rule": "cr-27",
+        "Domain": "domain-job-search-rag",
+        "Detail": "4 of 18 workbook cells, with either Excel tool. The rulebook's computed counts (JobBoards.JobListings 5 and 1, Resumes.ResumeSections 8, Resumes.SearchRuns 1) describe rows the rulebook does not hold: JobListings and SearchRuns have no rows in it and ResumeSections has 4, while postgres-bootstrap/05b-customize-data.sql inserts 6, 1 and 4 more. Postgres agrees with the answer key because its database has those rows; a workbook built from the rulebook cannot. The rows belong in the rulebook (a customize file is not the rulebook, and a published stage never runs it).",
+        "Status": "open",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-27-15",
+        "Rule": "cr-27",
+        "Domain": "domain-nakedclaude-v3",
+        "Detail": "Answer-key causes in nakedclaude-v3 and v4, beside the clock (cr-27-11). Customers.AverageOrderValue, DaysSinceLastOrder and LifetimeMarginPercent have the formula =\"Unable to generate formula\" and an ERBCustomizations FunctionOverride that computes the number in Postgres, so the answer key holds the placeholder text and Postgres the number. Payments.OrderDate and Orders.LastPaymentDate (invoices in v4) are datetime fields whose stored answer is a date only ('2025-10-05' against 2025-10-05 04:00:00-05:00), which is another instant. Customers.CountOfMultiplePaymentOrders is written COUNTIFS(Orders!{{Customer}}, Customers!{{CustomerId}}), which counts every order, and its stored answer is the count of orders with more than one payment. Each is the rulebook's to correct, on the owner's word.",
+        "Status": "open",
+        "DetectedOn": "2026-12-02"
+      },
+      {
+        "ConsistencyFindingId": "cr-26-03",
+        "Rule": "cr-26",
+        "Domain": null,
+        "Detail": "Six of the results in cr-27-06 are open-source engines. Three are graded on a project that builds with the COMMERCIAL tool, because get_active_project_substrates (orchestration/shared.py) names the substrate after the step's folder: causal-autoimmune-architecture owl 70.0 and xlsx 95.4, job-search-rag xlsx 77.8 (the open-source injector regenerates its own copy and the project's own output is never read). Nine steps in six projects are graded this way (rulebook-to-owl in /owl: causal-autoimmune-architecture, effortless-math, simpsons-paradox, a1-effortless-init-sample; rulebook-to-xlsx in /xlsx: causal-autoimmune-architecture, a1-effortless-init-sample, customer-crm, job-search-rag; rulebook-to-python in /python: a1-effortless-init-sample). talismans-southpark-ontology was moved out of this on 2026-12-01 by renaming its folder. Three are open-source engines the project names itself: effortless-banking cobol 39.5 (rulebook-to-cobol, graded by the open-source cobol substrate, 10 tables with no answers), traffic-ticket-contest python 73.7 (oss-rulebook-to-python, 46 tables with no answers) and explain-dag 86.6. Decision for the owner: (a) grade a step by the tool it names, which needs each effortless-<tech> grader to be told the step's folder as effortless-postgres is (erb_project.py --postgres-dir); (b) whether the open-source engines are to be brought up to the commercial ones, which until now they are deliberately not.",
+        "Status": "open",
+        "DetectedOn": "2026-12-02"
       }
     ]
   },

@@ -376,6 +376,94 @@ from shared import (
 )
 
 
+# =============================================================================
+# THE CLOCK: every substrate is run at the instant the answer key is as of
+# =============================================================================
+# A field that reads NOW() or TODAY() has a different right answer every day. The rulebook records the instant
+# its stored answers are as of (`__meta__` answer-key-as-of, orchestration/answer_key_clock.py, written by
+# regenerate-answer-keys.sh), and every substrate is run pinned to it. Until 2026-12-02 nothing was pinned and
+# nothing recorded the instant, so such a cell was green on the day the key was made and never again
+# (scripts/tests/test_answer_key_clock.py; root finding cr-27-11).
+import answer_key_clock
+
+_CLOCK_UNREAD = object()
+# The instant this run is pinned to; None when the rulebook records none. Read once, from the rulebook itself.
+ANSWER_KEY_AS_OF = _CLOCK_UNREAD
+
+# Engines whose clock is fixed when their step is BUILT: the workbook's stored values are calculated by the tool,
+# and the OWL rules carry NOW() as the tool wrote it. They are pinned only when the step was built with
+# -p formula_now=<the same instant>; a run cannot pin them.
+CLOCK_FIXED_AT_BUILD = {"effortless-xlsx", "effortless-owl"}
+# Engines known to read the pin at run time: Postgres reads erb.now, the generated runtimes read FORMULA_NOW.
+CLOCK_READ_AT_RUN = {"effortless-postgres", "effortless-python", "effortless-golang", "effortless-typescript",
+                     "effortless-entity-framework", "effortless-cobol"}
+
+
+def answer_key_instant(rulebook: dict):
+    """The instant the rulebook's stored answers are as of, or None. A row that is not an instant is an error."""
+    return answer_key_clock.read(rulebook)
+
+
+def pinned_instant():
+    global ANSWER_KEY_AS_OF
+    if ANSWER_KEY_AS_OF is _CLOCK_UNREAD:
+        ANSWER_KEY_AS_OF = answer_key_instant(load_rulebook())
+    return ANSWER_KEY_AS_OF
+
+
+def clock_environment(instant, env) -> dict:
+    """What a substrate's environment gains so that it computes at `instant`: FORMULA_NOW for the generated
+    runtimes and the formula engine, and erb.now on every Postgres connection the substrate opens (PGOPTIONS:
+    that session only; the project's database is never altered, the running app reads it)."""
+    if not instant:
+        return {}
+    pin = f"-c erb.now={instant}"
+    already = (env.get("PGOPTIONS") or "").strip()
+    return {"FORMULA_NOW": instant, "PGOPTIONS": f"{already} {pin}".strip() if pin not in already else already}
+
+
+def say_how_the_clock_is_pinned(rulebook: dict, steps) -> None:
+    """Say, once and before anything is graded, how this run stands with the clock. Nothing is said for a
+    rulebook that never reads it."""
+    fields = answer_key_clock.clock_fields(rulebook)
+    hand_written = answer_key_clock.unpinned_customizations(rulebook)
+    if not fields and not hand_written:
+        return
+    instant = answer_key_instant(rulebook)
+    shown = ", ".join(fields[:12]) + (f" and {len(fields) - 12} more" if len(fields) > 12 else "")
+    if fields and not instant:
+        print(f"CLOCK: {len(fields)} field(s) read NOW() or TODAY() and the rulebook records no {answer_key_clock.KEY}: {shown}.", flush=True)
+        print("  Their stored answers are as of an instant nobody recorded, so no substrate can be asked the same question:", flush=True)
+        print("  expect them to differ. `ERB_DOMAIN=<slug> bash orchestration/regenerate-answer-keys.sh` computes the answers", flush=True)
+        print("  at one instant and records it.", flush=True)
+    elif fields:
+        pinned, not_pinned, told = [], [], []
+        for step in steps:
+            command = (step.step.get("CommandLine") or "")
+            if step.substrate in CLOCK_READ_AT_RUN:
+                pinned.append(step.substrate)
+            elif step.substrate in CLOCK_FIXED_AT_BUILD:
+                if f"formula_now={instant}" in command:
+                    pinned.append(f"{step.substrate} (built with formula_now={instant})")
+                else:
+                    not_pinned.append(f"{step.substrate} (its clock is fixed when its step is built: name "
+                                      f"-p formula_now={instant} on the {step.tool} step and build it)")
+            else:
+                told.append(step.substrate)
+        print(f"CLOCK: {len(fields)} field(s) read NOW() or TODAY(): {shown}. The answer key is as of {instant}.", flush=True)
+        if pinned:
+            print(f"  pinned to it: {', '.join(pinned)}", flush=True)
+        if not_pinned:
+            print(f"  NOT pinned: {'; '.join(not_pinned)}", flush=True)
+        if told:
+            print(f"  given it, and not known to read it (open-source engines): {', '.join(told)}", flush=True)
+    if hand_written:
+        print(f"CLOCK: {len(hand_written)} customization(s) read the database's clock themselves and cannot be pinned: "
+              f"{', '.join(hand_written[:12])}. Hand-written SQL that is to be pinned reads the clock as the generated SQL does "
+              f"(erb.now first).", flush=True)
+    print(flush=True)
+
+
 def discover_views(conn) -> list:
     """Query postgres for all vw_* views"""
     cur = conn.cursor()
@@ -906,6 +994,8 @@ def run_substrate_test(substrate_name: str) -> tuple:
         # _resolve_rulebook_path above has already rejected an absent or
         # ambiguous hub, so this is the resolved answer rather than a hint.
         env["ERB_RULEBOOK_PATH"] = RULEBOOK_PATH
+        # The substrate computes at the instant the answer key is as of (see THE CLOCK above).
+        env.update(clock_environment(pinned_instant(), env))
         result = subprocess.run(
             ["bash", script_path],
             cwd=substrate_dir,
@@ -1205,10 +1295,12 @@ def grade_substrate(substrate_name: str, all_answer_keys: dict, rulebook: dict) 
     1. The denominator is every (record x computed field) pair in the answer
        keys. We iterate over the answer keys, not over what the substrate
        happened to submit.
-    2. Missing entity files, missing records, or null actuals where the
-       answer key has a real value all count as FAILURES (not skips).
-       Previously an entity where every actual was None was silently
-       dropped from the totals — that is the cheat we are eliminating.
+    2. A missing entity file or a missing record FAILS every field of that
+       record, whatever the answer key expects there (a substrate cannot be
+       right about a row it never produced); a null actual where the answer
+       key has a real value fails. Previously an entity where every actual
+       was None was silently dropped from the totals, and later a missing
+       record still passed wherever the expected value was blank, 0 or FALSE.
     3. The result breaks scores out by field class:
        scalar (calculated) vs lookup vs aggregation. Reports can present
        these independently so a substrate that does scalar math natively
@@ -1297,9 +1389,14 @@ def grade_substrate(substrate_name: str, all_answer_keys: dict, rulebook: dict) 
                 expected_val = expected_record.get(col)
                 actual_val = actual_record.get(col)
 
-                # If the expected value is null/empty, the substrate isn't on
-                # the hook for it. Compare normally — compare_values will pass.
-                passed = compare_values(expected_val, actual_val, col_datatypes.get(col))
+                # A record the substrate gave no answer for is wrong in every field: it cannot be
+                # right about a row it never produced. Until 2026-12-02 its absent values were
+                # compared like blanks, so a field whose expected value is blank, 0 or FALSE passed
+                # for a row (or a whole table) that was not there, and a substrate missing most of
+                # its tables still scored well. (Reported with tests by Andrey Ekhmenin, pull
+                # request #8: orchestration/tests/test_missing_record_grading.py.)
+                # For a record that IS there, a blank expected value is compared as any other.
+                passed = record_present and compare_values(expected_val, actual_val, col_datatypes.get(col))
 
                 if passed:
                     entity_result["fields_passed"] += 1
@@ -1336,6 +1433,24 @@ def grade_substrate(substrate_name: str, all_answer_keys: dict, rulebook: dict) 
 # Exit code of a run that graded every substrate and found at least one not green. 1 stays what it
 # was: the harness itself could not run. (scripts/run-conformance.py records a run that exits 0 or 2.)
 EXIT_NOT_GREEN = 2
+
+# Exit code of a run that graded nothing because the rulebook has nothing derived: no calculated, lookup
+# or aggregation field on any graded table that has a row. Such a run is neither a failure nor a pass, and
+# is not recorded (scripts/tests/test_nothing_to_grade.py).
+EXIT_NOTHING_TO_GRADE = 3
+
+
+def derived_fields_to_grade(rulebook: dict) -> list:
+    """Every derived field a substrate can be graded on, as Table.Field: the calculated, lookup and
+    aggregation fields of each graded table that has at least one row. The grader's denominator is every
+    (record x derived field) pair of the answer keys, so when this is empty there is nothing to grade."""
+    fields = []
+    for entity in discover_entities(rulebook):
+        if entity in NON_GRADED_ENTITIES or not rulebook[entity].get("data"):
+            continue
+        fields += [f"{entity}.{field['name']}" for field in get_entity_schema(rulebook, entity)
+                   if field.get("type") in ("calculated", "lookup", "aggregation")]
+    return fields
 
 
 def not_green_substrates(all_grades: dict) -> list:
@@ -2261,6 +2376,26 @@ def main():
     entities = discover_entities(rulebook)
     print(f"Discovered {len(entities)} entities in rulebook: {', '.join(entities)}", flush=True)
     print(flush=True)
+
+    # A rulebook with nothing derived has nothing a substrate could get right or wrong. Until 2026-12-01
+    # every substrate was then "graded" on 0 of 0 and scored 0.0, and the run was recorded as a failing
+    # one (rulebook-examples/effortless-rulebooks, effortless-postgres 0.0). It is said here and the run
+    # stops: a skip with its reason, not a failure and not a pass.
+    if not derived_fields_to_grade(rulebook):
+        print("NOTHING TO GRADE: this rulebook has no calculated, lookup or aggregation field on a table that has a row.", flush=True)
+        print("No substrate was run, and no result is recorded.", flush=True)
+        sys.exit(EXIT_NOTHING_TO_GRADE)
+
+    # The clock: which fields read it, the instant the answer key is as of, and which engines the pin reaches.
+    global ANSWER_KEY_AS_OF
+    ANSWER_KEY_AS_OF = answer_key_instant(rulebook)
+    sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
+    import erb_project
+    from pathlib import Path
+    say_how_the_clock_is_pinned(rulebook, erb_project.graded_steps(Path(DOMAIN_DIR)))
+    if ANSWER_KEY_AS_OF:
+        # The harness's own recompute (formula_parser) reads the same pin.
+        os.environ["FORMULA_NOW"] = ANSWER_KEY_AS_OF
 
     # Step 1: Generate answer keys directly from rulebook (no database needed)
     # The rulebook contains all data including expected computed field values.

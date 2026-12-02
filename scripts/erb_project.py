@@ -169,34 +169,149 @@ def build_project(slug: str, domain_dir: Path, log, time_limit: float = BUILD_TI
         raise SystemExit(f"build finished with {len(failed)} failed step(s): {'; '.join(failed)}")
 
 
-def postgres_output_dir(domain_dir: Path) -> Path | None:
-    """Where this project's rulebook-to-postgres output lands, read off the
-    transpiler's own RelativePath in effortless.json.
+# The grader (execution-substrates/<name>/) of each commercial catalog tool. A build step is graded as the tool
+# its CommandLine names, never as the name of the folder it writes into: until 2026-12-02 rulebook-to-owl
+# writing into /owl was graded by the open-source `owl` substrate, which regenerates a copy of its own and never
+# reads the project's output (root findings cr-26-03, cr-27-06; scripts/tests/test_step_is_graded_as_its_tool.py).
+GRADER_OF_TOOL = OrderedDict([
+    ("rulebook-to-postgres", "effortless-postgres"),
+    ("rulebook-to-python", "effortless-python"),
+    ("rulebook-to-go", "effortless-golang"),
+    ("rulebook-to-typescript", "effortless-typescript"),
+    ("rulebook-to-entity-framework", "effortless-entity-framework"),
+    ("rulebook-to-xlsx", "effortless-xlsx"),
+    ("rulebook-to-owl", "effortless-owl"),
+    ("rulebook-to-cobol", "effortless-cobol"),
+])
+TOOL_OF_GRADER = {grader: tool for tool, grader in GRADER_OF_TOOL.items()}
+# A repo-local route (effortless-tools/oss-rulebook-to-<x>, served on 127.0.0.1:4242) is graded by the open-source
+# substrate <x>. oss-ontology-rulebook-to-owl and the other oss- routes that are not rulebook-to-<x> name none.
+OSS_ROUTE = re.compile(r"^(?:https?://[^/\s]+/)?(?P<tool>oss-rulebook-to-(?P<substrate>[a-z0-9-]+))$")
 
-    There is no single conventional directory: the corpus uses postgres-bootstrap/,
-    postgres/ and effortless-postgres/. Hardcoding one made four projects look
-    like database failures in the 2026-09-09 baseline when they had simply put
-    their SQL somewhere else. Returns None when the project registers no enabled
-    rulebook-to-postgres step — that project has no database to reset, which is a
-    skip, not a failure.
-    """
+
+class GradedStep:
+    """One build step of a project that a conformance substrate grades: which grader, and the folder to read."""
+
+    def __init__(self, substrate: str, tool: str, folder: Path, step: dict):
+        self.substrate, self.tool, self.folder, self.step = substrate, tool, folder, step
+
+    def __repr__(self) -> str:
+        return f"GradedStep({self.substrate!r}, {self.tool!r}, {str(self.folder)!r})"
+
+    def __eq__(self, other) -> bool:
+        return isinstance(other, GradedStep) and (self.substrate, self.tool, self.folder) == (other.substrate, other.tool, other.folder)
+
+
+def _manifest_steps(domain_dir: Path) -> tuple[Path, list]:
     manifest_path = domain_dir / "effortless.json"
     if not manifest_path.is_file():
-        raise SystemExit(f"{manifest_path} does not exist — cannot locate the project's Postgres output.")
+        raise SystemExit(f"{manifest_path} does not exist — cannot read the project's build steps.")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     transpilers = manifest.get("ProjectTranspilers")
     if transpilers is None:
         raise SystemExit(f"{manifest_path} has no ProjectTranspilers key — refusing to guess at its shape.")
-    matches = [t for t in transpilers
-               if "rulebook-to-postgres" in t.get("CommandLine", "") and not t.get("IsDisabled")]
-    if not matches:
-        return None
-    rels = {t.get("RelativePath") or "/" for t in matches}
-    if len(rels) > 1:
-        raise SystemExit(
-            f"{manifest_path} declares rulebook-to-postgres with conflicting RelativePaths {sorted(rels)} — "
-            f"ambiguous output directory, fix the manifest.")
-    return domain_dir / rels.pop().lstrip("/")
+    return manifest_path, transpilers
+
+
+def _step_folder(domain_dir: Path, step: dict) -> Path:
+    return domain_dir / (step.get("RelativePath") or "/").lstrip("/")
+
+
+def _step_reads(domain_dir: Path, step: dict) -> list[Path]:
+    """The files a step's -i names, resolved from the folder the step runs in."""
+    args = (step.get("CommandLine") or "").split()
+    named = [args[i + 1] for i, a in enumerate(args[:-1]) if a == "-i"]
+    folder = _step_folder(domain_dir, step)
+    return [(folder / one).resolve() for value in named for one in value.split(",") if one]
+
+
+def graded_steps(domain_dir: Path) -> list[GradedStep]:
+    """The steps of this project's effortless.json that a conformance substrate grades, in the manifest's order.
+
+    A step counts when it is enabled and names a commercial catalog tool (GRADER_OF_TOOL) or a repo-local
+    oss-rulebook-to-<x> route. A project usually names a tool once, and that step is the one. When it names a
+    tool in several folders (South Park names rulebook-to-typescript three times: its own, the explainer's copy
+    at /explainer/rulebook-explainer-dag/typescript, and the concept rulebook's), the graded step is the one
+    that reads the project's own rulebook and does not write inside another step's folder. Steps that are still
+    several after that are ambiguous, and are refused by name: nothing is picked."""
+    manifest_path, transpilers = _manifest_steps(domain_dir)
+    enabled = [t for t in transpilers if not t.get("IsDisabled") and (t.get("CommandLine") or "").strip()]
+    candidates = []
+    for step in enabled:
+        tool = step["CommandLine"].split()[0]
+        route = OSS_ROUTE.match(tool)
+        if route:
+            substrate, tool = route.group("substrate"), route.group("tool")
+        elif tool in GRADER_OF_TOOL:
+            substrate = GRADER_OF_TOOL[tool]
+        else:
+            continue
+        candidates.append(GradedStep(substrate, tool, _step_folder(domain_dir, step), step))
+
+    def several(steps: list[GradedStep]) -> bool:
+        return len({c.folder for c in steps}) > 1
+
+    def inside_another_steps_folder(c: GradedStep) -> bool:
+        mine = c.folder.resolve()
+        for other in enabled:
+            folder = _step_folder(domain_dir, other).resolve()
+            if other is not c.step and other["CommandLine"].split()[0] != c.step["CommandLine"].split()[0] \
+                    and folder != domain_dir.resolve() and folder in mine.parents:
+                return True
+        return False
+
+    graded: list[GradedStep] = []
+    for substrate in OrderedDict.fromkeys(c.substrate for c in candidates):
+        mine = [c for c in candidates if c.substrate == substrate]
+        if several(mine):
+            hub = rulebook_path(domain_dir.name, domain_dir).resolve()
+            mine = [c for c in mine if hub in _step_reads(domain_dir, c.step)] or mine
+        if several(mine):
+            mine = [c for c in mine if not inside_another_steps_folder(c)] or mine
+        if several(mine):
+            folders = sorted({"/" + str(c.folder.relative_to(domain_dir)) for c in mine})
+            raise SystemExit(
+                f"{manifest_path} names {mine[0].tool} in more than one folder {folders}, and which one "
+                f"{substrate} is to grade is ambiguous: one of them reads the project's rulebook and stands in a "
+                f"folder of its own, or the manifest is to be fixed.")
+        graded.append(mine[0])
+    order = {id(c): i for i, c in enumerate(candidates)}
+    return sorted(graded, key=lambda c: order[id(c)])
+
+
+def substrate_output_dir(domain_dir: Path, substrate: str) -> Path | None:
+    """The folder the step graded as `substrate` writes to, read off the project's effortless.json; None when the
+    project has no such step (for a database that is a skip, for a grader asked to run it is an error it says).
+
+    There is no conventional directory. The corpus keeps its SQL in postgres-bootstrap/, postgres/ and
+    effortless-postgres/ (hardcoding one made four projects look like database failures in the 2026-09-09
+    baseline), and a commercial tool's output in effortless-<tech>/, <tech>/ or anything else."""
+    for step in graded_steps(domain_dir):
+        if step.substrate == substrate:
+            return step.folder
+    return None
+
+
+def postgres_output_dir(domain_dir: Path) -> Path | None:
+    """Where this project's rulebook-to-postgres output lands (substrate_output_dir for effortless-postgres).
+    Returns None when the project registers no enabled rulebook-to-postgres step — that project has no database to
+    reset, which is a skip, not a failure."""
+    return substrate_output_dir(domain_dir, "effortless-postgres")
+
+
+def project_dir_named(slug: str) -> Path:
+    """The project folder for a slug: ERB_DOMAIN_DIR when the caller set it and it is that project's folder (a
+    project inside a project, such as South Park's talismans-southpark-sdlaf/, is not directly under an area),
+    otherwise find_domain_dir. The same rule as test-orchestrator's _find_domain_dir."""
+    explicit = os.environ.get("ERB_DOMAIN_DIR", "").strip()
+    if explicit:
+        folder = Path(explicit)
+        if not (folder / "effortless.json").is_file():
+            raise SystemExit(f"ERB_DOMAIN_DIR is {explicit}, which holds no effortless.json.")
+        if folder.resolve().name != slug:
+            raise SystemExit(f"ERB_DOMAIN_DIR is {explicit}, which is not the folder of {slug}.")
+        return folder
+    return find_domain_dir(slug)
 
 
 def reset_db(slug: str, domain_dir: Path, log) -> str | None:
@@ -348,12 +463,26 @@ def main() -> None:
     ap.add_argument("--reset-db", action="store_true", help="recreate erb_<slug> + postgres-bootstrap/reset-rulebook-db.sh")
     ap.add_argument("--postgres-dir", action="store_true",
                     help="print the folder the project's rulebook-to-postgres step writes to, and exit")
+    ap.add_argument("--output-dir", metavar="SUBSTRATE",
+                    help="print the folder the step graded as SUBSTRATE (effortless-owl, effortless-xlsx, ...) "
+                         "writes to, and exit")
+    ap.add_argument("--substrates", action="store_true",
+                    help="print the substrates that grade this project's steps, one per line with its tool and "
+                         "folder, and exit")
     args = ap.parse_args()
     if args.postgres_dir:
-        out = postgres_output_dir(find_domain_dir(args.slug))
+        args.output_dir = "effortless-postgres"
+    if args.output_dir:
+        out = substrate_output_dir(project_dir_named(args.slug), args.output_dir)
         if out is None:
-            raise SystemExit(f"{args.slug} has no enabled rulebook-to-postgres step")
+            tool = TOOL_OF_GRADER.get(args.output_dir, f"oss-rulebook-to-{args.output_dir}")
+            raise SystemExit(f"{args.slug} has no enabled {tool} step that reads its rulebook, "
+                             f"so there is nothing for {args.output_dir} to grade")
         print(out)
+        return
+    if args.substrates:
+        for step in graded_steps(project_dir_named(args.slug)):
+            print(f"{step.substrate}\t{step.tool}\t{step.folder}")
         return
     if not (args.build or args.reset_db):
         ap.error("nothing to do — pass --build and/or --reset-db")

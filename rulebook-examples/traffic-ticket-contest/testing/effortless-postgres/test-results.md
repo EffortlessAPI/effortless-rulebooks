@@ -5,8 +5,8 @@
 | Metric | Value |
 |--------|-------|
 | Total Fields Tested | 23685 |
-| Passed | 23685 |
-| Failed | 0 |
+| Passed | 23674 |
+| Failed | 11 |
 | Score | 100.0% |
 | Duration | 7s |
 
@@ -14,7 +14,7 @@
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
-| Scalar (calculated) | 21468 | 21468 | 100.0% |
+| Scalar (calculated) | 21457 | 21468 | 99.9% |
 | Lookup (INDEX/MATCH) | 1897 | 1897 | 100.0% |
 | Aggregation (COUNTIFS/SUMIFS) | 320 | 320 | 100.0% |
 
@@ -47,8 +47,18 @@
 
 ### audit_log_entries
 
-- Fields: 21/21 (100.0%)
+- Fields: 14/21 (66.7%)
 - Computed columns: name, is_override_action, entry_age_hours
+
+| PK | Field | Expected | Actual |
+|-----|-------|----------|--------|
+| audit-0001-overdue | entry_age_hours | 4561 | 4662 |
+| audit-0002-hearing-req | entry_age_hours | 4475 | 4575 |
+| audit-0002-scheduled | entry_age_hours | 4456 | 4557 |
+| audit-0003-dismissed | entry_age_hours | 5434 | 5535 |
+| audit-0003-notowed-override | entry_age_hours | 5434 | 5535 |
+| audit-0004-late | entry_age_hours | 6529 | 6630 |
+| audit-0005-paid | entry_age_hours | 4638 | 4739 |
 
 ### platform_naviation
 
@@ -107,8 +117,15 @@
 
 ### work_queue_items
 
-- Fields: 20/20 (100.0%)
+- Fields: 16/20 (80.0%)
 - Computed columns: name, due_in_days, is_overdue, urgency_bucket, is_urgent
+
+| PK | Field | Expected | Actual |
+|-----|-------|----------|--------|
+| wq-citations-tc-2026-0001 | due_in_days | -189 | -193 |
+| wq-citations-tc-2026-0002 | due_in_days | -160 | -164 |
+| wq-citations-tc-2026-0004 | due_in_days | -226 | -230 |
+| wq-citations-tc-2026-0006 | due_in_days | -156 | -160 |
 
 ### ai_models
 

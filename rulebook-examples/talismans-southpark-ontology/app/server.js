@@ -1042,7 +1042,8 @@ app.post('/api/editor/start', route(async (req) => {
 }));
 
 app.use('/rulebook-explainer-dag', express.static(path.join(PROJECT, 'explainer/rulebook-explainer-dag'), { maxAge: 0 }));
-app.use('/rulespeak', express.static(path.join(PROJECT, 'rulespeak')));
+// /rulespeak (the documentation) is app/public/rulespeak: its build step writes inside the app's folder, so a published
+// stage, which has no generated file from outside it, makes the page at publish (effortless.json, rulebooktorulespeak).
 app.use('/effortless-xlsx', express.static(path.join(PROJECT, 'effortless-xlsx')));
 app.use('/rulebook', express.static(path.join(PROJECT, 'effortless-rulebook')));
 // The concept rulebook's folder: its file, its documentation and its explainer, as the build wrote them.
