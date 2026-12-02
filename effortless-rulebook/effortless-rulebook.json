@@ -9473,6 +9473,12 @@
         "Domain": "domain-procedural-knowledge-ontology",
         "RanOn": "2026-12-02T11:17:27",
         "RawResultsJson": "{\"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 19.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 19.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-golang\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 9.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 9.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 3.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 3.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 16.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 16.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 59.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 59.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 349.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 349.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-entity-framework\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 23.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 23.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-rulebook-compiler-20261202-143928",
+        "Domain": "domain-rulebook-compiler",
+        "RanOn": "2026-12-02T14:39:28",
+        "RawResultsJson": "{\"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 7, \"fields_passed\": 7, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 7, \"fields_passed\": 7, \"fields_failed\": 0, \"score\": 100.0}}}}"
       }
     ]
   },
@@ -17367,6 +17373,17 @@
         "FieldsPassed": 276656,
         "FieldsFailed": 0,
         "DurationSeconds": 59.0
+      },
+      {
+        "ConformanceResultId": "run-rulebook-compiler-20261202-143928:effortless-xlsx",
+        "Run": "run-rulebook-compiler-20261202-143928",
+        "SubstrateName": "effortless-xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 7,
+        "FieldsPassed": 7,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
       }
     ]
   },
@@ -19102,9 +19119,19 @@
         "Mode": "full",
         "StartedOn": "2026-12-02T10:56:20",
         "FinishedOn": null,
-        "IsLatest": true,
+        "IsLatest": false,
         "TargetCount": 1,
         "StatusPath": "orchestration/corpus-runs/corpus-20261202-105620/status.json",
+        "Notes": ""
+      },
+      {
+        "CorpusRunId": "corpus-20261202-143917",
+        "Mode": "full",
+        "StartedOn": "2026-12-02T14:39:17",
+        "FinishedOn": null,
+        "IsLatest": true,
+        "TargetCount": 1,
+        "StatusPath": "orchestration/corpus-runs/corpus-20261202-143917/status.json",
         "Notes": ""
       }
     ]
@@ -26751,6 +26778,22 @@
         "FirstError": null,
         "LogPath": "orchestration/corpus-runs/corpus-20261202-105620/logs/procedural-knowledge-ontology.log",
         "ConformanceRun": "run-procedural-knowledge-ontology-20261202-111727"
+      },
+      {
+        "CorpusDomainRunId": "corpus-20261202-143917:rulebook-compiler",
+        "CorpusRun": "corpus-20261202-143917",
+        "Domain": "domain-rulebook-compiler",
+        "Suite": "suite-rulebook-compiler",
+        "BuildStatus": "pass",
+        "DbStatus": "skipped",
+        "ConformanceStatus": "pass",
+        "ConformanceOutcome": "all-substrates-passed",
+        "SubstratesTested": 1,
+        "SubstratesPassed": 1,
+        "DurationSeconds": 11.3,
+        "FirstError": null,
+        "LogPath": "orchestration/corpus-runs/corpus-20261202-143917/logs/rulebook-compiler.log",
+        "ConformanceRun": "run-rulebook-compiler-20261202-143928"
       }
     ]
   },
@@ -46879,8 +46922,8 @@
         "ConsistencyFindingId": "cr-27-19",
         "Rule": "cr-27",
         "Domain": "domain-rulebook-compiler",
-        "Detail": "rulebook-compiler does not build: compile-rulebook refuses Speakers.Introduction =IFNA(INDEX(…), \"\") with 'Unknown function: IFNA'. The cause was the importer: until 2026-09-14 rulebook-to-xlsx wrapped a lookup as IFNA(INDEX(a), \"\"), and xlsx-to-rulebook only took off the later form IFNA(IF(INDEX(a)=\"\", \"\", INDEX(a)), \"\"), so the import of 2026-09-10 stored the wrapper as the rule. Fixed in xlsx-to-rulebook 2026.12.02.0922 (Versioned-Stable-SSoTme-Tools 0c914347, tests/test_round_trip.py with this project's own workbook as the fixture): the older wrapper comes off on import, and a rulebook that already holds it loses it when a workbook is laid over it. Run on a scratch copy of this project it gives =INDEX(HelloWhos!{{Introduction}}, MATCH({{Phrase}},HelloWhos!{{HelloWhoId}}, 0)). The project's own rulebook still holds the old formula and its build has no import step: it is healed by running the importer on it once (effortless xlsx-to-rulebook -i \"effortless-rulebook/output.xlsx,effortless-rulebook/effortless-rulebook.json\"), on the owner's word; asked on 2026-12-02. Seen because the project is graded since 2026-12-02 (its rulebook-to-xlsx step names a graded tool).",
-        "Status": "open",
+        "Detail": "rulebook-compiler does not build: compile-rulebook refuses Speakers.Introduction =IFNA(INDEX(…), \"\") with 'Unknown function: IFNA'. The cause was the importer: until 2026-09-14 rulebook-to-xlsx wrapped a lookup as IFNA(INDEX(a), \"\"), and xlsx-to-rulebook only took off the later form IFNA(IF(INDEX(a)=\"\", \"\", INDEX(a)), \"\"), so the import of 2026-09-10 stored the wrapper as the rule. Fixed in xlsx-to-rulebook 2026.12.02.0922 (Versioned-Stable-SSoTme-Tools 0c914347, tests/test_round_trip.py with this project's own workbook as the fixture): the older wrapper comes off on import, and a rulebook that already holds it loses it when a workbook is laid over it. Run on a scratch copy of this project it gives =INDEX(HelloWhos!{{Introduction}}, MATCH({{Phrase}},HelloWhos!{{HelloWhoId}}, 0)). The project's own rulebook still holds the old formula and its build has no import step: it is healed by running the importer on it once (effortless xlsx-to-rulebook -i \"effortless-rulebook/output.xlsx,effortless-rulebook/effortless-rulebook.json\"), on the owner's word; asked on 2026-12-02. Seen because the project is graded since 2026-12-02 (its rulebook-to-xlsx step names a graded tool). Healed on the owner's word (2026-12-02, '1. yes'): the importer was run on the project's rulebook once, which changed that one formula; the build is green and its suite passes (corpus-20261202-143917).",
+        "Status": "fixed",
         "DetectedOn": "2026-12-02"
       },
       {
