@@ -255,7 +255,7 @@
     // Said out loud when the rules conclude more than the rounds reach: a conclusion is never passed over in silence.
     $('incomplete-note').hidden = !!P.graph.is_complete;
     $('incomplete-note').innerHTML = P.graph.is_complete ? ''
-      : dag('Graphs.CountOfPendingConclusions', P.graph.graph_id, esc(T('incomplete-note', { count: P.graph.count_of_pending_conclusions })));
+      : dag('Graphs.CountOfPendingConclusions', P.graph.graph_id, esc(T('incomplete-note', { count: P.graph.count_of_pending_conclusions, rounds: P.graph.rounds })));
     renderFocus(info);
   }
 

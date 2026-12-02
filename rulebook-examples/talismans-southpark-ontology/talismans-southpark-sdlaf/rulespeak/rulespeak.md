@@ -1,6 +1,6 @@
 # 📘 South Park ontology, in SDLAF — Docs
 
-_Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and Formulas. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back._
+_Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and Formulas. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back. This rebuild added two rules to her five, here as in the ontology: Subproperty (a parent is an ancestor) and Transitive (an ancestor of an ancestor is an ancestor), in Ancestries and AncestryPaths._
 
 > Declarative business rules rendered from the rulebook. Every statement
 > below expresses truth in the business domain — it is neither a procedure
@@ -11,7 +11,7 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Reasoning** | The one world the rules reason over, and the switch of each of her five rules. Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row. | — |
+| **Reasoning** | The one world the rules reason over, and the switch of each rule: her five, and the two this rebuild added (Subproperty and Transitive). Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row. | — |
 | Name | The same as its label. | _The world's name._ |
 | Label | A defined attribute. | _The name the page shows._ |
 | Inverse is on | True when an empty string. | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
@@ -19,6 +19,8 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Chain is on | True when an empty string. | _Her Property chain rule: a parent of a parent is a grandparent._ |
 | Domain Range is on | True when an empty string. | _Her Domain and range rule: who attends, or has a grade level or a role, is a Person; the place attended is a School._ |
 | Disjoint is on | True when an empty string. | _Her Disjoint rule: nobody is both the parent and the spouse of the same person._ |
+| Subproperty is on | True when an empty string. | _The Subproperty rule, which this rebuild added: a parent is also an ancestor (isParentOf is a subproperty of isAncestorOf)._ |
+| Transitive is on | True when an empty string. | _The Transitive rule, which this rebuild added: an ancestor of an ancestor is an ancestor (isAncestorOf is transitive)._ |
 | Count of Individuals | The number of individuals related to the reasoning. | _Individuals in the world._ |
 | Count of People | The number of the reasoning's individuals that are people. | _Individuals known to be a Person, asserted or concluded._ |
 | Count of Schools | The number of the reasoning's individuals that are schools. | _Individuals known to be a School, asserted or concluded._ |
@@ -31,7 +33,8 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Count of Current Grade Levels | The number of the reasoning's grade level records that are current. | _Grade levels in effect (one per individual)._ |
 | Count of Current Roles | The number of the reasoning's role records that are current. | _Roles in effect (one per individual)._ |
 | Count of Other Facts | The number of other facts related to the reasoning. | _Stated facts this model has no table or column for._ |
-| Count of Stated Facts | Computed as the count of stated parent of plus the count of stated child of plus the count of stated marriages plus the count of stated friendships plus the count of stated enrollments plus the count of stated individual facts plus the count of current grade levels plus the count of current roles plus the count of other facts. | _Every stated fact in effect: what her page counts as stated._ |
+| Count of Stated Ancestries | The number of the reasoning's ancestries that are stated. | _Ancestor facts somebody stated outright._ |
+| Count of Stated Facts | Computed as the count of stated parent of plus the count of stated child of plus the count of stated marriages plus the count of stated friendships plus the count of stated enrollments plus the count of stated ancestries plus the count of stated individual facts plus the count of current grade levels plus the count of current roles plus the count of other facts. | _Every stated fact in effect: what her page counts as stated._ |
 | Count of Child of Conclusions | The number of the reasoning's parenthoods that are child of is concluded. | _isChildOf facts the Inverse rule concludes._ |
 | Count of Parent of Conclusions | The number of the reasoning's parenthoods that are parent of is concluded. | _isParentOf facts the Inverse rule concludes._ |
 | Count of Mirrored Marriages | The number of the reasoning's marriages that are mirror is concluded. | _isSpouseOf facts the Symmetric rule concludes._ |
@@ -39,17 +42,21 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Count of Grandparent Conclusions | The number of the reasoning's grandparenthoods that are concluded. | _isGrandparentOf facts the Property chain rule concludes, each pair once._ |
 | Count of Person Conclusions | The number of the reasoning's individuals that are person-concluded. | _Individuals concluded (not asserted) to be a Person._ |
 | Count of School Conclusions | The number of the reasoning's individuals that are school-concluded. | _Individuals concluded (not asserted) to be a School._ |
-| Count of Conclusions | Computed as the count of child of conclusions plus the count of parent of conclusions plus the count of mirrored marriages plus the count of mirrored friendships plus the count of grandparent conclusions plus the count of person conclusions plus the count of school conclusions. | _Every fact the rules conclude that nobody stated._ |
+| Count of Ancestors From Parenthoods | The number of the reasoning's ancestries that are concluded from parenthoods. | _Ancestors the Subproperty rule concludes: a parent, whom nobody stated to be an ancestor._ |
+| Count of Ancestors Through Others | The number of the reasoning's ancestries that are concluded through otherses. | _Ancestors the Transitive rule concludes: an ancestor of an ancestor._ |
+| Count of Conclusions | Computed as the count of child of conclusions plus the count of parent of conclusions plus the count of mirrored marriages plus the count of mirrored friendships plus the count of grandparent conclusions plus the count of ancestors from parenthoods plus the count of ancestors through others plus the count of person conclusions plus the count of school conclusions. | _Every fact the rules conclude that nobody stated._ |
 | Count of Contradictions | The number of the reasoning's parenthoods that are contradictions. | _Parenthoods the Disjoint rule objects to._ |
 | Is Consistent | True when the count of contradictions is 0. | _No contradiction is found._ |
+| Count of Pending Ancestries | The number of the reasoning's ancestries that are pending. | _Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links)._ |
+| Is Complete | True when the count of pending ancestries is 0. | _True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too._ |
 | Summary | Computed as the count of stated facts, followed by “ stated facts, ”, followed by the count of conclusions, followed by “ conclusions, ”, followed by the count of contradictions, followed by “ contradictions”. | _The whole world in one line._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Label | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Count of Individuals ƒ | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of School Conclusions ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Is Consistent ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | false | false | false | false | false | 7 | 1 | 0 | 3 | 0 | 1 | 1 | 1 | 2 | 1 | 1 | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 10 stated facts, 0 conclusions, 0 contradictions |
+| Name ƒ | Label | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Count of Individuals ƒ | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | false | false | false | false | false | false | false | 7 | 1 | 0 | 3 | 0 | 1 | 1 | 1 | 2 | 1 | 1 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 10 stated facts, 0 conclusions, 0 contradictions |
 
 _ƒ marks a computed column._
 
@@ -58,6 +65,7 @@ _ƒ marks a computed column._
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Portrait** | The picture of each individual, linked from its Fandom page (never downloaded). | — |
+| Name | The same as its display name. | _Order 1. The portrait's name._ |
 | Display Name | A defined attribute. | _The name on the portrait's Fandom page._ |
 | Page | A defined attribute. | _The Fandom page credited for the portrait._ |
 | Image | A defined attribute. | _The original Fandom image._ |
@@ -65,16 +73,15 @@ _ƒ marks a computed column._
 | Width | A defined attribute. | _The original image's width in pixels._ |
 | Height | A defined attribute. | _The original image's height in pixels._ |
 | Sort Order | A defined attribute. | _Position in the credits._ |
-| Name | The same as its display name. | _Order 1. The portrait's name._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Display Name | Page | Image | Crop | Width | Height | Sort Order | Name ƒ |
+| Name ƒ | Display Name | Page | Image | Crop | Width | Height | Sort Order |
 |---|---|---|---|---|---|---|---|
-| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | 1 | Marvin Marsh |
-| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | 2 | Randy Marsh |
-| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | 3 | Sharon Marsh |
+| Marvin Marsh | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | 1 |
+| Randy Marsh | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | 2 |
+| Sharon Marsh | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | 3 |
 
 _ƒ marks a computed column._
 
@@ -82,7 +89,7 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Individual** | Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, and whether it is asserted to be a Person or a School. Whether it IS a Person or a School is a formula, because the Domain and range rule can conclude it. Everything it is linked to (parents, children, grandchildren, spouses, friends, schools, students) rolls up here. | — |
+| **Individual** | Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, and whether it is asserted to be a Person or a School. Whether it IS a Person or a School is a formula, because the Domain and range rule can conclude it. Everything it is linked to (parents, children, grandchildren, descendants, spouses, friends, schools, students) rolls up here. | — |
 | Name | The same as its label. | _The individual's name._ |
 | Label | A defined attribute. | _The name the page shows._ |
 | Sort Order | A defined attribute. | _Position in the cast._ |
@@ -129,8 +136,8 @@ _ƒ marks a computed column._
 | Is Child of Fact Count | The number of the individual's parenthoods that are child of holds. | _Her isChildOf facts about this individual that hold: stated, or concluded by the Inverse rule._ |
 | Grandchild Count | The number of the individual's grandparenthoods that are concluded. | _Grandchildren the Property chain rule concludes._ |
 | Grandparent Count | The number of the individual's grandparenthoods that are concluded. | _Grandparents the Property chain rule concludes._ |
-| Descendant Count | The number of vw parenthoods closure related to the individual. | _Everybody below this individual, at any depth (the closure of parenthood)._ |
-| Ancestor Count | The number of vw parenthoods closure related to the individual. | _Everybody above this individual, at any depth._ |
+| Descendant Count | The number of the individual's ancestries that hold. | _Everybody this individual is an ancestor of, stated or concluded by the Subproperty and Transitive rules: with both off and nothing stated, nobody._ |
+| Ancestor Count | The number of the individual's ancestries that hold. | _Everybody who is an ancestor of this individual, stated or concluded by the Subproperty and Transitive rules._ |
 | Stated Spouse Count | The number of marriages related to the individual. | _Marriages this individual stated._ |
 | Mirrored Spouse Count | The number of the individual's marriages that are mirror is concluded. | _Marriages stated by the other partner that the Symmetric rule mirrors to this one._ |
 | Is Spouse of Fact Count | True when the stated spouse count plus the mirrored spouse count. | _Her isSpouseOf facts about this individual that hold._ |
@@ -147,8 +154,8 @@ _ƒ marks a computed column._
 
 | Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Portrait Crop ƒ | Portrait Width ƒ | Portrait Height ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Is Asserted Person | Is Asserted School | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Person Evidence ƒ | Is Person by Domain ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Is Parent of Fact Count ƒ | Is Child of Fact Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Is Spouse of Fact Count ƒ | Spouse Stated Only by Other Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Is Friend of Fact Count ƒ | Friend Stated Only by Other Count ƒ | Friend Count ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | 48 -5 280 280 | 375 | 536 | false | false | false | false | — | false | 0 | 0 | — | — | — | — | — | 0 | — | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 1 | 0 | 1 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | 0 -10 428 428 | 428 | 1057 | false | false | false | false | — | false | 0 | 0 | — | — | — | — | — | 0 | — | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 2 | 1 | 2 | 0 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | 48 -5 280 280 | 375 | 536 | false | false | false | false | — | false | 0 | 0 | — | — | — | — | — | 0 | — | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | 0 -10 428 428 | 428 | 1057 | false | false | false | false | — | false | 0 | 0 | — | — | — | — | — | 0 | — | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Sharon | Sharon | 3 | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | 20 -10 390 390 | 439 | 1049 | false | false | false | false | — | false | 0 | 0 | — | — | — | — | — | 0 | — | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 _ƒ marks a computed column._
@@ -180,7 +187,6 @@ _ƒ marks a computed column._
 | Spouse As Mirrored Count | The number of marriages related to the parenthood. | _Marriages stated from this child to this parent, which the Symmetric rule mirrors._ |
 | Parent is Spouse of Child | True when at least one of the following holds: the spouse as stated count is greater than 0 or all of the following hold: the symmetric is on flag is set and the spouse as mirrored count is greater than 0. | _The parent is also the child's spouse: stated, or mirrored by the Symmetric rule._ |
 | Is Contradiction | True when the IF of the AND of the disjoint is on; the parent of holds; and the parent is spouse of child and true. | _The Disjoint rule objects: the parent is also the spouse of the same person._ |
-| Ancestry Closure | A defined attribute. | _Everybody a parenthood leads to, at any depth: vw_parenthoods_closure(from_id, to_id)._ |
 
 <details open>
 <summary>Example data</summary>
@@ -315,6 +321,103 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
+| **Ancestry** | Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column. | — |
+| Name | Computed as the ancestor label, followed by “ is ancestor of ”, followed by the descendant label. | _The ancestry in words._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Ancestor | A defined attribute. | _The one who would be the ancestor._ |
+| Descendant | A defined attribute. | _The one who would be the descendant._ |
+| Pair Number | A defined attribute. | _A number of its own for each candidate._ |
+| Is Stated | True when an empty string. | _Her fact isAncestorOf, stated outright. Nobody has to state one: the Subproperty and Transitive rules conclude them._ |
+| Ancestor Label | Taken from the linked ancestor. | _The ancestor's name._ |
+| Descendant Label | Taken from the linked descendant. | _The descendant's name._ |
+| Subproperty is on | True when the linked reasoning is on. | _The Subproperty rule's switch._ |
+| Pair Key | Computed as the ancestor, followed by “|”, followed by the descendant. | _The pair as a parenthood names it: ancestor\|descendant._ |
+| Holding Parenthood Count | The number of the ancestry's parenthoods that are parent of holds. | _Parenthoods between the two that hold as parent-of: stated from the parent's end, or from the child's with the Inverse rule on._ |
+| Follows From Parenthood | True when all of the following hold: the subproperty is on flag is set and the holding parenthood count is greater than 0. | _The Subproperty rule: a parent is also an ancestor. True when the rule is on and the first is known to be the second's parent._ |
+| Holds Directly | True when the IF of the OR of the is stated and the follows from parenthood and true. | _TRUE when the ancestry is stated or follows from a parenthood: what the Transitive rule starts from. TRUE or not known, never FALSE._ |
+| Count of Paths in Round1 | The total fires in round1 unit across the ancestry paths related to the ancestry. | _Paths that conclude this ancestry in the first round._ |
+| Holds After Round1 | True when the IF of the OR of the holds directly and the count of paths in round1 is greater than 0 and true. | _TRUE when the ancestry holds by the end of the first round: every line of up to 2 links. TRUE or not known, never FALSE._ |
+| Count of Paths in Round2 | The total fires in round2 unit across the ancestry paths related to the ancestry. | _Paths that conclude this ancestry in the second round._ |
+| Holds After Round2 | True when the IF of the OR of the holds after round1 and the count of paths in round2 is greater than 0 and true. | _TRUE when the ancestry holds by the end of the second round: every line of up to 4 links. TRUE or not known, never FALSE._ |
+| Count of Paths in Round3 | The total fires in round3 unit across the ancestry paths related to the ancestry. | _Paths that conclude this ancestry in the third round._ |
+| Holds After Round3 | True when the IF of the OR of the holds after round2 and the count of paths in round3 is greater than 0 and true. | _TRUE when the ancestry holds by the end of the third round: every line of up to 8 links. TRUE or not known, never FALSE._ |
+| Count of Paths in Round4 | The total fires in round4 unit across the ancestry paths related to the ancestry. | _Paths that conclude this ancestry in the fourth round._ |
+| Holds After Round4 | True when the IF of the OR of the holds after round3 and the count of paths in round4 is greater than 0 and true. | _TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE._ |
+| Count of Paths in Round5 | The total fires in round5 unit across the ancestry paths related to the ancestry. | _Paths that conclude this ancestry in the fifth round._ |
+| Holds After Round5 | True when the IF of the OR of the holds after round4 and the count of paths in round5 is greater than 0 and true. | _TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE._ |
+| Count of Paths in Round6 | The total fires in round6 unit across the ancestry paths related to the ancestry. | _Paths that conclude this ancestry in the sixth round._ |
+| Holds After Round6 | True when the IF of the OR of the holds after round5 and the count of paths in round6 is greater than 0 and true. | _TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE._ |
+| Holds | True when the IF of the holds after round6 and true. | _Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE._ |
+| Is Concluded | True when the IF of the AND of the holds and the stated flag is not set and true. | _TRUE when the ancestry holds and nobody stated it._ |
+| Is Concluded From Parenthood | True when the IF of the AND of the is concluded and the follows from parenthood and true. | _A conclusion of the Subproperty rule: the ancestor is the descendant's parent._ |
+| Is Concluded Through Others | True when the IF of the AND of the is concluded and the follows from parenthood flag is not set and true. | _A conclusion of the Transitive rule: an ancestor of an ancestor._ |
+| Count of Pending Paths | The total pending unit across the ancestry paths related to the ancestry. | _Paths whose two halves hold while this ancestry does not: what a further round would conclude._ |
+| Is Pending | True when the count of pending paths is greater than 0. | _True when the Transitive rule concludes this ancestry and six rounds did not reach it._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Count of Paths in Round4 ƒ | Holds After Round4 ƒ | Count of Paths in Round5 ƒ | Holds After Round5 ƒ | Count of Paths in Round6 ƒ | Holds After Round6 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | false | Marvin\|Randy | 1 | false | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Marvin is ancestor of Sharon | 3 | false | Marvin | Sharon | false | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Marvin is ancestor of Stan | 4 | false | Marvin | Stan | false | Marvin\|Stan | 0 | false | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Ancestry Path** | Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those. | — |
+| Name | Computed as the ancestor label, followed by “ is ancestor of ”, followed by the descendant label, followed by “ through ”, followed by the middle label. | _The path in words._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Upper | A defined attribute. | _The ancestry nearer the ancestor: from the ancestor to the one in the middle._ |
+| Lower | A defined attribute. | _The ancestry nearer the descendant: from the one in the middle to the descendant._ |
+| Whole | A defined attribute. | _The ancestry the two make up: from the upper one's ancestor to the lower one's descendant._ |
+| Path Number | A defined attribute. | _A number of its own for each candidate._ |
+| Ancestor Label | Taken from the linked upper. | _The ancestor's name._ |
+| Middle Label | The descendant label of the ancestry path's upper. | _The name of the one in the middle._ |
+| Descendant Label | Taken from the linked lower. | _The descendant's name._ |
+| Transitive is on | True when the linked reasoning is on. | _The Transitive rule's switch._ |
+| Upper Holds Directly | True when the linked upper is holds directly. | _Whether the upper ancestry holds before the first round._ |
+| Lower Holds Directly | True when the linked lower is holds directly. | _Whether the lower ancestry holds before the first round._ |
+| Upper Holds After Round1 | True when the linked upper is holds after round1. | _Whether the upper ancestry holds after the first round._ |
+| Lower Holds After Round1 | True when the linked lower is holds after round1. | _Whether the lower ancestry holds after the first round._ |
+| Upper Holds After Round2 | True when the linked upper is holds after round2. | _Whether the upper ancestry holds after the second round._ |
+| Lower Holds After Round2 | True when the linked lower is holds after round2. | _Whether the lower ancestry holds after the second round._ |
+| Upper Holds After Round3 | True when the linked upper is holds after round3. | _Whether the upper ancestry holds after the third round._ |
+| Lower Holds After Round3 | True when the linked lower is holds after round3. | _Whether the lower ancestry holds after the third round._ |
+| Upper Holds After Round4 | True when the linked upper is holds after round4. | _Whether the upper ancestry holds after the fourth round._ |
+| Lower Holds After Round4 | True when the linked lower is holds after round4. | _Whether the lower ancestry holds after the fourth round._ |
+| Upper Holds After Round5 | True when the linked upper is holds after round5. | _Whether the upper ancestry holds after the fifth round._ |
+| Lower Holds After Round5 | True when the linked lower is holds after round5. | _Whether the lower ancestry holds after the fifth round._ |
+| Upper Holds | True when the linked upper is holds. | _Whether the upper ancestry holds._ |
+| Lower Holds | True when the linked lower is holds. | _Whether the lower ancestry holds._ |
+| Whole Holds | True when the linked whole is holds. | _Whether the ancestry the two make up holds._ |
+| Fires in Round1 Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds directly flag is set; and the lower holds directly flag is set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold going into the first round._ |
+| Fires in Round2 Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds after round1 flag is set; and the lower holds after round1 flag is set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold going into the second round._ |
+| Fires in Round3 Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds after round2 flag is set; and the lower holds after round2 flag is set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold going into the third round._ |
+| Fires in Round4 Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds after round3 flag is set; and the lower holds after round3 flag is set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold going into the fourth round._ |
+| Fires in Round5 Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds after round4 flag is set; and the lower holds after round4 flag is set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold going into the fifth round._ |
+| Fires in Round6 Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds after round5 flag is set; and the lower holds after round5 flag is set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold going into the sixth round._ |
+| Pending Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds flag is set; the lower holds flag is set; and the whole holds flag is not set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Path Number | Ancestor Label ƒ | Middle Label ƒ | Descendant Label ƒ | Transitive is on ƒ | Upper Holds Directly ƒ | Lower Holds Directly ƒ | Upper Holds After Round1 ƒ | Lower Holds After Round1 ƒ | Upper Holds After Round2 ƒ | Lower Holds After Round2 ƒ | Upper Holds After Round3 ƒ | Lower Holds After Round3 ƒ | Upper Holds After Round4 ƒ | Lower Holds After Round4 ƒ | Upper Holds After Round5 ƒ | Lower Holds After Round5 ƒ | Upper Holds ƒ | Lower Holds ƒ | Whole Holds ƒ | Fires in Round1 Unit ƒ | Fires in Round2 Unit ƒ | Fires in Round3 Unit ƒ | Fires in Round4 Unit ƒ | Fires in Round5 Unit ƒ | Fires in Round6 Unit ƒ | Pending Unit ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin is ancestor of Sharon through Randy | 8 | Marvin | Randy | Sharon | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Marvin is ancestor of Stan through Randy | 9 | Marvin | Randy | Stan | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Marvin is ancestor of Shelly through Randy | 10 | Marvin | Randy | Shelly | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
 | **Grade Level Record** | Every grade level stated for an individual, kept when a later one replaces it: her page keeps one current grade. Which one is in effect is time (which was stated last); a record can also be switched off. | — |
 | Name | Computed as the individual label, followed by “ has grade level ”, followed by the grade level. | _The stated fact in words._ |
 | Reasoning | A defined attribute. | _The world this row belongs to._ |
@@ -390,9 +493,9 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
+| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
 | Name | The same as its fact pattern ID. | _The pattern's key._ |
-| Kind | A defined attribute. | _things, portraits, class, attribute, record, link, other, properties, pairs, conclusion, contradiction, switch or total._ |
+| Kind | A defined attribute. | _things, portraits, class, attribute, record, link, other, properties, pairs, lineage, conclusion, contradiction, pending, switch or total._ |
 | Property | A defined attribute. | _Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)._ |
 | Object Class | A defined attribute. | _For isA: the class._ |
 | Wording | A defined attribute. | _The fact in words, between subject and object._ |
@@ -404,18 +507,22 @@ _ƒ marks a computed column._
 | Seq Field | A defined attribute. | _The field holding when it was stated (record, other), or the candidate's number (pairs)._ |
 | Property Field | A defined attribute. | _For other facts: the field holding her property._ |
 | Source Table | A defined attribute. | _For pairs: the table whose rows are paired._ |
+| Start Field | A defined attribute. | _For pairs of rows that meet: the source table's field where a row starts._ |
+| End Field | A defined attribute. | _For pairs of rows that meet: the source table's field where a row ends. Two rows are paired when the first one's end is the second one's start._ |
+| Whole Field | A defined attribute. | _For pairs of rows that meet: the field of this table that links to the source row running from the first one's start to the second one's end. Where the source table has no such row there is no candidate._ |
 | Rule | A defined attribute. | _For a conclusion or a contradiction: her rule that answers for it (the Property of that rule's switch)._ |
 | Count Field | A defined attribute. | _For a conclusion or a contradiction: the field of Reasoning that counts it._ |
+| Is Addition | True when an empty string. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | A defined attribute. | _Order of the patterns._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Rule | Count Field | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | 1 |
-| portraits | portraits | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | 2 |
-| isA:Person | class | isA | Person | is a | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ marks a computed column._
 
@@ -448,23 +555,10 @@ _ƒ marks a computed column._
 - a **friendship** references exactly one **individual**
 - an **enrollment** references exactly one **individual**
 - a **grandparenthood** references exactly one **parenthood**
+- an **ancestry** references exactly one **individual**
+- an **ancestry path** references exactly one **ancestry**
 - a **grade level record** references exactly one **individual**
 - a **role record** references exactly one **individual**
-
-## 2b Reachability Rules
-
-_A reachability rule is a transitive closure: relationships that hold not only
-directly but through any chain of the same relationship. The asserted edges are
-the single source of truth; the inferred edges are necessary consequences of them._
-
-- **Ancestry Closure** — one parenthood is reachable from another by the **ancestry** relationship
-  when the second can be reached from the first by following one or more **ancestry** edges
-  (from its parent to its child), whether directly asserted or reached transitively.
-  - An edge is **asserted** when it exists directly in the parenthoods; it is **inferred**
-    when no direct edge states it but it follows from a chain of asserted edges.
-  - The **hop distance** of a reachable pair is the length of the shortest such chain
-    (1 for a directly-asserted edge).
-  - _Everybody a parenthood leads to, at any depth: vw_parenthoods_closure(from_id, to_id)._
 
 ## 3 Operative Rules
 
@@ -475,7 +569,7 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 
 ### Structural Constraints (from the schema)
 
-- A reasoning **must** have a label, and record whether it is on; whether it is on; whether it is on; whether it is on; and whether it is on.
+- A reasoning **must** have a label, and record whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; and whether it is on.
 - A portrait **must** have a display name; a page; an image; a crop; a width; a height; and a sort order.
 - An individual **must** reference exactly one reasoning.
 - An individual **must** have a label and a sort order, and record whether it is an asserted person and whether it is an asserted school.
@@ -496,6 +590,15 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A grandparenthood **must** reference exactly one parenthood as its upper link.
 - A grandparenthood **must** reference exactly one parenthood as its lower link.
 - A grandparenthood **must** have a path number.
+- An ancestry **must** reference exactly one reasoning.
+- An ancestry **must** reference exactly one individual as its ancestor.
+- An ancestry **must** reference exactly one individual as its descendant.
+- An ancestry **must** have a pair number, and record whether it is stated.
+- An ancestry path **must** reference exactly one reasoning.
+- An ancestry path **must** reference exactly one ancestry as its upper.
+- An ancestry path **must** reference exactly one ancestry as its lower.
+- An ancestry path **must** reference exactly one ancestry as its whole.
+- An ancestry path **must** have a path number.
 - A grade level record **must** reference exactly one reasoning.
 - A grade level record **must** reference exactly one individual.
 - A grade level record **must** have a grade level and a stated seq, and record whether it is on.
@@ -506,7 +609,7 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - An other fact **must** have a subject; a property; an object text; and a stated seq.
 - An other property **must** reference exactly one reasoning.
 - An other property **must** have a label; a property kind; and a sort order, and record whether it has a one current value.
-- A fact pattern **must** have a kind; a table name; and a sort order.
+- A fact pattern **must** have a kind; a table name; and a sort order, and record whether it is an addition.
 - A page text **must** have a text.
 
 ## 4 Definitional Rules
@@ -532,146 +635,204 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-11 Count of Current Grade Levels** | A reasoning's count of current grade levels is the number of the reasoning's grade level records that are current. |
 | **DR-12 Count of Current Roles** | A reasoning's count of current roles is the number of the reasoning's role records that are current. |
 | **DR-13 Count of Other Facts** | A reasoning's count of other facts is the number of other facts related to the reasoning. |
-| **DR-14 Count of Stated Facts** | A reasoning's count of stated facts is computed as the count of stated parent of plus the count of stated child of plus the count of stated marriages plus the count of stated friendships plus the count of stated enrollments plus the count of stated individual facts plus the count of current grade levels plus the count of current roles plus the count of other facts. |
-| **DR-15 Count of Child of Conclusions** | A reasoning's count of child of conclusions is the number of the reasoning's parenthoods that are child of is concluded. |
-| **DR-16 Count of Parent of Conclusions** | A reasoning's count of parent of conclusions is the number of the reasoning's parenthoods that are parent of is concluded. |
-| **DR-17 Count of Mirrored Marriages** | A reasoning's count of mirrored marriages is the number of the reasoning's marriages that are mirror is concluded. |
-| **DR-18 Count of Mirrored Friendships** | A reasoning's count of mirrored friendships is the number of the reasoning's friendships that are mirror is concluded. |
-| **DR-19 Count of Grandparent Conclusions** | A reasoning's count of grandparent conclusions is the number of the reasoning's grandparenthoods that are concluded. |
-| **DR-20 Count of Person Conclusions** | A reasoning's count of person conclusions is the number of the reasoning's individuals that are person-concluded. |
-| **DR-21 Count of School Conclusions** | A reasoning's count of school conclusions is the number of the reasoning's individuals that are school-concluded. |
-| **DR-22 Count of Conclusions** | A reasoning's count of conclusions is computed as the count of child of conclusions plus the count of parent of conclusions plus the count of mirrored marriages plus the count of mirrored friendships plus the count of grandparent conclusions plus the count of person conclusions plus the count of school conclusions. |
-| **DR-23 Count of Contradictions** | A reasoning's count of contradictions is the number of the reasoning's parenthoods that are contradictions. |
-| **DR-24 Is Consistent** | A reasoning is considered consistent if the count of contradictions is 0. |
-| **DR-25 Summary** | A reasoning's summary is computed as the count of stated facts, followed by “ stated facts, ”, followed by the count of conclusions, followed by “ conclusions, ”, followed by the count of contradictions, followed by “ contradictions”. |
-| **DR-26 Name** | A portrait's name is the same as its display name. |
-| **DR-27 Name** | An individual's name is the same as its label. |
-| **DR-28 Portrait Image** | An individual's portrait image — taken from the linked portrait. |
-| **DR-29 Portrait Name** | An individual's portrait name is the display name of the individual's portrait. |
-| **DR-30 Portrait Page** | An individual's portrait page — taken from the linked portrait. |
-| **DR-31 Portrait Crop** | An individual's portrait crop — taken from the linked portrait. |
-| **DR-32 Portrait Width** | An individual's portrait width — taken from the linked portrait. |
-| **DR-33 Portrait Height** | An individual's portrait height — taken from the linked portrait. |
-| **DR-34 Symmetric is on** | An individual's symmetric is on when the linked reasoning is on. |
-| **DR-35 Domain Range is on** | An individual's domain range is on when the linked reasoning is on. |
-| **DR-36 Has Age** | An individual is considered to have an age if the age has a value. |
-| **DR-37 Stated Fact Count** | An individual's stated fact count is computed as the count of the following that hold: the asserted person flag is set; the asserted school flag is set; and the age flag is set. |
-| **DR-38 Count of Grade Level Records** | An individual's count of grade level records is the number of grade level records related to the individual. |
-| **DR-39 Latest Grade Level Seq** | An individual's latest grade level seq is the largest stated seq across the grade level records related to the individual. |
-| **DR-40 Latest Grade Level Record** | The individual's latest grade level record is determined by the following priority:<br>1. the individual ID, followed by “|hasGradeLevel|”, followed by the latest grade level seq, if the count of grade level records is greater than 0;<br>2. in all other cases, an empty string. |
-| **DR-41 Has Grade Level** | An individual's has grade level is true when the individual's latest grade level record is on. |
-| **DR-42 Current Grade Level Record** | The individual's current grade level record is determined by the following priority:<br>1. the latest grade level record, if the grade level flag is set;<br>2. in all other cases, an empty string. |
-| **DR-43 Grade Level** | An individual's grade level — taken from the linked current grade level record. |
-| **DR-44 Count of Role Records** | An individual's count of role records is the number of role records related to the individual. |
-| **DR-45 Latest Role Seq** | An individual's latest role seq is the largest stated seq across the role records related to the individual. |
-| **DR-46 Latest Role Record** | The individual's latest role record is determined by the following priority:<br>1. the individual ID, followed by “|hasRole|”, followed by the latest role seq, if the count of role records is greater than 0;<br>2. in all other cases, an empty string. |
-| **DR-47 Has Role** | An individual's has role is true when the individual's latest role record is on. |
-| **DR-48 Current Role Record** | The individual's current role record is determined by the following priority:<br>1. the latest role record, if the role flag is set;<br>2. in all other cases, an empty string. |
-| **DR-49 Role** | An individual's role — taken from the linked current role record. |
-| **DR-50 School Count** | An individual's school count is the number of enrollments related to the individual. |
-| **DR-51 Student Count** | An individual's student count is the number of enrollments related to the individual. |
-| **DR-52 Has Person Evidence** | An individual is considered to have a person evidence if at least one of the following holds: the school count is greater than 0; the grade level flag is set; or the role flag is set. |
-| **DR-53 Is Person by Domain** | An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and the person evidence flag is set. |
-| **DR-54 Is Person** | An individual is considered a person if the IF of the OR of the is asserted person and the is person by domain and true. |
-| **DR-55 Is Person Concluded** | An individual is considered person-concluded if the IF of the AND of the is person by domain and the asserted person flag is not set and true. |
-| **DR-56 Is School by Range** | An individual is considered a school by range if all of the following hold: the domain range is on flag is set and the student count is greater than 0. |
-| **DR-57 Is School** | An individual is considered a school if the IF of the OR of the is asserted school and the is school by range and true. |
-| **DR-58 Is School Concluded** | An individual is considered school-concluded if the IF of the AND of the is school by range and the asserted school flag is not set and true. |
-| **DR-59 Classes** | The individual's classes is determined by the following priority:<br>1. “Person, School”, if all of the following hold: the person flag is set and the school flag is set;<br>2. “Person”, if the person flag is set;<br>3. “School”, if the school flag is set;<br>4. in all other cases, an empty string. |
-| **DR-60 Child Count** | An individual's child count is the number of parenthoods related to the individual. |
-| **DR-61 Parent Count** | An individual's parent count is the number of parenthoods related to the individual. |
-| **DR-62 Is Parent of Fact Count** | An individual's is parent of fact count is the number of the individual's parenthoods that are parent of holds. |
-| **DR-63 Is Child of Fact Count** | An individual's is child of fact count is the number of the individual's parenthoods that are child of holds. |
-| **DR-64 Grandchild Count** | An individual's grandchild count is the number of the individual's grandparenthoods that are concluded. |
-| **DR-65 Grandparent Count** | An individual's grandparent count is the number of the individual's grandparenthoods that are concluded. |
-| **DR-66 Descendant Count** | An individual's descendant count is the number of vw parenthoods closure related to the individual. |
-| **DR-67 Ancestor Count** | An individual's ancestor count is the number of vw parenthoods closure related to the individual. |
-| **DR-68 Stated Spouse Count** | An individual's stated spouse count is the number of marriages related to the individual. |
-| **DR-69 Mirrored Spouse Count** | An individual's mirrored spouse count is the number of the individual's marriages that are mirror is concluded. |
-| **DR-70 Is Spouse of Fact Count** | An individual is considered a spouse of fact count if the stated spouse count plus the mirrored spouse count. |
-| **DR-71 Spouse Stated Only by Other Count** | An individual's spouse stated only by other count is the number of the individual's marriages that are only-statement. |
-| **DR-72 Spouse Count** | An individual's spouse count is computed as the stated spouse count plus the spouse stated only by other count. |
-| **DR-73 Stated Friend Count** | An individual's stated friend count is the number of friendships related to the individual. |
-| **DR-74 Mirrored Friend Count** | An individual's mirrored friend count is the number of the individual's friendships that are mirror is concluded. |
-| **DR-75 Is Friend of Fact Count** | An individual is considered a friend of fact count if the stated friend count plus the mirrored friend count. |
-| **DR-76 Friend Stated Only by Other Count** | An individual's friend stated only by other count is the number of the individual's friendships that are only-statement. |
-| **DR-77 Friend Count** | An individual's friend count is computed as the stated friend count plus the friend stated only by other count. |
-| **DR-78 Name** | A parenthood's name is computed as the parent label, followed by “ is parent of ”, followed by the child label. |
-| **DR-79 Parent Label** | A parenthood's parent label — taken from the linked parent. |
-| **DR-80 Child Label** | A parenthood's child label — taken from the linked child. |
-| **DR-81 Inverse is on** | A parenthood's inverse is on when the linked reasoning is on. |
-| **DR-82 Symmetric is on** | A parenthood's symmetric is on when the linked reasoning is on. |
-| **DR-83 Disjoint is on** | A parenthood's disjoint is on when the linked reasoning is on. |
-| **DR-84 Parent of Holds** | A parenthood is flagged parent of holds if the IF of the OR of the is stated as parent of and the AND of the inverse is on and the is stated as child of and true. |
-| **DR-85 Child of Holds** | A parenthood is flagged child of holds if the IF of the OR of the is stated as child of and the AND of the inverse is on and the is stated as parent of and true. |
-| **DR-86 Parent of is Concluded** | A parenthood is flagged parent of is concluded if the IF of the AND of the parent of holds and the stated as parent of flag is not set and true. |
-| **DR-87 Child of is Concluded** | A parenthood is flagged child of is concluded if the IF of the AND of the child of holds and the stated as child of flag is not set and true. |
-| **DR-88 Child of Sentence** | A parenthood's child of sentence is computed as the child label, followed by “ is child of ”, followed by the parent label. |
-| **DR-89 Parent Child Key** | A parenthood's parent child key is computed as the parent, followed by “|”, followed by the child. |
-| **DR-90 Child Parent Key** | A parenthood's child parent key is computed as the child, followed by “|”, followed by the parent. |
-| **DR-91 Spouse As Stated Count** | A parenthood's spouse as stated count is the number of marriages related to the parenthood. |
-| **DR-92 Spouse As Mirrored Count** | A parenthood's spouse as mirrored count is the number of marriages related to the parenthood. |
-| **DR-93 Parent is Spouse of Child** | A parenthood is flagged parent is spouse of child if at least one of the following holds: the spouse as stated count is greater than 0 or all of the following hold: the symmetric is on flag is set and the spouse as mirrored count is greater than 0. |
-| **DR-94 Is Contradiction** | A parenthood is considered a contradiction if the IF of the AND of the disjoint is on; the parent of holds; and the parent is spouse of child and true. |
-| **DR-95 Name** | A marriage's name is computed as the partner a label, followed by “ is spouse of ”, followed by the partner b label. |
-| **DR-96 Partner a Label** | A marriage's partner a label — taken from the linked partner a. |
-| **DR-97 Partner B Label** | A marriage's partner b label — taken from the linked partner b. |
-| **DR-98 Symmetric is on** | A marriage's symmetric is on when the linked reasoning is on. |
-| **DR-99 Pair Key** | A marriage's pair key is computed as the partner a, followed by “|”, followed by the partner b. |
-| **DR-100 Reverse Key** | A marriage's reverse key is computed as the partner b, followed by “|”, followed by the partner a. |
-| **DR-101 Reverse Stated Count** | A marriage's reverse stated count is the number of marriages related to the marriage. |
-| **DR-102 Reverse is Stated** | A marriage is flagged reverse is stated if the reverse stated count is greater than 0. |
-| **DR-103 Is Only Statement** | A marriage is considered only-statement if the reverse is stated flag is not set. |
-| **DR-104 Mirror Holds** | A marriage is flagged mirror holds if the IF of the OR of the symmetric is on and the reverse is stated and true. |
-| **DR-105 Mirror is Concluded** | A marriage is flagged mirror is concluded if the IF of the AND of the symmetric is on and the reverse is stated flag is not set and true. |
-| **DR-106 Mirror Sentence** | A marriage's mirror sentence is computed as the partner b label, followed by “ is spouse of ”, followed by the partner a label. |
-| **DR-107 Name** | A friendship's name is computed as the friend a label, followed by “ is friend of ”, followed by the friend b label. |
-| **DR-108 Friend a Label** | A friendship's friend a label — taken from the linked friend a. |
-| **DR-109 Friend B Label** | A friendship's friend b label — taken from the linked friend b. |
-| **DR-110 Symmetric is on** | A friendship's symmetric is on when the linked reasoning is on. |
-| **DR-111 Pair Key** | A friendship's pair key is computed as the friend a, followed by “|”, followed by the friend b. |
-| **DR-112 Reverse Key** | A friendship's reverse key is computed as the friend b, followed by “|”, followed by the friend a. |
-| **DR-113 Reverse Stated Count** | A friendship's reverse stated count is the number of friendships related to the friendship. |
-| **DR-114 Reverse is Stated** | A friendship is flagged reverse is stated if the reverse stated count is greater than 0. |
-| **DR-115 Is Only Statement** | A friendship is considered only-statement if the reverse is stated flag is not set. |
-| **DR-116 Mirror Holds** | A friendship is flagged mirror holds if the IF of the OR of the symmetric is on and the reverse is stated and true. |
-| **DR-117 Mirror is Concluded** | A friendship is flagged mirror is concluded if the IF of the AND of the symmetric is on and the reverse is stated flag is not set and true. |
-| **DR-118 Mirror Sentence** | A friendship's mirror sentence is computed as the friend b label, followed by “ is friend of ”, followed by the friend a label. |
-| **DR-119 Name** | An enrollment's name is computed as the student label, followed by “ attends ”, followed by the school label. |
-| **DR-120 Student Label** | An enrollment's student label — taken from the linked student. |
-| **DR-121 School Label** | An enrollment's school label — taken from the linked school. |
-| **DR-122 Name** | The grandparenthood's name is determined by the following priority:<br>1. the grandparent label, followed by “ is grandparent of ”, followed by the grandchild label, if the links flag is set;<br>2. in all other cases, “(”, followed by the upper link, followed by “ does not lead to ”, followed by the lower link, followed by “)”. |
-| **DR-123 Grandparent** | A grandparenthood's grandparent — taken from the linked upper link. |
-| **DR-124 Upper Child** | A grandparenthood's upper child — taken from the linked upper link. |
-| **DR-125 Lower Parent** | A grandparenthood's lower parent — taken from the linked lower link. |
-| **DR-126 Grandchild** | A grandparenthood's grandchild — taken from the linked lower link. |
-| **DR-127 Grandparent Label** | A grandparenthood's grandparent label — taken from the linked upper link. |
-| **DR-128 Grandchild Label** | A grandparenthood's grandchild label — taken from the linked lower link. |
-| **DR-129 Upper Holds** | A grandparenthood's upper holds is true when the grandparenthood's upper link is parent of holds. |
-| **DR-130 Lower Holds** | A grandparenthood's lower holds is true when the grandparenthood's lower link is parent of holds. |
-| **DR-131 Links** | A grandparenthood is considered to link if all of the following hold: the upper child is the lower parent and the grandparent is not the grandchild. |
-| **DR-132 Chain is on** | A grandparenthood's chain is on when the linked reasoning is on. |
-| **DR-133 Holds** | A grandparenthood is considered to hold if the IF of the AND of the links; the chain is on; the upper holds; and the lower holds and true. |
-| **DR-134 Holds Unit** | The grandparenthood's holds unit is determined by the following priority:<br>1. 1, if the holds flag is set;<br>2. in all other cases, 0. |
-| **DR-135 Pair Key** | The grandparenthood's pair key is determined by the following priority:<br>1. the grandparent, followed by “|isGrandparentOf|”, followed by the grandchild, if the links flag is set;<br>2. in all other cases, an empty string. |
-| **DR-136 First Holding Path** | A grandparenthood's first holding path is the smallest path number across the grandparenthood's grandparenthoods that hold a unit. |
-| **DR-137 Is Concluded** | A grandparenthood is considered concluded if the IF of the AND of the holds and the path number is the first holding path and true. |
-| **DR-138 Name** | A grade level record's name is computed as the individual label, followed by “ has grade level ”, followed by the grade level. |
-| **DR-139 Individual Label** | A grade level record's individual label — taken from the linked individual. |
-| **DR-140 Individual Latest Seq** | A grade level record's individual latest seq is the latest grade level seq of the grade level record's individual. |
-| **DR-141 Is Current** | A grade level record is considered current if all of the following hold: the on flag is set and the stated seq is the individual latest seq. |
-| **DR-142 Key is Canonical** | A grade level record is flagged key is canonical if the grade level record ID is the individual, followed by “|hasGradeLevel|”, followed by the stated seq. |
-| **DR-143 Name** | A role record's name is computed as the individual label, followed by “ has role ”, followed by the role. |
-| **DR-144 Individual Label** | A role record's individual label — taken from the linked individual. |
-| **DR-145 Individual Latest Seq** | A role record's individual latest seq is the latest role seq of the role record's individual. |
-| **DR-146 Is Current** | A role record is considered current if all of the following hold: the on flag is set and the stated seq is the individual latest seq. |
-| **DR-147 Key is Canonical** | A role record is flagged key is canonical if the role record ID is the individual, followed by “|hasRole|”, followed by the stated seq. |
-| **DR-148 Name** | An other fact's name is computed as the subject, followed by a space, followed by the property, followed by a space, followed by the object text. |
-| **DR-149 Name** | An other property's name is the same as its label. |
-| **DR-150 Value is Individual** | An other property is flagged value is individual if the IF of the property kind is “object” and true. |
-| **DR-151 Count of Stated Facts** | An other property's count of stated facts is the number of other facts related to the other property. |
-| **DR-152 Name** | A fact pattern's name is the same as its fact pattern ID. |
-| **DR-153 Name** | A page text's name is the same as its page text ID. |
+| **DR-14 Count of Stated Ancestries** | A reasoning's count of stated ancestries is the number of the reasoning's ancestries that are stated. |
+| **DR-15 Count of Stated Facts** | A reasoning's count of stated facts is computed as the count of stated parent of plus the count of stated child of plus the count of stated marriages plus the count of stated friendships plus the count of stated enrollments plus the count of stated ancestries plus the count of stated individual facts plus the count of current grade levels plus the count of current roles plus the count of other facts. |
+| **DR-16 Count of Child of Conclusions** | A reasoning's count of child of conclusions is the number of the reasoning's parenthoods that are child of is concluded. |
+| **DR-17 Count of Parent of Conclusions** | A reasoning's count of parent of conclusions is the number of the reasoning's parenthoods that are parent of is concluded. |
+| **DR-18 Count of Mirrored Marriages** | A reasoning's count of mirrored marriages is the number of the reasoning's marriages that are mirror is concluded. |
+| **DR-19 Count of Mirrored Friendships** | A reasoning's count of mirrored friendships is the number of the reasoning's friendships that are mirror is concluded. |
+| **DR-20 Count of Grandparent Conclusions** | A reasoning's count of grandparent conclusions is the number of the reasoning's grandparenthoods that are concluded. |
+| **DR-21 Count of Person Conclusions** | A reasoning's count of person conclusions is the number of the reasoning's individuals that are person-concluded. |
+| **DR-22 Count of School Conclusions** | A reasoning's count of school conclusions is the number of the reasoning's individuals that are school-concluded. |
+| **DR-23 Count of Ancestors From Parenthoods** | A reasoning's count of ancestors from parenthoods is the number of the reasoning's ancestries that are concluded from parenthoods. |
+| **DR-24 Count of Ancestors Through Others** | A reasoning's count of ancestors through others is the number of the reasoning's ancestries that are concluded through otherses. |
+| **DR-25 Count of Conclusions** | A reasoning's count of conclusions is computed as the count of child of conclusions plus the count of parent of conclusions plus the count of mirrored marriages plus the count of mirrored friendships plus the count of grandparent conclusions plus the count of ancestors from parenthoods plus the count of ancestors through others plus the count of person conclusions plus the count of school conclusions. |
+| **DR-26 Count of Contradictions** | A reasoning's count of contradictions is the number of the reasoning's parenthoods that are contradictions. |
+| **DR-27 Is Consistent** | A reasoning is considered consistent if the count of contradictions is 0. |
+| **DR-28 Count of Pending Ancestries** | A reasoning's count of pending ancestries is the number of the reasoning's ancestries that are pending. |
+| **DR-29 Is Complete** | A reasoning is considered a complete if the count of pending ancestries is 0. |
+| **DR-30 Summary** | A reasoning's summary is computed as the count of stated facts, followed by “ stated facts, ”, followed by the count of conclusions, followed by “ conclusions, ”, followed by the count of contradictions, followed by “ contradictions”. |
+| **DR-31 Name** | A portrait's name is the same as its display name. |
+| **DR-32 Name** | An individual's name is the same as its label. |
+| **DR-33 Portrait Image** | An individual's portrait image — taken from the linked portrait. |
+| **DR-34 Portrait Name** | An individual's portrait name is the display name of the individual's portrait. |
+| **DR-35 Portrait Page** | An individual's portrait page — taken from the linked portrait. |
+| **DR-36 Portrait Crop** | An individual's portrait crop — taken from the linked portrait. |
+| **DR-37 Portrait Width** | An individual's portrait width — taken from the linked portrait. |
+| **DR-38 Portrait Height** | An individual's portrait height — taken from the linked portrait. |
+| **DR-39 Symmetric is on** | An individual's symmetric is on when the linked reasoning is on. |
+| **DR-40 Domain Range is on** | An individual's domain range is on when the linked reasoning is on. |
+| **DR-41 Has Age** | An individual is considered to have an age if the age has a value. |
+| **DR-42 Stated Fact Count** | An individual's stated fact count is computed as the count of the following that hold: the asserted person flag is set; the asserted school flag is set; and the age flag is set. |
+| **DR-43 Count of Grade Level Records** | An individual's count of grade level records is the number of grade level records related to the individual. |
+| **DR-44 Latest Grade Level Seq** | An individual's latest grade level seq is the largest stated seq across the grade level records related to the individual. |
+| **DR-45 Latest Grade Level Record** | The individual's latest grade level record is determined by the following priority:<br>1. the individual ID, followed by “|hasGradeLevel|”, followed by the latest grade level seq, if the count of grade level records is greater than 0;<br>2. in all other cases, an empty string. |
+| **DR-46 Has Grade Level** | An individual's has grade level is true when the individual's latest grade level record is on. |
+| **DR-47 Current Grade Level Record** | The individual's current grade level record is determined by the following priority:<br>1. the latest grade level record, if the grade level flag is set;<br>2. in all other cases, an empty string. |
+| **DR-48 Grade Level** | An individual's grade level — taken from the linked current grade level record. |
+| **DR-49 Count of Role Records** | An individual's count of role records is the number of role records related to the individual. |
+| **DR-50 Latest Role Seq** | An individual's latest role seq is the largest stated seq across the role records related to the individual. |
+| **DR-51 Latest Role Record** | The individual's latest role record is determined by the following priority:<br>1. the individual ID, followed by “|hasRole|”, followed by the latest role seq, if the count of role records is greater than 0;<br>2. in all other cases, an empty string. |
+| **DR-52 Has Role** | An individual's has role is true when the individual's latest role record is on. |
+| **DR-53 Current Role Record** | The individual's current role record is determined by the following priority:<br>1. the latest role record, if the role flag is set;<br>2. in all other cases, an empty string. |
+| **DR-54 Role** | An individual's role — taken from the linked current role record. |
+| **DR-55 School Count** | An individual's school count is the number of enrollments related to the individual. |
+| **DR-56 Student Count** | An individual's student count is the number of enrollments related to the individual. |
+| **DR-57 Has Person Evidence** | An individual is considered to have a person evidence if at least one of the following holds: the school count is greater than 0; the grade level flag is set; or the role flag is set. |
+| **DR-58 Is Person by Domain** | An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and the person evidence flag is set. |
+| **DR-59 Is Person** | An individual is considered a person if the IF of the OR of the is asserted person and the is person by domain and true. |
+| **DR-60 Is Person Concluded** | An individual is considered person-concluded if the IF of the AND of the is person by domain and the asserted person flag is not set and true. |
+| **DR-61 Is School by Range** | An individual is considered a school by range if all of the following hold: the domain range is on flag is set and the student count is greater than 0. |
+| **DR-62 Is School** | An individual is considered a school if the IF of the OR of the is asserted school and the is school by range and true. |
+| **DR-63 Is School Concluded** | An individual is considered school-concluded if the IF of the AND of the is school by range and the asserted school flag is not set and true. |
+| **DR-64 Classes** | The individual's classes is determined by the following priority:<br>1. “Person, School”, if all of the following hold: the person flag is set and the school flag is set;<br>2. “Person”, if the person flag is set;<br>3. “School”, if the school flag is set;<br>4. in all other cases, an empty string. |
+| **DR-65 Child Count** | An individual's child count is the number of parenthoods related to the individual. |
+| **DR-66 Parent Count** | An individual's parent count is the number of parenthoods related to the individual. |
+| **DR-67 Is Parent of Fact Count** | An individual's is parent of fact count is the number of the individual's parenthoods that are parent of holds. |
+| **DR-68 Is Child of Fact Count** | An individual's is child of fact count is the number of the individual's parenthoods that are child of holds. |
+| **DR-69 Grandchild Count** | An individual's grandchild count is the number of the individual's grandparenthoods that are concluded. |
+| **DR-70 Grandparent Count** | An individual's grandparent count is the number of the individual's grandparenthoods that are concluded. |
+| **DR-71 Descendant Count** | An individual's descendant count is the number of the individual's ancestries that hold. |
+| **DR-72 Ancestor Count** | An individual's ancestor count is the number of the individual's ancestries that hold. |
+| **DR-73 Stated Spouse Count** | An individual's stated spouse count is the number of marriages related to the individual. |
+| **DR-74 Mirrored Spouse Count** | An individual's mirrored spouse count is the number of the individual's marriages that are mirror is concluded. |
+| **DR-75 Is Spouse of Fact Count** | An individual is considered a spouse of fact count if the stated spouse count plus the mirrored spouse count. |
+| **DR-76 Spouse Stated Only by Other Count** | An individual's spouse stated only by other count is the number of the individual's marriages that are only-statement. |
+| **DR-77 Spouse Count** | An individual's spouse count is computed as the stated spouse count plus the spouse stated only by other count. |
+| **DR-78 Stated Friend Count** | An individual's stated friend count is the number of friendships related to the individual. |
+| **DR-79 Mirrored Friend Count** | An individual's mirrored friend count is the number of the individual's friendships that are mirror is concluded. |
+| **DR-80 Is Friend of Fact Count** | An individual is considered a friend of fact count if the stated friend count plus the mirrored friend count. |
+| **DR-81 Friend Stated Only by Other Count** | An individual's friend stated only by other count is the number of the individual's friendships that are only-statement. |
+| **DR-82 Friend Count** | An individual's friend count is computed as the stated friend count plus the friend stated only by other count. |
+| **DR-83 Name** | A parenthood's name is computed as the parent label, followed by “ is parent of ”, followed by the child label. |
+| **DR-84 Parent Label** | A parenthood's parent label — taken from the linked parent. |
+| **DR-85 Child Label** | A parenthood's child label — taken from the linked child. |
+| **DR-86 Inverse is on** | A parenthood's inverse is on when the linked reasoning is on. |
+| **DR-87 Symmetric is on** | A parenthood's symmetric is on when the linked reasoning is on. |
+| **DR-88 Disjoint is on** | A parenthood's disjoint is on when the linked reasoning is on. |
+| **DR-89 Parent of Holds** | A parenthood is flagged parent of holds if the IF of the OR of the is stated as parent of and the AND of the inverse is on and the is stated as child of and true. |
+| **DR-90 Child of Holds** | A parenthood is flagged child of holds if the IF of the OR of the is stated as child of and the AND of the inverse is on and the is stated as parent of and true. |
+| **DR-91 Parent of is Concluded** | A parenthood is flagged parent of is concluded if the IF of the AND of the parent of holds and the stated as parent of flag is not set and true. |
+| **DR-92 Child of is Concluded** | A parenthood is flagged child of is concluded if the IF of the AND of the child of holds and the stated as child of flag is not set and true. |
+| **DR-93 Child of Sentence** | A parenthood's child of sentence is computed as the child label, followed by “ is child of ”, followed by the parent label. |
+| **DR-94 Parent Child Key** | A parenthood's parent child key is computed as the parent, followed by “|”, followed by the child. |
+| **DR-95 Child Parent Key** | A parenthood's child parent key is computed as the child, followed by “|”, followed by the parent. |
+| **DR-96 Spouse As Stated Count** | A parenthood's spouse as stated count is the number of marriages related to the parenthood. |
+| **DR-97 Spouse As Mirrored Count** | A parenthood's spouse as mirrored count is the number of marriages related to the parenthood. |
+| **DR-98 Parent is Spouse of Child** | A parenthood is flagged parent is spouse of child if at least one of the following holds: the spouse as stated count is greater than 0 or all of the following hold: the symmetric is on flag is set and the spouse as mirrored count is greater than 0. |
+| **DR-99 Is Contradiction** | A parenthood is considered a contradiction if the IF of the AND of the disjoint is on; the parent of holds; and the parent is spouse of child and true. |
+| **DR-100 Name** | A marriage's name is computed as the partner a label, followed by “ is spouse of ”, followed by the partner b label. |
+| **DR-101 Partner a Label** | A marriage's partner a label — taken from the linked partner a. |
+| **DR-102 Partner B Label** | A marriage's partner b label — taken from the linked partner b. |
+| **DR-103 Symmetric is on** | A marriage's symmetric is on when the linked reasoning is on. |
+| **DR-104 Pair Key** | A marriage's pair key is computed as the partner a, followed by “|”, followed by the partner b. |
+| **DR-105 Reverse Key** | A marriage's reverse key is computed as the partner b, followed by “|”, followed by the partner a. |
+| **DR-106 Reverse Stated Count** | A marriage's reverse stated count is the number of marriages related to the marriage. |
+| **DR-107 Reverse is Stated** | A marriage is flagged reverse is stated if the reverse stated count is greater than 0. |
+| **DR-108 Is Only Statement** | A marriage is considered only-statement if the reverse is stated flag is not set. |
+| **DR-109 Mirror Holds** | A marriage is flagged mirror holds if the IF of the OR of the symmetric is on and the reverse is stated and true. |
+| **DR-110 Mirror is Concluded** | A marriage is flagged mirror is concluded if the IF of the AND of the symmetric is on and the reverse is stated flag is not set and true. |
+| **DR-111 Mirror Sentence** | A marriage's mirror sentence is computed as the partner b label, followed by “ is spouse of ”, followed by the partner a label. |
+| **DR-112 Name** | A friendship's name is computed as the friend a label, followed by “ is friend of ”, followed by the friend b label. |
+| **DR-113 Friend a Label** | A friendship's friend a label — taken from the linked friend a. |
+| **DR-114 Friend B Label** | A friendship's friend b label — taken from the linked friend b. |
+| **DR-115 Symmetric is on** | A friendship's symmetric is on when the linked reasoning is on. |
+| **DR-116 Pair Key** | A friendship's pair key is computed as the friend a, followed by “|”, followed by the friend b. |
+| **DR-117 Reverse Key** | A friendship's reverse key is computed as the friend b, followed by “|”, followed by the friend a. |
+| **DR-118 Reverse Stated Count** | A friendship's reverse stated count is the number of friendships related to the friendship. |
+| **DR-119 Reverse is Stated** | A friendship is flagged reverse is stated if the reverse stated count is greater than 0. |
+| **DR-120 Is Only Statement** | A friendship is considered only-statement if the reverse is stated flag is not set. |
+| **DR-121 Mirror Holds** | A friendship is flagged mirror holds if the IF of the OR of the symmetric is on and the reverse is stated and true. |
+| **DR-122 Mirror is Concluded** | A friendship is flagged mirror is concluded if the IF of the AND of the symmetric is on and the reverse is stated flag is not set and true. |
+| **DR-123 Mirror Sentence** | A friendship's mirror sentence is computed as the friend b label, followed by “ is friend of ”, followed by the friend a label. |
+| **DR-124 Name** | An enrollment's name is computed as the student label, followed by “ attends ”, followed by the school label. |
+| **DR-125 Student Label** | An enrollment's student label — taken from the linked student. |
+| **DR-126 School Label** | An enrollment's school label — taken from the linked school. |
+| **DR-127 Name** | The grandparenthood's name is determined by the following priority:<br>1. the grandparent label, followed by “ is grandparent of ”, followed by the grandchild label, if the links flag is set;<br>2. in all other cases, “(”, followed by the upper link, followed by “ does not lead to ”, followed by the lower link, followed by “)”. |
+| **DR-128 Grandparent** | A grandparenthood's grandparent — taken from the linked upper link. |
+| **DR-129 Upper Child** | A grandparenthood's upper child — taken from the linked upper link. |
+| **DR-130 Lower Parent** | A grandparenthood's lower parent — taken from the linked lower link. |
+| **DR-131 Grandchild** | A grandparenthood's grandchild — taken from the linked lower link. |
+| **DR-132 Grandparent Label** | A grandparenthood's grandparent label — taken from the linked upper link. |
+| **DR-133 Grandchild Label** | A grandparenthood's grandchild label — taken from the linked lower link. |
+| **DR-134 Upper Holds** | A grandparenthood's upper holds is true when the grandparenthood's upper link is parent of holds. |
+| **DR-135 Lower Holds** | A grandparenthood's lower holds is true when the grandparenthood's lower link is parent of holds. |
+| **DR-136 Links** | A grandparenthood is considered to link if all of the following hold: the upper child is the lower parent and the grandparent is not the grandchild. |
+| **DR-137 Chain is on** | A grandparenthood's chain is on when the linked reasoning is on. |
+| **DR-138 Holds** | A grandparenthood is considered to hold if the IF of the AND of the links; the chain is on; the upper holds; and the lower holds and true. |
+| **DR-139 Holds Unit** | The grandparenthood's holds unit is determined by the following priority:<br>1. 1, if the holds flag is set;<br>2. in all other cases, 0. |
+| **DR-140 Pair Key** | The grandparenthood's pair key is determined by the following priority:<br>1. the grandparent, followed by “|isGrandparentOf|”, followed by the grandchild, if the links flag is set;<br>2. in all other cases, an empty string. |
+| **DR-141 First Holding Path** | A grandparenthood's first holding path is the smallest path number across the grandparenthood's grandparenthoods that hold a unit. |
+| **DR-142 Is Concluded** | A grandparenthood is considered concluded if the IF of the AND of the holds and the path number is the first holding path and true. |
+| **DR-143 Name** | An ancestry's name is computed as the ancestor label, followed by “ is ancestor of ”, followed by the descendant label. |
+| **DR-144 Ancestor Label** | An ancestry's ancestor label — taken from the linked ancestor. |
+| **DR-145 Descendant Label** | An ancestry's descendant label — taken from the linked descendant. |
+| **DR-146 Subproperty is on** | An ancestry's subproperty is on when the linked reasoning is on. |
+| **DR-147 Pair Key** | An ancestry's pair key is computed as the ancestor, followed by “|”, followed by the descendant. |
+| **DR-148 Holding Parenthood Count** | An ancestry's holding parenthood count is the number of the ancestry's parenthoods that are parent of holds. |
+| **DR-149 Follows From Parenthood** | An ancestry is considered to follow a from parenthood if all of the following hold: the subproperty is on flag is set and the holding parenthood count is greater than 0. |
+| **DR-150 Holds Directly** | An ancestry is considered to hold a directly if the IF of the OR of the is stated and the follows from parenthood and true. |
+| **DR-151 Count of Paths in Round1** | An ancestry's count of paths in round1 is the total fires in round1 unit across the ancestry paths related to the ancestry. |
+| **DR-152 Holds After Round1** | An ancestry is considered to hold an after round1 if the IF of the OR of the holds directly and the count of paths in round1 is greater than 0 and true. |
+| **DR-153 Count of Paths in Round2** | An ancestry's count of paths in round2 is the total fires in round2 unit across the ancestry paths related to the ancestry. |
+| **DR-154 Holds After Round2** | An ancestry is considered to hold an after round2 if the IF of the OR of the holds after round1 and the count of paths in round2 is greater than 0 and true. |
+| **DR-155 Count of Paths in Round3** | An ancestry's count of paths in round3 is the total fires in round3 unit across the ancestry paths related to the ancestry. |
+| **DR-156 Holds After Round3** | An ancestry is considered to hold an after round3 if the IF of the OR of the holds after round2 and the count of paths in round3 is greater than 0 and true. |
+| **DR-157 Count of Paths in Round4** | An ancestry's count of paths in round4 is the total fires in round4 unit across the ancestry paths related to the ancestry. |
+| **DR-158 Holds After Round4** | An ancestry is considered to hold an after round4 if the IF of the OR of the holds after round3 and the count of paths in round4 is greater than 0 and true. |
+| **DR-159 Count of Paths in Round5** | An ancestry's count of paths in round5 is the total fires in round5 unit across the ancestry paths related to the ancestry. |
+| **DR-160 Holds After Round5** | An ancestry is considered to hold an after round5 if the IF of the OR of the holds after round4 and the count of paths in round5 is greater than 0 and true. |
+| **DR-161 Count of Paths in Round6** | An ancestry's count of paths in round6 is the total fires in round6 unit across the ancestry paths related to the ancestry. |
+| **DR-162 Holds After Round6** | An ancestry is considered to hold an after round6 if the IF of the OR of the holds after round5 and the count of paths in round6 is greater than 0 and true. |
+| **DR-163 Holds** | An ancestry is considered to hold if the IF of the holds after round6 and true. |
+| **DR-164 Is Concluded** | An ancestry is considered concluded if the IF of the AND of the holds and the stated flag is not set and true. |
+| **DR-165 Is Concluded From Parenthood** | An ancestry is considered a concluded from parenthood if the IF of the AND of the is concluded and the follows from parenthood and true. |
+| **DR-166 Is Concluded Through Others** | An ancestry is considered a concluded through others if the IF of the AND of the is concluded and the follows from parenthood flag is not set and true. |
+| **DR-167 Count of Pending Paths** | An ancestry's count of pending paths is the total pending unit across the ancestry paths related to the ancestry. |
+| **DR-168 Is Pending** | An ancestry is considered pending if the count of pending paths is greater than 0. |
+| **DR-169 Name** | An ancestry path's name is computed as the ancestor label, followed by “ is ancestor of ”, followed by the descendant label, followed by “ through ”, followed by the middle label. |
+| **DR-170 Ancestor Label** | An ancestry path's ancestor label — taken from the linked upper. |
+| **DR-171 Middle Label** | An ancestry path's middle label is the descendant label of the ancestry path's upper. |
+| **DR-172 Descendant Label** | An ancestry path's descendant label — taken from the linked lower. |
+| **DR-173 Transitive is on** | An ancestry path's transitive is on when the linked reasoning is on. |
+| **DR-174 Upper Holds Directly** | An ancestry path's upper holds directly when the linked upper is holds directly. |
+| **DR-175 Lower Holds Directly** | An ancestry path's lower holds directly when the linked lower is holds directly. |
+| **DR-176 Upper Holds After Round1** | An ancestry path's upper holds after round1 when the linked upper is holds after round1. |
+| **DR-177 Lower Holds After Round1** | An ancestry path's lower holds after round1 when the linked lower is holds after round1. |
+| **DR-178 Upper Holds After Round2** | An ancestry path's upper holds after round2 when the linked upper is holds after round2. |
+| **DR-179 Lower Holds After Round2** | An ancestry path's lower holds after round2 when the linked lower is holds after round2. |
+| **DR-180 Upper Holds After Round3** | An ancestry path's upper holds after round3 when the linked upper is holds after round3. |
+| **DR-181 Lower Holds After Round3** | An ancestry path's lower holds after round3 when the linked lower is holds after round3. |
+| **DR-182 Upper Holds After Round4** | An ancestry path's upper holds after round4 when the linked upper is holds after round4. |
+| **DR-183 Lower Holds After Round4** | An ancestry path's lower holds after round4 when the linked lower is holds after round4. |
+| **DR-184 Upper Holds After Round5** | An ancestry path's upper holds after round5 when the linked upper is holds after round5. |
+| **DR-185 Lower Holds After Round5** | An ancestry path's lower holds after round5 when the linked lower is holds after round5. |
+| **DR-186 Upper Holds** | An ancestry path's upper holds when the linked upper is holds. |
+| **DR-187 Lower Holds** | An ancestry path's lower holds when the linked lower is holds. |
+| **DR-188 Whole Holds** | An ancestry path's whole holds when the linked whole is holds. |
+| **DR-189 Fires in Round1 Unit** | The ancestry path's fires in round1 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds directly flag is set; and the lower holds directly flag is set;<br>2. in all other cases, 0. |
+| **DR-190 Fires in Round2 Unit** | The ancestry path's fires in round2 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round1 flag is set; and the lower holds after round1 flag is set;<br>2. in all other cases, 0. |
+| **DR-191 Fires in Round3 Unit** | The ancestry path's fires in round3 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round2 flag is set; and the lower holds after round2 flag is set;<br>2. in all other cases, 0. |
+| **DR-192 Fires in Round4 Unit** | The ancestry path's fires in round4 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round3 flag is set; and the lower holds after round3 flag is set;<br>2. in all other cases, 0. |
+| **DR-193 Fires in Round5 Unit** | The ancestry path's fires in round5 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round4 flag is set; and the lower holds after round4 flag is set;<br>2. in all other cases, 0. |
+| **DR-194 Fires in Round6 Unit** | The ancestry path's fires in round6 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round5 flag is set; and the lower holds after round5 flag is set;<br>2. in all other cases, 0. |
+| **DR-195 Pending Unit** | The ancestry path's pending unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds flag is set; the lower holds flag is set; and the whole holds flag is not set;<br>2. in all other cases, 0. |
+| **DR-196 Name** | A grade level record's name is computed as the individual label, followed by “ has grade level ”, followed by the grade level. |
+| **DR-197 Individual Label** | A grade level record's individual label — taken from the linked individual. |
+| **DR-198 Individual Latest Seq** | A grade level record's individual latest seq is the latest grade level seq of the grade level record's individual. |
+| **DR-199 Is Current** | A grade level record is considered current if all of the following hold: the on flag is set and the stated seq is the individual latest seq. |
+| **DR-200 Key is Canonical** | A grade level record is flagged key is canonical if the grade level record ID is the individual, followed by “|hasGradeLevel|”, followed by the stated seq. |
+| **DR-201 Name** | A role record's name is computed as the individual label, followed by “ has role ”, followed by the role. |
+| **DR-202 Individual Label** | A role record's individual label — taken from the linked individual. |
+| **DR-203 Individual Latest Seq** | A role record's individual latest seq is the latest role seq of the role record's individual. |
+| **DR-204 Is Current** | A role record is considered current if all of the following hold: the on flag is set and the stated seq is the individual latest seq. |
+| **DR-205 Key is Canonical** | A role record is flagged key is canonical if the role record ID is the individual, followed by “|hasRole|”, followed by the stated seq. |
+| **DR-206 Name** | An other fact's name is computed as the subject, followed by a space, followed by the property, followed by a space, followed by the object text. |
+| **DR-207 Name** | An other property's name is the same as its label. |
+| **DR-208 Value is Individual** | An other property is flagged value is individual if the IF of the property kind is “object” and true. |
+| **DR-209 Count of Stated Facts** | An other property's count of stated facts is the number of other facts related to the other property. |
+| **DR-210 Name** | A fact pattern's name is the same as its fact pattern ID. |
+| **DR-211 Name** | A page text's name is the same as its page text ID. |
 
 ## 5 Traceability to Schema
 
@@ -693,7 +854,8 @@ the same logic the rulebook stores, written for a business reader._
 | **Reasoning.CountOfCurrentGradeLevels** | rollup | `Count(GradeLevelRecords via Reasoning)` |
 | **Reasoning.CountOfCurrentRoles** | rollup | `Count(RoleRecords via Reasoning)` |
 | **Reasoning.CountOfOtherFacts** | rollup | `Count(OtherFacts via Reasoning)` |
-| **Reasoning.CountOfStatedFacts** | formula | `CountOfStatedParentOf + CountOfStatedChildOf + CountOfStatedMarriages + CountOfStatedFriendships + CountOfStatedEnrollments + CountOfStatedIndividualFacts + CountOfCurrentGradeLevels + CountOfCurrentRoles + CountOfOtherFacts` |
+| **Reasoning.CountOfStatedAncestries** | rollup | `Count(Ancestries via Reasoning)` |
+| **Reasoning.CountOfStatedFacts** | formula | `CountOfStatedParentOf + CountOfStatedChildOf + CountOfStatedMarriages + CountOfStatedFriendships + CountOfStatedEnrollments + CountOfStatedAncestries + CountOfStatedIndividualFacts + CountOfCurrentGradeLevels + CountOfCurrentRoles + CountOfOtherFacts` |
 | **Reasoning.CountOfChildOfConclusions** | rollup | `Count(Parenthoods via Reasoning)` |
 | **Reasoning.CountOfParentOfConclusions** | rollup | `Count(Parenthoods via Reasoning)` |
 | **Reasoning.CountOfMirroredMarriages** | rollup | `Count(Marriages via Reasoning)` |
@@ -701,9 +863,13 @@ the same logic the rulebook stores, written for a business reader._
 | **Reasoning.CountOfGrandparentConclusions** | rollup | `Count(Grandparenthoods via Reasoning)` |
 | **Reasoning.CountOfPersonConclusions** | rollup | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfSchoolConclusions** | rollup | `Count(Individuals via Reasoning)` |
-| **Reasoning.CountOfConclusions** | formula | `CountOfChildOfConclusions + CountOfParentOfConclusions + CountOfMirroredMarriages + CountOfMirroredFriendships + CountOfGrandparentConclusions + CountOfPersonConclusions + CountOfSchoolConclusions` |
+| **Reasoning.CountOfAncestorsFromParenthoods** | rollup | `Count(Ancestries via Reasoning)` |
+| **Reasoning.CountOfAncestorsThroughOthers** | rollup | `Count(Ancestries via Reasoning)` |
+| **Reasoning.CountOfConclusions** | formula | `CountOfChildOfConclusions + CountOfParentOfConclusions + CountOfMirroredMarriages + CountOfMirroredFriendships + CountOfGrandparentConclusions + CountOfAncestorsFromParenthoods + CountOfAncestorsThroughOthers + CountOfPersonConclusions + CountOfSchoolConclusions` |
 | **Reasoning.CountOfContradictions** | rollup | `Count(Parenthoods via Reasoning)` |
 | **Reasoning.IsConsistent** | formula | `CountOfContradictions = 0` |
+| **Reasoning.CountOfPendingAncestries** | rollup | `Count(Ancestries via Reasoning)` |
+| **Reasoning.IsComplete** | formula | `CountOfPendingAncestries = 0` |
 | **Reasoning.Summary** | formula | `Concat(CountOfStatedFacts, " stated facts, ", CountOfConclusions, " conclusions, ", CountOfContradictions, " contradictions")` |
 | **Portraits.Name** | formula | `DisplayName` |
 | **Individuals.Name** | formula | `Label` |
@@ -745,8 +911,8 @@ the same logic the rulebook stores, written for a business reader._
 | **Individuals.IsChildOfFactCount** | rollup | `Count(Parenthoods via Child)` |
 | **Individuals.GrandchildCount** | rollup | `Count(Grandparenthoods via Grandparent)` |
 | **Individuals.GrandparentCount** | rollup | `Count(Grandparenthoods via Grandchild)` |
-| **Individuals.DescendantCount** | rollup | `Count(vw_parenthoods_closure via FromId)` |
-| **Individuals.AncestorCount** | rollup | `Count(vw_parenthoods_closure via ToId)` |
+| **Individuals.DescendantCount** | rollup | `Count(Ancestries via Ancestor)` |
+| **Individuals.AncestorCount** | rollup | `Count(Ancestries via Descendant)` |
 | **Individuals.StatedSpouseCount** | rollup | `Count(Marriages via PartnerA)` |
 | **Individuals.MirroredSpouseCount** | rollup | `Count(Marriages via PartnerB)` |
 | **Individuals.IsSpouseOfFactCount** | formula | `StatedSpouseCount + MirroredSpouseCount` |
@@ -817,6 +983,59 @@ the same logic the rulebook stores, written for a business reader._
 | **Grandparenthoods.PairKey** | formula | `If(Links, Concat(Grandparent, "\|isGrandparentOf\|", Grandchild), "")` |
 | **Grandparenthoods.FirstHoldingPath** | rollup | `Min(Grandparenthoods.PathNumber via PairKey)` |
 | **Grandparenthoods.IsConcluded** | formula | `If(And(Holds, PathNumber = FirstHoldingPath), True())` |
+| **Ancestries.Name** | formula | `Concat(AncestorLabel, " is ancestor of ", DescendantLabel)` |
+| **Ancestries.AncestorLabel** | lookup | `Lookup(Individuals.Label via Ancestor)` |
+| **Ancestries.DescendantLabel** | lookup | `Lookup(Individuals.Label via Descendant)` |
+| **Ancestries.SubpropertyIsOn** | lookup | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **Ancestries.PairKey** | formula | `Concat(Ancestor, "\|", Descendant)` |
+| **Ancestries.HoldingParenthoodCount** | rollup | `Count(Parenthoods via ParentChildKey)` |
+| **Ancestries.FollowsFromParenthood** | formula | `And(SubpropertyIsOn, HoldingParenthoodCount > 0)` |
+| **Ancestries.HoldsDirectly** | formula | `If(Or(IsStated, FollowsFromParenthood), True())` |
+| **Ancestries.CountOfPathsInRound1** | rollup | `Sum(AncestryPaths.FiresInRound1Unit via Whole)` |
+| **Ancestries.HoldsAfterRound1** | formula | `If(Or(HoldsDirectly, CountOfPathsInRound1 > 0), True())` |
+| **Ancestries.CountOfPathsInRound2** | rollup | `Sum(AncestryPaths.FiresInRound2Unit via Whole)` |
+| **Ancestries.HoldsAfterRound2** | formula | `If(Or(HoldsAfterRound1, CountOfPathsInRound2 > 0), True())` |
+| **Ancestries.CountOfPathsInRound3** | rollup | `Sum(AncestryPaths.FiresInRound3Unit via Whole)` |
+| **Ancestries.HoldsAfterRound3** | formula | `If(Or(HoldsAfterRound2, CountOfPathsInRound3 > 0), True())` |
+| **Ancestries.CountOfPathsInRound4** | rollup | `Sum(AncestryPaths.FiresInRound4Unit via Whole)` |
+| **Ancestries.HoldsAfterRound4** | formula | `If(Or(HoldsAfterRound3, CountOfPathsInRound4 > 0), True())` |
+| **Ancestries.CountOfPathsInRound5** | rollup | `Sum(AncestryPaths.FiresInRound5Unit via Whole)` |
+| **Ancestries.HoldsAfterRound5** | formula | `If(Or(HoldsAfterRound4, CountOfPathsInRound5 > 0), True())` |
+| **Ancestries.CountOfPathsInRound6** | rollup | `Sum(AncestryPaths.FiresInRound6Unit via Whole)` |
+| **Ancestries.HoldsAfterRound6** | formula | `If(Or(HoldsAfterRound5, CountOfPathsInRound6 > 0), True())` |
+| **Ancestries.Holds** | formula | `If(HoldsAfterRound6, True())` |
+| **Ancestries.IsConcluded** | formula | `If(And(Holds, Not(IsStated)), True())` |
+| **Ancestries.IsConcludedFromParenthood** | formula | `If(And(IsConcluded, FollowsFromParenthood), True())` |
+| **Ancestries.IsConcludedThroughOthers** | formula | `If(And(IsConcluded, Not(FollowsFromParenthood)), True())` |
+| **Ancestries.CountOfPendingPaths** | rollup | `Sum(AncestryPaths.PendingUnit via Whole)` |
+| **Ancestries.IsPending** | formula | `CountOfPendingPaths > 0` |
+| **AncestryPaths.Name** | formula | `Concat(AncestorLabel, " is ancestor of ", DescendantLabel, " through ", MiddleLabel)` |
+| **AncestryPaths.AncestorLabel** | lookup | `Lookup(Ancestries.AncestorLabel via Upper)` |
+| **AncestryPaths.MiddleLabel** | lookup | `Lookup(Ancestries.DescendantLabel via Upper)` |
+| **AncestryPaths.DescendantLabel** | lookup | `Lookup(Ancestries.DescendantLabel via Lower)` |
+| **AncestryPaths.TransitiveIsOn** | lookup | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
+| **AncestryPaths.UpperHoldsDirectly** | lookup | `Lookup(Ancestries.HoldsDirectly via Upper)` |
+| **AncestryPaths.LowerHoldsDirectly** | lookup | `Lookup(Ancestries.HoldsDirectly via Lower)` |
+| **AncestryPaths.UpperHoldsAfterRound1** | lookup | `Lookup(Ancestries.HoldsAfterRound1 via Upper)` |
+| **AncestryPaths.LowerHoldsAfterRound1** | lookup | `Lookup(Ancestries.HoldsAfterRound1 via Lower)` |
+| **AncestryPaths.UpperHoldsAfterRound2** | lookup | `Lookup(Ancestries.HoldsAfterRound2 via Upper)` |
+| **AncestryPaths.LowerHoldsAfterRound2** | lookup | `Lookup(Ancestries.HoldsAfterRound2 via Lower)` |
+| **AncestryPaths.UpperHoldsAfterRound3** | lookup | `Lookup(Ancestries.HoldsAfterRound3 via Upper)` |
+| **AncestryPaths.LowerHoldsAfterRound3** | lookup | `Lookup(Ancestries.HoldsAfterRound3 via Lower)` |
+| **AncestryPaths.UpperHoldsAfterRound4** | lookup | `Lookup(Ancestries.HoldsAfterRound4 via Upper)` |
+| **AncestryPaths.LowerHoldsAfterRound4** | lookup | `Lookup(Ancestries.HoldsAfterRound4 via Lower)` |
+| **AncestryPaths.UpperHoldsAfterRound5** | lookup | `Lookup(Ancestries.HoldsAfterRound5 via Upper)` |
+| **AncestryPaths.LowerHoldsAfterRound5** | lookup | `Lookup(Ancestries.HoldsAfterRound5 via Lower)` |
+| **AncestryPaths.UpperHolds** | lookup | `Lookup(Ancestries.Holds via Upper)` |
+| **AncestryPaths.LowerHolds** | lookup | `Lookup(Ancestries.Holds via Lower)` |
+| **AncestryPaths.WholeHolds** | lookup | `Lookup(Ancestries.Holds via Whole)` |
+| **AncestryPaths.FiresInRound1Unit** | formula | `If(And(TransitiveIsOn, UpperHoldsDirectly, LowerHoldsDirectly), 1, 0)` |
+| **AncestryPaths.FiresInRound2Unit** | formula | `If(And(TransitiveIsOn, UpperHoldsAfterRound1, LowerHoldsAfterRound1), 1, 0)` |
+| **AncestryPaths.FiresInRound3Unit** | formula | `If(And(TransitiveIsOn, UpperHoldsAfterRound2, LowerHoldsAfterRound2), 1, 0)` |
+| **AncestryPaths.FiresInRound4Unit** | formula | `If(And(TransitiveIsOn, UpperHoldsAfterRound3, LowerHoldsAfterRound3), 1, 0)` |
+| **AncestryPaths.FiresInRound5Unit** | formula | `If(And(TransitiveIsOn, UpperHoldsAfterRound4, LowerHoldsAfterRound4), 1, 0)` |
+| **AncestryPaths.FiresInRound6Unit** | formula | `If(And(TransitiveIsOn, UpperHoldsAfterRound5, LowerHoldsAfterRound5), 1, 0)` |
+| **AncestryPaths.PendingUnit** | formula | `If(And(TransitiveIsOn, UpperHolds, LowerHolds, Not(WholeHolds)), 1, 0)` |
 | **GradeLevelRecords.Name** | formula | `Concat(IndividualLabel, " has grade level ", GradeLevel)` |
 | **GradeLevelRecords.IndividualLabel** | lookup | `Lookup(Individuals.Label via Individual)` |
 | **GradeLevelRecords.IndividualLatestSeq** | lookup | `Lookup(Individuals.LatestGradeLevelSeq via Individual)` |

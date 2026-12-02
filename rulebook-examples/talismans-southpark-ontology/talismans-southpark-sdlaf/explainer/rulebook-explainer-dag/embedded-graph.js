@@ -2,7 +2,7 @@
 window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
   "$schema": "https://example.com/cmcc-schema/v1",
   "Name": "South Park ontology, in SDLAF",
-  "Description": "Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and Formulas. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back.",
+  "Description": "Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and Formulas. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back. This rebuild added two rules to her five, here as in the ontology: Subproperty (a parent is an ancestor) and Transitive (an ancestor of an ancestor is an ancestor), in Ancestries and AncestryPaths.",
   "__meta__": {
     "Description": "Project-level metadata. Transpiler-ignored name/value rows.",
     "schema": [
@@ -19,12 +19,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "source_author", "ValueType": "string", "StringValue": "Jessica Talisman, Intentional Arrangement", "JsonValue": null},
       {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.", "JsonValue": null},
       {"MetaKey": "form", "ValueType": "string", "StringValue": "sdlaf-of-an-ontology", "JsonValue": null},
-      {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The data is her page's ten built-in facts as the page starts. Her page starts with every rule switched off; here the one Reasoning row switches them all on, so every conclusion shows. The ontology form of the same world is ../effortless-rulebook/.", "JsonValue": null},
+      {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The rows are her stated facts, cast and rule switches as the ontology rulebook beside this folder states them (tools/ontology-to-sdlaf.mjs writes them, and so does Make v1 in the app): her page's ten built-in facts, and every rule switched off, as her page starts. Subproperty, Transitive and the ancestries they conclude are this rebuild's additions, as in the ontology form (../effortless-rulebook/).", "JsonValue": null},
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null}
     ]
   },
   "Reasoning": {
-    "Description": "The one world the rules reason over, and the switch of each of her five rules. Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row.",
+    "Description": "The one world the rules reason over, and the switch of each rule: her five, and the two this rebuild added (Subproperty and Transitive). Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row.",
     "schema": [
       {"name": "ReasoningId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the world."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The world's name.", "formula": "={{Label}}"},
@@ -34,6 +34,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "ChainIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Property chain rule: a parent of a parent is a grandparent."},
       {"name": "DomainRangeIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Domain and range rule: who attends, or has a grade level or a role, is a Person; the place attended is a School."},
       {"name": "DisjointIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Disjoint rule: nobody is both the parent and the spouse of the same person."},
+      {"name": "SubpropertyIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The Subproperty rule, which this rebuild added: a parent is also an ancestor (isParentOf is a subproperty of isAncestorOf)."},
+      {"name": "TransitiveIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The Transitive rule, which this rebuild added: an ancestor of an ancestor is an ancestor (isAncestorOf is transitive)."},
       {"name": "CountOfIndividuals", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Individuals in the world.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
       {"name": "CountOfPeople", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Individuals known to be a Person, asserted or concluded.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsPerson}}, TRUE())"},
       {"name": "CountOfSchools", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Individuals known to be a School, asserted or concluded.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsSchool}}, TRUE())"},
@@ -46,7 +48,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "CountOfCurrentGradeLevels", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Grade levels in effect (one per individual).", "formula": "=COUNTIFS(GradeLevelRecords!{{Reasoning}}, Reasoning!{{ReasoningId}}, GradeLevelRecords!{{IsCurrent}}, TRUE())"},
       {"name": "CountOfCurrentRoles", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Roles in effect (one per individual).", "formula": "=COUNTIFS(RoleRecords!{{Reasoning}}, Reasoning!{{ReasoningId}}, RoleRecords!{{IsCurrent}}, TRUE())"},
       {"name": "CountOfOtherFacts", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Stated facts this model has no table or column for.", "formula": "=COUNTIFS(OtherFacts!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
-      {"name": "CountOfStatedFacts", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Every stated fact in effect: what her page counts as stated.", "formula": "={{CountOfStatedParentOf}} + {{CountOfStatedChildOf}} + {{CountOfStatedMarriages}} + {{CountOfStatedFriendships}} + {{CountOfStatedEnrollments}} + {{CountOfStatedIndividualFacts}} + {{CountOfCurrentGradeLevels}} + {{CountOfCurrentRoles}} + {{CountOfOtherFacts}}"},
+      {"name": "CountOfStatedAncestries", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Ancestor facts somebody stated outright.", "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsStated}}, TRUE())"},
+      {"name": "CountOfStatedFacts", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Every stated fact in effect: what her page counts as stated.", "formula": "={{CountOfStatedParentOf}} + {{CountOfStatedChildOf}} + {{CountOfStatedMarriages}} + {{CountOfStatedFriendships}} + {{CountOfStatedEnrollments}} + {{CountOfStatedAncestries}} + {{CountOfStatedIndividualFacts}} + {{CountOfCurrentGradeLevels}} + {{CountOfCurrentRoles}} + {{CountOfOtherFacts}}"},
       {"name": "CountOfChildOfConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "isChildOf facts the Inverse rule concludes.", "formula": "=COUNTIFS(Parenthoods!{{Reasoning}}, Reasoning!{{ReasoningId}}, Parenthoods!{{ChildOfIsConcluded}}, TRUE())"},
       {"name": "CountOfParentOfConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "isParentOf facts the Inverse rule concludes.", "formula": "=COUNTIFS(Parenthoods!{{Reasoning}}, Reasoning!{{ReasoningId}}, Parenthoods!{{ParentOfIsConcluded}}, TRUE())"},
       {"name": "CountOfMirroredMarriages", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "isSpouseOf facts the Symmetric rule concludes.", "formula": "=COUNTIFS(Marriages!{{Reasoning}}, Reasoning!{{ReasoningId}}, Marriages!{{MirrorIsConcluded}}, TRUE())"},
@@ -54,27 +57,31 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "CountOfGrandparentConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "isGrandparentOf facts the Property chain rule concludes, each pair once.", "formula": "=COUNTIFS(Grandparenthoods!{{Reasoning}}, Reasoning!{{ReasoningId}}, Grandparenthoods!{{IsConcluded}}, TRUE())"},
       {"name": "CountOfPersonConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Individuals concluded (not asserted) to be a Person.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsPersonConcluded}}, TRUE())"},
       {"name": "CountOfSchoolConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Individuals concluded (not asserted) to be a School.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsSchoolConcluded}}, TRUE())"},
-      {"name": "CountOfConclusions", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Every fact the rules conclude that nobody stated.", "formula": "={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfPersonConclusions}} + {{CountOfSchoolConclusions}}"},
+      {"name": "CountOfAncestorsFromParenthoods", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Ancestors the Subproperty rule concludes: a parent, whom nobody stated to be an ancestor.", "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsConcludedFromParenthood}}, TRUE())"},
+      {"name": "CountOfAncestorsThroughOthers", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Ancestors the Transitive rule concludes: an ancestor of an ancestor.", "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsConcludedThroughOthers}}, TRUE())"},
+      {"name": "CountOfConclusions", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Every fact the rules conclude that nobody stated.", "formula": "={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfSchoolConclusions}}"},
       {"name": "CountOfContradictions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Parenthoods the Disjoint rule objects to.", "formula": "=COUNTIFS(Parenthoods!{{Reasoning}}, Reasoning!{{ReasoningId}}, Parenthoods!{{IsContradiction}}, TRUE())"},
       {"name": "IsConsistent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "No contradiction is found.", "formula": "={{CountOfContradictions}} = 0"},
+      {"name": "CountOfPendingAncestries", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links).", "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsPending}}, TRUE())"},
+      {"name": "IsComplete", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too.", "formula": "={{CountOfPendingAncestries}} = 0"},
       {"name": "Summary", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The whole world in one line.", "formula": "=CONCAT({{CountOfStatedFacts}}, \" stated facts, \", {{CountOfConclusions}}, \" conclusions, \", {{CountOfContradictions}}, \" contradictions\")"}
     ],
     "data": [
-      {"ReasoningId": "south-park", "Label": "South Park", "InverseIsOn": false, "SymmetricIsOn": false, "ChainIsOn": false, "DomainRangeIsOn": false, "DisjointIsOn": false}
+      {"ReasoningId": "south-park", "Label": "South Park", "InverseIsOn": false, "SymmetricIsOn": false, "ChainIsOn": false, "DomainRangeIsOn": false, "DisjointIsOn": false, "SubpropertyIsOn": false, "TransitiveIsOn": false}
     ]
   },
   "Portraits": {
     "Description": "The picture of each individual, linked from its Fandom page (never downloaded).",
     "schema": [
       {"name": "PortraitId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the portrait: the short name the page files it under."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The portrait's name.", "formula": "={{DisplayName}}"},
       {"name": "DisplayName", "datatype": "string", "type": "raw", "nullable": false, "Description": "The name on the portrait's Fandom page."},
       {"name": "Page", "datatype": "string", "type": "raw", "nullable": false, "Description": "The Fandom page credited for the portrait."},
       {"name": "Image", "datatype": "string", "type": "raw", "nullable": false, "Description": "The original Fandom image."},
       {"name": "Crop", "datatype": "string", "type": "raw", "nullable": false, "Description": "The crop as an SVG viewBox: x y width height."},
       {"name": "Width", "datatype": "integer", "type": "raw", "nullable": false, "Description": "The original image's width in pixels."},
       {"name": "Height", "datatype": "integer", "type": "raw", "nullable": false, "Description": "The original image's height in pixels."},
-      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the credits."},
-      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The portrait's name.", "formula": "={{DisplayName}}"}
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the credits."}
     ],
     "data": [
       {"PortraitId": "Marvin", "DisplayName": "Marvin Marsh", "Page": "https://southpark.fandom.com/wiki/Marvin_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest", "Crop": "48 -5 280 280", "Width": 375, "Height": 536, "SortOrder": 1},
@@ -93,7 +100,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ]
   },
   "Individuals": {
-    "Description": "Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, and whether it is asserted to be a Person or a School. Whether it IS a Person or a School is a formula, because the Domain and range rule can conclude it. Everything it is linked to (parents, children, grandchildren, spouses, friends, schools, students) rolls up here.",
+    "Description": "Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, and whether it is asserted to be a Person or a School. Whether it IS a Person or a School is a formula, because the Domain and range rule can conclude it. Everything it is linked to (parents, children, grandchildren, descendants, spouses, friends, schools, students) rolls up here.",
     "schema": [
       {"name": "IndividualId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the individual; its local name in her ontology."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The individual's name.", "formula": "={{Label}}"},
@@ -142,8 +149,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsChildOfFactCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Her isChildOf facts about this individual that hold: stated, or concluded by the Inverse rule.", "formula": "=COUNTIFS(Parenthoods!{{Child}}, Individuals!{{IndividualId}}, Parenthoods!{{ChildOfHolds}}, TRUE())"},
       {"name": "GrandchildCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Grandchildren the Property chain rule concludes.", "formula": "=COUNTIFS(Grandparenthoods!{{Grandparent}}, Individuals!{{IndividualId}}, Grandparenthoods!{{IsConcluded}}, TRUE())"},
       {"name": "GrandparentCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Grandparents the Property chain rule concludes.", "formula": "=COUNTIFS(Grandparenthoods!{{Grandchild}}, Individuals!{{IndividualId}}, Grandparenthoods!{{IsConcluded}}, TRUE())"},
-      {"name": "DescendantCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody below this individual, at any depth (the closure of parenthood).", "formula": "=COUNTIFS(vw_parenthoods_closure!{{FromId}}, Individuals!{{IndividualId}})"},
-      {"name": "AncestorCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody above this individual, at any depth.", "formula": "=COUNTIFS(vw_parenthoods_closure!{{ToId}}, Individuals!{{IndividualId}})"},
+      {"name": "DescendantCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody this individual is an ancestor of, stated or concluded by the Subproperty and Transitive rules: with both off and nothing stated, nobody.", "formula": "=COUNTIFS(Ancestries!{{Ancestor}}, Individuals!{{IndividualId}}, Ancestries!{{Holds}}, TRUE())"},
+      {"name": "AncestorCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody who is an ancestor of this individual, stated or concluded by the Subproperty and Transitive rules.", "formula": "=COUNTIFS(Ancestries!{{Descendant}}, Individuals!{{IndividualId}}, Ancestries!{{Holds}}, TRUE())"},
       {"name": "StatedSpouseCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages this individual stated.", "formula": "=COUNTIFS(Marriages!{{PartnerA}}, Individuals!{{IndividualId}})"},
       {"name": "MirroredSpouseCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages stated by the other partner that the Symmetric rule mirrors to this one.", "formula": "=COUNTIFS(Marriages!{{PartnerB}}, Individuals!{{IndividualId}}, Marriages!{{MirrorIsConcluded}}, TRUE())"},
       {"name": "IsSpouseOfFactCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Her isSpouseOf facts about this individual that hold.", "formula": "={{StatedSpouseCount}} + {{MirroredSpouseCount}}"},
@@ -190,8 +197,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "SpouseAsStatedCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages stated from this parent to this child.", "formula": "=COUNTIFS(Marriages!{{PairKey}}, {{ParentChildKey}})"},
       {"name": "SpouseAsMirroredCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages stated from this child to this parent, which the Symmetric rule mirrors.", "formula": "=COUNTIFS(Marriages!{{PairKey}}, {{ChildParentKey}})"},
       {"name": "ParentIsSpouseOfChild", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The parent is also the child's spouse: stated, or mirrored by the Symmetric rule.", "formula": "=OR({{SpouseAsStatedCount}} > 0, AND({{SymmetricIsOn}}, {{SpouseAsMirroredCount}} > 0))"},
-      {"name": "IsContradiction", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The Disjoint rule objects: the parent is also the spouse of the same person.", "formula": "=IF(AND({{DisjointIsOn}}, {{ParentOfHolds}}, {{ParentIsSpouseOfChild}}), TRUE())"},
-      {"name": "AncestryClosure", "datatype": "string", "type": "closure", "nullable": true, "Description": "Everybody a parenthood leads to, at any depth: vw_parenthoods_closure(from_id, to_id).", "EdgeTable": "Parenthoods", "FromColumn": "Parent", "ToColumn": "Child"}
+      {"name": "IsContradiction", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The Disjoint rule objects: the parent is also the spouse of the same person.", "formula": "=IF(AND({{DisjointIsOn}}, {{ParentOfHolds}}, {{ParentIsSpouseOfChild}}), TRUE())"}
     ],
     "data": [
       {"ParenthoodId": "Marvin|isParentOf|Randy", "Reasoning": "south-park", "Parent": "Marvin", "Child": "Randy", "IsStatedAsParentOf": true, "IsStatedAsChildOf": false},
@@ -296,6 +302,337 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"GrandparenthoodId": "Randy|isParentOf|Shelly then Randy|isParentOf|Stan", "Reasoning": "south-park", "UpperLink": "Randy|isParentOf|Shelly", "LowerLink": "Randy|isParentOf|Stan", "PathNumber": 8}
     ]
   },
+  "Ancestries": {
+    "Description": "Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.",
+    "schema": [
+      {"name": "AncestryId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the candidate: her fact's own key, ancestor|isAncestorOf|descendant."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The ancestry in words.", "formula": "=CONCAT({{AncestorLabel}}, \" is ancestor of \", {{DescendantLabel}})"},
+      {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The world this row belongs to.", "RelatedTo": "Reasoning"},
+      {"name": "Ancestor", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The one who would be the ancestor.", "RelatedTo": "Individuals"},
+      {"name": "Descendant", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The one who would be the descendant.", "RelatedTo": "Individuals"},
+      {"name": "PairNumber", "datatype": "integer", "type": "raw", "nullable": false, "Description": "A number of its own for each candidate."},
+      {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her fact isAncestorOf, stated outright. Nobody has to state one: the Subproperty and Transitive rules conclude them."},
+      {"name": "AncestorLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The ancestor's name.", "formula": "=INDEX(Individuals!{{Label}}, MATCH({{Ancestor}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "DescendantLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The descendant's name.", "formula": "=INDEX(Individuals!{{Label}}, MATCH({{Descendant}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "SubpropertyIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "The Subproperty rule's switch.", "formula": "=INDEX(Reasoning!{{SubpropertyIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The pair as a parenthood names it: ancestor|descendant.", "formula": "=CONCAT({{Ancestor}}, \"|\", {{Descendant}})"},
+      {"name": "HoldingParenthoodCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Parenthoods between the two that hold as parent-of: stated from the parent's end, or from the child's with the Inverse rule on.", "formula": "=COUNTIFS(Parenthoods!{{ParentChildKey}}, {{PairKey}}, Parenthoods!{{ParentOfHolds}}, TRUE())"},
+      {"name": "FollowsFromParenthood", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "The Subproperty rule: a parent is also an ancestor. True when the rule is on and the first is known to be the second's parent.", "formula": "=AND({{SubpropertyIsOn}}, {{HoldingParenthoodCount}} > 0)"},
+      {"name": "HoldsDirectly", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry is stated or follows from a parenthood: what the Transitive rule starts from. TRUE or not known, never FALSE.", "formula": "=IF(OR({{IsStated}}, {{FollowsFromParenthood}}), TRUE())"},
+      {"name": "CountOfPathsInRound1", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Paths that conclude this ancestry in the first round.", "formula": "=SUMIFS(AncestryPaths!{{FiresInRound1Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"},
+      {"name": "HoldsAfterRound1", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds by the end of the first round: every line of up to 2 links. TRUE or not known, never FALSE.", "formula": "=IF(OR({{HoldsDirectly}}, {{CountOfPathsInRound1}} > 0), TRUE())"},
+      {"name": "CountOfPathsInRound2", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Paths that conclude this ancestry in the second round.", "formula": "=SUMIFS(AncestryPaths!{{FiresInRound2Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"},
+      {"name": "HoldsAfterRound2", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds by the end of the second round: every line of up to 4 links. TRUE or not known, never FALSE.", "formula": "=IF(OR({{HoldsAfterRound1}}, {{CountOfPathsInRound2}} > 0), TRUE())"},
+      {"name": "CountOfPathsInRound3", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Paths that conclude this ancestry in the third round.", "formula": "=SUMIFS(AncestryPaths!{{FiresInRound3Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"},
+      {"name": "HoldsAfterRound3", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds by the end of the third round: every line of up to 8 links. TRUE or not known, never FALSE.", "formula": "=IF(OR({{HoldsAfterRound2}}, {{CountOfPathsInRound3}} > 0), TRUE())"},
+      {"name": "CountOfPathsInRound4", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Paths that conclude this ancestry in the fourth round.", "formula": "=SUMIFS(AncestryPaths!{{FiresInRound4Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"},
+      {"name": "HoldsAfterRound4", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE.", "formula": "=IF(OR({{HoldsAfterRound3}}, {{CountOfPathsInRound4}} > 0), TRUE())"},
+      {"name": "CountOfPathsInRound5", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Paths that conclude this ancestry in the fifth round.", "formula": "=SUMIFS(AncestryPaths!{{FiresInRound5Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"},
+      {"name": "HoldsAfterRound5", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE.", "formula": "=IF(OR({{HoldsAfterRound4}}, {{CountOfPathsInRound5}} > 0), TRUE())"},
+      {"name": "CountOfPathsInRound6", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Paths that conclude this ancestry in the sixth round.", "formula": "=SUMIFS(AncestryPaths!{{FiresInRound6Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"},
+      {"name": "HoldsAfterRound6", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE.", "formula": "=IF(OR({{HoldsAfterRound5}}, {{CountOfPathsInRound6}} > 0), TRUE())"},
+      {"name": "Holds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE.", "formula": "=IF({{HoldsAfterRound6}}, TRUE())"},
+      {"name": "IsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds and nobody stated it.", "formula": "=IF(AND({{Holds}}, NOT({{IsStated}})), TRUE())"},
+      {"name": "IsConcludedFromParenthood", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "A conclusion of the Subproperty rule: the ancestor is the descendant's parent.", "formula": "=IF(AND({{IsConcluded}}, {{FollowsFromParenthood}}), TRUE())"},
+      {"name": "IsConcludedThroughOthers", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "A conclusion of the Transitive rule: an ancestor of an ancestor.", "formula": "=IF(AND({{IsConcluded}}, NOT({{FollowsFromParenthood}})), TRUE())"},
+      {"name": "CountOfPendingPaths", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Paths whose two halves hold while this ancestry does not: what a further round would conclude.", "formula": "=SUMIFS(AncestryPaths!{{PendingUnit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"},
+      {"name": "IsPending", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "True when the Transitive rule concludes this ancestry and six rounds did not reach it.", "formula": "={{CountOfPendingPaths}} > 0"}
+    ],
+    "data": [
+      {"AncestryId": "Marvin|isAncestorOf|Randy", "Reasoning": "south-park", "Ancestor": "Marvin", "Descendant": "Randy", "PairNumber": 2, "IsStated": false},
+      {"AncestryId": "Marvin|isAncestorOf|Sharon", "Reasoning": "south-park", "Ancestor": "Marvin", "Descendant": "Sharon", "PairNumber": 3, "IsStated": false},
+      {"AncestryId": "Marvin|isAncestorOf|Stan", "Reasoning": "south-park", "Ancestor": "Marvin", "Descendant": "Stan", "PairNumber": 4, "IsStated": false},
+      {"AncestryId": "Marvin|isAncestorOf|Shelly", "Reasoning": "south-park", "Ancestor": "Marvin", "Descendant": "Shelly", "PairNumber": 5, "IsStated": false},
+      {"AncestryId": "Marvin|isAncestorOf|Kyle", "Reasoning": "south-park", "Ancestor": "Marvin", "Descendant": "Kyle", "PairNumber": 6, "IsStated": false},
+      {"AncestryId": "Marvin|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Ancestor": "Marvin", "Descendant": "SouthParkElementary", "PairNumber": 7, "IsStated": false},
+      {"AncestryId": "Randy|isAncestorOf|Marvin", "Reasoning": "south-park", "Ancestor": "Randy", "Descendant": "Marvin", "PairNumber": 8, "IsStated": false},
+      {"AncestryId": "Randy|isAncestorOf|Sharon", "Reasoning": "south-park", "Ancestor": "Randy", "Descendant": "Sharon", "PairNumber": 10, "IsStated": false},
+      {"AncestryId": "Randy|isAncestorOf|Stan", "Reasoning": "south-park", "Ancestor": "Randy", "Descendant": "Stan", "PairNumber": 11, "IsStated": false},
+      {"AncestryId": "Randy|isAncestorOf|Shelly", "Reasoning": "south-park", "Ancestor": "Randy", "Descendant": "Shelly", "PairNumber": 12, "IsStated": false},
+      {"AncestryId": "Randy|isAncestorOf|Kyle", "Reasoning": "south-park", "Ancestor": "Randy", "Descendant": "Kyle", "PairNumber": 13, "IsStated": false},
+      {"AncestryId": "Randy|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Ancestor": "Randy", "Descendant": "SouthParkElementary", "PairNumber": 14, "IsStated": false},
+      {"AncestryId": "Sharon|isAncestorOf|Marvin", "Reasoning": "south-park", "Ancestor": "Sharon", "Descendant": "Marvin", "PairNumber": 15, "IsStated": false},
+      {"AncestryId": "Sharon|isAncestorOf|Randy", "Reasoning": "south-park", "Ancestor": "Sharon", "Descendant": "Randy", "PairNumber": 16, "IsStated": false},
+      {"AncestryId": "Sharon|isAncestorOf|Stan", "Reasoning": "south-park", "Ancestor": "Sharon", "Descendant": "Stan", "PairNumber": 18, "IsStated": false},
+      {"AncestryId": "Sharon|isAncestorOf|Shelly", "Reasoning": "south-park", "Ancestor": "Sharon", "Descendant": "Shelly", "PairNumber": 19, "IsStated": false},
+      {"AncestryId": "Sharon|isAncestorOf|Kyle", "Reasoning": "south-park", "Ancestor": "Sharon", "Descendant": "Kyle", "PairNumber": 20, "IsStated": false},
+      {"AncestryId": "Sharon|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Ancestor": "Sharon", "Descendant": "SouthParkElementary", "PairNumber": 21, "IsStated": false},
+      {"AncestryId": "Stan|isAncestorOf|Marvin", "Reasoning": "south-park", "Ancestor": "Stan", "Descendant": "Marvin", "PairNumber": 22, "IsStated": false},
+      {"AncestryId": "Stan|isAncestorOf|Randy", "Reasoning": "south-park", "Ancestor": "Stan", "Descendant": "Randy", "PairNumber": 23, "IsStated": false},
+      {"AncestryId": "Stan|isAncestorOf|Sharon", "Reasoning": "south-park", "Ancestor": "Stan", "Descendant": "Sharon", "PairNumber": 24, "IsStated": false},
+      {"AncestryId": "Stan|isAncestorOf|Shelly", "Reasoning": "south-park", "Ancestor": "Stan", "Descendant": "Shelly", "PairNumber": 26, "IsStated": false},
+      {"AncestryId": "Stan|isAncestorOf|Kyle", "Reasoning": "south-park", "Ancestor": "Stan", "Descendant": "Kyle", "PairNumber": 27, "IsStated": false},
+      {"AncestryId": "Stan|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Ancestor": "Stan", "Descendant": "SouthParkElementary", "PairNumber": 28, "IsStated": false},
+      {"AncestryId": "Shelly|isAncestorOf|Marvin", "Reasoning": "south-park", "Ancestor": "Shelly", "Descendant": "Marvin", "PairNumber": 29, "IsStated": false},
+      {"AncestryId": "Shelly|isAncestorOf|Randy", "Reasoning": "south-park", "Ancestor": "Shelly", "Descendant": "Randy", "PairNumber": 30, "IsStated": false},
+      {"AncestryId": "Shelly|isAncestorOf|Sharon", "Reasoning": "south-park", "Ancestor": "Shelly", "Descendant": "Sharon", "PairNumber": 31, "IsStated": false},
+      {"AncestryId": "Shelly|isAncestorOf|Stan", "Reasoning": "south-park", "Ancestor": "Shelly", "Descendant": "Stan", "PairNumber": 32, "IsStated": false},
+      {"AncestryId": "Shelly|isAncestorOf|Kyle", "Reasoning": "south-park", "Ancestor": "Shelly", "Descendant": "Kyle", "PairNumber": 34, "IsStated": false},
+      {"AncestryId": "Shelly|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Ancestor": "Shelly", "Descendant": "SouthParkElementary", "PairNumber": 35, "IsStated": false},
+      {"AncestryId": "Kyle|isAncestorOf|Marvin", "Reasoning": "south-park", "Ancestor": "Kyle", "Descendant": "Marvin", "PairNumber": 36, "IsStated": false},
+      {"AncestryId": "Kyle|isAncestorOf|Randy", "Reasoning": "south-park", "Ancestor": "Kyle", "Descendant": "Randy", "PairNumber": 37, "IsStated": false},
+      {"AncestryId": "Kyle|isAncestorOf|Sharon", "Reasoning": "south-park", "Ancestor": "Kyle", "Descendant": "Sharon", "PairNumber": 38, "IsStated": false},
+      {"AncestryId": "Kyle|isAncestorOf|Stan", "Reasoning": "south-park", "Ancestor": "Kyle", "Descendant": "Stan", "PairNumber": 39, "IsStated": false},
+      {"AncestryId": "Kyle|isAncestorOf|Shelly", "Reasoning": "south-park", "Ancestor": "Kyle", "Descendant": "Shelly", "PairNumber": 40, "IsStated": false},
+      {"AncestryId": "Kyle|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Ancestor": "Kyle", "Descendant": "SouthParkElementary", "PairNumber": 42, "IsStated": false},
+      {"AncestryId": "SouthParkElementary|isAncestorOf|Marvin", "Reasoning": "south-park", "Ancestor": "SouthParkElementary", "Descendant": "Marvin", "PairNumber": 43, "IsStated": false},
+      {"AncestryId": "SouthParkElementary|isAncestorOf|Randy", "Reasoning": "south-park", "Ancestor": "SouthParkElementary", "Descendant": "Randy", "PairNumber": 44, "IsStated": false},
+      {"AncestryId": "SouthParkElementary|isAncestorOf|Sharon", "Reasoning": "south-park", "Ancestor": "SouthParkElementary", "Descendant": "Sharon", "PairNumber": 45, "IsStated": false},
+      {"AncestryId": "SouthParkElementary|isAncestorOf|Stan", "Reasoning": "south-park", "Ancestor": "SouthParkElementary", "Descendant": "Stan", "PairNumber": 46, "IsStated": false},
+      {"AncestryId": "SouthParkElementary|isAncestorOf|Shelly", "Reasoning": "south-park", "Ancestor": "SouthParkElementary", "Descendant": "Shelly", "PairNumber": 47, "IsStated": false},
+      {"AncestryId": "SouthParkElementary|isAncestorOf|Kyle", "Reasoning": "south-park", "Ancestor": "SouthParkElementary", "Descendant": "Kyle", "PairNumber": 48, "IsStated": false}
+    ]
+  },
+  "AncestryPaths": {
+    "Description": "Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those.",
+    "schema": [
+      {"name": "AncestryPathId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the candidate: the upper ancestry then the lower one."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The path in words.", "formula": "=CONCAT({{AncestorLabel}}, \" is ancestor of \", {{DescendantLabel}}, \" through \", {{MiddleLabel}})"},
+      {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The world this row belongs to.", "RelatedTo": "Reasoning"},
+      {"name": "Upper", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The ancestry nearer the ancestor: from the ancestor to the one in the middle.", "RelatedTo": "Ancestries"},
+      {"name": "Lower", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The ancestry nearer the descendant: from the one in the middle to the descendant.", "RelatedTo": "Ancestries"},
+      {"name": "Whole", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The ancestry the two make up: from the upper one's ancestor to the lower one's descendant.", "RelatedTo": "Ancestries"},
+      {"name": "PathNumber", "datatype": "integer", "type": "raw", "nullable": false, "Description": "A number of its own for each candidate."},
+      {"name": "AncestorLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The ancestor's name.", "formula": "=INDEX(Ancestries!{{AncestorLabel}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "MiddleLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the one in the middle.", "formula": "=INDEX(Ancestries!{{DescendantLabel}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "DescendantLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The descendant's name.", "formula": "=INDEX(Ancestries!{{DescendantLabel}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "TransitiveIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "The Transitive rule's switch.", "formula": "=INDEX(Reasoning!{{TransitiveIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "UpperHoldsDirectly", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the upper ancestry holds before the first round.", "formula": "=INDEX(Ancestries!{{HoldsDirectly}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "LowerHoldsDirectly", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the lower ancestry holds before the first round.", "formula": "=INDEX(Ancestries!{{HoldsDirectly}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "UpperHoldsAfterRound1", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the upper ancestry holds after the first round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound1}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "LowerHoldsAfterRound1", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the lower ancestry holds after the first round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound1}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "UpperHoldsAfterRound2", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the upper ancestry holds after the second round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound2}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "LowerHoldsAfterRound2", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the lower ancestry holds after the second round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound2}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "UpperHoldsAfterRound3", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the upper ancestry holds after the third round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound3}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "LowerHoldsAfterRound3", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the lower ancestry holds after the third round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound3}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "UpperHoldsAfterRound4", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the upper ancestry holds after the fourth round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound4}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "LowerHoldsAfterRound4", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the lower ancestry holds after the fourth round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound4}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "UpperHoldsAfterRound5", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the upper ancestry holds after the fifth round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound5}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "LowerHoldsAfterRound5", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the lower ancestry holds after the fifth round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound5}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "UpperHolds", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the upper ancestry holds.", "formula": "=INDEX(Ancestries!{{Holds}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "LowerHolds", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the lower ancestry holds.", "formula": "=INDEX(Ancestries!{{Holds}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "WholeHolds", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the ancestry the two make up holds.", "formula": "=INDEX(Ancestries!{{Holds}}, MATCH({{Whole}}, Ancestries!{{AncestryId}}, 0))"},
+      {"name": "FiresInRound1Unit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold going into the first round.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsDirectly}}, {{LowerHoldsDirectly}}), 1, 0)"},
+      {"name": "FiresInRound2Unit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold going into the second round.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound1}}, {{LowerHoldsAfterRound1}}), 1, 0)"},
+      {"name": "FiresInRound3Unit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold going into the third round.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound2}}, {{LowerHoldsAfterRound2}}), 1, 0)"},
+      {"name": "FiresInRound4Unit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold going into the fourth round.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound3}}, {{LowerHoldsAfterRound3}}), 1, 0)"},
+      {"name": "FiresInRound5Unit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold going into the fifth round.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound4}}, {{LowerHoldsAfterRound4}}), 1, 0)"},
+      {"name": "FiresInRound6Unit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold going into the sixth round.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound5}}, {{LowerHoldsAfterRound5}}), 1, 0)"},
+      {"name": "PendingUnit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHolds}}, {{LowerHolds}}, NOT({{WholeHolds}})), 1, 0)"}
+    ],
+    "data": [
+      {"AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Sharon", "Whole": "Marvin|isAncestorOf|Sharon", "PathNumber": 8},
+      {"AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Stan", "Whole": "Marvin|isAncestorOf|Stan", "PathNumber": 9},
+      {"AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Shelly", "Whole": "Marvin|isAncestorOf|Shelly", "PathNumber": 10},
+      {"AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Kyle", "Whole": "Marvin|isAncestorOf|Kyle", "PathNumber": 11},
+      {"AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|SouthParkElementary", "Whole": "Marvin|isAncestorOf|SouthParkElementary", "PathNumber": 12},
+      {"AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Randy", "Whole": "Marvin|isAncestorOf|Randy", "PathNumber": 56},
+      {"AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Stan", "Whole": "Marvin|isAncestorOf|Stan", "PathNumber": 57},
+      {"AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Shelly", "Whole": "Marvin|isAncestorOf|Shelly", "PathNumber": 58},
+      {"AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Kyle", "Whole": "Marvin|isAncestorOf|Kyle", "PathNumber": 59},
+      {"AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|SouthParkElementary", "Whole": "Marvin|isAncestorOf|SouthParkElementary", "PathNumber": 60},
+      {"AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Randy", "Whole": "Marvin|isAncestorOf|Randy", "PathNumber": 104},
+      {"AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Sharon", "Whole": "Marvin|isAncestorOf|Sharon", "PathNumber": 105},
+      {"AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Shelly", "Whole": "Marvin|isAncestorOf|Shelly", "PathNumber": 106},
+      {"AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Kyle", "Whole": "Marvin|isAncestorOf|Kyle", "PathNumber": 107},
+      {"AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|SouthParkElementary", "Whole": "Marvin|isAncestorOf|SouthParkElementary", "PathNumber": 108},
+      {"AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Randy", "Whole": "Marvin|isAncestorOf|Randy", "PathNumber": 152},
+      {"AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Sharon", "Whole": "Marvin|isAncestorOf|Sharon", "PathNumber": 153},
+      {"AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Stan", "Whole": "Marvin|isAncestorOf|Stan", "PathNumber": 154},
+      {"AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Kyle", "Whole": "Marvin|isAncestorOf|Kyle", "PathNumber": 155},
+      {"AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|SouthParkElementary", "Whole": "Marvin|isAncestorOf|SouthParkElementary", "PathNumber": 156},
+      {"AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Randy", "Whole": "Marvin|isAncestorOf|Randy", "PathNumber": 200},
+      {"AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Sharon", "Whole": "Marvin|isAncestorOf|Sharon", "PathNumber": 201},
+      {"AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Stan", "Whole": "Marvin|isAncestorOf|Stan", "PathNumber": 202},
+      {"AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Shelly", "Whole": "Marvin|isAncestorOf|Shelly", "PathNumber": 203},
+      {"AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|SouthParkElementary", "Whole": "Marvin|isAncestorOf|SouthParkElementary", "PathNumber": 204},
+      {"AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Randy", "Whole": "Marvin|isAncestorOf|Randy", "PathNumber": 248},
+      {"AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Sharon", "Whole": "Marvin|isAncestorOf|Sharon", "PathNumber": 249},
+      {"AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Stan", "Whole": "Marvin|isAncestorOf|Stan", "PathNumber": 250},
+      {"AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Shelly", "Whole": "Marvin|isAncestorOf|Shelly", "PathNumber": 251},
+      {"AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Kyle", "Whole": "Marvin|isAncestorOf|Kyle", "PathNumber": 252},
+      {"AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Sharon", "Whole": "Randy|isAncestorOf|Sharon", "PathNumber": 254},
+      {"AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Stan", "Whole": "Randy|isAncestorOf|Stan", "PathNumber": 255},
+      {"AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Shelly", "Whole": "Randy|isAncestorOf|Shelly", "PathNumber": 256},
+      {"AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Kyle", "Whole": "Randy|isAncestorOf|Kyle", "PathNumber": 257},
+      {"AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|SouthParkElementary", "Whole": "Randy|isAncestorOf|SouthParkElementary", "PathNumber": 258},
+      {"AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Marvin", "Whole": "Randy|isAncestorOf|Marvin", "PathNumber": 307},
+      {"AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Stan", "Whole": "Randy|isAncestorOf|Stan", "PathNumber": 309},
+      {"AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Shelly", "Whole": "Randy|isAncestorOf|Shelly", "PathNumber": 310},
+      {"AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Kyle", "Whole": "Randy|isAncestorOf|Kyle", "PathNumber": 311},
+      {"AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|SouthParkElementary", "Whole": "Randy|isAncestorOf|SouthParkElementary", "PathNumber": 312},
+      {"AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Marvin", "Whole": "Randy|isAncestorOf|Marvin", "PathNumber": 355},
+      {"AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Sharon", "Whole": "Randy|isAncestorOf|Sharon", "PathNumber": 357},
+      {"AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Shelly", "Whole": "Randy|isAncestorOf|Shelly", "PathNumber": 358},
+      {"AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Kyle", "Whole": "Randy|isAncestorOf|Kyle", "PathNumber": 359},
+      {"AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|SouthParkElementary", "Whole": "Randy|isAncestorOf|SouthParkElementary", "PathNumber": 360},
+      {"AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Marvin", "Whole": "Randy|isAncestorOf|Marvin", "PathNumber": 403},
+      {"AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Sharon", "Whole": "Randy|isAncestorOf|Sharon", "PathNumber": 405},
+      {"AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Stan", "Whole": "Randy|isAncestorOf|Stan", "PathNumber": 406},
+      {"AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Kyle", "Whole": "Randy|isAncestorOf|Kyle", "PathNumber": 407},
+      {"AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|SouthParkElementary", "Whole": "Randy|isAncestorOf|SouthParkElementary", "PathNumber": 408},
+      {"AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Marvin", "Whole": "Randy|isAncestorOf|Marvin", "PathNumber": 451},
+      {"AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Sharon", "Whole": "Randy|isAncestorOf|Sharon", "PathNumber": 453},
+      {"AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Stan", "Whole": "Randy|isAncestorOf|Stan", "PathNumber": 454},
+      {"AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Shelly", "Whole": "Randy|isAncestorOf|Shelly", "PathNumber": 455},
+      {"AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|SouthParkElementary", "Whole": "Randy|isAncestorOf|SouthParkElementary", "PathNumber": 456},
+      {"AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Marvin", "Whole": "Randy|isAncestorOf|Marvin", "PathNumber": 499},
+      {"AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Sharon", "Whole": "Randy|isAncestorOf|Sharon", "PathNumber": 501},
+      {"AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Stan", "Whole": "Randy|isAncestorOf|Stan", "PathNumber": 502},
+      {"AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Shelly", "Whole": "Randy|isAncestorOf|Shelly", "PathNumber": 503},
+      {"AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Randy|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Kyle", "Whole": "Randy|isAncestorOf|Kyle", "PathNumber": 504},
+      {"AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Randy", "Whole": "Sharon|isAncestorOf|Randy", "PathNumber": 505},
+      {"AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Stan", "Whole": "Sharon|isAncestorOf|Stan", "PathNumber": 507},
+      {"AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Shelly", "Whole": "Sharon|isAncestorOf|Shelly", "PathNumber": 508},
+      {"AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Kyle", "Whole": "Sharon|isAncestorOf|Kyle", "PathNumber": 509},
+      {"AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|SouthParkElementary", "Whole": "Sharon|isAncestorOf|SouthParkElementary", "PathNumber": 510},
+      {"AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Marvin", "Whole": "Sharon|isAncestorOf|Marvin", "PathNumber": 553},
+      {"AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Stan", "Whole": "Sharon|isAncestorOf|Stan", "PathNumber": 555},
+      {"AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Shelly", "Whole": "Sharon|isAncestorOf|Shelly", "PathNumber": 556},
+      {"AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Kyle", "Whole": "Sharon|isAncestorOf|Kyle", "PathNumber": 557},
+      {"AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|SouthParkElementary", "Whole": "Sharon|isAncestorOf|SouthParkElementary", "PathNumber": 558},
+      {"AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Marvin", "Whole": "Sharon|isAncestorOf|Marvin", "PathNumber": 607},
+      {"AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Randy", "Whole": "Sharon|isAncestorOf|Randy", "PathNumber": 608},
+      {"AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Shelly", "Whole": "Sharon|isAncestorOf|Shelly", "PathNumber": 610},
+      {"AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Kyle", "Whole": "Sharon|isAncestorOf|Kyle", "PathNumber": 611},
+      {"AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|SouthParkElementary", "Whole": "Sharon|isAncestorOf|SouthParkElementary", "PathNumber": 612},
+      {"AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Marvin", "Whole": "Sharon|isAncestorOf|Marvin", "PathNumber": 655},
+      {"AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Randy", "Whole": "Sharon|isAncestorOf|Randy", "PathNumber": 656},
+      {"AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Stan", "Whole": "Sharon|isAncestorOf|Stan", "PathNumber": 658},
+      {"AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Kyle", "Whole": "Sharon|isAncestorOf|Kyle", "PathNumber": 659},
+      {"AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|SouthParkElementary", "Whole": "Sharon|isAncestorOf|SouthParkElementary", "PathNumber": 660},
+      {"AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Marvin", "Whole": "Sharon|isAncestorOf|Marvin", "PathNumber": 703},
+      {"AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Randy", "Whole": "Sharon|isAncestorOf|Randy", "PathNumber": 704},
+      {"AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Stan", "Whole": "Sharon|isAncestorOf|Stan", "PathNumber": 706},
+      {"AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Shelly", "Whole": "Sharon|isAncestorOf|Shelly", "PathNumber": 707},
+      {"AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|SouthParkElementary", "Whole": "Sharon|isAncestorOf|SouthParkElementary", "PathNumber": 708},
+      {"AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Marvin", "Whole": "Sharon|isAncestorOf|Marvin", "PathNumber": 751},
+      {"AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Randy", "Whole": "Sharon|isAncestorOf|Randy", "PathNumber": 752},
+      {"AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Stan", "Whole": "Sharon|isAncestorOf|Stan", "PathNumber": 754},
+      {"AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Shelly", "Whole": "Sharon|isAncestorOf|Shelly", "PathNumber": 755},
+      {"AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Sharon|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Kyle", "Whole": "Sharon|isAncestorOf|Kyle", "PathNumber": 756},
+      {"AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Randy", "Whole": "Stan|isAncestorOf|Randy", "PathNumber": 757},
+      {"AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Sharon", "Whole": "Stan|isAncestorOf|Sharon", "PathNumber": 758},
+      {"AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Shelly", "Whole": "Stan|isAncestorOf|Shelly", "PathNumber": 760},
+      {"AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Kyle", "Whole": "Stan|isAncestorOf|Kyle", "PathNumber": 761},
+      {"AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|SouthParkElementary", "Whole": "Stan|isAncestorOf|SouthParkElementary", "PathNumber": 762},
+      {"AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Marvin", "Whole": "Stan|isAncestorOf|Marvin", "PathNumber": 805},
+      {"AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Sharon", "Whole": "Stan|isAncestorOf|Sharon", "PathNumber": 806},
+      {"AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Shelly", "Whole": "Stan|isAncestorOf|Shelly", "PathNumber": 808},
+      {"AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Kyle", "Whole": "Stan|isAncestorOf|Kyle", "PathNumber": 809},
+      {"AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|SouthParkElementary", "Whole": "Stan|isAncestorOf|SouthParkElementary", "PathNumber": 810},
+      {"AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Marvin", "Whole": "Stan|isAncestorOf|Marvin", "PathNumber": 853},
+      {"AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Randy", "Whole": "Stan|isAncestorOf|Randy", "PathNumber": 854},
+      {"AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Shelly", "Whole": "Stan|isAncestorOf|Shelly", "PathNumber": 856},
+      {"AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Kyle", "Whole": "Stan|isAncestorOf|Kyle", "PathNumber": 857},
+      {"AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|SouthParkElementary", "Whole": "Stan|isAncestorOf|SouthParkElementary", "PathNumber": 858},
+      {"AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Marvin", "Whole": "Stan|isAncestorOf|Marvin", "PathNumber": 907},
+      {"AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Randy", "Whole": "Stan|isAncestorOf|Randy", "PathNumber": 908},
+      {"AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Sharon", "Whole": "Stan|isAncestorOf|Sharon", "PathNumber": 909},
+      {"AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Kyle", "Whole": "Stan|isAncestorOf|Kyle", "PathNumber": 911},
+      {"AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|SouthParkElementary", "Whole": "Stan|isAncestorOf|SouthParkElementary", "PathNumber": 912},
+      {"AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Marvin", "Whole": "Stan|isAncestorOf|Marvin", "PathNumber": 955},
+      {"AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Randy", "Whole": "Stan|isAncestorOf|Randy", "PathNumber": 956},
+      {"AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Sharon", "Whole": "Stan|isAncestorOf|Sharon", "PathNumber": 957},
+      {"AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Shelly", "Whole": "Stan|isAncestorOf|Shelly", "PathNumber": 959},
+      {"AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|SouthParkElementary", "Whole": "Stan|isAncestorOf|SouthParkElementary", "PathNumber": 960},
+      {"AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Marvin", "Whole": "Stan|isAncestorOf|Marvin", "PathNumber": 1003},
+      {"AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Randy", "Whole": "Stan|isAncestorOf|Randy", "PathNumber": 1004},
+      {"AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Sharon", "Whole": "Stan|isAncestorOf|Sharon", "PathNumber": 1005},
+      {"AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Shelly", "Whole": "Stan|isAncestorOf|Shelly", "PathNumber": 1007},
+      {"AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Stan|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Kyle", "Whole": "Stan|isAncestorOf|Kyle", "PathNumber": 1008},
+      {"AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Randy", "Whole": "Shelly|isAncestorOf|Randy", "PathNumber": 1009},
+      {"AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Sharon", "Whole": "Shelly|isAncestorOf|Sharon", "PathNumber": 1010},
+      {"AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Stan", "Whole": "Shelly|isAncestorOf|Stan", "PathNumber": 1011},
+      {"AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Kyle", "Whole": "Shelly|isAncestorOf|Kyle", "PathNumber": 1013},
+      {"AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|SouthParkElementary", "Whole": "Shelly|isAncestorOf|SouthParkElementary", "PathNumber": 1014},
+      {"AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Marvin", "Whole": "Shelly|isAncestorOf|Marvin", "PathNumber": 1057},
+      {"AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Sharon", "Whole": "Shelly|isAncestorOf|Sharon", "PathNumber": 1058},
+      {"AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Stan", "Whole": "Shelly|isAncestorOf|Stan", "PathNumber": 1059},
+      {"AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Kyle", "Whole": "Shelly|isAncestorOf|Kyle", "PathNumber": 1061},
+      {"AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|SouthParkElementary", "Whole": "Shelly|isAncestorOf|SouthParkElementary", "PathNumber": 1062},
+      {"AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Marvin", "Whole": "Shelly|isAncestorOf|Marvin", "PathNumber": 1105},
+      {"AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Randy", "Whole": "Shelly|isAncestorOf|Randy", "PathNumber": 1106},
+      {"AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Stan", "Whole": "Shelly|isAncestorOf|Stan", "PathNumber": 1107},
+      {"AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Kyle", "Whole": "Shelly|isAncestorOf|Kyle", "PathNumber": 1109},
+      {"AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|SouthParkElementary", "Whole": "Shelly|isAncestorOf|SouthParkElementary", "PathNumber": 1110},
+      {"AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Marvin", "Whole": "Shelly|isAncestorOf|Marvin", "PathNumber": 1153},
+      {"AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Randy", "Whole": "Shelly|isAncestorOf|Randy", "PathNumber": 1154},
+      {"AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Sharon", "Whole": "Shelly|isAncestorOf|Sharon", "PathNumber": 1155},
+      {"AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Kyle", "Whole": "Shelly|isAncestorOf|Kyle", "PathNumber": 1157},
+      {"AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|SouthParkElementary", "Whole": "Shelly|isAncestorOf|SouthParkElementary", "PathNumber": 1158},
+      {"AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Marvin", "Whole": "Shelly|isAncestorOf|Marvin", "PathNumber": 1207},
+      {"AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Randy", "Whole": "Shelly|isAncestorOf|Randy", "PathNumber": 1208},
+      {"AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Sharon", "Whole": "Shelly|isAncestorOf|Sharon", "PathNumber": 1209},
+      {"AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Stan", "Whole": "Shelly|isAncestorOf|Stan", "PathNumber": 1210},
+      {"AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|SouthParkElementary", "Whole": "Shelly|isAncestorOf|SouthParkElementary", "PathNumber": 1212},
+      {"AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Marvin", "Whole": "Shelly|isAncestorOf|Marvin", "PathNumber": 1255},
+      {"AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Randy", "Whole": "Shelly|isAncestorOf|Randy", "PathNumber": 1256},
+      {"AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Sharon", "Whole": "Shelly|isAncestorOf|Sharon", "PathNumber": 1257},
+      {"AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Stan", "Whole": "Shelly|isAncestorOf|Stan", "PathNumber": 1258},
+      {"AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "Shelly|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Kyle", "Whole": "Shelly|isAncestorOf|Kyle", "PathNumber": 1260},
+      {"AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Randy", "Whole": "Kyle|isAncestorOf|Randy", "PathNumber": 1261},
+      {"AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Sharon", "Whole": "Kyle|isAncestorOf|Sharon", "PathNumber": 1262},
+      {"AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Stan", "Whole": "Kyle|isAncestorOf|Stan", "PathNumber": 1263},
+      {"AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Shelly", "Whole": "Kyle|isAncestorOf|Shelly", "PathNumber": 1264},
+      {"AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|SouthParkElementary", "Whole": "Kyle|isAncestorOf|SouthParkElementary", "PathNumber": 1266},
+      {"AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Marvin", "Whole": "Kyle|isAncestorOf|Marvin", "PathNumber": 1309},
+      {"AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Sharon", "Whole": "Kyle|isAncestorOf|Sharon", "PathNumber": 1310},
+      {"AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Stan", "Whole": "Kyle|isAncestorOf|Stan", "PathNumber": 1311},
+      {"AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Shelly", "Whole": "Kyle|isAncestorOf|Shelly", "PathNumber": 1312},
+      {"AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|SouthParkElementary", "Whole": "Kyle|isAncestorOf|SouthParkElementary", "PathNumber": 1314},
+      {"AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Marvin", "Whole": "Kyle|isAncestorOf|Marvin", "PathNumber": 1357},
+      {"AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Randy", "Whole": "Kyle|isAncestorOf|Randy", "PathNumber": 1358},
+      {"AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Stan", "Whole": "Kyle|isAncestorOf|Stan", "PathNumber": 1359},
+      {"AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Shelly", "Whole": "Kyle|isAncestorOf|Shelly", "PathNumber": 1360},
+      {"AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|SouthParkElementary", "Whole": "Kyle|isAncestorOf|SouthParkElementary", "PathNumber": 1362},
+      {"AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Marvin", "Whole": "Kyle|isAncestorOf|Marvin", "PathNumber": 1405},
+      {"AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Randy", "Whole": "Kyle|isAncestorOf|Randy", "PathNumber": 1406},
+      {"AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Sharon", "Whole": "Kyle|isAncestorOf|Sharon", "PathNumber": 1407},
+      {"AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Shelly", "Whole": "Kyle|isAncestorOf|Shelly", "PathNumber": 1408},
+      {"AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|SouthParkElementary", "Whole": "Kyle|isAncestorOf|SouthParkElementary", "PathNumber": 1410},
+      {"AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Marvin", "Whole": "Kyle|isAncestorOf|Marvin", "PathNumber": 1453},
+      {"AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Randy", "Whole": "Kyle|isAncestorOf|Randy", "PathNumber": 1454},
+      {"AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Sharon", "Whole": "Kyle|isAncestorOf|Sharon", "PathNumber": 1455},
+      {"AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Stan", "Whole": "Kyle|isAncestorOf|Stan", "PathNumber": 1456},
+      {"AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|SouthParkElementary", "Whole": "Kyle|isAncestorOf|SouthParkElementary", "PathNumber": 1458},
+      {"AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Marvin", "Whole": "Kyle|isAncestorOf|Marvin", "PathNumber": 1507},
+      {"AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Randy", "Whole": "Kyle|isAncestorOf|Randy", "PathNumber": 1508},
+      {"AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Sharon", "Whole": "Kyle|isAncestorOf|Sharon", "PathNumber": 1509},
+      {"AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Stan", "Whole": "Kyle|isAncestorOf|Stan", "PathNumber": 1510},
+      {"AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "Kyle|isAncestorOf|SouthParkElementary", "Lower": "SouthParkElementary|isAncestorOf|Shelly", "Whole": "Kyle|isAncestorOf|Shelly", "PathNumber": 1511},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Randy", "Whole": "SouthParkElementary|isAncestorOf|Randy", "PathNumber": 1513},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Sharon", "Whole": "SouthParkElementary|isAncestorOf|Sharon", "PathNumber": 1514},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Stan", "Whole": "SouthParkElementary|isAncestorOf|Stan", "PathNumber": 1515},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Shelly", "Whole": "SouthParkElementary|isAncestorOf|Shelly", "PathNumber": 1516},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Marvin", "Lower": "Marvin|isAncestorOf|Kyle", "Whole": "SouthParkElementary|isAncestorOf|Kyle", "PathNumber": 1517},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Marvin", "Whole": "SouthParkElementary|isAncestorOf|Marvin", "PathNumber": 1561},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Sharon", "Whole": "SouthParkElementary|isAncestorOf|Sharon", "PathNumber": 1562},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Stan", "Whole": "SouthParkElementary|isAncestorOf|Stan", "PathNumber": 1563},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Shelly", "Whole": "SouthParkElementary|isAncestorOf|Shelly", "PathNumber": 1564},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Kyle", "Whole": "SouthParkElementary|isAncestorOf|Kyle", "PathNumber": 1565},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Marvin", "Whole": "SouthParkElementary|isAncestorOf|Marvin", "PathNumber": 1609},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Randy", "Whole": "SouthParkElementary|isAncestorOf|Randy", "PathNumber": 1610},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Stan", "Whole": "SouthParkElementary|isAncestorOf|Stan", "PathNumber": 1611},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Shelly", "Whole": "SouthParkElementary|isAncestorOf|Shelly", "PathNumber": 1612},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Sharon", "Lower": "Sharon|isAncestorOf|Kyle", "Whole": "SouthParkElementary|isAncestorOf|Kyle", "PathNumber": 1613},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Marvin", "Whole": "SouthParkElementary|isAncestorOf|Marvin", "PathNumber": 1657},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Randy", "Whole": "SouthParkElementary|isAncestorOf|Randy", "PathNumber": 1658},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Sharon", "Whole": "SouthParkElementary|isAncestorOf|Sharon", "PathNumber": 1659},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Shelly", "Whole": "SouthParkElementary|isAncestorOf|Shelly", "PathNumber": 1660},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Stan", "Lower": "Stan|isAncestorOf|Kyle", "Whole": "SouthParkElementary|isAncestorOf|Kyle", "PathNumber": 1661},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Marvin", "Whole": "SouthParkElementary|isAncestorOf|Marvin", "PathNumber": 1705},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Randy", "Whole": "SouthParkElementary|isAncestorOf|Randy", "PathNumber": 1706},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Sharon", "Whole": "SouthParkElementary|isAncestorOf|Sharon", "PathNumber": 1707},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Stan", "Whole": "SouthParkElementary|isAncestorOf|Stan", "PathNumber": 1708},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Shelly", "Lower": "Shelly|isAncestorOf|Kyle", "Whole": "SouthParkElementary|isAncestorOf|Kyle", "PathNumber": 1709},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Marvin", "Whole": "SouthParkElementary|isAncestorOf|Marvin", "PathNumber": 1753},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Randy", "Whole": "SouthParkElementary|isAncestorOf|Randy", "PathNumber": 1754},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Sharon", "Whole": "SouthParkElementary|isAncestorOf|Sharon", "PathNumber": 1755},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Stan", "Whole": "SouthParkElementary|isAncestorOf|Stan", "PathNumber": 1756},
+      {"AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly", "Reasoning": "south-park", "Upper": "SouthParkElementary|isAncestorOf|Kyle", "Lower": "Kyle|isAncestorOf|Shelly", "Whole": "SouthParkElementary|isAncestorOf|Shelly", "PathNumber": 1757}
+    ]
+  },
   "GradeLevelRecords": {
     "Description": "Every grade level stated for an individual, kept when a later one replaces it: her page keeps one current grade. Which one is in effect is time (which was stated last); a record can also be switched off.",
     "schema": [
@@ -366,11 +703,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "data": []
   },
   "FactPatterns": {
-    "Description": "Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows), conclusion and contradiction (the computed flag that says so), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.",
+    "Description": "Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.",
     "schema": [
       {"name": "FactPatternId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the pattern."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The pattern's key.", "formula": "={{FactPatternId}}"},
-      {"name": "Kind", "datatype": "string", "type": "raw", "nullable": false, "Description": "things, portraits, class, attribute, record, link, other, properties, pairs, conclusion, contradiction, switch or total."},
+      {"name": "Kind", "datatype": "string", "type": "raw", "nullable": false, "Description": "things, portraits, class, attribute, record, link, other, properties, pairs, lineage, conclusion, contradiction, pending, switch or total."},
       {"name": "Property", "datatype": "string", "type": "raw", "nullable": true, "Description": "Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)."},
       {"name": "ObjectClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "For isA: the class."},
       {"name": "Wording", "datatype": "string", "type": "raw", "nullable": true, "Description": "The fact in words, between subject and object."},
@@ -382,42 +719,55 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "SeqField", "datatype": "string", "type": "raw", "nullable": true, "Description": "The field holding when it was stated (record, other), or the candidate's number (pairs)."},
       {"name": "PropertyField", "datatype": "string", "type": "raw", "nullable": true, "Description": "For other facts: the field holding her property."},
       {"name": "SourceTable", "datatype": "string", "type": "raw", "nullable": true, "Description": "For pairs: the table whose rows are paired."},
+      {"name": "StartField", "datatype": "string", "type": "raw", "nullable": true, "Description": "For pairs of rows that meet: the source table's field where a row starts."},
+      {"name": "EndField", "datatype": "string", "type": "raw", "nullable": true, "Description": "For pairs of rows that meet: the source table's field where a row ends. Two rows are paired when the first one's end is the second one's start."},
+      {"name": "WholeField", "datatype": "string", "type": "raw", "nullable": true, "Description": "For pairs of rows that meet: the field of this table that links to the source row running from the first one's start to the second one's end. Where the source table has no such row there is no candidate."},
       {"name": "Rule", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a conclusion or a contradiction: her rule that answers for it (the Property of that rule's switch)."},
       {"name": "CountField", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a conclusion or a contradiction: the field of Reasoning that counts it."},
+      {"name": "IsAddition", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE."},
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Order of the patterns."}
     ],
     "data": [
-      {"FactPatternId": "individuals", "Kind": "things", "Property": null, "ObjectClass": null, "Wording": null, "TableName": "Individuals", "SubjectField": null, "ObjectField": null, "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 1},
-      {"FactPatternId": "portraits", "Kind": "portraits", "Property": null, "ObjectClass": null, "Wording": null, "TableName": "Portraits", "SubjectField": null, "ObjectField": null, "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 2},
-      {"FactPatternId": "isA:Person", "Kind": "class", "Property": "isA", "ObjectClass": "Person", "Wording": "is a", "TableName": "Individuals", "SubjectField": null, "ObjectField": null, "FlagField": "IsAssertedPerson", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 3},
-      {"FactPatternId": "isA:School", "Kind": "class", "Property": "isA", "ObjectClass": "School", "Wording": "is a", "TableName": "Individuals", "SubjectField": null, "ObjectField": null, "FlagField": "IsAssertedSchool", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 4},
-      {"FactPatternId": "hasAge", "Kind": "attribute", "Property": "hasAge", "ObjectClass": null, "Wording": "has age", "TableName": "Individuals", "SubjectField": null, "ObjectField": "Age", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 5},
-      {"FactPatternId": "hasGradeLevel", "Kind": "record", "Property": "hasGradeLevel", "ObjectClass": null, "Wording": "has grade level", "TableName": "GradeLevelRecords", "SubjectField": "Individual", "ObjectField": "GradeLevel", "FlagField": "IsOn", "InEffectField": "IsCurrent", "SeqField": "StatedSeq", "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 6},
-      {"FactPatternId": "hasRole", "Kind": "record", "Property": "hasRole", "ObjectClass": null, "Wording": "has role", "TableName": "RoleRecords", "SubjectField": "Individual", "ObjectField": "Role", "FlagField": "IsOn", "InEffectField": "IsCurrent", "SeqField": "StatedSeq", "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 7},
-      {"FactPatternId": "isParentOf", "Kind": "link", "Property": "isParentOf", "ObjectClass": null, "Wording": "is parent of", "TableName": "Parenthoods", "SubjectField": "Parent", "ObjectField": "Child", "FlagField": "IsStatedAsParentOf", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 8},
-      {"FactPatternId": "isChildOf", "Kind": "link", "Property": "isChildOf", "ObjectClass": null, "Wording": "is child of", "TableName": "Parenthoods", "SubjectField": "Child", "ObjectField": "Parent", "FlagField": "IsStatedAsChildOf", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 9},
-      {"FactPatternId": "isSpouseOf", "Kind": "link", "Property": "isSpouseOf", "ObjectClass": null, "Wording": "is spouse of", "TableName": "Marriages", "SubjectField": "PartnerA", "ObjectField": "PartnerB", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 10},
-      {"FactPatternId": "isFriendOf", "Kind": "link", "Property": "isFriendOf", "ObjectClass": null, "Wording": "is friend of", "TableName": "Friendships", "SubjectField": "FriendA", "ObjectField": "FriendB", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 11},
-      {"FactPatternId": "attends", "Kind": "link", "Property": "attends", "ObjectClass": null, "Wording": "attends", "TableName": "Enrollments", "SubjectField": "Student", "ObjectField": "School", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 12},
-      {"FactPatternId": "other", "Kind": "other", "Property": null, "ObjectClass": null, "Wording": null, "TableName": "OtherFacts", "SubjectField": "Subject", "ObjectField": "ObjectText", "FlagField": null, "InEffectField": null, "SeqField": "StatedSeq", "PropertyField": "Property", "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 13},
-      {"FactPatternId": "paths:isGrandparentOf", "Kind": "pairs", "Property": "isGrandparentOf", "ObjectClass": null, "Wording": null, "TableName": "Grandparenthoods", "SubjectField": "UpperLink", "ObjectField": "LowerLink", "FlagField": null, "InEffectField": null, "SeqField": "PathNumber", "PropertyField": null, "SourceTable": "Parenthoods", "Rule": null, "CountField": null, "SortOrder": 14},
-      {"FactPatternId": "concluded:isChildOf", "Kind": "conclusion", "Property": "isChildOf", "ObjectClass": null, "Wording": "is child of", "TableName": "Parenthoods", "SubjectField": "Child", "ObjectField": "Parent", "FlagField": "ChildOfIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": "inverse", "CountField": "CountOfChildOfConclusions", "SortOrder": 15},
-      {"FactPatternId": "concluded:isParentOf", "Kind": "conclusion", "Property": "isParentOf", "ObjectClass": null, "Wording": "is parent of", "TableName": "Parenthoods", "SubjectField": "Parent", "ObjectField": "Child", "FlagField": "ParentOfIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": "inverse", "CountField": "CountOfParentOfConclusions", "SortOrder": 16},
-      {"FactPatternId": "concluded:isSpouseOf", "Kind": "conclusion", "Property": "isSpouseOf", "ObjectClass": null, "Wording": "is spouse of", "TableName": "Marriages", "SubjectField": "PartnerB", "ObjectField": "PartnerA", "FlagField": "MirrorIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": "symmetric", "CountField": "CountOfMirroredMarriages", "SortOrder": 17},
-      {"FactPatternId": "concluded:isFriendOf", "Kind": "conclusion", "Property": "isFriendOf", "ObjectClass": null, "Wording": "is friend of", "TableName": "Friendships", "SubjectField": "FriendB", "ObjectField": "FriendA", "FlagField": "MirrorIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": "symmetric", "CountField": "CountOfMirroredFriendships", "SortOrder": 18},
-      {"FactPatternId": "concluded:isGrandparentOf", "Kind": "conclusion", "Property": "isGrandparentOf", "ObjectClass": null, "Wording": "is grandparent of", "TableName": "Grandparenthoods", "SubjectField": "Grandparent", "ObjectField": "Grandchild", "FlagField": "IsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": "chain", "CountField": "CountOfGrandparentConclusions", "SortOrder": 19},
-      {"FactPatternId": "concluded:isA:Person", "Kind": "conclusion", "Property": "isA", "ObjectClass": "Person", "Wording": "is a", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "IsPersonConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": "domain", "CountField": "CountOfPersonConclusions", "SortOrder": 20},
-      {"FactPatternId": "concluded:isA:School", "Kind": "conclusion", "Property": "isA", "ObjectClass": "School", "Wording": "is a", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "IsSchoolConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": "domain", "CountField": "CountOfSchoolConclusions", "SortOrder": 21},
-      {"FactPatternId": "contradiction:isParentOf~isSpouseOf", "Kind": "contradiction", "Property": "isParentOf~isSpouseOf", "ObjectClass": null, "Wording": "is both parent and spouse of", "TableName": "Parenthoods", "SubjectField": "Parent", "ObjectField": "Child", "FlagField": "IsContradiction", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": "disjoint", "CountField": "CountOfContradictions", "SortOrder": 22},
-      {"FactPatternId": "rule:inverse", "Kind": "switch", "Property": "inverse", "ObjectClass": null, "Wording": "Inverse", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "InverseIsOn", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 23},
-      {"FactPatternId": "rule:symmetric", "Kind": "switch", "Property": "symmetric", "ObjectClass": null, "Wording": "Symmetric", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "SymmetricIsOn", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 24},
-      {"FactPatternId": "rule:chain", "Kind": "switch", "Property": "chain", "ObjectClass": null, "Wording": "Property chain", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "ChainIsOn", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 25},
-      {"FactPatternId": "rule:domain", "Kind": "switch", "Property": "domain", "ObjectClass": null, "Wording": "Domain and range", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "DomainRangeIsOn", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 26},
-      {"FactPatternId": "rule:disjoint", "Kind": "switch", "Property": "disjoint", "ObjectClass": null, "Wording": "Disjoint", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "DisjointIsOn", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 27},
-      {"FactPatternId": "total:stated", "Kind": "total", "Property": "stated", "ObjectClass": null, "Wording": "Stated facts", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfStatedFacts", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 28},
-      {"FactPatternId": "total:concluded", "Kind": "total", "Property": "concluded", "ObjectClass": null, "Wording": "Conclusions", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfConclusions", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 29},
-      {"FactPatternId": "total:contradiction", "Kind": "total", "Property": "contradiction", "ObjectClass": null, "Wording": "Contradictions", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfContradictions", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 30},
-      {"FactPatternId": "properties", "Kind": "properties", "Property": null, "ObjectClass": null, "Wording": null, "TableName": "OtherProperties", "SubjectField": null, "ObjectField": "Label", "FlagField": "ValueIsIndividual", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "Rule": null, "CountField": null, "SortOrder": 31}
+      {"FactPatternId": "individuals", "Kind": "things", "Property": null, "ObjectClass": null, "Wording": null, "TableName": "Individuals", "SubjectField": null, "ObjectField": null, "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 1},
+      {"FactPatternId": "portraits", "Kind": "portraits", "Property": null, "ObjectClass": null, "Wording": null, "TableName": "Portraits", "SubjectField": null, "ObjectField": null, "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 2},
+      {"FactPatternId": "isA:Person", "Kind": "class", "Property": "isA", "ObjectClass": "Person", "Wording": "is a", "TableName": "Individuals", "SubjectField": null, "ObjectField": null, "FlagField": "IsAssertedPerson", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 3},
+      {"FactPatternId": "isA:School", "Kind": "class", "Property": "isA", "ObjectClass": "School", "Wording": "is a", "TableName": "Individuals", "SubjectField": null, "ObjectField": null, "FlagField": "IsAssertedSchool", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 4},
+      {"FactPatternId": "hasAge", "Kind": "attribute", "Property": "hasAge", "ObjectClass": null, "Wording": "has age", "TableName": "Individuals", "SubjectField": null, "ObjectField": "Age", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 5},
+      {"FactPatternId": "hasGradeLevel", "Kind": "record", "Property": "hasGradeLevel", "ObjectClass": null, "Wording": "has grade level", "TableName": "GradeLevelRecords", "SubjectField": "Individual", "ObjectField": "GradeLevel", "FlagField": "IsOn", "InEffectField": "IsCurrent", "SeqField": "StatedSeq", "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 6},
+      {"FactPatternId": "hasRole", "Kind": "record", "Property": "hasRole", "ObjectClass": null, "Wording": "has role", "TableName": "RoleRecords", "SubjectField": "Individual", "ObjectField": "Role", "FlagField": "IsOn", "InEffectField": "IsCurrent", "SeqField": "StatedSeq", "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 7},
+      {"FactPatternId": "isParentOf", "Kind": "link", "Property": "isParentOf", "ObjectClass": null, "Wording": "is parent of", "TableName": "Parenthoods", "SubjectField": "Parent", "ObjectField": "Child", "FlagField": "IsStatedAsParentOf", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 8},
+      {"FactPatternId": "isChildOf", "Kind": "link", "Property": "isChildOf", "ObjectClass": null, "Wording": "is child of", "TableName": "Parenthoods", "SubjectField": "Child", "ObjectField": "Parent", "FlagField": "IsStatedAsChildOf", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 9},
+      {"FactPatternId": "isAncestorOf", "Kind": "link", "Property": "isAncestorOf", "ObjectClass": null, "Wording": "is ancestor of", "TableName": "Ancestries", "SubjectField": "Ancestor", "ObjectField": "Descendant", "FlagField": "IsStated", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 10},
+      {"FactPatternId": "isSpouseOf", "Kind": "link", "Property": "isSpouseOf", "ObjectClass": null, "Wording": "is spouse of", "TableName": "Marriages", "SubjectField": "PartnerA", "ObjectField": "PartnerB", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 11},
+      {"FactPatternId": "isFriendOf", "Kind": "link", "Property": "isFriendOf", "ObjectClass": null, "Wording": "is friend of", "TableName": "Friendships", "SubjectField": "FriendA", "ObjectField": "FriendB", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 12},
+      {"FactPatternId": "attends", "Kind": "link", "Property": "attends", "ObjectClass": null, "Wording": "attends", "TableName": "Enrollments", "SubjectField": "Student", "ObjectField": "School", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 13},
+      {"FactPatternId": "other", "Kind": "other", "Property": null, "ObjectClass": null, "Wording": null, "TableName": "OtherFacts", "SubjectField": "Subject", "ObjectField": "ObjectText", "FlagField": null, "InEffectField": null, "SeqField": "StatedSeq", "PropertyField": "Property", "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 14},
+      {"FactPatternId": "paths:isGrandparentOf", "Kind": "pairs", "Property": "isGrandparentOf", "ObjectClass": null, "Wording": null, "TableName": "Grandparenthoods", "SubjectField": "UpperLink", "ObjectField": "LowerLink", "FlagField": null, "InEffectField": null, "SeqField": "PathNumber", "PropertyField": null, "SourceTable": "Parenthoods", "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 15},
+      {"FactPatternId": "pairs:isAncestorOf", "Kind": "pairs", "Property": "isAncestorOf", "ObjectClass": null, "Wording": null, "TableName": "Ancestries", "SubjectField": "Ancestor", "ObjectField": "Descendant", "FlagField": null, "InEffectField": null, "SeqField": "PairNumber", "PropertyField": null, "SourceTable": "Individuals", "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 16},
+      {"FactPatternId": "paths:isAncestorOf", "Kind": "pairs", "Property": "isAncestorOf", "ObjectClass": null, "Wording": null, "TableName": "AncestryPaths", "SubjectField": "Upper", "ObjectField": "Lower", "FlagField": null, "InEffectField": null, "SeqField": "PathNumber", "PropertyField": null, "SourceTable": "Ancestries", "StartField": "Ancestor", "EndField": "Descendant", "WholeField": "Whole", "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 17},
+      {"FactPatternId": "lineage:isParentOf", "Kind": "lineage", "Property": "isParentOf", "ObjectClass": null, "Wording": "stands a generation above", "TableName": "Parenthoods", "SubjectField": "Parent", "ObjectField": "Child", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 18},
+      {"FactPatternId": "concluded:isChildOf", "Kind": "conclusion", "Property": "isChildOf", "ObjectClass": null, "Wording": "is child of", "TableName": "Parenthoods", "SubjectField": "Child", "ObjectField": "Parent", "FlagField": "ChildOfIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "inverse", "CountField": "CountOfChildOfConclusions", "IsAddition": false, "SortOrder": 19},
+      {"FactPatternId": "concluded:isParentOf", "Kind": "conclusion", "Property": "isParentOf", "ObjectClass": null, "Wording": "is parent of", "TableName": "Parenthoods", "SubjectField": "Parent", "ObjectField": "Child", "FlagField": "ParentOfIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "inverse", "CountField": "CountOfParentOfConclusions", "IsAddition": false, "SortOrder": 20},
+      {"FactPatternId": "concluded:isSpouseOf", "Kind": "conclusion", "Property": "isSpouseOf", "ObjectClass": null, "Wording": "is spouse of", "TableName": "Marriages", "SubjectField": "PartnerB", "ObjectField": "PartnerA", "FlagField": "MirrorIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "symmetric", "CountField": "CountOfMirroredMarriages", "IsAddition": false, "SortOrder": 21},
+      {"FactPatternId": "concluded:isFriendOf", "Kind": "conclusion", "Property": "isFriendOf", "ObjectClass": null, "Wording": "is friend of", "TableName": "Friendships", "SubjectField": "FriendB", "ObjectField": "FriendA", "FlagField": "MirrorIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "symmetric", "CountField": "CountOfMirroredFriendships", "IsAddition": false, "SortOrder": 22},
+      {"FactPatternId": "concluded:isGrandparentOf", "Kind": "conclusion", "Property": "isGrandparentOf", "ObjectClass": null, "Wording": "is grandparent of", "TableName": "Grandparenthoods", "SubjectField": "Grandparent", "ObjectField": "Grandchild", "FlagField": "IsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "chain", "CountField": "CountOfGrandparentConclusions", "IsAddition": false, "SortOrder": 23},
+      {"FactPatternId": "concluded:isAncestorOf:subproperty", "Kind": "conclusion", "Property": "isAncestorOf", "ObjectClass": null, "Wording": "is ancestor of", "TableName": "Ancestries", "SubjectField": "Ancestor", "ObjectField": "Descendant", "FlagField": "IsConcludedFromParenthood", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "subproperty", "CountField": "CountOfAncestorsFromParenthoods", "IsAddition": false, "SortOrder": 24},
+      {"FactPatternId": "concluded:isAncestorOf:transitive", "Kind": "conclusion", "Property": "isAncestorOf", "ObjectClass": null, "Wording": "is ancestor of", "TableName": "Ancestries", "SubjectField": "Ancestor", "ObjectField": "Descendant", "FlagField": "IsConcludedThroughOthers", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "transitive", "CountField": "CountOfAncestorsThroughOthers", "IsAddition": false, "SortOrder": 25},
+      {"FactPatternId": "concluded:isA:Person", "Kind": "conclusion", "Property": "isA", "ObjectClass": "Person", "Wording": "is a", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "IsPersonConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "domain", "CountField": "CountOfPersonConclusions", "IsAddition": false, "SortOrder": 26},
+      {"FactPatternId": "concluded:isA:School", "Kind": "conclusion", "Property": "isA", "ObjectClass": "School", "Wording": "is a", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "IsSchoolConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "domain", "CountField": "CountOfSchoolConclusions", "IsAddition": false, "SortOrder": 27},
+      {"FactPatternId": "contradiction:isParentOf~isSpouseOf", "Kind": "contradiction", "Property": "isParentOf~isSpouseOf", "ObjectClass": null, "Wording": "is both parent and spouse of", "TableName": "Parenthoods", "SubjectField": "Parent", "ObjectField": "Child", "FlagField": "IsContradiction", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "disjoint", "CountField": "CountOfContradictions", "IsAddition": false, "SortOrder": 28},
+      {"FactPatternId": "pending:isAncestorOf", "Kind": "pending", "Property": "isAncestorOf", "ObjectClass": null, "Wording": "more ancestors to conclude", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfPendingAncestries", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "transitive", "CountField": null, "IsAddition": false, "SortOrder": 29},
+      {"FactPatternId": "rule:inverse", "Kind": "switch", "Property": "inverse", "ObjectClass": null, "Wording": "Inverse", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "InverseIsOn", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 30},
+      {"FactPatternId": "rule:symmetric", "Kind": "switch", "Property": "symmetric", "ObjectClass": null, "Wording": "Symmetric", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "SymmetricIsOn", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 31},
+      {"FactPatternId": "rule:chain", "Kind": "switch", "Property": "chain", "ObjectClass": null, "Wording": "Property chain", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "ChainIsOn", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 32},
+      {"FactPatternId": "rule:domain", "Kind": "switch", "Property": "domain", "ObjectClass": null, "Wording": "Domain and range", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "DomainRangeIsOn", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 33},
+      {"FactPatternId": "rule:disjoint", "Kind": "switch", "Property": "disjoint", "ObjectClass": null, "Wording": "Disjoint", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "DisjointIsOn", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 34},
+      {"FactPatternId": "rule:subproperty", "Kind": "switch", "Property": "subproperty", "ObjectClass": null, "Wording": "Subproperty", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "SubpropertyIsOn", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": true, "SortOrder": 35},
+      {"FactPatternId": "rule:transitive", "Kind": "switch", "Property": "transitive", "ObjectClass": null, "Wording": "Transitive", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "TransitiveIsOn", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": true, "SortOrder": 36},
+      {"FactPatternId": "total:stated", "Kind": "total", "Property": "stated", "ObjectClass": null, "Wording": "Stated facts", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfStatedFacts", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 37},
+      {"FactPatternId": "total:concluded", "Kind": "total", "Property": "concluded", "ObjectClass": null, "Wording": "Conclusions", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfConclusions", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 38},
+      {"FactPatternId": "total:contradiction", "Kind": "total", "Property": "contradiction", "ObjectClass": null, "Wording": "Contradictions", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfContradictions", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 39},
+      {"FactPatternId": "properties", "Kind": "properties", "Property": null, "ObjectClass": null, "Wording": null, "TableName": "OtherProperties", "SubjectField": null, "ObjectField": "Label", "FlagField": "ValueIsIndividual", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 40}
     ]
   },
   "PageTexts": {
@@ -490,7 +840,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "kind-lookup", "Text": "lookup"},
       {"PageTextId": "kind-aggregation", "Text": "rollup"},
       {"PageTextId": "kind-calculated", "Text": "formula"},
-      {"PageTextId": "kind-closure", "Text": "closure"},
       {"PageTextId": "value-yes", "Text": "yes"},
       {"PageTextId": "value-no", "Text": "no"},
       {"PageTextId": "export-button", "Text": "Export to Excel"},
@@ -549,7 +898,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "reset-button", "Text": "Reset to version 1"},
       {"PageTextId": "reset-confirm", "Text": "Go back to version 1, the town as the repo has it, and delete every later version on this machine? Unsaved changes are lost too."},
       {"PageTextId": "detail-other", "Text": "Stated, with no column of its own"},
-      {"PageTextId": "detail-other-rule", "Text": "Her property {property}: an other fact here until it gets a column or a table of its own."}
+      {"PageTextId": "detail-other-rule", "Text": "Her property {property}: an other fact here until it gets a column or a table of its own."},
+      {"PageTextId": "rules-added-title", "Text": "Two more rules, added by this rebuild"},
+      {"PageTextId": "incomplete-note", "Text": "Not finished: {count} {what}. The rules are applied six times over and these need more. What is shown is right; the list is not complete."},
+      {"PageTextId": "group-Ancestries", "Text": "Family"},
+      {"PageTextId": "grid-candidates", "Text": "{count} candidate rows"}
     ]
   }
 }, languages: [
@@ -847,11 +1200,36 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Reasoning.CountOfStatedAncestries": {
+        "table": "Reasoning",
+        "field": "CountOfStatedAncestries",
+        "kind": "rollup",
+        "rule": "A reasoning's count of stated ancestries is the number of the reasoning's ancestries that are stated.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Ancestries",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": null
+      },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
         "field": "CountOfStatedFacts",
         "kind": "formula",
-        "rule": "A reasoning's count of stated facts is computed as the count of stated parent of plus the count of stated child of plus the count of stated marriages plus the count of stated friendships plus the count of stated enrollments plus the count of stated individual facts plus the count of current grade levels plus the count of current roles plus the count of other facts.",
+        "rule": "A reasoning's count of stated facts is computed as the count of stated parent of plus the count of stated child of plus the count of stated marriages plus the count of stated friendships plus the count of stated enrollments plus the count of stated ancestries plus the count of stated individual facts plus the count of current grade levels plus the count of current roles plus the count of other facts.",
         "mechanical": false,
         "refs": [
           {
@@ -878,6 +1256,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Reasoning",
             "field": "CountOfStatedEnrollments",
             "label": "count of stated enrollments"
+          },
+          {
+            "table": "Reasoning",
+            "field": "CountOfStatedAncestries",
+            "label": "count of stated ancestries"
           },
           {
             "table": "Reasoning",
@@ -1077,11 +1460,61 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Reasoning.CountOfAncestorsFromParenthoods": {
+        "table": "Reasoning",
+        "field": "CountOfAncestorsFromParenthoods",
+        "kind": "rollup",
+        "rule": "A reasoning's count of ancestors from parenthoods is the number of the reasoning's ancestries that are concluded from parenthoods.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Ancestries",
+            "field": "IsConcludedFromParenthood",
+            "label": "is concluded from parenthood"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.CountOfAncestorsThroughOthers": {
+        "table": "Reasoning",
+        "field": "CountOfAncestorsThroughOthers",
+        "kind": "rollup",
+        "rule": "A reasoning's count of ancestors through others is the number of the reasoning's ancestries that are concluded through otherses.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Ancestries",
+            "field": "IsConcludedThroughOthers",
+            "label": "is concluded through others"
+          }
+        ],
+        "structure": null
+      },
       "Reasoning.CountOfConclusions": {
         "table": "Reasoning",
         "field": "CountOfConclusions",
         "kind": "formula",
-        "rule": "A reasoning's count of conclusions is computed as the count of child of conclusions plus the count of parent of conclusions plus the count of mirrored marriages plus the count of mirrored friendships plus the count of grandparent conclusions plus the count of person conclusions plus the count of school conclusions.",
+        "rule": "A reasoning's count of conclusions is computed as the count of child of conclusions plus the count of parent of conclusions plus the count of mirrored marriages plus the count of mirrored friendships plus the count of grandparent conclusions plus the count of ancestors from parenthoods plus the count of ancestors through others plus the count of person conclusions plus the count of school conclusions.",
         "mechanical": false,
         "refs": [
           {
@@ -1108,6 +1541,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Reasoning",
             "field": "CountOfGrandparentConclusions",
             "label": "count of grandparent conclusions"
+          },
+          {
+            "table": "Reasoning",
+            "field": "CountOfAncestorsFromParenthoods",
+            "label": "count of ancestors from parenthoods"
+          },
+          {
+            "table": "Reasoning",
+            "field": "CountOfAncestorsThroughOthers",
+            "label": "count of ancestors through others"
           },
           {
             "table": "Reasoning",
@@ -1158,6 +1601,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Reasoning",
             "field": "CountOfContradictions",
             "label": "count of contradictions"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.CountOfPendingAncestries": {
+        "table": "Reasoning",
+        "field": "CountOfPendingAncestries",
+        "kind": "rollup",
+        "rule": "A reasoning's count of pending ancestries is the number of the reasoning's ancestries that are pending.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Ancestries",
+            "field": "IsPending",
+            "label": "is pending"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.IsComplete": {
+        "table": "Reasoning",
+        "field": "IsComplete",
+        "kind": "formula",
+        "rule": "A reasoning is considered a complete if the count of pending ancestries is 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "CountOfPendingAncestries",
+            "label": "count of pending ancestries"
           }
         ],
         "structure": null
@@ -2255,18 +2738,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "DescendantCount",
         "kind": "rollup",
-        "rule": "An individual's descendant count is the number of vw parenthoods closure related to the individual.",
+        "rule": "An individual's descendant count is the number of the individual's ancestries that hold.",
         "mechanical": false,
         "refs": [
           {
-            "table": "vw_parenthoods_closure",
-            "field": "FromId",
-            "label": "from ID"
+            "table": "Ancestries",
+            "field": "Ancestor",
+            "label": "ancestor"
           },
           {
             "table": "Individuals",
             "field": "IndividualId",
             "label": "individual ID"
+          },
+          {
+            "table": "Ancestries",
+            "field": "Holds",
+            "label": "holds"
           }
         ],
         "structure": null
@@ -2275,18 +2763,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "AncestorCount",
         "kind": "rollup",
-        "rule": "An individual's ancestor count is the number of vw parenthoods closure related to the individual.",
+        "rule": "An individual's ancestor count is the number of the individual's ancestries that hold.",
         "mechanical": false,
         "refs": [
           {
-            "table": "vw_parenthoods_closure",
-            "field": "ToId",
-            "label": "to ID"
+            "table": "Ancestries",
+            "field": "Descendant",
+            "label": "descendant"
           },
           {
             "table": "Individuals",
             "field": "IndividualId",
             "label": "individual ID"
+          },
+          {
+            "table": "Ancestries",
+            "field": "Holds",
+            "label": "holds"
           }
         ],
         "structure": null
@@ -3964,6 +4457,1484 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Ancestries.Name": {
+        "table": "Ancestries",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "An ancestry's name is computed as the ancestor label, followed by “ is ancestor of ”, followed by the descendant label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "AncestorLabel",
+            "label": "ancestor label"
+          },
+          {
+            "table": "Ancestries",
+            "field": "DescendantLabel",
+            "label": "descendant label"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.AncestorLabel": {
+        "table": "Ancestries",
+        "field": "AncestorLabel",
+        "kind": "lookup",
+        "rule": "An ancestry's ancestor label — taken from the linked ancestor.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Label",
+            "label": "label"
+          },
+          {
+            "table": "Ancestries",
+            "field": "Ancestor",
+            "label": "ancestor"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.DescendantLabel": {
+        "table": "Ancestries",
+        "field": "DescendantLabel",
+        "kind": "lookup",
+        "rule": "An ancestry's descendant label — taken from the linked descendant.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Label",
+            "label": "label"
+          },
+          {
+            "table": "Ancestries",
+            "field": "Descendant",
+            "label": "descendant"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.SubpropertyIsOn": {
+        "table": "Ancestries",
+        "field": "SubpropertyIsOn",
+        "kind": "lookup",
+        "rule": "An ancestry's subproperty is on when the linked reasoning is on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SubpropertyIsOn",
+            "label": "subproperty is on"
+          },
+          {
+            "table": "Ancestries",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.PairKey": {
+        "table": "Ancestries",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "An ancestry's pair key is computed as the ancestor, followed by “|”, followed by the descendant.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "Ancestor",
+            "label": "ancestor"
+          },
+          {
+            "table": "Ancestries",
+            "field": "Descendant",
+            "label": "descendant"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.HoldingParenthoodCount": {
+        "table": "Ancestries",
+        "field": "HoldingParenthoodCount",
+        "kind": "rollup",
+        "rule": "An ancestry's holding parenthood count is the number of the ancestry's parenthoods that are parent of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Parenthoods",
+            "field": "ParentChildKey",
+            "label": "parent child key"
+          },
+          {
+            "table": "Ancestries",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "Parenthoods",
+            "field": "ParentOfHolds",
+            "label": "parent of holds"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.FollowsFromParenthood": {
+        "table": "Ancestries",
+        "field": "FollowsFromParenthood",
+        "kind": "formula",
+        "rule": "An ancestry is considered to follow a from parenthood if all of the following hold: the subproperty is on flag is set and the holding parenthood count is greater than 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "SubpropertyIsOn",
+            "label": "subproperty is on"
+          },
+          {
+            "table": "Ancestries",
+            "field": "HoldingParenthoodCount",
+            "label": "holding parenthood count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An ancestry is considered to follow a from parenthood if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the subproperty is on flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the holding parenthood count is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "Ancestries.HoldsDirectly": {
+        "table": "Ancestries",
+        "field": "HoldsDirectly",
+        "kind": "formula",
+        "rule": "An ancestry is considered to hold a directly if the IF of the OR of the is stated and the follows from parenthood and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "Ancestries",
+            "field": "FollowsFromParenthood",
+            "label": "follows from parenthood"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.CountOfPathsInRound1": {
+        "table": "Ancestries",
+        "field": "CountOfPathsInRound1",
+        "kind": "rollup",
+        "rule": "An ancestry's count of paths in round1 is the total fires in round1 unit across the ancestry paths related to the ancestry.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "FiresInRound1Unit",
+            "label": "fires in round1 unit"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Whole",
+            "label": "whole"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.HoldsAfterRound1": {
+        "table": "Ancestries",
+        "field": "HoldsAfterRound1",
+        "kind": "formula",
+        "rule": "An ancestry is considered to hold an after round1 if the IF of the OR of the holds directly and the count of paths in round1 is greater than 0 and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsDirectly",
+            "label": "holds directly"
+          },
+          {
+            "table": "Ancestries",
+            "field": "CountOfPathsInRound1",
+            "label": "count of paths in round1"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.CountOfPathsInRound2": {
+        "table": "Ancestries",
+        "field": "CountOfPathsInRound2",
+        "kind": "rollup",
+        "rule": "An ancestry's count of paths in round2 is the total fires in round2 unit across the ancestry paths related to the ancestry.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "FiresInRound2Unit",
+            "label": "fires in round2 unit"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Whole",
+            "label": "whole"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.HoldsAfterRound2": {
+        "table": "Ancestries",
+        "field": "HoldsAfterRound2",
+        "kind": "formula",
+        "rule": "An ancestry is considered to hold an after round2 if the IF of the OR of the holds after round1 and the count of paths in round2 is greater than 0 and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound1",
+            "label": "holds after round1"
+          },
+          {
+            "table": "Ancestries",
+            "field": "CountOfPathsInRound2",
+            "label": "count of paths in round2"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.CountOfPathsInRound3": {
+        "table": "Ancestries",
+        "field": "CountOfPathsInRound3",
+        "kind": "rollup",
+        "rule": "An ancestry's count of paths in round3 is the total fires in round3 unit across the ancestry paths related to the ancestry.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "FiresInRound3Unit",
+            "label": "fires in round3 unit"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Whole",
+            "label": "whole"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.HoldsAfterRound3": {
+        "table": "Ancestries",
+        "field": "HoldsAfterRound3",
+        "kind": "formula",
+        "rule": "An ancestry is considered to hold an after round3 if the IF of the OR of the holds after round2 and the count of paths in round3 is greater than 0 and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound2",
+            "label": "holds after round2"
+          },
+          {
+            "table": "Ancestries",
+            "field": "CountOfPathsInRound3",
+            "label": "count of paths in round3"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.CountOfPathsInRound4": {
+        "table": "Ancestries",
+        "field": "CountOfPathsInRound4",
+        "kind": "rollup",
+        "rule": "An ancestry's count of paths in round4 is the total fires in round4 unit across the ancestry paths related to the ancestry.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "FiresInRound4Unit",
+            "label": "fires in round4 unit"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Whole",
+            "label": "whole"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.HoldsAfterRound4": {
+        "table": "Ancestries",
+        "field": "HoldsAfterRound4",
+        "kind": "formula",
+        "rule": "An ancestry is considered to hold an after round4 if the IF of the OR of the holds after round3 and the count of paths in round4 is greater than 0 and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound3",
+            "label": "holds after round3"
+          },
+          {
+            "table": "Ancestries",
+            "field": "CountOfPathsInRound4",
+            "label": "count of paths in round4"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.CountOfPathsInRound5": {
+        "table": "Ancestries",
+        "field": "CountOfPathsInRound5",
+        "kind": "rollup",
+        "rule": "An ancestry's count of paths in round5 is the total fires in round5 unit across the ancestry paths related to the ancestry.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "FiresInRound5Unit",
+            "label": "fires in round5 unit"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Whole",
+            "label": "whole"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.HoldsAfterRound5": {
+        "table": "Ancestries",
+        "field": "HoldsAfterRound5",
+        "kind": "formula",
+        "rule": "An ancestry is considered to hold an after round5 if the IF of the OR of the holds after round4 and the count of paths in round5 is greater than 0 and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound4",
+            "label": "holds after round4"
+          },
+          {
+            "table": "Ancestries",
+            "field": "CountOfPathsInRound5",
+            "label": "count of paths in round5"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.CountOfPathsInRound6": {
+        "table": "Ancestries",
+        "field": "CountOfPathsInRound6",
+        "kind": "rollup",
+        "rule": "An ancestry's count of paths in round6 is the total fires in round6 unit across the ancestry paths related to the ancestry.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "FiresInRound6Unit",
+            "label": "fires in round6 unit"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Whole",
+            "label": "whole"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.HoldsAfterRound6": {
+        "table": "Ancestries",
+        "field": "HoldsAfterRound6",
+        "kind": "formula",
+        "rule": "An ancestry is considered to hold an after round6 if the IF of the OR of the holds after round5 and the count of paths in round6 is greater than 0 and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound5",
+            "label": "holds after round5"
+          },
+          {
+            "table": "Ancestries",
+            "field": "CountOfPathsInRound6",
+            "label": "count of paths in round6"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.Holds": {
+        "table": "Ancestries",
+        "field": "Holds",
+        "kind": "formula",
+        "rule": "An ancestry is considered to hold if the IF of the holds after round6 and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound6",
+            "label": "holds after round6"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.IsConcluded": {
+        "table": "Ancestries",
+        "field": "IsConcluded",
+        "kind": "formula",
+        "rule": "An ancestry is considered concluded if the IF of the AND of the holds and the stated flag is not set and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "Holds",
+            "label": "holds"
+          },
+          {
+            "table": "Ancestries",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.IsConcludedFromParenthood": {
+        "table": "Ancestries",
+        "field": "IsConcludedFromParenthood",
+        "kind": "formula",
+        "rule": "An ancestry is considered a concluded from parenthood if the IF of the AND of the is concluded and the follows from parenthood and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "IsConcluded",
+            "label": "is concluded"
+          },
+          {
+            "table": "Ancestries",
+            "field": "FollowsFromParenthood",
+            "label": "follows from parenthood"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.IsConcludedThroughOthers": {
+        "table": "Ancestries",
+        "field": "IsConcludedThroughOthers",
+        "kind": "formula",
+        "rule": "An ancestry is considered a concluded through others if the IF of the AND of the is concluded and the follows from parenthood flag is not set and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "IsConcluded",
+            "label": "is concluded"
+          },
+          {
+            "table": "Ancestries",
+            "field": "FollowsFromParenthood",
+            "label": "follows from parenthood"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.CountOfPendingPaths": {
+        "table": "Ancestries",
+        "field": "CountOfPendingPaths",
+        "kind": "rollup",
+        "rule": "An ancestry's count of pending paths is the total pending unit across the ancestry paths related to the ancestry.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "PendingUnit",
+            "label": "pending unit"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Whole",
+            "label": "whole"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "Ancestries.IsPending": {
+        "table": "Ancestries",
+        "field": "IsPending",
+        "kind": "formula",
+        "rule": "An ancestry is considered pending if the count of pending paths is greater than 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "CountOfPendingPaths",
+            "label": "count of pending paths"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.Name": {
+        "table": "AncestryPaths",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "An ancestry path's name is computed as the ancestor label, followed by “ is ancestor of ”, followed by the descendant label, followed by “ through ”, followed by the middle label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "AncestorLabel",
+            "label": "ancestor label"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "DescendantLabel",
+            "label": "descendant label"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "MiddleLabel",
+            "label": "middle label"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.AncestorLabel": {
+        "table": "AncestryPaths",
+        "field": "AncestorLabel",
+        "kind": "lookup",
+        "rule": "An ancestry path's ancestor label — taken from the linked upper.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "AncestorLabel",
+            "label": "ancestor label"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Upper",
+            "label": "upper"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.MiddleLabel": {
+        "table": "AncestryPaths",
+        "field": "MiddleLabel",
+        "kind": "lookup",
+        "rule": "An ancestry path's middle label is the descendant label of the ancestry path's upper.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "DescendantLabel",
+            "label": "descendant label"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Upper",
+            "label": "upper"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.DescendantLabel": {
+        "table": "AncestryPaths",
+        "field": "DescendantLabel",
+        "kind": "lookup",
+        "rule": "An ancestry path's descendant label — taken from the linked lower.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "DescendantLabel",
+            "label": "descendant label"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Lower",
+            "label": "lower"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.TransitiveIsOn": {
+        "table": "AncestryPaths",
+        "field": "TransitiveIsOn",
+        "kind": "lookup",
+        "rule": "An ancestry path's transitive is on when the linked reasoning is on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "TransitiveIsOn",
+            "label": "transitive is on"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.UpperHoldsDirectly": {
+        "table": "AncestryPaths",
+        "field": "UpperHoldsDirectly",
+        "kind": "lookup",
+        "rule": "An ancestry path's upper holds directly when the linked upper is holds directly.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsDirectly",
+            "label": "holds directly"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Upper",
+            "label": "upper"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.LowerHoldsDirectly": {
+        "table": "AncestryPaths",
+        "field": "LowerHoldsDirectly",
+        "kind": "lookup",
+        "rule": "An ancestry path's lower holds directly when the linked lower is holds directly.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsDirectly",
+            "label": "holds directly"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Lower",
+            "label": "lower"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.UpperHoldsAfterRound1": {
+        "table": "AncestryPaths",
+        "field": "UpperHoldsAfterRound1",
+        "kind": "lookup",
+        "rule": "An ancestry path's upper holds after round1 when the linked upper is holds after round1.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound1",
+            "label": "holds after round1"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Upper",
+            "label": "upper"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.LowerHoldsAfterRound1": {
+        "table": "AncestryPaths",
+        "field": "LowerHoldsAfterRound1",
+        "kind": "lookup",
+        "rule": "An ancestry path's lower holds after round1 when the linked lower is holds after round1.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound1",
+            "label": "holds after round1"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Lower",
+            "label": "lower"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.UpperHoldsAfterRound2": {
+        "table": "AncestryPaths",
+        "field": "UpperHoldsAfterRound2",
+        "kind": "lookup",
+        "rule": "An ancestry path's upper holds after round2 when the linked upper is holds after round2.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound2",
+            "label": "holds after round2"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Upper",
+            "label": "upper"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.LowerHoldsAfterRound2": {
+        "table": "AncestryPaths",
+        "field": "LowerHoldsAfterRound2",
+        "kind": "lookup",
+        "rule": "An ancestry path's lower holds after round2 when the linked lower is holds after round2.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound2",
+            "label": "holds after round2"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Lower",
+            "label": "lower"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.UpperHoldsAfterRound3": {
+        "table": "AncestryPaths",
+        "field": "UpperHoldsAfterRound3",
+        "kind": "lookup",
+        "rule": "An ancestry path's upper holds after round3 when the linked upper is holds after round3.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound3",
+            "label": "holds after round3"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Upper",
+            "label": "upper"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.LowerHoldsAfterRound3": {
+        "table": "AncestryPaths",
+        "field": "LowerHoldsAfterRound3",
+        "kind": "lookup",
+        "rule": "An ancestry path's lower holds after round3 when the linked lower is holds after round3.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound3",
+            "label": "holds after round3"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Lower",
+            "label": "lower"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.UpperHoldsAfterRound4": {
+        "table": "AncestryPaths",
+        "field": "UpperHoldsAfterRound4",
+        "kind": "lookup",
+        "rule": "An ancestry path's upper holds after round4 when the linked upper is holds after round4.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound4",
+            "label": "holds after round4"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Upper",
+            "label": "upper"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.LowerHoldsAfterRound4": {
+        "table": "AncestryPaths",
+        "field": "LowerHoldsAfterRound4",
+        "kind": "lookup",
+        "rule": "An ancestry path's lower holds after round4 when the linked lower is holds after round4.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound4",
+            "label": "holds after round4"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Lower",
+            "label": "lower"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.UpperHoldsAfterRound5": {
+        "table": "AncestryPaths",
+        "field": "UpperHoldsAfterRound5",
+        "kind": "lookup",
+        "rule": "An ancestry path's upper holds after round5 when the linked upper is holds after round5.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound5",
+            "label": "holds after round5"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Upper",
+            "label": "upper"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.LowerHoldsAfterRound5": {
+        "table": "AncestryPaths",
+        "field": "LowerHoldsAfterRound5",
+        "kind": "lookup",
+        "rule": "An ancestry path's lower holds after round5 when the linked lower is holds after round5.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "HoldsAfterRound5",
+            "label": "holds after round5"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Lower",
+            "label": "lower"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.UpperHolds": {
+        "table": "AncestryPaths",
+        "field": "UpperHolds",
+        "kind": "lookup",
+        "rule": "An ancestry path's upper holds when the linked upper is holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "Holds",
+            "label": "holds"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Upper",
+            "label": "upper"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.LowerHolds": {
+        "table": "AncestryPaths",
+        "field": "LowerHolds",
+        "kind": "lookup",
+        "rule": "An ancestry path's lower holds when the linked lower is holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "Holds",
+            "label": "holds"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Lower",
+            "label": "lower"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.WholeHolds": {
+        "table": "AncestryPaths",
+        "field": "WholeHolds",
+        "kind": "lookup",
+        "rule": "An ancestry path's whole holds when the linked whole is holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Ancestries",
+            "field": "Holds",
+            "label": "holds"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "Whole",
+            "label": "whole"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestryId",
+            "label": "ancestry ID"
+          }
+        ],
+        "structure": null
+      },
+      "AncestryPaths.FiresInRound1Unit": {
+        "table": "AncestryPaths",
+        "field": "FiresInRound1Unit",
+        "kind": "formula",
+        "rule": "The ancestry path's fires in round1 unit is determined by the following priority:\n1. 1, if all of the following hold: the transitive is on flag is set; the upper holds directly flag is set; and the lower holds directly flag is set;\n2. in all other cases, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "TransitiveIsOn",
+            "label": "transitive is on"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "UpperHoldsDirectly",
+            "label": "upper holds directly"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "LowerHoldsDirectly",
+            "label": "lower holds directly"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "The ancestry path's fires in round1 unit is determined by the following priority:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "all",
+                "children": [
+                  {
+                    "kind": "leaf",
+                    "text": "the transitive is on flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the upper holds directly flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the lower holds directly flag is set"
+                  }
+                ]
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        }
+      },
+      "AncestryPaths.FiresInRound2Unit": {
+        "table": "AncestryPaths",
+        "field": "FiresInRound2Unit",
+        "kind": "formula",
+        "rule": "The ancestry path's fires in round2 unit is determined by the following priority:\n1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round1 flag is set; and the lower holds after round1 flag is set;\n2. in all other cases, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "TransitiveIsOn",
+            "label": "transitive is on"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "UpperHoldsAfterRound1",
+            "label": "upper holds after round1"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "LowerHoldsAfterRound1",
+            "label": "lower holds after round1"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "The ancestry path's fires in round2 unit is determined by the following priority:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "all",
+                "children": [
+                  {
+                    "kind": "leaf",
+                    "text": "the transitive is on flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the upper holds after round1 flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the lower holds after round1 flag is set"
+                  }
+                ]
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        }
+      },
+      "AncestryPaths.FiresInRound3Unit": {
+        "table": "AncestryPaths",
+        "field": "FiresInRound3Unit",
+        "kind": "formula",
+        "rule": "The ancestry path's fires in round3 unit is determined by the following priority:\n1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round2 flag is set; and the lower holds after round2 flag is set;\n2. in all other cases, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "TransitiveIsOn",
+            "label": "transitive is on"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "UpperHoldsAfterRound2",
+            "label": "upper holds after round2"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "LowerHoldsAfterRound2",
+            "label": "lower holds after round2"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "The ancestry path's fires in round3 unit is determined by the following priority:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "all",
+                "children": [
+                  {
+                    "kind": "leaf",
+                    "text": "the transitive is on flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the upper holds after round2 flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the lower holds after round2 flag is set"
+                  }
+                ]
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        }
+      },
+      "AncestryPaths.FiresInRound4Unit": {
+        "table": "AncestryPaths",
+        "field": "FiresInRound4Unit",
+        "kind": "formula",
+        "rule": "The ancestry path's fires in round4 unit is determined by the following priority:\n1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round3 flag is set; and the lower holds after round3 flag is set;\n2. in all other cases, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "TransitiveIsOn",
+            "label": "transitive is on"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "UpperHoldsAfterRound3",
+            "label": "upper holds after round3"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "LowerHoldsAfterRound3",
+            "label": "lower holds after round3"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "The ancestry path's fires in round4 unit is determined by the following priority:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "all",
+                "children": [
+                  {
+                    "kind": "leaf",
+                    "text": "the transitive is on flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the upper holds after round3 flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the lower holds after round3 flag is set"
+                  }
+                ]
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        }
+      },
+      "AncestryPaths.FiresInRound5Unit": {
+        "table": "AncestryPaths",
+        "field": "FiresInRound5Unit",
+        "kind": "formula",
+        "rule": "The ancestry path's fires in round5 unit is determined by the following priority:\n1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round4 flag is set; and the lower holds after round4 flag is set;\n2. in all other cases, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "TransitiveIsOn",
+            "label": "transitive is on"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "UpperHoldsAfterRound4",
+            "label": "upper holds after round4"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "LowerHoldsAfterRound4",
+            "label": "lower holds after round4"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "The ancestry path's fires in round5 unit is determined by the following priority:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "all",
+                "children": [
+                  {
+                    "kind": "leaf",
+                    "text": "the transitive is on flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the upper holds after round4 flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the lower holds after round4 flag is set"
+                  }
+                ]
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        }
+      },
+      "AncestryPaths.FiresInRound6Unit": {
+        "table": "AncestryPaths",
+        "field": "FiresInRound6Unit",
+        "kind": "formula",
+        "rule": "The ancestry path's fires in round6 unit is determined by the following priority:\n1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round5 flag is set; and the lower holds after round5 flag is set;\n2. in all other cases, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "TransitiveIsOn",
+            "label": "transitive is on"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "UpperHoldsAfterRound5",
+            "label": "upper holds after round5"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "LowerHoldsAfterRound5",
+            "label": "lower holds after round5"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "The ancestry path's fires in round6 unit is determined by the following priority:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "all",
+                "children": [
+                  {
+                    "kind": "leaf",
+                    "text": "the transitive is on flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the upper holds after round5 flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the lower holds after round5 flag is set"
+                  }
+                ]
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        }
+      },
+      "AncestryPaths.PendingUnit": {
+        "table": "AncestryPaths",
+        "field": "PendingUnit",
+        "kind": "formula",
+        "rule": "The ancestry path's pending unit is determined by the following priority:\n1. 1, if all of the following hold: the transitive is on flag is set; the upper holds flag is set; the lower holds flag is set; and the whole holds flag is not set;\n2. in all other cases, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "AncestryPaths",
+            "field": "TransitiveIsOn",
+            "label": "transitive is on"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "UpperHolds",
+            "label": "upper holds"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "LowerHolds",
+            "label": "lower holds"
+          },
+          {
+            "table": "AncestryPaths",
+            "field": "WholeHolds",
+            "label": "whole holds"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "The ancestry path's pending unit is determined by the following priority:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "all",
+                "children": [
+                  {
+                    "kind": "leaf",
+                    "text": "the transitive is on flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the upper holds flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the lower holds flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the whole holds flag is not set"
+                  }
+                ]
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        }
+      },
       "GradeLevelRecords.Name": {
         "table": "GradeLevelRecords",
         "field": "Name",
@@ -4351,7 +6322,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Reasoning": [
-        "A reasoning **must** have a label, and record whether it is on; whether it is on; whether it is on; whether it is on; and whether it is on."
+        "A reasoning **must** have a label, and record whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; and whether it is on."
       ],
       "Portraits": [
         "A portrait **must** have a display name; a page; an image; a crop; a width; a height; and a sort order."
@@ -4387,6 +6358,19 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A grandparenthood **must** reference exactly one parenthood as its lower link.",
         "A grandparenthood **must** have a path number."
       ],
+      "Ancestries": [
+        "An ancestry **must** reference exactly one reasoning.",
+        "An ancestry **must** reference exactly one individual as its ancestor.",
+        "An ancestry **must** reference exactly one individual as its descendant.",
+        "An ancestry **must** have a pair number, and record whether it is stated."
+      ],
+      "AncestryPaths": [
+        "An ancestry path **must** reference exactly one reasoning.",
+        "An ancestry path **must** reference exactly one ancestry as its upper.",
+        "An ancestry path **must** reference exactly one ancestry as its lower.",
+        "An ancestry path **must** reference exactly one ancestry as its whole.",
+        "An ancestry path **must** have a path number."
+      ],
       "GradeLevelRecords": [
         "A grade level record **must** reference exactly one reasoning.",
         "A grade level record **must** reference exactly one individual.",
@@ -4406,7 +6390,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "An other property **must** have a label; a property kind; and a sort order, and record whether it has a one current value."
       ],
       "FactPatterns": [
-        "A fact pattern **must** have a kind; a table name; and a sort order."
+        "A fact pattern **must** have a kind; a table name; and a sort order, and record whether it is an addition."
       ],
       "PageTexts": [
         "A page text **must** have a text."
@@ -4428,6 +6412,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Friendships": "friendship",
       "Enrollments": "enrollment",
       "Grandparenthoods": "grandparenthood",
+      "Ancestries": "ancestry",
+      "AncestryPaths": "ancestry path",
       "GradeLevelRecords": "grade level record",
       "RoleRecords": "role record",
       "OtherFacts": "other fact",
@@ -4436,4 +6422,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text"
     }
   }
-}, stamp: "f0451e1becd6592f" };
+}, stamp: "e2135d7066fcdb6b" };

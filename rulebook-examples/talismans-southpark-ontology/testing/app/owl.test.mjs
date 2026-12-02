@@ -1,0 +1,131 @@
+// The ontology as real OWL, out of the app and back into it.
+//
+// The rulebook holds the ontology as rows. More > "Download as OWL" hands the live rows to the platform's
+// orchestration/ontology_owl.py and gives the Turtle an ontologist opens in Protege; "Import OWL" takes such a
+// file in, as unsaved changes. What the platform tool itself guarantees (each mapping line, each refusal, her
+// own Turtle model being a subset of ours) is held by scripts/tests/test_ontology_owl.py; this file holds the
+// app's side: the live rows are what is written, a file goes round trip, an import is a reviewable change and a
+// refusal changes nothing.
+//
+// Run: node --test testing/app/owl.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { PROJECT, startApp, committedHub } from '../her-app/lib.mjs';
+
+const PORT = 43292;
+const REPO = path.resolve(PROJECT, '../..');
+const turtleOf = async (app, query = '') => {
+  const res = await fetch(`http://127.0.0.1:${PORT}/api/owl/ontology.ttl${query}`);
+  if (!res.ok) throw new Error(`GET /api/owl/ontology.ttl${query}: ${(await res.json()).error}`);
+  return { text: await res.text(), type: res.headers.get('content-type'), disposition: res.headers.get('content-disposition') };
+};
+const importTurtle = async (text) => {
+  const res = await fetch(`http://127.0.0.1:${PORT}/api/owl/import`, { method: 'POST', headers: { 'content-type': 'text/turtle' }, body: text });
+  return { ok: res.ok, ...(await res.json()) };
+};
+
+test('the download is the platform tool\'s own writing of the rows, in her IRIs and ours', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT });
+  try {
+    const { text, type, disposition } = await turtleOf(app);
+    assert.match(type, /^text\/turtle/);
+    assert.match(disposition, /^attachment; filename="southpark\.ttl"$/);
+    // The same file the build writes from the committed rulebook (owl/): one writer, the platform's.
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-owl-'));
+    const out = path.join(dir, 'file.ttl');
+    execFileSync('python3', [path.join(REPO, 'orchestration/ontology_owl.py'), 'export', committedHub(), out]);
+    assert.equal(text, fs.readFileSync(out, 'utf8'));
+    // A term her own Turtle model defines keeps her IRI; a term this rebuild coined is in this ontology's namespace.
+    assert.match(text, /@prefix explainer: <https:\/\/southpark-ontology-explainer\.jessica-tali-7056\.chatgpt\.site\/model#> \./);
+    assert.match(text, /@prefix southpark: <https:\/\/effortlessapi\.github\.io\/effortless-rulebooks\/ns\/southpark#> \./);
+    assert.match(text, /explainer:Stan a owl:NamedIndividual, explainer:Person ;/);
+    assert.match(text, /southpark:isGrandparentOf a owl:ObjectProperty ;\n    rdfs:label "is grandparent of" ;\n    owl:propertyChainAxiom \( southpark:isParentOf southpark:isParentOf \) \./);
+    assert.match(text, /southpark:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;/);
+    assert.match(text, /rdfs:subPropertyOf southpark:isAncestorOf, schema:children ;/);
+  } finally { app.stop(); }
+});
+
+test('what is written follows the live rows: a fact stated on the page, and only the axioms of the rules that are on', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT });
+  try {
+    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'attends', object: 'South Park Elementary' });
+    const { text } = await turtleOf(app);
+    assert.match(text, /southpark:Kyle a owl:NamedIndividual ;[^.]*explainer:attends explainer:SouthParkElementary \./s, 'the new fact is in the file');
+    // As a reasoner is asked: with every rule off, no axiom that a rule answers for.
+    const off = (await turtleOf(app, '?switched=1')).text;
+    for (const axiom of ['owl:inverseOf', 'owl:SymmetricProperty', 'owl:TransitiveProperty', 'owl:propertyChainAxiom', 'owl:propertyDisjointWith', 'rdfs:domain', 'rdfs:subPropertyOf southpark:']) {
+      assert.ok(!off.includes(axiom), `${axiom} is written with its rule off`);
+    }
+    assert.match(off, /rdfs:range xsd:integer/, 'what a value is stays: it is no rule\'s to switch');
+    await app.api('POST', '/api/rules/transitive/switch', { on: true });
+    const on = (await turtleOf(app, '?switched=1')).text;
+    assert.ok(on.includes('owl:TransitiveProperty') && !on.includes('owl:inverseOf'));
+  } finally { app.stop(); }
+});
+
+test('a downloaded file imported again changes nothing; an edited one is the matching change, to review', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT });
+  try {
+    const { text } = await turtleOf(app);
+    const same = await importTurtle(text);
+    assert.ok(same.ok, same.error);
+    assert.equal(same.rows, 0, 'the file says what the rows say');
+    assert.equal(same.changes.total, 0);
+
+    // Edited the way an ontologist would in a text editor: a new person, a fact about him, a property made transitive.
+    const edited = text
+      .replace('southpark:Kyle a owl:NamedIndividual ;', 'southpark:Kenny a owl:NamedIndividual ;\n    rdfs:label "Kenny" ;\n    southpark:isFriendOf southpark:Kyle .\n\nsouthpark:Kyle a owl:NamedIndividual ;')
+      .replace('southpark:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty ;', 'southpark:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty, owl:TransitiveProperty ;');
+    assert.notEqual(edited, text);
+    const taken = await importTurtle(edited);
+    assert.ok(taken.ok, taken.error);
+    assert.ok(taken.rows > 0 && taken.changes.total > 0);
+    assert.match(taken.message, /Review/);
+    assert.deepEqual(taken.imported.Things.added, ['Kenny']);
+    const page = await app.api('GET', '/api/page');
+    assert.ok(page.things.some((t) => t.label === 'Kenny'), 'Kenny is in the town');
+    assert.ok(page.facts.some((f) => f.subject_label === 'Kenny' && f.property_label === 'is friend of' && f.object_text === 'Kyle' && f.is_in_effect), 'and his fact is stated');
+    const friend = (await app.api('GET', '/api/admin/tables/Properties')).rows.find((r) => r.PropertyId === 'isFriendOf');
+    assert.equal(friend.IsTransitive, true);
+    assert.ok((await app.api('GET', '/api/admin/changes')).unsavedTotal > 0, 'unsaved, like an Excel import');
+    // The rules read the new axiom at once: Kenny, Kyle and Stan are friends all round (symmetric, then transitive).
+    await app.api('POST', '/api/rules/symmetric/switch', { on: true });
+    const after = (await app.api('POST', '/api/rules/transitive/switch', { on: true })).page;
+    assert.ok(after.edges.some((e) => e.subject_label === 'Kenny' && e.property === 'isFriendOf' && e.object_text === 'Stan' && e.is_conclusion));
+    assert.equal(after.graph.is_complete, true);
+    // And the file written now, imported, is again no change.
+    assert.equal((await importTurtle((await turtleOf(app)).text)).rows, 0, 'a reader\'s unsaved changes are not the file\'s');
+    await app.api('POST', '/api/admin/discard');
+    assert.ok(!(await app.api('GET', '/api/page')).things.some((t) => t.label === 'Kenny'), 'Discard puts the town back');
+  } finally { app.stop(); }
+});
+
+test('a file that says what this ontology cannot hold is refused whole, in words, and nothing changes', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT });
+  try {
+    const { text } = await turtleOf(app);
+    const before = (await app.api('GET', '/api/rows'));
+    const refused = await importTurtle(text + '\nexplainer:Person rdfs:subClassOf [ a owl:Restriction ; owl:onProperty southpark:hasAge ; owl:someValuesFrom xsd:integer ] .\nsouthpark:Marvin owl:sameAs southpark:Randy .\n');
+    assert.equal(refused.ok, false);
+    assert.match(refused.error, /cannot hold/);
+    assert.match(refused.error, /sameAs/);
+    assert.match(refused.error, /nothing was imported/);
+    assert.deepEqual(await app.api('GET', '/api/rows'), before);
+    assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, 0);
+    const notTurtle = await importTurtle('this is not turtle');
+    assert.equal(notTurtle.ok, false);
+  } finally { app.stop(); }
+});
+
+test('the build\'s owl/ file and the published namespace are the export of the committed rulebook', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-owl-'));
+  const out = path.join(dir, 'file.ttl');
+  execFileSync('python3', [path.join(REPO, 'orchestration/ontology_owl.py'), 'export', committedHub(), out]);
+  const expected = fs.readFileSync(out, 'utf8');
+  assert.equal(fs.readFileSync(path.join(PROJECT, 'owl/effortless-rulebook.ttl'), 'utf8'), expected, 'run effortless build (the ontologytoowl step)');
+  assert.equal(fs.readFileSync(path.join(REPO, 'docs/ns/southpark/southpark.ttl'), 'utf8'), expected, 'run python3 tools/publish-namespace.py');
+});

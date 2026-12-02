@@ -25,7 +25,7 @@ test('Tab 1 is one page: her explainer, with the header, on the engine picked th
     assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), "1 · Talisman's explainer");
     assert.equal(await page.run(`document.querySelectorAll('#steps .step').length`), 4, 'four tabs');
     assert.equal(await page.run(`!!document.getElementById('bar').offsetParent && !!document.getElementById('save').offsetParent`), true, 'the engine and Save are on tab 1 too');
-    assert.equal(await page.run(`document.querySelectorAll('#hood-line [data-er-dag]').length`), 3, 'the town in three numbers, each one you can hover');
+    assert.equal(await page.run(`document.querySelectorAll('#hood-line [data-er-dag]').length`), 4, 'the town in four answers (facts, conclusions, consistent, nothing left to conclude), each one you can hover');
     assert.equal(await page.run(`!!document.querySelector('[data-mode], .tools-only, #hood-counts')`), false, 'no second mode of the page');
 
     // Pick OWL in the header: tab 1 is computed by it, and stays on it after a reload.
@@ -34,6 +34,57 @@ test('Tab 1 is one page: her explainer, with the header, on the engine picked th
     await page.run(`(window.before = true, location.href = '/?step=1')`);
     await page.until(`!window.before && document.body.dataset.engine && location.search === ''`, 'tab 1 again');
     assert.equal(await page.run(`document.body.dataset.engine`), 'owl', 'the engine picked is kept');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
+// What this rebuild added to her ontology shows as ours, and with it switched off the page is hers.
+// (2026-12-01: two rules her page does not have, Subproperty and Transitive, and the ancestor they conclude.)
+test('Tab 1 lists the two added rules apart from her five, and marks what they conclude', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env });
+  const page = await openPage(`http://127.0.0.1:${PORT}/`);
+  try {
+    await page.until(`document.querySelectorAll('#rules input[data-rule]').length`, 'her rules');
+    assert.equal(await page.run(`document.querySelectorAll('#rules input[data-rule]').length`), 5, 'her five rules, and no other, in her list');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#added-rules-list .rule-name')].map((e) => e.textContent)`), ['Subproperty', 'Transitive']);
+    assert.equal(await page.run(`!!document.querySelector('#added-rules.effortless-note .effortless-tag') && !document.getElementById('added-rules').hidden`), true, 'tagged as ours');
+    assert.equal(await page.run(`[...document.querySelectorAll('#added-rules-list input')].some((i) => i.checked)`), false, 'switched off, like hers');
+    assert.equal(await page.run(`document.getElementById('incomplete-note').hidden`), true, 'nothing is left to conclude, so nothing says otherwise');
+    assert.match(await page.run(`document.getElementById('hood-line').textContent`), /nothing left to conclude/);
+
+    // Switch both on, as a reader does: Marvin is an ancestor of his grandchildren, and the cards are marked.
+    for (const rule of ['subproperty', 'transitive']) {
+      await page.run(`document.querySelector('#added-rules-list input[data-rule="${rule}"]').click()`);
+      await page.until(`document.querySelector('#added-rules-list input[data-rule="${rule}"]').checked`, `${rule} switched on`);
+    }
+    await page.until(`[...document.querySelectorAll('#inferred li')].some((li) => li.textContent.includes('Marvin is ancestor of Stan'))`, 'the ancestor conclusion');
+    const cards = await page.run(`[...document.querySelectorAll('#inferred li')].map((li) => ({ text: li.textContent, ours: li.classList.contains('effortless-note') }))`);
+    assert.equal(cards.length, 5, 'three parents are ancestors, and Marvin of his two grandchildren');
+    assert.ok(cards.every((c) => c.ours && /is ancestor of/.test(c.text)), 'each is marked as a conclusion of an added rule');
+    assert.ok(cards.some((c) => c.text.includes('Worked out by the transitive rule from “Marvin is ancestor of Randy” and “Randy is ancestor of Stan”.')));
+    assert.equal(await page.run(`document.querySelectorAll('#rules input[data-rule]:checked').length`), 0, 'her five are untouched');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
+// The header's Ask HermiT, and the OWL file in and out, on tab 1 as on the editors.
+test('The header asks HermiT and offers the ontology as OWL', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env });
+  const page = await openPage(`http://127.0.0.1:${PORT}/`, { timeoutMs: 120000 });
+  try {
+    await page.until(`document.getElementById('ask-reasoner') && document.getElementById('ask-reasoner').textContent`, 'the Ask HermiT button');
+    assert.equal(await page.run(`document.getElementById('ask-reasoner').textContent`), 'Ask HermiT');
+    assert.equal(await page.run(`document.getElementById('owl-download').dataset.kind + ' ' + document.getElementById('owl-import-label').dataset.kind`), 'download upload', 'each says what kind of control it is');
+    await page.run(`document.querySelector('#rules input[data-rule="inverse"]').click()`);
+    await page.until(`document.querySelector('#rules input[data-rule="inverse"]').checked`, 'the inverse rule on');
+    await page.run(`document.getElementById('ask-reasoner').click()`);
+    const said = await page.until(`(() => { const t = document.getElementById('conformance').textContent; return t && !t.startsWith('Asking') ? t : ''; })()`, 'HermiT\'s answer');
+    // Where HermiT can be asked it agrees (three child-of conclusions on top of the seven stated links); where it cannot, the page says why.
+    assert.match(said, /HermiT, a description-logic reasoner, read this ontology as OWL and concludes what this page concludes: the same 10 facts hold\.|HermiT could not be asked: /);
   } finally {
     app.stop();
     await page.close();

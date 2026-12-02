@@ -26,17 +26,26 @@ export function patterns(sdlaf) {
   for (const p of rows) {
     const t = sdlaf.tables[p.TableName];
     if (!t) throw new Error(`FactPatterns ${p.FactPatternId} names the table ${p.TableName}, which the SDLAF rulebook does not have`);
-    for (const f of ['SubjectField', 'ObjectField', 'FlagField', 'InEffectField', 'SeqField', 'PropertyField']) {
+    for (const f of ['SubjectField', 'ObjectField', 'FlagField', 'InEffectField', 'SeqField', 'PropertyField', 'WholeField']) {
       if (!blank(p[f]) && !t.byName[p[f]]) throw new Error(`FactPatterns ${p.FactPatternId} names ${p.TableName}.${p[f]}, which the SDLAF rulebook does not have`);
     }
+    // Pairs of rows that meet: where a row starts and ends are fields of the table whose rows are paired.
+    const meets = ['StartField', 'EndField'].filter((f) => !blank(p[f]));
+    if (meets.length === 1 || (!blank(p.WholeField) && !meets.length)) throw new Error(`FactPatterns ${p.FactPatternId}: rows that meet need both a StartField and an EndField`);
+    const source = meets.length ? sdlaf.tables[p.SourceTable] : null;
+    if (meets.length && !source) throw new Error(`FactPatterns ${p.FactPatternId} names the source table ${p.SourceTable}, which the SDLAF rulebook does not have`);
+    for (const f of meets) if (!source.byName[p[f]]) throw new Error(`FactPatterns ${p.FactPatternId} names ${p.SourceTable}.${p[f]}, which the SDLAF rulebook does not have`);
   }
   const of = (kind) => rows.filter((p) => p.Kind === kind);
+  // A link whose table a pairs pattern fills: the rows are candidates, and only its flag can say which is stated.
+  const candidates = new Set(of('pairs').map((p) => p.TableName));
+  for (const p of of('link')) if (candidates.has(p.TableName) && blank(p.FlagField)) throw new Error(`FactPatterns ${p.FactPatternId}: ${p.TableName} holds candidate rows, so a stated fact there needs a FlagField`);
   const one = (kind) => {
     const found = of(kind);
     if (found.length !== 1) throw new Error(`FactPatterns needs exactly one row of kind ${kind}; it has ${found.length}`);
     return found[0];
   };
-  return { rows, of, one, things: one('things'), other: one('other') };
+  return { rows, of, one, things: one('things'), other: one('other'), candidates };
 }
 
 // A stated value as the model's column holds it; undefined when it does not fit the column
@@ -111,8 +120,9 @@ export function project(hub, sdlaf) {
   });
 
   // A link between two individuals is a row; two properties that share a table (a parenthood
-  // stated from either end) are one row with a flag each.
-  const linkTables = [...new Set(P.of('link').map((p) => p.TableName))];
+  // stated from either end) are one row with a flag each. (A table of candidate rows is made
+  // further down: there a link is a flag on the candidate.)
+  const linkTables = [...new Set(P.of('link').map((p) => p.TableName))].filter((name) => !P.candidates.has(name));
   for (const tableName of linkTables) {
     const mine = P.of('link').filter((p) => p.TableName === tableName);
     const first = mine[0];
@@ -146,19 +156,41 @@ export function project(hub, sdlaf) {
     }
   }
 
+  // Candidate rows: every ordered pair of another table's rows (a formula cannot add a row). With a
+  // start and an end, only two rows that meet (the first one's end is the second one's start); with a
+  // whole, only where the source has the row from the first one's start to the second one's end, which
+  // the candidate links to. A fact a candidate table homes (a link pattern on it) is a flag on the
+  // candidate, and the candidate takes the key her ontology gives that fact.
+  for (const p of P.of('pairs')) {
+    const sourceTable = sdlaf.tables[p.SourceTable];
+    const source = out[p.SourceTable];
+    const keyOf = (r) => r[sourceTable.key];
+    const meet = !blank(p.StartField);
+    const wholes = blank(p.WholeField) ? null : new Map(source.map((r) => [`${r[p.StartField]}\n${r[p.EndField]}`, keyOf(r)]));
+    const links = P.of('link').filter((x) => x.TableName === p.TableName);
+    out[p.TableName] = [];
+    source.forEach((upper, i) => source.forEach((lower, j) => {
+      if (i === j || (meet && upper[p.EndField] !== lower[p.StartField])) return;
+      const values = { [p.SubjectField]: keyOf(upper), [p.ObjectField]: keyOf(lower), [p.SeqField]: i * source.length + j + 1 };
+      if (wholes) {
+        const whole = wholes.get(`${upper[p.StartField]}\n${lower[p.EndField]}`);
+        if (whole === undefined) return;
+        values[p.WholeField] = whole;
+      }
+      for (const link of links) {
+        const id = factId(values[link.SubjectField], link.Property, values[link.ObjectField]);
+        values[link.FlagField] = stated.some((r) => r.StatementId === id);
+        if (values[link.FlagField]) claimed.add(id);
+      }
+      const key = links.length ? factId(values[links[0].SubjectField], links[0].Property, values[links[0].ObjectField]) : `${keyOf(upper)} then ${keyOf(lower)}`;
+      out[p.TableName].push(make(p.TableName, key, values));
+    }));
+  }
+
   // Whatever is stated and has no home in the model is carried word for word.
   const o = P.other;
   out[o.TableName] = stated.filter((r) => !claimed.has(r.StatementId)).map((r) => make(o.TableName, r.StatementId,
     { [o.SubjectField]: r.Subject, [o.PropertyField]: r.Property, [o.ObjectField]: r.ObjectThing ?? r.ObjectValue, [o.SeqField]: r.ActivationSeq }));
-
-  // Candidate rows: every ordered pair of another table's rows (a formula cannot add a row).
-  for (const p of P.of('pairs')) {
-    const source = out[p.SourceTable].map((r) => r[sdlaf.tables[p.SourceTable].key]);
-    out[p.TableName] = [];
-    source.forEach((upper, i) => source.forEach((lower, j) => {
-      if (i !== j) out[p.TableName].push(make(p.TableName, `${upper} then ${lower}`, { [p.SubjectField]: upper, [p.ObjectField]: lower, [p.SeqField]: i * source.length + j + 1 }));
-    }));
-  }
 
   // Her rules' switches, and the pictures.
   const switches = {};
@@ -179,7 +211,7 @@ export function project(hub, sdlaf) {
   return out;
 }
 // The properties a pattern gives a table or a column of their own.
-const homedProperties = (P) => new Set(P.rows.filter((p) => !['switch', 'total', 'other', 'properties'].includes(p.Kind) && !blank(p.Property)).map((p) => p.Property));
+const homedProperties = (P) => new Set(P.rows.filter((p) => !['switch', 'total', 'other', 'properties', 'lineage', 'pending'].includes(p.Kind) && !blank(p.Property)).map((p) => p.Property));
 // A row of her Properties table as the model's row of it: the fields the two share by name.
 const propertyValues = (t, r) => Object.fromEntries(t.fields.filter((f) => f.stored && f.name !== t.key && f.relatedTo !== 'Reasoning' && f.name in r).map((f) => [f.name, r[f.name] ?? null]));
 

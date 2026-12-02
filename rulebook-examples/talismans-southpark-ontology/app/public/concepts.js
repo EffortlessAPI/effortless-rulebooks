@@ -136,7 +136,9 @@
           ? line(T('concepts-object-is'), picker('data-retarget="Object"', targetOptions(), p.range || 'Things'))
           : line(T('concepts-value-is'), `<code>${esc(T('concepts-holds-value', { datatype: p.datatype }))}</code>`),
         role === 'relationship' ? line(T('concepts-symmetric'), `<input type="checkbox" data-attribute="IsSymmetric"${a.IsSymmetric ? ' checked' : ''}>`) : '',
+        role === 'relationship' ? line(T('concepts-transitive'), `<input type="checkbox" data-attribute="IsTransitive"${a.IsTransitive ? ' checked' : ''}>`) : '',
         line(T('concepts-inverse-of'), picker('data-attribute="InverseOf"', propertyOptions(name), a.InverseOf, T('concepts-none'))),
+        line(T('concepts-subproperty-of'), `<input type="text" data-attribute="SubPropertyOf" value="${esc(a.SubPropertyOf)}" placeholder="${esc(T('concepts-disjoint-placeholder'))}">`),
         line(T('concepts-chain'), `${picker('data-attribute="ChainFirst"', propertyOptions(), a.ChainFirst, T('concepts-none'))} <i>${esc(T('concepts-chain-then'))}</i> ${picker('data-attribute="ChainSecond"', propertyOptions(), a.ChainSecond, T('concepts-none'))}`),
         line(T('concepts-disjoint-with'), `<input type="text" data-attribute="DisjointWith" value="${esc(a.DisjointWith)}" placeholder="${esc(T('concepts-disjoint-placeholder'))}">`),
         line(T('concepts-user-addable'), `<input type="checkbox" data-attribute="IsUserAddable"${a.IsUserAddable ? ' checked' : ''}>`),

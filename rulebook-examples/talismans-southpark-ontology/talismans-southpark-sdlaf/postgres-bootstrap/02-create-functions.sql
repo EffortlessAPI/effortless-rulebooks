@@ -255,6 +255,16 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM other_facts WHERE reasoning = (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_reasoning_count_of_stated_ancestries
+-- Field: Reasoning.CountOfStatedAncestries
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_stated_ancestries(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM ancestries WHERE reasoning = (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id) AND is_stated = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_reasoning_count_of_stated_facts
 -- Field: Reasoning.CountOfStatedFacts
 -- Type: calculated | DataType: integer | Returns: INTEGER
@@ -262,7 +272,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_count_of_stated_facts(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_stated_parent_of(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_stated_child_of(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_stated_marriages(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_stated_friendships(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_stated_enrollments(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_stated_individual_facts(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_current_grade_levels(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_current_roles(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_other_facts(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_stated_parent_of(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_stated_child_of(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_stated_marriages(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_stated_friendships(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_stated_enrollments(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_stated_ancestries(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_stated_individual_facts(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_current_grade_levels(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_current_roles(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_other_facts(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_count_of_child_of_conclusions
@@ -335,6 +345,26 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_is_school_by_range(erb_r1.individual_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE(erb_r1.is_asserted_school, FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_reasoning_count_of_ancestors_from_parenthoods
+-- Field: Reasoning.CountOfAncestorsFromParenthoods
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_ancestors_from_parenthoods(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM ancestries erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_ancestries_is_concluded(erb_r1.ancestry_id), FALSE) AND COALESCE(calc_ancestries_follows_from_parenthood(erb_r1.ancestry_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_count_of_ancestors_through_others
+-- Field: Reasoning.CountOfAncestorsThroughOthers
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_ancestors_through_others(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM ancestries erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_ancestries_is_concluded(erb_r1.ancestry_id), FALSE) AND COALESCE(NOT (COALESCE(calc_ancestries_follows_from_parenthood(erb_r1.ancestry_id), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_reasoning_count_of_conclusions
 -- Field: Reasoning.CountOfConclusions
 -- Type: calculated | DataType: integer | Returns: INTEGER
@@ -342,7 +372,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_count_of_conclusions(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_child_of_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_parent_of_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_mirrored_marriages(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_mirrored_friendships(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_grandparent_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_person_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_school_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_child_of_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_parent_of_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_mirrored_marriages(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_mirrored_friendships(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_grandparent_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_ancestors_from_parenthoods(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_ancestors_through_others(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_person_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_school_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_count_of_contradictions
@@ -363,6 +393,26 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_reasoning_is_consistent(p_reasoning_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (COALESCE((calc_reasoning_count_of_contradictions(p_reasoning_id))::NUMERIC, 0) = 0)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_count_of_pending_ancestries
+-- Field: Reasoning.CountOfPendingAncestries
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_pending_ancestries(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM ancestries erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (COALESCE((calc_ancestries_count_of_pending_paths(erb_r1.ancestry_id))::NUMERIC, 0) > 0)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_is_complete
+-- Field: Reasoning.IsComplete
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_is_complete(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (COALESCE((calc_reasoning_count_of_pending_ancestries(p_reasoning_id))::NUMERIC, 0) = 0)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_summary
@@ -569,6 +619,24 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_reasoning_disjoint_is_on(p_reasoning_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (SELECT disjoint_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_subproperty_is_on
+-- Helper function: Get SubpropertyIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_subproperty_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT subproperty_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_transitive_is_on
+-- Helper function: Get TransitiveIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_transitive_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT transitive_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_portraits_display_name
@@ -965,7 +1033,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_descendant_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM vw_parenthoods_closure WHERE from_id = (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)))::integer;
+  SELECT ((SELECT COUNT(*) FROM ancestries erb_r1 WHERE ancestor = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (calc_ancestries_holds_after_round6(erb_r1.ancestry_id) = 'true') THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_ancestor_count
@@ -975,7 +1043,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_ancestor_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM vw_parenthoods_closure WHERE to_id = (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)))::integer;
+  SELECT ((SELECT COUNT(*) FROM ancestries erb_r1 WHERE descendant = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (calc_ancestries_holds_after_round6(erb_r1.ancestry_id) = 'true') THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_stated_spouse_count
@@ -1763,6 +1831,576 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_grandparenthoods_holds(p_grandparenthood_id), FALSE) AND COALESCE(COALESCE((SELECT path_number FROM grandparenthoods WHERE grandparenthood_id = p_grandparenthood_id), 0) = COALESCE(calc_grandparenthoods_first_holding_path(p_grandparenthood_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
+-- calc_ancestries_ancestor_label
+-- Field: Ancestries.AncestorLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Label from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_ancestor_label(p_ancestry_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label::text FROM individuals WHERE individual_id = (SELECT ancestor FROM ancestries WHERE ancestry_id = p_ancestry_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_descendant_label
+-- Field: Ancestries.DescendantLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Label from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_descendant_label(p_ancestry_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label::text FROM individuals WHERE individual_id = (SELECT descendant FROM ancestries WHERE ancestry_id = p_ancestry_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_subproperty_is_on
+-- Field: Ancestries.SubpropertyIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: SubpropertyIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_subproperty_is_on(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT subproperty_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM ancestries WHERE ancestry_id = p_ancestry_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_name
+-- Field: Ancestries.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_name(p_ancestry_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT(calc_ancestries_ancestor_label(p_ancestry_id), ' is ancestor of ', calc_ancestries_descendant_label(p_ancestry_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_pair_key
+-- Field: Ancestries.PairKey
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_pair_key(p_ancestry_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT((SELECT NULLIF(ancestor, '') FROM ancestries WHERE ancestry_id = p_ancestry_id), '|', (SELECT NULLIF(descendant, '') FROM ancestries WHERE ancestry_id = p_ancestry_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_holding_parenthood_count
+-- Field: Ancestries.HoldingParenthoodCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_holding_parenthood_count__compute(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM parenthoods erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.parent, ''), '|', NULLIF(erb_r1.child, '')))::text))::text = (SELECT calc_ancestries_pair_key(p_ancestry_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated_as_parent_of, FALSE), FALSE) OR COALESCE((COALESCE(calc_parenthoods_inverse_is_on(erb_r1.parenthood_id), FALSE) AND COALESCE(COALESCE(erb_r1.is_stated_as_child_of, FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_follows_from_parenthood
+-- Field: Ancestries.FollowsFromParenthood
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_follows_from_parenthood(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT ((COALESCE(calc_ancestries_subproperty_is_on(p_ancestry_id), FALSE) AND COALESCE(COALESCE((calc_ancestries_holding_parenthood_count(p_ancestry_id))::NUMERIC, 0) > 0, FALSE)));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_holds_directly
+-- Field: Ancestries.HoldsDirectly
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_holds_directly(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM ancestries WHERE ancestry_id = p_ancestry_id), FALSE), FALSE) OR COALESCE(calc_ancestries_follows_from_parenthood(p_ancestry_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_count_of_paths_in_round1
+-- Field: Ancestries.CountOfPathsInRound1
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_paths_in_round1__compute(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(erb_r1.ancestry_path_id), FALSE) AND COALESCE(calc_ancestry_paths_upper_holds_directly(erb_r1.ancestry_path_id), FALSE) AND COALESCE(calc_ancestry_paths_lower_holds_directly(erb_r1.ancestry_path_id), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM ancestry_paths erb_r1 WHERE whole = p_ancestry_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_holds_after_round1
+-- Field: Ancestries.HoldsAfterRound1
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_holds_after_round1(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_ancestries_holds_directly(p_ancestry_id), FALSE) OR COALESCE(COALESCE((calc_ancestries_count_of_paths_in_round1(p_ancestry_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_count_of_paths_in_round2
+-- Field: Ancestries.CountOfPathsInRound2
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_paths_in_round2__compute(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(erb_r1.ancestry_path_id), FALSE) AND COALESCE((calc_ancestry_paths_upper_holds_after_round1(erb_r1.ancestry_path_id) = 'true'), FALSE) AND COALESCE((calc_ancestry_paths_lower_holds_after_round1(erb_r1.ancestry_path_id) = 'true'), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM ancestry_paths erb_r1 WHERE whole = p_ancestry_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_holds_after_round2
+-- Field: Ancestries.HoldsAfterRound2
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_holds_after_round2(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE((calc_ancestries_holds_after_round1(p_ancestry_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_ancestries_count_of_paths_in_round2(p_ancestry_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_count_of_paths_in_round3
+-- Field: Ancestries.CountOfPathsInRound3
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_paths_in_round3__compute(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(erb_r1.ancestry_path_id), FALSE) AND COALESCE((calc_ancestry_paths_upper_holds_after_round2(erb_r1.ancestry_path_id) = 'true'), FALSE) AND COALESCE((calc_ancestry_paths_lower_holds_after_round2(erb_r1.ancestry_path_id) = 'true'), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM ancestry_paths erb_r1 WHERE whole = p_ancestry_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_holds_after_round3
+-- Field: Ancestries.HoldsAfterRound3
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_holds_after_round3(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE((calc_ancestries_holds_after_round2(p_ancestry_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_ancestries_count_of_paths_in_round3(p_ancestry_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_count_of_paths_in_round4
+-- Field: Ancestries.CountOfPathsInRound4
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_paths_in_round4__compute(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(erb_r1.ancestry_path_id), FALSE) AND COALESCE((calc_ancestry_paths_upper_holds_after_round3(erb_r1.ancestry_path_id) = 'true'), FALSE) AND COALESCE((calc_ancestry_paths_lower_holds_after_round3(erb_r1.ancestry_path_id) = 'true'), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM ancestry_paths erb_r1 WHERE whole = p_ancestry_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_holds_after_round4
+-- Field: Ancestries.HoldsAfterRound4
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_holds_after_round4(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE((calc_ancestries_holds_after_round3(p_ancestry_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_ancestries_count_of_paths_in_round4(p_ancestry_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_count_of_paths_in_round5
+-- Field: Ancestries.CountOfPathsInRound5
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_paths_in_round5__compute(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(erb_r1.ancestry_path_id), FALSE) AND COALESCE((calc_ancestry_paths_upper_holds_after_round4(erb_r1.ancestry_path_id) = 'true'), FALSE) AND COALESCE((calc_ancestry_paths_lower_holds_after_round4(erb_r1.ancestry_path_id) = 'true'), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM ancestry_paths erb_r1 WHERE whole = p_ancestry_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_holds_after_round5
+-- Field: Ancestries.HoldsAfterRound5
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_holds_after_round5(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE((calc_ancestries_holds_after_round4(p_ancestry_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_ancestries_count_of_paths_in_round5(p_ancestry_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_count_of_paths_in_round6
+-- Field: Ancestries.CountOfPathsInRound6
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_paths_in_round6__compute(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(erb_r1.ancestry_path_id), FALSE) AND COALESCE((calc_ancestry_paths_upper_holds_after_round5(erb_r1.ancestry_path_id) = 'true'), FALSE) AND COALESCE((calc_ancestry_paths_lower_holds_after_round5(erb_r1.ancestry_path_id) = 'true'), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM ancestry_paths erb_r1 WHERE whole = p_ancestry_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_holds_after_round6
+-- Field: Ancestries.HoldsAfterRound6
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_holds_after_round6(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE((calc_ancestries_holds_after_round5(p_ancestry_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_ancestries_count_of_paths_in_round6(p_ancestry_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_holds
+-- Field: Ancestries.Holds
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_holds(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (calc_ancestries_holds_after_round6(p_ancestry_id) = 'true') THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_is_concluded
+-- Field: Ancestries.IsConcluded
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_is_concluded(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_ancestries_holds(p_ancestry_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM ancestries WHERE ancestry_id = p_ancestry_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_is_concluded_from_parenthood
+-- Field: Ancestries.IsConcludedFromParenthood
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_is_concluded_from_parenthood(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_ancestries_is_concluded(p_ancestry_id), FALSE) AND COALESCE(calc_ancestries_follows_from_parenthood(p_ancestry_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_is_concluded_through_others
+-- Field: Ancestries.IsConcludedThroughOthers
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_is_concluded_through_others(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_ancestries_is_concluded(p_ancestry_id), FALSE) AND COALESCE(NOT (COALESCE(calc_ancestries_follows_from_parenthood(p_ancestry_id), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_count_of_pending_paths
+-- Field: Ancestries.CountOfPendingPaths
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_pending_paths__compute(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(erb_r1.ancestry_path_id), FALSE) AND COALESCE(calc_ancestry_paths_upper_holds(erb_r1.ancestry_path_id), FALSE) AND COALESCE(calc_ancestry_paths_lower_holds(erb_r1.ancestry_path_id), FALSE) AND COALESCE(NOT (COALESCE(calc_ancestry_paths_whole_holds(erb_r1.ancestry_path_id), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM ancestry_paths erb_r1 WHERE whole = p_ancestry_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestries_is_pending
+-- Field: Ancestries.IsPending
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_is_pending(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (COALESCE((calc_ancestries_count_of_pending_paths(p_ancestry_id))::NUMERIC, 0) > 0)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_ancestor_label
+-- Field: AncestryPaths.AncestorLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: AncestorLabel from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_ancestor_label(p_ancestry_path_id TEXT)
+RETURNS TEXT AS $$
+  SELECT calc_ancestries_ancestor_label((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_middle_label
+-- Field: AncestryPaths.MiddleLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: DescendantLabel from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_middle_label(p_ancestry_path_id TEXT)
+RETURNS TEXT AS $$
+  SELECT calc_ancestries_descendant_label((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_descendant_label
+-- Field: AncestryPaths.DescendantLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: DescendantLabel from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_descendant_label(p_ancestry_path_id TEXT)
+RETURNS TEXT AS $$
+  SELECT calc_ancestries_descendant_label((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_transitive_is_on
+-- Field: AncestryPaths.TransitiveIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: TransitiveIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_transitive_is_on(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT transitive_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_upper_holds_directly
+-- Field: AncestryPaths.UpperHoldsDirectly
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsDirectly from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds_directly(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds_directly((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_lower_holds_directly
+-- Field: AncestryPaths.LowerHoldsDirectly
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsDirectly from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds_directly(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds_directly((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_upper_holds_after_round1
+-- Field: AncestryPaths.UpperHoldsAfterRound1
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound1 from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds_after_round1(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds_after_round1((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_lower_holds_after_round1
+-- Field: AncestryPaths.LowerHoldsAfterRound1
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound1 from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds_after_round1(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds_after_round1((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_upper_holds_after_round2
+-- Field: AncestryPaths.UpperHoldsAfterRound2
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound2 from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds_after_round2(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds_after_round2((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_lower_holds_after_round2
+-- Field: AncestryPaths.LowerHoldsAfterRound2
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound2 from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds_after_round2(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds_after_round2((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_upper_holds_after_round3
+-- Field: AncestryPaths.UpperHoldsAfterRound3
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound3 from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds_after_round3(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds_after_round3((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_lower_holds_after_round3
+-- Field: AncestryPaths.LowerHoldsAfterRound3
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound3 from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds_after_round3(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds_after_round3((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_upper_holds_after_round4
+-- Field: AncestryPaths.UpperHoldsAfterRound4
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound4 from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds_after_round4(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds_after_round4((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_lower_holds_after_round4
+-- Field: AncestryPaths.LowerHoldsAfterRound4
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound4 from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds_after_round4(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds_after_round4((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_upper_holds_after_round5
+-- Field: AncestryPaths.UpperHoldsAfterRound5
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound5 from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds_after_round5(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds_after_round5((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_lower_holds_after_round5
+-- Field: AncestryPaths.LowerHoldsAfterRound5
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HoldsAfterRound5 from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds_after_round5(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds_after_round5((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_upper_holds
+-- Field: AncestryPaths.UpperHolds
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: Holds from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_lower_holds
+-- Field: AncestryPaths.LowerHolds
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: Holds from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_whole_holds
+-- Field: AncestryPaths.WholeHolds
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: Holds from related Ancestries
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_whole_holds(p_ancestry_path_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT calc_ancestries_holds((SELECT whole FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+$$ LANGUAGE sql STABLE;
+
+-- get_ancestries_pair_number
+-- Helper function: Get PairNumber from Ancestries by AncestryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_ancestries_pair_number(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT pair_number FROM ancestries WHERE ancestry_id = p_ancestry_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_ancestries_is_stated
+-- Helper function: Get IsStated from Ancestries by AncestryId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_ancestries_is_stated(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_stated FROM ancestries WHERE ancestry_id = p_ancestry_id);
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_name
+-- Field: AncestryPaths.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_name(p_ancestry_path_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT(calc_ancestry_paths_ancestor_label(p_ancestry_path_id), ' is ancestor of ', calc_ancestry_paths_descendant_label(p_ancestry_path_id), ' through ', calc_ancestry_paths_middle_label(p_ancestry_path_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_fires_in_round1_unit
+-- Field: AncestryPaths.FiresInRound1Unit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_fires_in_round1_unit(p_ancestry_path_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(p_ancestry_path_id), FALSE) AND COALESCE(calc_ancestry_paths_upper_holds_directly(p_ancestry_path_id), FALSE) AND COALESCE(calc_ancestry_paths_lower_holds_directly(p_ancestry_path_id), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_fires_in_round2_unit
+-- Field: AncestryPaths.FiresInRound2Unit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_fires_in_round2_unit(p_ancestry_path_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(p_ancestry_path_id), FALSE) AND COALESCE((calc_ancestry_paths_upper_holds_after_round1(p_ancestry_path_id) = 'true'), FALSE) AND COALESCE((calc_ancestry_paths_lower_holds_after_round1(p_ancestry_path_id) = 'true'), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_fires_in_round3_unit
+-- Field: AncestryPaths.FiresInRound3Unit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_fires_in_round3_unit(p_ancestry_path_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(p_ancestry_path_id), FALSE) AND COALESCE((calc_ancestry_paths_upper_holds_after_round2(p_ancestry_path_id) = 'true'), FALSE) AND COALESCE((calc_ancestry_paths_lower_holds_after_round2(p_ancestry_path_id) = 'true'), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_fires_in_round4_unit
+-- Field: AncestryPaths.FiresInRound4Unit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_fires_in_round4_unit(p_ancestry_path_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(p_ancestry_path_id), FALSE) AND COALESCE((calc_ancestry_paths_upper_holds_after_round3(p_ancestry_path_id) = 'true'), FALSE) AND COALESCE((calc_ancestry_paths_lower_holds_after_round3(p_ancestry_path_id) = 'true'), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_fires_in_round5_unit
+-- Field: AncestryPaths.FiresInRound5Unit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_fires_in_round5_unit(p_ancestry_path_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(p_ancestry_path_id), FALSE) AND COALESCE((calc_ancestry_paths_upper_holds_after_round4(p_ancestry_path_id) = 'true'), FALSE) AND COALESCE((calc_ancestry_paths_lower_holds_after_round4(p_ancestry_path_id) = 'true'), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_fires_in_round6_unit
+-- Field: AncestryPaths.FiresInRound6Unit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_fires_in_round6_unit(p_ancestry_path_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(p_ancestry_path_id), FALSE) AND COALESCE((calc_ancestry_paths_upper_holds_after_round5(p_ancestry_path_id) = 'true'), FALSE) AND COALESCE((calc_ancestry_paths_lower_holds_after_round5(p_ancestry_path_id) = 'true'), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_ancestry_paths_pending_unit
+-- Field: AncestryPaths.PendingUnit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_ancestry_paths_pending_unit(p_ancestry_path_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(calc_ancestry_paths_transitive_is_on(p_ancestry_path_id), FALSE) AND COALESCE(calc_ancestry_paths_upper_holds(p_ancestry_path_id), FALSE) AND COALESCE(calc_ancestry_paths_lower_holds(p_ancestry_path_id), FALSE) AND COALESCE(NOT (COALESCE(calc_ancestry_paths_whole_holds(p_ancestry_path_id), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_grade_level_records_individual_label
 -- Field: GradeLevelRecords.IndividualLabel
 -- Type: lookup | DataType: string | Returns: TEXT
@@ -1937,3 +2575,120 @@ $$ LANGUAGE sql STABLE;
 -- These functions perform reverse FK lookups for inverse-side relationships
 -- ============================================================================
 
+
+-- ============================================================================
+-- SELF-REFERENCING LOOKUPS — memoised evaluation (see 06-refresh-memos.sql)
+-- A table whose lookup reads its own rows recomputes every ancestor row on each
+-- call. The original function is kept as <name>__compute; <name> now returns the
+-- memoised value when present and otherwise falls back to __compute. A write to a
+-- table the value depends on empties the memo (never stale) and refills it through
+-- erb_refresh_memos() once 06-refresh-memos.sql has defined it.
+-- ============================================================================
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_ancestries_count_of_paths_in_round1 (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_paths_in_round1(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_paths_in_round1 WHERE id = p_ancestry_id::text)
+              THEN (SELECT val FROM erb_memo_ancestries_count_of_paths_in_round1 WHERE id = p_ancestry_id::text)
+              ELSE calc_ancestries_count_of_paths_in_round1__compute(p_ancestry_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_ancestries_count_of_paths_in_round2 (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_paths_in_round2(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_paths_in_round2 WHERE id = p_ancestry_id::text)
+              THEN (SELECT val FROM erb_memo_ancestries_count_of_paths_in_round2 WHERE id = p_ancestry_id::text)
+              ELSE calc_ancestries_count_of_paths_in_round2__compute(p_ancestry_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_ancestries_count_of_paths_in_round3 (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_paths_in_round3(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_paths_in_round3 WHERE id = p_ancestry_id::text)
+              THEN (SELECT val FROM erb_memo_ancestries_count_of_paths_in_round3 WHERE id = p_ancestry_id::text)
+              ELSE calc_ancestries_count_of_paths_in_round3__compute(p_ancestry_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_ancestries_count_of_paths_in_round4 (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_paths_in_round4(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_paths_in_round4 WHERE id = p_ancestry_id::text)
+              THEN (SELECT val FROM erb_memo_ancestries_count_of_paths_in_round4 WHERE id = p_ancestry_id::text)
+              ELSE calc_ancestries_count_of_paths_in_round4__compute(p_ancestry_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_ancestries_count_of_paths_in_round5 (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_paths_in_round5(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_paths_in_round5 WHERE id = p_ancestry_id::text)
+              THEN (SELECT val FROM erb_memo_ancestries_count_of_paths_in_round5 WHERE id = p_ancestry_id::text)
+              ELSE calc_ancestries_count_of_paths_in_round5__compute(p_ancestry_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_ancestries_count_of_paths_in_round6 (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_paths_in_round6(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_paths_in_round6 WHERE id = p_ancestry_id::text)
+              THEN (SELECT val FROM erb_memo_ancestries_count_of_paths_in_round6 WHERE id = p_ancestry_id::text)
+              ELSE calc_ancestries_count_of_paths_in_round6__compute(p_ancestry_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_ancestries_holding_parenthood_count (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_ancestries_holding_parenthood_count(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_ancestries_holding_parenthood_count WHERE id = p_ancestry_id::text)
+              THEN (SELECT val FROM erb_memo_ancestries_holding_parenthood_count WHERE id = p_ancestry_id::text)
+              ELSE calc_ancestries_holding_parenthood_count__compute(p_ancestry_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_ancestries_count_of_pending_paths (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_ancestries_count_of_pending_paths(p_ancestry_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_pending_paths WHERE id = p_ancestry_id::text)
+              THEN (SELECT val FROM erb_memo_ancestries_count_of_pending_paths WHERE id = p_ancestry_id::text)
+              ELSE calc_ancestries_count_of_pending_paths__compute(p_ancestry_id) END;
+$$ LANGUAGE sql STABLE;
+
+CREATE OR REPLACE FUNCTION erb_memo_invalidate() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_paths_in_round1) THEN DELETE FROM erb_memo_ancestries_count_of_paths_in_round1; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_paths_in_round2) THEN DELETE FROM erb_memo_ancestries_count_of_paths_in_round2; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_paths_in_round3) THEN DELETE FROM erb_memo_ancestries_count_of_paths_in_round3; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_paths_in_round4) THEN DELETE FROM erb_memo_ancestries_count_of_paths_in_round4; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_paths_in_round5) THEN DELETE FROM erb_memo_ancestries_count_of_paths_in_round5; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_paths_in_round6) THEN DELETE FROM erb_memo_ancestries_count_of_paths_in_round6; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_ancestries_holding_parenthood_count) THEN DELETE FROM erb_memo_ancestries_holding_parenthood_count; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_ancestries_count_of_pending_paths) THEN DELETE FROM erb_memo_ancestries_count_of_pending_paths; END IF;
+  INSERT INTO erb_memo_dirty(id) VALUES (1) ON CONFLICT DO NOTHING;
+  RETURN NULL;
+END $$;
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_dirty (id INTEGER PRIMARY KEY);
+CREATE OR REPLACE FUNCTION erb_memo_refill() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  DELETE FROM erb_memo_dirty;
+  IF to_regproc('erb_refresh_memos') IS NOT NULL THEN PERFORM erb_refresh_memos(); END IF;
+  RETURN NULL;
+END $$;
+DROP TRIGGER IF EXISTS erb_memo_refill ON erb_memo_dirty;
+CREATE CONSTRAINT TRIGGER erb_memo_refill AFTER INSERT ON erb_memo_dirty DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION erb_memo_refill();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON reasoning;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON reasoning FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON portraits;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON individuals;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON individuals FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON parenthoods;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON parenthoods FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON marriages;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON friendships;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON enrollments;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON grandparenthoods;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON ancestries;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON ancestries FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON ancestry_paths;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON ancestry_paths FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON grade_level_records;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON role_records;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_facts;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_properties;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON fact_patterns;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON page_texts;

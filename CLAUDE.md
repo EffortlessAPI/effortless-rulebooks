@@ -91,6 +91,25 @@ further columns, so the concept rulebook opens in the generated editor like any 
 is the build step that writes a project's concept rulebook into a folder of its own (South Park's `concept-rulebook/`); like
 `reset-project-db.py` it is committed executable and takes no arguments.
 
+## The ontology form as real OWL, and a reasoner's reading of it (2026-12-01)
+
+Two tools write and read the DOMAIN a rulebook in the ontology form describes, as the OWL an ontologist opens:
+`oss-ontology-rulebook-to-owl` (classes, properties with `owl:inverseOf`, `rdfs:subPropertyOf`,
+`owl:propertyChainAxiom`, `owl:propertyDisjointWith`, symmetric, transitive, domain and range, the individuals, the
+facts in effect, and the `VocabularyLinks` to outside vocabularies) and `oss-owl-to-ontology-rulebook` (the same file
+back, laid over a base through `ontology_form.inject`; anything the model cannot hold refuses the whole file, by name).
+Both call `orchestration/ontology_owl.py`, the one writer and reader. This is NOT `oss-rulebook-to-owl` /
+`rulebook-to-owl`, which encode any rulebook's tables and formulas as classes and SHACL rules: that one is an
+execution substrate, this one is the ontology itself. A term's IRI is `__meta__` `model_namespace` + its id, unless a
+`VocabularyLinks` row says it IS an outside term. `python3 scripts/tests/test_ontology_owl.py` holds the mapping (and
+that the Turtle model Jessica Talisman's own page offers is a subset of the South Park export).
+
+`orchestration/owl_reasoner.py` hands that file to HermiT (ROBOT in Docker, through the harness's own runner in
+`execution-substrates/owl/take-test.py`) and holds what it entails against the rulebook's `Statements.Holds`, fact for
+fact, with only the axioms of the rules that are switched on. HermiT is the answer key, never an engine. It applies no
+rule itself: what it cannot attribute (a fact that may follow from a self link) it lists as such. The South Park app's
+"Ask HermiT" and `testing/app/owl-reasoner.test.mjs` there are its two callers.
+
 ## Consistency governance
 
 Inconsistency is pruned by working `ConsistencyFindings` to zero — not by editing prose. When you discover a repeatable trap, the fix goes to a place the whole team sees: a rule row + finding rows in the root rulebook, a guard in code, or this file. When you fix a finding, mark its `Status` `fixed` (never delete witnessed rows); when a rule was wrong, correct the rule and record that as a `cr-15` finding. Re-run `python3 scripts/scan-project-slots.py effortless-rulebook/effortless-rulebook.json .` after moving or creating projects; it refreshes `ProjectSlotWitnesses`, preserves finding history, and exits nonzero on malformed or ambiguous project artifacts.
@@ -104,7 +123,7 @@ Every new project must register `rulebooktorulespeak` and end its README with th
 
 ## Local transpiler bus (`127.0.0.1:4242`)
 
-> **All 13 local transpilers are hosted by the effortless CLI itself.** Start
+> **All 15 local transpilers are hosted by the effortless CLI itself.** Start
 > the bus with `effortless serve -port 4242` from the repo root; it serves every
 > tool under `effortless-tools/<name>/` — `oss-postgres-calculated-to-rulebook`,
 > `oss-rulebook-to-python`, `oss-rulebook-to-golang`, `oss-rulebook-to-cobol`,

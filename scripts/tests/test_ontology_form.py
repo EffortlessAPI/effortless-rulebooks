@@ -22,8 +22,10 @@ What holds here:
   and her candidate generator (app/lib/candidates.mjs) names exactly the candidate
   rows her file holds.
 * An edit in the concept rulebook (a new person, a fact, a class, a relationship, a
-  column, a symmetric or an inverse property) is the matching change of the
-  ontology's rows and nothing else changes.
+  column, a symmetric, transitive or inverse property, a broader property) is the
+  matching change of the ontology's rows and nothing else changes.
+* The ontology's links to outside vocabularies are not concepts: they stay as they
+  are, and the links of a thing or a property that is removed go with it.
 * The two tools work under the CLI's script contract, and the output of one fed
   to the other is the input byte for byte.
 
@@ -195,7 +197,10 @@ class SouthParkItself(unittest.TestCase):
         tables = [k for k, v in c.items() if of.is_table(v)]
         self.assertEqual(tables, ["__meta__", "Things", "Person", "School", "isParentOf", "isChildOf",
                                   "isSpouseOf", "isFriendOf", "attends", "hasAge", "isGrandparentOf",
-                                  "Portraits", "ERBTables", "ERBFields"])
+                                  "isAncestorOf", "Portraits", "ERBTables", "ERBFields"])
+        # Her ontology's links to outside vocabularies are not concepts.
+        self.assertIn("VocabularyLinks", TEMPLATE)
+        self.assertFalse({"Vocabularies", "VocabularyLinks"} & set(tables))
 
     def test_the_structure_says_what_it_can(self):
         c = self.concepts
@@ -226,6 +231,11 @@ class SouthParkItself(unittest.TestCase):
         self.assertFalse(tables["isParentOf"]["IsSymmetric"])
         self.assertEqual((tables["isGrandparentOf"]["ChainFirst"], tables["isGrandparentOf"]["ChainSecond"]),
                          ("isParentOf", "isParentOf"))
+        # Transitive is a yes/no attribute like symmetric; a broader property is an axiom cell.
+        self.assertTrue(tables["isAncestorOf"]["IsTransitive"])
+        self.assertFalse(tables["isParentOf"]["IsTransitive"])
+        self.assertEqual((tables["isParentOf"]["SubPropertyOf"], tables["isAncestorOf"]["SubPropertyOf"]),
+                         ("isAncestorOf", None))
         self.assertEqual((tables["Person"]["Label"], tables["Person"]["SortOrder"]), ("Person", 8))
         fields = {r["ERBFieldId"]: r for r in c["ERBFields"]["data"]}
         self.assertEqual([k for k, r in fields.items() if r["Label"]], ["Person.hasGradeLevel", "Person.hasRole"])
@@ -382,7 +392,9 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         prop = stored(after["Properties"])["performsAt"]
         self.assertEqual((prop["PropertyKind"], prop["Label"], prop["HasOneCurrentValue"], prop["DomainClass"],
                           prop["RangeClass"], prop["IsUserAddable"], prop["IsSymmetric"], prop["SortOrder"]),
-                         ("object", "performs at", False, None, "Concert", True, False, 11))
+                         ("object", "performs at", False, None, "Concert", True, False,
+                          max(p["SortOrder"] for p in TEMPLATE["Properties"]["data"]) + 1))
+        self.assertIs(prop["IsTransitive"], False)
         self.assertEqual(d["Statements"], {"+": ["Kyle|performsAt|Lollapalooza"]})
         # And the concept rulebook of that ontology reads the same again (the facts aside:
         # which are in effect is the next build's to compute).
@@ -413,6 +425,40 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         self.assertEqual((axiom["Kind"], axiom["Property"], axiom["First"], axiom["Second"]),
                          ("inverse", "employs", "worksFor", None))
 
+    def test_transitive_and_broader_properties_are_cells_of_erbtables(self):
+        d = self.changed(
+            {"op": "addProperty", "name": "isSiblingOf", "label": "is sibling of"},
+            {"op": "addProperty", "name": "isRelatedTo", "label": "is related to"},
+            {"op": "patch", "table": "ERBTables", "key": "isRelatedTo", "values": {"IsTransitive": True, "IsSymmetric": True}},
+            {"op": "patch", "table": "ERBTables", "key": "isSiblingOf", "values": {"SubPropertyOf": "isRelatedTo"}},
+            {"op": "patch", "table": "ERBTables", "key": "isParentOf", "values": {"SubPropertyOf": "isAncestorOf, isRelatedTo"}},
+            {"op": "patch", "table": "ERBTables", "key": "isAncestorOf", "values": {"IsTransitive": False}})
+        self.assertEqual(d["Properties"]["+"], ["isRelatedTo", "isSiblingOf"])
+        self.assertEqual(d["Properties"]["~"], {"isAncestorOf": {"IsTransitive": (True, False)}})
+        self.assertEqual(d["PropertyAxioms"], {"+": ["subproperty:isParentOf~isRelatedTo", "subproperty:isSiblingOf~isRelatedTo"]})
+        self.assertEqual(sorted(d), ["Properties", "PropertyAxioms"])
+        after = self.after(
+            {"op": "addProperty", "name": "isRelatedTo"},
+            {"op": "patch", "table": "ERBTables", "key": "isRelatedTo", "values": {"IsTransitive": True}},
+            {"op": "patch", "table": "ERBTables", "key": "isParentOf", "values": {"SubPropertyOf": "isAncestorOf, isRelatedTo"}})
+        self.assertIs(stored(after["Properties"])["isRelatedTo"]["IsTransitive"], True)
+        axiom = stored(after["PropertyAxioms"])["subproperty:isParentOf~isRelatedTo"]
+        self.assertEqual((axiom["Kind"], axiom["Property"], axiom["First"], axiom["Second"]),
+                         ("subproperty", "isParentOf", "isRelatedTo", None))
+        # The base's own axiom keeps its place; what the concept rulebook says of it reads back the same.
+        self.assertEqual([a["PropertyAxiomId"] for a in after["PropertyAxioms"]["data"]][-2:],
+                         ["subproperty:isParentOf~isAncestorOf", "subproperty:isParentOf~isRelatedTo"])
+        # A broader property that goes takes the axiom with it, and no other.
+        d = self.changed({"op": "removeTable", "table": "isAncestorOf"})
+        self.assertEqual(d["PropertyAxioms"], {"-": ["subproperty:isParentOf~isAncestorOf"]})
+        self.assertEqual(d["VocabularyLinks"], {"-": ["isAncestorOf~rel:ancestorOf"]})
+        with self.assertRaisesRegex(of.OntologyFormError, "'isCousinOf', which is not a property"):
+            self.after({"op": "patch", "table": "ERBTables", "key": "isParentOf", "values": {"SubPropertyOf": "isCousinOf"}})
+        with self.assertRaisesRegex(of.OntologyFormError, "name each property once"):
+            self.after({"op": "patch", "table": "ERBTables", "key": "isParentOf", "values": {"SubPropertyOf": "isAncestorOf, isAncestorOf"}})
+        with self.assertRaisesRegex(of.OntologyFormError, "itself"):
+            self.after({"op": "patch", "table": "ERBTables", "key": "isParentOf", "values": {"SubPropertyOf": "isParentOf"}})
+
     def test_a_new_column_is_a_property_with_one_current_value(self):
         after = self.after(
             {"op": "addColumn", "table": "Person", "name": "favoriteFood", "label": "favorite food", "datatype": "string"},
@@ -431,7 +477,9 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         self.assertEqual(d["PropertyAxioms"], {"-": ["inverse:isChildOf", "inverse:isParentOf"]})
         self.assertTrue(d["Statements"]["-"])
         self.assertTrue(all("|isChildOf|" in sid for sid in d["Statements"]["-"]))
-        self.assertEqual(sorted(d), ["Properties", "PropertyAxioms", "Statements"])
+        # Its link to an outside vocabulary goes with it; every other link stays.
+        self.assertEqual(d["VocabularyLinks"], {"-": ["isChildOf~schema:parent"]})
+        self.assertEqual(sorted(d), ["Properties", "PropertyAxioms", "Statements", "VocabularyLinks"])
 
     def test_an_individual_removed_takes_what_was_said_of_it(self):
         d = self.changed({"op": "remove", "table": "Things", "key": "Kyle"})
@@ -444,6 +492,7 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         d = self.changed({"op": "removeTable", "table": "School"})
         self.assertEqual(d["Things"], {"-": ["School"]})
         self.assertEqual(d["Properties"], {"~": {"attends": {"RangeClass": ("School", None)}}})
+        self.assertEqual(d["VocabularyLinks"], {"-": ["School~explainer:School", "School~schema:School"]})
 
     def test_what_the_ontology_cannot_hold_is_refused_in_words(self):
         def broken(change, message):
@@ -459,8 +508,8 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         broken(lambda c: c["Person"]["schema"].append({"name": "Twice", "type": "calculated", "datatype": "integer",
                                                         "formula": "={{hasGradeLevel}} * 2"}),
                "no place for a formula")
-        broken(lambda c: c["ERBTables"]["schema"].append({"name": "IsTransitive", "type": "raw", "datatype": "boolean"}),
-               "the model has no IsTransitive")
+        broken(lambda c: c["ERBTables"]["schema"].append({"name": "IsFunctional", "type": "raw", "datatype": "boolean"}),
+               "the model has no IsFunctional")
         broken(lambda c: c["ERBTables"]["data"][3].update(InverseOf="isSiblingOf"),
                "'isSiblingOf', which is not a property")
         broken(lambda c: c["ERBFields"]["schema"].pop(), "ERBFields lacks DisjointWith")

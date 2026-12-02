@@ -10,6 +10,9 @@
 //
 // Run: node --test testing/app/two-rulebooks.test.mjs   (both projects built)
 // Nothing here writes a rulebook file or a database.
+// The rulebooks are the ones the repo commits. SOUTHPARK_HUB and SOUTHPARK_SDLAF name other copies (the files
+// being worked on, before they are committed):
+//   SOUTHPARK_SDLAF=talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json node --test testing/app/two-rulebooks.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -25,9 +28,17 @@ import { PROJECT, startApp, committed, committedHub } from '../her-app/lib.mjs';
 
 const REPO = path.resolve(PROJECT, '../..');
 const SDLAF_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
-// SOUTHPARK_HUB points the tests at another copy of the ontology rulebook; by default both are the files as the repo commits them.
-const HUB = process.env.SOUTHPARK_HUB || committedHub();
-const SDLAF = committed('talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json');
+const HUB = process.env.SOUTHPARK_HUB ? path.resolve(process.env.SOUTHPARK_HUB) : committedHub();
+const SDLAF = process.env.SOUTHPARK_SDLAF ? path.resolve(process.env.SOUTHPARK_SDLAF) : committed('talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json');
+// A folder with a copy of the ontology rulebook for an app to run on. The app copies the committed model beside it
+// by itself; a model named by SOUTHPARK_SDLAF is put there first, so the app runs on that one.
+function appFolder(name) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), name));
+  const hubFile = path.join(dir, path.basename(HUB)), modelFile = path.join(dir, path.basename(SDLAF));
+  fs.copyFileSync(HUB, hubFile);
+  if (process.env.SOUTHPARK_SDLAF) fs.copyFileSync(SDLAF, modelFile);
+  return { dir, hubFile, modelFile };
+}
 
 // Both rulebooks as temporary copies, each with its own generated TypeScript as the engine.
 function world() {
@@ -97,14 +108,96 @@ test('every rule, on its own and all together, concludes the same in both', asyn
   const w = world();
   await w.explainer.runScenario(w.hers, 'reset-original');
   const rules = w.hub.rows('Rules').map((r) => r.RuleId);
-  const expected = { inverse: 3, symmetric: 2, chain: 2, domain: 1, disjoint: 0 };
+  // Her five, and the two this rebuild added: a parent is an ancestor (three parents), and an ancestor of an ancestor
+  // is an ancestor (alone it has nothing to start from).
+  const expected = { inverse: 3, symmetric: 2, chain: 2, domain: 1, disjoint: 0, subproperty: 3, transitive: 0 };
+  assert.deepEqual(rules.slice().sort(), Object.keys(expected).sort(), 'the rules her ontology has');
   for (const rule of rules) {
     for (const r of rules) w.explainer.switchRule(r, r === rule);
     const now = await agree(w, `with only ${rule} on`);
     assert.equal(now.counts[1], expected[rule], `${rule} alone`);
   }
+  for (const r of rules) w.explainer.switchRule(r, !w.hub.need('Rules', r).IsAddition);
+  assert.deepEqual((await agree(w, 'with her five rules on')).counts, [10, 8, 0]);
   for (const r of rules) w.explainer.switchRule(r, true);
-  assert.deepEqual((await agree(w, 'with every rule on')).counts, [10, 8, 0]);
+  // Three parents and Marvin's two grandchildren are ancestors too.
+  assert.deepEqual((await agree(w, 'with every rule on')).counts, [10, 13, 0]);
+});
+
+// The two rules this rebuild added. The model has no closure to lean on (its workbook cannot close over a computed
+// column), so, like her ontology, it applies the Transitive rule in rounds over candidate rows: this is where the two
+// are held to each other on it, with what the answer must be worked out here a third way.
+test('a line of five parents: Subproperty, Transitive and Inverse in every combination, and ancestors stated outright', async () => {
+  const w = world();
+  await w.explainer.runScenario(w.hers, 'reset-original');
+  // Marvin > Randy > Stan is hers. Stan > Kenny > Butters > Wendy makes it a line of five parents; one link is stated
+  // from the child's end, so it is a parent link only while the Inverse rule is on.
+  await w.explainer.addFact(w.hers, { subject: 'Stan', property: 'isParentOf', object: 'Kenny' });
+  await w.explainer.addFact(w.hers, { subject: 'Butters', property: 'isChildOf', object: 'Kenny' });
+  await w.explainer.addFact(w.hers, { subject: 'Butters', property: 'isParentOf', object: 'Wendy' });
+  const parents = [['Marvin', 'Randy'], ['Randy', 'Stan'], ['Randy', 'Shelly'], ['Stan', 'Kenny'], ['Butters', 'Wendy']];
+  const fromChild = [['Kenny', 'Butters']];
+  // What follows, worked out here: the parent links that hold, and with the Transitive rule everything they lead to.
+  const mustBe = ({ inverse, subproperty, transitive }, stated = []) => {
+    const base = [...stated, ...(subproperty ? [...parents, ...(inverse ? fromChild : [])] : [])];
+    const reach = new Map();
+    for (const [a, b] of base) reach.set(a, new Set([...(reach.get(a) || []), b]));
+    if (transitive) {
+      for (let grew = true; grew;) {
+        grew = false;
+        for (const [a, below] of reach) for (const b of [...below]) for (const c of reach.get(b) || []) if (c !== a && !below.has(c)) { below.add(c); grew = true; }
+      }
+    }
+    const said = new Set(stated.map(([a, b]) => `${a}|isAncestorOf|${b}`));
+    return [...reach].flatMap(([a, below]) => [...below].map((b) => `${a}|isAncestorOf|${b}`)).filter((id) => !said.has(id)).sort();
+  };
+  const ancestors = (now) => now.conclusions.filter((id) => id.includes('|isAncestorOf|'));
+  for (const inverse of [false, true]) for (const subproperty of [false, true]) for (const transitive of [false, true]) {
+    for (const [rule, on] of Object.entries({ inverse, subproperty, transitive })) w.explainer.switchRule(rule, on);
+    const now = await agree(w, `with inverse ${inverse}, subproperty ${subproperty}, transitive ${transitive}`);
+    assert.deepEqual(ancestors(now), mustBe({ inverse, subproperty, transitive }), `the ancestors with inverse ${inverse}, subproperty ${subproperty}, transitive ${transitive}`);
+  }
+  // Everything on: fifteen pairs along the line of six, and Shelly under Randy and Marvin.
+  const all = ancestors(await agree(w, 'with the three rules on'));
+  assert.equal(all.length, 17);
+  assert.ok(all.includes('Marvin|isAncestorOf|Wendy'), 'the far end of the line, five parents away');
+  const P = patterns(w.sdlaf);
+  for (const pending of P.of('pending')) {
+    const [row] = await w.model.read(pending.TableName, [pending.ObjectField]);
+    assert.equal(Number(row[pending.ObjectField]), 0, 'the model says nothing is left to conclude');
+  }
+  // Both tell the conclusions apart by rule the same way: a parent (Subproperty) or an ancestor of an ancestor (Transitive).
+  const rows = await w.model.answers();
+  const byRule = Object.fromEntries(P.of('conclusion').filter((x) => x.Property === 'isAncestorOf').map((x) => [x.Rule, rows[x.TableName].filter((r) => r[x.FlagField] === true).length]));
+  assert.deepEqual(byRule, { subproperty: 6, transitive: 11 });
+
+  // An ancestor stated outright, from the model's side: it is her fact, and the Transitive rule reads it.
+  const home = P.of('link').find((x) => x.Property === 'isAncestorOf');
+  const flag = (a, b, on) => ({ op: 'patch', table: home.TableName, key: `${a}|isAncestorOf|${b}`, values: { [home.FlagField]: on } });
+  await w.both.edit(w.hers, [flag('Kyle', 'Marvin', true)]);
+  let now = await agree(w, 'after the model stated that Kyle is an ancestor of Marvin');
+  assert.ok(now.inEffect.includes('Kyle|isAncestorOf|Marvin'), 'her ontology states it');
+  assert.equal(w.hub.need('Statements', 'Kyle|isAncestorOf|Marvin').IsStated, true);
+  assert.deepEqual(ancestors(now), mustBe({ inverse: true, subproperty: true, transitive: true }, [['Kyle', 'Marvin']]));
+  assert.ok(ancestors(now).includes('Kyle|isAncestorOf|Wendy'), 'and Kyle is an ancestor of the whole line');
+  // And one from her side (the ontology form can state it; her own form does not offer the property).
+  const next = await w.explainer.nextNumbers(w.hers);
+  w.explainer.stateFact(next, 'Wendy', w.hub.need('Properties', 'isAncestorOf'), 'Shelly', null);
+  now = await agree(w, 'after her ontology stated that Wendy is an ancestor of Shelly');
+  assert.equal(w.both.level().get(home.TableName, 'Wendy|isAncestorOf|Shelly')[home.FlagField], true, 'the model has it as a stated ancestry');
+  assert.deepEqual(ancestors(now), mustBe({ inverse: true, subproperty: true, transitive: true }, [['Kyle', 'Marvin'], ['Wendy', 'Shelly']]));
+  assert.deepEqual(w.sdlaf.rows('OtherFacts'), [], 'nothing is carried word for word: a stated ancestor has a home');
+  assert.equal((await state(w.hub, w.sdlaf, { explainer: w.explainer, engine: w.hers, syncCandidates })).wrote, 0, 'stating the model back changes nothing');
+  // With only the Transitive rule, the stated ancestors are all it has: nothing follows from two that do not meet.
+  w.explainer.switchRule('subproperty', false);
+  now = await agree(w, 'with the Subproperty rule off');
+  assert.deepEqual(ancestors(now), []);
+  // Taken back from the model's side, it is taken back in her ontology.
+  w.explainer.switchRule('subproperty', true);
+  await w.both.edit(w.hers, [flag('Kyle', 'Marvin', false), flag('Wendy', 'Shelly', false)]);
+  now = await agree(w, 'after both were taken back');
+  assert.equal(w.hub.need('Statements', 'Kyle|isAncestorOf|Marvin').IsStated, false);
+  assert.equal(ancestors(now).length, 17);
 });
 
 test('her own clicks, in any order: the model follows every one', async () => {
@@ -124,9 +217,15 @@ test('her own clicks, in any order: the model follows every one', async () => {
       const listed = w.hub.rows('Statements').filter((r) => r.IsListed);
       const row = c.pick(listed);
       await w.explainer.switchFact(w.hers, row.StatementId, !row.IsStated); did = `switch ${row.StatementId} ${row.IsStated ? 'on' : 'off'}`;
-    } else if (roll < 0.95) {
+    } else if (roll < 0.92) {
       const rule = c.pick(w.hub.rows('Rules'));
       w.explainer.switchRule(rule.RuleId, !rule.IsEnabled); did = `rule ${rule.RuleId}`;
+    } else if (roll < 0.96) {
+      // An ancestor stated outright, as the ontology form states it (her own form does not offer the property).
+      const cast = w.hub.rows('Things').filter((t) => t.Kind === 'individual').map((t) => t.ThingId);
+      const [a, b] = [c.pick(cast), c.pick(cast)];
+      if (a === b) continue;
+      w.explainer.stateFact(await w.explainer.nextNumbers(w.hers), a, w.hub.need('Properties', 'isAncestorOf'), b, null); did = `state ${a} isAncestorOf ${b}`;
     } else {
       const id = c.pick(['stan-grade-five', 'stan-leaves-school', 'all']);
       await w.explainer.runScenario(w.hers, id); did = `scenario ${id}`;
@@ -230,9 +329,7 @@ test('the SDLAF rulebook file holds her facts as the ontology rulebook file stat
 // The running app: three views of one town
 // ---------------------------------------------------------------------------
 test('a change made in any view of the app shows in the others, Save keeps it as one version, and Make v1 writes both rulebooks', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-views-'));
-  const hubFile = path.join(dir, path.basename(HUB)), modelFile = path.join(dir, path.basename(SDLAF));
-  fs.copyFileSync(HUB, hubFile);
+  const { hubFile, modelFile } = appFolder('southpark-views-');
   // The model's own database is never opened here: every request names the TypeScript engine.
   const app = await startApp({ port: 43299, engine: 'typescript', env: { RULEBOOK_PATH: hubFile, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
   const world = (town) => town.tables.Reasoning.rows[0];
@@ -272,6 +369,15 @@ test('a change made in any view of the app shows in the others, Save keeps it as
     const statements = await app.api('GET', '/api/admin/tables/Statements');
     assert.equal(statements.rows.find((r) => r.StatementId === 'Kenny|hasAge|9').IsStated, true);
 
+    // The two rules this rebuild added, switched on in the town: her page has them ticked (apart from her five), and
+    // draws the ancestors they conclude.
+    const added = await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { SubpropertyIsOn: true, TransitiveIsOn: true } }] });
+    assert.ok(added.view.conclusions.includes('Marvin|isAncestorOf|Kenny'), 'Marvin > Randy > Shelly > Kenny: the town concludes the ancestor three parents away');
+    const withAncestors = await app.api('GET', '/api/page');
+    assert.deepEqual(withAncestors.addedRules.map((r) => [r.rule_id, r.is_enabled]), [['subproperty', true], ['transitive', true]]);
+    assert.ok(withAncestors.edges.some((e) => e.statement_id === 'Marvin|isAncestorOf|Kenny' && e.is_conclusion), 'and so does her graph');
+    assert.equal(withAncestors.graph.count_of_conclusions, added.view.tables.Reasoning.rows[0].CountOfConclusions);
+
     // An edit her ontology cannot take changes nothing anywhere.
     await assert.rejects(() => app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Individuals', key: 'Kenny', values: { Age: 10 } },
       { op: 'insert', table: 'OtherFacts', values: { OtherFactId: 'x', Reasoning: 'south-park', Subject: 'Kenny', Property: 'ownsDog', ObjectText: 'Sparky', StatedSeq: 99 } }] }), /no property ownsDog/);
@@ -307,31 +413,43 @@ function ensureModelTestDatabase() {
   execFileSync('bash', [path.join(SDLAF_DIR, 'postgres-bootstrap', 'reset-rulebook-db.sh'), MODEL_TEST_DATABASE_URL], { cwd: SDLAF_DIR, stdio: 'ignore' });
 }
 
-// Found 2026-11-28: the model has a closure field (Parenthoods.AncestryClosure), which Postgres
-// writes as a view of its own, not as a column of vw_parenthoods. The app's Postgres engine asked
-// the view for a column per field and refused the whole database ("vw_parenthoods has no column
-// for Parenthoods.AncestryClosure"). The ontology rulebook has no closure, so nothing had met it.
-test('the model on Postgres: the app reads it, closure and all, and its engines agree', async () => {
+// The model on its own database, as the app reads it. (Until 2026-12-01 the model kept a closure of parenthood for
+// its descendant counts, which is how the app's Postgres engine learned that a closure is a view of its own and no
+// column, 2026-11-28. The counts are now what the Subproperty and Transitive rules conclude, in rounds, as in her
+// ontology: a closure's edges would have to be the parenthoods that hold, which is computed.)
+test('the model on Postgres: the app reads it, and its engines agree on every value, the two added rules and a line of five parents included', async () => {
   ensureModelTestDatabase();
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-model-pg-'));
-  const hubFile = path.join(dir, path.basename(HUB));
-  fs.copyFileSync(HUB, hubFile);
+  const { hubFile } = appFolder('southpark-model-pg-');
   const app = await startApp({ port: 43299, engine: 'postgres', env: { RULEBOOK_PATH: hubFile, SDLAF_DATABASE_URL: MODEL_TEST_DATABASE_URL } });
+  const parenthood = (parent, child, fromParent = true) => ({ op: 'insert', table: 'Parenthoods', values: { ParenthoodId: `new-${parent}-${child}`, Reasoning: 'south-park', Parent: parent, Child: child, IsStatedAsParentOf: fromParent, IsStatedAsChildOf: !fromParent } });
   try {
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: true, SymmetricIsOn: true, ChainIsOn: true, DomainRangeIsOn: true, DisjointIsOn: true } },
       { op: 'insert', table: 'Marriages', values: { MarriageId: 'new', Reasoning: 'south-park', PartnerA: 'Stan', PartnerB: 'Randy' } }] });
-    const town = await app.api('GET', '/api/sdlaf');
+    let town = await app.api('GET', '/api/sdlaf');
     assert.equal(town.engine, 'postgres');
     assert.equal(town.tables.Reasoning.rows[0].Summary, '11 stated facts, 9 conclusions, 1 contradictions');
     assert.deepEqual(town.contradictions, ['Randy|isParentOf|Stan~isSpouseOf']);
-    const marvin = town.tables.Individuals.rows.find((r) => r.IndividualId === 'Marvin');
-    assert.deepEqual([marvin.DescendantCount, marvin.GrandchildCount, marvin.Age], [3, 2, null], 'the closure is counted, and a blank age stays blank');
+    let marvin = town.tables.Individuals.rows.find((r) => r.IndividualId === 'Marvin');
+    assert.deepEqual([marvin.DescendantCount, marvin.GrandchildCount, marvin.Age], [0, 2, null], 'no descendants until the two added rules are on, and a blank age stays blank');
+
+    // The two added rules, and three more parents: Marvin > Randy > Stan > Kyle > Sharon > Shelly, the last link stated from the child's end.
+    const edited = await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { SubpropertyIsOn: true, TransitiveIsOn: true } },
+      parenthood('Stan', 'Kyle'), parenthood('Kyle', 'Sharon'), parenthood('Sharon', 'Shelly', false)] });
+    town = edited.view;
+    marvin = town.tables.Individuals.rows.find((r) => r.IndividualId === 'Marvin');
+    assert.equal(marvin.DescendantCount, 5, 'everybody down the line');
+    assert.equal(town.tables.Individuals.rows.find((r) => r.IndividualId === 'Shelly').AncestorCount, 5);
+    assert.ok(town.conclusions.includes('Marvin|isAncestorOf|Shelly'));
+    assert.equal(town.tables.Reasoning.rows[0].IsComplete, true);
+    // Her ontology, on its own engine, concludes the same number.
+    assert.equal((await app.api('GET', '/api/page')).graph.count_of_conclusions, town.tables.Reasoning.rows[0].CountOfConclusions);
+
     const compared = await app.api('POST', '/api/sdlaf/conformance');
     const ids = compared.engines.map((e) => e.id);
     assert.ok(ids.includes('postgres') && ids.includes('typescript'), `compared ${ids.join(', ')}`);
-    assert.ok(compared.cells > 400);
+    assert.ok(compared.cells > 7000, `${compared.cells} values compared`);
     assert.equal(compared.missingRowCount, 0);
-    // All three agree on every value, the closure's counts included.
+    // All three agree on every value.
     assert.ok(ids.includes('owl'), `compared ${ids.join(', ')}; skipped ${JSON.stringify(compared.skipped)}`);
     assert.deepEqual(compared.differing, []);
   } finally {
@@ -371,9 +489,7 @@ async function job(base, kind, body) {
 }
 
 test('the model goes to Excel and comes back: a cell changed there is a fact changed on her page', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-model-xlsx-'));
-  const hubFile = path.join(dir, path.basename(HUB));
-  fs.copyFileSync(HUB, hubFile);
+  const { dir, hubFile } = appFolder('southpark-model-xlsx-');
   const port = 43299, base = `http://127.0.0.1:${port}`;
   const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: hubFile, XLSX_IMPORT_TIMEOUT_MS: '90000', SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
   try {

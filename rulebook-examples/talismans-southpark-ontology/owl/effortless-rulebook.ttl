@@ -1,0 +1,132 @@
+# Talisman's South Park ontology explainer, with a rulebook underneath
+# Generated from the rulebook by orchestration/ontology_owl.py (oss-ontology-rulebook-to-owl).
+# Change the rulebook, not this file.
+
+@prefix southpark: <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#> .
+@prefix explainer: <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#> .
+@prefix schema: <https://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rel: <http://purl.org/vocab/relationship/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark> a owl:Ontology ;
+    rdfs:label "Talisman's South Park ontology explainer, with a rulebook underneath" ;
+    rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool oss-ontology-rulebook-to-owl: every class, property, axiom and fact here is a row of that rulebook. The rulebook is a rebuild of https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/, the work of Jessica Talisman, Intentional Arrangement: this file was written from the rebuild and is not the author's own." ;
+    dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> .
+
+dcterms:source a owl:AnnotationProperty .
+
+# Classes
+
+explainer:Person a owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:subClassOf schema:Person, foaf:Person .
+
+explainer:School a owl:Class ;
+    rdfs:label "School" ;
+    rdfs:subClassOf schema:School .
+
+# Properties
+
+southpark:isParentOf a owl:ObjectProperty ;
+    rdfs:label "is parent of" ;
+    owl:inverseOf southpark:isChildOf ;
+    rdfs:subPropertyOf southpark:isAncestorOf, schema:children ;
+    owl:propertyDisjointWith southpark:isSpouseOf .
+
+southpark:isChildOf a owl:ObjectProperty ;
+    rdfs:label "is child of" ;
+    owl:inverseOf southpark:isParentOf ;
+    rdfs:subPropertyOf schema:parent .
+
+southpark:isSpouseOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "is spouse of" ;
+    rdfs:subPropertyOf schema:spouse, rel:spouseOf .
+
+southpark:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "is friend of" ;
+    rdfs:subPropertyOf foaf:knows, rel:friendOf .
+
+explainer:attends a owl:ObjectProperty ;
+    rdfs:label "attends" ;
+    rdfs:domain explainer:Person ;
+    rdfs:range explainer:School .
+
+southpark:hasAge a owl:DatatypeProperty ;
+    rdfs:label "has age" ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf foaf:age .
+
+explainer:hasGradeLevel a owl:DatatypeProperty ;
+    rdfs:label "has grade level" ;
+    rdfs:domain explainer:Person ;
+    rdfs:range xsd:integer .
+
+explainer:hasRole a owl:DatatypeProperty ;
+    rdfs:label "has role" ;
+    rdfs:domain explainer:Person ;
+    rdfs:range xsd:string .
+
+southpark:isGrandparentOf a owl:ObjectProperty ;
+    rdfs:label "is grandparent of" ;
+    owl:propertyChainAxiom ( southpark:isParentOf southpark:isParentOf ) .
+
+southpark:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "is ancestor of" ;
+    rdfs:subPropertyOf rel:ancestorOf .
+
+# Terms of other vocabularies that the links above name
+
+foaf:Person a owl:Class .
+schema:Person a owl:Class .
+schema:School a owl:Class .
+foaf:age a owl:DatatypeProperty .
+rel:ancestorOf a owl:ObjectProperty .
+rel:friendOf a owl:ObjectProperty .
+rel:spouseOf a owl:ObjectProperty .
+foaf:knows a owl:ObjectProperty .
+schema:children a owl:ObjectProperty .
+schema:parent a owl:ObjectProperty .
+schema:spouse a owl:ObjectProperty .
+
+# Individuals, and the facts stated about each
+
+southpark:Marvin a owl:NamedIndividual ;
+    rdfs:label "Marvin" ;
+    rdfs:seeAlso <https://southpark.fandom.com/wiki/Marvin_Marsh> ;
+    southpark:isParentOf southpark:Randy .
+
+southpark:Randy a owl:NamedIndividual ;
+    rdfs:label "Randy" ;
+    rdfs:seeAlso <https://southpark.fandom.com/wiki/Randy_Marsh> ;
+    southpark:isParentOf explainer:Stan, southpark:Shelly ;
+    southpark:isSpouseOf southpark:Sharon .
+
+southpark:Sharon a owl:NamedIndividual ;
+    rdfs:label "Sharon" ;
+    rdfs:seeAlso <https://southpark.fandom.com/wiki/Sharon_Marsh> .
+
+explainer:Stan a owl:NamedIndividual, explainer:Person ;
+    rdfs:label "Stan" ;
+    rdfs:seeAlso <https://southpark.fandom.com/wiki/Stan_Marsh> ;
+    southpark:isFriendOf southpark:Kyle ;
+    explainer:attends explainer:SouthParkElementary ;
+    southpark:hasAge "10"^^xsd:integer ;
+    explainer:hasGradeLevel "4"^^xsd:integer ;
+    explainer:hasRole "Student"^^xsd:string .
+
+southpark:Shelly a owl:NamedIndividual ;
+    rdfs:label "Shelly" ;
+    rdfs:seeAlso <https://southpark.fandom.com/wiki/Shelley_Marsh> .
+
+southpark:Kyle a owl:NamedIndividual ;
+    rdfs:label "Kyle" ;
+    rdfs:seeAlso <https://southpark.fandom.com/wiki/Kyle_Broflovski> .
+
+explainer:SouthParkElementary a owl:NamedIndividual ;
+    rdfs:label "South Park Elementary" ;
+    rdfs:seeAlso <https://southpark.fandom.com/wiki/South_Park_Elementary> .

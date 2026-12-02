@@ -7,8 +7,8 @@ form is the model Jessica Talisman's South Park explainer runs on
 (``rulebook-examples/talismans-southpark-ontology``): every concept is a class
 row of ``Things``, every record an individual row of ``Things``, every field a
 row of ``Properties``, every cell a row of ``Statements``, and the reasoning
-(inverse, symmetric, property chain, domain and range, disjoint) is the model's
-own formulas over those rows.
+(inverse, symmetric, subproperty, transitive, property chain, domain and range,
+disjoint) is the model's own formulas over those rows.
 
 This module is the ONE implementation of the mapping, both directions in one
 file so they cannot drift apart:
@@ -20,7 +20,7 @@ The ontology model is not copied here: its tables, fields and formulas are read
 at run time from the South Park rulebook (``TEMPLATE``), the single source of
 truth for what the ontology form is. This module adds the four carrier columns
 the mapping needs (``CARRIER_FIELDS``): ``Description``, ``FieldType`` and
-``Formula`` say what a field is that the five-rule vocabulary cannot (option 1:
+``Formula`` say what a field is that the model's rule vocabulary cannot (option 1:
 a formula outside the vocabulary rides along verbatim, the ontology does not
 reason over it), and ``Carry`` holds the format detail a rulebook file has and
 an ontology does not (key order, keys no tool reads, a value whose JSON type
@@ -37,17 +37,22 @@ The guarantees, each held by ``scripts/tests/test_ontology_form.py``:
    to its concept rulebook: ``Things``, a table per class, a table per
    many-valued property, a column per property with one current value, and
    ``ERBTables`` and ``ERBFields`` for what the structure cannot say (labels,
-   symmetry, the inverse, chain and disjoint axioms). Nothing rides in a blob:
+   symmetry, transitivity, the inverse, subproperty, chain and disjoint axioms).
+   Nothing rides in a blob:
    a class is a table with ``Thing`` and ``IsAsserted``, a property a table with
    ``Subject`` and ``Object`` or ``Value``, its domain and range the tables
    those link to. The page's own tables and its record of each fact are not
    concepts and stay in the ontology, so injecting a concept rulebook lays it
    over a BASE ontology (by default the South Park rulebook) and gives that
    ontology with its things, properties, axioms and facts brought in line.
-   Unchanged, that is the base itself, row for row.
+   Unchanged, that is the base itself, row for row. The ontology's links to
+   outside vocabularies (``Vocabularies``, ``VocabularyLinks``) are not concepts
+   either: they stay as the base has them, less the links of a thing or a
+   property that is gone.
 4. An edit made in the concept rulebook (a new individual, class, property or
-   column, a fact added or removed, a property made symmetric or given an
-   inverse) is the matching change of the ontology's rows, and nothing else
+   column, a fact added or removed, a property made symmetric or transitive,
+   or given an inverse or a broader property) is the matching change of the
+   ontology's rows, and nothing else
    changes. ``edit_concepts`` makes such edits, one grid action each.
 
 A fact is switched on or off in the base by comparing the concept tables with the
@@ -332,7 +337,7 @@ def inject(rulebook: dict, template: dict | None = None, base: dict | None = Non
                 "PropertyKind": "object" if relationship else "datatype",
                 "Datatype": to_xsd(field.get("datatype")),
                 "IsUserAddable": field.get("type") in STATED_TYPES,
-                "HasOneCurrentValue": True, "IsSymmetric": False,
+                "HasOneCurrentValue": True, "IsSymmetric": False, "IsTransitive": False,
                 "DomainClass": name, "RangeClass": rng, "SortOrder": sort,
                 "ValueNodeLabel": None, "CurrentValueWording": None, "InputName": None,
                 "RecordKind": None, "RecordOrder": None,
@@ -377,7 +382,7 @@ def inject(rulebook: dict, template: dict | None = None, base: dict | None = Non
     properties.append({
         "PropertyId": type_pid, "Label": "is a", "PropertyKind": "type", "Datatype": "",
         "IsUserAddable": False, "HasOneCurrentValue": False, "IsSymmetric": False,
-        "DomainClass": None, "RangeClass": None, "SortOrder": sort,
+        "IsTransitive": False, "DomainClass": None, "RangeClass": None, "SortOrder": sort,
         "ValueNodeLabel": None, "CurrentValueWording": None, "InputName": None,
         "RecordKind": None, "RecordOrder": None, "Description": None, "FieldType": None,
         "Formula": None, "Carry": None,
@@ -611,8 +616,8 @@ def _extract_injected(onto: dict) -> dict:
 #                     table (on Things when it has no domain class)
 #   ERBTables         one row per table, as the platform's Schema module keeps it, and on
 #                     the row what the table's structure cannot say: a class's label and
-#                     place, a property's label, wording, symmetry and its inverse, chain
-#                     and disjoint axioms
+#                     place, a property's label, wording, symmetry, transitivity and its
+#                     inverse, subproperty, chain and disjoint axioms
 #   ERBFields         one row per field, and the same attributes for a property that is a
 #                     column
 #   the tables Things links to (Portraits)
@@ -627,6 +632,10 @@ def _extract_injected(onto: dict) -> dict:
 # ontology: injecting a concept rulebook lays it over a BASE ontology, and gives that
 # ontology with its things, properties, axioms and facts brought in line with the concept
 # tables. Unchanged concept tables give the base back, stored row for stored row.
+#
+# Whether a property is symmetric or transitive is a yes/no field of the model's Properties
+# table, so it is an attribute column like the label, and needs nothing here. The axioms that
+# name another property (PropertyAxioms rows) are the AXIOM_FIELDS below.
 
 FORM_NAME = "concepts-of-an-ontology"
 ERB_TABLES, ERB_FIELDS = "ERBTables", "ERBFields"
@@ -641,6 +650,9 @@ AXIOM_FIELDS = (
     ("InverseOf", "The property that reads this one backwards (OWL inverseOf): when A has "
                   "this link to B, the inverse rule concludes that B has that one to A. "
                   "Names a property: a property's table, or a column that is a property."),
+    ("SubPropertyOf", "The broader properties this one implies (RDFS subPropertyOf): when A "
+                      "has this link to B, the subproperty rule concludes that A has each of "
+                      "those to B. Several are separated by ', '."),
     ("ChainFirst", "With ChainSecond, the property chain that concludes this property (OWL "
                    "propertyChainAxiom): a ChainFirst link followed by a ChainSecond link."),
     ("ChainSecond", "The chain's second link. Set together with ChainFirst."),
@@ -648,6 +660,12 @@ AXIOM_FIELDS = (
                      "propertyDisjointWith). Several are separated by ', '."),
 )
 AXIOM_NAMES = tuple(name for name, _ in AXIOM_FIELDS)
+# The axioms a property can have several of: one PropertyAxioms row each, of this kind, keyed
+# kind:property~other, and in the concept form one cell naming the others.
+LIST_AXIOMS = {"SubPropertyOf": "subproperty", "DisjointWith": "disjoint"}
+# Ontology tables that are not concepts and say something about a thing or a property: a row
+# about one that is gone goes with it, as its facts do. Everything else in them stays the base's.
+FOLLOWING_TABLES = ("VocabularyLinks",)
 # A new property is offered in the page's Add fact form unless its row says otherwise.
 ATTRIBUTE_DEFAULTS = {"IsUserAddable": True}
 NAME_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
@@ -1051,21 +1069,26 @@ def _extract_native(onto: dict) -> dict:
         elif kind == "chain" and second is not None and mine["ChainFirst"] is None:
             expected = f"chain:{pid}"
             mine["ChainFirst"], mine["ChainSecond"] = first, second
-        elif kind == "disjoint" and second is None:
-            expected = f"disjoint:{pid}~{first}"
-            mine["DisjointWith"] = [*(mine["DisjointWith"] or []), first]
+        elif kind in LIST_AXIOMS.values() and second is None:
+            column = next(name for name, k in LIST_AXIOMS.items() if k == kind)
+            expected = f"{kind}:{pid}~{first}"
+            if first in (mine[column] or []):
+                raise OntologyFormError(f"Axiom {a['PropertyAxiomId']} says again what another "
+                                        f"{kind} axiom of {pid} says")
+            mine[column] = [*(mine[column] or []), first]
         else:
             raise OntologyFormError(
                 f"Axiom {a['PropertyAxiomId']} ({kind}) has no column in the concept form: a "
-                f"property has one inverse, one two-link chain and its disjoint properties")
+                f"property has one inverse, one two-link chain, its broader properties and its "
+                f"disjoint properties")
         if a["PropertyAxiomId"] != expected:
             raise OntologyFormError(f"Axiom {a['PropertyAxiomId']} would come back as {expected}")
 
     def property_attributes(p):
         out = {f["name"]: p.get(f["name"]) for f in native["prop_attrs"]}
         mine = axiom_of[p["PropertyId"]]
-        out.update({**mine, "DisjointWith": LINK_SEPARATOR.join(mine["DisjointWith"])
-                    if mine["DisjointWith"] else None})
+        out.update({**mine, **{column: LINK_SEPARATOR.join(mine[column]) if mine[column] else None
+                               for column in LIST_AXIOMS}})
         return out
 
     # The mirror: a row per table and a row per field, with the attributes on the rows of
@@ -1094,8 +1117,8 @@ def _extract_native(onto: dict) -> dict:
         "Description": "One row per table of this rulebook (the platform's Schema module), and on "
                        "it what the table's structure does not say. A class: its label and its "
                        "place in the cast. A property that is a table: its label, its wording "
-                       "on the page, whether it is symmetric, and its inverse, chain and "
-                       "disjoint axioms. What a table IS is read from its fields: Thing and "
+                       "on the page, whether it is symmetric or transitive, and its inverse, "
+                       "subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and "
                        "IsAsserted make a class; Subject with Object or Value make a property, "
                        "whose domain and range are the tables they link to.",
         "data": erb_tables})
@@ -1373,7 +1396,8 @@ def _inject_concepts(concepts: dict, base: dict) -> dict:
     property_rows = [built[pid] for pid in [*(p for p in base_props if p in built),
                                             *(p for p in built if p not in base_props)]]
 
-    # ---- PropertyAxioms: from each property's InverseOf, ChainFirst, ChainSecond, DisjointWith.
+    # ---- PropertyAxioms: from each property's InverseOf, SubPropertyOf, ChainFirst, ChainSecond
+    # and DisjointWith.
     kinds = {k["FiringKindId"] for k in base["FiringKinds"]["data"]} if is_table(base.get("FiringKinds")) else set()
     axioms = {}
 
@@ -1400,14 +1424,19 @@ def _inject_concepts(concepts: dict, base: dict) -> dict:
             raise OntologyFormError(f"{pid}: a chain has a ChainFirst and a ChainSecond; one is blank")
         if first is not None:
             axiom(f"chain:{pid}", "chain", pid, first, second)
-        disjoint = attributes.get("DisjointWith")
-        if not _blank(disjoint):
-            others = [part.strip() for part in str(disjoint).split(",")]
+        for column, kind in LIST_AXIOMS.items():
+            named = attributes.get(column)
+            if _blank(named):
+                continue
+            others = [part.strip() for part in str(named).split(",")]
             if not all(others) or len(set(others)) != len(others):
-                raise OntologyFormError(f"{pid}: DisjointWith reads {disjoint!r}; name each "
+                raise OntologyFormError(f"{pid}: {column} reads {named!r}; name each "
                                         f"property once, separated by ', '")
             for other in others:
-                axiom(f"disjoint:{pid}~{other}", "disjoint", pid, other, None)
+                if kind == "subproperty" and other == pid:
+                    raise OntologyFormError(f"{pid}: SubPropertyOf names {pid} itself; a broader "
+                                            f"property is another property")
+                axiom(f"{kind}:{pid}~{other}", kind, pid, other, None)
     base_axioms = [a["PropertyAxiomId"] for a in base["PropertyAxioms"]["data"]]
     axiom_rows = [axioms[a] for a in [*(a for a in base_axioms if a in axioms),
                                       *(a for a in axioms if a not in base_axioms)]]
@@ -1524,6 +1553,13 @@ def _inject_concepts(concepts: dict, base: dict) -> dict:
                                             if r.get("MetaKey") != FORM_META_KEY])
         elif name in native["support"]:
             out[name] = unless_same(value, [_stored_row(value, r) for r in concepts[name]["data"]])
+        elif name in FOLLOWING_TABLES and is_table(value):
+            # A link about a thing or a property that is gone goes with it, as its facts do.
+            about = [(f["name"], thing_ids if f["RelatedTo"] == "Things" else built)
+                     for f in stored_fields(value) if f.get("RelatedTo") in ("Things", "Properties")]
+            out[name] = unless_same(value, [_stored_row(value, r) for r in value["data"]
+                                            if all(_blank(r.get(field)) or r[field] in alive
+                                                   for field, alive in about)])
         else:
             out[name] = value
     return out
@@ -1848,11 +1884,12 @@ def _forget_property(doc: dict, pid: str) -> None:
                 row["InverseOf"] = None
             if pid in (row.get("ChainFirst"), row.get("ChainSecond")):
                 row["ChainFirst"] = row["ChainSecond"] = None
-            if not _blank(row.get("DisjointWith")):
-                others = [part.strip() for part in str(row["DisjointWith"]).split(",")]
-                kept = [o for o in others if o != pid]
-                if kept != others:
-                    row["DisjointWith"] = LINK_SEPARATOR.join(kept) if kept else None
+            for column in LIST_AXIOMS:
+                if not _blank(row.get(column)):
+                    others = [part.strip() for part in str(row[column]).split(",")]
+                    kept = [o for o in others if o != pid]
+                    if kept != others:
+                        row[column] = LINK_SEPARATOR.join(kept) if kept else None
 
 
 def _drop_column(doc: dict, home: str, pid: str) -> None:

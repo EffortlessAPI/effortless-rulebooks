@@ -3,7 +3,8 @@
 //
 // Run: node --test testing/app/town-page.test.mjs
 // Nothing here writes the project's rulebooks or databases: the app runs on temporary copies,
-// and every request names the TypeScript engine.
+// and every request names the TypeScript engine. The rulebooks are the ones the repo commits;
+// SOUTHPARK_SDLAF names another copy of the model's (the file being worked on, before it is committed).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -17,6 +18,8 @@ function copyOfHub() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-town-page-'));
   const file = path.join(dir, path.basename(HUB));
   fs.copyFileSync(HUB, file);
+  // The app copies the committed model beside the hub by itself; one named by SOUTHPARK_SDLAF is put there first.
+  if (process.env.SOUTHPARK_SDLAF) fs.copyFileSync(path.resolve(process.env.SOUTHPARK_SDLAF), path.join(dir, path.basename(process.env.SOUTHPARK_SDLAF)));
   return file;
 }
 const PORT = 43280;
@@ -55,6 +58,63 @@ test('the town: tick a rule, state a fact from a card, and her page shows both',
     assert.ok(herPage.facts.some((f) => f.statement_id === 'Kyle|isParentOf|Ike' && f.is_in_effect), 'her fact list states it');
     assert.ok(herPage.edges.some((e) => e.statement_id === 'Ike|isChildOf|Kyle' && e.is_conclusion), 'and her graph draws what the Inverse rule concludes from it');
     assert.equal(await page.run(`document.querySelectorAll('#inferences li[data-light]').length`), 4);
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
+// The two rules this rebuild added (2026-12-01): listed apart from her five, and what they conclude is on the
+// cards, in the list of what follows, on the Relationships tab and on her page.
+test('the town: the two added rules stand apart from her five, and the ancestors they conclude show here and on her page', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
+  const concluded = `document.querySelectorAll('#inferences li[data-light]').length`;
+  try {
+    await page.until(`document.querySelectorAll('#cards .person').length === 7`);
+    // Her five switches, a line saying whose the next ones are, then the two.
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#rules > li')].map((li) => li.querySelector('input')?.dataset.rule ?? li.textContent.trim())`),
+      ['InverseIsOn', 'SymmetricIsOn', 'ChainIsOn', 'DomainRangeIsOn', 'DisjointIsOn', 'Two more rules, added by this rebuild', 'SubpropertyIsOn', 'TransitiveIsOn']);
+
+    await page.run(`document.querySelector('#rules input[data-rule="SubpropertyIsOn"]').click()`);
+    await page.until(`${concluded} === 3`, 'a parent is an ancestor: three');
+    await page.run(`document.querySelector('#rules input[data-rule="TransitiveIsOn"]').click()`);
+    await page.until(`${concluded} === 5`, 'and Marvin is an ancestor of his two grandchildren');
+    await noError(page);
+    // Each conclusion names the rule that answers for it.
+    const by = await page.run(`Object.fromEntries([...document.querySelectorAll('#inferences li[data-light]')].map((li) => [li.dataset.light.slice(5), li.querySelector('.by').textContent]))`);
+    assert.equal(by['Marvin|isAncestorOf|Randy'], 'Subproperty');
+    assert.equal(by['Marvin|isAncestorOf|Stan'], 'Transitive');
+    // Marvin's card counts them, and her page has both rules ticked and draws the ancestor.
+    const tiles = await page.run(`Object.fromEntries([...document.querySelectorAll('.person[data-id="Marvin"] .tiles > div')].map((d) => [d.querySelector('dt').textContent, parseInt(d.querySelector('dd').textContent, 10)]))`);   // the explainer adds its own mark beside the number
+    assert.equal(tiles.Descendants, 3);
+    const herPage = await app.api('GET', '/api/page');
+    assert.deepEqual(herPage.addedRules.map((r) => [r.rule_id, r.is_enabled]), [['subproperty', true], ['transitive', true]]);
+    assert.ok(herPage.edges.some((e) => e.statement_id === 'Marvin|isAncestorOf|Stan' && e.is_conclusion), 'her graph draws the ancestor');
+
+    // An ancestor stated outright from Kyle's card: it is her fact, and the Transitive rule carries it down the line.
+    await page.run(`(() => {
+      const form = document.querySelector('.person[data-id="Kyle"] form[data-add]');
+      const select = form.querySelector('select');
+      select.value = [...select.options].find((o) => o.textContent.trim() === 'is ancestor of').value;
+      const input = form.querySelector('input[type="text"]');
+      input.value = 'Marvin';
+      form.requestSubmit();
+    })()`);
+    await page.until(`${concluded} === 8`, 'Kyle is an ancestor of Randy, Stan and Shelly too');
+    await noError(page);
+    const stated = (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);
+    assert.ok(stated.includes('Kyle|isAncestorOf|Marvin'), 'her fact list states it');
+    // Relationships: of the 42 pairs there could be, the nine that say something, and no more.
+    await page.run(`document.querySelector('#tabs [data-tab="relationships"]').click()`);
+    const listed = await page.run(`[...document.querySelectorAll('#relationships section.rel')].find((s) => s.querySelector('h3').textContent === 'Ancestries')?.querySelectorAll('.linkrow').length`);
+    assert.equal(listed, 9);
+    // The whole model: the 210 candidate paths are folded until they are opened.
+    await page.run(`document.querySelector('#tabs [data-tab="model"]').click()`);
+    assert.equal(await page.run(`document.querySelectorAll('table[data-table="AncestryPaths"] tbody tr').length`), 0);
+    await page.run(`document.querySelector('details[data-grid="AncestryPaths"] summary').click()`);
+    await page.until(`document.querySelectorAll('table[data-table="AncestryPaths"] tbody tr').length === 210`, 'the candidate paths, once opened');
+    await noError(page);
   } finally {
     app.stop();
     await page.close();

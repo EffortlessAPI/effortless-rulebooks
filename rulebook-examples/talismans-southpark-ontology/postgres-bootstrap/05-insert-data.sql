@@ -9,8 +9,8 @@
 -- ----------------------------------------------------------------------------
 -- Graphs: The explainer page as one graph: its wording variables and its totals.
 -- ----------------------------------------------------------------------------
-INSERT INTO graphs (graph_id, label, literal_quote, literal_type_marker, built_in_source_text, user_source_text, no_conclusions_text)
-VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.') ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text;
+INSERT INTO graphs (graph_id, label, literal_quote, literal_type_marker, built_in_source_text, user_source_text, no_conclusions_text, rounds)
+VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.', 6) ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text, rounds = EXCLUDED.rounds;
 
 -- ----------------------------------------------------------------------------
 -- Rules: The rule switches: the five of her page, and the two this rebuild added (IsAddition).
@@ -4186,7 +4186,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('concepts-role-values', 'A value property (a datatype property). Each row is one fact in effect: {subject} {label} a {datatype} value.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('concepts-role-attributes', 'One row per table (ERBTables) and one per field (ERBFields), as the platform''s Schema module keeps them. On the row of a class, a property or a column that is a property is what its fields cannot say: its label, its wording on the page, whether it is symmetric, its inverse, chain and disjoint properties. The other columns follow the table or field the row is about.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('concepts-role-attributes', 'One row per table (ERBTables) and one per field (ERBFields), as the platform''s Schema module keeps them. On the row of a class, a property or a column that is a property is what its fields cannot say: its label, its wording on the page, whether it is symmetric or transitive, its inverse, the properties it is a kind of, its chain and its disjoint properties. The other columns follow the table or field the row is about.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('concepts-role-support', 'A table the individuals link to.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4663,13 +4663,67 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('hood-incomplete', '{count} more to conclude') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('incomplete-note', 'The rules that are switched on conclude {count} more facts than this page shows: it applies every rule six times over, and these need more. What is shown is right; the list is not finished.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('incomplete-note', 'The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('rules-added-note', 'Two more rules, added by this rebuild. Her page has the five above.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('focus-descendants', 'descendants') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-reasoner', 'Ask HermiT') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('reasoner-button', 'Write this ontology as OWL, hand it to the HermiT reasoner, and hold what it concludes against what this page concludes') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-check-running', 'Asking HermiT…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-check-agree', 'HermiT, a description-logic reasoner, read this ontology as OWL and concludes what this page concludes: the same {facts} facts hold.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-check-agree-contradiction', 'HermiT read this ontology as OWL and finds it inconsistent: the contradiction this page shows.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-check-differ-contradiction', 'HermiT finds this ontology inconsistent, and this page shows no contradiction.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-check-differ-consistent', 'This page shows a contradiction, and HermiT finds the ontology consistent.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-check-differ', 'HermiT and this page differ on {count} facts. Only HermiT: {reasoner}. Only here: {here}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-check-pending', 'HermiT concludes {count} more, the ones this page says are still to come ({facts}).') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-check-self', 'HermiT also concludes {count} links from a thing to itself ({facts}). Her page’s reasoner never concludes one, so this page does not.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-check-after-self', 'And {count} more that may follow from those links ({facts}).') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-check-unavailable', 'HermiT could not be asked: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-download', 'Download as OWL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('concepts-transitive', 'Transitive: carries along itself (an ancestor of an ancestor is an ancestor)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('concepts-subproperty-of', 'A kind of (subproperty of)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-import', 'Import OWL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-imported', 'The ontology was read from the file: {rows} of its rows changed. Review them, then save or discard.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-imported-same', 'The file says what the ontology already says: nothing changed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
@@ -4708,10 +4762,13 @@ INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort
 VALUES ('xlsx', 'Excel, both ways', 'Export the current rows as a workbook with every rule as a live formula, edit it, and import it again.', NULL, NULL, 7, 'ontology') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('editor', 'Rulebook editor', 'The generated editor for tables, fields and formulas, with its own database and API. Its Save writes the rulebook file, and this app takes it in as the next version.', 'editor', 'Open the rulebook editor', 8, 'ontology') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+VALUES ('owl', 'OWL, both ways', 'The ontology as the OWL an ontologist opens: classes, properties with their axioms, the individuals, the facts in effect, and the links to schema.org, FOAF and RELATIONSHIP. Download it as Turtle, import a Turtle file, or ask HermiT whether it concludes what this page concludes.', NULL, NULL, 8, 'ontology') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('rulebook', 'The rulebook', 'One JSON file holds the whole model, one field or one row per line. Everything on this page is built from it.', '/file.html?form=ontology', 'Open the file', 9, 'ontology') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+VALUES ('editor', 'Rulebook editor', 'The generated editor for tables, fields and formulas, with its own database and API. Its Save writes the rulebook file, and this app takes it in as the next version.', 'editor', 'Open the rulebook editor', 9, 'ontology') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
+INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
+VALUES ('rulebook', 'The rulebook', 'One JSON file holds the whole model, one field or one row per line. Everything on this page is built from it.', '/file.html?form=ontology', 'Open the file', 10, 'ontology') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
 VALUES ('concept-engines', 'Interchangeable engines', 'Which facts are in effect is computed by the Postgres views, the generated TypeScript or the generated OWL and SHACL rules, and these tables show the answer. Switch with the control above; nothing else changes.', NULL, NULL, 1, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
@@ -4735,10 +4792,13 @@ INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort
 VALUES ('concept-xlsx', 'Excel, both ways', 'Export the concept tables as a workbook, edit it, and import it again: the edits come back as the matching changes of the ontology.', NULL, NULL, 7, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('concept-editor', 'Rulebook editor', 'The generated editor for tables, fields and formulas, opened on the concept rulebook, with its own database and API. Its Save writes the concept rulebook file, and this app takes it into the ontology as the next version.', 'editor', 'Open the concept rulebook editor', 8, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+VALUES ('concept-owl', 'OWL, both ways', 'The same ontology as OWL: download it as Turtle, import a Turtle file (it comes in as the matching change of these tables), or ask HermiT whether it concludes what the rules here conclude.', NULL, NULL, 8, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('concept-rulebook', 'The rulebook', 'One JSON file holds the concept rulebook, one field or one row per line. The build writes it from the rulebook, and so does Save.', '/file.html?form=concept', 'Open the file', 9, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+VALUES ('concept-editor', 'Rulebook editor', 'The generated editor for tables, fields and formulas, opened on the concept rulebook, with its own database and API. Its Save writes the concept rulebook file, and this app takes it into the ontology as the next version.', 'editor', 'Open the concept rulebook editor', 9, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
+INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
+VALUES ('concept-rulebook', 'The rulebook', 'One JSON file holds the concept rulebook, one field or one row per line. The build writes it from the rulebook, and so does Save.', '/file.html?form=concept', 'Open the file', 10, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
 VALUES ('sdlaf-explainer', 'Explainer', 'The model''s own explainer: its tables and fields as a graph, with each one''s rule in plain words and the values it comes from.', '/sdlaf-model/explainer/rulebook-explainer-dag/pages/index.html', 'Open the explainer', 3, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;

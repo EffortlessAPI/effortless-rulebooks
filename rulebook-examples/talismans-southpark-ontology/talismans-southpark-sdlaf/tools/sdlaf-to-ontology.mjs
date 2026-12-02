@@ -20,8 +20,9 @@ try {
     if (wrote) { console.error(`${args.ontology} is not level with ${args.sdlaf}: ${wrote} rows would change. Run node tools/sdlaf-to-ontology.mjs`); process.exit(1); }
     console.log(`${args.ontology} is level with ${args.sdlaf}`);
   } else {
-    const rows = hub.save();
-    console.log(rows ? `${rows} rows written to ${args.ontology} (version ${hub.rulebookVersion()})` : `${args.ontology} already states these facts`);
+    // The file is written as Make v1 writes it: stored rows only, as its version 1 (the build bakes the computed copies).
+    if (wrote) hub.writeFile();
+    console.log(wrote ? `${wrote} rows written to ${args.ontology} (version ${hub.rulebookVersion()})` : `${args.ontology} already states these facts`);
   }
   process.exit(0);
 } catch (e) {

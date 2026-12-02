@@ -166,21 +166,23 @@ export interface GraphsRow {
   user_source_text: string;
   /** Message shown when the selected facts and rules add no conclusion. */
   no_conclusions_text: string;
+  /** How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number). */
+  rounds: number;
   /** Order 1. Display name of the graph. */
   name: string | null;
   /** Order 5. Facts that are switched on and in effect. */
   count_of_stated_facts: number | null;
-  /** Order 31. Facts that hold only because an enabled rule concluded them. */
+  /** Order 30. Facts that hold only because an enabled rule concluded them. */
   count_of_conclusions: number | null;
-  /** Order 31. Disjointness checks that found both links between the same pair. */
+  /** Order 30. Disjointness checks that found both links between the same pair. */
   count_of_violations: number | null;
-  /** Order 32. True when no enabled disjointness rule is violated. */
+  /** Order 31. True when no enabled disjointness rule is violated. */
   is_consistent: boolean | null;
-  /** Order 33. Facts the rules that are on conclude and six rounds did not reach. */
+  /** Order 32. Facts the rules that are on conclude and six rounds did not reach. */
   count_of_pending_conclusions: number | null;
-  /** Order 34. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail. */
+  /** Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail. */
   is_complete: boolean | null;
-  /** Order 32. The empty-state message for the conclusions panel, blank when there are conclusions. */
+  /** Order 31. The empty-state message for the conclusions panel, blank when there are conclusions. */
   conclusions_message: string | null;
   /** Order 5. Listed facts that are not in effect; the Add next fact button is enabled while this is above zero. */
   count_of_facts_to_add: number | null;
@@ -211,6 +213,7 @@ const graphsFieldTypes: Record<string, FieldType> = {
   built_in_source_text: "string",
   user_source_text: "string",
   no_conclusions_text: "string",
+  rounds: "int",
   name: "*string",
   count_of_stated_facts: "*int",
   count_of_conclusions: "*int",
@@ -238,21 +241,21 @@ export function calcGraphsName(tc: GraphsRow): string | null {
 }
 
 /** Computes the IsConsistent calculated field.
- *  Order 32. True when no enabled disjointness rule is violated.
+ *  Order 31. True when no enabled disjointness rule is violated.
  *  Formula: ={{CountOfViolations}} = 0 */
 export function calcGraphsIsConsistent(tc: GraphsRow): boolean | null {
   return toBoolPtr(erbEq(vInt(tc.count_of_violations), vI(0)));
 }
 
 /** Computes the IsComplete calculated field.
- *  Order 34. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail.
+ *  Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail.
  *  Formula: ={{CountOfPendingConclusions}} = 0 */
 export function calcGraphsIsComplete(tc: GraphsRow): boolean | null {
   return toBoolPtr(erbEq(vInt(tc.count_of_pending_conclusions), vI(0)));
 }
 
 /** Computes the ConclusionsMessage calculated field.
- *  Order 32. The empty-state message for the conclusions panel, blank when there are conclusions.
+ *  Order 31. The empty-state message for the conclusions panel, blank when there are conclusions.
  *  Formula: =IF({{CountOfConclusions}} = 0, {{NoConclusionsText}}, "") */
 export function calcGraphsConclusionsMessage(tc: GraphsRow): string | null {
   return toStringPtr(erbIf(erbBool3(erbEq(vInt(tc.count_of_conclusions), vI(0))), () => vStrPlain(tc.no_conclusions_text), () => vS("")));
@@ -444,21 +447,21 @@ export interface ThingsRow {
   name: string | null;
   /** Order 1. The key the graph draws this thing under. */
   node_key: string | null;
-  /** Order 30. People this thing is a parent of, stated or concluded. */
+  /** Order 29. People this thing is a parent of, stated or concluded. */
   count_of_children: number | null;
-  /** Order 30. People this thing is a grandparent of. */
+  /** Order 29. People this thing is a grandparent of. */
   count_of_grandchildren: number | null;
-  /** Order 30. People this thing is an ancestor of. */
+  /** Order 29. People this thing is an ancestor of. */
   count_of_descendants: number | null;
-  /** Order 30. Holding attends facts whose object is this thing. */
+  /** Order 29. Holding attends facts whose object is this thing. */
   count_as_place: number | null;
-  /** Order 30. Holding facts about this thing. */
+  /** Order 29. Holding facts about this thing. */
   count_as_subject: number | null;
-  /** Order 30. Holding facts that point at this thing. */
+  /** Order 29. Holding facts that point at this thing. */
   count_as_object: number | null;
-  /** Order 31. True when the graph draws this thing. */
+  /** Order 30. True when the graph draws this thing. */
   is_in_graph: boolean | null;
-  /** Order 31. How the graph draws the thing: a class, a place someone attends, or a person. */
+  /** Order 30. How the graph draws the thing: a class, a place someone attends, or a person. */
   node_kind: string | null;
   _erb_errors?: Record<string, string>;
 }
@@ -502,14 +505,14 @@ export function calcThingsNodeKey(tc: ThingsRow): string | null {
 }
 
 /** Computes the IsInGraph calculated field.
- *  Order 31. True when the graph draws this thing.
+ *  Order 30. True when the graph draws this thing.
  *  Formula: =OR({{CountAsSubject}} > 0, {{CountAsObject}} > 0) */
 export function calcThingsIsInGraph(tc: ThingsRow): boolean | null {
   return toBoolPtr(erbOr(erbBool3(erbCmp(vInt(tc.count_as_subject), ">", vI(0))), erbBool3(erbCmp(vInt(tc.count_as_object), ">", vI(0)))));
 }
 
 /** Computes the NodeKind calculated field.
- *  Order 31. How the graph draws the thing: a class, a place someone attends, or a person.
+ *  Order 30. How the graph draws the thing: a class, a place someone attends, or a person.
  *  Formula: =IF({{Kind}} = "", "", IF({{Kind}} = "class", "class", IF({{CountAsPlace}} > 0, "place", "person"))) */
 export function calcThingsNodeKind(tc: ThingsRow): string | null {
   return toStringPtr(erbIf(erbBool3(erbIsBlank(vStrPlain(tc.kind))), () => vS(""), () => erbIf(erbBool3(erbEq(erbNullif(vStrPlain(tc.kind)), vS("class"))), () => vS("class"), () => erbIf(erbBool3(erbCmp(vInt(tc.count_as_place), ">", vI(0))), () => vS("place"), () => vS("person")))));
@@ -844,47 +847,45 @@ export interface StatementsRow {
   listed_off_unit: number | null;
   /** Order 7. The fact the Add next fact button switches on. */
   is_next_to_add: boolean | null;
-  /** Order 6. Rule applications that conclude this fact in the first round. */
+  /** Order 6. Rule applications that conclude this fact by the first round: those whose premises hold after the round before. One that fires in a round fires in every later round. */
   count_of_firings_in_round1: number | null;
   /** Order 7. TRUE when the fact is in effect or a rule has concluded it by the end of the first round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true). */
   holds_after_round1: boolean | null;
-  /** Order 10. Rule applications that conclude this fact in the second round. */
+  /** Order 10. Rule applications that conclude this fact by the second round: those whose premises hold after the round before. One that fires in a round fires in every later round. */
   count_of_firings_in_round2: number | null;
   /** Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true). */
   holds_after_round2: boolean | null;
-  /** Order 14. Rule applications that conclude this fact in the third round. */
+  /** Order 14. Rule applications that conclude this fact by the third round: those whose premises hold after the round before. One that fires in a round fires in every later round. */
   count_of_firings_in_round3: number | null;
   /** Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true). */
   holds_after_round3: boolean | null;
-  /** Order 18. Rule applications that conclude this fact in the fourth round. */
+  /** Order 18. Rule applications that conclude this fact by the fourth round: those whose premises hold after the round before. One that fires in a round fires in every later round. */
   count_of_firings_in_round4: number | null;
   /** Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true). */
   holds_after_round4: boolean | null;
-  /** Order 22. Rule applications that conclude this fact in the fifth round. */
+  /** Order 22. Rule applications that conclude this fact by the fifth round: those whose premises hold after the round before. One that fires in a round fires in every later round. */
   count_of_firings_in_round5: number | null;
   /** Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true). */
   holds_after_round5: boolean | null;
-  /** Order 26. Rule applications that conclude this fact in the sixth round. */
+  /** Order 26. Rule applications that conclude this fact by the sixth round: those whose premises hold after the round before. One that fires in a round fires in every later round. */
   count_of_firings_in_round6: number | null;
-  /** Order 27. TRUE when the fact is in effect or a rule has concluded it by the end of the sixth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true). */
-  holds_after_round6: boolean | null;
-  /** Order 28. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over (HoldsAfterRound1 to 6), as her page's own reasoner loops; Graphs.IsComplete says whether a seventh would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true). */
+  /** Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true). */
   holds: boolean | null;
-  /** Order 29. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE). */
+  /** Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE). */
   is_conclusion: boolean | null;
-  /** Order 29. 1 when the fact holds. */
+  /** Order 28. 1 when the fact holds. */
   holds_unit: number | null;
-  /** Order 30. 1 when the fact is a conclusion. */
+  /** Order 29. 1 when the fact is a conclusion. */
   conclusion_unit: number | null;
   /** Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known. */
   concluded_round: number | null;
-  /** Order 29. 1 for a holding ancestor link. */
+  /** Order 28. 1 for a holding ancestor link. */
   ancestor_unit: number | null;
-  /** Order 29. 1 for a holding parent link. */
+  /** Order 28. 1 for a holding parent link. */
   parent_unit: number | null;
-  /** Order 29. 1 for a holding grandparent link. */
+  /** Order 28. 1 for a holding grandparent link. */
   grandparent_unit: number | null;
-  /** Order 29. 1 for a holding attends link. */
+  /** Order 28. 1 for a holding attends link. */
   place_unit: number | null;
   /** Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round. */
   first_round_one_order_key: number | null;
@@ -898,23 +899,23 @@ export interface StatementsRow {
   subject_node_key: string | null;
   /** Order 2. The graph node this fact points at: the thing, or one node per value and datatype. */
   object_node_key: string | null;
-  /** Order 32. How the graph draws the subject. */
+  /** Order 31. How the graph draws the subject. */
   subject_node_kind: string | null;
-  /** Order 32. How the graph draws the object thing. */
+  /** Order 31. How the graph draws the object thing. */
   object_thing_node_kind: string | null;
-  /** Order 33. How the graph draws the object: a value, a class, a place or a person. */
+  /** Order 32. How the graph draws the object: a value, a class, a place or a person. */
   object_node_kind: string | null;
   /** Order 1. The small label under a value node. */
   object_value_node_label: string | null;
-  /** Order 31. Violated disjointness checks naming this fact first. */
+  /** Order 30. Violated disjointness checks naming this fact first. */
   count_of_violations_as_first: number | null;
-  /** Order 31. Violated disjointness checks naming this fact second. */
+  /** Order 30. Violated disjointness checks naming this fact second. */
   count_of_violations_as_second: number | null;
-  /** Order 32. Part of a contradiction the disjoint rule found; drawn in the alarm colour. */
+  /** Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour. */
   is_in_contradiction: boolean | null;
-  /** Order 31. Rule applications whose premises hold while this fact does not: what a further round would conclude. */
+  /** Order 30. Rule applications whose premises hold while this fact does not: what a further round would conclude. */
   count_of_pending_firings: number | null;
-  /** Order 32. 1 when the rules that are on conclude this fact, and six rounds did not reach it. */
+  /** Order 31. 1 when the rules that are on conclude this fact, and six rounds did not reach it. */
   pending_unit: number | null;
   _erb_errors?: Record<string, string>;
 }
@@ -968,7 +969,6 @@ const statementsFieldTypes: Record<string, FieldType> = {
   count_of_firings_in_round5: "*int",
   holds_after_round5: "*bool",
   count_of_firings_in_round6: "*int",
-  holds_after_round6: "*bool",
   holds: "*bool",
   is_conclusion: "*bool",
   holds_unit: "*int",
@@ -1088,62 +1088,55 @@ export function calcStatementsHoldsAfterRound1(tc: StatementsRow): boolean | nul
 
 /** Computes the HoldsAfterRound2 calculated field.
  *  Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
- *  Formula: =IF(OR({{HoldsAfterRound1}}, {{CountOfFiringsInRound2}} > 0), TRUE()) */
+ *  Formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound2}} > 0), TRUE()) */
 export function calcStatementsHoldsAfterRound2(tc: StatementsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_after_round1)), erbBool3(erbCmp(vInt(tc.count_of_firings_in_round2), ">", vI(0))))), () => vB(true), () => Null));
+  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.is_in_effect)), erbBool3(erbCmp(vInt(tc.count_of_firings_in_round2), ">", vI(0))))), () => vB(true), () => Null));
 }
 
 /** Computes the HoldsAfterRound3 calculated field.
  *  Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
- *  Formula: =IF(OR({{HoldsAfterRound2}}, {{CountOfFiringsInRound3}} > 0), TRUE()) */
+ *  Formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound3}} > 0), TRUE()) */
 export function calcStatementsHoldsAfterRound3(tc: StatementsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_after_round2)), erbBool3(erbCmp(vInt(tc.count_of_firings_in_round3), ">", vI(0))))), () => vB(true), () => Null));
+  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.is_in_effect)), erbBool3(erbCmp(vInt(tc.count_of_firings_in_round3), ">", vI(0))))), () => vB(true), () => Null));
 }
 
 /** Computes the HoldsAfterRound4 calculated field.
  *  Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
- *  Formula: =IF(OR({{HoldsAfterRound3}}, {{CountOfFiringsInRound4}} > 0), TRUE()) */
+ *  Formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound4}} > 0), TRUE()) */
 export function calcStatementsHoldsAfterRound4(tc: StatementsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_after_round3)), erbBool3(erbCmp(vInt(tc.count_of_firings_in_round4), ">", vI(0))))), () => vB(true), () => Null));
+  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.is_in_effect)), erbBool3(erbCmp(vInt(tc.count_of_firings_in_round4), ">", vI(0))))), () => vB(true), () => Null));
 }
 
 /** Computes the HoldsAfterRound5 calculated field.
  *  Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
- *  Formula: =IF(OR({{HoldsAfterRound4}}, {{CountOfFiringsInRound5}} > 0), TRUE()) */
+ *  Formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound5}} > 0), TRUE()) */
 export function calcStatementsHoldsAfterRound5(tc: StatementsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_after_round4)), erbBool3(erbCmp(vInt(tc.count_of_firings_in_round5), ">", vI(0))))), () => vB(true), () => Null));
-}
-
-/** Computes the HoldsAfterRound6 calculated field.
- *  Order 27. TRUE when the fact is in effect or a rule has concluded it by the end of the sixth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
- *  Formula: =IF(OR({{HoldsAfterRound5}}, {{CountOfFiringsInRound6}} > 0), TRUE()) */
-export function calcStatementsHoldsAfterRound6(tc: StatementsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_after_round5)), erbBool3(erbCmp(vInt(tc.count_of_firings_in_round6), ">", vI(0))))), () => vB(true), () => Null));
+  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.is_in_effect)), erbBool3(erbCmp(vInt(tc.count_of_firings_in_round5), ">", vI(0))))), () => vB(true), () => Null));
 }
 
 /** Computes the Holds calculated field.
- *  Order 28. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over (HoldsAfterRound1 to 6), as her page's own reasoner loops; Graphs.IsComplete says whether a seventh would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
- *  Formula: =IF({{HoldsAfterRound6}}, TRUE()) */
+ *  Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
+ *  Formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound6}} > 0), TRUE()) */
 export function calcStatementsHolds(tc: StatementsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(vBool(tc.holds_after_round6)), () => vB(true), () => Null));
+  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.is_in_effect)), erbBool3(erbCmp(vInt(tc.count_of_firings_in_round6), ">", vI(0))))), () => vB(true), () => Null));
 }
 
 /** Computes the IsConclusion calculated field.
- *  Order 29. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE).
+ *  Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE).
  *  Formula: =IF(AND({{Holds}}, NOT({{IsInEffect}})), TRUE()) */
 export function calcStatementsIsConclusion(tc: StatementsRow): boolean | null {
   return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(erbNot(erbBool3(vBool(tc.is_in_effect)))))), () => vB(true), () => Null));
 }
 
 /** Computes the HoldsUnit calculated field.
- *  Order 29. 1 when the fact holds.
+ *  Order 28. 1 when the fact holds.
  *  Formula: =IF({{Holds}}, 1, 0) */
 export function calcStatementsHoldsUnit(tc: StatementsRow): number | null {
   return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.holds)), () => vI(1), () => vI(0))));
 }
 
 /** Computes the ConclusionUnit calculated field.
- *  Order 30. 1 when the fact is a conclusion.
+ *  Order 29. 1 when the fact is a conclusion.
  *  Formula: =IF({{IsConclusion}}, 1, 0) */
 export function calcStatementsConclusionUnit(tc: StatementsRow): number | null {
   return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.is_conclusion)), () => vI(1), () => vI(0))));
@@ -1151,34 +1144,34 @@ export function calcStatementsConclusionUnit(tc: StatementsRow): number | null {
 
 /** Computes the ConcludedRound calculated field.
  *  Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known.
- *  Formula: =IF({{IsInEffect}}, 0, IF({{HoldsAfterRound1}}, 1, IF({{HoldsAfterRound2}}, 2, IF({{HoldsAfterRound3}}, 3, IF({{HoldsAfterRound4}}, 4, IF({{HoldsAfterRound5}}, 5, IF({{HoldsAfterRound6}}, 6, 0))))))) */
+ *  Formula: =IF({{IsInEffect}}, 0, IF({{HoldsAfterRound1}}, 1, IF({{HoldsAfterRound2}}, 2, IF({{HoldsAfterRound3}}, 3, IF({{HoldsAfterRound4}}, 4, IF({{HoldsAfterRound5}}, 5, IF({{Holds}}, 6, 0))))))) */
 export function calcStatementsConcludedRound(tc: StatementsRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.is_in_effect)), () => vI(0), () => erbIf(erbBool3(vBool(tc.holds_after_round1)), () => vI(1), () => erbIf(erbBool3(vBool(tc.holds_after_round2)), () => vI(2), () => erbIf(erbBool3(vBool(tc.holds_after_round3)), () => vI(3), () => erbIf(erbBool3(vBool(tc.holds_after_round4)), () => vI(4), () => erbIf(erbBool3(vBool(tc.holds_after_round5)), () => vI(5), () => erbIf(erbBool3(vBool(tc.holds_after_round6)), () => vI(6), () => vI(0))))))))));
+  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.is_in_effect)), () => vI(0), () => erbIf(erbBool3(vBool(tc.holds_after_round1)), () => vI(1), () => erbIf(erbBool3(vBool(tc.holds_after_round2)), () => vI(2), () => erbIf(erbBool3(vBool(tc.holds_after_round3)), () => vI(3), () => erbIf(erbBool3(vBool(tc.holds_after_round4)), () => vI(4), () => erbIf(erbBool3(vBool(tc.holds_after_round5)), () => vI(5), () => erbIf(erbBool3(vBool(tc.holds)), () => vI(6), () => vI(0))))))))));
 }
 
 /** Computes the AncestorUnit calculated field.
- *  Order 29. 1 for a holding ancestor link.
+ *  Order 28. 1 for a holding ancestor link.
  *  Formula: =IF(AND({{Holds}}, {{Property}} = "isAncestorOf"), 1, 0) */
 export function calcStatementsAncestorUnit(tc: StatementsRow): number | null {
   return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(erbEq(erbNullif(vStrPlain(tc.property)), vS("isAncestorOf"))))), () => vI(1), () => vI(0))));
 }
 
 /** Computes the ParentUnit calculated field.
- *  Order 29. 1 for a holding parent link.
+ *  Order 28. 1 for a holding parent link.
  *  Formula: =IF(AND({{Holds}}, {{Property}} = "isParentOf"), 1, 0) */
 export function calcStatementsParentUnit(tc: StatementsRow): number | null {
   return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(erbEq(erbNullif(vStrPlain(tc.property)), vS("isParentOf"))))), () => vI(1), () => vI(0))));
 }
 
 /** Computes the GrandparentUnit calculated field.
- *  Order 29. 1 for a holding grandparent link.
+ *  Order 28. 1 for a holding grandparent link.
  *  Formula: =IF(AND({{Holds}}, {{Property}} = "isGrandparentOf"), 1, 0) */
 export function calcStatementsGrandparentUnit(tc: StatementsRow): number | null {
   return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(erbEq(erbNullif(vStrPlain(tc.property)), vS("isGrandparentOf"))))), () => vI(1), () => vI(0))));
 }
 
 /** Computes the PlaceUnit calculated field.
- *  Order 29. 1 for a holding attends link.
+ *  Order 28. 1 for a holding attends link.
  *  Formula: =IF(AND({{Holds}}, {{Property}} = "attends"), 1, 0) */
 export function calcStatementsPlaceUnit(tc: StatementsRow): number | null {
   return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(erbEq(erbNullif(vStrPlain(tc.property)), vS("attends"))))), () => vI(1), () => vI(0))));
@@ -1206,21 +1199,21 @@ export function calcStatementsObjectNodeKey(tc: StatementsRow): string | null {
 }
 
 /** Computes the ObjectNodeKind calculated field.
- *  Order 33. How the graph draws the object: a value, a class, a place or a person.
+ *  Order 32. How the graph draws the object: a value, a class, a place or a person.
  *  Formula: =IF({{ObjectThing}} = "", "value", {{ObjectThingNodeKind}}) */
 export function calcStatementsObjectNodeKind(tc: StatementsRow): string | null {
   return toStringPtr(erbIf(erbBool3(erbIsBlank(vStr(tc.object_thing))), () => vS("value"), () => vStr(tc.object_thing_node_kind)));
 }
 
 /** Computes the IsInContradiction calculated field.
- *  Order 32. Part of a contradiction the disjoint rule found; drawn in the alarm colour.
+ *  Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour.
  *  Formula: =OR({{CountOfViolationsAsFirst}} > 0, {{CountOfViolationsAsSecond}} > 0) */
 export function calcStatementsIsInContradiction(tc: StatementsRow): boolean | null {
   return toBoolPtr(erbOr(erbBool3(erbCmp(vInt(tc.count_of_violations_as_first), ">", vI(0))), erbBool3(erbCmp(vInt(tc.count_of_violations_as_second), ">", vI(0)))));
 }
 
 /** Computes the PendingUnit calculated field.
- *  Order 32. 1 when the rules that are on conclude this fact, and six rounds did not reach it.
+ *  Order 31. 1 when the rules that are on conclude this fact, and six rounds did not reach it.
  *  Formula: =IF({{CountOfPendingFirings}} > 0, 1, 0) */
 export function calcStatementsPendingUnit(tc: StatementsRow): number | null {
   return toIntPtr(erbInteger(erbIf(erbBool3(erbCmp(vInt(tc.count_of_pending_firings), ">", vI(0))), () => vI(1), () => vI(0))));
@@ -1247,30 +1240,23 @@ export function computeStatements(tc: StatementsRow): StatementsRow {
   calcGuard(tc, statementsFieldTypes, "in_effect_unit", () => { tc.in_effect_unit = calcStatementsInEffectUnit(tc); });
   calcGuard(tc, statementsFieldTypes, "listed_off_unit", () => { tc.listed_off_unit = calcStatementsListedOffUnit(tc); });
   calcGuard(tc, statementsFieldTypes, "holds_after_round1", () => { tc.holds_after_round1 = calcStatementsHoldsAfterRound1(tc); });
+  calcGuard(tc, statementsFieldTypes, "holds_after_round2", () => { tc.holds_after_round2 = calcStatementsHoldsAfterRound2(tc); });
+  calcGuard(tc, statementsFieldTypes, "holds_after_round3", () => { tc.holds_after_round3 = calcStatementsHoldsAfterRound3(tc); });
+  calcGuard(tc, statementsFieldTypes, "holds_after_round4", () => { tc.holds_after_round4 = calcStatementsHoldsAfterRound4(tc); });
+  calcGuard(tc, statementsFieldTypes, "holds_after_round5", () => { tc.holds_after_round5 = calcStatementsHoldsAfterRound5(tc); });
+  calcGuard(tc, statementsFieldTypes, "holds", () => { tc.holds = calcStatementsHolds(tc); });
   // Level 3
   calcGuard(tc, statementsFieldTypes, "is_next_to_add", () => { tc.is_next_to_add = calcStatementsIsNextToAdd(tc); });
-  calcGuard(tc, statementsFieldTypes, "holds_after_round2", () => { tc.holds_after_round2 = calcStatementsHoldsAfterRound2(tc); });
-  // Level 4
-  calcGuard(tc, statementsFieldTypes, "holds_after_round3", () => { tc.holds_after_round3 = calcStatementsHoldsAfterRound3(tc); });
-  // Level 5
-  calcGuard(tc, statementsFieldTypes, "holds_after_round4", () => { tc.holds_after_round4 = calcStatementsHoldsAfterRound4(tc); });
-  // Level 6
-  calcGuard(tc, statementsFieldTypes, "holds_after_round5", () => { tc.holds_after_round5 = calcStatementsHoldsAfterRound5(tc); });
-  // Level 7
-  calcGuard(tc, statementsFieldTypes, "holds_after_round6", () => { tc.holds_after_round6 = calcStatementsHoldsAfterRound6(tc); });
-  // Level 8
-  calcGuard(tc, statementsFieldTypes, "holds", () => { tc.holds = calcStatementsHolds(tc); });
-  calcGuard(tc, statementsFieldTypes, "concluded_round", () => { tc.concluded_round = calcStatementsConcludedRound(tc); });
-  // Level 9
   calcGuard(tc, statementsFieldTypes, "is_conclusion", () => { tc.is_conclusion = calcStatementsIsConclusion(tc); });
   calcGuard(tc, statementsFieldTypes, "holds_unit", () => { tc.holds_unit = calcStatementsHoldsUnit(tc); });
+  calcGuard(tc, statementsFieldTypes, "concluded_round", () => { tc.concluded_round = calcStatementsConcludedRound(tc); });
   calcGuard(tc, statementsFieldTypes, "ancestor_unit", () => { tc.ancestor_unit = calcStatementsAncestorUnit(tc); });
   calcGuard(tc, statementsFieldTypes, "parent_unit", () => { tc.parent_unit = calcStatementsParentUnit(tc); });
   calcGuard(tc, statementsFieldTypes, "grandparent_unit", () => { tc.grandparent_unit = calcStatementsGrandparentUnit(tc); });
   calcGuard(tc, statementsFieldTypes, "place_unit", () => { tc.place_unit = calcStatementsPlaceUnit(tc); });
-  calcGuard(tc, statementsFieldTypes, "snap_position", () => { tc.snap_position = calcStatementsSnapPosition(tc); });
-  // Level 10
+  // Level 4
   calcGuard(tc, statementsFieldTypes, "conclusion_unit", () => { tc.conclusion_unit = calcStatementsConclusionUnit(tc); });
+  calcGuard(tc, statementsFieldTypes, "snap_position", () => { tc.snap_position = calcStatementsSnapPosition(tc); });
   return tc;
 }
 
@@ -1312,7 +1298,7 @@ export interface FiringsRow {
   target_property_label: string | null;
   /** Order 3. The concluded fact's object. */
   target_object_text: string | null;
-  /** Order 30. Whether the concluded fact is new. */
+  /** Order 29. Whether the concluded fact is new. */
   target_is_conclusion: boolean | null;
   /** Order 2. The concluded fact's subject node. */
   target_subject_node_key: string | null;
@@ -1356,11 +1342,11 @@ export interface FiringsRow {
   first_holds_after_round5: boolean | null;
   /** Order 24. Whether the second premise holds after the fifth round. */
   second_holds_after_round5: boolean | null;
-  /** Order 29. Whether the premise holds. */
+  /** Order 28. Whether the premise holds. */
   first_holds: boolean | null;
-  /** Order 29. Whether the second premise holds. */
+  /** Order 28. Whether the second premise holds. */
   second_holds: boolean | null;
-  /** Order 29. Whether the concluded fact holds. */
+  /** Order 28. Whether the concluded fact holds. */
   target_holds: boolean | null;
   /** Order 1. The concluded fact's property key, as the card's axiom names it. */
   target_property: string | null;
@@ -1384,7 +1370,7 @@ export interface FiringsRow {
   round_one_single_fired_unit: number | null;
   /** Order 2. For a one-premise application: its place in the reasoner's first round. */
   round_one_order_key: number | null;
-  /** Order 30. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it. */
+  /** Order 29. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it. */
   pending_unit: number | null;
   /** Order 26. 1 when this application fires in one of the six rounds. */
   fired_unit: number | null;
@@ -1520,7 +1506,7 @@ export function calcFiringsRoundOneOrderKey(tc: FiringsRow): number | null {
 }
 
 /** Computes the PendingUnit calculated field.
- *  Order 30. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it.
+ *  Order 29. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it.
  *  Formula: =IF(AND({{RuleEnabled}}, {{FirstHolds}}, OR({{Second}} = "", {{SecondHolds}}), NOT({{TargetHolds}})), 1, 0) */
 export function calcFiringsPendingUnit(tc: FiringsRow): number | null {
   return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.rule_enabled)), erbBool3(vBool(tc.first_holds)), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.second))), erbBool3(vBool(tc.second_holds)))), erbBool3(erbNot(erbBool3(vBool(tc.target_holds)))))), () => vI(1), () => vI(0))));
@@ -1625,17 +1611,17 @@ export interface DisjointChecksRow {
   second: string;
   /** Order 1. Whether the disjointness rule is on. */
   rule_enabled: boolean | null;
-  /** Order 29. Whether the first link holds. */
+  /** Order 28. Whether the first link holds. */
   first_holds: boolean | null;
-  /** Order 29. Whether the second link holds. */
+  /** Order 28. Whether the second link holds. */
   second_holds: boolean | null;
   /** Order 2. The person recorded with both links. */
   subject_label: string | null;
   /** Order 2. The other person. */
   object_label: string | null;
-  /** Order 30. 1 when both links hold. */
+  /** Order 29. 1 when both links hold. */
   violation_unit: number | null;
-  /** Order 31. The page's contradiction alert, blank when there is none. */
+  /** Order 30. The page's contradiction alert, blank when there is none. */
   alarm_text: string | null;
   /** Order 1. The check's key. */
   name: string | null;
@@ -1659,14 +1645,14 @@ const disjointChecksFieldTypes: Record<string, FieldType> = {
 };
 
 /** Computes the ViolationUnit calculated field.
- *  Order 30. 1 when both links hold.
+ *  Order 29. 1 when both links hold.
  *  Formula: =IF(AND({{RuleEnabled}}, {{FirstHolds}}, {{SecondHolds}}), 1, 0) */
 export function calcDisjointChecksViolationUnit(tc: DisjointChecksRow): number | null {
   return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.rule_enabled)), erbBool3(vBool(tc.first_holds)), erbBool3(vBool(tc.second_holds)))), () => vI(1), () => vI(0))));
 }
 
 /** Computes the AlarmText calculated field.
- *  Order 31. The page's contradiction alert, blank when there is none.
+ *  Order 30. The page's contradiction alert, blank when there is none.
  *  Formula: =IF({{ViolationUnit}} = 1, CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both parent and spouse of ", {{ObjectLabel}}, ". Check those facts and the selected disjoint rule."), "") */
 export function calcDisjointChecksAlarmText(tc: DisjointChecksRow): string | null {
   return toStringPtr(erbIf(erbBool3(erbEq(vInt(tc.violation_unit), vI(1))), () => erbConcat(vS("Contradiction found. "), erbText(vStr(tc.subject_label)), vS(" is recorded as both parent and spouse of "), erbText(vStr(tc.object_label)), vS(". Check those facts and the selected disjoint rule.")), () => vS("")));
@@ -3266,7 +3252,7 @@ export function loadERBDiscountTiersRows(file: string): ERBDiscountTiersRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 86;
+export const calculatedFieldCount = 85;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -3277,8 +3263,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Graphs", file: "graphs", rulebookRows: 1, fields: graphsFieldTypes,
-    columns: { graph_id: "GraphId", label: "Label", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", next_candidate_sort_order: "NextCandidateSortOrder" },
-    stored: ["graph_id", "label", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text"],
+    columns: { graph_id: "GraphId", label: "Label", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", next_candidate_sort_order: "NextCandidateSortOrder" },
+    stored: ["graph_id", "label", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds"],
     compute: (row: any) => computeGraphs(row as GraphsRow),
     lookups: [],
     aggregations: [
@@ -3348,7 +3334,7 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Statements", file: "statements", rulebookRows: 312, fields: statementsFieldTypes,
-    columns: { statement_id: "StatementId", graph: "Graph", subject: "Subject", property: "Property", object_thing: "ObjectThing", object_value: "ObjectValue", is_listed: "IsListed", is_built_in: "IsBuiltIn", is_detail: "IsDetail", is_stated: "IsStated", activation_seq: "ActivationSeq", sort_order: "SortOrder", subject_label: "SubjectLabel", property_label: "PropertyLabel", object_label: "ObjectLabel", property_datatype: "PropertyDatatype", property_has_one_current_value: "PropertyHasOneCurrentValue", property_domain_class: "PropertyDomainClass", property_range_class: "PropertyRangeClass", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", next_fact_sort_order: "NextFactSortOrder", is_literal: "IsLiteral", object_text: "ObjectText", name: "Name", words: "Words", source: "Source", subject_property_key: "SubjectPropertyKey", latest_sibling_activation_seq: "LatestSiblingActivationSeq", is_in_effect_when_stated: "IsInEffectWhenStated", is_in_effect: "IsInEffect", listed_unit: "ListedUnit", in_effect_unit: "InEffectUnit", listed_off_unit: "ListedOffUnit", is_next_to_add: "IsNextToAdd", count_of_firings_in_round1: "CountOfFiringsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_firings_in_round2: "CountOfFiringsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_firings_in_round3: "CountOfFiringsInRound3", holds_after_round3: "HoldsAfterRound3", count_of_firings_in_round4: "CountOfFiringsInRound4", holds_after_round4: "HoldsAfterRound4", count_of_firings_in_round5: "CountOfFiringsInRound5", holds_after_round5: "HoldsAfterRound5", count_of_firings_in_round6: "CountOfFiringsInRound6", holds_after_round6: "HoldsAfterRound6", holds: "Holds", is_conclusion: "IsConclusion", holds_unit: "HoldsUnit", conclusion_unit: "ConclusionUnit", concluded_round: "ConcludedRound", ancestor_unit: "AncestorUnit", parent_unit: "ParentUnit", grandparent_unit: "GrandparentUnit", place_unit: "PlaceUnit", first_round_one_order_key: "FirstRoundOneOrderKey", snap_position: "SnapPosition", first_fired_order_key: "FirstFiredOrderKey", count_of_chosen_firings: "CountOfChosenFirings", subject_node_key: "SubjectNodeKey", object_node_key: "ObjectNodeKey", subject_node_kind: "SubjectNodeKind", object_thing_node_kind: "ObjectThingNodeKind", object_node_kind: "ObjectNodeKind", object_value_node_label: "ObjectValueNodeLabel", count_of_violations_as_first: "CountOfViolationsAsFirst", count_of_violations_as_second: "CountOfViolationsAsSecond", is_in_contradiction: "IsInContradiction", count_of_pending_firings: "CountOfPendingFirings", pending_unit: "PendingUnit" },
+    columns: { statement_id: "StatementId", graph: "Graph", subject: "Subject", property: "Property", object_thing: "ObjectThing", object_value: "ObjectValue", is_listed: "IsListed", is_built_in: "IsBuiltIn", is_detail: "IsDetail", is_stated: "IsStated", activation_seq: "ActivationSeq", sort_order: "SortOrder", subject_label: "SubjectLabel", property_label: "PropertyLabel", object_label: "ObjectLabel", property_datatype: "PropertyDatatype", property_has_one_current_value: "PropertyHasOneCurrentValue", property_domain_class: "PropertyDomainClass", property_range_class: "PropertyRangeClass", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", next_fact_sort_order: "NextFactSortOrder", is_literal: "IsLiteral", object_text: "ObjectText", name: "Name", words: "Words", source: "Source", subject_property_key: "SubjectPropertyKey", latest_sibling_activation_seq: "LatestSiblingActivationSeq", is_in_effect_when_stated: "IsInEffectWhenStated", is_in_effect: "IsInEffect", listed_unit: "ListedUnit", in_effect_unit: "InEffectUnit", listed_off_unit: "ListedOffUnit", is_next_to_add: "IsNextToAdd", count_of_firings_in_round1: "CountOfFiringsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_firings_in_round2: "CountOfFiringsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_firings_in_round3: "CountOfFiringsInRound3", holds_after_round3: "HoldsAfterRound3", count_of_firings_in_round4: "CountOfFiringsInRound4", holds_after_round4: "HoldsAfterRound4", count_of_firings_in_round5: "CountOfFiringsInRound5", holds_after_round5: "HoldsAfterRound5", count_of_firings_in_round6: "CountOfFiringsInRound6", holds: "Holds", is_conclusion: "IsConclusion", holds_unit: "HoldsUnit", conclusion_unit: "ConclusionUnit", concluded_round: "ConcludedRound", ancestor_unit: "AncestorUnit", parent_unit: "ParentUnit", grandparent_unit: "GrandparentUnit", place_unit: "PlaceUnit", first_round_one_order_key: "FirstRoundOneOrderKey", snap_position: "SnapPosition", first_fired_order_key: "FirstFiredOrderKey", count_of_chosen_firings: "CountOfChosenFirings", subject_node_key: "SubjectNodeKey", object_node_key: "ObjectNodeKey", subject_node_kind: "SubjectNodeKind", object_thing_node_kind: "ObjectThingNodeKind", object_node_kind: "ObjectNodeKind", object_value_node_label: "ObjectValueNodeLabel", count_of_violations_as_first: "CountOfViolationsAsFirst", count_of_violations_as_second: "CountOfViolationsAsSecond", is_in_contradiction: "IsInContradiction", count_of_pending_firings: "CountOfPendingFirings", pending_unit: "PendingUnit" },
     stored: ["statement_id", "graph", "subject", "property", "object_thing", "object_value", "is_listed", "is_built_in", "is_detail", "is_stated", "activation_seq", "sort_order"],
     compute: (row: any) => computeStatements(row as StatementsRow),
     lookups: [
@@ -3480,7 +3466,7 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeLayoutSlots(row as LayoutSlotsRow),
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 296, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 314, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -3492,7 +3478,7 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeEngines(row as EnginesRow),
     lookups: [],
     aggregations: [] },
-  { name: "RulebookTools", file: "rulebook_tools", rulebookRows: 23, fields: rulebookToolsFieldTypes,
+  { name: "RulebookTools", file: "rulebook_tools", rulebookRows: 25, fields: rulebookToolsFieldTypes,
     columns: { rulebook_tool_id: "RulebookToolId", label: "Label", adds: "Adds", href: "Href", link_text: "LinkText", sort_order: "SortOrder", form: "Form", name: "Name" },
     stored: ["rulebook_tool_id", "label", "adds", "href", "link_text", "sort_order", "form"],
     compute: (row: any) => computeRulebookTools(row as RulebookToolsRow),

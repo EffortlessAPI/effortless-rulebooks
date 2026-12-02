@@ -5,6 +5,9 @@ in the repository's own layout (each runner finds its neighbours from its own pl
 `"needs": ["python3"]` in `effortless-app.json`:
 
 - the concept form: `orchestration/ontology_form.py`, and the rulebook's file layout `scripts/rulebook_layout.py`;
+- the ontology as OWL, in and out, and HermiT's reading of it: `orchestration/ontology_owl.py` and
+  `orchestration/owl_reasoner.py` (the import and the reasoner's answer are read with rdflib; HermiT itself
+  runs through ROBOT in Docker, which a published site does not have: the check says so there);
 - the OWL engine and Compare: `orchestration/live_substrates.py`, `orchestration/shared.py`,
   `scripts/erb_project.py` and `execution-substrates/owl/take-test.py`;
 - `orchestration/compare_values.py`: the value comparison of `orchestration/test-orchestrator.py` (lines

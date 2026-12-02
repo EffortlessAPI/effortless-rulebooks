@@ -33,6 +33,9 @@ and builds, and `compare-with-her-app.mjs` writes the app's own database).
 - `node --test testing/app/app.test.mjs` covers what her page cannot do (admin edits, Save,
   the candidate generator), on each engine, and the Excel round trip (export, edit one cell,
   import) through the catalog's `rulebook-to-xlsx` and `xlsx-to-rulebook`.
+- `node --test testing/app/rounds.test.mjs` holds the reasoning beyond what her page wires (see
+  "Every rule, in rounds, and a count of what is left"): a rule reading another rule's conclusion,
+  an ancestor six generations away, and a wiring that needs more rounds than there are, on each engine.
 - `node --test testing/app/admin-page.test.mjs` drives the admin page itself in headless Chrome
   (`testing/app/browser.mjs`): what a person does with the mouse, not only what the API accepts.
   A page behaviour that broke goes there.
@@ -103,14 +106,98 @@ fires a rule, exactly as in her reasoner). `normalize()` in `app/lib/engines.mjs
 `app/lib/candidates.mjs` is the only code that decides which candidate rows exist; a test
 proves the rulebook file's own candidates are exactly its output. Anything that adds or
 removes a thing, a literal fact, a property or a property axiom must call `syncCandidates`
-afterwards (the admin's write path and the Add fact form do).
+afterwards (the admin's write path and the Add fact form do). After editing `Things`,
+`Properties` or `PropertyAxioms` in the rulebook FILE by hand, run `node tools/sync-candidates.mjs`
+(`--check` says what would change): an axiom with no candidate rows concludes nothing, without a word.
+
+## Every rule, in rounds, and a count of what is left (2026-12-01)
+
+Her page's reasoner is a loop: apply every rule to everything known, again, until nothing is new. A
+rulebook's fields form a DAG, so the loop is unrolled: `Firings.FiredInRound<n>Unit` reads the premises'
+`HoldsAfterRound<n-1>`, `Statements.CountOfFiringsInRound<n>` counts them, and a fact holds after round n when
+it is in effect or that count is not zero (`HoldsAfterRound1` to `5`; the sixth is `Holds`). A rule application
+that fires in one round fires in every later one, so no round reads the same fact's earlier "holds": what the
+explainer opens behind a conclusion is its rule application and its premises, never a ladder of rounds. There is no stratum by kind of rule any more: until this date inverse and symmetric
+ran first, then the chain, then domain and range, and wiring that fed an earlier stratum (an inverse
+of a symmetric property, a chain over a chained property) gave a wrong answer in silence.
+
+- **`Graphs.IsComplete` is the proof that nothing was passed over.** `Firings.PendingUnit` is 1 when a
+  rule is on, its premises hold and its conclusion does not; `Graphs.CountOfPendingConclusions` counts
+  the facts so missed. Zero means the facts that hold are closed under every rule that is on: exactly
+  what the stated facts entail. Not zero is said on every engine and on the page (`incomplete-note`):
+  never make a page that shows conclusions without it, and never "fix" a red count by hiding it. More
+  rounds are more fields: `python3 tools/set-rounds.py 8` writes them (five fields a round, the Postgres
+  step's `memo_fields`, and `Graphs.Rounds`, the number the page's wording reads), then build. Never
+  write a round's fields by hand.
+- **A two-premise rule doubles its reach each round** (both premises may be conclusions), so a
+  transitive property reaches 2^(n-1) links by round n: an ancestor 32 parents away at the outside.
+- **Her order is kept.** `Firings.Round` is the round an application first fires in, and `OrderKey` /
+  `SnapPosition` place a conclusion where her loop finds it. Her five rules never conclude anything
+  after round 2, so her cards are in her order exactly; later rounds are ordered by round, then by
+  the fact's own sort order. `OrderKey` must stay under 2^53: a round is 10^15.
+- **No rule concludes that a thing is linked to itself** (her reasoner refuses those: `add` returns
+  when subject and object are the same). OWL does conclude such links, and what follows from them.
+  That is the one place this ontology and an OWL reasoner part ways, and it is written down in the
+  README and counted by the reasoner test, never hidden.
+
+## What this rebuild added to her ontology (2026-12-01)
+
+Her page has five rules, ten properties and no links to other vocabularies. Three things were added,
+each marked as ours wherever it shows:
+
+- **Two rules**, `subproperty` (`rdfs:subPropertyOf`: a `PropertyAxioms` row of kind `subproperty`,
+  `Property` the narrower, `First` the broader) and `transitive` (`Properties.IsTransitive`). They are
+  `Rules` rows with `IsAddition` TRUE, switched off like her five. The page API gives her five as
+  `rules` and these as `addedRules`; tab 1 draws them inside her rules card under an `effortless-tag`,
+  and a conclusion one of them drew is an `effortless-note`. Never put an added rule in `rules`: the
+  comparison with her page reads that list.
+- **`isAncestorOf`**: transitive, with `isParentOf` a subproperty of it. Her grandparent chain is
+  untouched.
+- **`Vocabularies` and `VocabularyLinks`**: a term her own Turtle model defines is written with her IRI
+  (Relation `is`); every other term is in this ontology's own namespace (`__meta__` `model_namespace`,
+  served from `docs/ns/southpark/` by GitHub Pages) and may be linked to schema.org, FOAF or
+  RELATIONSHIP by a row whose `Relation` is the predicate. Before adding a link, read the outside
+  term's own definition and check which way it points (RELATIONSHIP's `parentOf`, `childOf` and
+  `grandparentOf` are defined the other way round from how they read, so they are not linked).
+
+## The ontology as real OWL, and HermiT's reading of it (2026-12-01)
+
+Three engines agreeing proves three compilers faithful to one set of formulas, not that the formulas are right.
+So the ontology is also written as the OWL an ontologist opens, and a reasoner that knows nothing of this project
+is asked the same questions.
+
+- **One writer and reader, the platform's**: `orchestration/ontology_owl.py` (`to_owl`, `from_owl`; the tools
+  `oss-ontology-rulebook-to-owl` and `oss-owl-to-ontology-rulebook`). `app/lib/owl.mjs` hands it the live rows with
+  the request's engine's `IsInEffect`, the way `concepts.mjs` hands the mapping its rows, and an import ends in
+  `concepts.load` (`ws.replaceAll` and `syncCandidates`): one store. Never write Turtle in the app, and never parse it there.
+- **Three places hold the same file**: `owl/effortless-rulebook.ttl` (the build step `ontologytoowl`),
+  `docs/ns/southpark/southpark.ttl` beside `index.html` (what answers at the ontology's namespace IRI, served by
+  GitHub Pages: `python3 tools/publish-namespace.py` after a build that changed a thing, property, axiom, link or
+  stated fact), and the app's download from the live rows. `testing/app/owl.test.mjs` fails when the first two are
+  not the export of the committed rulebook.
+- **Her terms keep her IRIs; ours are never coined in her namespace.** `VocabularyLinks` Relation `is` says a term
+  IS her term. A thing or property a reader adds is in this ontology's own namespace (`__meta__` `model_namespace`).
+- **The import is the whole ontology**: what the file does not name goes, and what the model cannot hold refuses
+  the whole file. It arrives as unsaved changes, like an Excel import, so it can be reviewed and discarded.
+- **Ask HermiT** (`POST /api/owl/check`, `orchestration/owl_reasoner.py`): the export with only the axioms of the
+  rules that are on (`to_owl(switched=True)`), reasoned by HermiT through ROBOT in Docker (the harness's own
+  runner), held against the engine's `Statements.Holds`. HermiT is the answer key, never an engine: nothing it
+  says goes into the rows. Its words are `owl-check-*` in `PageTexts`. The comparison applies no rule: a fact that
+  may follow from a self link is listed as that, and `testing/app/owl-reasoner.test.mjs` proves it by stating
+  those links here and asking again.
+- **Where there is no Docker (a published site) Ask HermiT says so.** That is a stopgap, like an editor that
+  cannot start: the published stage has no Java, and `needs` in `effortless-app.json` cannot ask for one yet.
+- `node --test testing/app/owl.test.mjs` (the file out and back in) and `node --test testing/app/owl-reasoner.test.mjs`
+  (random towns, every rule, axioms the seed lacks; a few minutes; skipped with the reason when HermiT is not
+  there). `python3 ../../scripts/tests/test_ontology_owl.py` and `test_owl_reasoner.py` hold the platform's side.
 
 ## This rulebook is also the definition of the ontology form
 
 `orchestration/ontology_form.py` (the tools `oss-rulebook-to-ontology-rulebook` and `oss-ontology-rulebook-to-rulebook`)
 reads the model tables here (`Graphs`, `Rules`, `FiringKinds`, `Things`, `Portraits`, `PortraitAliases`, `Properties`,
 `PropertyAxioms`, `Statements`, `Firings`, `DisjointChecks`) as the shape any rulebook is written into. After changing
-any of their fields, run `python3 ../../scripts/tests/test_ontology_form.py` from here.
+any of their fields, run `python3 ../../scripts/tests/test_ontology_form.py` from here. `Vocabularies` and `VocabularyLinks` are
+not concepts: the mapping keeps them as the base has them, less the links of a thing or property that is gone.
 
 ## The concept form is a view of the same rows, never a second store
 
@@ -234,9 +321,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
   engines" finds these at once.
 - **Wide order keys.** `Firings.OrderKey` and its relatives are datatype `number`: they
   reach 2e15, which overflows a Postgres `integer`.
-- **The rule strata are fixed**: inverse and symmetric, then the property chain, then
-  domain and range. A `PropertyAxioms` row that makes a later stratum feed an earlier one
-  silently gives wrong answers.
+- **A lookup through an empty link inside a rule's premises.** `Firings.Second` is blank for a
+  one-premise rule, and `SecondHoldsAfterRound<n>` is then FALSE on Postgres and TypeScript and blank
+  on OWL. Every formula that reads it writes `OR({{Second}} = "", {{SecondHolds...}})`.
 
 ## Rules for this project
 
@@ -384,6 +471,8 @@ store and no rule engine. Its README maps each fact and rule to its field.
 ## Folders
 
 - `talismans-southpark-sdlaf/` the SDLAF model, a project of its own (see above).
+- `owl/` the ontology as OWL (a build output). `tools/` this project's own scripts: `sync-candidates.mjs`,
+  `set-rounds.py`, `publish-namespace.py`.
 - `app/` the server, the page and the admin. `testing/` the tests. `effortless-*/`,
   `postgres-bootstrap/`, `rulespeak/`, `explainer/`, `concept-rulebook/` are build outputs;
   never edit them.

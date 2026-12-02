@@ -41951,6 +41951,14 @@
         "DetectedOn": "2026-11-26"
       },
       {
+        "ConsistencyFindingId": "cr-27-05",
+        "Rule": "cr-27",
+        "Domain": "domain-talismans-southpark-ontology",
+        "Detail": "rulebook-to-xlsx v2026.11.29.1336 cannot build a workbook for two shapes of the platform's own closure field, both of which every other registered tool computes (Postgres, TypeScript, Python, OWL). (1) A closure whose EdgeFilterColumn, FromColumn or ToColumn is a computed field fails the build ('a workbook can only close over stored edge fields'): the workbook writes a closure's rows as values when it is built, and has no value for a computed edge. (2) A closure whose relation name is over 31 characters fails the build (Excel's sheet-name limit): vw_<edge_table>_closure_where_<filter> leaves 13 characters for the edge table and the filter together, so no filtered closure on a table named like Parenthoods or StepTransitions fits (procedural-knowledge-ontology's vw_step_transitions_closure_where_avoids_human_approval_gate is 59). Consequence found 2026-12-01: in talismans-southpark-ontology and its SDLAF model a transitive rule that a rule switch gates (edges that hold or not by formula) cannot be a closure field without losing the Excel substrate and the app's Excel export, so the Transitive rule there is applied in rounds with a completeness count (Graphs.IsComplete) instead. What would close it: the workbook computing a closure live (reachability over the edge table by matrix formula, which Excel 2021 can express), or at least reading a computed filter's baked value and aliasing a long relation name. The tool itself is unchanged.",
+        "Status": "open",
+        "DetectedOn": "2026-12-01"
+      },
+      {
         "ConsistencyFindingId": "cr-28-01",
         "Rule": "cr-28",
         "Domain": "domain-talismans-southpark-ontology",
@@ -71435,7 +71443,7 @@
         "Route": "POST /oss-ontology-rulebook-to-rulebook",
         "SubstrateId": null,
         "InjectorScript": "orchestration/ontology_form.py",
-        "Description": "Extract an ontology-form rulebook into concept tables, writing <rulebook>.concepts.json: a rulebook oss-rulebook-to-ontology-rulebook wrote comes back exactly as it went in; a native ontology (South Park) becomes its concept rulebook: Things, a table per class, a table or a column per property, and ERBTables and ERBFields for what the structure cannot say (labels, symmetry, inverse, chain and disjoint axioms; no blob). oss-rulebook-to-ontology-rulebook lays that over the ontology again: unchanged it gives the ontology back whole, and an edit there (a new person, class, property, column or axiom) is the matching change of the ontology's rows.",
+        "Description": "Extract an ontology-form rulebook into concept tables, writing <rulebook>.concepts.json: a rulebook oss-rulebook-to-ontology-rulebook wrote comes back exactly as it went in; a native ontology (South Park) becomes its concept rulebook: Things, a table per class, a table or a column per property, and ERBTables and ERBFields for what the structure cannot say (labels, symmetry, transitivity, inverse, subproperty, chain and disjoint axioms; no blob). oss-rulebook-to-ontology-rulebook lays that over the ontology again: unchanged it gives the ontology back whole, and an edit there (a new person, class, property, column or axiom) is the matching change of the ontology's rows.",
         "HttpMethod": "POST",
         "RoutePath": "/oss-ontology-rulebook-to-rulebook",
         "HasSubstrate": false,
@@ -71446,6 +71454,20 @@
         "IsPostSpoke": true,
         "RouteClass": "spoke",
         "IsBusHeadline": false
+      },
+      {
+        "RouteId": "proxy-016",
+        "Route": "POST /oss-ontology-rulebook-to-owl",
+        "SubstrateId": null,
+        "InjectorScript": "orchestration/ontology_owl.py",
+        "Description": "Write a rulebook in the ontology form as the OWL 2 an ontologist opens (Turtle, <rulebook>.ttl): each class an owl:Class, each individual an owl:NamedIndividual, each property an owl:ObjectProperty or owl:DatatypeProperty with its domain, range, symmetry and transitivity, each PropertyAxioms row an owl:inverseOf, rdfs:subPropertyOf, owl:propertyChainAxiom or owl:propertyDisjointWith, each fact in effect a triple, each VocabularyLinks row a link to an outside vocabulary's term. This is the domain itself, for a reasoner such as HermiT (orchestration/owl_reasoner.py holds the rulebook's own conclusions against HermiT's); oss-rulebook-to-owl is the other tool, an execution substrate that encodes any rulebook's tables and formulas. The rulebook must be built first: which facts are in effect is its own computed value. scripts/tests/test_ontology_owl.py holds the mapping."
+      },
+      {
+        "RouteId": "proxy-017",
+        "Route": "POST /oss-owl-to-ontology-rulebook",
+        "SubstrateId": null,
+        "InjectorScript": "orchestration/ontology_owl.py",
+        "Description": "Read an OWL 2 file in Turtle into a rulebook in the ontology form: its classes, properties, axioms, individuals, facts and links to outside vocabularies become the rulebook's rows, laid over the base rulebook sent beside it (-i <file>.ttl,<rulebook>.json) through orchestration/ontology_form.py's inject, writing <rulebook>.from-owl.json. The file is the whole ontology: what it does not name goes. Whatever the model cannot hold (a restriction, a class expression, owl:sameAs, a chain that is not two links) refuses the whole file, one line per axiom, and writes nothing."
       },
       {
         "RouteId": "proxy-013",

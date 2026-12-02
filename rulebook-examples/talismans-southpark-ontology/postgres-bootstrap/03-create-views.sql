@@ -67,14 +67,15 @@ SELECT
   t.built_in_source_text,                                                       -- Source line shown for a fact the page states as a teaching example.
   t.user_source_text,                                                           -- Source line shown for a fact the reader stated.
   t.no_conclusions_text,                                                        -- Message shown when the selected facts and rules add no conclusion.
+  t.rounds,                                                                     -- How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number).
   calc_graphs_name(t.graph_id) AS name,                                         -- Order 1. Display name of the graph.
   calc_graphs_count_of_stated_facts(t.graph_id) AS count_of_stated_facts,       -- Order 5. Facts that are switched on and in effect.
-  calc_graphs_count_of_conclusions(t.graph_id) AS count_of_conclusions,         -- Order 31. Facts that hold only because an enabled rule concluded them.
-  calc_graphs_count_of_violations(t.graph_id) AS count_of_violations,           -- Order 31. Disjointness checks that found both links between the same pair.
-  calc_graphs_is_consistent(t.graph_id) AS is_consistent,                       -- Order 32. True when no enabled disjointness rule is violated.
-  calc_graphs_count_of_pending_conclusions(t.graph_id) AS count_of_pending_conclusions,-- Order 33. Facts the rules that are on conclude and six rounds did not reach.
-  calc_graphs_is_complete(t.graph_id) AS is_complete,                           -- Order 34. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail.
-  calc_graphs_conclusions_message(t.graph_id) AS conclusions_message,           -- Order 32. The empty-state message for the conclusions panel, blank when there are conclusions.
+  calc_graphs_count_of_conclusions(t.graph_id) AS count_of_conclusions,         -- Order 30. Facts that hold only because an enabled rule concluded them.
+  calc_graphs_count_of_violations(t.graph_id) AS count_of_violations,           -- Order 30. Disjointness checks that found both links between the same pair.
+  calc_graphs_is_consistent(t.graph_id) AS is_consistent,                       -- Order 31. True when no enabled disjointness rule is violated.
+  calc_graphs_count_of_pending_conclusions(t.graph_id) AS count_of_pending_conclusions,-- Order 32. Facts the rules that are on conclude and six rounds did not reach.
+  calc_graphs_is_complete(t.graph_id) AS is_complete,                           -- Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail.
+  calc_graphs_conclusions_message(t.graph_id) AS conclusions_message,           -- Order 31. The empty-state message for the conclusions panel, blank when there are conclusions.
   calc_graphs_count_of_facts_to_add(t.graph_id) AS count_of_facts_to_add,       -- Order 5. Listed facts that are not in effect; the Add next fact button is enabled while this is above zero.
   calc_graphs_has_facts_to_add(t.graph_id) AS has_facts_to_add,                 -- Order 6. True while some listed fact can still be added.
   calc_graphs_next_fact_sort_order(t.graph_id) AS next_fact_sort_order,         -- Order 5. List position of the first listed fact that is not in effect.
@@ -138,14 +139,14 @@ SELECT
   calc_things_portrait_height(t.thing_id) AS portrait_height,                   -- Order 1. The original image's height in pixels.
   calc_things_name(t.thing_id) AS name,                                         -- Order 1. The thing's name.
   calc_things_node_key(t.thing_id) AS node_key,                                 -- Order 1. The key the graph draws this thing under.
-  calc_things_count_of_children(t.thing_id) AS count_of_children,               -- Order 30. People this thing is a parent of, stated or concluded.
-  calc_things_count_of_grandchildren(t.thing_id) AS count_of_grandchildren,     -- Order 30. People this thing is a grandparent of.
-  calc_things_count_of_descendants(t.thing_id) AS count_of_descendants,         -- Order 30. People this thing is an ancestor of.
-  calc_things_count_as_place(t.thing_id) AS count_as_place,                     -- Order 30. Holding attends facts whose object is this thing.
-  calc_things_count_as_subject(t.thing_id) AS count_as_subject,                 -- Order 30. Holding facts about this thing.
-  calc_things_count_as_object(t.thing_id) AS count_as_object,                   -- Order 30. Holding facts that point at this thing.
-  calc_things_is_in_graph(t.thing_id) AS is_in_graph,                           -- Order 31. True when the graph draws this thing.
-  calc_things_node_kind(t.thing_id) AS node_kind                                -- Order 31. How the graph draws the thing: a class, a place someone attends, or a person.
+  calc_things_count_of_children(t.thing_id) AS count_of_children,               -- Order 29. People this thing is a parent of, stated or concluded.
+  calc_things_count_of_grandchildren(t.thing_id) AS count_of_grandchildren,     -- Order 29. People this thing is a grandparent of.
+  calc_things_count_of_descendants(t.thing_id) AS count_of_descendants,         -- Order 29. People this thing is an ancestor of.
+  calc_things_count_as_place(t.thing_id) AS count_as_place,                     -- Order 29. Holding attends facts whose object is this thing.
+  calc_things_count_as_subject(t.thing_id) AS count_as_subject,                 -- Order 29. Holding facts about this thing.
+  calc_things_count_as_object(t.thing_id) AS count_as_object,                   -- Order 29. Holding facts that point at this thing.
+  calc_things_is_in_graph(t.thing_id) AS is_in_graph,                           -- Order 30. True when the graph draws this thing.
+  calc_things_node_kind(t.thing_id) AS node_kind                                -- Order 30. How the graph draws the thing: a class, a place someone attends, or a person.
 FROM things t;
 
 -- ----------------------------------------------------------------------------
@@ -263,42 +264,41 @@ SELECT
   calc_statements_in_effect_unit(t.statement_id) AS in_effect_unit,             -- Order 4. 1 when the fact is in effect.
   calc_statements_listed_off_unit(t.statement_id) AS listed_off_unit,           -- Order 4. 1 when the fact is listed but not in effect.
   calc_statements_is_next_to_add(t.statement_id) AS is_next_to_add,             -- Order 7. The fact the Add next fact button switches on.
-  calc_statements_count_of_firings_in_round1(t.statement_id) AS count_of_firings_in_round1,-- Order 6. Rule applications that conclude this fact in the first round.
+  calc_statements_count_of_firings_in_round1(t.statement_id) AS count_of_firings_in_round1,-- Order 6. Rule applications that conclude this fact by the first round: those whose premises hold after the round before. One that fires in a round fires in every later round.
   calc_statements_holds_after_round1(t.statement_id) AS holds_after_round1,     -- Order 7. TRUE when the fact is in effect or a rule has concluded it by the end of the first round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-  calc_statements_count_of_firings_in_round2(t.statement_id) AS count_of_firings_in_round2,-- Order 10. Rule applications that conclude this fact in the second round.
+  calc_statements_count_of_firings_in_round2(t.statement_id) AS count_of_firings_in_round2,-- Order 10. Rule applications that conclude this fact by the second round: those whose premises hold after the round before. One that fires in a round fires in every later round.
   calc_statements_holds_after_round2(t.statement_id) AS holds_after_round2,     -- Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-  calc_statements_count_of_firings_in_round3(t.statement_id) AS count_of_firings_in_round3,-- Order 14. Rule applications that conclude this fact in the third round.
+  calc_statements_count_of_firings_in_round3(t.statement_id) AS count_of_firings_in_round3,-- Order 14. Rule applications that conclude this fact by the third round: those whose premises hold after the round before. One that fires in a round fires in every later round.
   calc_statements_holds_after_round3(t.statement_id) AS holds_after_round3,     -- Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-  calc_statements_count_of_firings_in_round4(t.statement_id) AS count_of_firings_in_round4,-- Order 18. Rule applications that conclude this fact in the fourth round.
+  calc_statements_count_of_firings_in_round4(t.statement_id) AS count_of_firings_in_round4,-- Order 18. Rule applications that conclude this fact by the fourth round: those whose premises hold after the round before. One that fires in a round fires in every later round.
   calc_statements_holds_after_round4(t.statement_id) AS holds_after_round4,     -- Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-  calc_statements_count_of_firings_in_round5(t.statement_id) AS count_of_firings_in_round5,-- Order 22. Rule applications that conclude this fact in the fifth round.
+  calc_statements_count_of_firings_in_round5(t.statement_id) AS count_of_firings_in_round5,-- Order 22. Rule applications that conclude this fact by the fifth round: those whose premises hold after the round before. One that fires in a round fires in every later round.
   calc_statements_holds_after_round5(t.statement_id) AS holds_after_round5,     -- Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-  calc_statements_count_of_firings_in_round6(t.statement_id) AS count_of_firings_in_round6,-- Order 26. Rule applications that conclude this fact in the sixth round.
-  calc_statements_holds_after_round6(t.statement_id) AS holds_after_round6,     -- Order 27. TRUE when the fact is in effect or a rule has concluded it by the end of the sixth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-  calc_statements_holds(t.statement_id) AS holds,                               -- Order 28. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over (HoldsAfterRound1 to 6), as her page's own reasoner loops; Graphs.IsComplete says whether a seventh would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-  calc_statements_is_conclusion(t.statement_id) AS is_conclusion,               -- Order 29. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE).
-  calc_statements_holds_unit(t.statement_id) AS holds_unit,                     -- Order 29. 1 when the fact holds.
-  calc_statements_conclusion_unit(t.statement_id) AS conclusion_unit,           -- Order 30. 1 when the fact is a conclusion.
+  calc_statements_count_of_firings_in_round6(t.statement_id) AS count_of_firings_in_round6,-- Order 26. Rule applications that conclude this fact by the sixth round: those whose premises hold after the round before. One that fires in a round fires in every later round.
+  calc_statements_holds(t.statement_id) AS holds,                               -- Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
+  calc_statements_is_conclusion(t.statement_id) AS is_conclusion,               -- Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE).
+  calc_statements_holds_unit(t.statement_id) AS holds_unit,                     -- Order 28. 1 when the fact holds.
+  calc_statements_conclusion_unit(t.statement_id) AS conclusion_unit,           -- Order 29. 1 when the fact is a conclusion.
   calc_statements_concluded_round(t.statement_id) AS concluded_round,           -- Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known.
-  calc_statements_ancestor_unit(t.statement_id) AS ancestor_unit,               -- Order 29. 1 for a holding ancestor link.
-  calc_statements_parent_unit(t.statement_id) AS parent_unit,                   -- Order 29. 1 for a holding parent link.
-  calc_statements_grandparent_unit(t.statement_id) AS grandparent_unit,         -- Order 29. 1 for a holding grandparent link.
-  calc_statements_place_unit(t.statement_id) AS place_unit,                     -- Order 29. 1 for a holding attends link.
+  calc_statements_ancestor_unit(t.statement_id) AS ancestor_unit,               -- Order 28. 1 for a holding ancestor link.
+  calc_statements_parent_unit(t.statement_id) AS parent_unit,                   -- Order 28. 1 for a holding parent link.
+  calc_statements_grandparent_unit(t.statement_id) AS grandparent_unit,         -- Order 28. 1 for a holding grandparent link.
+  calc_statements_place_unit(t.statement_id) AS place_unit,                     -- Order 28. 1 for a holding attends link.
   calc_statements_first_round_one_order_key(t.statement_id) AS first_round_one_order_key,-- Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round.
   calc_statements_snap_position(t.statement_id) AS snap_position,               -- Order 29. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round.
   calc_statements_first_fired_order_key(t.statement_id) AS first_fired_order_key,-- Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order.
   calc_statements_count_of_chosen_firings(t.statement_id) AS count_of_chosen_firings,-- Order 36. Rule applications shown as this fact's conclusion card: one for a conclusion, zero otherwise.
   calc_statements_subject_node_key(t.statement_id) AS subject_node_key,         -- Order 1. The graph node this fact starts from.
   calc_statements_object_node_key(t.statement_id) AS object_node_key,           -- Order 2. The graph node this fact points at: the thing, or one node per value and datatype.
-  calc_statements_subject_node_kind(t.statement_id) AS subject_node_kind,       -- Order 32. How the graph draws the subject.
-  calc_statements_object_thing_node_kind(t.statement_id) AS object_thing_node_kind,-- Order 32. How the graph draws the object thing.
-  calc_statements_object_node_kind(t.statement_id) AS object_node_kind,         -- Order 33. How the graph draws the object: a value, a class, a place or a person.
+  calc_statements_subject_node_kind(t.statement_id) AS subject_node_kind,       -- Order 31. How the graph draws the subject.
+  calc_statements_object_thing_node_kind(t.statement_id) AS object_thing_node_kind,-- Order 31. How the graph draws the object thing.
+  calc_statements_object_node_kind(t.statement_id) AS object_node_kind,         -- Order 32. How the graph draws the object: a value, a class, a place or a person.
   calc_statements_object_value_node_label(t.statement_id) AS object_value_node_label,-- Order 1. The small label under a value node.
-  calc_statements_count_of_violations_as_first(t.statement_id) AS count_of_violations_as_first,-- Order 31. Violated disjointness checks naming this fact first.
-  calc_statements_count_of_violations_as_second(t.statement_id) AS count_of_violations_as_second,-- Order 31. Violated disjointness checks naming this fact second.
-  calc_statements_is_in_contradiction(t.statement_id) AS is_in_contradiction,   -- Order 32. Part of a contradiction the disjoint rule found; drawn in the alarm colour.
-  calc_statements_count_of_pending_firings(t.statement_id) AS count_of_pending_firings,-- Order 31. Rule applications whose premises hold while this fact does not: what a further round would conclude.
-  calc_statements_pending_unit(t.statement_id) AS pending_unit                  -- Order 32. 1 when the rules that are on conclude this fact, and six rounds did not reach it.
+  calc_statements_count_of_violations_as_first(t.statement_id) AS count_of_violations_as_first,-- Order 30. Violated disjointness checks naming this fact first.
+  calc_statements_count_of_violations_as_second(t.statement_id) AS count_of_violations_as_second,-- Order 30. Violated disjointness checks naming this fact second.
+  calc_statements_is_in_contradiction(t.statement_id) AS is_in_contradiction,   -- Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour.
+  calc_statements_count_of_pending_firings(t.statement_id) AS count_of_pending_firings,-- Order 30. Rule applications whose premises hold while this fact does not: what a further round would conclude.
+  calc_statements_pending_unit(t.statement_id) AS pending_unit                  -- Order 31. 1 when the rules that are on conclude this fact, and six rounds did not reach it.
 FROM statements t;
 
 -- ----------------------------------------------------------------------------
@@ -321,7 +321,7 @@ SELECT
   calc_firings_target_subject_label(t.firing_id) AS target_subject_label,       -- Order 2. The concluded fact's subject.
   calc_firings_target_property_label(t.firing_id) AS target_property_label,     -- Order 2. The concluded fact's property.
   calc_firings_target_object_text(t.firing_id) AS target_object_text,           -- Order 3. The concluded fact's object.
-  calc_firings_target_is_conclusion(t.firing_id) AS target_is_conclusion,       -- Order 30. Whether the concluded fact is new.
+  calc_firings_target_is_conclusion(t.firing_id) AS target_is_conclusion,       -- Order 29. Whether the concluded fact is new.
   calc_firings_target_subject_node_key(t.firing_id) AS target_subject_node_key, -- Order 2. The concluded fact's subject node.
   calc_firings_target_object_node_key(t.firing_id) AS target_object_node_key,   -- Order 3. The concluded fact's object node.
   calc_firings_target_first_fired_order_key(t.firing_id) AS target_first_fired_order_key,-- Order 33. The order key of the concluded fact's first application.
@@ -343,9 +343,9 @@ SELECT
   calc_firings_second_holds_after_round4(t.firing_id) AS second_holds_after_round4,-- Order 20. Whether the second premise holds after the fourth round.
   calc_firings_first_holds_after_round5(t.firing_id) AS first_holds_after_round5,-- Order 24. Whether the premise holds after the fifth round.
   calc_firings_second_holds_after_round5(t.firing_id) AS second_holds_after_round5,-- Order 24. Whether the second premise holds after the fifth round.
-  calc_firings_first_holds(t.firing_id) AS first_holds,                         -- Order 29. Whether the premise holds.
-  calc_firings_second_holds(t.firing_id) AS second_holds,                       -- Order 29. Whether the second premise holds.
-  calc_firings_target_holds(t.firing_id) AS target_holds,                       -- Order 29. Whether the concluded fact holds.
+  calc_firings_first_holds(t.firing_id) AS first_holds,                         -- Order 28. Whether the premise holds.
+  calc_firings_second_holds(t.firing_id) AS second_holds,                       -- Order 28. Whether the second premise holds.
+  calc_firings_target_holds(t.firing_id) AS target_holds,                       -- Order 28. Whether the concluded fact holds.
   calc_firings_target_property(t.firing_id) AS target_property,                 -- Order 1. The concluded fact's property key, as the card's axiom names it.
   calc_firings_first_snap_position(t.firing_id) AS first_snap_position,         -- Order 30. Where the reasoner meets the premise.
   calc_firings_second_snap_position(t.firing_id) AS second_snap_position,       -- Order 30. Where the reasoner meets the second premise.
@@ -357,7 +357,7 @@ SELECT
   calc_firings_fired_in_round6_unit(t.firing_id) AS fired_in_round6_unit,       -- Order 25. 1 when the rule is on and this application's premises are among what holds after the fifth round: it fires in the sixth round.
   calc_firings_round_one_single_fired_unit(t.firing_id) AS round_one_single_fired_unit,-- Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round.
   calc_firings_round_one_order_key(t.firing_id) AS round_one_order_key,         -- Order 2. For a one-premise application: its place in the reasoner's first round.
-  calc_firings_pending_unit(t.firing_id) AS pending_unit,                       -- Order 30. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it.
+  calc_firings_pending_unit(t.firing_id) AS pending_unit,                       -- Order 29. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it.
   calc_firings_fired_unit(t.firing_id) AS fired_unit,                           -- Order 26. 1 when this application fires in one of the six rounds.
   calc_firings_round(t.firing_id) AS round,                                     -- Order 26. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire.
   calc_firings_order_key(t.firing_id) AS order_key,                             -- Order 31. The page reasoner's order: by round, then premise, then rule kind, then second premise.
@@ -380,12 +380,12 @@ SELECT
   t.first,                                                                      -- The first link.
   t.second,                                                                     -- The disjoint link between the same pair, in the same direction.
   calc_disjoint_checks_rule_enabled(t.disjoint_check_id) AS rule_enabled,       -- Order 1. Whether the disjointness rule is on.
-  calc_disjoint_checks_first_holds(t.disjoint_check_id) AS first_holds,         -- Order 29. Whether the first link holds.
-  calc_disjoint_checks_second_holds(t.disjoint_check_id) AS second_holds,       -- Order 29. Whether the second link holds.
+  calc_disjoint_checks_first_holds(t.disjoint_check_id) AS first_holds,         -- Order 28. Whether the first link holds.
+  calc_disjoint_checks_second_holds(t.disjoint_check_id) AS second_holds,       -- Order 28. Whether the second link holds.
   calc_disjoint_checks_subject_label(t.disjoint_check_id) AS subject_label,     -- Order 2. The person recorded with both links.
   calc_disjoint_checks_object_label(t.disjoint_check_id) AS object_label,       -- Order 2. The other person.
-  calc_disjoint_checks_violation_unit(t.disjoint_check_id) AS violation_unit,   -- Order 30. 1 when both links hold.
-  calc_disjoint_checks_alarm_text(t.disjoint_check_id) AS alarm_text,           -- Order 31. The page's contradiction alert, blank when there is none.
+  calc_disjoint_checks_violation_unit(t.disjoint_check_id) AS violation_unit,   -- Order 29. 1 when both links hold.
+  calc_disjoint_checks_alarm_text(t.disjoint_check_id) AS alarm_text,           -- Order 30. The page's contradiction alert, blank when there is none.
   calc_disjoint_checks_name(t.disjoint_check_id) AS name                        -- Order 1. The check's key.
 FROM disjoint_checks t;
 

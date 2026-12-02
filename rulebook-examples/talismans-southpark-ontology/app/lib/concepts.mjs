@@ -19,14 +19,17 @@ import { fileURLToPath } from 'node:url';
 import { execFile, execFileSync } from 'node:child_process';
 import { rulebookWithRows } from './hub.mjs';
 import { syncCandidates } from './candidates.mjs';
+import { pythonEnv } from './engines.mjs';
 
 export function createConcepts({ ws, repoRoot }) {
   // The platform's mapping where the repository is checked out; this project's own copy (app/platform/) where
   // it is not (a published site). The copy reads the South Park rulebook from the file the app runs on.
-  const own = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../platform/orchestration/ontology_form.py');
-  const platform = path.join(repoRoot, 'orchestration', 'ontology_form.py');
-  const script = !process.env.CONCEPTS_USE_OWN_COPY && fs.existsSync(platform) ? platform : own;
-  const env = { ...process.env, ...(script === own ? { ONTOLOGY_FORM_TEMPLATE: ws.hub.path } : {}) };
+  const ownFolder = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../platform/orchestration');
+  const useOwn = !!process.env.CONCEPTS_USE_OWN_COPY || !fs.existsSync(path.join(repoRoot, 'orchestration', 'ontology_form.py'));
+  // One of the platform's scripts about the ontology form (the mapping itself, the form as OWL, a reasoner's reading of it).
+  const scriptOf = (name) => path.join(useOwn ? ownFolder : path.join(repoRoot, 'orchestration'), name);
+  const script = scriptOf('ontology_form.py');
+  const env = { ...process.env, ...(useOwn ? { ONTOLOGY_FORM_TEMPLATE: ws.hub.path } : {}) };
 
   // Whether the mapping can run here at all: python3 has to be there. Looked at once. (CONCEPTS_UNAVAILABLE=1 says no, for the tests.)
   let can = null;
@@ -38,18 +41,21 @@ export function createConcepts({ ws, repoRoot }) {
     return can;
   }
 
-  // One run of the mapping. What it refuses it says on stderr in plain words (exit 1).
-  function mapping(args) {
+  // One run of one of those scripts. What it refuses it says on stderr in plain words (exit 1).
+  function platform(name, args, { timeout = 0, packages = false } = {}) {
     return new Promise((resolve, reject) => {
-      execFile('python3', [script, ...args], { maxBuffer: 256 * 1024 * 1024, env }, (error, stdout, stderr) => {
+      // packages: the script reads RDF (rdflib), found where the OWL engine installs it when Python has none (engines.mjs).
+      execFile('python3', [scriptOf(name), ...args], { maxBuffer: 256 * 1024 * 1024, env: packages ? { ...env, PYTHONPATH: pythonEnv().PYTHONPATH } : env, timeout }, (error, stdout, stderr) => {
         if (!error) return resolve(stdout);
         // A published stage has no python3 and no orchestration/ folder: the concept form is not there.
         if (error.code === 'ENOENT' || /can't open file|No such file/.test(stderr)) return reject(new Error('the concept form needs Python and the platform\'s mapping, which this published site does not have'));
+        if (error.killed) return reject(new Error(`orchestration/${name} ${args[0]} did not finish within ${timeout / 1000} s`));
         if (error.code === 1 && stderr.trim()) return reject(new Error(stderr.trim()));
-        reject(new Error(`orchestration/ontology_form.py ${args[0]} failed: ${(stderr || error.message).trim().split('\n').slice(-3).join(' ')}`));
+        reject(new Error(`orchestration/${name} ${args[0]} failed: ${(stderr || error.message).trim().split('\n').slice(-3).join(' ')}`));
       });
     });
   }
+  const mapping = (args) => platform('ontology_form.py', args);
   async function inTemp(fn) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-concepts-'));
     try { return await fn(dir); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
@@ -92,6 +98,9 @@ export function createConcepts({ ws, repoRoot }) {
   return {
     available,
     view,
+    // For the ontology's other forms (lib/owl.mjs): the live ontology as the platform's scripts read it, one
+    // run of one of them, and the one way an ontology that came back becomes the live rows.
+    ontology, platform, load, inTemp, put,
 
     // Edits made in the concept form ([{ op, ... }], the mapping's own vocabulary), applied to the live rows.
     edit: (engine, edits) => inTemp(async (dir) => {

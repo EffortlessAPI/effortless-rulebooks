@@ -1,12 +1,12 @@
 # The South Park ontology, in SDLAF
 
 The same town as the project around this folder (Jessica Talisman's South Park ontology: her
-facts and her five rules), written as an ordinary rulebook: Schema, Data, Lookups,
-Aggregations and Formulas, and nothing else. There is no subject–property–object store and
+facts and her five rules, and the two rules the rebuild added), written as an ordinary rulebook:
+Schema, Data, Lookups, Aggregations and Formulas, and nothing else. There is no subject–property–object store and
 no rule engine. A fact is a row or a column of the table it is about, and each rule is a
 field.
 
-It is the third view of the South Park app (`/sdlaf.html`, "The town as a model"), and it is
+It is the fourth tab of the South Park app (`/sdlaf.html`, "The town as a model"), and it is
 kept level with her ontology: a fact stated on her page is a row here, and a row changed
 here is a fact on her page. A test holds the two to the same conclusions through hundreds
 of states.
@@ -27,6 +27,7 @@ are her facts, written by `tools/ontology-to-sdlaf.mjs` and by the app's Save.
 | `Randy isChildOf Marvin` | the same row of `Parenthoods`, with `IsStatedAsChildOf` |
 | `Randy isSpouseOf Sharon` | a row of `Marriages` |
 | `Stan isFriendOf Kyle` | a row of `Friendships` |
+| `Kyle isAncestorOf Marvin`, stated outright (the rebuild's property; nobody has to state one) | `IsStated` on the pair's row of `Ancestries`, which has a candidate row for every ordered pair of individuals |
 | anything else she can state (a second age, a property nobody has modelled) | a row of `OtherFacts`, carried word for word |
 | a property added in her ontology that no pattern names (`favoriteColor`, added in the concept form) | a row of `OtherProperties`, as her `Properties` table has it; the page shows it on every card and in Everything known, with its values from `OtherFacts` |
 
@@ -38,11 +39,16 @@ many-to-many link).
 **`FactPatterns` is the contract.** One row per kind of fact says which table and fields
 hold it. One row per kind of conclusion says which computed flag shows it, which of her
 rules answers for it and which count of the town rolls it up. The tools, the app's page
-and the tests read those rows; none of them knows a table by name.
+and the tests read those rows; none of them knows a table by name. It also says which tables
+hold candidate rows and how they are made (`pairs`: every ordered pair of another table's
+rows, or only two rows that meet), which switch is a rule the rebuild added (`IsAddition`),
+which link the family tree is drawn by (`lineage`), and which count says the rules have more
+to conclude than the rounds reached (`pending`).
 
 ## Where each rule lives
 
-All five switches are columns of the one `Reasoning` row; every table links to it, so a
+All seven switches are columns of the one `Reasoning` row (her five, and `SubpropertyIsOn`
+and `TransitiveIsOn` for the two the rebuild added); every table links to it, so a
 switch is one lookup from the field it gates. Every conclusion is open-world: TRUE, or not
 known (`IF(<condition>, TRUE())`).
 
@@ -53,17 +59,35 @@ known (`IF(<condition>, TRUE())`).
 | **Property chain** (`isGrandparentOf`) | `Grandparenthoods`: every ordered pair of parenthoods is a candidate row (a formula cannot add a row), and it `Holds` when both parenthoods hold and the first one's child is the second one's parent. Two paths between the same two people are one conclusion (`IsConcluded`). |
 | **Domain and range** | Class membership is a formula, because it is concluded: `Individuals.IsPerson` (asserted, or attends something, or has a grade level or a role) and `IsSchool` (asserted, or someone attends it). |
 | **Disjoint** | `Parenthoods.IsContradiction`: the parent is also the child's spouse, stated or mirrored. `Reasoning.IsConsistent` rolls it up. |
+| **Subproperty** (added: `isParentOf` is a subproperty of `isAncestorOf`) | `Ancestries.FollowsFromParenthood`: the rule is on and a parenthood between the two holds as parent-of (`Parenthoods.ParentOfHolds`, so a parent known only from the child's end waits for the Inverse rule). `IsConcludedFromParenthood` unless somebody stated the ancestor outright. |
+| **Transitive** (added: `isAncestorOf` is transitive) | `AncestryPaths`: two ancestries that meet in the middle are a candidate for the ancestry they make up. The rule is applied in six rounds (`Ancestries.HoldsAfterRound1` to `6`), each reading what held after the one before, so the reach doubles: 2 links, 4, 8, up to 64. `IsConcludedThroughOthers` is the conclusion; `Reasoning.CountOfPendingAncestries` counts the paths whose halves hold and whose whole does not, and `IsComplete` says there is none. |
 | One current value (grade, role) | Time, not a flag: the record stated last is the only one that can be in effect, and it can be switched off. Switching it off does not bring an earlier one back (that is how her page behaves). |
 
+**Why the Transitive rule is rounds and not a closure field.** A closure field
+(`"type": "closure"`) says "everything a link leads to" in one line, and every engine
+computes it natively. Its edges here would have to be the ancestries that hold before the
+rule applies: a stated one, or a parenthood that holds as parent-of with the Subproperty rule
+on. That is computed (two switches, and which end stated the parenthood), and
+`rulebook-to-xlsx` refuses to close over a computed column or a computed filter, because a
+workbook formula cannot compute a closure: the model's workbook would stop building. Until
+2026-12-01 the model did keep a closure, over every parenthood row whatever the rules said,
+for `DescendantCount` and `AncestorCount`. It gave a different answer from the rules whenever
+a rule was off or a parenthood was stated only from the child's end, so it is gone: the two
+counts are now the ancestries that hold, and with both added rules off and nothing stated
+they are zero, as her ontology has it. The rounds reach every line of up to 64 links; her
+ontology's own six rounds reach at most that (its first links arrive a round or two later), so
+whenever her ontology finishes, the two say the same.
+
 Beyond her page, each individual carries what a model makes cheap: `ChildCount`,
-`ParentCount`, `GrandchildCount`, `GrandparentCount`, `SpouseCount`, `FriendCount`,
-`SchoolCount`, `StudentCount`, and `DescendantCount` / `AncestorCount` from
-`Parenthoods.AncestryClosure`, the transitive closure of parenthood
-(`vw_parenthoods_closure`).
+`ParentCount`, `GrandchildCount`, `GrandparentCount`, `DescendantCount`, `AncestorCount`,
+`SpouseCount`, `FriendCount`, `SchoolCount` and `StudentCount`. `ChildCount` and `ParentCount`
+count the parenthoods on record, whichever end stated them; the grandparent and ancestor
+counts are what the rules conclude.
 
 `Reasoning.Summary` says the whole world in one line. Her page starts with every rule off,
-and so does this file: *10 stated facts, 0 conclusions, 0 contradictions*. With every rule
-on it is *10 stated facts, 8 conclusions, 0 contradictions*.
+and so does this file: *10 stated facts, 0 conclusions, 0 contradictions*. With her five rules
+on it is *10 stated facts, 8 conclusions, 0 contradictions*; with all seven, *13 conclusions*
+(three parents and Marvin's two grandchildren are ancestors too).
 
 ## Her facts in, this model's facts out
 
@@ -75,7 +99,8 @@ node tools/sdlaf-to-ontology.mjs     # this rulebook's rows, stated as her facts
 ```
 
 Both are thin: the mapping is `../app/lib/sdlaf.mjs`, the same code the running app uses,
-and it reads `FactPatterns`. Only the fact pattern goes back and forth: which individuals
+and it reads `FactPatterns`. A write puts stored rows only into the file, as the app's Make v1
+does; the build computes the rest. Only the fact pattern goes back and forth: which individuals
 there are, which facts are stated, which rules are on. This model's schema, its formulas
 and any column no pattern names stay here. The other direction states a fact the way her
 own Add fact form does, so the ontology gets the same rows and numbers either way.
@@ -95,7 +120,7 @@ effortless build    # in this folder: Postgres (loaded into erb_talismans_southp
 ```
 
 The model's page is part of the South Park app: `../start.sh`, then
-http://localhost:43210/sdlaf.html (the third step of the bar at the top of every page). It
+http://localhost:43210/sdlaf.html (the fourth tab of the header on every page). It
 draws the town from these rows: the graph, a profile of each individual, each link with the
 state it is in, and every table. From there the model also goes to Excel and comes back
 (the catalog's `rulebook-to-xlsx` and `xlsx-to-rulebook`): what a workbook changes is stated
@@ -111,17 +136,34 @@ node --test ../testing/app/two-rulebooks.test.mjs          # this model against 
 
 - `test_sdlaf.py`: her facts, each conclusion, each rule switch, and her changes (a later
   grade, a parenthood stated from the child's end, two paths to one grandparent, a parent
-  who is also the spouse), each inside a transaction that is rolled back. Postgres,
-  TypeScript, Python and OWL compute every cell alike in three scenarios, compared by the
-  harness's own `compare_values` through `orchestration/live_substrates.py`.
+  who is also the spouse), each inside a transaction that is rolled back; then the two added
+  rules, alone and together, a stated ancestor, and a line of five parents. Postgres,
+  TypeScript, Python and OWL compute every cell alike in four scenarios (the line of five
+  with all seven rules on among them), compared by the harness's own `compare_values` through
+  `orchestration/live_substrates.py`.
 - `two-rulebooks.test.mjs`: her ontology and this model, each computed by its own generated
-  TypeScript, walked through 140 of her clicks and 90 of a modeller's edits. After every
-  step both give the same facts in effect, the same conclusions, the same contradictions
-  and the same counts. It also runs the app: a change in any of its three views shows in
-  the others, Save writes both files level, the model reads on Postgres (closure and all),
-  and the model goes to Excel and back.
+  TypeScript, walked through 140 of her clicks (rule switches and ancestors stated outright
+  among them) and 90 of a modeller's edits. After every step both give the same facts in
+  effect, the same conclusions, the same contradictions and the same counts. A line of five
+  parents is taken through every combination of Inverse, Subproperty and Transitive, with
+  the ancestors that must follow worked out a third way in the test, and ancestors are
+  stated and taken back from both sides. It also runs the app: a change in any of its views
+  shows in the others, Save keeps one version of both, the model reads on Postgres with every
+  engine agreeing on every value, and the model goes to Excel and back.
+  `SOUTHPARK_SDLAF=<file>` runs it on a copy of the model that is not committed yet.
 - `../testing/app/town-page.test.mjs`: the page in a real browser. A rule ticked and a fact
-  stated from a card show on her page.
-- OWL agrees too, on its build's own rows and on rows handed to it live. The model's closure is
-  why `rulebook-to-owl` now names each closure's edges in `manifest.json` (2026-11-28): until
-  then the live path wrote none, and `DescendantCount` and `AncestorCount` read 0 there.
+  stated from a card show on her page; the two added rules stand apart from her five, and
+  the ancestors they conclude show on the cards, in the list and on her page.
+
+## Two things the build does for the rounds
+
+- **The round counts are cached** (`memo_fields` on the Postgres step in `effortless.json`:
+  `Ancestries.CountOfPathsInRound1` to `6`, `HoldingParenthoodCount`, `CountOfPendingPaths`).
+  Each round reads the round before it for both halves of every path, so computed from
+  nothing a round costs about ten times the one before; with the counts cached each is read
+  once. Postgres fills the cache when a write is committed. A read inside the transaction
+  that wrote (as `test_sdlaf.py` does, to roll back) finds it empty and takes minutes for a
+  line of five parents: such a transaction starts with `set constraints all immediate`.
+- **Candidate rows are made by the mapping, not by a formula**: `Ancestries` has n(n-1) rows
+  for n individuals and `AncestryPaths` n(n-1)(n-2) (42 and 210 for her seven). The page
+  lists only the ancestries that say something and folds the paths until they are opened.

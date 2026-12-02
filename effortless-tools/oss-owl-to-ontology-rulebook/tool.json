@@ -1,0 +1,11 @@
+{
+  "name": "oss-owl-to-ontology-rulebook",
+  "runtime": "script",
+  "entry": "transpiler.py",
+  "description": "Lay an OWL file (Turtle, as oss-ontology-rulebook-to-owl writes it) over a rulebook in the South Park ontology form: send both with -i (the .ttl and the rulebook). The rulebook's things, properties, axioms, vocabulary links and stated facts are brought in line with the file and written as <rulebook stem>.from-owl.json; the page's own tables are kept, and the candidate rows are left to the generator. The file is the whole ontology, so what it does not name is removed or switched off. What the model cannot hold (class expressions, restrictions, cardinality, a subclass link between two of its own classes, a chain that is not two links, owl:sameAs, functional properties) is listed in plain words and the file is then refused whole. Needs the Python package rdflib.",
+  "tags": [
+    "oss",
+    "ontology",
+    "owl"
+  ]
+}
