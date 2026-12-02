@@ -177,9 +177,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Timestamp | Action Type | From Value | To Value | Reason | Is Override Action ƒ | Entry Age Hours ƒ | Source | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| audit-c-0002-2026-05-25t14-30-00-status_change | 2026-05-25T14:30:00Z | STATUS_CHANGE | NotContested | HearingRequested | Driver elected to contest the red-light citation. | false | 4575 | PORTAL | 2026-05-25T14:30:00Z | representative-example | 2026-05-25T14:30:00Z | representative-example | — |
-| audit-c-0002-2026-05-26t09-10-00-status_change | 2026-05-26T09:10:00Z | STATUS_CHANGE | HearingRequested | Scheduled | Hearing scheduled for 2026-06-20. | false | 4557 | UI | 2026-05-26T09:10:00Z | manager-example | 2026-05-26T09:10:00Z | manager-example | — |
-| audit-c-0003-2026-04-15t15-00-00-review-decision | 2026-04-15T15:00:00Z | review-decision | Scheduled | Heard | Hearing outcome recorded: Dismissed (no radar calibration records). | false | 5535 | UI | 2026-04-15T15:00:00Z | manager-example | 2026-04-15T15:00:00Z | manager-example | — |
+| audit-c-0002-2026-05-25t14-30-00-status_change | 2026-05-25T14:30:00Z | STATUS_CHANGE | NotContested | HearingRequested | Driver elected to contest the red-light citation. | false | 4580 | PORTAL | 2026-05-25T14:30:00Z | representative-example | 2026-05-25T14:30:00Z | representative-example | — |
+| audit-c-0002-2026-05-26t09-10-00-status_change | 2026-05-26T09:10:00Z | STATUS_CHANGE | HearingRequested | Scheduled | Hearing scheduled for 2026-06-20. | false | 4561 | UI | 2026-05-26T09:10:00Z | manager-example | 2026-05-26T09:10:00Z | manager-example | — |
+| audit-c-0003-2026-04-15t15-00-00-review-decision | 2026-04-15T15:00:00Z | review-decision | Scheduled | Heard | Hearing outcome recorded: Dismissed (no radar calibration records). | false | 5539 | UI | 2026-04-15T15:00:00Z | manager-example | 2026-04-15T15:00:00Z | manager-example | — |
 
 _ƒ marks a computed column._
 
@@ -289,9 +289,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | State | Notes | Jurisdiction Type | Code | Display Name | Days to Respond | Days to Pay After Ruling | Late Penalty Pct | Days Late to Collections | Point Suspension Threshold | Point Warning Threshold | Traffic School Point Cap | Parent Jurisdiction Name ƒ | Is Root Jurisdiction ƒ | Child Jurisdiction Count ƒ | Relative Path ƒ | Rule Count ƒ | Source Document Count ƒ | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ca-us | CA | — | county | CA-LA | Los Angeles County, California | 21 | 30 | 0.25 | 60 | 4 | 3 | 1 | -us | true | 0 | /library/jurisdictions/j-ca-la | 2 | 2 | — | — | — | — | — |
-| ny-us | NY | — | city | NY-NYC | New York City, New York | 30 | 30 | 0.1 | 90 | 11 | 6 | 0 | -us | true | 0 | /library/jurisdictions/j-ny-nyc | 1 | 1 | — | — | — | — | — |
-| tx-us | TX | — | county | TX-AUS | Travis County, Texas | 14 | 21 | 0.3 | 45 | 6 | 4 | 2 | -us | true | 0 | /library/jurisdictions/j-tx-aus | 2 | 2 | — | — | — | — | — |
+| ca-us | CA | — | county | CA-LA | Los Angeles County, California | 21 | 30 | 0.25 | 60 | 4 | 3 | 1 | — | true | 0 | /library/jurisdictions/j-ca-la | 2 | 2 | — | — | — | — | — |
+| ny-us | NY | — | city | NY-NYC | New York City, New York | 30 | 30 | 0.1 | 90 | 11 | 6 | 0 | — | true | 0 | /library/jurisdictions/j-ny-nyc | 1 | 1 | — | — | — | — | — |
+| tx-us | TX | — | county | TX-AUS | Travis County, Texas | 14 | 21 | 0.3 | 45 | 6 | 4 | 2 | — | true | 0 | /library/jurisdictions/j-tx-aus | 2 | 2 | — | — | — | — | — |
 
 _ƒ marks a computed column._
 

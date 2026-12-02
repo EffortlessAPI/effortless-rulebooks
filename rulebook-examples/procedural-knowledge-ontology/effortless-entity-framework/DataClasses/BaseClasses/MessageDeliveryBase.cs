@@ -33,28 +33,28 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? PolicyChannel
         {
-            get => F.AsString(F.Memo(this, "PolicyChannel", () => F.Lookup<MessageTemplate>(this, "MessageTemplates", "MessageTemplateId", __c => __c.MessageTemplates, __r => F.Of(__r.MessageTemplateId), F.Of(this.MessageTemplate), __r => F.Of(__r.CommunicationPolicy), () => F.Of(new MessageTemplate().CommunicationPolicy)))); set { }
+            get => F.AsString(F.Memo(this, "PolicyChannel", () => F.Lookup<MessageTemplate>(this, "MessageTemplates", "MessageTemplateId", __c => __c.MessageTemplates, __r => F.Of(__r.MessageTemplateId), F.Of(this.MessageTemplate), __r => F.Of(__r.CommunicationPolicy)))); set { }
         }
 
         // Formula ChannelName (rulebook: =INDEX(CommunicationPolicies!{{Channel}}, MATCH({{PolicyChannel}}, CommunicationPolicies!{{CommunicationPolicyId}}, 0)))
         [NotMapped]
         public string? ChannelName
         {
-            get => F.AsString(F.Memo(this, "ChannelName", () => F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.Channel), () => F.Of(new CommunicationPolicy().Channel)))); set { }
+            get => F.AsString(F.Memo(this, "ChannelName", () => F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.Channel)))); set { }
         }
 
         // Formula PolicyRequiresConsent (rulebook: =INDEX(CommunicationPolicies!{{ConsentRequired}}, MATCH({{PolicyChannel}}, CommunicationPolicies!{{CommunicationPolicyId}}, 0)))
         [NotMapped]
         public bool? PolicyRequiresConsent
         {
-            get => F.AsBool(F.Memo(this, "PolicyRequiresConsent", () => F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.ConsentRequired), () => F.Of(new CommunicationPolicy().ConsentRequired)))); set { }
+            get => F.AsBool(F.Memo(this, "PolicyRequiresConsent", () => F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.ConsentRequired)))); set { }
         }
 
         // Formula RecipientHasSmsConsent (rulebook: =INDEX(Recipients!{{HasSmsConsent}}, MATCH({{Recipient}}, Recipients!{{RecipientId}}, 0)))
         [NotMapped]
         public bool? RecipientHasSmsConsent
         {
-            get => F.AsBool(F.Memo(this, "RecipientHasSmsConsent", () => F.Lookup<Recipient>(this, "Recipients", "RecipientId", __c => __c.Recipients, __r => F.Of(__r.RecipientId), F.Of(this.Recipient), __r => F.Of(__r.HasSmsConsent), () => F.Of(new Recipient().HasSmsConsent)))); set { }
+            get => F.AsBool(F.Memo(this, "RecipientHasSmsConsent", () => F.Lookup<Recipient>(this, "Recipients", "RecipientId", __c => __c.Recipients, __r => F.Of(__r.RecipientId), F.Of(this.Recipient), __r => F.Of(__r.HasSmsConsent)))); set { }
         }
 
         // Formula WasActuallyTransmitted (rulebook: =OR({{DeliveryStatus}} = "Sent", OR({{DeliveryStatus}} = "Delivered", {{DeliveryStatus}} = "Bounced")))
@@ -82,14 +82,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? PolicyQuietHoursStartHour
         {
-            get => F.AsInt(F.Memo(this, "PolicyQuietHoursStartHour", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.QuietHoursStartHour), () => F.Of(new CommunicationPolicy().QuietHoursStartHour))))); set { }
+            get => F.AsInt(F.Memo(this, "PolicyQuietHoursStartHour", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.QuietHoursStartHour))))); set { }
         }
 
         // Formula PolicyQuietHoursEndHour (rulebook: =INDEX(CommunicationPolicies!{{QuietHoursEndHour}}, MATCH({{PolicyChannel}}, CommunicationPolicies!{{CommunicationPolicyId}}, 0)))
         [NotMapped]
         public int? PolicyQuietHoursEndHour
         {
-            get => F.AsInt(F.Memo(this, "PolicyQuietHoursEndHour", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.QuietHoursEndHour), () => F.Of(new CommunicationPolicy().QuietHoursEndHour))))); set { }
+            get => F.AsInt(F.Memo(this, "PolicyQuietHoursEndHour", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.QuietHoursEndHour))))); set { }
         }
 
         // Formula PolicyHasQuietHours (rulebook: ={{PolicyQuietHoursStartHour}} <> {{PolicyQuietHoursEndHour}})
@@ -131,7 +131,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? RecipientIsUnreachable
         {
-            get => F.AsBool(F.Memo(this, "RecipientIsUnreachable", () => F.Lookup<Recipient>(this, "Recipients", "RecipientId", __c => __c.Recipients, __r => F.Of(__r.RecipientId), F.Of(this.Recipient), __r => F.Of(__r.IsUnreachable), () => F.Of(new Recipient().IsUnreachable)))); set { }
+            get => F.AsBool(F.Memo(this, "RecipientIsUnreachable", () => F.Lookup<Recipient>(this, "Recipients", "RecipientId", __c => __c.Recipients, __r => F.Of(__r.RecipientId), F.Of(this.Recipient), __r => F.Of(__r.IsUnreachable)))); set { }
         }
 
         // Formula IsAcknowledged (rulebook: ={{AcknowledgedAt}} <> "")
@@ -145,7 +145,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? InvokedExceptionCondition
         {
-            get => F.AsString(F.Memo(this, "InvokedExceptionCondition", () => F.Lookup<Exception>(this, "Exceptions", "ExceptionId", __c => __c.Exceptions, __r => F.Of(__r.ExceptionId), F.Of(this.InvokedException), __r => F.Of(__r.Condition), () => F.Of(new Exception().Condition)))); set { }
+            get => F.AsString(F.Memo(this, "InvokedExceptionCondition", () => F.Lookup<Exception>(this, "Exceptions", "ExceptionId", __c => __c.Exceptions, __r => F.Of(__r.ExceptionId), F.Of(this.InvokedException), __r => F.Of(__r.Condition)))); set { }
         }
 
         // Formula HasUnreachableExceptionInvoked (rulebook: ={{InvokedException}} = "exc-unreachable")
@@ -180,14 +180,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? PolicyRetentionDays
         {
-            get => F.AsInt(F.Memo(this, "PolicyRetentionDays", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.RetentionDays), () => F.Of(new CommunicationPolicy().RetentionDays))))); set { }
+            get => F.AsInt(F.Memo(this, "PolicyRetentionDays", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.RetentionDays))))); set { }
         }
 
         // Formula AsOfInstant (rulebook: =INDEX(EvaluationContexts!{{AsOfInstant}}, MATCH({{EvaluationContext}}, EvaluationContexts!{{EvaluationContextId}}, 0)))
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), () => F.Of(new EvaluationContext().AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
         }
 
         // Formula AgeDays (rulebook: =DATETIME_DIFF({{AsOfInstant}}, {{SentAt}}, "days"))
@@ -236,14 +236,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? SendingStepExecutionStep
         {
-            get => F.AsString(F.Memo(this, "SendingStepExecutionStep", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step), () => F.Of(new StepExecution().Step)))); set { }
+            get => F.AsString(F.Memo(this, "SendingStepExecutionStep", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step)))); set { }
         }
 
         // Formula ExecutionHasClearedLegalReview (rulebook: =INDEX(ProcedureExecutions!{{HasClearedLegalReview}}, MATCH({{ProcedureExecution}}, ProcedureExecutions!{{ProcedureExecutionId}}, 0)))
         [NotMapped]
         public bool? ExecutionHasClearedLegalReview
         {
-            get => F.AsBool(F.Memo(this, "ExecutionHasClearedLegalReview", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.ProcedureExecution), __r => F.Of(__r.HasClearedLegalReview), () => F.Of(new ProcedureExecution().HasClearedLegalReview)))); set { }
+            get => F.AsBool(F.Memo(this, "ExecutionHasClearedLegalReview", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.ProcedureExecution), __r => F.Of(__r.HasClearedLegalReview)))); set { }
         }
 
         // Formula IsUnreviewedSend (rulebook: =AND({{WasActuallyTransmitted}}, NOT({{ExecutionHasClearedLegalReview}})))
@@ -264,7 +264,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? PolicyMaxMessageLengthAtSend
         {
-            get => F.AsInt(F.Memo(this, "PolicyMaxMessageLengthAtSend", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.MaxMessageLength), () => F.Of(new CommunicationPolicy().MaxMessageLength))))); set { }
+            get => F.AsInt(F.Memo(this, "PolicyMaxMessageLengthAtSend", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.MaxMessageLength))))); set { }
         }
 
         // Formula SegmentCount (rulebook: =IF({{RenderedBodyLength}} = 0, 0, IF({{RenderedBodyLength}} <= {{PolicyMaxMessageLengthAtSend}}, 1, ROUNDUP({{RenderedBodyLength}} / {{PolicyMaxMessageLengthAtSend}}, 0))))
@@ -278,7 +278,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? PolicyMaxSegmentsAtSend
         {
-            get => F.AsInt(F.Memo(this, "PolicyMaxSegmentsAtSend", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.MaxSegments), () => F.Of(new CommunicationPolicy().MaxSegments))))); set { }
+            get => F.AsInt(F.Memo(this, "PolicyMaxSegmentsAtSend", () => F.Integer(F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.MaxSegments))))); set { }
         }
 
         // Formula IsOverSegmentLimit (rulebook: =AND({{WasActuallyTransmitted}}, {{SegmentCount}} > {{PolicyMaxSegmentsAtSend}}))
@@ -292,7 +292,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? TemplateHasValidApproval
         {
-            get => F.AsBool(F.Memo(this, "TemplateHasValidApproval", () => F.Lookup<MessageTemplate>(this, "MessageTemplates", "MessageTemplateId", __c => __c.MessageTemplates, __r => F.Of(__r.MessageTemplateId), F.Of(this.MessageTemplate), __r => F.Of(__r.HasValidApproval), () => F.Of(new MessageTemplate().HasValidApproval)))); set { }
+            get => F.AsBool(F.Memo(this, "TemplateHasValidApproval", () => F.Lookup<MessageTemplate>(this, "MessageTemplates", "MessageTemplateId", __c => __c.MessageTemplates, __r => F.Of(__r.MessageTemplateId), F.Of(this.MessageTemplate), __r => F.Of(__r.HasValidApproval)))); set { }
         }
 
         // Formula IsUnapprovedSend (rulebook: =AND({{WasActuallyTransmitted}}, NOT({{TemplateHasValidApproval}})))
@@ -306,7 +306,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? PolicyRequiredOptOutPhrase
         {
-            get => F.AsString(F.Memo(this, "PolicyRequiredOptOutPhrase", () => F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.RequiredOptOutPhrase), () => F.Of(new CommunicationPolicy().RequiredOptOutPhrase)))); set { }
+            get => F.AsString(F.Memo(this, "PolicyRequiredOptOutPhrase", () => F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.PolicyChannel), __r => F.Of(__r.RequiredOptOutPhrase)))); set { }
         }
 
         // Formula PolicyRequiresOptOut (rulebook: ={{PolicyRequiredOptOutPhrase}} <> "")
@@ -397,7 +397,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? TemplateWasSendable
         {
-            get => F.AsBool(F.Memo(this, "TemplateWasSendable", () => F.Lookup<MessageTemplate>(this, "MessageTemplates", "MessageTemplateId", __c => __c.MessageTemplates, __r => F.Of(__r.MessageTemplateId), F.Of(this.MessageTemplate), __r => F.Of(__r.IsSendableUnderApproval), () => F.Of(new MessageTemplate().IsSendableUnderApproval)))); set { }
+            get => F.AsBool(F.Memo(this, "TemplateWasSendable", () => F.Lookup<MessageTemplate>(this, "MessageTemplates", "MessageTemplateId", __c => __c.MessageTemplates, __r => F.Of(__r.MessageTemplateId), F.Of(this.MessageTemplate), __r => F.Of(__r.IsSendableUnderApproval)))); set { }
         }
 
         // Formula IsDriftedSend (rulebook: =AND({{WasActuallyTransmitted}}, NOT({{TemplateWasSendable}})))
@@ -484,7 +484,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? CurrentLastApprovalAt
         {
-            get => F.AsDateTime(F.Memo(this, "CurrentLastApprovalAt", () => F.Lookup<MessageTemplate>(this, "MessageTemplates", "MessageTemplateId", __c => __c.MessageTemplates, __r => F.Of(__r.MessageTemplateId), F.Of(this.MessageTemplate), __r => F.Of(__r.LastApprovalAt), () => F.Of(new MessageTemplate().LastApprovalAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "CurrentLastApprovalAt", () => F.Lookup<MessageTemplate>(this, "MessageTemplates", "MessageTemplateId", __c => __c.MessageTemplates, __r => F.Of(__r.MessageTemplateId), F.Of(this.MessageTemplate), __r => F.Of(__r.LastApprovalAt)))); set { }
         }
 
         // Formula TemplateReapprovedSinceSend (rulebook: =AND({{CurrentLastApprovalAt}} <> "", {{CurrentLastApprovalAt}} > {{SentAt}}))

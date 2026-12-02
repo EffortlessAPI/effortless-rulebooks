@@ -29,42 +29,42 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? StepRole
         {
-            get => F.AsString(F.Memo(this, "StepRole", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.AssignedRole), () => F.Of(new Step().AssignedRole)))); set { }
+            get => F.AsString(F.Memo(this, "StepRole", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.AssignedRole)))); set { }
         }
 
         // Formula AssignmentRole (rulebook: =INDEX(RoleAssignments!{{Role}}, MATCH({{RoleAssignment}}, RoleAssignments!{{RoleAssignmentId}}, 0)))
         [NotMapped]
         public string? AssignmentRole
         {
-            get => F.AsString(F.Memo(this, "AssignmentRole", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.RoleAssignment), __r => F.Of(__r.Role), () => F.Of(new RoleAssignment().Role)))); set { }
+            get => F.AsString(F.Memo(this, "AssignmentRole", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.RoleAssignment), __r => F.Of(__r.Role)))); set { }
         }
 
         // Formula AssignmentValidFrom (rulebook: =INDEX(RoleAssignments!{{ValidFrom}}, MATCH({{RoleAssignment}}, RoleAssignments!{{RoleAssignmentId}}, 0)))
         [NotMapped]
         public DateTimeOffset? AssignmentValidFrom
         {
-            get => F.AsDateTime(F.Memo(this, "AssignmentValidFrom", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.RoleAssignment), __r => F.Of(__r.ValidFrom), () => F.Of(new RoleAssignment().ValidFrom)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AssignmentValidFrom", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.RoleAssignment), __r => F.Of(__r.ValidFrom)))); set { }
         }
 
         // Formula AssignmentValidTo (rulebook: =INDEX(RoleAssignments!{{ValidTo}}, MATCH({{RoleAssignment}}, RoleAssignments!{{RoleAssignmentId}}, 0)))
         [NotMapped]
         public DateTimeOffset? AssignmentValidTo
         {
-            get => F.AsDateTime(F.Memo(this, "AssignmentValidTo", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.RoleAssignment), __r => F.Of(__r.ValidTo), () => F.Of(new RoleAssignment().ValidTo)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AssignmentValidTo", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.RoleAssignment), __r => F.Of(__r.ValidTo)))); set { }
         }
 
         // Formula AssignmentAgent (rulebook: =INDEX(RoleAssignments!{{Agent}}, MATCH({{RoleAssignment}}, RoleAssignments!{{RoleAssignmentId}}, 0)))
         [NotMapped]
         public string? AssignmentAgent
         {
-            get => F.AsString(F.Memo(this, "AssignmentAgent", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.RoleAssignment), __r => F.Of(__r.Agent), () => F.Of(new RoleAssignment().Agent)))); set { }
+            get => F.AsString(F.Memo(this, "AssignmentAgent", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.RoleAssignment), __r => F.Of(__r.Agent)))); set { }
         }
 
         // Formula AssignmentAgentVersion (rulebook: =INDEX(RoleAssignments!{{AgentVersionKey}}, MATCH({{RoleAssignment}}, RoleAssignments!{{RoleAssignmentId}}, 0)))
         [NotMapped]
         public string? AssignmentAgentVersion
         {
-            get => F.AsString(F.Memo(this, "AssignmentAgentVersion", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.RoleAssignment), __r => F.Of(__r.AgentVersionKey), () => F.Of(new RoleAssignment().AgentVersionKey)))); set { }
+            get => F.AsString(F.Memo(this, "AssignmentAgentVersion", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.RoleAssignment), __r => F.Of(__r.AgentVersionKey)))); set { }
         }
 
         // Formula HeldStepAtInstant (rulebook: =AND({{AssignmentRole}} = {{StepRole}}, {{AssignmentValidFrom}} <= {{AuditInstant}}, OR({{AssignmentValidTo}} = "", {{AssignmentValidTo}} > {{AuditInstant}})))

@@ -1,4 +1,4 @@
-# 📘 a1-effortless-init-sample — RuleSpeak®
+# 📘 a1-effortless-init-sample — Docs
 
 _A starter rulebook. Replace the HelloWhos entity with your own._
 
@@ -14,6 +14,19 @@ _A starter rulebook. Replace the HelloWhos entity with your own._
 | **Hello Who** | The smallest complete rulebook: an id, a display name, and a rule that derives a greeting from it. | — |
 | Name | A defined attribute. | — |
 | Introduction | Computed as “Hello ”, followed by the name, followed by “!!!”. | — |
+
+<details open>
+<summary>Example data</summary>
+
+| Name | Introduction ƒ |
+|---|---|
+| World | Hello World!!! |
+| Bob | Hello Bob!!! |
+| Everyone | Hello Everyone!!! |
+
+_ƒ marks a computed column._
+
+</details>
 
 ## 3 Operative Rules
 
@@ -40,33 +53,13 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 
 ## 5 Traceability to Schema
 
-_The expression column is the rule's definition in RuleSpeak® notation —
+_The expression column is the rule's definition in Docs notation —
 the same logic the rulebook stores, written for a business reader._
 
 | Schema element | Kind | Expression |
 |----------------|------|------------|
 | **HelloWhos.Introduction** | formula | `"Hello " & Name & "!!!"` |
 
-## 6 Example Data
-
-_The rulebook's own example rows. Values in **derived** columns are not stored —
-they are computed from the rules above by the same formula engine the rulebook
-generates, so if a formula changes these values change with it._
-
-### Hello Who
-
-| Name | Introduction ƒ |
-|---|---|
-| World | Hello World!!! |
-| Bob | Hello Bob!!! |
-| Everyone | Hello Everyone!!! |
-
-_ƒ marks a computed column._
-
 ---
 
-_This document is rendered in **RuleSpeak®**, the declarative business-rule
-notation created by **Ronald G. Ross**, and follows the conventions of
-**SBVR** (Semantics of Business Vocabulary and Business Rules). With thanks to
-Ronald G. Ross for RuleSpeak® and his foundational work on business rules —
-[www.RonRoss.info](https://www.RonRoss.info)._
+> **RuleSpeak®** — the declarative business-rule notation created by **Ronald G. Ross**, following the conventions of **SBVR** — is coming soon. Until then this page shows the regular documentation. [www.RonRoss.info](https://www.RonRoss.info)

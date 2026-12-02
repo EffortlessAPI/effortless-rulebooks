@@ -1079,7 +1079,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_jurisdictions_parent_jurisdiction_name(p_jurisdiction_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_jurisdictions_name((SELECT parent_jurisdiction FROM jurisdictions WHERE jurisdiction_id = p_jurisdiction_id));
+  SELECT (SELECT calc_jurisdictions_name(jurisdiction_id) FROM jurisdictions WHERE jurisdiction_id = (SELECT parent_jurisdiction FROM jurisdictions WHERE jurisdiction_id = p_jurisdiction_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_jurisdictions_state
@@ -1512,7 +1512,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_jurisdiction_source_documents_jurisdiction_name(p_jurisdiction_source_document_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_jurisdictions_name((SELECT jurisdiction FROM jurisdiction_source_documents WHERE jurisdiction_source_document_id = p_jurisdiction_source_document_id));
+  SELECT (SELECT calc_jurisdictions_name(jurisdiction_id) FROM jurisdictions WHERE jurisdiction_id = (SELECT jurisdiction FROM jurisdiction_source_documents WHERE jurisdiction_source_document_id = p_jurisdiction_source_document_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_jurisdiction_source_documents_name
@@ -1561,7 +1561,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_jurisdiction_rules_jurisdiction_name(p_jurisdiction_rule_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_jurisdictions_name((SELECT jurisdiction FROM jurisdiction_rules WHERE jurisdiction_rule_id = p_jurisdiction_rule_id));
+  SELECT (SELECT calc_jurisdictions_name(jurisdiction_id) FROM jurisdictions WHERE jurisdiction_id = (SELECT jurisdiction FROM jurisdiction_rules WHERE jurisdiction_rule_id = p_jurisdiction_rule_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_jurisdiction_rules_jurisdiction_type
@@ -4107,7 +4107,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_erb_fields_table_package_is_active(p_erb_field_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_erb_tables_package_is_active((SELECT erb_table FROM erb_fields WHERE erb_field_id = p_erb_field_id));
+  SELECT (SELECT calc_erb_tables_package_is_active(erb_table_id) FROM erb_tables WHERE erb_table_id = (SELECT erb_table FROM erb_fields WHERE erb_field_id = p_erb_field_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_erb_fields_name
@@ -4563,7 +4563,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_citations_driver_label(p_citation_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_drivers_full_name((SELECT driver FROM citations WHERE citation_id = p_citation_id));
+  SELECT (SELECT calc_drivers_full_name(driver_id) FROM drivers WHERE driver_id = (SELECT driver FROM citations WHERE citation_id = p_citation_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_citations_violation_label

@@ -14,8 +14,8 @@
       "RelativePath": "/rulespeak-english",
       "CommandLine": "rulebook-to-rulespeak -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.01.2346",
-      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-01-2346-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.02.0300",
+      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-02-0300-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,
@@ -23,8 +23,8 @@
       "RelativePath": "/postgres",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/effortless-rulebook.json -p database=erb_causal_autoimmune_architecture",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.01.1303",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-01-1303-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.02.0230",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-02-0230-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "_note": "TEMPORARY: pin shows v2026.06.14.1635 because the CLI version index hasn't yet propagated the upsert-fix release v2026.06.20.1746. A `-setUrl rulebook-to-postgres=<v1746 workload url>` override redirects the actual call to the published fix (ON CONFLICT DO UPDATE so the DB mirrors the rulebook). Re-pin to v2026.06.20.1746 and drop this note + the override once the index catches up."
     },
     {
@@ -40,8 +40,8 @@
       "RelativePath": "/owl",
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.28.1525",
-      "LastUrl": "https://effortless-rulebook-to-owl-v2026-11-28-1525-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.02.0243",
+      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-02-0243-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "_note": "Uses [latest] (no pin, no -setUrl override). Latest emits ontology.owl + individuals.ttl + rules.shacl.ttl with the transition relation as an owl:TransitiveProperty. The owl-conformance step (owl/run-conformance.sh -> owl/reason.py) gates the build on OWL-RL closure == vw_state_transition_rules_closure."
     },
     {
@@ -98,7 +98,8 @@
       "RelativePath": "/xlsx",
       "CommandLine": "rulebook-to-xlsx -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.29.1336"
+      "LastVersionUsed": "v2026.12.02.0148",
+      "LastUrl": "https://effortless-rulebook-to-xlsx-v2026-12-02-0148-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,

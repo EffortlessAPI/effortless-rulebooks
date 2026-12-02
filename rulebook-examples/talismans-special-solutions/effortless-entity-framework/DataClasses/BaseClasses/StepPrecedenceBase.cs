@@ -20,7 +20,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ParentPath
         {
-            get => F.AsString(F.Memo(this, "ParentPath", () => F.Lookup<WorkflowStep>(this, "WorkflowSteps", "WorkflowStepId", __c => __c.WorkflowSteps, __r => F.Of(__r.WorkflowStepId), F.Of(this.FromStep), __r => F.Of(__r.RelativePath), () => F.Of(new WorkflowStep().RelativePath)))); set { }
+            get => F.AsString(F.Memo(this, "ParentPath", () => F.Lookup<WorkflowStep>(this, "WorkflowSteps", "WorkflowStepId", __c => __c.WorkflowSteps, __r => F.Of(__r.WorkflowStepId), F.Of(this.FromStep), __r => F.Of(__r.RelativePath)))); set { }
         }
 
         // Formula RelativePath (rulebook: ={{ParentPath}} & "/precedence/" & {{StepPrecedenceId}})

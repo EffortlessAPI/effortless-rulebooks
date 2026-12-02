@@ -519,7 +519,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_invoices_trainer_name(p_invoice_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_clients_trainer_name((SELECT client FROM invoices WHERE invoice_id = p_invoice_id));
+  SELECT (SELECT calc_clients_trainer_name(client_id) FROM clients WHERE client_id = (SELECT client FROM invoices WHERE invoice_id = p_invoice_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_clients_name
@@ -677,7 +677,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_sessions_client_hourly_rate(p_session_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_clients_trainer_hourly_rate((SELECT client FROM sessions WHERE session_id = p_session_id));
+  SELECT (SELECT calc_clients_trainer_hourly_rate(client_id) FROM clients WHERE client_id = (SELECT client FROM sessions WHERE session_id = p_session_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_sessions_invoice_name

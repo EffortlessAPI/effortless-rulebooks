@@ -23,7 +23,7 @@
     "name": "status-tagger-ai 2026-06-20T15:00:00+00:00",
     "output_count": 4,
     "non_canonical_output_count": 4,
-    "grounding_scheme_is_machine_accessible": false,
+    "grounding_scheme_is_machine_accessible": null,
     "is_ungrounded_synonym_sprawl": true,
     "grounded_in_non_machine_readable_scheme": false
   },

@@ -30,14 +30,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? AgentKind
         {
-            get => F.AsString(F.Memo(this, "AgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.LinkedAgent), __r => F.Of(__r.AgentKind), () => F.Of(new Agent().AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "AgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.LinkedAgent), __r => F.Of(__r.AgentKind)))); set { }
         }
 
         // Formula Organization (rulebook: =INDEX(Agents!{{Organization}}, MATCH({{LinkedAgent}}, Agents!{{AgentId}}, 0)))
         [NotMapped]
         public string? Organization
         {
-            get => F.AsString(F.Memo(this, "Organization", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.LinkedAgent), __r => F.Of(__r.Organization), () => F.Of(new Agent().Organization)))); set { }
+            get => F.AsString(F.Memo(this, "Organization", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.LinkedAgent), __r => F.Of(__r.Organization)))); set { }
         }
 
         // Formula AssignmentCount (rulebook: =COUNTIFS(PrincipalAssignments!{{AppUser}}, {{AppUserId}}))

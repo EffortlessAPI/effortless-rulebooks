@@ -300,11 +300,11 @@ WITH RECURSIVE acc AS (
       'cq_run_count', (SELECT COUNT(*) FROM competency_question_runs WHERE rulebook_release = (SELECT NULLIF(t.rulebook_release_id::text,'')))
     ))
     FROM rulebook_releases t
-    WHERE NOT (a.settled ? t.rulebook_release_id) AND NOT (NULLIF(t.previous_release,'') IS NULL) AND (NULLIF(t.previous_release,'') IS NULL OR a.settled ? t.previous_release)
+    WHERE NOT (a.settled ? t.rulebook_release_id) AND NOT (NULLIF(t.previous_release,'') IS NULL) AND (NULLIF(t.previous_release,'') IS NULL OR a.settled ? t.previous_release OR NOT EXISTS (SELECT 1 FROM rulebook_releases erb_drv WHERE erb_drv.rulebook_release_id = t.previous_release))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM rulebook_releases t
-    WHERE NOT (a.settled ? t.rulebook_release_id) AND NOT (NULLIF(t.previous_release,'') IS NULL) AND (NULLIF(t.previous_release,'') IS NULL OR a.settled ? t.previous_release))
+    WHERE NOT (a.settled ? t.rulebook_release_id) AND NOT (NULLIF(t.previous_release,'') IS NULL) AND (NULLIF(t.previous_release,'') IS NULL OR a.settled ? t.previous_release OR NOT EXISTS (SELECT 1 FROM rulebook_releases erb_drv WHERE erb_drv.rulebook_release_id = t.previous_release)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT
@@ -662,11 +662,11 @@ WITH RECURSIVE acc AS (
       'decision_count', (SELECT COUNT(*) FROM agent_decision_records WHERE calc_agent_decision_records_role_assignment_when_scored(agent_decision_record_id) = (SELECT NULLIF(t.role_assignment_id::text,'')))
     ))
     FROM role_assignments t
-    WHERE NOT (a.settled ? t.role_assignment_id) AND NOT (NULLIF(t.supersedes_assignment,'') IS NULL) AND (NULLIF(t.supersedes_assignment,'') IS NULL OR a.settled ? t.supersedes_assignment)
+    WHERE NOT (a.settled ? t.role_assignment_id) AND NOT (NULLIF(t.supersedes_assignment,'') IS NULL) AND (NULLIF(t.supersedes_assignment,'') IS NULL OR a.settled ? t.supersedes_assignment OR NOT EXISTS (SELECT 1 FROM role_assignments erb_drv WHERE erb_drv.role_assignment_id = t.supersedes_assignment))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM role_assignments t
-    WHERE NOT (a.settled ? t.role_assignment_id) AND NOT (NULLIF(t.supersedes_assignment,'') IS NULL) AND (NULLIF(t.supersedes_assignment,'') IS NULL OR a.settled ? t.supersedes_assignment))
+    WHERE NOT (a.settled ? t.role_assignment_id) AND NOT (NULLIF(t.supersedes_assignment,'') IS NULL) AND (NULLIF(t.supersedes_assignment,'') IS NULL OR a.settled ? t.supersedes_assignment OR NOT EXISTS (SELECT 1 FROM role_assignments erb_drv WHERE erb_drv.role_assignment_id = t.supersedes_assignment)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT
@@ -839,11 +839,11 @@ WITH RECURSIVE acc AS (
       'is_detached_from_taxonomy', (COALESCE(COALESCE((SELECT NULLIF(t.taxonomy_rank::text,'')), '') <> 'FunctionalDomain', FALSE) AND COALESCE((((SELECT NULLIF(t.broader_procedure_type::text,''))) IS NULL OR ((SELECT NULLIF(t.broader_procedure_type::text,'')))::text = ''), FALSE))
     ))
     FROM procedure_types t
-    WHERE NOT (a.settled ? t.procedure_type_id) AND NOT (NULLIF(t.broader_procedure_type,'') IS NULL) AND (NULLIF(t.broader_procedure_type,'') IS NULL OR a.settled ? t.broader_procedure_type)
+    WHERE NOT (a.settled ? t.procedure_type_id) AND NOT (NULLIF(t.broader_procedure_type,'') IS NULL) AND (NULLIF(t.broader_procedure_type,'') IS NULL OR a.settled ? t.broader_procedure_type OR NOT EXISTS (SELECT 1 FROM procedure_types erb_drv WHERE erb_drv.procedure_type_id = t.broader_procedure_type))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM procedure_types t
-    WHERE NOT (a.settled ? t.procedure_type_id) AND NOT (NULLIF(t.broader_procedure_type,'') IS NULL) AND (NULLIF(t.broader_procedure_type,'') IS NULL OR a.settled ? t.broader_procedure_type))
+    WHERE NOT (a.settled ? t.procedure_type_id) AND NOT (NULLIF(t.broader_procedure_type,'') IS NULL) AND (NULLIF(t.broader_procedure_type,'') IS NULL OR a.settled ? t.broader_procedure_type OR NOT EXISTS (SELECT 1 FROM procedure_types erb_drv WHERE erb_drv.procedure_type_id = t.broader_procedure_type)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT
@@ -2919,11 +2919,11 @@ WITH RECURSIVE acc AS (
       'is_cleared_to_send', (COALESCE((((COALESCE((SELECT calc_communication_policies_is_active_policy(communication_policy_id)::boolean FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))) IS NOT NULL, FALSE) AND COALESCE((COALESCE((((COALESCE(NOT (COALESCE((SELECT consent_required::boolean FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))) IS NOT NULL, FALSE)), FALSE) OR COALESCE((SELECT calc_recipients_has_sms_consent(recipient_id)::boolean FROM recipients WHERE recipient_id = (SELECT NULLIF(t.recipient::text,''))) IS NOT NULL, FALSE))))::boolean, FALSE) AND COALESCE(((CASE WHEN COALESCE((SELECT channel::text FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), '') = 'SMS' THEN ((SELECT calc_recipients_is_sms_reachable(recipient_id)::boolean FROM recipients WHERE recipient_id = (SELECT NULLIF(t.recipient::text,''))))::text ELSE ((SELECT calc_recipients_is_email_reachable(recipient_id)::boolean FROM recipients WHERE recipient_id = (SELECT NULLIF(t.recipient::text,''))))::text END))::boolean, FALSE)), FALSE))))::boolean, FALSE) AND COALESCE((COALESCE((((COALESCE(NOT (COALESCE(((COALESCE((SELECT quiet_hours_start_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0) <> COALESCE((SELECT quiet_hours_end_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0)))::boolean, FALSE)), FALSE) OR COALESCE(NOT (COALESCE(((CASE WHEN ((COALESCE((SELECT quiet_hours_start_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0) > COALESCE((SELECT quiet_hours_end_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0)))::boolean THEN ((COALESCE(COALESCE((SELECT (NULLIF(t.proposed_send_at_local_hour::text,''))::integer), 0) >= COALESCE((SELECT quiet_hours_start_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0), FALSE) OR COALESCE(COALESCE((SELECT (NULLIF(t.proposed_send_at_local_hour::text,''))::integer), 0) < COALESCE((SELECT quiet_hours_end_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0), FALSE)))::text ELSE ((COALESCE(COALESCE((SELECT (NULLIF(t.proposed_send_at_local_hour::text,''))::integer), 0) >= COALESCE((SELECT quiet_hours_start_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0), FALSE) AND COALESCE(COALESCE((SELECT (NULLIF(t.proposed_send_at_local_hour::text,''))::integer), 0) < COALESCE((SELECT quiet_hours_end_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0), FALSE)))::text END))::boolean, FALSE)), FALSE))))::boolean, FALSE) AND COALESCE((COALESCE((((COALESCE((((COALESCE(COALESCE(((SELECT (NULLIF(t.proposed_body_length::text,''))::integer))::NUMERIC, 0) > 0, FALSE) AND COALESCE(COALESCE((SELECT (NULLIF(t.proposed_segment_count::text,''))::integer), 0) <= COALESCE((SELECT max_segments::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0), FALSE))))::boolean, FALSE) AND COALESCE((((COALESCE((((SELECT required_opt_out_phrase::text FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,''))))) IS NULL OR ((SELECT required_opt_out_phrase::text FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))))::text = ''), FALSE) OR COALESCE((COALESCE(COALESCE(((SELECT (NULLIF(t.proposed_opt_out_position::text,''))::integer))::NUMERIC, 0) > 0, FALSE) AND COALESCE(COALESCE((SELECT (NULLIF(t.proposed_opt_out_position::text,''))::integer), 0) <= COALESCE((SELECT max_message_length::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0), FALSE)), FALSE))))::boolean, FALSE))))::boolean, FALSE) AND COALESCE((((COALESCE((SELECT calc_message_templates_is_sendable_under_approval(message_template_id)::boolean FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,''))) IS NOT NULL, FALSE) AND COALESCE((COALESCE((SELECT calc_procedure_executions_has_cleared_legal_review(procedure_execution_id)::boolean FROM procedure_executions WHERE procedure_execution_id = (SELECT NULLIF(t.procedure_execution::text,''))) IS NOT NULL, FALSE) AND COALESCE(((COALESCE((SELECT calc_roles_current_agent_kind(role_id)::text FROM roles WHERE role_id = (SELECT approval_role::text FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,''))))), '') = 'Human'))::boolean, FALSE)), FALSE))))::boolean, FALSE)), FALSE)), FALSE))
     ))
     FROM send_intents t
-    WHERE NOT (a.settled ? t.send_intent_id) AND NOT (NULLIF(t.alternate_channel_intent,'') IS NULL AND NULLIF(t.retry_intent,'') IS NULL) AND (NULLIF(t.alternate_channel_intent,'') IS NULL OR a.settled ? t.alternate_channel_intent) AND (NULLIF(t.retry_intent,'') IS NULL OR a.settled ? t.retry_intent)
+    WHERE NOT (a.settled ? t.send_intent_id) AND NOT (NULLIF(t.alternate_channel_intent,'') IS NULL AND NULLIF(t.retry_intent,'') IS NULL) AND (NULLIF(t.alternate_channel_intent,'') IS NULL OR a.settled ? t.alternate_channel_intent OR NOT EXISTS (SELECT 1 FROM send_intents erb_drv WHERE erb_drv.send_intent_id = t.alternate_channel_intent)) AND (NULLIF(t.retry_intent,'') IS NULL OR a.settled ? t.retry_intent OR NOT EXISTS (SELECT 1 FROM send_intents erb_drv WHERE erb_drv.send_intent_id = t.retry_intent))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM send_intents t
-    WHERE NOT (a.settled ? t.send_intent_id) AND NOT (NULLIF(t.alternate_channel_intent,'') IS NULL AND NULLIF(t.retry_intent,'') IS NULL) AND (NULLIF(t.alternate_channel_intent,'') IS NULL OR a.settled ? t.alternate_channel_intent) AND (NULLIF(t.retry_intent,'') IS NULL OR a.settled ? t.retry_intent))
+    WHERE NOT (a.settled ? t.send_intent_id) AND NOT (NULLIF(t.alternate_channel_intent,'') IS NULL AND NULLIF(t.retry_intent,'') IS NULL) AND (NULLIF(t.alternate_channel_intent,'') IS NULL OR a.settled ? t.alternate_channel_intent OR NOT EXISTS (SELECT 1 FROM send_intents erb_drv WHERE erb_drv.send_intent_id = t.alternate_channel_intent)) AND (NULLIF(t.retry_intent,'') IS NULL OR a.settled ? t.retry_intent OR NOT EXISTS (SELECT 1 FROM send_intents erb_drv WHERE erb_drv.send_intent_id = t.retry_intent)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT
@@ -5643,11 +5643,11 @@ WITH RECURSIVE acc AS (
       'reviewed_output_count', (SELECT COUNT(*) FROM assistant_answers WHERE reviewed_for_initiative = (SELECT NULLIF(t.ai_adoption_initiative_id::text,'')))
     ))
     FROM ai_adoption_initiatives t
-    WHERE NOT (a.settled ? t.ai_adoption_initiative_id) AND NOT (NULLIF(t.preceding_initiative,'') IS NULL) AND (NULLIF(t.preceding_initiative,'') IS NULL OR a.settled ? t.preceding_initiative)
+    WHERE NOT (a.settled ? t.ai_adoption_initiative_id) AND NOT (NULLIF(t.preceding_initiative,'') IS NULL) AND (NULLIF(t.preceding_initiative,'') IS NULL OR a.settled ? t.preceding_initiative OR NOT EXISTS (SELECT 1 FROM ai_adoption_initiatives erb_drv WHERE erb_drv.ai_adoption_initiative_id = t.preceding_initiative))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM ai_adoption_initiatives t
-    WHERE NOT (a.settled ? t.ai_adoption_initiative_id) AND NOT (NULLIF(t.preceding_initiative,'') IS NULL) AND (NULLIF(t.preceding_initiative,'') IS NULL OR a.settled ? t.preceding_initiative))
+    WHERE NOT (a.settled ? t.ai_adoption_initiative_id) AND NOT (NULLIF(t.preceding_initiative,'') IS NULL) AND (NULLIF(t.preceding_initiative,'') IS NULL OR a.settled ? t.preceding_initiative OR NOT EXISTS (SELECT 1 FROM ai_adoption_initiatives erb_drv WHERE erb_drv.ai_adoption_initiative_id = t.preceding_initiative)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT
@@ -7594,11 +7594,11 @@ WITH RECURSIVE acc AS (
       'solver_is_still_engaged', ((SELECT calc_agents_is_still_engaged(agent_id) FROM agents WHERE agent_id = ((SELECT NULLIF(t.solved_by_agent::text,'')))::text))
     ))
     FROM problem_occurrences t
-    WHERE NOT (a.settled ? t.problem_occurrence_id) AND NOT (NULLIF(t.prior_occurrence,'') IS NULL) AND (NULLIF(t.prior_occurrence,'') IS NULL OR a.settled ? t.prior_occurrence)
+    WHERE NOT (a.settled ? t.problem_occurrence_id) AND NOT (NULLIF(t.prior_occurrence,'') IS NULL) AND (NULLIF(t.prior_occurrence,'') IS NULL OR a.settled ? t.prior_occurrence OR NOT EXISTS (SELECT 1 FROM problem_occurrences erb_drv WHERE erb_drv.problem_occurrence_id = t.prior_occurrence))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM problem_occurrences t
-    WHERE NOT (a.settled ? t.problem_occurrence_id) AND NOT (NULLIF(t.prior_occurrence,'') IS NULL) AND (NULLIF(t.prior_occurrence,'') IS NULL OR a.settled ? t.prior_occurrence))
+    WHERE NOT (a.settled ? t.problem_occurrence_id) AND NOT (NULLIF(t.prior_occurrence,'') IS NULL) AND (NULLIF(t.prior_occurrence,'') IS NULL OR a.settled ? t.prior_occurrence OR NOT EXISTS (SELECT 1 FROM problem_occurrences erb_drv WHERE erb_drv.problem_occurrence_id = t.prior_occurrence)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT

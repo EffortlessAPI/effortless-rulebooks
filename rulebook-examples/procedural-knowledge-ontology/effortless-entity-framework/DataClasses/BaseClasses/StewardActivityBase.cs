@@ -30,7 +30,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ActivityModel
         {
-            get => F.AsString(F.Memo(this, "ActivityModel", () => F.Lookup<ModelCharter>(this, "ModelCharters", "ModelCharterId", __c => __c.ModelCharters, __r => F.Of(__r.ModelCharterId), F.Of(this.ModelCharter), __r => F.Of(__r.GovernedModel), () => F.Of(new ModelCharter().GovernedModel)))); set { }
+            get => F.AsString(F.Memo(this, "ActivityModel", () => F.Lookup<ModelCharter>(this, "ModelCharters", "ModelCharterId", __c => __c.ModelCharters, __r => F.Of(__r.ModelCharterId), F.Of(this.ModelCharter), __r => F.Of(__r.GovernedModel)))); set { }
         }
 
         public string? SemanticTypeIri { get; set; }

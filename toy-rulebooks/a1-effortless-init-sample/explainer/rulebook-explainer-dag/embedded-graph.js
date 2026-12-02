@@ -608,4 +608,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "HelloWhos": "hello who"
     }
   }
-} };
+}, stamp: "342bd93acbe2e7a0" };

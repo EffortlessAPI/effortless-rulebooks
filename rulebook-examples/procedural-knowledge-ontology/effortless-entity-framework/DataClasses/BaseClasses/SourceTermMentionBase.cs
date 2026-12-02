@@ -64,7 +64,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? IntendedTermRole
         {
-            get => F.AsString(F.Memo(this, "IntendedTermRole", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.IntendedTerm), __r => F.Of(__r.RepresentsRole), () => F.Of(new VocabularyTerm().RepresentsRole)))); set { }
+            get => F.AsString(F.Memo(this, "IntendedTermRole", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.IntendedTerm), __r => F.Of(__r.RepresentsRole)))); set { }
         }
 
         // Formula UnresolvedIntendedTermKey (rulebook: =IF({{MatchingLabelCount}} = 0, {{IntendedTerm}}, ""))

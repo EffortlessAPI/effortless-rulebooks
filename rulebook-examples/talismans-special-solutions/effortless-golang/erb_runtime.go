@@ -1546,6 +1546,7 @@ type TableSpec struct {
 	Name         string
 	File         string
 	RulebookRows int // rows the rulebook itself holds for this table
+	Key          string // the table's key field: ARRAYJOIN joins its rows in this field's order
 	New          func() Record
 	Lookups      []LookupSpec
 	Aggregations []AggregateSpec
@@ -1556,7 +1557,6 @@ type dataset struct {
 	byFile   map[string]*TableSpec
 	rows     map[string][]Record
 	closures map[string][]Record
-	blank    map[string]Value
 }
 
 func (d *dataset) tableRows(file string) []Record {
@@ -1668,50 +1668,17 @@ func (d *dataset) computeLookup(spec LookupSpec, owner string, rows []Record) {
 		}
 		index[lookupKey(pk)] = t.erbGet(spec.Return)
 	}
-	noMatch := d.blankJoinValue(spec.Target, spec.Return)
+	// A lookup whose link is empty, or names no row, is BLANK (docs/ERB-BUILD-PARAMETERS.md,
+	// fixed rules, 2026-12-02). Until then it rendered "the blank-join value": the target
+	// field's formula on an all-NULL row, as a LEFT JOIN evaluates a calculated column.
 	for _, r := range rows {
 		key := r.erbGet(spec.Key)
 		if v, ok := index[lookupKey(key)]; ok && key.K != KNull {
 			r.erbSet(spec.Field, v)
 		} else {
-			r.erbSet(spec.Field, noMatch)
+			r.erbSet(spec.Field, Null)
 		}
 	}
-}
-
-// blankJoinValue is what a lookup renders when nothing matches: the joined
-// table's field evaluated against an all-NULL row, as a LEFT JOIN evaluates a
-// calculated column — a formula built on literal text still yields text.
-func (d *dataset) blankJoinValue(table, field string) (result Value) {
-	cacheKey := table + "." + field
-	if v, ok := d.blank[cacheKey]; ok {
-		return v
-	}
-	spec, ok := d.byFile[table]
-	if !ok {
-		d.blank[cacheKey] = Null
-		return Null
-	}
-	for _, l := range spec.Lookups {
-		if l.Field == field {
-			if l.Error != "" {
-				return Null
-			}
-			v := d.blankJoinValue(l.Target, l.Return)
-			d.blank[cacheKey] = v
-			return v
-		}
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			result = Null
-		}
-		d.blank[cacheKey] = result
-	}()
-	blank := spec.New()
-	blank.erbResetErrors()
-	blank.erbComputeCalculations()
-	return blank.erbGet(field)
 }
 
 // ───────────────────────────── aggregations ─────────────────────────────
@@ -1801,8 +1768,27 @@ func (d *dataset) aggregateValue(spec AggregateSpec, record Record) Value {
 	case "COUNTIFS", "COUNT":
 		return vI(len(matching))
 	case "ARRAYJOIN":
-		// COALESCE(string_agg(target::text, ', '), ''): NULLs skipped, rows in table order,
-		// and "" when nothing is left, as rulebook-to-postgres writes it.
+		// COALESCE(string_agg(target::text, ', ' ORDER BY key::text COLLATE "C"), ''): NULLs skipped,
+		// "" when nothing is left, and the rows in the order of the joined table's key, as text, by
+		// code point (docs/ERB-BUILD-PARAMETERS.md, fixed rules, 2026-12-02; a Go string compares by
+		// byte, which for UTF-8 is by code point). Until then they were joined in the order listed.
+		if t, ok := d.byFile[spec.Table]; ok && t.Key != "" {
+			keyOf := func(row Record) (string, bool) {
+				v := row.erbGet(t.Key)
+				if v.IsNull() {
+					return "", true
+				}
+				return erbText(v).S, false
+			}
+			sort.SliceStable(matching, func(i, j int) bool {
+				a, aNull := keyOf(matching[i])
+				b, bNull := keyOf(matching[j])
+				if aNull != bNull {
+					return bNull // a missing key sorts last
+				}
+				return a < b
+			})
+		}
 		parts := make([]string, 0, len(matching))
 		for _, row := range matching {
 			if v := target(row); !v.IsNull() {
@@ -2001,7 +1987,7 @@ func erbRun(specs []TableSpec, closures []ClosureSpec) {
 	}
 
 	d := &dataset{specs: specs, byFile: map[string]*TableSpec{}, rows: map[string][]Record{},
-		closures: map[string][]Record{}, blank: map[string]Value{}}
+		closures: map[string][]Record{}}
 	computed := 0
 	graded := map[string]bool{}
 	for i := range specs {
@@ -2043,7 +2029,6 @@ func erbRun(specs []TableSpec, closures []ClosureSpec) {
 			fmt.Fprintf(os.Stderr, "FATAL: the dataset did not settle within %d passes — the field dependencies are cyclic.\n", maxPasses)
 			os.Exit(1)
 		}
-		d.blank = map[string]Value{}
 		// A filtered closure's filter may be a derived field, so it is
 		// re-read from the current rows on every pass and settles with them.
 		for _, c := range closures {

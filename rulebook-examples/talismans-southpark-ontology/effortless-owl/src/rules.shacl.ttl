@@ -1053,7 +1053,7 @@ talismans-south-park-ontology-explainer-shapes:Firings_RoundOneOrderKey a sh:Nod
     $this a talismans-south-park-ontology-explainer:Firings .
     OPTIONAL { $this talismans-south-park-ontology-explainer:firstSortOrder ?first_sort_order . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:kindSortOrder ?kind_sort_order . }
-                BIND(((?first_sort_order * 10) + ?kind_sort_order) AS ?_result)
+                BIND(((COALESCE(?first_sort_order, 0) * 10) + COALESCE(?kind_sort_order, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -1140,7 +1140,7 @@ talismans-south-park-ontology-explainer-shapes:Firings_OrderKey a sh:NodeShape ;
     OPTIONAL { $this talismans-south-park-ontology-explainer:round ?round . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:second ?second . OPTIONAL { ?second erb:key ?second__key . } }
     OPTIONAL { $this talismans-south-park-ontology-explainer:secondSnapPosition ?second_snap_position . }
-                BIND(((((?round * 1000000000000000) + (?first_snap_position * 100000000)) + (?kind_sort_order * 10000000)) + IF(COALESCE((COALESCE(?second__key, COALESCE(IF(isIRI(?second), REPLACE(STR(?second), "^.*[#/]", ""), STR(?second)), "")) = ""), false), 0, ?second_snap_position)) AS ?_result)
+                BIND(((((COALESCE(?round, 0) * 1000000000000000) + (COALESCE(?first_snap_position, 0) * 100000000)) + (COALESCE(?kind_sort_order, 0) * 10000000)) + IF(COALESCE((COALESCE(?second__key, COALESCE(IF(isIRI(?second), REPLACE(STR(?second), "^.*[#/]", ""), STR(?second)), "")) = ""), false), 0, ?second_snap_position)) AS ?_result)
             }
         """ ;
     ] .
@@ -1541,7 +1541,7 @@ talismans-south-park-ontology-explainer-shapes:Graphs_NextActivationSeq a sh:Nod
             WHERE {
     $this a talismans-south-park-ontology-explainer:Graphs .
     OPTIONAL { $this talismans-south-park-ontology-explainer:maxActivationSeq ?max_activation_seq . }
-                BIND(ROUND((?max_activation_seq + 1)) AS ?_result)
+                BIND(ROUND((COALESCE(?max_activation_seq, 0) + 1)) AS ?_result)
             }
         """ ;
     ] .
@@ -1591,7 +1591,7 @@ talismans-south-park-ontology-explainer-shapes:Graphs_NextListedSortOrder a sh:N
             WHERE {
     $this a talismans-south-park-ontology-explainer:Graphs .
     OPTIONAL { $this talismans-south-park-ontology-explainer:maxListedSortOrder ?max_listed_sort_order . }
-                BIND(ROUND((?max_listed_sort_order + 1)) AS ?_result)
+                BIND(ROUND((COALESCE(?max_listed_sort_order, 0) + 1)) AS ?_result)
             }
         """ ;
     ] .
@@ -1638,7 +1638,7 @@ talismans-south-park-ontology-explainer-shapes:Graphs_NextCandidateSortOrder a s
             WHERE {
     $this a talismans-south-park-ontology-explainer:Graphs .
     OPTIONAL { $this talismans-south-park-ontology-explainer:maxSortOrder ?max_sort_order . }
-                BIND(ROUND((?max_sort_order + 1)) AS ?_result)
+                BIND(ROUND((COALESCE(?max_sort_order, 0) + 1)) AS ?_result)
             }
         """ ;
     ] .
@@ -2973,7 +2973,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_SnapPosition a sh:Node
     OPTIONAL { $this talismans-south-park-ontology-explainer:holds ?holds . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:isInEffect ?is_in_effect . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:sortOrder ?sort_order . }
-                BIND(IF(COALESCE(?is_in_effect, false), ?sort_order, IF(COALESCE((COALESCE(?first_round_one_order_key, 0) > 0), false), (100000 + ?first_round_one_order_key), IF(COALESCE(?holds, false), ((?concluded_round * 1000000) + ?sort_order), 0))) AS ?_result)
+                BIND(IF(COALESCE(?is_in_effect, false), ?sort_order, IF(COALESCE((COALESCE(?first_round_one_order_key, 0) > 0), false), (100000 + COALESCE(?first_round_one_order_key, 0)), IF(COALESCE(?holds, false), ((COALESCE(?concluded_round, 0) * 1000000) + COALESCE(?sort_order, 0)), 0))) AS ?_result)
             }
         """ ;
     ] .

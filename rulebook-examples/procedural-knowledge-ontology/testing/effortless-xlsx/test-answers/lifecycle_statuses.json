@@ -131,7 +131,7 @@
     "status_scheme": "ProcedureStatus",
     "broader_status": "Status",
     "is_pko_status": false,
-    "pko_iri": "",
+    "pko_iri": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#LegacyStatus",
     "workflow_status_concept": "vt-status-active",
     "name": "Published",

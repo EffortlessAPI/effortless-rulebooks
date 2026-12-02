@@ -4040,8 +4040,7 @@
                IF WS-MATCH = 1
                    PERFORM Q01-002
                ELSE
-                   MOVE 201 TO Q01
-                   PERFORM Q01-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S02-011
            END-PERFORM
@@ -5260,8 +5259,7 @@
                IF WS-MATCH = 1
                    PERFORM Q02-002
                ELSE
-                   MOVE 201 TO Q02
-                   PERFORM Q02-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S03-009
            END-PERFORM
@@ -6159,8 +6157,7 @@
                IF WS-MATCH = 1
                    PERFORM Q02-002
                ELSE
-                   MOVE 201 TO Q02
-                   PERFORM Q02-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S04-009
            END-PERFORM
@@ -7078,8 +7075,7 @@
                IF WS-MATCH = 1
                    PERFORM Q02-002
                ELSE
-                   MOVE 201 TO Q02
-                   PERFORM Q02-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S05-010
            END-PERFORM
@@ -9640,8 +9636,7 @@
                IF WS-MATCH = 1
                    PERFORM Q02-002
                ELSE
-                   MOVE 201 TO Q02
-                   PERFORM Q02-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S06-018
            END-PERFORM
@@ -9666,8 +9661,7 @@
                IF WS-MATCH = 1
                    PERFORM Q02-004
                ELSE
-                   MOVE 201 TO Q02
-                   PERFORM Q02-004
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S06-019
            END-PERFORM
@@ -9692,8 +9686,7 @@
                IF WS-MATCH = 1
                    PERFORM Q01-002
                ELSE
-                   MOVE 201 TO Q01
-                   PERFORM Q01-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S06-020
            END-PERFORM
@@ -9718,8 +9711,7 @@
                IF WS-MATCH = 1
                    PERFORM Q01-008
                ELSE
-                   MOVE 201 TO Q01
-                   PERFORM Q01-008
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S06-021
            END-PERFORM
@@ -10830,8 +10822,7 @@
                IF WS-MATCH = 1
                    PERFORM Q06-002
                ELSE
-                   MOVE 201 TO Q06
-                   PERFORM Q06-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S07-009
            END-PERFORM
@@ -10856,8 +10847,7 @@
                IF WS-MATCH = 1
                    PERFORM Q06-003
                ELSE
-                   MOVE 201 TO Q06
-                   PERFORM Q06-003
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S07-010
            END-PERFORM
@@ -11944,8 +11934,7 @@
                IF WS-MATCH = 1
                    PERFORM Q06-002
                ELSE
-                   MOVE 201 TO Q06
-                   PERFORM Q06-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S08-008
            END-PERFORM
@@ -11970,8 +11959,7 @@
                IF WS-MATCH = 1
                    PERFORM Q01-002
                ELSE
-                   MOVE 201 TO Q01
-                   PERFORM Q01-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S08-009
            END-PERFORM
@@ -13163,8 +13151,7 @@
                IF WS-MATCH = 1
                    PERFORM Q02-002
                ELSE
-                   MOVE 201 TO Q02
-                   PERFORM Q02-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S09-010
            END-PERFORM
@@ -13189,8 +13176,7 @@
                IF WS-MATCH = 1
                    PERFORM Q06-002
                ELSE
-                   MOVE 201 TO Q06
-                   PERFORM Q06-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S09-011
            END-PERFORM
@@ -13215,8 +13201,7 @@
                IF WS-MATCH = 1
                    PERFORM Q01-002
                ELSE
-                   MOVE 201 TO Q01
-                   PERFORM Q01-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S09-012
            END-PERFORM
@@ -14526,8 +14511,7 @@
                IF WS-MATCH = 1
                    PERFORM Q02-002
                ELSE
-                   MOVE 201 TO Q02
-                   PERFORM Q02-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S10-010
            END-PERFORM
@@ -14552,8 +14536,7 @@
                IF WS-MATCH = 1
                    PERFORM Q01-002
                ELSE
-                   MOVE 201 TO Q01
-                   PERFORM Q01-002
+                   PERFORM RT-PUSH-NULL
                END-IF
                PERFORM S10-011
            END-PERFORM

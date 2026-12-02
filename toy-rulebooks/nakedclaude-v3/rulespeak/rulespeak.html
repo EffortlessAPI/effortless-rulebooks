@@ -417,7 +417,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="field-glyph" title="Calculated">ƒ</span>
       <span class="field-name">Is Stopped</span>
       <span class="pill pill-type">Calculated</span>
-      <span class="pill pill-depth">3 hops from ground truth</span>
+      <span class="pill pill-depth">5 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
       <span class="pill pill-dr">DR-1</span>
     </div>
@@ -425,7 +425,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <div class="view-body"><p class="rt-headline">A customer is considered stopped if all of the following:</p><ol class="rt-priority"><ul class="rt-group"><li><span class="rt-group-label">all of these hold:</span><ul class="rt-group"><li>the <a class="ref" href="#en-f-customers-statusisblocking">status is blocking</a> flag is set</li><li>the <a class="ref" href="#en-f-customers-name">name</a> is “Bobby”</li></ul></li><li>the <a class="ref" href="#en-f-customers-hasmultipaymentorders">multi payment orders</a> flag is set</li></ul></ol></div>
+        <div class="view-body"><p class="rt-headline">A customer is considered stopped if any of the following:</p><ol class="rt-priority"><ul class="rt-group"><li><span class="rt-group-label">all of these hold:</span><ul class="rt-group"><li>the <a class="ref" href="#en-f-customers-statusisblocking">status is blocking</a> flag is set</li><li>the <a class="ref" href="#en-f-customers-name">name</a> is “Bobby”</li></ul></li><li>the <a class="ref" href="#en-f-customers-hasmultipaymentorders">multi payment orders</a> flag is set</li></ul></ol></div>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
@@ -454,7 +454,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     <details class="prov prov-leaves elem elem-inputs">
-      <summary>Ground truth at the leaves <span class="count">6</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <summary>Ground truth at the leaves <span class="count">8</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-raw" href="#en-f-statuses-isblocking">● Is Blocking <span class="ref-pill-tbl">Status</span></a>
         <a class="ref-pill tone-rel" href="#en-f-customers-status">⇢ Status <span class="ref-pill-tbl">Customer</span></a>
@@ -462,6 +462,8 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-raw" href="#en-f-customers-name">● Name <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-rel" href="#en-f-orders-customer">⇢ Customer <span class="ref-pill-tbl">Order</span></a>
         <span class="ref-pill tone-raw">● Customer ID <span class="ref-pill-tbl">Customer</span></span>
+        <a class="ref-pill tone-rel" href="#en-f-payments-order">⇢ Order <span class="ref-pill-tbl">Payment</span></a>
+        <span class="ref-pill tone-raw">● Order ID <span class="ref-pill-tbl">Order</span></span>
       </div>
     </details>
     </article>
@@ -720,23 +722,54 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="field-glyph" title="Calculated">ƒ</span>
       <span class="field-name">Average Order Value</span>
       <span class="pill pill-type">Calculated</span>
+      <span class="pill pill-depth">7 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
       <span class="pill pill-dr">DR-5</span>
     </div>
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <p class="view-body">A customer's <a class="ref" href="#en-f-customers-averageordervalue">average order value</a> is computed as “Unable to generate formula”.</p>
+        <p class="view-body">A customer's <a class="ref" href="#en-f-customers-averageordervalue">average order value</a> is the average <a class="ref" href="#en-f-orders-ordertotal">order total</a> across the <a class="ref" href="#en-t-orders">orders</a> related to the customer.</p>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">&quot;Unable to generate formula&quot;.</p>
+        <p class="view-body">Average <a class="ref" href="#en-f-orders-ordertotal">order total</a> across all <a class="ref" href="#en-t-orders">orders</a> whose <a class="ref" href="#en-f-orders-customer">customer</a> is customer ID.</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>&quot;Unable to generate formula&quot;</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>AVERAGEIFS(<a class="fx-chip" href="#en-f-orders-ordertotal">Order Total</a>, <a class="fx-chip" href="#en-f-orders-customer">Customer</a>, <span class="fx-chip">Customer ID</span>)</div>
       </div>
     </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">3</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <a class="input tone-calc" href="#en-f-orders-ordertotal">
+          <span class="input-head"><span class="input-glyph">ƒ</span><span class="input-name">Order Total</span><span class="input-table">Order</span></span>
+          <span class="input-en">Sub total plus tax amount.</span>
+        </a>
+        <a class="input tone-rel" href="#en-f-orders-customer">
+          <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Customer</span><span class="input-table">Order</span></span>
+          <span class="input-en muted">Link to the Customer who placed this order.</span>
+        </a>
+        <span class="input input-static tone-raw">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Customer ID</span><span class="input-table">Customer</span></span>
+          <span class="input-en muted">Ground truth · string</span>
+        </span>
+      </div>
+    </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">8</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-orderlineitems-quantity">● Quantity <span class="ref-pill-tbl">Order Line Item</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-orderlineitems-unitprice">● Unit Price <span class="ref-pill-tbl">Order Line Item</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-orderlineitems-discountpercent">● Discount Percent <span class="ref-pill-tbl">Order Line Item</span></a>
+        <a class="ref-pill tone-rel" href="#en-f-orderlineitems-order">⇢ Order <span class="ref-pill-tbl">Order Line Item</span></a>
+        <span class="ref-pill tone-raw">● Order ID <span class="ref-pill-tbl">Order</span></span>
+        <a class="ref-pill tone-raw" href="#en-f-orders-taxrate">● Tax Rate <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel" href="#en-f-orders-customer">⇢ Customer <span class="ref-pill-tbl">Order</span></a>
+        <span class="ref-pill tone-raw">● Customer ID <span class="ref-pill-tbl">Customer</span></span>
+      </div>
+    </details>
     </article>
   <article class="field tone-calc" id="en-f-customers-lifetimemarginpercent" data-entity="Customer" data-field="Lifetime Margin Percent">
     <div class="field-head">
@@ -805,50 +838,31 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="field-glyph" title="Calculated">ƒ</span>
       <span class="field-name">Days Since Last Order</span>
       <span class="pill pill-type">Calculated</span>
+      <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
       <span class="pill pill-dr">DR-8</span>
     </div>
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
-        <span class="view-label">In Docs</span>
-        <p class="view-body">A customer's <a class="ref" href="#en-f-customers-dayssincelastorder">days since last order</a> is computed as “Unable to generate formula”.</p>
+        <span class="view-label">In Docs <span class="mech" title="Faithful but clunky wording — a flag for an optional reword pass">⚠︎ mechanical</span></span>
+        <p class="view-body">A customer's <a class="ref" href="#en-f-customers-dayssincelastorder">days since last order</a> is computed as the number of days from the largest <a class="ref" href="#en-f-orders-orderdate">order date</a> across the <a class="ref" href="#en-t-orders">orders</a> related to the customer to today's date.</p>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">&quot;Unable to generate formula&quot;.</p>
+        <p class="view-body">Datetime_diff(today, largest <a class="ref" href="#en-f-orders-orderdate">order date</a> across all <a class="ref" href="#en-t-orders">orders</a> whose <a class="ref" href="#en-f-orders-customer">customer</a> is customer ID, &quot;days&quot;).</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>&quot;Unable to generate formula&quot;</div>
-      </div>
-    </div>
-    </article>
-  <article class="field tone-agg" id="en-f-customers-countofmultiplepaymentorders" data-entity="Customer" data-field="Count of Multiple Payment Orders">
-    <div class="field-head">
-      <span class="field-glyph" title="Aggregation">Σ</span>
-      <span class="field-name">Count of Multiple Payment Orders</span>
-      <span class="pill pill-type">Aggregation</span>
-      <span class="pill pill-depth">1 hop from ground truth</span>
-      <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-9</span>
-    </div>
-    <div class="narr-views">
-      <div class="view elem elem-rulespeak">
-        <span class="view-label">In Docs</span>
-        <p class="view-body">A customer's <a class="ref" href="#en-f-customers-countofmultiplepaymentorders">count of multiple payment orders</a> is the number of <a class="ref" href="#en-t-orders">orders</a> related to the customer.</p>
-      </div>
-      <div class="view elem elem-english">
-        <span class="view-label">In plain words</span>
-        <p class="view-body">Count of <a class="ref" href="#en-t-orders">orders</a> whose <a class="ref" href="#en-f-orders-customer">customer</a> is customer ID.</p>
-      </div>
-      <div class="view elem elem-formula">
-        <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>COUNTIFS(<a class="fx-chip" href="#en-f-orders-customer">Customer</a>, <span class="fx-chip">Customer ID</span>)</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>DATETIME_DIFF(TODAY(), MAXIFS(<a class="fx-chip" href="#en-f-orders-orderdate">Order Date</a>, <a class="fx-chip" href="#en-f-orders-customer">Customer</a>, <span class="fx-chip">Customer ID</span>), &quot;days&quot;)</div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
-      <summary>Inputs <span class="count">2</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <summary>Inputs <span class="count">3</span> <span class="prov-hint">fields this rule reads</span></summary>
       <div class="prov-grid">
+        <a class="input tone-raw" href="#en-f-orders-orderdate">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Order Date</span><span class="input-table">Order</span></span>
+          <span class="input-en muted">When the order was placed.</span>
+        </a>
         <a class="input tone-rel" href="#en-f-orders-customer">
           <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Customer</span><span class="input-table">Order</span></span>
           <span class="input-en muted">Link to the Customer who placed this order.</span>
@@ -859,6 +873,55 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         </span>
       </div>
     </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">3</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-orders-orderdate">● Order Date <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel" href="#en-f-orders-customer">⇢ Customer <span class="ref-pill-tbl">Order</span></a>
+        <span class="ref-pill tone-raw">● Customer ID <span class="ref-pill-tbl">Customer</span></span>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-agg" id="en-f-customers-countofmultiplepaymentorders" data-entity="Customer" data-field="Count of Multiple Payment Orders">
+    <div class="field-head">
+      <span class="field-glyph" title="Aggregation">Σ</span>
+      <span class="field-name">Count of Multiple Payment Orders</span>
+      <span class="pill pill-type">Aggregation</span>
+      <span class="pill pill-depth">3 hops from ground truth</span>
+      <span class="pill pill-muted">integer</span>
+      <span class="pill pill-dr">DR-9</span>
+    </div>
+    <div class="narr-views">
+      <div class="view elem elem-rulespeak">
+        <span class="view-label">In Docs</span>
+        <p class="view-body">A customer's <a class="ref" href="#en-f-customers-countofmultiplepaymentorders">count of multiple payment orders</a> is the number of the customer's <a class="ref" href="#en-t-orders">orders</a> that <a class="ref" href="#en-f-orders-ismultipaymentorder">are multi payment orders</a>.</p>
+      </div>
+      <div class="view elem elem-english">
+        <span class="view-label">In plain words</span>
+        <p class="view-body">Count of <a class="ref" href="#en-t-orders">orders</a> whose <a class="ref" href="#en-f-orders-customer">customer</a> is customer ID and <a class="ref" href="#en-f-orders-ismultipaymentorder">is multi payment order</a> is true().</p>
+      </div>
+      <div class="view elem elem-formula">
+        <span class="view-label">As a formula</span>
+        <div class="view-body fx"><span class="fx-eq">= </span>COUNTIFS(<a class="fx-chip" href="#en-f-orders-customer">Customer</a>, <span class="fx-chip">Customer ID</span>, <a class="fx-chip" href="#en-f-orders-ismultipaymentorder">Is Multi Payment Order</a>, TRUE())</div>
+      </div>
+    </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">3</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <a class="input tone-rel" href="#en-f-orders-customer">
+          <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Customer</span><span class="input-table">Order</span></span>
+          <span class="input-en muted">Link to the Customer who placed this order.</span>
+        </a>
+        <span class="input input-static tone-raw">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Customer ID</span><span class="input-table">Customer</span></span>
+          <span class="input-en muted">Ground truth · string</span>
+        </span>
+        <a class="input tone-calc" href="#en-f-orders-ismultipaymentorder">
+          <span class="input-head"><span class="input-glyph">ƒ</span><span class="input-name">Is Multi Payment Order</span><span class="input-table">Order</span></span>
+          <span class="input-en">Payment count is greater than 1.</span>
+        </a>
+      </div>
+    </details>
     <details class="prov prov-consumers elem elem-consumers">
       <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+1 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
@@ -867,10 +930,12 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     <details class="prov prov-leaves elem elem-inputs">
-      <summary>Ground truth at the leaves <span class="count">2</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <summary>Ground truth at the leaves <span class="count">4</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-rel" href="#en-f-orders-customer">⇢ Customer <span class="ref-pill-tbl">Order</span></a>
         <span class="ref-pill tone-raw">● Customer ID <span class="ref-pill-tbl">Customer</span></span>
+        <a class="ref-pill tone-rel" href="#en-f-payments-order">⇢ Order <span class="ref-pill-tbl">Payment</span></a>
+        <span class="ref-pill tone-raw">● Order ID <span class="ref-pill-tbl">Order</span></span>
       </div>
     </details>
     </article>
@@ -879,7 +944,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="field-glyph" title="Calculated">ƒ</span>
       <span class="field-name">Has Multi Payment Orders</span>
       <span class="pill pill-type">Calculated</span>
-      <span class="pill pill-depth">2 hops from ground truth</span>
+      <span class="pill pill-depth">4 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
       <span class="pill pill-dr">DR-10</span>
     </div>
@@ -902,7 +967,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <div class="prov-grid">
         <a class="input tone-agg" href="#en-f-customers-countofmultiplepaymentorders">
           <span class="input-head"><span class="input-glyph">Σ</span><span class="input-name">Count of Multiple Payment Orders</span><span class="input-table">Customer</span></span>
-          <span class="input-en">Count of orders whose customer is customer ID.</span>
+          <span class="input-en">Count of orders whose customer is customer ID and is multi payment order is true().</span>
         </a>
       </div>
     </details>
@@ -913,10 +978,12 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     <details class="prov prov-leaves elem elem-inputs">
-      <summary>Ground truth at the leaves <span class="count">2</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <summary>Ground truth at the leaves <span class="count">4</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-rel" href="#en-f-orders-customer">⇢ Customer <span class="ref-pill-tbl">Order</span></a>
         <span class="ref-pill tone-raw">● Customer ID <span class="ref-pill-tbl">Customer</span></span>
+        <a class="ref-pill tone-rel" href="#en-f-payments-order">⇢ Order <span class="ref-pill-tbl">Payment</span></a>
+        <span class="ref-pill tone-raw">● Order ID <span class="ref-pill-tbl">Order</span></span>
       </div>
     </details>
     </article>
@@ -960,12 +1027,12 @@ Springfield, OR 97477</td>
           <td>742 Evergreen Terrace
 Springfield, OR 97477</td>
           <td>2025-08-14T09:30:00Z</td>
-          <td class="sample-derived">Unable to generate formula</td>
+          <td class="sample-derived">145.63</td>
           <td class="sample-derived">Unable to generate formula</td>
           <td class="sample-derived">475</td>
-          <td class="sample-derived">Unable to generate formula</td>
-          <td class="sample-derived">2</td>
-          <td class="sample-derived">true</td>
+          <td class="sample-derived">285</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">false</td>
         </tr>
         <tr>
           <td>Alice Johnson</td>
@@ -982,17 +1049,17 @@ Seattle, WA 98101</td>
           <td>500 Pine St, Suite 200
 Seattle, WA 98101</td>
           <td>2025-09-02T14:15:00Z</td>
-          <td class="sample-derived">Unable to generate formula</td>
+          <td class="sample-derived">4770.44</td>
           <td class="sample-derived">Unable to generate formula</td>
           <td class="sample-derived">456</td>
-          <td class="sample-derived">Unable to generate formula</td>
+          <td class="sample-derived">423</td>
           <td class="sample-derived">1</td>
           <td class="sample-derived">true</td>
         </tr>
         <tr>
           <td>Brian Lee</td>
           <td>Initial mock entry for Brian.</td>
-          <td class="sample-derived">true</td>
+          <td class="sample-derived">false</td>
           <td class="sample-derived">false</td>
           <td class="sample-derived">New</td>
           <td class="sample-derived">This status indicates a newly created customer or request that has not yet been processed.</td>
@@ -1004,12 +1071,12 @@ Austin, TX 78701</td>
           <td>90 Industrial Way (Loading Dock B)
 Austin, TX 78701</td>
           <td>2025-10-11T11:00:00Z</td>
-          <td class="sample-derived">Unable to generate formula</td>
+          <td class="sample-derived">649.51</td>
           <td class="sample-derived">Unable to generate formula</td>
           <td class="sample-derived">417</td>
-          <td class="sample-derived">Unable to generate formula</td>
-          <td class="sample-derived">1</td>
-          <td class="sample-derived">true</td>
+          <td class="sample-derived">385</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">false</td>
         </tr>
       </tbody>
     </table>
@@ -1425,8 +1492,10 @@ Austin, TX 78701</td>
       <p class="gt-body gt-reverse">Reverse side: <a class="ref-pill tone-rel" href="#en-f-customers-orders">⇢ Orders <span class="ref-pill-tbl">Customer</span></a></p>
     </div>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+2 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">4 direct</span> <span class="count count-muted">+2 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
+        <a class="ref-pill tone-calc" href="#en-f-customers-averageordervalue">ƒ Average Order Value <span class="ref-pill-tbl">Customer</span></a>
+        <a class="ref-pill tone-calc" href="#en-f-customers-dayssincelastorder">ƒ Days Since Last Order <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-agg" href="#en-f-customers-countofmultiplepaymentorders">Σ Count of Multiple Payment Orders <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-calc" href="#en-f-orders-name">ƒ Name <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-customers-hasmultipaymentorders">Has Multi Payment Orders <span class="ref-pill-tbl">Customer</span></a>
@@ -1467,8 +1536,9 @@ Austin, TX 78701</td>
     </div>
     <p class="field-note elem elem-desc">When the order was placed.</p>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">1 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">2 direct</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
+        <a class="ref-pill tone-calc" href="#en-f-customers-dayssincelastorder">ƒ Days Since Last Order <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-lookup" href="#en-f-payments-orderdate">↗ Order Date <span class="ref-pill-tbl">Payment</span></a>
       </div>
     </details>
@@ -1649,10 +1719,11 @@ Austin, TX 78701</td>
       </div>
     </details>
     <details class="prov prov-consumers elem elem-consumers">
-      <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+6 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+7 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-orders-taxamount">ƒ Tax Amount <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-calc" href="#en-f-orders-ordertotal">ƒ Order Total <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-averageordervalue">Average Order Value <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-amountdue">Amount Due <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-payments-ordertotal">Order Total <span class="ref-pill-tbl">Payment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ispaidinfull">Is Paid in Full <span class="ref-pill-tbl">Order</span></a>
@@ -1681,10 +1752,11 @@ Austin, TX 78701</td>
     </div>
     <p class="field-note elem elem-desc">Sales tax rate applied to this order.</p>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+7 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+8 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-orders-taxamount">ƒ Tax Amount <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ordertotal">Order Total <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-averageordervalue">Average Order Value <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-amountdue">Amount Due <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-payments-ordertotal">Order Total <span class="ref-pill-tbl">Payment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ispaidinfull">Is Paid in Full <span class="ref-pill-tbl">Order</span></a>
@@ -1731,9 +1803,10 @@ Austin, TX 78701</td>
       </div>
     </details>
     <details class="prov prov-consumers elem elem-consumers">
-      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+6 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+7 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-orders-ordertotal">ƒ Order Total <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-averageordervalue">Average Order Value <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-amountdue">Amount Due <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-payments-ordertotal">Order Total <span class="ref-pill-tbl">Payment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ispaidinfull">Is Paid in Full <span class="ref-pill-tbl">Order</span></a>
@@ -1791,8 +1864,9 @@ Austin, TX 78701</td>
       </div>
     </details>
     <details class="prov prov-consumers elem elem-consumers">
-      <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+4 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">3 direct</span> <span class="count count-muted">+4 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
+        <a class="ref-pill tone-calc" href="#en-f-customers-averageordervalue">ƒ Average Order Value <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-calc" href="#en-f-orders-amountdue">ƒ Amount Due <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-lookup" href="#en-f-payments-ordertotal">↗ Order Total <span class="ref-pill-tbl">Payment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ispaidinfull">Is Paid in Full <span class="ref-pill-tbl">Order</span></a>
@@ -2024,9 +2098,12 @@ Austin, TX 78701</td>
       </div>
     </details>
     <details class="prov prov-consumers elem elem-consumers">
-      <summary>Consumers <span class="count">1 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+3 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-orders-ismultipaymentorder">ƒ Is Multi Payment Order <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-countofmultiplepaymentorders">Count of Multiple Payment Orders <span class="ref-pill-tbl">Customer</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-hasmultipaymentorders">Has Multi Payment Orders <span class="ref-pill-tbl">Customer</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-isstopped">Is Stopped <span class="ref-pill-tbl">Customer</span></a>
       </div>
     </details>
     <details class="prov prov-leaves elem elem-inputs">
@@ -2069,6 +2146,14 @@ Austin, TX 78701</td>
         </a>
       </div>
     </details>
+    <details class="prov prov-consumers elem elem-consumers">
+      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+2 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-agg" href="#en-f-customers-countofmultiplepaymentorders">Σ Count of Multiple Payment Orders <span class="ref-pill-tbl">Customer</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-hasmultipaymentorders">Has Multi Payment Orders <span class="ref-pill-tbl">Customer</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-isstopped">Is Stopped <span class="ref-pill-tbl">Customer</span></a>
+      </div>
+    </details>
     <details class="prov prov-leaves elem elem-inputs">
       <summary>Ground truth at the leaves <span class="count">2</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
@@ -2089,15 +2174,15 @@ Austin, TX 78701</td>
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <p class="view-body">An order's <a class="ref" href="#en-f-orders-lastpaymentdate">last payment date</a> is the total <a class="ref" href="#en-f-payments-paymentdate">payment date</a> across the <a class="ref" href="#en-t-payments">payments</a> related to the order.</p>
+        <p class="view-body">An order's <a class="ref" href="#en-f-orders-lastpaymentdate">last payment date</a> is the largest <a class="ref" href="#en-f-payments-paymentdate">payment date</a> across the <a class="ref" href="#en-t-payments">payments</a> related to the order.</p>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">Sum of <a class="ref" href="#en-f-payments-paymentdate">payment date</a> across all <a class="ref" href="#en-t-payments">payments</a> whose <a class="ref" href="#en-f-payments-order">order</a> is order ID.</p>
+        <p class="view-body">Largest <a class="ref" href="#en-f-payments-paymentdate">payment date</a> across all <a class="ref" href="#en-t-payments">payments</a> whose <a class="ref" href="#en-f-payments-order">order</a> is order ID.</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>SUMIFS(<a class="fx-chip" href="#en-f-payments-paymentdate">Payment Date</a>, <a class="fx-chip" href="#en-f-payments-order">Order</a>, <span class="fx-chip">Order ID</span>)</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>MAXIFS(<a class="fx-chip" href="#en-f-payments-paymentdate">Payment Date</a>, <a class="fx-chip" href="#en-f-payments-order">Order</a>, <span class="fx-chip">Order ID</span>)</div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
@@ -2225,7 +2310,7 @@ Springfield, OR 97477</td>
           <td class="sample-derived">false</td>
           <td class="sample-derived">1</td>
           <td class="sample-derived">false</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">2026-02-20T13:20:00Z</td>
           <td class="sample-derived">Unpaid</td>
         </tr>
         <tr>
@@ -2249,7 +2334,7 @@ Brooklyn, NY 11201</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">2</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">2026-03-12T11:30:00Z</td>
           <td class="sample-derived">Paid</td>
         </tr>
         <tr>
@@ -2273,7 +2358,7 @@ Seattle, WA 98101</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">2</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">2025-10-12T11:30:00Z</td>
           <td class="sample-derived">Paid</td>
         </tr>
       </tbody>
@@ -2360,7 +2445,7 @@ Seattle, WA 98101</td>
       <p class="gt-body gt-reverse">Reverse side: <a class="ref-pill tone-rel" href="#en-f-orders-orderlineitems">⇢ Order Line Items <span class="ref-pill-tbl">Order</span></a></p>
     </div>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">4 direct</span> <span class="count count-muted">+8 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">4 direct</span> <span class="count count-muted">+9 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-agg" href="#en-f-orders-itemcount">Σ Item Count <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-agg" href="#en-f-orders-totalquantity">Σ Total Quantity <span class="ref-pill-tbl">Order</span></a>
@@ -2368,6 +2453,7 @@ Seattle, WA 98101</td>
         <a class="ref-pill tone-calc" href="#en-f-orderlineitems-name">ƒ Name <span class="ref-pill-tbl">Order Line Item</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-taxamount">Tax Amount <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ordertotal">Order Total <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-averageordervalue">Average Order Value <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-amountdue">Amount Due <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-payments-ordertotal">Order Total <span class="ref-pill-tbl">Payment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ispaidinfull">Is Paid in Full <span class="ref-pill-tbl">Order</span></a>
@@ -2399,7 +2485,7 @@ Seattle, WA 98101</td>
     </div>
     <p class="field-note elem elem-desc">Number of units ordered on this line.</p>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+11 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+12 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-agg" href="#en-f-orders-totalquantity">Σ Total Quantity <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-calc" href="#en-f-orderlineitems-prediscount">ƒ Pre Discount <span class="ref-pill-tbl">Order Line Item</span></a>
@@ -2408,6 +2494,7 @@ Seattle, WA 98101</td>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-subtotal">Sub Total <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-taxamount">Tax Amount <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ordertotal">Order Total <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-averageordervalue">Average Order Value <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-amountdue">Amount Due <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-payments-ordertotal">Order Total <span class="ref-pill-tbl">Payment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ispaidinfull">Is Paid in Full <span class="ref-pill-tbl">Order</span></a>
@@ -2426,7 +2513,7 @@ Seattle, WA 98101</td>
     </div>
     <p class="field-note elem elem-desc">Price per unit captured at the time of ordering (may differ from current Product.UnitPrice).</p>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+11 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+12 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-orderlineitems-prediscount">ƒ Pre Discount <span class="ref-pill-tbl">Order Line Item</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orderlineitems-discountamount">Discount Amount <span class="ref-pill-tbl">Order Line Item</span></a>
@@ -2434,6 +2521,7 @@ Seattle, WA 98101</td>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-subtotal">Sub Total <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-taxamount">Tax Amount <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ordertotal">Order Total <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-averageordervalue">Average Order Value <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-amountdue">Amount Due <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-payments-ordertotal">Order Total <span class="ref-pill-tbl">Payment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ispaidinfull">Is Paid in Full <span class="ref-pill-tbl">Order</span></a>
@@ -2480,13 +2568,14 @@ Seattle, WA 98101</td>
       </div>
     </details>
     <details class="prov prov-consumers elem elem-consumers">
-      <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+9 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+10 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-orderlineitems-discountamount">ƒ Discount Amount <span class="ref-pill-tbl">Order Line Item</span></a>
         <a class="ref-pill tone-calc" href="#en-f-orderlineitems-subtotal">ƒ Sub Total <span class="ref-pill-tbl">Order Line Item</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-subtotal">Sub Total <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-taxamount">Tax Amount <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ordertotal">Order Total <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-averageordervalue">Average Order Value <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-amountdue">Amount Due <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-payments-ordertotal">Order Total <span class="ref-pill-tbl">Payment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ispaidinfull">Is Paid in Full <span class="ref-pill-tbl">Order</span></a>
@@ -2512,13 +2601,14 @@ Seattle, WA 98101</td>
     </div>
     <p class="field-note elem elem-desc">Per-line discount applied to this item.</p>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+10 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+11 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-orderlineitems-discountamount">ƒ Discount Amount <span class="ref-pill-tbl">Order Line Item</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orderlineitems-subtotal">Sub Total <span class="ref-pill-tbl">Order Line Item</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-subtotal">Sub Total <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-taxamount">Tax Amount <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ordertotal">Order Total <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-averageordervalue">Average Order Value <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-amountdue">Amount Due <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-payments-ordertotal">Order Total <span class="ref-pill-tbl">Payment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ispaidinfull">Is Paid in Full <span class="ref-pill-tbl">Order</span></a>
@@ -2565,12 +2655,13 @@ Seattle, WA 98101</td>
       </div>
     </details>
     <details class="prov prov-consumers elem elem-consumers">
-      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+9 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+10 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-orderlineitems-subtotal">ƒ Sub Total <span class="ref-pill-tbl">Order Line Item</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-subtotal">Sub Total <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-taxamount">Tax Amount <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ordertotal">Order Total <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-averageordervalue">Average Order Value <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-amountdue">Amount Due <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-payments-ordertotal">Order Total <span class="ref-pill-tbl">Payment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ispaidinfull">Is Paid in Full <span class="ref-pill-tbl">Order</span></a>
@@ -2625,11 +2716,12 @@ Seattle, WA 98101</td>
       </div>
     </details>
     <details class="prov prov-consumers elem elem-consumers">
-      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+8 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+9 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-agg" href="#en-f-orders-subtotal">Σ Sub Total <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-taxamount">Tax Amount <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ordertotal">Order Total <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-averageordervalue">Average Order Value <span class="ref-pill-tbl">Customer</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-amountdue">Amount Due <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-payments-ordertotal">Order Total <span class="ref-pill-tbl">Payment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ispaidinfull">Is Paid in Full <span class="ref-pill-tbl">Order</span></a>
@@ -2789,7 +2881,7 @@ Seattle, WA 98101</td>
       <p class="gt-body gt-reverse">Reverse side: <a class="ref-pill tone-rel" href="#en-f-orders-payments">⇢ Payments <span class="ref-pill-tbl">Order</span></a></p>
     </div>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">10 direct</span> <span class="count count-muted">+4 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">10 direct</span> <span class="count count-muted">+7 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-agg" href="#en-f-orders-totalpaid">Σ Total Paid <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-agg" href="#en-f-orders-paymentcount">Σ Payment Count <span class="ref-pill-tbl">Order</span></a>
@@ -2805,6 +2897,9 @@ Seattle, WA 98101</td>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-paymentstatuslabel">Payment Status Label <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ismultipaymentorder">Is Multi Payment Order <span class="ref-pill-tbl">Order</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-orders-ispaidinfull">Is Paid in Full <span class="ref-pill-tbl">Order</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-countofmultiplepaymentorders">Count of Multiple Payment Orders <span class="ref-pill-tbl">Customer</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-hasmultipaymentorders">Has Multi Payment Orders <span class="ref-pill-tbl">Customer</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-customers-isstopped">Is Stopped <span class="ref-pill-tbl">Customer</span></a>
       </div>
     </details>
     </article>
@@ -3626,7 +3721,8 @@ BEGIN
   IF v_last IS NULL THEN
     RETURN NULL;
   END IF;
-  RETURN (CURRENT_DATE - v_last::date)::text;
+  -- The clock is the real one unless a run pins it (erb.now), as in every generated function.
+  RETURN (COALESCE(NULLIF(current_setting('erb.now', true), '')::timestamptz::date, CURRENT_DATE) - v_last::date)::text;
 END;
 $function$;
 </td>

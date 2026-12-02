@@ -28,14 +28,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? SchemaName
         {
-            get => F.AsString(F.Memo(this, "SchemaName", () => F.Lookup<RoleSchema>(this, "RoleSchemas", "RoleSchemaId", __c => __c.RoleSchemas, __r => F.Of(__r.RoleSchemaId), F.Of(this.RoleSchema), __r => F.Of(__r.SchemaName), () => F.Of(new RoleSchema().SchemaName)))); set { }
+            get => F.AsString(F.Memo(this, "SchemaName", () => F.Lookup<RoleSchema>(this, "RoleSchemas", "RoleSchemaId", __c => __c.RoleSchemas, __r => F.Of(__r.RoleSchemaId), F.Of(this.RoleSchema), __r => F.Of(__r.SchemaName)))); set { }
         }
 
         // Formula SourceView (rulebook: =INDEX(RulebookTables!{{PhysicalView}}, MATCH({{TargetTable}}, RulebookTables!{{RulebookTableId}}, 0)))
         [NotMapped]
         public string? SourceView
         {
-            get => F.AsString(F.Memo(this, "SourceView", () => F.Lookup<RulebookTable>(this, "RulebookTables", "RulebookTableId", __c => __c.RulebookTables, __r => F.Of(__r.RulebookTableId), F.Of(this.TargetTable), __r => F.Of(__r.PhysicalView), () => F.Of(new RulebookTable().PhysicalView)))); set { }
+            get => F.AsString(F.Memo(this, "SourceView", () => F.Lookup<RulebookTable>(this, "RulebookTables", "RulebookTableId", __c => __c.RulebookTables, __r => F.Of(__r.RulebookTableId), F.Of(this.TargetTable), __r => F.Of(__r.PhysicalView)))); set { }
         }
 
         // Formula GrantKey (rulebook: ={{Principal}} & "|" & {{TargetTable}})
@@ -56,7 +56,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public decimal? TableFieldCount
         {
-            get => F.AsDecimal(F.Memo(this, "TableFieldCount", () => F.Lookup<RulebookTable>(this, "RulebookTables", "RulebookTableId", __c => __c.RulebookTables, __r => F.Of(__r.RulebookTableId), F.Of(this.TargetTable), __r => F.Of(__r.FieldCount), () => F.Of(new RulebookTable().FieldCount)))); set { }
+            get => F.AsDecimal(F.Memo(this, "TableFieldCount", () => F.Lookup<RulebookTable>(this, "RulebookTables", "RulebookTableId", __c => __c.RulebookTables, __r => F.Of(__r.RulebookTableId), F.Of(this.TargetTable), __r => F.Of(__r.FieldCount)))); set { }
         }
 
         // Formula IsFullWidth (rulebook: =AND({{ColumnCount}} > 0, {{ColumnCount}} >= {{TableFieldCount}}))

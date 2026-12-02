@@ -1,0 +1,62 @@
+[
+  {
+    "customers_id": "ada.lovelace@analytical.engine",
+    "email": "ada.lovelace@analytical.engine",
+    "first_name": "Ada",
+    "last_name": "Lovelace",
+    "name": "ada.lovelace@analytical.engine",
+    "full_name": "Lovelace, Ada",
+    "lifetime_sales": 0,
+    "unpaid_order_count": 0,
+    "large_order_count": 1,
+    "is_vip": false
+  },
+  {
+    "customers_id": "alan.turing@bletchley.uk",
+    "email": "alan.turing@bletchley.uk",
+    "first_name": "Alan",
+    "last_name": "Turing",
+    "name": "alan.turing@bletchley.uk",
+    "full_name": "Turing, Alan",
+    "lifetime_sales": 0,
+    "unpaid_order_count": 0,
+    "large_order_count": 0,
+    "is_vip": false
+  },
+  {
+    "customers_id": "grace.hopper@nautical.mil",
+    "email": "grace.hopper@nautical.mil",
+    "first_name": "Grace",
+    "last_name": "Hopper",
+    "name": "grace.hopper@nautical.mil",
+    "full_name": "Hopper, Grace",
+    "lifetime_sales": 0,
+    "unpaid_order_count": 2,
+    "large_order_count": 1,
+    "is_vip": false
+  },
+  {
+    "customers_id": "katherine.johnson@nasa.gov",
+    "email": "katherine.johnson@nasa.gov",
+    "first_name": "Katherine",
+    "last_name": "Johnson",
+    "name": "katherine.johnson@nasa.gov",
+    "full_name": "Johnson, Katherine",
+    "lifetime_sales": 0,
+    "unpaid_order_count": 1,
+    "large_order_count": 2,
+    "is_vip": false
+  },
+  {
+    "customers_id": "linus.torvalds@kernel.org",
+    "email": "linus.torvalds@kernel.org",
+    "first_name": "Linus",
+    "last_name": "Torvalds",
+    "name": "linus.torvalds@kernel.org",
+    "full_name": "Torvalds, Linus",
+    "lifetime_sales": 0,
+    "unpaid_order_count": 1,
+    "large_order_count": 1,
+    "is_vip": false
+  }
+]

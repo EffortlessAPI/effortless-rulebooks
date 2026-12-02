@@ -40,7 +40,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? SourceDocumentRevisedAt
         {
-            get => F.AsDateTime(F.Memo(this, "SourceDocumentRevisedAt", () => F.Lookup<Resource>(this, "Resources", "ResourceId", __c => __c.Resources, __r => F.Of(__r.ResourceId), F.Of(this.SourceDocument), __r => F.Of(__r.ModifiedAt), () => F.Of(new Resource().ModifiedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "SourceDocumentRevisedAt", () => F.Lookup<Resource>(this, "Resources", "ResourceId", __c => __c.Resources, __r => F.Of(__r.ResourceId), F.Of(this.SourceDocument), __r => F.Of(__r.ModifiedAt)))); set { }
         }
 
         // Formula IsDocumentSource (rulebook: ={{MaterialKind}} = "DocumentExcerpt")

@@ -293,8 +293,8 @@
     "facility_carried_know_how_count": 1,
     "system_carried_know_how_count": 1,
     "holds_know_how_in_people_plants_and_systems": true,
-    "staged_decline_count": 0,
-    "eroded_in_stages": false
+    "staged_decline_count": 2,
+    "eroded_in_stages": true
   },
   {
     "organization_id": "acme-plant-production",

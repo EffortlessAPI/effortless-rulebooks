@@ -423,7 +423,7 @@ $$ LANGUAGE sql IMMUTABLE;
 
 CREATE OR REPLACE FUNCTION calc_systems_empirical_fit_quality(p_system_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT r2::numeric FROM inference_runs WHERE inference_run_id = (SELECT system_id FROM systems WHERE system_id = p_system_id));
+  SELECT (SELECT r2::numeric FROM inference_runs WHERE "system" = (SELECT system_id FROM systems WHERE system_id = p_system_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_systems_measurement_noise_level
@@ -434,7 +434,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_systems_measurement_noise_level(p_system_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT noise_sigma::numeric FROM measurement_models WHERE measurement_model_id = (SELECT system_id FROM systems WHERE system_id = p_system_id));
+  SELECT (SELECT noise_sigma::numeric FROM measurement_models WHERE "system" = (SELECT system_id FROM systems WHERE system_id = p_system_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_systems_scale_range_span
@@ -445,7 +445,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_systems_scale_range_span(p_system_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_system_stats_delta_log_scale((SELECT system_id FROM systems WHERE system_id = p_system_id));
+  SELECT (SELECT calc_system_stats_delta_log_scale(system_stats_id) FROM system_stats WHERE "system" = (SELECT system_id FROM systems WHERE system_id = p_system_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_systems_measure_range_span
@@ -456,7 +456,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_systems_measure_range_span(p_system_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_system_stats_delta_log_measure((SELECT system_id FROM systems WHERE system_id = p_system_id));
+  SELECT (SELECT calc_system_stats_delta_log_measure(system_stats_id) FROM system_stats WHERE "system" = (SELECT system_id FROM systems WHERE system_id = p_system_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- get_inference_runs_data_regime
@@ -738,7 +738,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_scales_empirical_log_log_slope(p_scale_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_system_stats_empirical_log_log_slope((SELECT "system" FROM scales WHERE scale_id = p_scale_id));
+  SELECT (SELECT calc_system_stats_empirical_log_log_slope(system_stats_id) FROM system_stats WHERE "system" = (SELECT "system" FROM scales WHERE scale_id = p_scale_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_scales_system_min_log_scale
@@ -749,7 +749,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_scales_system_min_log_scale(p_scale_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_system_stats_min_log_scale((SELECT "system" FROM scales WHERE scale_id = p_scale_id));
+  SELECT (SELECT calc_system_stats_min_log_scale(system_stats_id) FROM system_stats WHERE "system" = (SELECT "system" FROM scales WHERE scale_id = p_scale_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_scales_system_max_log_scale
@@ -760,7 +760,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_scales_system_max_log_scale(p_scale_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_system_stats_max_log_scale((SELECT "system" FROM scales WHERE scale_id = p_scale_id));
+  SELECT (SELECT calc_system_stats_max_log_scale(system_stats_id) FROM system_stats WHERE "system" = (SELECT "system" FROM scales WHERE scale_id = p_scale_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_scales_system_delta_log_scale
@@ -771,7 +771,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_scales_system_delta_log_scale(p_scale_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_system_stats_delta_log_scale((SELECT "system" FROM scales WHERE scale_id = p_scale_id));
+  SELECT (SELECT calc_system_stats_delta_log_scale(system_stats_id) FROM system_stats WHERE "system" = (SELECT "system" FROM scales WHERE scale_id = p_scale_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- get_systems_display_name
@@ -927,7 +927,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_system_stats_fitted_slope(p_system_stats_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT fitted_slope::numeric FROM inference_runs WHERE inference_run_id = (SELECT "system" FROM system_stats WHERE system_stats_id = p_system_stats_id));
+  SELECT (SELECT fitted_slope::numeric FROM inference_runs WHERE "system" = (SELECT "system" FROM system_stats WHERE system_stats_id = p_system_stats_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_system_stats_r2
@@ -938,7 +938,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_system_stats_r2(p_system_stats_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT r2::numeric FROM inference_runs WHERE inference_run_id = (SELECT "system" FROM system_stats WHERE system_stats_id = p_system_stats_id));
+  SELECT (SELECT r2::numeric FROM inference_runs WHERE "system" = (SELECT "system" FROM system_stats WHERE system_stats_id = p_system_stats_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_system_stats_residual_rms
@@ -949,7 +949,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_system_stats_residual_rms(p_system_stats_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT residual_rms::numeric FROM inference_runs WHERE inference_run_id = (SELECT "system" FROM system_stats WHERE system_stats_id = p_system_stats_id));
+  SELECT (SELECT residual_rms::numeric FROM inference_runs WHERE "system" = (SELECT "system" FROM system_stats WHERE system_stats_id = p_system_stats_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_system_stats_noise_sigma
@@ -960,7 +960,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_system_stats_noise_sigma(p_system_stats_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT noise_sigma::numeric FROM measurement_models WHERE measurement_model_id = (SELECT "system" FROM system_stats WHERE system_stats_id = p_system_stats_id));
+  SELECT (SELECT noise_sigma::numeric FROM measurement_models WHERE "system" = (SELECT "system" FROM system_stats WHERE system_stats_id = p_system_stats_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_system_stats_deviation_score
@@ -971,7 +971,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_system_stats_deviation_score(p_system_stats_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT deviation_score::numeric FROM inference_runs WHERE inference_run_id = (SELECT "system" FROM system_stats WHERE system_stats_id = p_system_stats_id));
+  SELECT (SELECT deviation_score::numeric FROM inference_runs WHERE "system" = (SELECT "system" FROM system_stats WHERE system_stats_id = p_system_stats_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_system_stats_point_count
@@ -1142,7 +1142,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_measurement_models_residual_rms_from_inference(p_measurement_model_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT residual_rms::numeric FROM inference_runs WHERE inference_run_id = (SELECT "system" FROM measurement_models WHERE measurement_model_id = p_measurement_model_id));
+  SELECT (SELECT residual_rms::numeric FROM inference_runs WHERE "system" = (SELECT "system" FROM measurement_models WHERE measurement_model_id = p_measurement_model_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_measurement_models_mean_absolute_residual
@@ -1255,7 +1255,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_observed_scales_fitted_slope(p_observed_scale_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT fitted_slope::numeric FROM inference_runs WHERE inference_run_id = (SELECT "system" FROM observed_scales WHERE observed_scale_id = p_observed_scale_id));
+  SELECT (SELECT fitted_slope::numeric FROM inference_runs WHERE "system" = (SELECT "system" FROM observed_scales WHERE observed_scale_id = p_observed_scale_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_observed_scales_fitted_intercept
@@ -1266,7 +1266,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_observed_scales_fitted_intercept(p_observed_scale_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT fitted_intercept::numeric FROM inference_runs WHERE inference_run_id = (SELECT "system" FROM observed_scales WHERE observed_scale_id = p_observed_scale_id));
+  SELECT (SELECT fitted_intercept::numeric FROM inference_runs WHERE "system" = (SELECT "system" FROM observed_scales WHERE observed_scale_id = p_observed_scale_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_observed_scales_residual_rms
@@ -1277,7 +1277,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_observed_scales_residual_rms(p_observed_scale_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT residual_rms::numeric FROM inference_runs WHERE inference_run_id = (SELECT "system" FROM observed_scales WHERE observed_scale_id = p_observed_scale_id));
+  SELECT (SELECT residual_rms::numeric FROM inference_runs WHERE "system" = (SELECT "system" FROM observed_scales WHERE observed_scale_id = p_observed_scale_id) LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_observed_scales_scale_factor_power

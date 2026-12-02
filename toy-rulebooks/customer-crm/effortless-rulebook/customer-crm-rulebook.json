@@ -1559,6 +1559,13 @@
         "ValueType": "object",
         "StringValue": null,
         "JsonValue": "{\"tool_version\": \"demo-1.0\", \"export_mode\": \"hand_authored\"}"
+      },
+      {
+        "MetaKey": "answer-key-as-of",
+        "Name": "answer-key-as-of",
+        "ValueType": "string",
+        "StringValue": "2026-12-02T09:01:00Z",
+        "JsonValue": null
       }
     ]
   }

@@ -1128,11 +1128,11 @@ WITH RECURSIVE acc AS (
       'depth', CASE WHEN COALESCE((SELECT NULLIF(t.path::text,'')), '') = '/' THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(t.path::text,'')))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(t.path::text,'')), '/', ''))) AS v OFFSET 0) __safe_numeric), 0)))::text END
     ))
     FROM mobile_routes t
-    WHERE NOT (a.settled ? t.mobile_route_id) AND NOT (NULLIF(t.parent_route,'') IS NULL) AND (NULLIF(t.parent_route,'') IS NULL OR a.settled ? t.parent_route)
+    WHERE NOT (a.settled ? t.mobile_route_id) AND NOT (NULLIF(t.parent_route,'') IS NULL) AND (NULLIF(t.parent_route,'') IS NULL OR a.settled ? t.parent_route OR NOT EXISTS (SELECT 1 FROM mobile_routes erb_drv WHERE erb_drv.mobile_route_id = t.parent_route))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM mobile_routes t
-    WHERE NOT (a.settled ? t.mobile_route_id) AND NOT (NULLIF(t.parent_route,'') IS NULL) AND (NULLIF(t.parent_route,'') IS NULL OR a.settled ? t.parent_route))
+    WHERE NOT (a.settled ? t.mobile_route_id) AND NOT (NULLIF(t.parent_route,'') IS NULL) AND (NULLIF(t.parent_route,'') IS NULL OR a.settled ? t.parent_route OR NOT EXISTS (SELECT 1 FROM mobile_routes erb_drv WHERE erb_drv.mobile_route_id = t.parent_route)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT

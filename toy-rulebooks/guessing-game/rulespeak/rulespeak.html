@@ -432,51 +432,51 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </div>
     </article>
-  <article class="field tone-lookup" id="en-f--" data-entity="形状" data-field="边标签">
+  <article class="field tone-agg" id="en-f--" data-entity="形状" data-field="边标签">
     <div class="field-head">
-      <span class="field-glyph" title="Lookup">↗</span>
+      <span class="field-glyph" title="Aggregation">Σ</span>
       <span class="field-name">边标签</span>
-      <span class="pill pill-type">Lookup</span>
+      <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-muted">string</span>
       <span class="pill pill-dr">DR-2</span>
     </div>
-    <p class="field-note elem elem-desc">Multi-value display string of the child edges' values (seeded; one entry per edge, ordered by label).</p>
+    <p class="field-note elem elem-desc">The 标签 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.</p>
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <p class="view-body">A 形状's <a class="ref" href="#en-f--">边标签</a> is an empty string.</p>
+        <p class="view-body">A 形状's <a class="ref" href="#en-f--">边标签</a> is the <a class="ref" href="#en-f--">标签</a> of the matching <a class="ref" href="#en-t-">边</a>, joined together.</p>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body muted">This roll-up is defined structurally over a relationship — no spreadsheet formula to read aloud. See <b>Docs</b>.</p>
+        <p class="view-body">Arrayjoin(<a class="ref" href="#en-f--">标签</a>, <a class="ref" href="#en-f--">形状</a>, 形状id).</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <p class="view-body muted">No spreadsheet formula — a structural roll-up. See <b>Docs</b>.</p>
+        <div class="view-body fx"><span class="fx-eq">= </span>ARRAYJOIN(边!{{标签}}, 边!{{形状}}, 形状!{{形状Id}})</div>
       </div>
     </div>
     </article>
-  <article class="field tone-lookup" id="en-f--" data-entity="形状" data-field="边长">
+  <article class="field tone-agg" id="en-f--" data-entity="形状" data-field="边长">
     <div class="field-head">
-      <span class="field-glyph" title="Lookup">↗</span>
+      <span class="field-glyph" title="Aggregation">Σ</span>
       <span class="field-name">边长</span>
-      <span class="pill pill-type">Lookup</span>
+      <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-muted">string</span>
       <span class="pill pill-dr">DR-3</span>
     </div>
-    <p class="field-note elem elem-desc">Multi-value display string of the child edges' values (seeded; one entry per edge, ordered by label).</p>
+    <p class="field-note elem elem-desc">The 长度 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.</p>
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <p class="view-body">A 形状's <a class="ref" href="#en-f--">边长</a> is an empty string.</p>
+        <p class="view-body">A 形状's <a class="ref" href="#en-f--">边长</a> is the <a class="ref" href="#en-f--">长度</a> of the matching <a class="ref" href="#en-t-">边</a>, joined together.</p>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body muted">This roll-up is defined structurally over a relationship — no spreadsheet formula to read aloud. See <b>Docs</b>.</p>
+        <p class="view-body">Arrayjoin(<a class="ref" href="#en-f--">长度</a>, <a class="ref" href="#en-f--">形状</a>, 形状id).</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <p class="view-body muted">No spreadsheet formula — a structural roll-up. See <b>Docs</b>.</p>
+        <div class="view-body fx"><span class="fx-eq">= </span>ARRAYJOIN(边!{{长度}}, 边!{{形状}}, 形状!{{形状Id}})</div>
       </div>
     </div>
     </article>
@@ -503,27 +503,27 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </div>
     </article>
-  <article class="field tone-lookup" id="en-f--" data-entity="形状" data-field="边角">
+  <article class="field tone-agg" id="en-f--" data-entity="形状" data-field="边角">
     <div class="field-head">
-      <span class="field-glyph" title="Lookup">↗</span>
+      <span class="field-glyph" title="Aggregation">Σ</span>
       <span class="field-name">边角</span>
-      <span class="pill pill-type">Lookup</span>
+      <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-muted">string</span>
       <span class="pill pill-dr">DR-5</span>
     </div>
-    <p class="field-note elem elem-desc">Multi-value display string of the child edges' values (seeded; one entry per edge, ordered by label).</p>
+    <p class="field-note elem elem-desc">The 角度 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.</p>
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <p class="view-body">A 形状's <a class="ref" href="#en-f--">边角</a> is an empty string.</p>
+        <p class="view-body">A 形状's <a class="ref" href="#en-f--">边角</a> is the <a class="ref" href="#en-f--">角度</a> of the matching <a class="ref" href="#en-t-">边</a>, joined together.</p>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body muted">This roll-up is defined structurally over a relationship — no spreadsheet formula to read aloud. See <b>Docs</b>.</p>
+        <p class="view-body">Arrayjoin(<a class="ref" href="#en-f--">角度</a>, <a class="ref" href="#en-f--">形状</a>, 形状id).</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <p class="view-body muted">No spreadsheet formula — a structural roll-up. See <b>Docs</b>.</p>
+        <div class="view-body fx"><span class="fx-eq">= </span>ARRAYJOIN(边!{{角度}}, 边!{{形状}}, 形状!{{形状Id}})</div>
       </div>
     </div>
     </article>

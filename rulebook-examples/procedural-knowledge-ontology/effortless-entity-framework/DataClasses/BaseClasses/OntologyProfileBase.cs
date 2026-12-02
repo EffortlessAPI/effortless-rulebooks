@@ -40,7 +40,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), () => F.Of(new EvaluationContext().AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
         }
 
         public DateTimeOffset? LastRevisedAt { get; set; }
@@ -101,7 +101,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? PrerequisiteAdoptedAt
         {
-            get => F.AsDateTime(F.Memo(this, "PrerequisiteAdoptedAt", () => F.Lookup<OntologyProfile>(this, "OntologyProfiles", "OntologyProfileId", __c => __c.OntologyProfiles, __r => F.Of(__r.OntologyProfileId), F.Of(this.PrerequisiteProfile), __r => F.Of(__r.AdoptedAt), () => F.Of(new OntologyProfile().AdoptedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "PrerequisiteAdoptedAt", () => F.Lookup<OntologyProfile>(this, "OntologyProfiles", "OntologyProfileId", __c => __c.OntologyProfiles, __r => F.Of(__r.OntologyProfileId), F.Of(this.PrerequisiteProfile), __r => F.Of(__r.AdoptedAt)))); set { }
         }
 
         // Formula SkipsAdoptionPath (rulebook: =AND({{AdoptionStage}} > 1, OR({{PrerequisiteProfile}} = "", {{PrerequisiteAdoptedAt}} = "", {{PrerequisiteAdoptedAt}} > {{AdoptedAt}})))

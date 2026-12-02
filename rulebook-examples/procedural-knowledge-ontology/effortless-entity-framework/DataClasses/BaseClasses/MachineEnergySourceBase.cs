@@ -27,7 +27,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? MachineProcedureVersion
         {
-            get => F.AsString(F.Memo(this, "MachineProcedureVersion", () => F.Lookup<Machine>(this, "Machines", "MachineId", __c => __c.Machines, __r => F.Of(__r.MachineId), F.Of(this.Machine), __r => F.Of(__r.GoverningProcedureVersion), () => F.Of(new Machine().GoverningProcedureVersion)))); set { }
+            get => F.AsString(F.Memo(this, "MachineProcedureVersion", () => F.Lookup<Machine>(this, "Machines", "MachineId", __c => __c.Machines, __r => F.Of(__r.MachineId), F.Of(this.Machine), __r => F.Of(__r.GoverningProcedureVersion)))); set { }
         }
 
         // Formula IsolationStepCount (rulebook: =COUNTIFS(Steps!{{IsolatesEnergySource}}, {{EnergySource}}, Steps!{{ProcedureVersion}}, {{MachineProcedureVersion}}))

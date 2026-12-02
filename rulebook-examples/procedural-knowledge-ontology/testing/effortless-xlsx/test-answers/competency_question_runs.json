@@ -11,7 +11,7 @@
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionRun",
     "name": "cqe-pko-q07 @ pko-release-0.10.0",
     "entry_is_original": true,
-    "prior_was_answerable": null,
+    "prior_was_answerable": true,
     "is_baseline_regression": false,
     "is_unfixed_wrong_answer": false
   },
@@ -22,13 +22,13 @@
     "prior_run": "cqr-090-q08",
     "ran_at": "2026-06-10 17:40:00",
     "was_answerable": false,
-    "answer_outcome": "",
+    "answer_outcome": null,
     "defect_change_request": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionRun",
     "name": "cqe-pko-q08 @ pko-release-0.10.0",
     "entry_is_original": true,
-    "prior_was_answerable": null,
-    "is_baseline_regression": false,
+    "prior_was_answerable": true,
+    "is_baseline_regression": true,
     "is_unfixed_wrong_answer": false
   },
   {
@@ -43,7 +43,7 @@
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionRun",
     "name": "cqe-pko-q19 @ pko-release-0.10.0",
     "entry_is_original": true,
-    "prior_was_answerable": null,
+    "prior_was_answerable": true,
     "is_baseline_regression": false,
     "is_unfixed_wrong_answer": false
   },
@@ -123,7 +123,7 @@
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionRun",
     "name": "cqe-pko-q07 @ pko-release-1.0.0",
     "entry_is_original": true,
-    "prior_was_answerable": null,
+    "prior_was_answerable": true,
     "is_baseline_regression": false,
     "is_unfixed_wrong_answer": true
   },
@@ -139,7 +139,7 @@
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionRun",
     "name": "cqe-pko-q08 @ pko-release-1.0.0",
     "entry_is_original": true,
-    "prior_was_answerable": null,
+    "prior_was_answerable": false,
     "is_baseline_regression": false,
     "is_unfixed_wrong_answer": false
   },
@@ -155,7 +155,7 @@
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionRun",
     "name": "cqe-pko-q19 @ pko-release-1.0.0",
     "entry_is_original": true,
-    "prior_was_answerable": null,
+    "prior_was_answerable": true,
     "is_baseline_regression": false,
     "is_unfixed_wrong_answer": false
   }

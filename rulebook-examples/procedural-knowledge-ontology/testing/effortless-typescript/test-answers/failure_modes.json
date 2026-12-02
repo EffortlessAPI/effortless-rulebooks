@@ -8,7 +8,7 @@
     "response": "",
     "requires_escalation": false,
     "escalate_to_role": null,
-    "escalation_role_has_no_holder": true,
+    "escalation_role_has_no_holder": null,
     "escalates_to_vacant_role": false,
     "has_no_response": true,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FailureMode"
@@ -36,7 +36,7 @@
     "response": "Bleed again and fit a second valve lockout.",
     "requires_escalation": false,
     "escalate_to_role": null,
-    "escalation_role_has_no_holder": true,
+    "escalation_role_has_no_holder": null,
     "escalates_to_vacant_role": false,
     "has_no_response": false,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FailureMode"

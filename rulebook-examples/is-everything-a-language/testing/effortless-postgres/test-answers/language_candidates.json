@@ -422,10 +422,10 @@
     "relationship_to_concept": "IsDescriptionOf",
     "model_object_facility_layer": "",
     "sort_order": 0,
-    "hockett_assessed_count": 0,
-    "hockett_yes_count": 0,
-    "is_hockett_assessed": false,
-    "hockett_score": "not assessed",
+    "hockett_assessed_count": 13,
+    "hockett_yes_count": 8,
+    "is_hockett_assessed": true,
+    "hockett_score": "8 of 13",
     "hockett_vs_gate": ""
   },
   {
@@ -587,10 +587,10 @@
     "relationship_to_concept": "IsDescriptionOf",
     "model_object_facility_layer": "M1",
     "sort_order": 1,
-    "hockett_assessed_count": 0,
-    "hockett_yes_count": 0,
-    "is_hockett_assessed": false,
-    "hockett_score": "not assessed",
+    "hockett_assessed_count": 13,
+    "hockett_yes_count": 13,
+    "is_hockett_assessed": true,
+    "hockett_score": "13 of 13",
     "hockett_vs_gate": ""
   },
   {
@@ -719,11 +719,11 @@
     "relationship_to_concept": "IsDescriptionOf",
     "model_object_facility_layer": "",
     "sort_order": 0,
-    "hockett_assessed_count": 0,
-    "hockett_yes_count": 0,
-    "is_hockett_assessed": false,
-    "hockett_score": "not assessed",
-    "hockett_vs_gate": ""
+    "hockett_assessed_count": 13,
+    "hockett_yes_count": 4,
+    "is_hockett_assessed": true,
+    "hockett_score": "4 of 13",
+    "hockett_vs_gate": "The eight-clause gate says language; Hockett's features hold for only 4 of 13."
   },
   {
     "language_candidate_id": "killer-whale-pod-dialects",
@@ -983,11 +983,11 @@
     "relationship_to_concept": "IsDescriptionOf",
     "model_object_facility_layer": "M1",
     "sort_order": 5,
-    "hockett_assessed_count": 0,
-    "hockett_yes_count": 0,
-    "is_hockett_assessed": false,
-    "hockett_score": "not assessed",
-    "hockett_vs_gate": ""
+    "hockett_assessed_count": 13,
+    "hockett_yes_count": 10,
+    "is_hockett_assessed": true,
+    "hockett_score": "10 of 13",
+    "hockett_vs_gate": "The eight-clause gate says language; Hockett's features hold for only 10 of 13."
   },
   {
     "language_candidate_id": "songbird-song-learned-dialects",
@@ -1049,10 +1049,10 @@
     "relationship_to_concept": "IsDescriptionOf",
     "model_object_facility_layer": "M1",
     "sort_order": 3,
-    "hockett_assessed_count": 0,
-    "hockett_yes_count": 0,
-    "is_hockett_assessed": false,
-    "hockett_score": "not assessed",
+    "hockett_assessed_count": 13,
+    "hockett_yes_count": 13,
+    "is_hockett_assessed": true,
+    "hockett_score": "13 of 13",
     "hockett_vs_gate": ""
   },
   {

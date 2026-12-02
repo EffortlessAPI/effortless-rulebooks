@@ -39,8 +39,8 @@
     "expert_agent": "ken-watanabe",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SituationalVariant",
     "name": "Night self-verification",
-    "scope_dimension_count": 0,
-    "scope_states_conditions": false,
+    "scope_dimension_count": null,
+    "scope_states_conditions": null,
     "has_no_applicability_dimension": true,
     "diverges_without_stated_conditions": true
   },

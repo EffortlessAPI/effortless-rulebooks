@@ -34,9 +34,9 @@
     "evidence": "Process engineer rotation program cut.",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CapabilityDecline",
     "name": "acme-plant: EngineerTraining",
-    "preceding_stage": null,
-    "preceding_decline_started_at": null,
-    "follows_preceding_stage_decline": false
+    "preceding_stage": "FacilityInvestment",
+    "preceding_decline_started_at": "2011-01-01 06:00:00",
+    "follows_preceding_stage_decline": true
   },
   {
     "capability_decline_id": "cd12-plant-upkeep",
@@ -47,8 +47,8 @@
     "evidence": "Press line how-to-make binders no longer revised.",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CapabilityDecline",
     "name": "acme-plant: KnowHowUpkeep",
-    "preceding_stage": null,
-    "preceding_decline_started_at": null,
-    "follows_preceding_stage_decline": false
+    "preceding_stage": "EngineerTraining",
+    "preceding_decline_started_at": "2015-01-01 06:00:00",
+    "follows_preceding_stage_decline": true
   }
 ]

@@ -15,7 +15,7 @@
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConditionCheck",
     "enforced_requirement": null,
     "failed_check_requirement_key": "",
-    "enforced_requirement_is_computed": false,
+    "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null,
     "is_scored_breach": false
   },
@@ -75,7 +75,7 @@
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConditionCheck",
     "enforced_requirement": null,
     "failed_check_requirement_key": "",
-    "enforced_requirement_is_computed": false,
+    "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null,
     "is_scored_breach": false
   },
@@ -135,7 +135,7 @@
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConditionCheck",
     "enforced_requirement": null,
     "failed_check_requirement_key": "",
-    "enforced_requirement_is_computed": false,
+    "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null,
     "is_scored_breach": false
   }

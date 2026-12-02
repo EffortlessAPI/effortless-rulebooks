@@ -1093,7 +1093,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_loans_underwriter_is_admin(p_loans_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_users_is_admin((SELECT underwriter FROM loans WHERE loans_id = p_loans_id));
+  SELECT (SELECT calc_users_is_admin(users_id) FROM users WHERE users_id = (SELECT underwriter FROM loans WHERE loans_id = p_loans_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_loans_name

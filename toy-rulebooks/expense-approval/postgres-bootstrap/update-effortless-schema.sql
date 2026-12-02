@@ -334,7 +334,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_expense_reports_employee_name(p_expense_report_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_employees_name((SELECT employee FROM expense_reports WHERE expense_report_id = p_expense_report_id));
+  SELECT (SELECT calc_employees_name(employee_id) FROM employees WHERE employee_id = (SELECT employee FROM expense_reports WHERE expense_report_id = p_expense_report_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_expense_reports_employee_budget_limit

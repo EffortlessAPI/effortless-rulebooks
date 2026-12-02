@@ -29,7 +29,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? SlaMinutesAtRun
         {
-            get => F.AsInt(F.Memo(this, "SlaMinutesAtRun", () => F.Integer(F.Lookup<OperationalBinding>(this, "OperationalBindings", "OperationalBindingId", __c => __c.OperationalBindings, __r => F.Of(__r.OperationalBindingId), F.Of(this.OperationalBinding), __r => F.Of(__r.FreshnessSlaMinutes), () => F.Of(new OperationalBinding().FreshnessSlaMinutes))))); set { }
+            get => F.AsInt(F.Memo(this, "SlaMinutesAtRun", () => F.Integer(F.Lookup<OperationalBinding>(this, "OperationalBindings", "OperationalBindingId", __c => __c.OperationalBindings, __r => F.Of(__r.OperationalBindingId), F.Of(this.OperationalBinding), __r => F.Of(__r.FreshnessSlaMinutes))))); set { }
         }
 
         // Formula AgeAtRunMinutes (rulebook: =DATETIME_DIFF({{ReadAt}}, {{ObservedSourceTimestamp}}, "minutes"))
@@ -50,7 +50,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? IsAuthoritativeBinding
         {
-            get => F.AsBool(F.Memo(this, "IsAuthoritativeBinding", () => F.Lookup<OperationalBinding>(this, "OperationalBindings", "OperationalBindingId", __c => __c.OperationalBindings, __r => F.Of(__r.OperationalBindingId), F.Of(this.OperationalBinding), __r => F.Of(__r.IsAuthoritative), () => F.Of(new OperationalBinding().IsAuthoritative)))); set { }
+            get => F.AsBool(F.Memo(this, "IsAuthoritativeBinding", () => F.Lookup<OperationalBinding>(this, "OperationalBindings", "OperationalBindingId", __c => __c.OperationalBindings, __r => F.Of(__r.OperationalBindingId), F.Of(this.OperationalBinding), __r => F.Of(__r.IsAuthoritative)))); set { }
         }
 
         // Formula StaleAtRunStepKey (rulebook: =IF({{WasStaleAtRun}}, {{StepExecution}}, ""))

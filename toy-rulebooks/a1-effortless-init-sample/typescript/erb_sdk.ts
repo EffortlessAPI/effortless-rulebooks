@@ -3,8 +3,9 @@
 // Generated from: effortless-rulebook/a1-effortless-init-sample-rulebook.json
 //
 // One interface per table, a calc<Table><Field>() function per calculated field,
-// and the table registry main.ts runs. Formulas compute through erb_runtime.ts;
-// nothing here parses a formula, reads the rulebook, or calls a database.
+// the table registry main.ts runs, and evaluate(rows) for an app that computes
+// in-process. Formulas compute through erb_runtime.ts; nothing here parses a
+// formula, reads the rulebook, or calls a database.
 
 /* eslint-disable */
 import {
@@ -34,8 +35,10 @@ import {
   anyPlain,
   erbTextOr,
   erbTextNotNull,
-  erbTimestamptzText,
+  erbDatetimeText,
+  erbText,
   erbConcat,
+  erbConfigure,
   erbNeg,
   erbAdd,
   erbSub,
@@ -60,6 +63,7 @@ import {
   erbOr,
   erbNot,
   erbIf,
+  erbSwitch,
   erbIsBlank,
   erbIsNotBlank,
   erbNullif,
@@ -79,12 +83,20 @@ import {
   erbSubstitute,
   erbFind,
   erbCast,
+  erbTextDate,
+  erbTextNumber,
   erbDatetimeDiff,
   erbNow,
   calcGuard,
   loadRows,
+  erbEvaluate,
 } from "./erb_runtime.js";
 import type { ClosureSpec, FieldType, TableSpec } from "./erb_runtime.js";
+
+/** The ERB build parameters this SDK was generated under
+ *  (docs/ERB-BUILD-PARAMETERS.md). The runtime refuses to run unconfigured. */
+export const erbBuildParameters: Record<string, string> = { "erbDateDiff": "calendar", "erbTimezone": "UTC", "erbDateTimeText": "iso8601", "erbBlankLogic": "coerce", "erbWholeNumber": "by-field-type" };
+erbConfigure(erbBuildParameters);
 
 // =============================================================================
 // HELLOWHOS TABLE
@@ -108,7 +120,7 @@ const helloWhosFieldTypes: Record<string, FieldType> = {
 /** Computes the Introduction calculated field.
  *  Formula: ="Hello " & {{Name}} & "!!!" */
 export function calcHelloWhosIntroduction(tc: HelloWhosRow): string | null {
-  return toStringPtr(erbConcat(vS("Hello "), erbTextOr(vStrPlain(tc.name)), vS("!!!")));
+  return toStringPtr(erbConcat(vS("Hello "), erbText(vStrPlain(tc.name)), vS("!!!")));
 }
 
 /** Computes every calculated field of the row in dependency order. */
@@ -129,6 +141,8 @@ export const calculatedFieldCount = 1;
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
   { name: "HelloWhos", file: "hello_whos", rulebookRows: 3, fields: helloWhosFieldTypes,
+    columns: { hello_who_id: "HelloWhoId", name: "Name", introduction: "Introduction" },
+    stored: ["hello_who_id", "name"],
     compute: (row: any) => computeHelloWhos(row as HelloWhosRow),
     lookups: [],
     aggregations: [] },
@@ -137,3 +151,14 @@ export const erbTables: TableSpec[] = [
 /** Materializes each vw_<entity>_closure view aggregations read. */
 export const erbClosures: ClosureSpec[] = [
 ];
+
+/**
+ * Computes every field of every table from the stored (raw and relationship)
+ * values given, keyed by the rulebook's own table and field names, and returns
+ * every table the same way. Call it again whenever a row changes: a change of
+ * data is a new call, never a new SDK. The conformance runner (main.ts) runs
+ * the same computation over files. Throws ErbError naming what it cannot do.
+ */
+export function evaluate(rows: Record<string, Array<Record<string, unknown>>>): Record<string, Array<Record<string, unknown>>> {
+  return erbEvaluate(erbTables, erbClosures, calculatedFieldCount, rows);
+}

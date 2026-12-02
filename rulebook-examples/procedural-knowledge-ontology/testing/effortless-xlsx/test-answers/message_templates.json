@@ -31,7 +31,7 @@
     "message_template_id": "tmpl-policy-sms",
     "communication_policy": "comm-sms-policy",
     "resource": "res-sms-template",
-    "subject_template": "",
+    "subject_template": null,
     "body_template": "ACME policy update effective {{EffectiveDate}}. Review: {{ShortUrl}}. Reply STOP to opt out of SMS; email notices continue.",
     "locale": "en-US",
     "status": "Approved",

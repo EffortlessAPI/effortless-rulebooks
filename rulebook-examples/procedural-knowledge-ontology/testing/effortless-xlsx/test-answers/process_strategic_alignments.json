@@ -18,7 +18,7 @@
     "mission_statement": "Every worker goes home uninjured.",
     "rationale": "Worn rollers jam the line and tempt people to clear it by hand.",
     "value_created": "Fewer jams and unplanned stops.",
-    "trade_offs": "",
+    "trade_offs": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessStrategicAlignment",
     "name": "conveyor-maintenance serves acme-plant",
     "states_no_trade_off": true

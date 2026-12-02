@@ -38,14 +38,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? TemplatePolicy
         {
-            get => F.AsString(F.Memo(this, "TemplatePolicy", () => F.Lookup<MessageTemplate>(this, "MessageTemplates", "MessageTemplateId", __c => __c.MessageTemplates, __r => F.Of(__r.MessageTemplateId), F.Of(this.MessageTemplate), __r => F.Of(__r.CommunicationPolicy), () => F.Of(new MessageTemplate().CommunicationPolicy)))); set { }
+            get => F.AsString(F.Memo(this, "TemplatePolicy", () => F.Lookup<MessageTemplate>(this, "MessageTemplates", "MessageTemplateId", __c => __c.MessageTemplates, __r => F.Of(__r.MessageTemplateId), F.Of(this.MessageTemplate), __r => F.Of(__r.CommunicationPolicy)))); set { }
         }
 
         // Formula RequiredApprovalRole (rulebook: =INDEX(CommunicationPolicies!{{ApprovalRole}}, MATCH({{TemplatePolicy}}, CommunicationPolicies!{{CommunicationPolicyId}}, 0)))
         [NotMapped]
         public string? RequiredApprovalRole
         {
-            get => F.AsString(F.Memo(this, "RequiredApprovalRole", () => F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.TemplatePolicy), __r => F.Of(__r.ApprovalRole), () => F.Of(new CommunicationPolicy().ApprovalRole)))); set { }
+            get => F.AsString(F.Memo(this, "RequiredApprovalRole", () => F.Lookup<CommunicationPolicy>(this, "CommunicationPolicies", "CommunicationPolicyId", __c => __c.CommunicationPolicies, __r => F.Of(__r.CommunicationPolicyId), F.Of(this.TemplatePolicy), __r => F.Of(__r.ApprovalRole)))); set { }
         }
 
         // Formula IsDecidedByRequiredRole (rulebook: ={{DecidedInRole}} = {{RequiredApprovalRole}})

@@ -81,14 +81,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? EnforcedRequirementIsComputed
         {
-            get => F.AsBool(F.Memo(this, "EnforcedRequirementIsComputed", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.EnforcesRequirement), __r => F.Of(__r.DerivedHasComputedWitness), () => F.Of(new Requirement().DerivedHasComputedWitness)))); set { }
+            get => F.AsBool(F.Memo(this, "EnforcedRequirementIsComputed", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.EnforcesRequirement), __r => F.Of(__r.DerivedHasComputedWitness)))); set { }
         }
 
         // Formula EnforcedRequirementStatement (rulebook: =INDEX(Requirements!{{Statement}}, MATCH({{EnforcesRequirement}}, Requirements!{{RequirementId}}, 0)))
         [NotMapped]
         public string? EnforcedRequirementStatement
         {
-            get => F.AsString(F.Memo(this, "EnforcedRequirementStatement", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.EnforcesRequirement), __r => F.Of(__r.Statement), () => F.Of(new Requirement().Statement)))); set { }
+            get => F.AsString(F.Memo(this, "EnforcedRequirementStatement", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.EnforcesRequirement), __r => F.Of(__r.Statement)))); set { }
         }
 
 

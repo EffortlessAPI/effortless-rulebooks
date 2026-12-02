@@ -219,6 +219,30 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Url": "https://www.linkedin.com/jobs/search/?keywords=staff+platform+architect&f_WT=2",
         "IsEnabled": true,
         "JobBoardName": "LinkedIn"
+      },
+      {
+        "SearchUrlId": "su-zr-staff",
+        "Name": "Staff Engineer - Remote",
+        "JobBoard": "ziprecruiter",
+        "Url": "https://www.ziprecruiter.com/jobs/staff+engineer+remote",
+        "IsEnabled": true,
+        "JobBoardName": "ZipRecruiter"
+      },
+      {
+        "SearchUrlId": "su-zr-platform",
+        "Name": "Platform Architect",
+        "JobBoard": "ziprecruiter",
+        "Url": "https://www.ziprecruiter.com/jobs/platform+architect",
+        "IsEnabled": true,
+        "JobBoardName": "ZipRecruiter"
+      },
+      {
+        "SearchUrlId": "su-wwr-senior",
+        "Name": "Senior Engineer - Remote",
+        "JobBoard": "weworkremotely",
+        "Url": "https://weworkremotely.com/remote-jobs/search?term=senior+engineer",
+        "IsEnabled": true,
+        "JobBoardName": "WeWorkRemotely"
       }
     ]
   },
@@ -562,6 +586,42 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Content": "## Earlier Roles\n### Software Engineer — StartupCo (2014-2018)\nFull-stack development, API design, early DevOps adoption.\n### Junior Developer — Agency LLC (2011-2014)\nWeb application development, client projects, learned software engineering fundamentals.",
         "ChromaDocId": "resume-earlier-roles",
         "ResumeName": "Platform Engineer - 2026 Q1"
+      },
+      {
+        "ResumeSectionId": "rs-summary",
+        "Name": "Summary",
+        "Resume": "resume-platform-2026q1",
+        "SectionOrder": 1,
+        "Content": "## Summary\nSenior platform engineer with 15+ years building distributed systems, data pipelines, and AI/ML infrastructure. Track record of cross-team technical leadership at scale.",
+        "ChromaDocId": "resume-summary",
+        "ResumeName": "Platform Engineer - 2026 Q1"
+      },
+      {
+        "ResumeSectionId": "rs-core-strengths",
+        "Name": "Core Strengths",
+        "Resume": "resume-platform-2026q1",
+        "SectionOrder": 2,
+        "Content": "## Core Strengths\n- Distributed systems architecture (Kubernetes, gRPC, service mesh)\n- ML/AI platform engineering (model serving, training pipelines, vector stores)\n- Technical strategy and mentorship across 50+ engineer orgs\n- Data infrastructure (Kafka, Spark, Flink, dbt)",
+        "ChromaDocId": "resume-core-strengths",
+        "ResumeName": "Platform Engineer - 2026 Q1"
+      },
+      {
+        "ResumeSectionId": "rs-experience",
+        "Name": "Experience",
+        "Resume": "resume-platform-2026q1",
+        "SectionOrder": 3,
+        "Content": "## Experience\n### Staff Platform Engineer — CloudScale Inc (2022-2026)\nLed platform architecture for ML serving infrastructure. Designed multi-region Kubernetes deployment strategy. Reduced model inference latency 40%.\n### Senior Engineer — DataForge (2018-2022)\nBuilt real-time data pipelines processing 2M events/sec. Migrated monolith to event-driven microservices.",
+        "ChromaDocId": "resume-experience",
+        "ResumeName": "Platform Engineer - 2026 Q1"
+      },
+      {
+        "ResumeSectionId": "rs-earlier-roles",
+        "Name": "Earlier Roles",
+        "Resume": "resume-platform-2026q1",
+        "SectionOrder": 4,
+        "Content": "## Earlier Roles\n### Software Engineer — StartupCo (2014-2018)\nFull-stack development, API design, early DevOps adoption.\n### Junior Developer — Agency LLC (2011-2014)\nWeb application development, client projects, learned software engineering fundamentals.",
+        "ChromaDocId": "resume-earlier-roles",
+        "ResumeName": "Platform Engineer - 2026 Q1"
       }
     ]
   },
@@ -712,7 +772,30 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "formula": "=COUNTIFS(ScoreResults!{{SearchRun}}, SearchRuns!{{SearchRunId}})"
       }
     ],
-    "data": []
+    "data": [
+      {
+        "SearchRunId": "run-2026-04-01",
+        "Name": "2026-04-01 Morning Run",
+        "Resume": "resume-platform-2026q1",
+        "RunDate": "2026-04-01T08:00:00Z",
+        "ArchetypeWeight": 0.25,
+        "FitWeight": 0.25,
+        "HistoryWeight": 0.15,
+        "CompWeight": 0.15,
+        "NegativeWeight": 0.1,
+        "CultureWeight": 0.1,
+        "BaseSalary": 220000,
+        "MinScoreThreshold": 0.45,
+        "DisqualifyOnLlmFlag": true,
+        "TotalFound": 6,
+        "TotalScored": 6,
+        "TotalExcluded": 1,
+        "TotalDeduplicated": 1,
+        "FailedListings": 0,
+        "ResumeName": "Platform Engineer - 2026 Q1",
+        "ScoreResults": 6
+      }
+    ]
   },
   "JobListings": {
     "Description": "Table: JobListings - Individual job postings scraped from job boards, normalized to a common data contract.",
@@ -846,7 +929,116 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "formula": "=COUNTIFS(Decisions!{{JobListing}}, JobListings!{{JobListingId}})"
       }
     ],
-    "data": []
+    "data": [
+      {
+        "JobListingId": "ziprecruiter-a1",
+        "Name": "Staff Platform Engineer",
+        "JobBoard": "ziprecruiter",
+        "ExternalId": "a1",
+        "Company": "Acme Cloud",
+        "Location": "Remote",
+        "Url": "https://ziprecruiter.com/jobs/a1",
+        "FullText": "Staff Platform Engineer at Acme Cloud. Build distributed systems, design platform architecture, mentor teams. Kubernetes, Go, gRPC. Direct hire, full-time with equity.",
+        "PostedAt": "2026-03-28",
+        "CompMin": 200000,
+        "CompMax": 240000,
+        "CompSource": "employer",
+        "CompText": "$200,000 - $240,000/year",
+        "JobBoardName": "ZipRecruiter",
+        "ScoreResults": 1,
+        "Decisions": 1
+      },
+      {
+        "JobListingId": "ziprecruiter-b2",
+        "Name": "Principal ML Engineer",
+        "JobBoard": "ziprecruiter",
+        "ExternalId": "b2",
+        "Company": "TechVentures Staffing",
+        "Location": "New York, NY",
+        "Url": "https://ziprecruiter.com/jobs/b2",
+        "FullText": "Principal ML Engineer. Build training pipelines, model serving infrastructure. W2 through TechVentures Staffing on behalf of unnamed Fortune 500 client. 6-month contract-to-hire.",
+        "PostedAt": "2026-03-29",
+        "CompMin": 190000,
+        "CompMax": 230000,
+        "CompSource": "employer",
+        "CompText": "$190,000 - $230,000/year",
+        "JobBoardName": "ZipRecruiter",
+        "ScoreResults": 1,
+        "Decisions": 1
+      },
+      {
+        "JobListingId": "ziprecruiter-c3",
+        "Name": "Junior Frontend Developer",
+        "JobBoard": "ziprecruiter",
+        "ExternalId": "c3",
+        "Company": "SmallShop Inc",
+        "Location": "Austin, TX",
+        "Url": "https://ziprecruiter.com/jobs/c3",
+        "FullText": "Junior Frontend Developer. Build landing pages with WordPress and React. Entry-level, 0-2 years experience. Basic CRUD applications.",
+        "PostedAt": "2026-03-30",
+        "CompMin": 55000,
+        "CompMax": 75000,
+        "CompSource": "employer",
+        "CompText": "$55,000 - $75,000/year",
+        "JobBoardName": "ZipRecruiter",
+        "ScoreResults": 1,
+        "Decisions": 0
+      },
+      {
+        "JobListingId": "ziprecruiter-d4",
+        "Name": "AI Infrastructure Lead",
+        "JobBoard": "ziprecruiter",
+        "ExternalId": "d4",
+        "Company": "DeepTech AI",
+        "Location": "San Francisco, CA (Hybrid)",
+        "Url": "https://ziprecruiter.com/jobs/d4",
+        "FullText": "AI Infrastructure Lead at DeepTech AI. Own ML training pipelines, GPU cluster orchestration, model serving platform. Cross-team leadership, distributed systems at scale.",
+        "PostedAt": "2026-03-30",
+        "CompMin": null,
+        "CompMax": null,
+        "CompSource": null,
+        "CompText": null,
+        "JobBoardName": "ZipRecruiter",
+        "ScoreResults": 1,
+        "Decisions": 1
+      },
+      {
+        "JobListingId": "weworkremotely-e5",
+        "Name": "Staff Platform Engineer",
+        "JobBoard": "weworkremotely",
+        "ExternalId": "e5",
+        "Company": "Acme Cloud",
+        "Location": "Remote",
+        "Url": "https://weworkremotely.com/jobs/e5",
+        "FullText": "Staff Platform Engineer at Acme Cloud. Build distributed systems, design platform architecture, mentor teams. Kubernetes, Go, gRPC. Direct hire, full-time with equity.",
+        "PostedAt": "2026-03-27",
+        "CompMin": 200000,
+        "CompMax": 240000,
+        "CompSource": "estimated",
+        "CompText": "$200,000 - $240,000/year",
+        "JobBoardName": "WeWorkRemotely",
+        "ScoreResults": 1,
+        "Decisions": 0
+      },
+      {
+        "JobListingId": "ziprecruiter-f6",
+        "Name": "Senior Data Engineer",
+        "JobBoard": "ziprecruiter",
+        "ExternalId": "f6",
+        "Company": "AdTrack Global",
+        "Location": "Remote",
+        "Url": "https://ziprecruiter.com/jobs/f6",
+        "FullText": "Senior Data Engineer at AdTrack Global. Adtech real-time bidding platform. 24/7 on-call rotation, pager duty primary. Surveillance-grade user tracking. Kafka, Spark, Flink.",
+        "PostedAt": "2026-03-31",
+        "CompMin": 180000,
+        "CompMax": 210000,
+        "CompSource": "employer",
+        "CompText": "$180,000 - $210,000/year",
+        "JobBoardName": "ZipRecruiter",
+        "ScoreResults": 1,
+        "Decisions": 0
+      }
+    ]
   },
   "ScoreResults": {
     "Description": "Table: ScoreResults - Component and final scores for a job listing within a specific search run.",
@@ -990,7 +1182,122 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "formula": "=INDEX(JobListings!{{Company}}, MATCH({{JobListing}}, JobListings!{{JobListingId}}, 0))"
       }
     ],
-    "data": []
+    "data": [
+      {
+        "ScoreResultId": "sr-a1",
+        "JobListing": "ziprecruiter-a1",
+        "SearchRun": "run-2026-04-01",
+        "FitScore": 0.88,
+        "ArchetypeScore": 0.92,
+        "HistoryScore": 0.75,
+        "CompScore": 0.95,
+        "NegativeScore": 0.05,
+        "CultureScore": 0.85,
+        "IsDisqualified": false,
+        "DisqualifierReason": null,
+        "DuplicateBoards": null,
+        "Name": "Staff Platform Engineer - 2026-04-01 Morning Run",
+        "FinalScore": 4.3,
+        "JobListingName": "Staff Platform Engineer",
+        "SearchRunName": "2026-04-01 Morning Run",
+        "Company": "Acme Cloud"
+      },
+      {
+        "ScoreResultId": "sr-b2",
+        "JobListing": "ziprecruiter-b2",
+        "SearchRun": "run-2026-04-01",
+        "FitScore": 0.82,
+        "ArchetypeScore": 0.78,
+        "HistoryScore": 0.65,
+        "CompScore": 0.85,
+        "NegativeScore": 0.15,
+        "CultureScore": 0.6,
+        "IsDisqualified": true,
+        "DisqualifierReason": "Staffing agency (W2 through third party). Contract-to-hire, not direct employment.",
+        "DuplicateBoards": null,
+        "Name": "Principal ML Engineer - 2026-04-01 Morning Run",
+        "FinalScore": 0,
+        "JobListingName": "Principal ML Engineer",
+        "SearchRunName": "2026-04-01 Morning Run",
+        "Company": "TechVentures Staffing"
+      },
+      {
+        "ScoreResultId": "sr-c3",
+        "JobListing": "ziprecruiter-c3",
+        "SearchRun": "run-2026-04-01",
+        "FitScore": 0.15,
+        "ArchetypeScore": 0.1,
+        "HistoryScore": 0.05,
+        "CompScore": 0.0,
+        "NegativeScore": 0.8,
+        "CultureScore": 0.1,
+        "IsDisqualified": false,
+        "DisqualifierReason": null,
+        "DuplicateBoards": null,
+        "Name": "Junior Frontend Developer - 2026-04-01 Morning Run",
+        "FinalScore": 0,
+        "JobListingName": "Junior Frontend Developer",
+        "SearchRunName": "2026-04-01 Morning Run",
+        "Company": "SmallShop Inc"
+      },
+      {
+        "ScoreResultId": "sr-d4",
+        "JobListing": "ziprecruiter-d4",
+        "SearchRun": "run-2026-04-01",
+        "FitScore": 0.9,
+        "ArchetypeScore": 0.85,
+        "HistoryScore": 0.7,
+        "CompScore": 0.5,
+        "NegativeScore": 0.08,
+        "CultureScore": 0.82,
+        "IsDisqualified": false,
+        "DisqualifierReason": null,
+        "DuplicateBoards": null,
+        "Name": "AI Infrastructure Lead - 2026-04-01 Morning Run",
+        "FinalScore": 3.69,
+        "JobListingName": "AI Infrastructure Lead",
+        "SearchRunName": "2026-04-01 Morning Run",
+        "Company": "DeepTech AI"
+      },
+      {
+        "ScoreResultId": "sr-e5",
+        "JobListing": "weworkremotely-e5",
+        "SearchRun": "run-2026-04-01",
+        "FitScore": 0.87,
+        "ArchetypeScore": 0.91,
+        "HistoryScore": 0.74,
+        "CompScore": 0.9,
+        "NegativeScore": 0.05,
+        "CultureScore": 0.84,
+        "IsDisqualified": false,
+        "DisqualifierReason": null,
+        "DuplicateBoards": "ziprecruiter",
+        "Name": "Staff Platform Engineer - 2026-04-01 Morning Run",
+        "FinalScore": 4.21,
+        "JobListingName": "Staff Platform Engineer",
+        "SearchRunName": "2026-04-01 Morning Run",
+        "Company": "Acme Cloud"
+      },
+      {
+        "ScoreResultId": "sr-f6",
+        "JobListing": "ziprecruiter-f6",
+        "SearchRun": "run-2026-04-01",
+        "FitScore": 0.65,
+        "ArchetypeScore": 0.55,
+        "HistoryScore": 0.4,
+        "CompScore": 0.8,
+        "NegativeScore": 0.75,
+        "CultureScore": 0.2,
+        "IsDisqualified": false,
+        "DisqualifierReason": null,
+        "DuplicateBoards": null,
+        "Name": "Senior Data Engineer - 2026-04-01 Morning Run",
+        "FinalScore": 1.85,
+        "JobListingName": "Senior Data Engineer",
+        "SearchRunName": "2026-04-01 Morning Run",
+        "Company": "AdTrack Global"
+      }
+    ]
   },
   "Decisions": {
     "Description": "Table: Decisions - Operator verdicts on reviewed job listings, used as training signal for future scoring.",
@@ -1074,7 +1381,44 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "formula": "=INDEX(JobListings!{{JobBoard}}, MATCH({{JobListing}}, JobListings!{{JobListingId}}, 0))"
       }
     ],
-    "data": []
+    "data": [
+      {
+        "DecisionId": "dec-a1-yes",
+        "JobListing": "ziprecruiter-a1",
+        "Verdict": "yes",
+        "Reason": "Perfect archetype match. Direct hire, strong comp, platform scope.",
+        "RecordedAt": "2026-04-01T09:15:00Z",
+        "Name": "YES: Staff Platform Engineer",
+        "IsScoringSignal": true,
+        "JobListingName": "Staff Platform Engineer",
+        "Company": "Acme Cloud",
+        "Board": "ziprecruiter"
+      },
+      {
+        "DecisionId": "dec-b2-no",
+        "JobListing": "ziprecruiter-b2",
+        "Verdict": "no",
+        "Reason": "Staffing agency. Contract-to-hire is a dealbreaker.",
+        "RecordedAt": "2026-04-01T09:20:00Z",
+        "Name": "NO: Principal ML Engineer",
+        "IsScoringSignal": false,
+        "JobListingName": "Principal ML Engineer",
+        "Company": "TechVentures Staffing",
+        "Board": "ziprecruiter"
+      },
+      {
+        "DecisionId": "dec-d4-maybe",
+        "JobListing": "ziprecruiter-d4",
+        "Verdict": "maybe",
+        "Reason": "Great role but hybrid in SF. Need to check if fully remote is negotiable.",
+        "RecordedAt": "2026-04-01T09:25:00Z",
+        "Name": "MAYBE: AI Infrastructure Lead",
+        "IsScoringSignal": false,
+        "JobListingName": "AI Infrastructure Lead",
+        "Company": "DeepTech AI",
+        "Board": "ziprecruiter"
+      }
+    ]
   },
   "__meta__": {
     "Description": "Project-level metadata that travels with the rulebook: tagline, motif, narrative descriptions, substrate list, signature rows, etc. One row per metadata key. Use ValueType to interpret StringValue vs JsonValue.",
@@ -10580,4 +10924,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Decisions": "decision"
     }
   }
-}, stamp: "be284004703aadb3" };
+}, stamp: "eab0447405bcc378" };

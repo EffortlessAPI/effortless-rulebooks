@@ -43,7 +43,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? GroundingSchemeIsMachineAccessible
         {
-            get => F.AsBool(F.Memo(this, "GroundingSchemeIsMachineAccessible", () => F.Lookup<Vocabulary>(this, "Vocabularies", "VocabularyId", __c => __c.Vocabularies, __r => F.Of(__r.VocabularyId), F.Of(this.GroundingScheme), __r => F.Of(__r.IsMachineAccessible), () => F.Of(new Vocabulary().IsMachineAccessible)))); set { }
+            get => F.AsBool(F.Memo(this, "GroundingSchemeIsMachineAccessible", () => F.Lookup<Vocabulary>(this, "Vocabularies", "VocabularyId", __c => __c.Vocabularies, __r => F.Of(__r.VocabularyId), F.Of(this.GroundingScheme), __r => F.Of(__r.IsMachineAccessible)))); set { }
         }
 
         // Formula IsUngroundedSynonymSprawl (rulebook: =AND({{GroundingScheme}} = "", {{NonCanonicalOutputCount}} > 0))

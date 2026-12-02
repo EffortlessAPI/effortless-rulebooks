@@ -5,17 +5,17 @@
 | Metric | Value |
 |--------|-------|
 | Total Fields Tested | 276656 |
-| Passed | 276613 |
-| Failed | 43 |
+| Passed | 276633 |
+| Failed | 23 |
 | Score | 100.0% |
-| Duration | 4m 30s |
+| Duration | 5m 48s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
 | Scalar (calculated) | 173736 | 173757 | 100.0% |
-| Lookup (INDEX/MATCH) | 79073 | 79093 | 100.0% |
+| Lookup (INDEX/MATCH) | 79093 | 79093 | 100.0% |
 | Aggregation (COUNTIFS/SUMIFS) | 23804 | 23806 | 100.0% |
 
 ## Results by Entity
@@ -67,17 +67,8 @@
 
 ### procedure_types
 
-- Fields: 147/153 (96.1%)
+- Fields: 153/153 (100.0%)
 - Computed columns: name, narrower_type_count, has_narrower_types, is_detached_from_taxonomy, broader_is_detached, is_unreachable_by_navigation, member_count, members_lacking_distinction_count, is_arbitrary_grouping
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| domain-customer-service | broader_is_detached | True | None |
-| domain-finance | broader_is_detached | True | None |
-| domain-human-resources | broader_is_detached | True | None |
-| domain-operations | broader_is_detached | True | None |
-| domain-technology | broader_is_detached | True | None |
-| group-metrology | broader_is_detached | True | None |
 
 ### procedures
 
@@ -601,13 +592,8 @@
 
 ### failure_modes
 
-- Fields: 18/20 (90.0%)
+- Fields: 20/20 (100.0%)
 - Computed columns: name, escalation_role_has_no_holder, escalates_to_vacant_role, has_no_response
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| fm-deploy02-unscorable | escalation_role_has_no_holder | True | None |
-| fm-loto04b-repressurize | escalation_role_has_no_holder | True | None |
 
 ### step_cues
 
@@ -844,19 +830,8 @@
 
 ### snapshot_assertions
 
-- Fields: 142/150 (94.7%)
+- Fields: 150/150 (100.0%)
 - Computed columns: name, source_version_status, source_assignment_is_current, snapshot_consistent_run_count, snapshot_is_reasoned, is_stale_role_assertion, presents_deprecated_as_current, lacks_provenance, has_opaque_identifier, lacks_dublin_core
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| sa-0601-approver-text | source_assignment_is_current | True | None |
-| sa-0601-loto1-current | source_assignment_is_current | True | None |
-| sa-0715-deploy03-role | source_assignment_is_current | True | None |
-| sa-0715-loto05-lock | source_assignment_is_current | True | None |
-| sa-0715-loto06-verifies | source_assignment_is_current | True | None |
-| sa-0715-omar-backup | source_assignment_is_current | True | None |
-| sa-0715-uuid-tool | source_assignment_is_current | True | None |
-| sa-0718-deploy04 | source_assignment_is_current | True | None |
 
 ### retrieval_segments
 
@@ -920,13 +895,8 @@
 
 ### ai_adoption_initiatives
 
-- Fields: 223/225 (99.1%)
+- Fields: 225/225 (100.0%)
 - Computed columns: name, as_of_instant, target_has_no_explicit_steps, target_version_issued_at, target_version_under_specified, target_version_notation_only, target_elicitation_evidence_count, reviewed_output_count, preceding_reviewed_output_count, last_outcome_measured_at, days_since_outcome_measured, ai_insight_count, hands_tacit_procedure_to_agent, agent_on_under_specified_procedure, agent_on_notation_only_procedure, calls_for_process_knowledge_framework, redesigned_before_documented, breaks_elicit_encode_connect_order, went_full_without_reviewed_partial_stage, underinvests_knowledge_layer, not_anchored_in_process_knowledge, agentic_without_knowledge_capture, is_ai_outcome_unmeasured, adopted_without_bottom_line_result, failed_without_formalized_knowledge
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| ai-init-logistics-routing | target_has_no_explicit_steps | True | None |
-| ai-init-logistics-routing | target_version_under_specified | True | None |
 
 ### knowledge_outcome_measurements
 
@@ -945,14 +915,12 @@
 
 ### governed_models
 
-- Fields: 347/350 (99.1%)
+- Fields: 349/350 (99.7%)
 - Computed columns: name, as_of_instant, days_since_registered, charter_count, current_charter_count, current_steward_role, current_steward_agent, current_authority_role, current_authority_agent, is_ownerless, is_ownerless_past_a_year, governance_lapsed, has_no_current_steward, has_no_current_authority, is_procedure_without_change_authority, last_steward_activity_at, days_since_steward_activity, is_unmaintained, documents_behind_count, is_not_kept_current, open_practice_drift_count, has_open_practice_drift, is_neglected_and_drifting, expert_found_drift_count, cq_review_count, last_cq_review_at, days_since_cq_review, cq_review_overdue, degradation_hidden_until_wrong_answer, baseline_question_count, requirements_spec_incomplete, collection_control_count, stewardship_control_count, retrieval_control_count, use_control_count, continuous_pipeline_stage_count, lacks_lifecycle_stage_control, pipeline_not_continuous, procedure_has_no_explicit_steps, is_unmanageable_undocumented_work, is_without_originating_use_case, pilot_count, is_adopted_without_pilot, requirements_expert_count, implementation_expert_count, publication_expert_count, maintenance_expert_count, experts_not_involved_throughout, real_data_mapping_run_count, is_implemented_without_real_data
 
 | PK | Field | Expected | Actual |
 |-----|-------|----------|--------|
-| gm-close-controls-vocabulary | procedure_has_no_explicit_steps | True | None |
 | gm-pko-rulebook | documents_behind_count | 2 | 5 |
-| gm-pko-rulebook | procedure_has_no_explicit_steps | True | None |
 
 ### model_charters
 

@@ -190,7 +190,7 @@
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=COUNTIFS(Invoices!{{Client}}, Clients!{{ClientId}})"
+        "formula": "=COUNTIFS(Invoices!{{Client}}, Clients!{{ClientId}}, Invoices!{{IsBigOrder}}, TRUE())"
       },
       {
         "name": "Email",
@@ -281,7 +281,7 @@
         "datatype": "datetime",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=SUMIFS(Invoices!{{OrderDate}}, Invoices!{{Client}}, Clients!{{ClientId}})"
+        "formula": "=MAXIFS(Invoices!{{OrderDate}}, Invoices!{{Client}}, Clients!{{ClientId}})"
       },
       {
         "name": "CustomerSinceDays",
@@ -954,7 +954,7 @@
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=COUNTIFS(InvoiceLineItems!{{Product}}, Products!{{ProductId}})"
+        "formula": "=COUNTIFS(InvoiceLineItems!{{Product}}, Products!{{ProductId}}, InvoiceLineItems!{{ClientIsVIP}}, TRUE())"
       },
       {
         "name": "HasBeenOrderedByVIPCustomers",
@@ -1343,7 +1343,7 @@
         "datatype": "datetime",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=SUMIFS(Payments!{{PaymentDate}}, Payments!{{Invoice}}, Invoices!{{InvoiceId}})"
+        "formula": "=MAXIFS(Payments!{{PaymentDate}}, Payments!{{Invoice}}, Invoices!{{InvoiceId}})"
       },
       {
         "name": "PaymentStatusLabel",

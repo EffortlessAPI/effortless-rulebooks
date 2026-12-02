@@ -273,7 +273,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_customers_average_order_value(p_customer_id TEXT)
 RETURNS TEXT AS $$
-  SELECT ('Unable to generate formula')::text;
+  SELECT ((SELECT COALESCE(AVG((((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_orders_sub_total(erb_r1.order_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_orders_tax_amount(erb_r1.order_id)) AS v OFFSET 0) __safe_numeric), 0)))::numeric))::numeric)::numeric), 0) FROM orders erb_r1 WHERE customer = p_customer_id))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_customers_lifetime_margin_percent
@@ -300,7 +300,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_customers_days_since_last_order(p_customer_id TEXT)
 RETURNS TEXT AS $$
-  SELECT ('Unable to generate formula')::text;
+  SELECT ((((COALESCE(NULLIF(current_setting('erb.now', true), '')::timestamptz::date, CURRENT_DATE))::timestamptz AT TIME ZONE 'UTC')::date - ((((SELECT MAX(order_date) FROM orders WHERE customer = p_customer_id)))::timestamptz AT TIME ZONE 'UTC')::date))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_customers_count_of_multiple_payment_orders
@@ -309,7 +309,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_customers_count_of_multiple_payment_orders(p_customer_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM orders WHERE customer = (SELECT NULLIF(customer_id, '') FROM customers WHERE customer_id = p_customer_id)))::integer;
+  SELECT ((SELECT COUNT(*) FROM orders erb_r1 WHERE customer = (SELECT (SELECT NULLIF(customer_id, '') FROM customers WHERE customer_id = p_customer_id)) AND ((SELECT (COALESCE((calc_orders_payment_count(erb_r1.order_id))::NUMERIC, 0) > 1)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_customers_has_multi_payment_orders
@@ -618,7 +618,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_orders_last_payment_date(p_order_id TEXT)
 RETURNS TIMESTAMPTZ AS $$
-  SELECT ((SELECT COALESCE(SUM((payment_date)::numeric), 0) FROM payments WHERE "order" = p_order_id))::timestamptz;
+  SELECT ((SELECT MAX(payment_date) FROM payments WHERE "order" = p_order_id))::timestamptz;
 $$ LANGUAGE sql STABLE;
 
 -- calc_orders_payment_status_label
@@ -767,7 +767,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_payments_order_total(p_payment_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_orders_order_total((SELECT "order" FROM payments WHERE payment_id = p_payment_id));
+  SELECT (SELECT calc_orders_order_total(order_id) FROM orders WHERE order_id = (SELECT "order" FROM payments WHERE payment_id = p_payment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_payments_order_amount_due
@@ -777,7 +777,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_payments_order_amount_due(p_payment_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_orders_amount_due((SELECT "order" FROM payments WHERE payment_id = p_payment_id));
+  SELECT (SELECT calc_orders_amount_due(order_id) FROM orders WHERE order_id = (SELECT "order" FROM payments WHERE payment_id = p_payment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_payments_order_is_paid_in_full
@@ -787,7 +787,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_payments_order_is_paid_in_full(p_payment_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_orders_is_paid_in_full((SELECT "order" FROM payments WHERE payment_id = p_payment_id));
+  SELECT (SELECT calc_orders_is_paid_in_full(order_id) FROM orders WHERE order_id = (SELECT "order" FROM payments WHERE payment_id = p_payment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_payments_name

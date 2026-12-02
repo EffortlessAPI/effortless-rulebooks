@@ -35,8 +35,8 @@
       "RelativePath": "/effortless-rulebook",
       "CommandLine": "compile-rulebook -i procedural-knowledge-ontology-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1356",
-      "LastUrl": "https://effortless-compile-rulebook-v2026-11-27-1356-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.02.0235",
+      "LastUrl": "https://effortless-compile-rulebook-v2026-12-02-0235-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Compile the rulebook in place: bake every calculated/lookup/aggregation value into the hub's own data rows. Those stored values are the conformance answer keys every other substrate is graded against."
     },
     {
@@ -45,8 +45,8 @@
       "RelativePath": "/rulespeak",
       "CommandLine": "rulebook-to-rulespeak -i ../effortless-rulebook/procedural-knowledge-ontology-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.01.2346",
-      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-01-2346-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.02.0300",
+      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-02-0300-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Render the rulebook as plain-English RuleSpeak (HTML + Markdown)"
     },
     {
@@ -64,8 +64,8 @@
       "RelativePath": "/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/procedural-knowledge-ontology-rulebook.json -p database=erb_procedural_knowledge_ontology",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.01.1303",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-01-1303-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.02.0230",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-02-0230-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,
@@ -80,8 +80,8 @@
       "RelativePath": "/effortless-python",
       "CommandLine": "rulebook-to-python -i ../effortless-rulebook/procedural-knowledge-ontology-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1359",
-      "LastUrl": "https://effortless-rulebook-to-python-v2026-11-27-1359-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.02.0233",
+      "LastUrl": "https://effortless-rulebook-to-python-v2026-12-02-0233-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,
@@ -89,8 +89,8 @@
       "RelativePath": "/effortless-golang",
       "CommandLine": "rulebook-to-go -i ../effortless-rulebook/procedural-knowledge-ontology-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.23.1759",
-      "LastUrl": "https://effortless-rulebook-to-go-v2026-11-23-1759-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.02.0238",
+      "LastUrl": "https://effortless-rulebook-to-go-v2026-12-02-0238-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,
@@ -98,8 +98,8 @@
       "RelativePath": "/effortless-entity-framework",
       "CommandLine": "rulebook-to-entity-framework -i ../effortless-rulebook/procedural-knowledge-ontology-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.15.1832",
-      "LastUrl": "https://effortless-rulebook-to-entity-fr-v2026-11-15-1832-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.02.0218",
+      "LastUrl": "https://effortless-rulebook-to-entity-fr-v2026-12-02-0218-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,
@@ -107,8 +107,8 @@
       "RelativePath": "/effortless-typescript",
       "CommandLine": "rulebook-to-typescript -i ../effortless-rulebook/procedural-knowledge-ontology-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.26.1239",
-      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-11-26-1239-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.02.0201",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-02-0201-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,
@@ -125,7 +125,8 @@
       "RelativePath": "/effortless-xlsx",
       "CommandLine": "rulebook-to-xlsx -i ../effortless-rulebook/procedural-knowledge-ontology-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.29.1336"
+      "LastVersionUsed": "v2026.12.02.0148",
+      "LastUrl": "https://effortless-rulebook-to-xlsx-v2026-12-02-0148-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,
@@ -133,8 +134,8 @@
       "RelativePath": "/effortless-owl",
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook/procedural-knowledge-ontology-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.28.1525",
-      "LastUrl": "https://effortless-rulebook-to-owl-v2026-11-28-1525-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.02.0243",
+      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-02-0243-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     }
   ],
   "ShowHidden": false,

@@ -25,8 +25,8 @@
       "RelativePath": "/effortless-postgres",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/effortless-math-rulebook.json -p memoize_repeated_calls=true -p database=erb_effortless_math",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.26.1400",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-11-26-1400-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.02.0230",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-02-0230-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Generate Postgres schema and seed data."
     },
     {
@@ -42,8 +42,8 @@
       "RelativePath": "/rulespeak",
       "CommandLine": "rulebook-to-rulespeak -i ../effortless-rulebook/effortless-math-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.22.1524",
-      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-11-22-1524-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.02.0300",
+      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-02-0300-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Generate the human-readable theorem-network narrative."
     },
     {
@@ -52,8 +52,8 @@
       "RelativePath": "/owl",
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook/effortless-math-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1353",
-      "LastUrl": "https://effortless-rulebook-to-owl-v2026-11-27-1353-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.02.0243",
+      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-02-0243-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Generate OWL/SHACL theorem-network projections."
     },
     {

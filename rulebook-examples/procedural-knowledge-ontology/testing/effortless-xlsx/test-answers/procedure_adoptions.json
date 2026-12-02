@@ -14,7 +14,7 @@
     "procedure": "production-deployment",
     "organization": "acme-plant",
     "adopted_at": "2026-03-15 14:00:00",
-    "adoption_mode": "",
+    "adoption_mode": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcedureAdoption",
     "name": "acme-plant adopts production-deployment",
     "is_adoption_mode_unstated": true

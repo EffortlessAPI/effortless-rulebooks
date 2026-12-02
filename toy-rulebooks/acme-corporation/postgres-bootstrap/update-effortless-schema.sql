@@ -394,7 +394,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_projects_approved_by_role_is_manager(p_project_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_employees_role_is_manager((SELECT approved_by FROM projects WHERE project_id = p_project_id));
+  SELECT (SELECT calc_employees_role_is_manager(employee_id) FROM employees WHERE employee_id = (SELECT approved_by FROM projects WHERE project_id = p_project_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_projects_approved_by_name

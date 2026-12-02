@@ -42,10 +42,10 @@
     "is_computedly_witnessed": true,
     "computed_witness_execution_key": "exec-close-2026-q2",
     "step_executor_agent": "maria-chen",
-    "post_attestation_score_execution_key": "exec-close-2026-q2",
+    "post_attestation_score_execution_key": null,
     "binding_key": null,
-    "was_scored_after_attestation": true,
-    "attestation_instant_for_run": "00:00:00"
+    "was_scored_after_attestation": false,
+    "attestation_instant_for_run": null
   },
   {
     "requirement_satisfaction_id": "sat-close-cutoff",
@@ -90,10 +90,10 @@
     "is_computedly_witnessed": true,
     "computed_witness_execution_key": "exec-close-2026-q2",
     "step_executor_agent": "close-pipeline",
-    "post_attestation_score_execution_key": "exec-close-2026-q2",
+    "post_attestation_score_execution_key": null,
     "binding_key": null,
-    "was_scored_after_attestation": true,
-    "attestation_instant_for_run": "00:00:00"
+    "was_scored_after_attestation": false,
+    "attestation_instant_for_run": null
   },
   {
     "requirement_satisfaction_id": "sat-close-evidence",
@@ -138,10 +138,10 @@
     "is_computedly_witnessed": true,
     "computed_witness_execution_key": "exec-close-2026-q2",
     "step_executor_agent": "maria-chen",
-    "post_attestation_score_execution_key": "exec-close-2026-q2",
+    "post_attestation_score_execution_key": null,
     "binding_key": null,
-    "was_scored_after_attestation": true,
-    "attestation_instant_for_run": "00:00:00"
+    "was_scored_after_attestation": false,
+    "attestation_instant_for_run": null
   },
   {
     "requirement_satisfaction_id": "sat-close-human",
@@ -186,10 +186,10 @@
     "is_computedly_witnessed": false,
     "computed_witness_execution_key": null,
     "step_executor_agent": "priya-raman",
-    "post_attestation_score_execution_key": "exec-close-2026-q2",
+    "post_attestation_score_execution_key": null,
     "binding_key": null,
-    "was_scored_after_attestation": true,
-    "attestation_instant_for_run": "00:00:00"
+    "was_scored_after_attestation": false,
+    "attestation_instant_for_run": null
   },
   {
     "requirement_satisfaction_id": "sat-close-separation",
@@ -234,10 +234,10 @@
     "is_computedly_witnessed": true,
     "computed_witness_execution_key": "exec-close-2026-q2",
     "step_executor_agent": "devon-okafor",
-    "post_attestation_score_execution_key": "exec-close-2026-q2",
+    "post_attestation_score_execution_key": null,
     "binding_key": null,
-    "was_scored_after_attestation": true,
-    "attestation_instant_for_run": "00:00:00"
+    "was_scored_after_attestation": false,
+    "attestation_instant_for_run": null
   },
   {
     "requirement_satisfaction_id": "sat-close08-evidence",
@@ -282,10 +282,10 @@
     "is_computedly_witnessed": true,
     "computed_witness_execution_key": "exec-close-2026-q2",
     "step_executor_agent": "elena-garcia",
-    "post_attestation_score_execution_key": "exec-close-2026-q2",
+    "post_attestation_score_execution_key": null,
     "binding_key": null,
-    "was_scored_after_attestation": true,
-    "attestation_instant_for_run": "00:00:00"
+    "was_scored_after_attestation": false,
+    "attestation_instant_for_run": null
   },
   {
     "requirement_satisfaction_id": "sat-policy-legal",
@@ -330,10 +330,10 @@
     "is_computedly_witnessed": false,
     "computed_witness_execution_key": null,
     "step_executor_agent": "noah-williams",
-    "post_attestation_score_execution_key": "exec-policy-hr4821",
+    "post_attestation_score_execution_key": null,
     "binding_key": null,
-    "was_scored_after_attestation": true,
-    "attestation_instant_for_run": "00:00:00"
+    "was_scored_after_attestation": false,
+    "attestation_instant_for_run": null
   },
   {
     "requirement_satisfaction_id": "sat-policy-source",
@@ -378,9 +378,9 @@
     "is_computedly_witnessed": false,
     "computed_witness_execution_key": null,
     "step_executor_agent": "policy-drafting-ai",
-    "post_attestation_score_execution_key": "exec-policy-hr4821",
+    "post_attestation_score_execution_key": null,
     "binding_key": null,
-    "was_scored_after_attestation": true,
-    "attestation_instant_for_run": "00:00:00"
+    "was_scored_after_attestation": false,
+    "attestation_instant_for_run": null
   }
 ]

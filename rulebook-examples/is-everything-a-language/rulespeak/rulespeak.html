@@ -376,7 +376,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <li><a href="#en-t-languagecandidates">Language Candidate</a> <span class="toc-meta">13 rules · 0 links</span></li>
     <li><a href="#en-t-iseverythingalanguage">Is Everything a Language</a> <span class="toc-meta">0 rules · 0 links</span></li>
     <li><a href="#en-t-hockettfeatures">Hockett Feature</a> <span class="toc-meta">2 rules · 0 links</span></li>
-    <li><a href="#en-t-hockettassessments">Hockett Assessment</a> <span class="toc-meta">2 rules · 2 links</span></li>
+    <li><a href="#en-t-hockettassessments">Hockett Assessment</a> <span class="toc-meta">4 rules · 2 links</span></li>
     <li><a href="#en-t-erbcustomizations">ERB Customization</a> <span class="toc-meta">0 rules · 0 links</span></li>
   </ul>
 </nav>
@@ -394,15 +394,12 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Name of the language candidate being classified.</p>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">4 direct</span> <span class="count count-muted">+3 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">3 direct</span> <span class="count count-muted">+1 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-languagecandidates-question">ƒ Question <span class="ref-pill-tbl">Language Candidate</span></a>
         <a class="ref-pill tone-calc" href="#en-f-languagecandidates-predictionfail">ƒ Prediction Fail <span class="ref-pill-tbl">Language Candidate</span></a>
-        <a class="ref-pill tone-agg" href="#en-f-languagecandidates-hockettassessedcount">Σ Hockett Assessed Count <span class="ref-pill-tbl">Language Candidate</span></a>
-        <a class="ref-pill tone-agg" href="#en-f-languagecandidates-hockettyescount">Σ Hockett Yes Count <span class="ref-pill-tbl">Language Candidate</span></a>
-        <a class="ref-pill tone-rel faded" href="#en-f-languagecandidates-ishockettassessed">Is Hockett Assessed <span class="ref-pill-tbl">Language Candidate</span></a>
-        <a class="ref-pill tone-rel faded" href="#en-f-languagecandidates-hockettscore">Hockett Score <span class="ref-pill-tbl">Language Candidate</span></a>
-        <a class="ref-pill tone-rel faded" href="#en-f-languagecandidates-hockettvsgate">Hockett Vs Gate <span class="ref-pill-tbl">Language Candidate</span></a>
+        <a class="ref-pill tone-lookup" href="#en-f-hockettassessments-languagecandidatename">↗ Language Candidate Name <span class="ref-pill-tbl">Hockett Assessment</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-hockettassessments-name">Name <span class="ref-pill-tbl">Hockett Assessment</span></a>
       </div>
     </details>
     </article>
@@ -1100,11 +1097,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">Count of <a class="ref" href="#en-t-hockettassessments">hockett assessments</a> whose <a class="ref" href="#en-f-hockettassessments-languagecandidate">language candidate</a> is this one.</p>
+        <p class="view-body">Count of <a class="ref" href="#en-t-hockettassessments">hockett assessments</a> whose <a class="ref" href="#en-f-hockettassessments-languagecandidate">language candidate</a> is language candidate ID.</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>COUNTIFS(<a class="fx-chip" href="#en-f-hockettassessments-languagecandidate">Language Candidate</a>, <a class="fx-chip" href="#en-f-languagecandidates-name">Name</a>)</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>COUNTIFS(<a class="fx-chip" href="#en-f-hockettassessments-languagecandidate">Language Candidate</a>, <span class="fx-chip">Language Candidate ID</span>)</div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
@@ -1114,10 +1111,10 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Language Candidate</span><span class="input-table">Hockett Assessment</span></span>
           <span class="input-en muted">FK to the candidate being assessed.</span>
         </a>
-        <a class="input tone-raw" href="#en-f-languagecandidates-name">
-          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Name</span><span class="input-table">Language Candidate</span></span>
-          <span class="input-en muted">Name of the language candidate being classified.</span>
-        </a>
+        <span class="input input-static tone-raw">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Language Candidate ID</span><span class="input-table">Language Candidate</span></span>
+          <span class="input-en muted">Ground truth · string</span>
+        </span>
       </div>
     </details>
     <details class="prov prov-consumers elem elem-consumers">
@@ -1132,7 +1129,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <summary>Ground truth at the leaves <span class="count">2</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-rel" href="#en-f-hockettassessments-languagecandidate">⇢ Language Candidate <span class="ref-pill-tbl">Hockett Assessment</span></a>
-        <a class="ref-pill tone-raw" href="#en-f-languagecandidates-name">● Name <span class="ref-pill-tbl">Language Candidate</span></a>
+        <span class="ref-pill tone-raw">● Language Candidate ID <span class="ref-pill-tbl">Language Candidate</span></span>
       </div>
     </details>
     </article>
@@ -1153,11 +1150,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">Sum of <a class="ref" href="#en-f-hockettassessments-isyesflag">is yes flag</a> across all <a class="ref" href="#en-t-hockettassessments">hockett assessments</a> whose <a class="ref" href="#en-f-hockettassessments-languagecandidate">language candidate</a> is this one.</p>
+        <p class="view-body">Sum of <a class="ref" href="#en-f-hockettassessments-isyesflag">is yes flag</a> across all <a class="ref" href="#en-t-hockettassessments">hockett assessments</a> whose <a class="ref" href="#en-f-hockettassessments-languagecandidate">language candidate</a> is language candidate ID.</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>SUMIFS(<a class="fx-chip" href="#en-f-hockettassessments-isyesflag">Is Yes Flag</a>, <a class="fx-chip" href="#en-f-hockettassessments-languagecandidate">Language Candidate</a>, <a class="fx-chip" href="#en-f-languagecandidates-name">Name</a>)</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>SUMIFS(<a class="fx-chip" href="#en-f-hockettassessments-isyesflag">Is Yes Flag</a>, <a class="fx-chip" href="#en-f-hockettassessments-languagecandidate">Language Candidate</a>, <span class="fx-chip">Language Candidate ID</span>)</div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
@@ -1171,10 +1168,10 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Language Candidate</span><span class="input-table">Hockett Assessment</span></span>
           <span class="input-en muted">FK to the candidate being assessed.</span>
         </a>
-        <a class="input tone-raw" href="#en-f-languagecandidates-name">
-          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Name</span><span class="input-table">Language Candidate</span></span>
-          <span class="input-en muted">Name of the language candidate being classified.</span>
-        </a>
+        <span class="input input-static tone-raw">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Language Candidate ID</span><span class="input-table">Language Candidate</span></span>
+          <span class="input-en muted">Ground truth · string</span>
+        </span>
       </div>
     </details>
     <details class="prov prov-consumers elem elem-consumers">
@@ -1189,7 +1186,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <div class="prov-pills">
         <a class="ref-pill tone-raw" href="#en-f-hockettassessments-verdict">● Verdict <span class="ref-pill-tbl">Hockett Assessment</span></a>
         <a class="ref-pill tone-rel" href="#en-f-hockettassessments-languagecandidate">⇢ Language Candidate <span class="ref-pill-tbl">Hockett Assessment</span></a>
-        <a class="ref-pill tone-raw" href="#en-f-languagecandidates-name">● Name <span class="ref-pill-tbl">Language Candidate</span></a>
+        <span class="ref-pill tone-raw">● Language Candidate ID <span class="ref-pill-tbl">Language Candidate</span></span>
       </div>
     </details>
     </article>
@@ -1222,7 +1219,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <div class="prov-grid">
         <a class="input tone-agg" href="#en-f-languagecandidates-hockettassessedcount">
           <span class="input-head"><span class="input-glyph">Σ</span><span class="input-name">Hockett Assessed Count</span><span class="input-table">Language Candidate</span></span>
-          <span class="input-en">Count of hockett assessments whose language candidate is this one.</span>
+          <span class="input-en">Count of hockett assessments whose language candidate is language candidate ID.</span>
         </a>
       </div>
     </details>
@@ -1230,7 +1227,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <summary>Ground truth at the leaves <span class="count">2</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-rel" href="#en-f-hockettassessments-languagecandidate">⇢ Language Candidate <span class="ref-pill-tbl">Hockett Assessment</span></a>
-        <a class="ref-pill tone-raw" href="#en-f-languagecandidates-name">● Name <span class="ref-pill-tbl">Language Candidate</span></a>
+        <span class="ref-pill tone-raw">● Language Candidate ID <span class="ref-pill-tbl">Language Candidate</span></span>
       </div>
     </details>
     </article>
@@ -1263,11 +1260,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <div class="prov-grid">
         <a class="input tone-agg" href="#en-f-languagecandidates-hockettassessedcount">
           <span class="input-head"><span class="input-glyph">Σ</span><span class="input-name">Hockett Assessed Count</span><span class="input-table">Language Candidate</span></span>
-          <span class="input-en">Count of hockett assessments whose language candidate is this one.</span>
+          <span class="input-en">Count of hockett assessments whose language candidate is language candidate ID.</span>
         </a>
         <a class="input tone-agg" href="#en-f-languagecandidates-hockettyescount">
           <span class="input-head"><span class="input-glyph">Σ</span><span class="input-name">Hockett Yes Count</span><span class="input-table">Language Candidate</span></span>
-          <span class="input-en">Sum of is yes flag across all hockett assessments whose language candidate is this one.</span>
+          <span class="input-en">Sum of is yes flag across all hockett assessments whose language candidate is language candidate ID.</span>
         </a>
       </div>
     </details>
@@ -1275,7 +1272,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <summary>Ground truth at the leaves <span class="count">3</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-rel" href="#en-f-hockettassessments-languagecandidate">⇢ Language Candidate <span class="ref-pill-tbl">Hockett Assessment</span></a>
-        <a class="ref-pill tone-raw" href="#en-f-languagecandidates-name">● Name <span class="ref-pill-tbl">Language Candidate</span></a>
+        <span class="ref-pill tone-raw">● Language Candidate ID <span class="ref-pill-tbl">Language Candidate</span></span>
         <a class="ref-pill tone-raw" href="#en-f-hockettassessments-verdict">● Verdict <span class="ref-pill-tbl">Hockett Assessment</span></a>
       </div>
     </details>
@@ -1309,7 +1306,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <div class="prov-grid">
         <a class="input tone-agg" href="#en-f-languagecandidates-hockettassessedcount">
           <span class="input-head"><span class="input-glyph">Σ</span><span class="input-name">Hockett Assessed Count</span><span class="input-table">Language Candidate</span></span>
-          <span class="input-en">Count of hockett assessments whose language candidate is this one.</span>
+          <span class="input-en">Count of hockett assessments whose language candidate is language candidate ID.</span>
         </a>
         <a class="input tone-calc" href="#en-f-languagecandidates-predictedanswer">
           <span class="input-head"><span class="input-glyph">ƒ</span><span class="input-name">Predicted Answer</span><span class="input-table">Language Candidate</span></span>
@@ -1317,7 +1314,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         </a>
         <a class="input tone-agg" href="#en-f-languagecandidates-hockettyescount">
           <span class="input-head"><span class="input-glyph">Σ</span><span class="input-name">Hockett Yes Count</span><span class="input-table">Language Candidate</span></span>
-          <span class="input-en">Sum of is yes flag across all hockett assessments whose language candidate is this one.</span>
+          <span class="input-en">Sum of is yes flag across all hockett assessments whose language candidate is language candidate ID.</span>
         </a>
       </div>
     </details>
@@ -1325,7 +1322,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <summary>Ground truth at the leaves <span class="count">11</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-rel" href="#en-f-hockettassessments-languagecandidate">⇢ Language Candidate <span class="ref-pill-tbl">Hockett Assessment</span></a>
-        <a class="ref-pill tone-raw" href="#en-f-languagecandidates-name">● Name <span class="ref-pill-tbl">Language Candidate</span></a>
+        <span class="ref-pill tone-raw">● Language Candidate ID <span class="ref-pill-tbl">Language Candidate</span></span>
         <a class="ref-pill tone-raw" href="#en-f-languagecandidates-hassyntax">● Has Syntax <span class="ref-pill-tbl">Language Candidate</span></a>
         <a class="ref-pill tone-raw" href="#en-f-languagecandidates-isparsed">● Is Parsed <span class="ref-pill-tbl">Language Candidate</span></a>
         <a class="ref-pill tone-raw" href="#en-f-languagecandidates-distancefromconcept">● Distance From Concept <span class="ref-pill-tbl">Language Candidate</span></a>
@@ -1634,10 +1631,10 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The design feature's name, as Hockett gives it.</p>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">2 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+1 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
-        <a class="ref-pill tone-agg" href="#en-f-hockettfeatures-assessmentcount">Σ Assessment Count <span class="ref-pill-tbl">Hockett Feature</span></a>
-        <a class="ref-pill tone-agg" href="#en-f-hockettfeatures-yescount">Σ Yes Count <span class="ref-pill-tbl">Hockett Feature</span></a>
+        <a class="ref-pill tone-lookup" href="#en-f-hockettassessments-hockettfeaturename">↗ Hockett Feature Name <span class="ref-pill-tbl">Hockett Assessment</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-hockettassessments-name">Name <span class="ref-pill-tbl">Hockett Assessment</span></a>
       </div>
     </details>
     </article>
@@ -1694,11 +1691,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">Count of <a class="ref" href="#en-t-hockettassessments">hockett assessments</a> whose <a class="ref" href="#en-f-hockettassessments-hockettfeature">hockett feature</a> is this one.</p>
+        <p class="view-body">Count of <a class="ref" href="#en-t-hockettassessments">hockett assessments</a> whose <a class="ref" href="#en-f-hockettassessments-hockettfeature">hockett feature</a> is hockett feature ID.</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>COUNTIFS(<a class="fx-chip" href="#en-f-hockettassessments-hockettfeature">Hockett Feature</a>, <a class="fx-chip" href="#en-f-hockettfeatures-name">Name</a>)</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>COUNTIFS(<a class="fx-chip" href="#en-f-hockettassessments-hockettfeature">Hockett Feature</a>, <span class="fx-chip">Hockett Feature ID</span>)</div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
@@ -1708,17 +1705,17 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Hockett Feature</span><span class="input-table">Hockett Assessment</span></span>
           <span class="input-en muted">FK to the design feature being applied.</span>
         </a>
-        <a class="input tone-raw" href="#en-f-hockettfeatures-name">
-          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Name</span><span class="input-table">Hockett Feature</span></span>
-          <span class="input-en muted">The design feature's name, as Hockett gives it.</span>
-        </a>
+        <span class="input input-static tone-raw">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Hockett Feature ID</span><span class="input-table">Hockett Feature</span></span>
+          <span class="input-en muted">Ground truth · string</span>
+        </span>
       </div>
     </details>
     <details class="prov prov-leaves elem elem-inputs">
       <summary>Ground truth at the leaves <span class="count">2</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-rel" href="#en-f-hockettassessments-hockettfeature">⇢ Hockett Feature <span class="ref-pill-tbl">Hockett Assessment</span></a>
-        <a class="ref-pill tone-raw" href="#en-f-hockettfeatures-name">● Name <span class="ref-pill-tbl">Hockett Feature</span></a>
+        <span class="ref-pill tone-raw">● Hockett Feature ID <span class="ref-pill-tbl">Hockett Feature</span></span>
       </div>
     </details>
     </article>
@@ -1739,11 +1736,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">Sum of <a class="ref" href="#en-f-hockettassessments-isyesflag">is yes flag</a> across all <a class="ref" href="#en-t-hockettassessments">hockett assessments</a> whose <a class="ref" href="#en-f-hockettassessments-hockettfeature">hockett feature</a> is this one.</p>
+        <p class="view-body">Sum of <a class="ref" href="#en-f-hockettassessments-isyesflag">is yes flag</a> across all <a class="ref" href="#en-t-hockettassessments">hockett assessments</a> whose <a class="ref" href="#en-f-hockettassessments-hockettfeature">hockett feature</a> is hockett feature ID.</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>SUMIFS(<a class="fx-chip" href="#en-f-hockettassessments-isyesflag">Is Yes Flag</a>, <a class="fx-chip" href="#en-f-hockettassessments-hockettfeature">Hockett Feature</a>, <a class="fx-chip" href="#en-f-hockettfeatures-name">Name</a>)</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>SUMIFS(<a class="fx-chip" href="#en-f-hockettassessments-isyesflag">Is Yes Flag</a>, <a class="fx-chip" href="#en-f-hockettassessments-hockettfeature">Hockett Feature</a>, <span class="fx-chip">Hockett Feature ID</span>)</div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
@@ -1757,10 +1754,10 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Hockett Feature</span><span class="input-table">Hockett Assessment</span></span>
           <span class="input-en muted">FK to the design feature being applied.</span>
         </a>
-        <a class="input tone-raw" href="#en-f-hockettfeatures-name">
-          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Name</span><span class="input-table">Hockett Feature</span></span>
-          <span class="input-en muted">The design feature's name, as Hockett gives it.</span>
-        </a>
+        <span class="input input-static tone-raw">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Hockett Feature ID</span><span class="input-table">Hockett Feature</span></span>
+          <span class="input-en muted">Ground truth · string</span>
+        </span>
       </div>
     </details>
     <details class="prov prov-leaves elem elem-inputs">
@@ -1768,7 +1765,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <div class="prov-pills">
         <a class="ref-pill tone-raw" href="#en-f-hockettassessments-verdict">● Verdict <span class="ref-pill-tbl">Hockett Assessment</span></a>
         <a class="ref-pill tone-rel" href="#en-f-hockettassessments-hockettfeature">⇢ Hockett Feature <span class="ref-pill-tbl">Hockett Assessment</span></a>
-        <a class="ref-pill tone-raw" href="#en-f-hockettfeatures-name">● Name <span class="ref-pill-tbl">Hockett Feature</span></a>
+        <span class="ref-pill tone-raw">● Hockett Feature ID <span class="ref-pill-tbl">Hockett Feature</span></span>
       </div>
     </details>
     </article>
@@ -1819,7 +1816,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <p class="sample-legend">ƒ marks a computed column.</p>
   </details>
 </section>
-<section class="entity" id="en-t-hockettassessments" data-entity="Hockett Assessment" data-links="en-t-languagecandidates en-t-hockettfeatures" data-rules="2">
+<section class="entity" id="en-t-hockettassessments" data-entity="Hockett Assessment" data-links="en-t-languagecandidates en-t-hockettfeatures" data-rules="4">
   <header class="entity-head">
     <h2 class="entity-title">Hockett Assessment</h2>
     <p class="entity-synopsis">A hockett assessment is identified by its <a class="ref" href="#en-f-hockettassessments-name">name</a> and is related to a <a class="ref" href="#en-t-languagecandidates">language candidate</a> and a <a class="ref" href="#en-t-hockettfeatures">hockett feature</a>.</p>
@@ -1829,7 +1826,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="field-glyph" title="Calculated">ƒ</span>
       <span class="field-name">Name</span>
       <span class="pill pill-type">Calculated</span>
-      <span class="pill pill-depth">1 hop from ground truth</span>
+      <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
       <span class="pill pill-dr">DR-16</span>
     </div>
@@ -1837,35 +1834,39 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <p class="view-body">A hockett assessment's <a class="ref" href="#en-f-hockettassessments-name">name</a> is computed as the <a class="ref" href="#en-f-hockettassessments-languagecandidate">language candidate</a>, followed by “ / ”, followed by the <a class="ref" href="#en-f-hockettassessments-hockettfeature">hockett feature</a>.</p>
+        <p class="view-body">A hockett assessment's <a class="ref" href="#en-f-hockettassessments-name">name</a> is computed as the <a class="ref" href="#en-f-hockettassessments-languagecandidatename">language candidate name</a>, followed by “ / ”, followed by the <a class="ref" href="#en-f-hockettassessments-hockettfeaturename">hockett feature name</a>.</p>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">(<a class="ref" href="#en-f-hockettassessments-languagecandidate">language candidate</a> joined with &quot; / &quot;) joined with <a class="ref" href="#en-f-hockettassessments-hockettfeature">hockett feature</a>.</p>
+        <p class="view-body">(<a class="ref" href="#en-f-hockettassessments-languagecandidatename">language candidate name</a> joined with &quot; / &quot;) joined with <a class="ref" href="#en-f-hockettassessments-hockettfeaturename">hockett feature name</a>.</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span><a class="fx-chip" href="#en-f-hockettassessments-languagecandidate">Language Candidate</a> &amp; &quot; / &quot; &amp; <a class="fx-chip" href="#en-f-hockettassessments-hockettfeature">Hockett Feature</a></div>
+        <div class="view-body fx"><span class="fx-eq">= </span><a class="fx-chip" href="#en-f-hockettassessments-languagecandidatename">Language Candidate Name</a> &amp; &quot; / &quot; &amp; <a class="fx-chip" href="#en-f-hockettassessments-hockettfeaturename">Hockett Feature Name</a></div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
       <summary>Inputs <span class="count">2</span> <span class="prov-hint">fields this rule reads</span></summary>
       <div class="prov-grid">
-        <a class="input tone-rel" href="#en-f-hockettassessments-languagecandidate">
-          <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Language Candidate</span><span class="input-table">Hockett Assessment</span></span>
-          <span class="input-en muted">FK to the candidate being assessed.</span>
+        <a class="input tone-lookup" href="#en-f-hockettassessments-languagecandidatename">
+          <span class="input-head"><span class="input-glyph">↗</span><span class="input-name">Language Candidate Name</span><span class="input-table">Hockett Assessment</span></span>
+          <span class="input-en">The name of the linked language candidate.</span>
         </a>
-        <a class="input tone-rel" href="#en-f-hockettassessments-hockettfeature">
-          <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Hockett Feature</span><span class="input-table">Hockett Assessment</span></span>
-          <span class="input-en muted">FK to the design feature being applied.</span>
+        <a class="input tone-lookup" href="#en-f-hockettassessments-hockettfeaturename">
+          <span class="input-head"><span class="input-glyph">↗</span><span class="input-name">Hockett Feature Name</span><span class="input-table">Hockett Assessment</span></span>
+          <span class="input-en">The name of the linked hockett feature.</span>
         </a>
       </div>
     </details>
     <details class="prov prov-leaves elem elem-inputs">
-      <summary>Ground truth at the leaves <span class="count">2</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <summary>Ground truth at the leaves <span class="count">6</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-languagecandidates-name">● Name <span class="ref-pill-tbl">Language Candidate</span></a>
         <a class="ref-pill tone-rel" href="#en-f-hockettassessments-languagecandidate">⇢ Language Candidate <span class="ref-pill-tbl">Hockett Assessment</span></a>
+        <span class="ref-pill tone-raw">● Language Candidate ID <span class="ref-pill-tbl">Language Candidate</span></span>
+        <a class="ref-pill tone-raw" href="#en-f-hockettfeatures-name">● Name <span class="ref-pill-tbl">Hockett Feature</span></a>
         <a class="ref-pill tone-rel" href="#en-f-hockettassessments-hockettfeature">⇢ Hockett Feature <span class="ref-pill-tbl">Hockett Assessment</span></a>
+        <span class="ref-pill tone-raw">● Hockett Feature ID <span class="ref-pill-tbl">Hockett Feature</span></span>
       </div>
     </details>
     </article>
@@ -1881,14 +1882,15 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <p class="gt-body">A pointer to <a href="#en-t-languagecandidates">Language Candidate</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
     </div>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">3 direct</span> <span class="count count-muted">+3 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">3 direct</span> <span class="count count-muted">+4 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-agg" href="#en-f-languagecandidates-hockettassessedcount">Σ Hockett Assessed Count <span class="ref-pill-tbl">Language Candidate</span></a>
         <a class="ref-pill tone-agg" href="#en-f-languagecandidates-hockettyescount">Σ Hockett Yes Count <span class="ref-pill-tbl">Language Candidate</span></a>
-        <a class="ref-pill tone-calc" href="#en-f-hockettassessments-name">ƒ Name <span class="ref-pill-tbl">Hockett Assessment</span></a>
+        <a class="ref-pill tone-lookup" href="#en-f-hockettassessments-languagecandidatename">↗ Language Candidate Name <span class="ref-pill-tbl">Hockett Assessment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-languagecandidates-ishockettassessed">Is Hockett Assessed <span class="ref-pill-tbl">Language Candidate</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-languagecandidates-hockettscore">Hockett Score <span class="ref-pill-tbl">Language Candidate</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-languagecandidates-hockettvsgate">Hockett Vs Gate <span class="ref-pill-tbl">Language Candidate</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-hockettassessments-name">Name <span class="ref-pill-tbl">Hockett Assessment</span></a>
       </div>
     </details>
     </article>
@@ -1904,11 +1906,124 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <p class="gt-body">A pointer to <a href="#en-t-hockettfeatures">Hockett Feature</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
     </div>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">3 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">3 direct</span> <span class="count count-muted">+1 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-agg" href="#en-f-hockettfeatures-assessmentcount">Σ Assessment Count <span class="ref-pill-tbl">Hockett Feature</span></a>
         <a class="ref-pill tone-agg" href="#en-f-hockettfeatures-yescount">Σ Yes Count <span class="ref-pill-tbl">Hockett Feature</span></a>
+        <a class="ref-pill tone-lookup" href="#en-f-hockettassessments-hockettfeaturename">↗ Hockett Feature Name <span class="ref-pill-tbl">Hockett Assessment</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-hockettassessments-name">Name <span class="ref-pill-tbl">Hockett Assessment</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-lookup" id="en-f-hockettassessments-languagecandidatename" data-entity="Hockett Assessment" data-field="Language Candidate Name">
+    <div class="field-head">
+      <span class="field-glyph" title="Lookup">↗</span>
+      <span class="field-name">Language Candidate Name</span>
+      <span class="pill pill-type">Lookup</span>
+      <span class="pill pill-depth">1 hop from ground truth</span>
+      <span class="pill pill-muted">string</span>
+      <span class="pill pill-dr">DR-17</span>
+    </div>
+    <p class="field-note elem elem-desc">The assessed candidate's name.</p>
+    <div class="narr-views">
+      <div class="view elem elem-rulespeak">
+        <span class="view-label">In Docs</span>
+        <p class="view-body">A hockett assessment's <a class="ref" href="#en-f-hockettassessments-languagecandidatename">language candidate name</a> — taken from the linked <a class="ref" href="#en-f-hockettassessments-languagecandidate">language candidate</a>.</p>
+      </div>
+      <div class="view elem elem-english">
+        <span class="view-label">In plain words</span>
+        <p class="view-body">The <a class="ref" href="#en-f-languagecandidates-name">name</a> of the linked <a class="ref" href="#en-f-hockettassessments-languagecandidate">language candidate</a>.</p>
+      </div>
+      <div class="view elem elem-formula">
+        <span class="view-label">As a formula</span>
+        <div class="view-body fx"><span class="fx-eq">= </span>INDEX(<a class="fx-chip" href="#en-f-languagecandidates-name">Name</a>, MATCH(<a class="fx-chip" href="#en-f-hockettassessments-languagecandidate">Language Candidate</a>, <span class="fx-chip">Language Candidate ID</span>, 0))</div>
+      </div>
+    </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">3</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <a class="input tone-raw" href="#en-f-languagecandidates-name">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Name</span><span class="input-table">Language Candidate</span></span>
+          <span class="input-en muted">Name of the language candidate being classified.</span>
+        </a>
+        <a class="input tone-rel" href="#en-f-hockettassessments-languagecandidate">
+          <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Language Candidate</span><span class="input-table">Hockett Assessment</span></span>
+          <span class="input-en muted">FK to the candidate being assessed.</span>
+        </a>
+        <span class="input input-static tone-raw">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Language Candidate ID</span><span class="input-table">Language Candidate</span></span>
+          <span class="input-en muted">Ground truth · string</span>
+        </span>
+      </div>
+    </details>
+    <details class="prov prov-consumers elem elem-consumers">
+      <summary>Consumers <span class="count">1 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-hockettassessments-name">ƒ Name <span class="ref-pill-tbl">Hockett Assessment</span></a>
+      </div>
+    </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">3</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-languagecandidates-name">● Name <span class="ref-pill-tbl">Language Candidate</span></a>
+        <a class="ref-pill tone-rel" href="#en-f-hockettassessments-languagecandidate">⇢ Language Candidate <span class="ref-pill-tbl">Hockett Assessment</span></a>
+        <span class="ref-pill tone-raw">● Language Candidate ID <span class="ref-pill-tbl">Language Candidate</span></span>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-lookup" id="en-f-hockettassessments-hockettfeaturename" data-entity="Hockett Assessment" data-field="Hockett Feature Name">
+    <div class="field-head">
+      <span class="field-glyph" title="Lookup">↗</span>
+      <span class="field-name">Hockett Feature Name</span>
+      <span class="pill pill-type">Lookup</span>
+      <span class="pill pill-depth">1 hop from ground truth</span>
+      <span class="pill pill-muted">string</span>
+      <span class="pill pill-dr">DR-18</span>
+    </div>
+    <p class="field-note elem elem-desc">The assessed feature's name.</p>
+    <div class="narr-views">
+      <div class="view elem elem-rulespeak">
+        <span class="view-label">In Docs</span>
+        <p class="view-body">A hockett assessment's <a class="ref" href="#en-f-hockettassessments-hockettfeaturename">hockett feature name</a> — taken from the linked <a class="ref" href="#en-f-hockettassessments-hockettfeature">hockett feature</a>.</p>
+      </div>
+      <div class="view elem elem-english">
+        <span class="view-label">In plain words</span>
+        <p class="view-body">The <a class="ref" href="#en-f-hockettfeatures-name">name</a> of the linked <a class="ref" href="#en-f-hockettassessments-hockettfeature">hockett feature</a>.</p>
+      </div>
+      <div class="view elem elem-formula">
+        <span class="view-label">As a formula</span>
+        <div class="view-body fx"><span class="fx-eq">= </span>INDEX(<a class="fx-chip" href="#en-f-hockettfeatures-name">Name</a>, MATCH(<a class="fx-chip" href="#en-f-hockettassessments-hockettfeature">Hockett Feature</a>, <span class="fx-chip">Hockett Feature ID</span>, 0))</div>
+      </div>
+    </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">3</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <a class="input tone-raw" href="#en-f-hockettfeatures-name">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Name</span><span class="input-table">Hockett Feature</span></span>
+          <span class="input-en muted">The design feature's name, as Hockett gives it.</span>
+        </a>
+        <a class="input tone-rel" href="#en-f-hockettassessments-hockettfeature">
+          <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Hockett Feature</span><span class="input-table">Hockett Assessment</span></span>
+          <span class="input-en muted">FK to the design feature being applied.</span>
+        </a>
+        <span class="input input-static tone-raw">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Hockett Feature ID</span><span class="input-table">Hockett Feature</span></span>
+          <span class="input-en muted">Ground truth · string</span>
+        </span>
+      </div>
+    </details>
+    <details class="prov prov-consumers elem elem-consumers">
+      <summary>Consumers <span class="count">1 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-calc" href="#en-f-hockettassessments-name">ƒ Name <span class="ref-pill-tbl">Hockett Assessment</span></a>
+      </div>
+    </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">3</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-hockettfeatures-name">● Name <span class="ref-pill-tbl">Hockett Feature</span></a>
+        <a class="ref-pill tone-rel" href="#en-f-hockettassessments-hockettfeature">⇢ Hockett Feature <span class="ref-pill-tbl">Hockett Assessment</span></a>
+        <span class="ref-pill tone-raw">● Hockett Feature ID <span class="ref-pill-tbl">Hockett Feature</span></span>
       </div>
     </details>
     </article>
@@ -1965,7 +2080,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-17</span>
+      <span class="pill pill-dr">DR-19</span>
     </div>
     <p class="field-note elem elem-desc">1 when the verdict is an outright Yes, else 0. Summed by the rollups on LanguageCandidates and HockettFeatures.</p>
     <div class="narr-views">
@@ -2013,6 +2128,8 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <table class="sample-table">
       <thead><tr>
         <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Language Candidate Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Hockett Feature Name<span class="sample-fx">ƒ</span></th>
         <th>Verdict</th>
         <th>Verbatim Assessment</th>
         <th>Source Citation</th>
@@ -2022,6 +2139,8 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <tbody>
         <tr>
           <td class="sample-derived">Honeybee Waggle Dance / Vocal-Auditory Channel</td>
+          <td class="sample-derived">Honeybee Waggle Dance</td>
+          <td class="sample-derived">Vocal-Auditory Channel</td>
           <td>No</td>
           <td>No</td>
           <td>Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column &quot;Bee dancing&quot;.</td>
@@ -2030,6 +2149,8 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         </tr>
         <tr>
           <td class="sample-derived">Honeybee Waggle Dance / Broadcast Transmission And Directional Reception</td>
+          <td class="sample-derived">Honeybee Waggle Dance</td>
+          <td class="sample-derived">Broadcast Transmission And Directional Reception</td>
           <td>Yes</td>
           <td>Yes</td>
           <td>Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column &quot;Bee dancing&quot;.</td>
@@ -2038,6 +2159,8 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         </tr>
         <tr>
           <td class="sample-derived">Honeybee Waggle Dance / Rapid Fading</td>
+          <td class="sample-derived">Honeybee Waggle Dance</td>
+          <td class="sample-derived">Rapid Fading</td>
           <td>Unknown</td>
           <td>?</td>
           <td>Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column &quot;Bee dancing&quot;.</td>

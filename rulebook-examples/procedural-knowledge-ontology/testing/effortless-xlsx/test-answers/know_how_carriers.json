@@ -522,8 +522,8 @@
     "must_be_relearned_if_holder_leaves": true,
     "is_overlooked_living_holder": false,
     "transfer_stops_without_veteran": false,
-    "dependency_community": null,
-    "builds_on_same_community_know_how": false,
+    "dependency_community": "plant-maintenance-guild",
+    "builds_on_same_community_know_how": true,
     "lost_accumulation_years": 0,
     "is_delegated_to_unfit_source": false
   },
@@ -570,8 +570,8 @@
     "must_be_relearned_if_holder_leaves": true,
     "is_overlooked_living_holder": true,
     "transfer_stops_without_veteran": true,
-    "dependency_community": null,
-    "builds_on_same_community_know_how": false,
+    "dependency_community": "plant-maintenance-guild",
+    "builds_on_same_community_know_how": true,
     "lost_accumulation_years": 0,
     "is_delegated_to_unfit_source": false
   },

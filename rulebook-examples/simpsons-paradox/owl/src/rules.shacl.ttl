@@ -58,7 +58,7 @@ effortless-ntwf-shapes:AllocationSweep_NSweepA a sh:NodeShape ;
     $this a effortless-ntwf:AllocationSweep .
     OPTIONAL { $this effortless-ntwf:allocFractionA ?alloc_fraction_a . }
     OPTIONAL { $this effortless-ntwf:nSweepStratumTotal ?n_sweep_stratum_total . }
-                BIND(ROUND((?n_sweep_stratum_total * ?alloc_fraction_a)) AS ?_result)
+                BIND(ROUND((COALESCE(?n_sweep_stratum_total, 0) * COALESCE(?alloc_fraction_a, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -77,7 +77,7 @@ effortless-ntwf-shapes:AllocationSweep_NSweepB a sh:NodeShape ;
     $this a effortless-ntwf:AllocationSweep .
     OPTIONAL { $this effortless-ntwf:nSweepA ?n_sweep_a . }
     OPTIONAL { $this effortless-ntwf:nSweepStratumTotal ?n_sweep_stratum_total . }
-                BIND((?n_sweep_stratum_total - ?n_sweep_a) AS ?_result)
+                BIND((COALESCE(?n_sweep_stratum_total, 0) - COALESCE(?n_sweep_a, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -213,7 +213,7 @@ effortless-ntwf-shapes:AllocationSweep_SweepPooledRateA a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:nFixedA ?n_fixed_a . }
     OPTIONAL { $this effortless-ntwf:nSweepA ?n_sweep_a . }
     OPTIONAL { $this effortless-ntwf:sweepRateA ?sweep_rate_a . }
-                BIND(IF(COALESCE((COALESCE((?n_sweep_a + ?n_fixed_a), 0) = 0), false), "", xsd:double(((?n_sweep_a * ?sweep_rate_a) + (?n_fixed_a * ?fixed_rate_a)) / (?n_sweep_a + ?n_fixed_a))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE((COALESCE(?n_sweep_a, 0) + COALESCE(?n_fixed_a, 0)), 0) = 0), false), "", xsd:double(((COALESCE(?n_sweep_a, 0) * COALESCE(?sweep_rate_a, 0)) + (COALESCE(?n_fixed_a, 0) * COALESCE(?fixed_rate_a, 0))) / (COALESCE(?n_sweep_a, 0) + COALESCE(?n_fixed_a, 0)))) AS ?_result)
             }
         """ ;
     ] .
@@ -235,7 +235,7 @@ effortless-ntwf-shapes:AllocationSweep_SweepPooledRateB a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:nFixedB ?n_fixed_b . }
     OPTIONAL { $this effortless-ntwf:nSweepB ?n_sweep_b . }
     OPTIONAL { $this effortless-ntwf:sweepRateB ?sweep_rate_b . }
-                BIND(IF(COALESCE((COALESCE((?n_sweep_b + ?n_fixed_b), 0) = 0), false), "", xsd:double(((?n_sweep_b * ?sweep_rate_b) + (?n_fixed_b * ?fixed_rate_b)) / (?n_sweep_b + ?n_fixed_b))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE((COALESCE(?n_sweep_b, 0) + COALESCE(?n_fixed_b, 0)), 0) = 0), false), "", xsd:double(((COALESCE(?n_sweep_b, 0) * COALESCE(?sweep_rate_b, 0)) + (COALESCE(?n_fixed_b, 0) * COALESCE(?fixed_rate_b, 0))) / (COALESCE(?n_sweep_b, 0) + COALESCE(?n_fixed_b, 0)))) AS ?_result)
             }
         """ ;
     ] .
@@ -255,7 +255,7 @@ effortless-ntwf-shapes:AllocationSweep_SweepPooledGap a sh:NodeShape ;
     $this a effortless-ntwf:AllocationSweep .
     OPTIONAL { $this effortless-ntwf:sweepPooledRateA ?sweep_pooled_rate_a . OPTIONAL { ?sweep_pooled_rate_a erb:key ?sweep_pooled_rate_a__key . } }
     OPTIONAL { $this effortless-ntwf:sweepPooledRateB ?sweep_pooled_rate_b . }
-                BIND(IF(COALESCE((COALESCE(COALESCE(?sweep_pooled_rate_a__key, COALESCE(IF(isIRI(?sweep_pooled_rate_a), REPLACE(STR(?sweep_pooled_rate_a), "^.*[#/]", ""), STR(?sweep_pooled_rate_a)), "")), 0) = ""), false), "", (?sweep_pooled_rate_a - ?sweep_pooled_rate_b)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(COALESCE(?sweep_pooled_rate_a__key, COALESCE(IF(isIRI(?sweep_pooled_rate_a), REPLACE(STR(?sweep_pooled_rate_a), "^.*[#/]", ""), STR(?sweep_pooled_rate_a)), "")), 0) = ""), false), "", (COALESCE(?sweep_pooled_rate_a, 0) - COALESCE(?sweep_pooled_rate_b, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -294,7 +294,7 @@ effortless-ntwf-shapes:AllocationSweep_AllocationDistortionWitness a sh:NodeShap
     $this a effortless-ntwf:AllocationSweep .
     OPTIONAL { $this effortless-ntwf:sweepCorrectedGap ?sweep_corrected_gap . }
     OPTIONAL { $this effortless-ntwf:sweepPooledGap ?sweep_pooled_gap . OPTIONAL { ?sweep_pooled_gap erb:key ?sweep_pooled_gap__key . } }
-                BIND(IF(COALESCE((COALESCE(COALESCE(?sweep_pooled_gap__key, COALESCE(IF(isIRI(?sweep_pooled_gap), REPLACE(STR(?sweep_pooled_gap), "^.*[#/]", ""), STR(?sweep_pooled_gap)), "")), 0) = ""), false), "", (?sweep_pooled_gap - ?sweep_corrected_gap)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(COALESCE(?sweep_pooled_gap__key, COALESCE(IF(isIRI(?sweep_pooled_gap), REPLACE(STR(?sweep_pooled_gap), "^.*[#/]", ""), STR(?sweep_pooled_gap)), "")), 0) = ""), false), "", (COALESCE(?sweep_pooled_gap, 0) - COALESCE(?sweep_corrected_gap, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -513,7 +513,7 @@ effortless-ntwf-shapes:CaseCells_CellSuccessRate a sh:NodeShape ;
     $this a effortless-ntwf:CaseCells .
     OPTIONAL { $this effortless-ntwf:cases ?cases . }
     OPTIONAL { $this effortless-ntwf:successes ?successes . }
-                BIND(IF(COALESCE((COALESCE(?cases, 0) = 0), false), 0, xsd:double(?successes / ?cases)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?cases, 0) = 0), false), 0, xsd:double(COALESCE(?successes, 0) / ?cases)) AS ?_result)
             }
         """ ;
     ] .
@@ -568,7 +568,7 @@ effortless-ntwf-shapes:CaseCells_TreatmentExposureFraction a sh:NodeShape ;
     $this a effortless-ntwf:CaseCells .
     OPTIONAL { $this effortless-ntwf:cases ?cases . }
     OPTIONAL { $this effortless-ntwf:totalCasesForTreatment ?total_cases_for_treatment . }
-                BIND(IF(COALESCE((COALESCE(?total_cases_for_treatment, 0) = 0), false), "", xsd:double(?cases / ?total_cases_for_treatment)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?total_cases_for_treatment, 0) = 0), false), "", xsd:double(COALESCE(?cases, 0) / ?total_cases_for_treatment)) AS ?_result)
             }
         """ ;
     ] .
@@ -903,7 +903,7 @@ effortless-ntwf-shapes:ConfounderDistortionTimeline_TypeDFraction a sh:NodeShape
     $this a effortless-ntwf:ConfounderDistortionTimeline .
     OPTIONAL { $this effortless-ntwf:studyCount ?study_count . OPTIONAL { ?study_count erb:key ?study_count__key . } }
     OPTIONAL { $this effortless-ntwf:typeDCount ?type_d_count . }
-                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?study_count__key, COALESCE(IF(isIRI(?study_count), REPLACE(STR(?study_count), "^.*[#/]", ""), STR(?study_count)), "")), 0) = ""), false) || COALESCE((COALESCE(?study_count, 0) = 0), false)), false), "", xsd:double(?type_d_count / ?study_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?study_count__key, COALESCE(IF(isIRI(?study_count), REPLACE(STR(?study_count), "^.*[#/]", ""), STR(?study_count)), "")), 0) = ""), false) || COALESCE((COALESCE(?study_count, 0) = 0), false)), false), "", xsd:double(COALESCE(?type_d_count, 0) / ?study_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -924,7 +924,7 @@ effortless-ntwf-shapes:ConfounderDistortionTimeline_SignFlipFraction a sh:NodeSh
     $this a effortless-ntwf:ConfounderDistortionTimeline .
     OPTIONAL { $this effortless-ntwf:signFlipCount ?sign_flip_count . }
     OPTIONAL { $this effortless-ntwf:studyCount ?study_count . OPTIONAL { ?study_count erb:key ?study_count__key . } }
-                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?study_count__key, COALESCE(IF(isIRI(?study_count), REPLACE(STR(?study_count), "^.*[#/]", ""), STR(?study_count)), "")), 0) = ""), false) || COALESCE((COALESCE(?study_count, 0) = 0), false)), false), "", xsd:double(?sign_flip_count / ?study_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?study_count__key, COALESCE(IF(isIRI(?study_count), REPLACE(STR(?study_count), "^.*[#/]", ""), STR(?study_count)), "")), 0) = ""), false) || COALESCE((COALESCE(?study_count, 0) = 0), false)), false), "", xsd:double(COALESCE(?sign_flip_count, 0) / ?study_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -945,7 +945,7 @@ effortless-ntwf-shapes:ConfounderDistortionTimeline_MeanSignalPurity a sh:NodeSh
     $this a effortless-ntwf:ConfounderDistortionTimeline .
     OPTIONAL { $this effortless-ntwf:studyCount ?study_count . OPTIONAL { ?study_count erb:key ?study_count__key . } }
     OPTIONAL { $this effortless-ntwf:sumSignalPurity ?sum_signal_purity . }
-                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?study_count__key, COALESCE(IF(isIRI(?study_count), REPLACE(STR(?study_count), "^.*[#/]", ""), STR(?study_count)), "")), 0) = ""), false) || COALESCE((COALESCE(?study_count, 0) = 0), false)), false), "", xsd:double(?sum_signal_purity / ?study_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?study_count__key, COALESCE(IF(isIRI(?study_count), REPLACE(STR(?study_count), "^.*[#/]", ""), STR(?study_count)), "")), 0) = ""), false) || COALESCE((COALESCE(?study_count, 0) = 0), false)), false), "", xsd:double(COALESCE(?sum_signal_purity, 0) / ?study_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -966,7 +966,7 @@ effortless-ntwf-shapes:ConfounderDistortionTimeline_MeanAllocationDistortion a s
     $this a effortless-ntwf:ConfounderDistortionTimeline .
     OPTIONAL { $this effortless-ntwf:studyCount ?study_count . OPTIONAL { ?study_count erb:key ?study_count__key . } }
     OPTIONAL { $this effortless-ntwf:sumAllocationDistortion ?sum_allocation_distortion . }
-                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?study_count__key, COALESCE(IF(isIRI(?study_count), REPLACE(STR(?study_count), "^.*[#/]", ""), STR(?study_count)), "")), 0) = ""), false) || COALESCE((COALESCE(?study_count, 0) = 0), false)), false), "", xsd:double(?sum_allocation_distortion / ?study_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?study_count__key, COALESCE(IF(isIRI(?study_count), REPLACE(STR(?study_count), "^.*[#/]", ""), STR(?study_count)), "")), 0) = ""), false) || COALESCE((COALESCE(?study_count, 0) = 0), false)), false), "", xsd:double(COALESCE(?sum_allocation_distortion, 0) / ?study_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -1090,7 +1090,7 @@ effortless-ntwf-shapes:ConfounderDistortionTimeline_DriftDirection a sh:NodeShap
     OPTIONAL { $this effortless-ntwf:identityEarliestTypeDFraction ?identity_earliest_type_d_fraction . OPTIONAL { ?identity_earliest_type_d_fraction erb:key ?identity_earliest_type_d_fraction__key . } }
     OPTIONAL { $this effortless-ntwf:identityLatestDecade ?identity_latest_decade . }
     OPTIONAL { $this effortless-ntwf:identityLatestTypeDFraction ?identity_latest_type_d_fraction . OPTIONAL { ?identity_latest_type_d_fraction erb:key ?identity_latest_type_d_fraction__key . } }
-                BIND(IF(COALESCE((COALESCE(?identity_earliest_decade, 0) = COALESCE(?identity_latest_decade, 0)), false), "single-decade", IF(COALESCE((COALESCE((COALESCE(COALESCE(?identity_earliest_type_d_fraction__key, COALESCE(IF(isIRI(?identity_earliest_type_d_fraction), REPLACE(STR(?identity_earliest_type_d_fraction), "^.*[#/]", ""), STR(?identity_earliest_type_d_fraction)), "")), 0) = ""), false) || COALESCE((COALESCE(COALESCE(?identity_latest_type_d_fraction__key, COALESCE(IF(isIRI(?identity_latest_type_d_fraction), REPLACE(STR(?identity_latest_type_d_fraction), "^.*[#/]", ""), STR(?identity_latest_type_d_fraction)), "")), 0) = ""), false)), false), "", IF(COALESCE((COALESCE(?identity_latest_type_d_fraction, 0) > COALESCE((?identity_earliest_type_d_fraction + 0.05), 0)), false), "rising", IF(COALESCE((COALESCE(?identity_latest_type_d_fraction, 0) < COALESCE((?identity_earliest_type_d_fraction - 0.05), 0)), false), "falling", "flat")))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?identity_earliest_decade, 0) = COALESCE(?identity_latest_decade, 0)), false), "single-decade", IF(COALESCE((COALESCE((COALESCE(COALESCE(?identity_earliest_type_d_fraction__key, COALESCE(IF(isIRI(?identity_earliest_type_d_fraction), REPLACE(STR(?identity_earliest_type_d_fraction), "^.*[#/]", ""), STR(?identity_earliest_type_d_fraction)), "")), 0) = ""), false) || COALESCE((COALESCE(COALESCE(?identity_latest_type_d_fraction__key, COALESCE(IF(isIRI(?identity_latest_type_d_fraction), REPLACE(STR(?identity_latest_type_d_fraction), "^.*[#/]", ""), STR(?identity_latest_type_d_fraction)), "")), 0) = ""), false)), false), "", IF(COALESCE((COALESCE(?identity_latest_type_d_fraction, 0) > COALESCE((COALESCE(?identity_earliest_type_d_fraction, 0) + 0.05), 0)), false), "rising", IF(COALESCE((COALESCE(?identity_latest_type_d_fraction, 0) < COALESCE((COALESCE(?identity_earliest_type_d_fraction, 0) - 0.05), 0)), false), "falling", "flat")))) AS ?_result)
             }
         """ ;
     ] .
@@ -1175,7 +1175,7 @@ effortless-ntwf-shapes:CorpusBalance_TotalStudyCount a sh:NodeShape ;
     $this a effortless-ntwf:CorpusBalance .
     OPTIONAL { $this effortless-ntwf:controlStudyCount ?control_study_count . }
     OPTIONAL { $this effortless-ntwf:simpsonStudyCount ?simpson_study_count . }
-                BIND(ROUND((?simpson_study_count + ?control_study_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?simpson_study_count, 0) + COALESCE(?control_study_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -1245,7 +1245,7 @@ effortless-ntwf-shapes:CorpusBalance_ControlFraction a sh:NodeShape ;
     $this a effortless-ntwf:CorpusBalance .
     OPTIONAL { $this effortless-ntwf:controlStudyCount ?control_study_count . }
     OPTIONAL { $this effortless-ntwf:totalStudyCount ?total_study_count . }
-                BIND(IF(COALESCE((COALESCE(?total_study_count, 0) = 0), false), 0, xsd:double(?control_study_count / ?total_study_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?total_study_count, 0) = 0), false), 0, xsd:double(COALESCE(?control_study_count, 0) / ?total_study_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -1568,7 +1568,7 @@ effortless-ntwf-shapes:CorpusCatalogSummary_TypePredictionMatchRate a sh:NodeSha
     $this a effortless-ntwf:CorpusCatalogSummary .
     OPTIONAL { $this effortless-ntwf:importedCount ?imported_count . }
     OPTIONAL { $this effortless-ntwf:typePredictionMatchCount ?type_prediction_match_count . }
-                BIND(IF(COALESCE((COALESCE(?imported_count, 0) = 0), false), "", xsd:double(?type_prediction_match_count / ?imported_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?imported_count, 0) = 0), false), "", xsd:double(COALESCE(?type_prediction_match_count, 0) / ?imported_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -1588,7 +1588,7 @@ effortless-ntwf-shapes:CorpusCatalogSummary_SignFlipPredictionMatchRate a sh:Nod
     $this a effortless-ntwf:CorpusCatalogSummary .
     OPTIONAL { $this effortless-ntwf:signFlipPredictionEligibleCount ?sign_flip_prediction_eligible_count . }
     OPTIONAL { $this effortless-ntwf:signFlipPredictionMatchCount ?sign_flip_prediction_match_count . }
-                BIND(IF(COALESCE((COALESCE(?sign_flip_prediction_eligible_count, 0) = 0), false), "", xsd:double(?sign_flip_prediction_match_count / ?sign_flip_prediction_eligible_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?sign_flip_prediction_eligible_count, 0) = 0), false), "", xsd:double(COALESCE(?sign_flip_prediction_match_count, 0) / ?sign_flip_prediction_eligible_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -1635,7 +1635,7 @@ effortless-ntwf-shapes:CorpusCatalogSummary_CatalogPredictionWitnessNote a sh:No
     OPTIONAL { $this effortless-ntwf:signFlipPredictionMatchRate ?sign_flip_prediction_match_rate . }
     OPTIONAL { $this effortless-ntwf:typePredictionMatchCount ?type_prediction_match_count . OPTIONAL { ?type_prediction_match_count erb:key ?type_prediction_match_count__key . } }
     OPTIONAL { $this effortless-ntwf:typePredictionMatchRate ?type_prediction_match_rate . }
-                BIND(CONCAT("exact=", COALESCE(COALESCE(?type_prediction_match_count__key, IF(isIRI(?type_prediction_match_count), REPLACE(STR(?type_prediction_match_count), "^.*[#/]", ""), STR(?type_prediction_match_count))), ""), "/", COALESCE(COALESCE(?imported_count__key, IF(isIRI(?imported_count), REPLACE(STR(?imported_count), "^.*[#/]", ""), STR(?imported_count))), ""), " (", COALESCE(IF(isIRI((ROUND((?type_prediction_match_rate * 100) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))), REPLACE(STR((ROUND((?type_prediction_match_rate * 100) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))), "^.*[#/]", ""), STR((ROUND((?type_prediction_match_rate * 100) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double)))), ""), "%); flipPred=", COALESCE(COALESCE(?sign_flip_prediction_match_count__key, IF(isIRI(?sign_flip_prediction_match_count), REPLACE(STR(?sign_flip_prediction_match_count), "^.*[#/]", ""), STR(?sign_flip_prediction_match_count))), ""), "/", COALESCE(COALESCE(?sign_flip_prediction_eligible_count__key, IF(isIRI(?sign_flip_prediction_eligible_count), REPLACE(STR(?sign_flip_prediction_eligible_count), "^.*[#/]", ""), STR(?sign_flip_prediction_eligible_count))), ""), " (", COALESCE(IF(isIRI((ROUND((?sign_flip_prediction_match_rate * 100) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))), REPLACE(STR((ROUND((?sign_flip_prediction_match_rate * 100) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))), "^.*[#/]", ""), STR((ROUND((?sign_flip_prediction_match_rate * 100) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double)))), ""), "%)") AS ?_result)
+                BIND(CONCAT("exact=", COALESCE(COALESCE(?type_prediction_match_count__key, IF(isIRI(?type_prediction_match_count), REPLACE(STR(?type_prediction_match_count), "^.*[#/]", ""), STR(?type_prediction_match_count))), ""), "/", COALESCE(COALESCE(?imported_count__key, IF(isIRI(?imported_count), REPLACE(STR(?imported_count), "^.*[#/]", ""), STR(?imported_count))), ""), " (", COALESCE(IF(isIRI((ROUND((COALESCE(?type_prediction_match_rate, 0) * 100) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))), REPLACE(STR((ROUND((COALESCE(?type_prediction_match_rate, 0) * 100) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))), "^.*[#/]", ""), STR((ROUND((COALESCE(?type_prediction_match_rate, 0) * 100) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double)))), ""), "%); flipPred=", COALESCE(COALESCE(?sign_flip_prediction_match_count__key, IF(isIRI(?sign_flip_prediction_match_count), REPLACE(STR(?sign_flip_prediction_match_count), "^.*[#/]", ""), STR(?sign_flip_prediction_match_count))), ""), "/", COALESCE(COALESCE(?sign_flip_prediction_eligible_count__key, IF(isIRI(?sign_flip_prediction_eligible_count), REPLACE(STR(?sign_flip_prediction_eligible_count), "^.*[#/]", ""), STR(?sign_flip_prediction_eligible_count))), ""), " (", COALESCE(IF(isIRI((ROUND((COALESCE(?sign_flip_prediction_match_rate, 0) * 100) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))), REPLACE(STR((ROUND((COALESCE(?sign_flip_prediction_match_rate, 0) * 100) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double))), "^.*[#/]", ""), STR((ROUND((COALESCE(?sign_flip_prediction_match_rate, 0) * 100) * STRDT(CONCAT("1e", STR(1)), xsd:double)) / STRDT(CONCAT("1e", STR(1)), xsd:double)))), ""), "%)") AS ?_result)
             }
         """ ;
     ] .
@@ -1992,7 +1992,7 @@ effortless-ntwf-shapes:DomainExpansionTargets_ProjectedCount a sh:NodeShape ;
     $this a effortless-ntwf:DomainExpansionTargets .
     OPTIONAL { $this effortless-ntwf:candidateQueuedCount ?candidate_queued_count . }
     OPTIONAL { $this effortless-ntwf:currentImportedCount ?current_imported_count . }
-                BIND(ROUND((?current_imported_count + ?candidate_queued_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?current_imported_count, 0) + COALESCE(?candidate_queued_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -2011,7 +2011,7 @@ effortless-ntwf-shapes:DomainExpansionTargets_GapCount a sh:NodeShape ;
     $this a effortless-ntwf:DomainExpansionTargets .
     OPTIONAL { $this effortless-ntwf:projectedCount ?projected_count . }
     OPTIONAL { $this effortless-ntwf:targetMinCount ?target_min_count . }
-                BIND(ROUND(IF((0) > ((?target_min_count - ?projected_count)), (0), ((?target_min_count - ?projected_count)))) AS ?_result)
+                BIND(ROUND(IF((0) > ((COALESCE(?target_min_count, 0) - COALESCE(?projected_count, 0))), (0), ((COALESCE(?target_min_count, 0) - COALESCE(?projected_count, 0))))) AS ?_result)
             }
         """ ;
     ] .
@@ -2089,7 +2089,7 @@ effortless-ntwf-shapes:IdentityClusterSummaries_ManifestFlipRate a sh:NodeShape 
     $this a effortless-ntwf:IdentityClusterSummaries .
     OPTIONAL { $this effortless-ntwf:manifestFlipCount ?manifest_flip_count . }
     OPTIONAL { $this effortless-ntwf:studyCount ?study_count . }
-                BIND(IF(COALESCE((COALESCE(?study_count, 0) = 0), false), "", xsd:double(?manifest_flip_count / ?study_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?study_count, 0) = 0), false), "", xsd:double(COALESCE(?manifest_flip_count, 0) / ?study_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -2129,7 +2129,7 @@ effortless-ntwf-shapes:IdentityDomainCells_ManifestFlipRate a sh:NodeShape ;
     $this a effortless-ntwf:IdentityDomainCells .
     OPTIONAL { $this effortless-ntwf:manifestFlipCount ?manifest_flip_count . }
     OPTIONAL { $this effortless-ntwf:studyCount ?study_count . }
-                BIND(IF(COALESCE((COALESCE(?study_count, 0) = 0), false), "", xsd:double(?manifest_flip_count / ?study_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?study_count, 0) = 0), false), "", xsd:double(COALESCE(?manifest_flip_count, 0) / ?study_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -2518,7 +2518,7 @@ effortless-ntwf-shapes:InvariantChecks_UniverseCount a sh:NodeShape ;
     $this a effortless-ntwf:InvariantChecks .
     OPTIONAL { $this effortless-ntwf:failCount ?fail_count . }
     OPTIONAL { $this effortless-ntwf:passCount ?pass_count . }
-                BIND(ROUND((?pass_count + ?fail_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?pass_count, 0) + COALESCE(?fail_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -2940,7 +2940,7 @@ effortless-ntwf-shapes:ModelSummary_StudyCount a sh:NodeShape ;
     $this a effortless-ntwf:ModelSummary .
     OPTIONAL { $this effortless-ntwf:nonReversalCount ?non_reversal_count . }
     OPTIONAL { $this effortless-ntwf:reversalCount ?reversal_count . }
-                BIND(ROUND((?reversal_count + ?non_reversal_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?reversal_count, 0) + COALESCE(?non_reversal_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -3015,7 +3015,7 @@ effortless-ntwf-shapes:ModelSummary_AvgParadoxStrength a sh:NodeShape ;
     $this a effortless-ntwf:ModelSummary .
     OPTIONAL { $this effortless-ntwf:studyCount ?study_count . }
     OPTIONAL { $this effortless-ntwf:totalParadoxStrength ?total_paradox_strength . }
-                BIND(IF(COALESCE((COALESCE(?study_count, 0) = 0), false), "", xsd:double(?total_paradox_strength / ?study_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?study_count, 0) = 0), false), "", xsd:double(COALESCE(?total_paradox_strength, 0) / ?study_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -3235,7 +3235,7 @@ effortless-ntwf-shapes:ModelSummary_TypeAFraction a sh:NodeShape ;
     $this a effortless-ntwf:ModelSummary .
     OPTIONAL { $this effortless-ntwf:studyCount ?study_count . }
     OPTIONAL { $this effortless-ntwf:typeACount ?type_a_count . }
-                BIND(IF(COALESCE((COALESCE(?study_count, 0) = 0), false), "", xsd:double(?type_a_count / ?study_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?study_count, 0) = 0), false), "", xsd:double(COALESCE(?type_a_count, 0) / ?study_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -3277,7 +3277,7 @@ effortless-ntwf-shapes:ModelSummary_DistortionOnlyCount a sh:NodeShape ;
     $this a effortless-ntwf:ModelSummary .
     OPTIONAL { $this effortless-ntwf:cAmplificationCount ?c_amplification_count . }
     OPTIONAL { $this effortless-ntwf:cCompressionCount ?c_compression_count . }
-                BIND(ROUND((?c_amplification_count + ?c_compression_count)) AS ?_result)
+                BIND(ROUND((COALESCE(?c_amplification_count, 0) + COALESCE(?c_compression_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -3439,7 +3439,7 @@ effortless-ntwf-shapes:ModelSummary_SweepCorrectedGapRange a sh:NodeShape ;
     $this a effortless-ntwf:ModelSummary .
     OPTIONAL { $this effortless-ntwf:sweepCorrectedGapMax ?sweep_corrected_gap_max . OPTIONAL { ?sweep_corrected_gap_max erb:key ?sweep_corrected_gap_max__key . } }
     OPTIONAL { $this effortless-ntwf:sweepCorrectedGapMin ?sweep_corrected_gap_min . }
-                BIND(IF(COALESCE((COALESCE(COALESCE(?sweep_corrected_gap_max__key, COALESCE(IF(isIRI(?sweep_corrected_gap_max), REPLACE(STR(?sweep_corrected_gap_max), "^.*[#/]", ""), STR(?sweep_corrected_gap_max)), "")), 0) = ""), false), "", (?sweep_corrected_gap_max - ?sweep_corrected_gap_min)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(COALESCE(?sweep_corrected_gap_max__key, COALESCE(IF(isIRI(?sweep_corrected_gap_max), REPLACE(STR(?sweep_corrected_gap_max), "^.*[#/]", ""), STR(?sweep_corrected_gap_max)), "")), 0) = ""), false), "", (COALESCE(?sweep_corrected_gap_max, 0) - COALESCE(?sweep_corrected_gap_min, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -3586,7 +3586,7 @@ effortless-ntwf-shapes:ModelSummary_SignalPurityGap a sh:NodeShape ;
     $this a effortless-ntwf:ModelSummary .
     OPTIONAL { $this effortless-ntwf:avgSignalPurityNonReversal ?avg_signal_purity_non_reversal . }
     OPTIONAL { $this effortless-ntwf:avgSignalPurityReversal ?avg_signal_purity_reversal . }
-                BIND((?avg_signal_purity_non_reversal - ?avg_signal_purity_reversal) AS ?_result)
+                BIND((COALESCE(?avg_signal_purity_non_reversal, 0) - COALESCE(?avg_signal_purity_reversal, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -3660,7 +3660,7 @@ effortless-ntwf-shapes:ModelSummary_OtherDomainStudyCount a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:epidemiologyStudyCount ?epidemiology_study_count . }
     OPTIONAL { $this effortless-ntwf:medicineStudyCount ?medicine_study_count . }
     OPTIONAL { $this effortless-ntwf:realStudyCount ?real_study_count . }
-                BIND(ROUND(((?real_study_count - ?medicine_study_count) - ?epidemiology_study_count)) AS ?_result)
+                BIND(ROUND(((COALESCE(?real_study_count, 0) - COALESCE(?medicine_study_count, 0)) - COALESCE(?epidemiology_study_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -3684,7 +3684,7 @@ effortless-ntwf-shapes:ModelSummary_DomainDiversityNote a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:expansionWave2StudyCount ?expansion_wave2_study_count . OPTIONAL { ?expansion_wave2_study_count erb:key ?expansion_wave2_study_count__key . } }
     OPTIONAL { $this effortless-ntwf:realStudyCount ?real_study_count . OPTIONAL { ?real_study_count erb:key ?real_study_count__key . } }
     OPTIONAL { $this effortless-ntwf:sportsLatentFraction ?sports_latent_fraction . }
-                BIND(CONCAT("real=", COALESCE(COALESCE(?real_study_count__key, IF(isIRI(?real_study_count), REPLACE(STR(?real_study_count), "^.*[#/]", ""), STR(?real_study_count))), ""), " studies; wave2=", COALESCE(COALESCE(?expansion_wave2_study_count__key, IF(isIRI(?expansion_wave2_study_count), REPLACE(STR(?expansion_wave2_study_count), "^.*[#/]", ""), STR(?expansion_wave2_study_count))), ""), "; eduLatent=", COALESCE(IF(isIRI((ROUND((?education_latent_fraction * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))), REPLACE(STR((ROUND((?education_latent_fraction * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))), "^.*[#/]", ""), STR((ROUND((?education_latent_fraction * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double)))), ""), "%; sportsLatent=", COALESCE(IF(isIRI((ROUND((?sports_latent_fraction * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))), REPLACE(STR((ROUND((?sports_latent_fraction * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))), "^.*[#/]", ""), STR((ROUND((?sports_latent_fraction * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double)))), ""), "%; econFlipRate=", COALESCE(IF(isIRI((ROUND((?economics_sign_flip_rate * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))), REPLACE(STR((ROUND((?economics_sign_flip_rate * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))), "^.*[#/]", ""), STR((ROUND((?economics_sign_flip_rate * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double)))), ""), "%") AS ?_result)
+                BIND(CONCAT("real=", COALESCE(COALESCE(?real_study_count__key, IF(isIRI(?real_study_count), REPLACE(STR(?real_study_count), "^.*[#/]", ""), STR(?real_study_count))), ""), " studies; wave2=", COALESCE(COALESCE(?expansion_wave2_study_count__key, IF(isIRI(?expansion_wave2_study_count), REPLACE(STR(?expansion_wave2_study_count), "^.*[#/]", ""), STR(?expansion_wave2_study_count))), ""), "; eduLatent=", COALESCE(IF(isIRI((ROUND((COALESCE(?education_latent_fraction, 0) * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))), REPLACE(STR((ROUND((COALESCE(?education_latent_fraction, 0) * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))), "^.*[#/]", ""), STR((ROUND((COALESCE(?education_latent_fraction, 0) * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double)))), ""), "%; sportsLatent=", COALESCE(IF(isIRI((ROUND((COALESCE(?sports_latent_fraction, 0) * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))), REPLACE(STR((ROUND((COALESCE(?sports_latent_fraction, 0) * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))), "^.*[#/]", ""), STR((ROUND((COALESCE(?sports_latent_fraction, 0) * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double)))), ""), "%; econFlipRate=", COALESCE(IF(isIRI((ROUND((COALESCE(?economics_sign_flip_rate, 0) * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))), REPLACE(STR((ROUND((COALESCE(?economics_sign_flip_rate, 0) * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double))), "^.*[#/]", ""), STR((ROUND((COALESCE(?economics_sign_flip_rate, 0) * 100) * STRDT(CONCAT("1e", STR(0)), xsd:double)) / STRDT(CONCAT("1e", STR(0)), xsd:double)))), ""), "%") AS ?_result)
             }
         """ ;
     ] .
@@ -3904,7 +3904,7 @@ effortless-ntwf-shapes:ModelSummary_LatentTypeDFraction a sh:NodeShape ;
     $this a effortless-ntwf:ModelSummary .
     OPTIONAL { $this effortless-ntwf:latentTypeDCount ?latent_type_d_count . }
     OPTIONAL { $this effortless-ntwf:typeDCount ?type_d_count . }
-                BIND(IF(COALESCE((COALESCE(?type_d_count, 0) = 0), false), "", xsd:double(?latent_type_d_count / ?type_d_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?type_d_count, 0) = 0), false), "", xsd:double(COALESCE(?latent_type_d_count, 0) / ?type_d_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -4036,7 +4036,7 @@ effortless-ntwf-shapes:ModelSummary_AvgPooledGapLatentD a sh:NodeShape ;
     $this a effortless-ntwf:ModelSummary .
     OPTIONAL { $this effortless-ntwf:latentTypeDCount ?latent_type_d_count . }
     OPTIONAL { $this effortless-ntwf:sumPooledGapLatentD ?sum_pooled_gap_latent_d . }
-                BIND(IF(COALESCE((COALESCE(?latent_type_d_count, 0) = 0), false), 0, xsd:double(?sum_pooled_gap_latent_d / ?latent_type_d_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?latent_type_d_count, 0) = 0), false), 0, xsd:double(COALESCE(?sum_pooled_gap_latent_d, 0) / ?latent_type_d_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -4088,7 +4088,7 @@ effortless-ntwf-shapes:ModelSummary_AvgPooledGapStableD a sh:NodeShape ;
     $this a effortless-ntwf:ModelSummary .
     OPTIONAL { $this effortless-ntwf:stableTypeDCount ?stable_type_d_count . }
     OPTIONAL { $this effortless-ntwf:sumPooledGapStableD ?sum_pooled_gap_stable_d . }
-                BIND(IF(COALESCE((COALESCE(?stable_type_d_count, 0) = 0), false), 0, xsd:double(?sum_pooled_gap_stable_d / ?stable_type_d_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?stable_type_d_count, 0) = 0), false), 0, xsd:double(COALESCE(?sum_pooled_gap_stable_d, 0) / ?stable_type_d_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -4677,7 +4677,7 @@ effortless-ntwf-shapes:ModelSummary_EconomicsExpectedAMismatchRate a sh:NodeShap
     $this a effortless-ntwf:ModelSummary .
     OPTIONAL { $this effortless-ntwf:expansionWave1EconomicsExpectedACount ?expansion_wave1_economics_expected_a_count . }
     OPTIONAL { $this effortless-ntwf:expansionWave1EconomicsExpectedADCount ?expansion_wave1_economics_expected_ad_count . }
-                BIND(IF(COALESCE((COALESCE(?expansion_wave1_economics_expected_a_count, 0) = 0), false), "", xsd:double(?expansion_wave1_economics_expected_ad_count / ?expansion_wave1_economics_expected_a_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?expansion_wave1_economics_expected_a_count, 0) = 0), false), "", xsd:double(COALESCE(?expansion_wave1_economics_expected_ad_count, 0) / ?expansion_wave1_economics_expected_a_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -5324,7 +5324,7 @@ effortless-ntwf-shapes:ModelSummary_IdentityMapCoverageRate a sh:NodeShape ;
     $this a effortless-ntwf:ModelSummary .
     OPTIONAL { $this effortless-ntwf:mappedStratumVariableCount ?mapped_stratum_variable_count . }
     OPTIONAL { $this effortless-ntwf:realStudyCount ?real_study_count . }
-                BIND(IF(COALESCE((COALESCE(?real_study_count, 0) = 0), false), "", xsd:double(?mapped_stratum_variable_count / ?real_study_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?real_study_count, 0) = 0), false), "", xsd:double(COALESCE(?mapped_stratum_variable_count, 0) / ?real_study_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -5731,7 +5731,7 @@ effortless-ntwf-shapes:PhaseDiagramSummary_PhasePointCount a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:phaseTypeCMinusCount ?phase_type_c_minus_count . }
     OPTIONAL { $this effortless-ntwf:phaseTypeCPlusCount ?phase_type_c_plus_count . }
     OPTIONAL { $this effortless-ntwf:phaseTypeDCount ?phase_type_d_count . }
-                BIND(ROUND(((((?phase_type_a_count + ?phase_type_b_count) + ?phase_type_c_plus_count) + ?phase_type_c_minus_count) + ?phase_type_d_count)) AS ?_result)
+                BIND(ROUND(((((COALESCE(?phase_type_a_count, 0) + COALESCE(?phase_type_b_count, 0)) + COALESCE(?phase_type_c_plus_count, 0)) + COALESCE(?phase_type_c_minus_count, 0)) + COALESCE(?phase_type_d_count, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -6278,7 +6278,7 @@ effortless-ntwf-shapes:StratumSummaries_StratumSuccessRate a sh:NodeShape ;
     $this a effortless-ntwf:StratumSummaries .
     OPTIONAL { $this effortless-ntwf:stratumCases ?stratum_cases . }
     OPTIONAL { $this effortless-ntwf:stratumSuccesses ?stratum_successes . }
-                BIND(IF(COALESCE((COALESCE(?stratum_cases, 0) = 0), false), "", xsd:double(?stratum_successes / ?stratum_cases)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?stratum_cases, 0) = 0), false), "", xsd:double(COALESCE(?stratum_successes, 0) / ?stratum_cases)) AS ?_result)
             }
         """ ;
     ] .
@@ -6372,7 +6372,7 @@ effortless-ntwf-shapes:StratumSummaries_StratumRateA a sh:NodeShape ;
     $this a effortless-ntwf:StratumSummaries .
     OPTIONAL { $this effortless-ntwf:stratumCasesA ?stratum_cases_a . }
     OPTIONAL { $this effortless-ntwf:stratumSuccessesA ?stratum_successes_a . }
-                BIND(IF(COALESCE((COALESCE(?stratum_cases_a, 0) = 0), false), "", xsd:double(?stratum_successes_a / ?stratum_cases_a)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?stratum_cases_a, 0) = 0), false), "", xsd:double(COALESCE(?stratum_successes_a, 0) / ?stratum_cases_a)) AS ?_result)
             }
         """ ;
     ] .
@@ -6466,7 +6466,7 @@ effortless-ntwf-shapes:StratumSummaries_StratumRateB a sh:NodeShape ;
     $this a effortless-ntwf:StratumSummaries .
     OPTIONAL { $this effortless-ntwf:stratumCasesB ?stratum_cases_b . }
     OPTIONAL { $this effortless-ntwf:stratumSuccessesB ?stratum_successes_b . }
-                BIND(IF(COALESCE((COALESCE(?stratum_cases_b, 0) = 0), false), "", xsd:double(?stratum_successes_b / ?stratum_cases_b)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?stratum_cases_b, 0) = 0), false), "", xsd:double(COALESCE(?stratum_successes_b, 0) / ?stratum_cases_b)) AS ?_result)
             }
         """ ;
     ] .
@@ -6572,7 +6572,7 @@ effortless-ntwf-shapes:StratumSummaries_StratumFraction a sh:NodeShape ;
     $this a effortless-ntwf:StratumSummaries .
     OPTIONAL { $this effortless-ntwf:stratumTotalCases ?stratum_total_cases . }
     OPTIONAL { $this effortless-ntwf:studyTotalCases ?study_total_cases . }
-                BIND(IF(COALESCE((COALESCE(?study_total_cases, 0) = 0), false), "", xsd:double(?stratum_total_cases / ?study_total_cases)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?study_total_cases, 0) = 0), false), "", xsd:double(COALESCE(?stratum_total_cases, 0) / ?study_total_cases)) AS ?_result)
             }
         """ ;
     ] .
@@ -6592,7 +6592,7 @@ effortless-ntwf-shapes:StratumSummaries_WeightedStratumRate a sh:NodeShape ;
     $this a effortless-ntwf:StratumSummaries .
     OPTIONAL { $this effortless-ntwf:stratumFraction ?stratum_fraction . OPTIONAL { ?stratum_fraction erb:key ?stratum_fraction__key . } }
     OPTIONAL { $this effortless-ntwf:stratumSuccessRate ?stratum_success_rate . }
-                BIND(IF(COALESCE((COALESCE(COALESCE(?stratum_fraction__key, COALESCE(IF(isIRI(?stratum_fraction), REPLACE(STR(?stratum_fraction), "^.*[#/]", ""), STR(?stratum_fraction)), "")), 0) = ""), false), "", (?stratum_fraction * ?stratum_success_rate)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(COALESCE(?stratum_fraction__key, COALESCE(IF(isIRI(?stratum_fraction), REPLACE(STR(?stratum_fraction), "^.*[#/]", ""), STR(?stratum_fraction)), "")), 0) = ""), false), "", (COALESCE(?stratum_fraction, 0) * COALESCE(?stratum_success_rate, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -6754,7 +6754,7 @@ effortless-ntwf-shapes:StratumSummaries_AllocationFractionA a sh:NodeShape ;
     $this a effortless-ntwf:StratumSummaries .
     OPTIONAL { $this effortless-ntwf:treatmentACasesHere ?treatment_a_cases_here . }
     OPTIONAL { $this effortless-ntwf:treatmentATotalCases ?treatment_a_total_cases . }
-                BIND(IF(COALESCE((COALESCE(?treatment_a_total_cases, 0) = 0), false), "", xsd:double(?treatment_a_cases_here / ?treatment_a_total_cases)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?treatment_a_total_cases, 0) = 0), false), "", xsd:double(COALESCE(?treatment_a_cases_here, 0) / ?treatment_a_total_cases)) AS ?_result)
             }
         """ ;
     ] .
@@ -6774,7 +6774,7 @@ effortless-ntwf-shapes:StratumSummaries_AllocationFractionB a sh:NodeShape ;
     $this a effortless-ntwf:StratumSummaries .
     OPTIONAL { $this effortless-ntwf:treatmentBCasesHere ?treatment_b_cases_here . }
     OPTIONAL { $this effortless-ntwf:treatmentBTotalCases ?treatment_b_total_cases . }
-                BIND(IF(COALESCE((COALESCE(?treatment_b_total_cases, 0) = 0), false), "", xsd:double(?treatment_b_cases_here / ?treatment_b_total_cases)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?treatment_b_total_cases, 0) = 0), false), "", xsd:double(COALESCE(?treatment_b_cases_here, 0) / ?treatment_b_total_cases)) AS ?_result)
             }
         """ ;
     ] .
@@ -6794,7 +6794,7 @@ effortless-ntwf-shapes:StratumSummaries_AllocationBias a sh:NodeShape ;
     $this a effortless-ntwf:StratumSummaries .
     OPTIONAL { $this effortless-ntwf:allocationFractionA ?allocation_fraction_a . OPTIONAL { ?allocation_fraction_a erb:key ?allocation_fraction_a__key . } }
     OPTIONAL { $this effortless-ntwf:allocationFractionB ?allocation_fraction_b . }
-                BIND(IF(COALESCE((COALESCE(COALESCE(?allocation_fraction_a__key, COALESCE(IF(isIRI(?allocation_fraction_a), REPLACE(STR(?allocation_fraction_a), "^.*[#/]", ""), STR(?allocation_fraction_a)), "")), 0) = ""), false), "", (?allocation_fraction_a - ?allocation_fraction_b)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(COALESCE(?allocation_fraction_a__key, COALESCE(IF(isIRI(?allocation_fraction_a), REPLACE(STR(?allocation_fraction_a), "^.*[#/]", ""), STR(?allocation_fraction_a)), "")), 0) = ""), false), "", (COALESCE(?allocation_fraction_a, 0) - COALESCE(?allocation_fraction_b, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -6814,7 +6814,7 @@ effortless-ntwf-shapes:StratumSummaries_StratumGap a sh:NodeShape ;
     $this a effortless-ntwf:StratumSummaries .
     OPTIONAL { $this effortless-ntwf:stratumRateA ?stratum_rate_a . OPTIONAL { ?stratum_rate_a erb:key ?stratum_rate_a__key . } }
     OPTIONAL { $this effortless-ntwf:stratumRateB ?stratum_rate_b . }
-                BIND(IF(COALESCE((COALESCE(COALESCE(?stratum_rate_a__key, COALESCE(IF(isIRI(?stratum_rate_a), REPLACE(STR(?stratum_rate_a), "^.*[#/]", ""), STR(?stratum_rate_a)), "")), 0) = ""), false), "", (?stratum_rate_a - ?stratum_rate_b)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(COALESCE(?stratum_rate_a__key, COALESCE(IF(isIRI(?stratum_rate_a), REPLACE(STR(?stratum_rate_a), "^.*[#/]", ""), STR(?stratum_rate_a)), "")), 0) = ""), false), "", (COALESCE(?stratum_rate_a, 0) - COALESCE(?stratum_rate_b, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -6834,7 +6834,7 @@ effortless-ntwf-shapes:StratumSummaries_WeightedStratumGap a sh:NodeShape ;
     $this a effortless-ntwf:StratumSummaries .
     OPTIONAL { $this effortless-ntwf:stratumFraction ?stratum_fraction . }
     OPTIONAL { $this effortless-ntwf:stratumGap ?stratum_gap . OPTIONAL { ?stratum_gap erb:key ?stratum_gap__key . } }
-                BIND(IF(COALESCE((COALESCE(COALESCE(?stratum_gap__key, COALESCE(IF(isIRI(?stratum_gap), REPLACE(STR(?stratum_gap), "^.*[#/]", ""), STR(?stratum_gap)), "")), 0) = ""), false), "", (?stratum_gap * ?stratum_fraction)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(COALESCE(?stratum_gap__key, COALESCE(IF(isIRI(?stratum_gap), REPLACE(STR(?stratum_gap), "^.*[#/]", ""), STR(?stratum_gap)), "")), 0) = ""), false), "", (COALESCE(?stratum_gap, 0) * COALESCE(?stratum_fraction, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -7317,7 +7317,7 @@ effortless-ntwf-shapes:Studies_ValidTimeMidpoint a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:publicationYear ?publication_year . }
     OPTIONAL { $this effortless-ntwf:validTimeEnd ?valid_time_end . OPTIONAL { ?valid_time_end erb:key ?valid_time_end__key . } }
     OPTIONAL { $this effortless-ntwf:validTimeStart ?valid_time_start . OPTIONAL { ?valid_time_start erb:key ?valid_time_start__key . } }
-                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?valid_time_start__key, COALESCE(IF(isIRI(?valid_time_start), REPLACE(STR(?valid_time_start), "^.*[#/]", ""), STR(?valid_time_start)), "")), 0) != ""), false) && COALESCE((COALESCE(COALESCE(?valid_time_end__key, COALESCE(IF(isIRI(?valid_time_end), REPLACE(STR(?valid_time_end), "^.*[#/]", ""), STR(?valid_time_end)), "")), 0) != ""), false)), false), xsd:double((?valid_time_start + ?valid_time_end) / 2), ?publication_year) AS ?_result)
+                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?valid_time_start__key, COALESCE(IF(isIRI(?valid_time_start), REPLACE(STR(?valid_time_start), "^.*[#/]", ""), STR(?valid_time_start)), "")), 0) != ""), false) && COALESCE((COALESCE(COALESCE(?valid_time_end__key, COALESCE(IF(isIRI(?valid_time_end), REPLACE(STR(?valid_time_end), "^.*[#/]", ""), STR(?valid_time_end)), "")), 0) != ""), false)), false), xsd:double((COALESCE(?valid_time_start, 0) + COALESCE(?valid_time_end, 0)) / 2), ?publication_year) AS ?_result)
             }
         """ ;
     ] .
@@ -7492,7 +7492,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhaseS1Total a sh:NodeShape ;
             WHERE {
     $this a effortless-ntwf:SyntheticPhase .
     OPTIONAL { $this effortless-ntwf:paramStratumFraction ?param_stratum_fraction . }
-                BIND(ROUND((200 * ?param_stratum_fraction)) AS ?_result)
+                BIND(ROUND((200 * COALESCE(?param_stratum_fraction, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -7512,7 +7512,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhaseNA1 a sh:NodeShape ;
     $this a effortless-ntwf:SyntheticPhase .
     OPTIONAL { $this effortless-ntwf:paramAllocationBias ?param_allocation_bias . }
     OPTIONAL { $this effortless-ntwf:phaseS1Total ?phase_s1_total . }
-                BIND(ROUND((?phase_s1_total * (0.5 + xsd:double(?param_allocation_bias / 2)))) AS ?_result)
+                BIND(ROUND((COALESCE(?phase_s1_total, 0) * (0.5 + xsd:double(COALESCE(?param_allocation_bias, 0) / 2)))) AS ?_result)
             }
         """ ;
     ] .
@@ -7531,7 +7531,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhaseNB1 a sh:NodeShape ;
     $this a effortless-ntwf:SyntheticPhase .
     OPTIONAL { $this effortless-ntwf:phaseNA1 ?phase_na1 . }
     OPTIONAL { $this effortless-ntwf:phaseS1Total ?phase_s1_total . }
-                BIND((?phase_s1_total - ?phase_na1) AS ?_result)
+                BIND((COALESCE(?phase_s1_total, 0) - COALESCE(?phase_na1, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -7549,7 +7549,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhaseNA2 a sh:NodeShape ;
             WHERE {
     $this a effortless-ntwf:SyntheticPhase .
     OPTIONAL { $this effortless-ntwf:phaseNA1 ?phase_na1 . }
-                BIND((100 - ?phase_na1) AS ?_result)
+                BIND((100 - COALESCE(?phase_na1, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -7567,7 +7567,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhaseNB2 a sh:NodeShape ;
             WHERE {
     $this a effortless-ntwf:SyntheticPhase .
     OPTIONAL { $this effortless-ntwf:phaseNB1 ?phase_nb1 . }
-                BIND((100 - ?phase_nb1) AS ?_result)
+                BIND((100 - COALESCE(?phase_nb1, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -7586,7 +7586,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhaseRateA1 a sh:NodeShape ;
             WHERE {
     $this a effortless-ntwf:SyntheticPhase .
     OPTIONAL { $this effortless-ntwf:paramStratumGap1 ?param_stratum_gap1 . }
-                BIND((0.45 + xsd:double(?param_stratum_gap1 / 2)) AS ?_result)
+                BIND((0.45 + xsd:double(COALESCE(?param_stratum_gap1, 0) / 2)) AS ?_result)
             }
         """ ;
     ] .
@@ -7605,7 +7605,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhaseRateB1 a sh:NodeShape ;
             WHERE {
     $this a effortless-ntwf:SyntheticPhase .
     OPTIONAL { $this effortless-ntwf:paramStratumGap1 ?param_stratum_gap1 . }
-                BIND((0.45 - xsd:double(?param_stratum_gap1 / 2)) AS ?_result)
+                BIND((0.45 - xsd:double(COALESCE(?param_stratum_gap1, 0) / 2)) AS ?_result)
             }
         """ ;
     ] .
@@ -7624,7 +7624,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhaseRateA2 a sh:NodeShape ;
             WHERE {
     $this a effortless-ntwf:SyntheticPhase .
     OPTIONAL { $this effortless-ntwf:paramStratumGap2 ?param_stratum_gap2 . }
-                BIND((0.75 + xsd:double(?param_stratum_gap2 / 2)) AS ?_result)
+                BIND((0.75 + xsd:double(COALESCE(?param_stratum_gap2, 0) / 2)) AS ?_result)
             }
         """ ;
     ] .
@@ -7643,7 +7643,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhaseRateB2 a sh:NodeShape ;
             WHERE {
     $this a effortless-ntwf:SyntheticPhase .
     OPTIONAL { $this effortless-ntwf:paramStratumGap2 ?param_stratum_gap2 . }
-                BIND((0.75 - xsd:double(?param_stratum_gap2 / 2)) AS ?_result)
+                BIND((0.75 - xsd:double(COALESCE(?param_stratum_gap2, 0) / 2)) AS ?_result)
             }
         """ ;
     ] .
@@ -7665,7 +7665,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhasePooledRateA a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:phaseNA2 ?phase_na2 . }
     OPTIONAL { $this effortless-ntwf:phaseRateA1 ?phase_rate_a1 . }
     OPTIONAL { $this effortless-ntwf:phaseRateA2 ?phase_rate_a2 . }
-                BIND(xsd:double(((?phase_na1 * ?phase_rate_a1) + (?phase_na2 * ?phase_rate_a2)) / 100) AS ?_result)
+                BIND(xsd:double(((COALESCE(?phase_na1, 0) * COALESCE(?phase_rate_a1, 0)) + (COALESCE(?phase_na2, 0) * COALESCE(?phase_rate_a2, 0))) / 100) AS ?_result)
             }
         """ ;
     ] .
@@ -7687,7 +7687,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhasePooledRateB a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:phaseNB2 ?phase_nb2 . }
     OPTIONAL { $this effortless-ntwf:phaseRateB1 ?phase_rate_b1 . }
     OPTIONAL { $this effortless-ntwf:phaseRateB2 ?phase_rate_b2 . }
-                BIND(xsd:double(((?phase_nb1 * ?phase_rate_b1) + (?phase_nb2 * ?phase_rate_b2)) / 100) AS ?_result)
+                BIND(xsd:double(((COALESCE(?phase_nb1, 0) * COALESCE(?phase_rate_b1, 0)) + (COALESCE(?phase_nb2, 0) * COALESCE(?phase_rate_b2, 0))) / 100) AS ?_result)
             }
         """ ;
     ] .
@@ -7706,7 +7706,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhaseSignedPooledGap a sh:NodeShape ;
     $this a effortless-ntwf:SyntheticPhase .
     OPTIONAL { $this effortless-ntwf:phasePooledRateA ?phase_pooled_rate_a . }
     OPTIONAL { $this effortless-ntwf:phasePooledRateB ?phase_pooled_rate_b . }
-                BIND((?phase_pooled_rate_a - ?phase_pooled_rate_b) AS ?_result)
+                BIND((COALESCE(?phase_pooled_rate_a, 0) - COALESCE(?phase_pooled_rate_b, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -7726,7 +7726,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhaseCorrectedGap a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:paramStratumFraction ?param_stratum_fraction . }
     OPTIONAL { $this effortless-ntwf:paramStratumGap1 ?param_stratum_gap1 . }
     OPTIONAL { $this effortless-ntwf:paramStratumGap2 ?param_stratum_gap2 . }
-                BIND(((?param_stratum_fraction * ?param_stratum_gap1) + ((1 - ?param_stratum_fraction) * ?param_stratum_gap2)) AS ?_result)
+                BIND(((COALESCE(?param_stratum_fraction, 0) * COALESCE(?param_stratum_gap1, 0)) + ((1 - COALESCE(?param_stratum_fraction, 0)) * COALESCE(?param_stratum_gap2, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -7765,7 +7765,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhaseReversalIntensity a sh:NodeShape ;
             WHERE {
     $this a effortless-ntwf:SyntheticPhase .
     OPTIONAL { $this effortless-ntwf:phaseStrataWonByLoser ?phase_strata_won_by_loser . }
-                BIND(xsd:double(?phase_strata_won_by_loser / 2) AS ?_result)
+                BIND(xsd:double(COALESCE(?phase_strata_won_by_loser, 0) / 2) AS ?_result)
             }
         """ ;
     ] .
@@ -7803,7 +7803,7 @@ effortless-ntwf-shapes:SyntheticPhase_PhaseAllocationDistortion a sh:NodeShape ;
     $this a effortless-ntwf:SyntheticPhase .
     OPTIONAL { $this effortless-ntwf:phaseCorrectedGap ?phase_corrected_gap . }
     OPTIONAL { $this effortless-ntwf:phaseSignedPooledGap ?phase_signed_pooled_gap . }
-                BIND(ABS((?phase_corrected_gap - ?phase_signed_pooled_gap)) AS ?_result)
+                BIND(ABS((COALESCE(?phase_corrected_gap, 0) - COALESCE(?phase_signed_pooled_gap, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -7935,7 +7935,7 @@ effortless-ntwf-shapes:TreatmentRankings_PooledRateA a sh:NodeShape ;
     $this a effortless-ntwf:TreatmentRankings .
     OPTIONAL { $this effortless-ntwf:totalCasesA ?total_cases_a . }
     OPTIONAL { $this effortless-ntwf:totalSuccessesA ?total_successes_a . }
-                BIND(IF(COALESCE((COALESCE(?total_cases_a, 0) = 0), false), "", xsd:double(?total_successes_a / ?total_cases_a)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?total_cases_a, 0) = 0), false), "", xsd:double(COALESCE(?total_successes_a, 0) / ?total_cases_a)) AS ?_result)
             }
         """ ;
     ] .
@@ -8025,7 +8025,7 @@ effortless-ntwf-shapes:TreatmentRankings_PooledRateB a sh:NodeShape ;
     $this a effortless-ntwf:TreatmentRankings .
     OPTIONAL { $this effortless-ntwf:totalCasesB ?total_cases_b . }
     OPTIONAL { $this effortless-ntwf:totalSuccessesB ?total_successes_b . }
-                BIND(IF(COALESCE((COALESCE(?total_cases_b, 0) = 0), false), "", xsd:double(?total_successes_b / ?total_cases_b)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?total_cases_b, 0) = 0), false), "", xsd:double(COALESCE(?total_successes_b, 0) / ?total_cases_b)) AS ?_result)
             }
         """ ;
     ] .
@@ -8047,7 +8047,7 @@ effortless-ntwf-shapes:TreatmentRankings_PooledWinner a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:pooledRateB ?pooled_rate_b . OPTIONAL { ?pooled_rate_b erb:key ?pooled_rate_b__key . } }
     OPTIONAL { $this effortless-ntwf:treatmentA ?treatment_a . }
     OPTIONAL { $this effortless-ntwf:treatmentB ?treatment_b . }
-                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?pooled_rate_a__key, COALESCE(IF(isIRI(?pooled_rate_a), REPLACE(STR(?pooled_rate_a), "^.*[#/]", ""), STR(?pooled_rate_a)), "")), 0) = ""), false) || COALESCE((COALESCE(COALESCE(?pooled_rate_b__key, COALESCE(IF(isIRI(?pooled_rate_b), REPLACE(STR(?pooled_rate_b), "^.*[#/]", ""), STR(?pooled_rate_b)), "")), 0) = ""), false)), false), "", IF(COALESCE((COALESCE(ABS((?pooled_rate_a - ?pooled_rate_b)), 0) < 1e-07), false), "tie", IF(COALESCE((COALESCE(?pooled_rate_a, 0) > COALESCE(?pooled_rate_b, 0)), false), ?treatment_a, ?treatment_b))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?pooled_rate_a__key, COALESCE(IF(isIRI(?pooled_rate_a), REPLACE(STR(?pooled_rate_a), "^.*[#/]", ""), STR(?pooled_rate_a)), "")), 0) = ""), false) || COALESCE((COALESCE(COALESCE(?pooled_rate_b__key, COALESCE(IF(isIRI(?pooled_rate_b), REPLACE(STR(?pooled_rate_b), "^.*[#/]", ""), STR(?pooled_rate_b)), "")), 0) = ""), false)), false), "", IF(COALESCE((COALESCE(ABS((COALESCE(?pooled_rate_a, 0) - COALESCE(?pooled_rate_b, 0))), 0) < 1e-07), false), "tie", IF(COALESCE((COALESCE(?pooled_rate_a, 0) > COALESCE(?pooled_rate_b, 0)), false), ?treatment_a, ?treatment_b))) AS ?_result)
             }
         """ ;
     ] .
@@ -8271,7 +8271,7 @@ effortless-ntwf-shapes:TreatmentRankings_PooledGap a sh:NodeShape ;
     $this a effortless-ntwf:TreatmentRankings .
     OPTIONAL { $this effortless-ntwf:pooledRateA ?pooled_rate_a . OPTIONAL { ?pooled_rate_a erb:key ?pooled_rate_a__key . } }
     OPTIONAL { $this effortless-ntwf:pooledRateB ?pooled_rate_b . }
-                BIND(IF(COALESCE((COALESCE(COALESCE(?pooled_rate_a__key, COALESCE(IF(isIRI(?pooled_rate_a), REPLACE(STR(?pooled_rate_a), "^.*[#/]", ""), STR(?pooled_rate_a)), "")), 0) = ""), false), "", ABS((?pooled_rate_a - ?pooled_rate_b))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(COALESCE(?pooled_rate_a__key, COALESCE(IF(isIRI(?pooled_rate_a), REPLACE(STR(?pooled_rate_a), "^.*[#/]", ""), STR(?pooled_rate_a)), "")), 0) = ""), false), "", ABS((COALESCE(?pooled_rate_a, 0) - COALESCE(?pooled_rate_b, 0)))) AS ?_result)
             }
         """ ;
     ] .
@@ -8313,7 +8313,7 @@ effortless-ntwf-shapes:TreatmentRankings_ParadoxStrength a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:pooledGap ?pooled_gap . }
     OPTIONAL { $this effortless-ntwf:strataWonByLoser ?strata_won_by_loser . }
     OPTIONAL { $this effortless-ntwf:stratumCount ?stratum_count . }
-                BIND(IF(COALESCE((COALESCE(?stratum_count, 0) = 0), false), "", (?pooled_gap * xsd:double(?strata_won_by_loser / ?stratum_count))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?stratum_count, 0) = 0), false), "", (COALESCE(?pooled_gap, 0) * xsd:double(COALESCE(?strata_won_by_loser, 0) / ?stratum_count))) AS ?_result)
             }
         """ ;
     ] .
@@ -8403,7 +8403,7 @@ effortless-ntwf-shapes:TreatmentRankings_ReversalIntensity a sh:NodeShape ;
     $this a effortless-ntwf:TreatmentRankings .
     OPTIONAL { $this effortless-ntwf:strataWonByLoser ?strata_won_by_loser . }
     OPTIONAL { $this effortless-ntwf:stratumCount ?stratum_count . }
-                BIND(IF(COALESCE((COALESCE(?stratum_count, 0) = 0), false), "", xsd:double(?strata_won_by_loser / ?stratum_count)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?stratum_count, 0) = 0), false), "", xsd:double(COALESCE(?strata_won_by_loser, 0) / ?stratum_count)) AS ?_result)
             }
         """ ;
     ] .
@@ -8422,7 +8422,7 @@ effortless-ntwf-shapes:TreatmentRankings_ThresholdMargin a sh:NodeShape ;
     $this a effortless-ntwf:TreatmentRankings .
     OPTIONAL { $this effortless-ntwf:reversalIntensity ?reversal_intensity . }
     OPTIONAL { $this effortless-ntwf:stratumCount ?stratum_count . }
-                BIND(IF(COALESCE((COALESCE(?stratum_count, 0) = 0), false), "", (?reversal_intensity - 0.5)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?stratum_count, 0) = 0), false), "", (COALESCE(?reversal_intensity, 0) - 0.5)) AS ?_result)
             }
         """ ;
     ] .
@@ -8442,7 +8442,7 @@ effortless-ntwf-shapes:TreatmentRankings_SignedPooledGap a sh:NodeShape ;
     $this a effortless-ntwf:TreatmentRankings .
     OPTIONAL { $this effortless-ntwf:pooledRateA ?pooled_rate_a . OPTIONAL { ?pooled_rate_a erb:key ?pooled_rate_a__key . } }
     OPTIONAL { $this effortless-ntwf:pooledRateB ?pooled_rate_b . }
-                BIND(IF(COALESCE((COALESCE(COALESCE(?pooled_rate_a__key, COALESCE(IF(isIRI(?pooled_rate_a), REPLACE(STR(?pooled_rate_a), "^.*[#/]", ""), STR(?pooled_rate_a)), "")), 0) = ""), false), "", (?pooled_rate_a - ?pooled_rate_b)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(COALESCE(?pooled_rate_a__key, COALESCE(IF(isIRI(?pooled_rate_a), REPLACE(STR(?pooled_rate_a), "^.*[#/]", ""), STR(?pooled_rate_a)), "")), 0) = ""), false), "", (COALESCE(?pooled_rate_a, 0) - COALESCE(?pooled_rate_b, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -8517,7 +8517,7 @@ effortless-ntwf-shapes:TreatmentRankings_AllocationDistortion a sh:NodeShape ;
     $this a effortless-ntwf:TreatmentRankings .
     OPTIONAL { $this effortless-ntwf:signedPooledGap ?signed_pooled_gap . }
     OPTIONAL { $this effortless-ntwf:weightedStratumGapSum ?weighted_stratum_gap_sum . OPTIONAL { ?weighted_stratum_gap_sum erb:key ?weighted_stratum_gap_sum__key . } }
-                BIND(IF(COALESCE((COALESCE(COALESCE(?weighted_stratum_gap_sum__key, COALESCE(IF(isIRI(?weighted_stratum_gap_sum), REPLACE(STR(?weighted_stratum_gap_sum), "^.*[#/]", ""), STR(?weighted_stratum_gap_sum)), "")), 0) = ""), false), "", ABS((?weighted_stratum_gap_sum - ?signed_pooled_gap))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(COALESCE(?weighted_stratum_gap_sum__key, COALESCE(IF(isIRI(?weighted_stratum_gap_sum), REPLACE(STR(?weighted_stratum_gap_sum), "^.*[#/]", ""), STR(?weighted_stratum_gap_sum)), "")), 0) = ""), false), "", ABS((COALESCE(?weighted_stratum_gap_sum, 0) - COALESCE(?signed_pooled_gap, 0)))) AS ?_result)
             }
         """ ;
     ] .
@@ -8679,7 +8679,7 @@ effortless-ntwf-shapes:TreatmentRankings_SignalPurity a sh:NodeShape ;
     $this a effortless-ntwf:TreatmentRankings .
     OPTIONAL { $this effortless-ntwf:allocationDistortion ?allocation_distortion . }
     OPTIONAL { $this effortless-ntwf:correctedGap ?corrected_gap . OPTIONAL { ?corrected_gap erb:key ?corrected_gap__key . } }
-                BIND(IF(COALESCE((COALESCE(COALESCE(?corrected_gap__key, COALESCE(IF(isIRI(?corrected_gap), REPLACE(STR(?corrected_gap), "^.*[#/]", ""), STR(?corrected_gap)), "")), 0) = ""), false), "", IF(COALESCE((COALESCE((ABS(?corrected_gap) + ?allocation_distortion), 0) = 0), false), 1, xsd:double(ABS(?corrected_gap) / (ABS(?corrected_gap) + ?allocation_distortion)))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(COALESCE(?corrected_gap__key, COALESCE(IF(isIRI(?corrected_gap), REPLACE(STR(?corrected_gap), "^.*[#/]", ""), STR(?corrected_gap)), "")), 0) = ""), false), "", IF(COALESCE((COALESCE((ABS(?corrected_gap) + COALESCE(?allocation_distortion, 0)), 0) = 0), false), 1, xsd:double(ABS(?corrected_gap) / (ABS(?corrected_gap) + COALESCE(?allocation_distortion, 0))))) AS ?_result)
             }
         """ ;
     ] .
@@ -8758,7 +8758,7 @@ effortless-ntwf-shapes:TreatmentRankings_AllocationFragility a sh:NodeShape ;
     $this a effortless-ntwf:TreatmentRankings .
     OPTIONAL { $this effortless-ntwf:pooledGap ?pooled_gap . OPTIONAL { ?pooled_gap erb:key ?pooled_gap__key . } }
     OPTIONAL { $this effortless-ntwf:sweepPooledGapRange ?sweep_pooled_gap_range . OPTIONAL { ?sweep_pooled_gap_range erb:key ?sweep_pooled_gap_range__key . } }
-                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?sweep_pooled_gap_range__key, COALESCE(IF(isIRI(?sweep_pooled_gap_range), REPLACE(STR(?sweep_pooled_gap_range), "^.*[#/]", ""), STR(?sweep_pooled_gap_range)), "")), 0) = ""), false) || COALESCE((COALESCE(COALESCE(?pooled_gap__key, COALESCE(IF(isIRI(?pooled_gap), REPLACE(STR(?pooled_gap), "^.*[#/]", ""), STR(?pooled_gap)), "")), 0) = ""), false) || COALESCE((COALESCE(?pooled_gap, 0) = 0), false)), false), 0, xsd:double(?sweep_pooled_gap_range / ABS(?pooled_gap))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE((COALESCE(COALESCE(?sweep_pooled_gap_range__key, COALESCE(IF(isIRI(?sweep_pooled_gap_range), REPLACE(STR(?sweep_pooled_gap_range), "^.*[#/]", ""), STR(?sweep_pooled_gap_range)), "")), 0) = ""), false) || COALESCE((COALESCE(COALESCE(?pooled_gap__key, COALESCE(IF(isIRI(?pooled_gap), REPLACE(STR(?pooled_gap), "^.*[#/]", ""), STR(?pooled_gap)), "")), 0) = ""), false) || COALESCE((COALESCE(?pooled_gap, 0) = 0), false)), false), 0, xsd:double(COALESCE(?sweep_pooled_gap_range, 0) / ABS(?pooled_gap))) AS ?_result)
             }
         """ ;
     ] .
@@ -9095,7 +9095,7 @@ effortless-ntwf-shapes:TreatmentRankings_DistortionRatio a sh:NodeShape ;
     $this a effortless-ntwf:TreatmentRankings .
     OPTIONAL { $this effortless-ntwf:signedPooledGap ?signed_pooled_gap . }
     OPTIONAL { $this effortless-ntwf:weightedStratumGapSum ?weighted_stratum_gap_sum . }
-                BIND(IF(COALESCE((COALESCE(?weighted_stratum_gap_sum, 0) = 0), false), 0, xsd:double(?signed_pooled_gap / ?weighted_stratum_gap_sum)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?weighted_stratum_gap_sum, 0) = 0), false), 0, xsd:double(COALESCE(?signed_pooled_gap, 0) / ?weighted_stratum_gap_sum)) AS ?_result)
             }
         """ ;
     ] .
@@ -9134,7 +9134,7 @@ effortless-ntwf-shapes:TreatmentRankings_ArmSizeRatio a sh:NodeShape ;
     $this a effortless-ntwf:TreatmentRankings .
     OPTIONAL { $this effortless-ntwf:totalCasesA ?total_cases_a . }
     OPTIONAL { $this effortless-ntwf:totalCasesB ?total_cases_b . }
-                BIND(IF(COALESCE((COALESCE((?total_cases_a + ?total_cases_b), 0) = 0), false), 0, xsd:double(?total_cases_a / (?total_cases_a + ?total_cases_b))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE((COALESCE(?total_cases_a, 0) + COALESCE(?total_cases_b, 0)), 0) = 0), false), 0, xsd:double(COALESCE(?total_cases_a, 0) / (COALESCE(?total_cases_a, 0) + COALESCE(?total_cases_b, 0)))) AS ?_result)
             }
         """ ;
     ] .
@@ -9152,7 +9152,7 @@ effortless-ntwf-shapes:TreatmentRankings_SymmetryDeparture a sh:NodeShape ;
             WHERE {
     $this a effortless-ntwf:TreatmentRankings .
     OPTIONAL { $this effortless-ntwf:armSizeRatio ?arm_size_ratio . }
-                BIND(ABS((?arm_size_ratio - 0.5)) AS ?_result)
+                BIND(ABS((COALESCE(?arm_size_ratio, 0) - 0.5)) AS ?_result)
             }
         """ ;
     ] .
@@ -9262,7 +9262,7 @@ effortless-ntwf-shapes:Treatments_PooledSuccessRate a sh:NodeShape ;
     $this a effortless-ntwf:Treatments .
     OPTIONAL { $this effortless-ntwf:totalCases ?total_cases . }
     OPTIONAL { $this effortless-ntwf:totalSuccesses ?total_successes . }
-                BIND(IF(COALESCE((COALESCE(?total_cases, 0) = 0), false), "", xsd:double(?total_successes / ?total_cases)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?total_cases, 0) = 0), false), "", xsd:double(COALESCE(?total_successes, 0) / ?total_cases)) AS ?_result)
             }
         """ ;
     ] .

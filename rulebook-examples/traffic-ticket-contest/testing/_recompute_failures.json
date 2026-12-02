@@ -4,7 +4,7 @@
     "field": "EntryAgeHours",
     "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
     "record_id": "audit-0002-hearing-req",
-    "error": "drift: stored=4475 python-recompute=4575",
+    "error": "drift: stored=4579 python-recompute=4578",
     "severity": "drift"
   },
   {
@@ -12,15 +12,7 @@
     "field": "EntryAgeHours",
     "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
     "record_id": "audit-0002-scheduled",
-    "error": "drift: stored=4456 python-recompute=4556",
-    "severity": "drift"
-  },
-  {
-    "entity": "AuditLogEntries",
-    "field": "EntryAgeHours",
-    "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
-    "record_id": "audit-0003-dismissed",
-    "error": "drift: stored=5434 python-recompute=5534",
+    "error": "drift: stored=4560 python-recompute=4559",
     "severity": "drift"
   },
   {
@@ -28,7 +20,7 @@
     "field": "EntryAgeHours",
     "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
     "record_id": "audit-0003-notowed-override",
-    "error": "drift: stored=5434 python-recompute=5534",
+    "error": "drift: stored=5538 python-recompute=5537",
     "severity": "drift"
   },
   {
@@ -36,23 +28,7 @@
     "field": "EntryAgeHours",
     "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
     "record_id": "audit-0005-paid",
-    "error": "drift: stored=4638 python-recompute=4738",
-    "severity": "drift"
-  },
-  {
-    "entity": "AuditLogEntries",
-    "field": "EntryAgeHours",
-    "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
-    "record_id": "audit-0004-late",
-    "error": "drift: stored=6529 python-recompute=6629",
-    "severity": "drift"
-  },
-  {
-    "entity": "AuditLogEntries",
-    "field": "EntryAgeHours",
-    "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
-    "record_id": "audit-0001-overdue",
-    "error": "drift: stored=4561 python-recompute=4661",
+    "error": "drift: stored=4742 python-recompute=4741",
     "severity": "drift"
   },
   {
@@ -60,7 +36,7 @@
     "field": "DueInDays",
     "formula": "=DATETIME_DIFF({{DueDate}}, TODAY(), 'days')",
     "record_id": "wq-citations-tc-2026-0001",
-    "error": "drift: stored=-189 python-recompute=-195",
+    "error": "drift: stored=-194 python-recompute=-195",
     "severity": "drift"
   },
   {
@@ -68,7 +44,7 @@
     "field": "DueInDays",
     "formula": "=DATETIME_DIFF({{DueDate}}, TODAY(), 'days')",
     "record_id": "wq-citations-tc-2026-0006",
-    "error": "drift: stored=-156 python-recompute=-162",
+    "error": "drift: stored=-161 python-recompute=-162",
     "severity": "drift"
   },
   {
@@ -76,7 +52,7 @@
     "field": "DueInDays",
     "formula": "=DATETIME_DIFF({{DueDate}}, TODAY(), 'days')",
     "record_id": "wq-citations-tc-2026-0002",
-    "error": "drift: stored=-160 python-recompute=-166",
+    "error": "drift: stored=-165 python-recompute=-166",
     "severity": "drift"
   },
   {
@@ -84,7 +60,7 @@
     "field": "DueInDays",
     "formula": "=DATETIME_DIFF({{DueDate}}, TODAY(), 'days')",
     "record_id": "wq-citations-tc-2026-0004",
-    "error": "drift: stored=-226 python-recompute=-232",
+    "error": "drift: stored=-231 python-recompute=-232",
     "severity": "drift"
   },
   {

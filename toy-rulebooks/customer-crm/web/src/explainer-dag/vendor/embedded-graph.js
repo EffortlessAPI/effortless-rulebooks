@@ -180,7 +180,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "LastName": "Lovelace",
         "Name": "ada.lovelace@analytical.engine",
         "FullName": "Lovelace, Ada",
-        "LifetimeSales": 50.0,
+        "LifetimeSales": 0,
         "UnpaidOrderCount": 0,
         "LargeOrderCount": 1.0,
         "IsVIP": false
@@ -192,7 +192,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "LastName": "Hopper",
         "Name": "grace.hopper@nautical.mil",
         "FullName": "Hopper, Grace",
-        "LifetimeSales": 320.5,
+        "LifetimeSales": 0,
         "UnpaidOrderCount": 2,
         "LargeOrderCount": 1.0,
         "IsVIP": false
@@ -204,7 +204,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "LastName": "Turing",
         "Name": "alan.turing@bletchley.uk",
         "FullName": "Turing, Alan",
-        "LifetimeSales": 99.0,
+        "LifetimeSales": 0,
         "UnpaidOrderCount": 0,
         "LargeOrderCount": 0,
         "IsVIP": false
@@ -216,10 +216,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "LastName": "Johnson",
         "Name": "katherine.johnson@nasa.gov",
         "FullName": "Johnson, Katherine",
-        "LifetimeSales": 1152.0,
+        "LifetimeSales": 0,
         "UnpaidOrderCount": 1,
         "LargeOrderCount": 2.0,
-        "IsVIP": true
+        "IsVIP": false
       },
       {
         "CustomersId": "linus.torvalds@kernel.org",
@@ -228,10 +228,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "LastName": "Torvalds",
         "Name": "linus.torvalds@kernel.org",
         "FullName": "Torvalds, Linus",
-        "LifetimeSales": 2580.0,
+        "LifetimeSales": 0,
         "UnpaidOrderCount": 1,
         "LargeOrderCount": 1.0,
-        "IsVIP": true
+        "IsVIP": false
       }
     ]
   },
@@ -454,8 +454,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Balance": 320.5,
         "IsPaid": false,
         "UnpaidFlag": 1,
-        "IsRecent": true,
-        "RecentTotal": 320.5,
+        "IsRecent": false,
+        "RecentTotal": 0,
         "FCSSubtotal": 4.2,
         "FCSUnitCount": 1
       },
@@ -474,8 +474,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Balance": 0.0,
         "IsPaid": true,
         "UnpaidFlag": 0,
-        "IsRecent": true,
-        "RecentTotal": 99.0,
+        "IsRecent": false,
+        "RecentTotal": 0,
         "FCSSubtotal": 0,
         "FCSUnitCount": 0
       },
@@ -494,8 +494,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Balance": 0.0,
         "IsPaid": true,
         "UnpaidFlag": 0,
-        "IsRecent": true,
-        "RecentTotal": 540.0,
+        "IsRecent": false,
+        "RecentTotal": 0,
         "FCSSubtotal": 48.0,
         "FCSUnitCount": 4
       },
@@ -514,8 +514,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Balance": 612.0,
         "IsPaid": false,
         "UnpaidFlag": 1,
-        "IsRecent": true,
-        "RecentTotal": 612.0,
+        "IsRecent": false,
+        "RecentTotal": 0,
         "FCSSubtotal": 73.0,
         "FCSUnitCount": 5
       },
@@ -534,8 +534,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Balance": 0.0,
         "IsPaid": true,
         "UnpaidFlag": 0,
-        "IsRecent": true,
-        "RecentTotal": 2400.0,
+        "IsRecent": false,
+        "RecentTotal": 0,
         "FCSSubtotal": 92.9,
         "FCSUnitCount": 13
       },
@@ -554,8 +554,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Balance": 180.0,
         "IsPaid": false,
         "UnpaidFlag": 1,
-        "IsRecent": true,
-        "RecentTotal": 180.0,
+        "IsRecent": false,
+        "RecentTotal": 0,
         "FCSSubtotal": 0,
         "FCSUnitCount": 0
       },
@@ -574,8 +574,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Balance": 0.0,
         "IsPaid": true,
         "UnpaidFlag": 0,
-        "IsRecent": true,
-        "RecentTotal": 50.0,
+        "IsRecent": false,
+        "RecentTotal": 0,
         "FCSSubtotal": 0,
         "FCSUnitCount": 0
       }
@@ -1560,6 +1560,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValueType": "object",
         "StringValue": null,
         "JsonValue": "{\"tool_version\": \"demo-1.0\", \"export_mode\": \"hand_authored\"}"
+      },
+      {
+        "MetaKey": "answer-key-as-of",
+        "Name": "answer-key-as-of",
+        "ValueType": "string",
+        "StringValue": "2026-12-02T09:01:00Z",
+        "JsonValue": null
       }
     ]
   }

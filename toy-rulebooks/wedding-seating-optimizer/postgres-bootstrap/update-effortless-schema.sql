@@ -458,7 +458,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_guests_table_head_count(p_guest_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_tables_head_count((SELECT assigned_table FROM guests WHERE guest_id = p_guest_id));
+  SELECT (SELECT calc_tables_head_count(table_id) FROM tables WHERE table_id = (SELECT assigned_table FROM guests WHERE guest_id = p_guest_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_tables_name

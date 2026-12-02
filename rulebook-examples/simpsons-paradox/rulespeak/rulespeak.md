@@ -9,8 +9,6 @@ _Digital mirror of the Simpson's Paradox domain. The entities are Studies, Treat
 
 ## 1 Business Vocabulary
 
-_Example data is not shown: the formula simulator could not be generated: formula: '=LOOKUP({{TraditionId}}, ResearchTraditions[TraditionId], ResearchTraditions[Name])'. No value is displayed rather than a possibly-incorrect one._
-
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Loop** | A loop is identified by its name. | — |
@@ -29,6 +27,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Commit Date | A defined attribute. | _ISO date (YYYY-MM-DD) of the commit where this loop landed._ |
 | Commit Message | A defined attribute. | _Git commit subject line for this loop's landing commit._ |
 | Git Tag | A defined attribute. | _Optional milestone tag pointing at this loop's landing commit (sp-loop-milestone-*). Used for discovery replay without memorizing SHAs._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Status | New Concept | Domain Question | Mock Data Note | Next Suggestion | Tradition ID | Tradition Name ƒ | Tradition Core Conern ƒ | Commit Hash | Commit Short ƒ | Commit Date | Commit Message | Git Tag |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| loop-01 | Core domain: Study, Treatment, Stratum, CaseCell → SuccessRate falls out | complete | Studies, Treatments, Strata, CaseCells | For each (stratum, treatment) cell in a study, what is the success rate? | Kidney stone study (Charig 1986): 2 strata (small/large), 2 treatments (A/B), 4 cells. CellSuccessRate is the first derived fact. | Ask: for each treatment, what is its pooled (across all strata) success rate? That requires TreatmentSummary — aggregating CaseCells by treatment, ignoring stratum. | tradition-historical | — | — | b96e0fe6e3402d85b16e9772518d9241c64c1b1e | b96e0fe | 2026-06-27 | loop-05: StratumVariables + IsParadoxExplained — the DAG witnesses its own explanation | sp-loop-milestone-01-loops-01-10 |
+| loop-02 | TreatmentSummary: pooled rate per treatment across all strata | complete | TreatmentSummaries | If you ignore stratum entirely, what is each treatment's overall success rate? | Pooled: A=273/350=78%, B=289/350=83%. B looks better — this is the misleading aggregate view. | Ask: for each (stratum, treatment) pair, what is the success rate WITHIN that stratum? That requires StratumSummary — the view that contradicts the pooled view. | tradition-historical | — | — | b96e0fe6e3402d85b16e9772518d9241c64c1b1e | b96e0fe | 2026-06-27 | loop-05: StratumVariables + IsParadoxExplained — the DAG witnesses its own explanation | sp-loop-milestone-01-loops-01-10 |
+| loop-03 | StratumSummary: per-stratum rate per treatment — the true picture | complete | StratumSummaries | Within each stratum, which treatment has the higher success rate? | Small: A=93.1% > B=86.7%. Large: A=73.0% > B=68.8%. A wins in BOTH strata. Contradiction with pooled view is now visible. | Ask: for each treatment pair in a study, does the pooled winner match the per-stratum winner? That requires TreatmentRanking — the node where the paradox either exists or doesn't. | tradition-historical | — | — | b96e0fe6e3402d85b16e9772518d9241c64c1b1e | b96e0fe | 2026-06-27 | loop-05: StratumVariables + IsParadoxExplained — the DAG witnesses its own explanation | sp-loop-milestone-01-loops-01-10 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -65,6 +76,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Valid Time Midpoint | Determined by priority: the valid time start plus the valid time end divided by 2 if all of the following hold: the valid time start has a value and the valid time end has a value; in all other cases, the publication year. | _Midpoint year of the valid-time cohort window, used to bucket studies by when their underlying data actually occurred rather than when the paper was published._ |
 | Valid Time Decade | Determined by priority: an empty string if the valid time midpoint is blank; in all other cases, the valid time midpoint divided by 10 rounded down to a whole number times 10. | _ValidTimeMidpoint floored to the decade (e.g. 1973 -> 1970). The bucket key ConfounderDistortionTimeline aggregates over._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Source | Source URL | Publication Year | Domain | Is Synthetic | Total Cases ƒ | Cell Count ƒ | Tradition ID | Primary Researcher ID | Tradition Name ƒ | Tradition Core Conern ƒ | Primary Researcher Name ƒ | Primary Researcher Affiliation ƒ | Distortion Type ƒ | Policy Implication ƒ | Allocation Distortion ƒ | Signal Purity ƒ | Is Sign Flip ƒ | Corrected Winner ƒ | Confounding Variable ƒ | Causal Role ƒ | Ingestion Cell Parity ƒ | Ingestion Compliance ƒ | Is Control Study | Control Domain | Valid Time Start | Valid Time End | Valid Time Midpoint ƒ | Valid Time Decade ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| kidney-1986 | Kidney Stone Treatment Study (Charig et al. 1986) | Charig CR et al. Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy. Br Med J. 1986;292:879. | https://www.bmj.com/content/292/6524/879 | 1986 | medicine | false | 700 | 4 | tradition-historical | researcher-blyth | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | — | 1986 | 1986 | 1986.0 | 1980 |
+| balanced-synthetic | Balanced Synthetic Study (degenerate case — reversal structurally impossible) | Synthetic dataset constructed to demonstrate that perfectly balanced treatment allocation across strata algebraically prevents Simpson's Paradox. Not based on real data. | — | — | synthetic | true | 400 | 4 | tradition-historical | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | — | — | — | — | — |
+| kidney-balanced | Kidney Stone Counterfactual (balanced allocation — reversal algebraically impossible) | Synthetic dataset derived from Charig 1986 kidney stone rates but with equal treatment allocation across strata (175 cases per cell). Demonstrates that the reversal in the original study is purely an allocation artifact. | — | — | synthetic | true | 700 | 4 | tradition-historical | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | — | — | — | — | — |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Treatment** | A treatment is identified by its name and is related to a study. | — |
@@ -76,6 +100,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Total Successes | The total successes across the case cells related to the treatment. | _Total successes for this treatment across all strata._ |
 | Pooled Success Rate | Determined by priority: an empty string if the total cases is 0; in all other cases, the total successes divided by the total cases. | _Pooled (across all strata) success rate for this treatment: TotalSuccesses / TotalCases._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Treatment Label | Description | Total Cases ƒ | Total Successes ƒ | Pooled Success Rate ƒ |
+|---|---|---|---|---|---|
+| kidney-1986-A | A | Open surgery / percutaneous nephrolithotomy (PCNL) — the more invasive procedure, used preferentially for large stones. | 350 | 273 | 0.78 |
+| kidney-1986-B | B | Extracorporeal shock wave lithotripsy (ESWL) — the less invasive procedure, used more for small stones. | 350 | 289 | 0.8257142857142857 |
+| kidney-balanced-A | A | Open surgery / PCNL — same per-stratum rates as kidney-1986 (small:93.1%, large:73.0%) but now allocated equally (50%) to each stratum. Counterfactual treatment A. | 350 | 291 | 0.8314285714285714 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Strata** | A strata is identified by its name and is related to a study. | — |
@@ -84,6 +121,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Stratum Label | A defined attribute. | _Short label used in CaseCells (e.g. small, large, dept-A)._ |
 | Description | A defined attribute. | _Plain-language description of what defines this stratum._ |
 | Total Cases | The total cases across the case cells related to the strata. | _Total cases in this stratum across all treatments._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Stratum Label | Description | Total Cases ƒ |
+|---|---|---|---|
+| kidney-1986-small | small | Patients with small kidney stones — easier to treat, higher baseline success rate regardless of treatment. | 357 |
+| kidney-1986-large | large | Patients with large kidney stones — harder to treat, lower baseline success rate regardless of treatment. Preferentially assigned to Treatment A. | 343 |
+| kidney-balanced-small | small | Small kidney stones — same baseline rates as kidney-1986 small stratum but now receiving exactly 50% of each treatment's cases. Counterfactual stratum. | 350 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -98,6 +148,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Total Cases for Treatment | The total cases across the case cells related to the case cell. | _Total cases across ALL strata for this treatment in this study — the denominator for TreatmentExposureFraction._ |
 | Treatment Exposure Fraction | Determined by priority: an empty string if the total cases for treatment is 0; in all other cases, the cases divided by the total cases for treatment. | _Fraction of this treatment's total cases that fall in this stratum: Cases / TotalCasesForTreatment. High imbalance across strata is the mechanism of confounding — when treatments are allocated very differently across strata, the pooled rate conflates treatment effect with stratum difficulty._ |
 | Is Valid Ingestion Cell | True when all of the following hold: the cases is at least 0; the successes is at least 0; and the successes is at most the cases. | _TRUE when Cases>=0, Successes>=0, and Successes<=Cases (loop-92: a stratum-treatment combination can legitimately have zero observed cases in real source data -- e.g. rdatasets-mtcars-engine has zero 8-cylinder straight-engine cars -- so Cases=0 is a valid ingestion cell, not a defect)._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Stratum Label | Treatment Label | Successes | Cases | Cell Success Rate ƒ | Total Cases for Treatment ƒ | Treatment Exposure Fraction ƒ | Is Valid Ingestion Cell ƒ |
+|---|---|---|---|---|---|---|---|---|
+| kidney-1986-small-A | small | A | 81 | 87 | 0.9310344827586207 | 350 | 0.24857142857142858 | true |
+| kidney-1986-small-B | small | B | 234 | 270 | 0.8666666666666667 | 350 | 0.7714285714285715 | true |
+| kidney-1986-large-A | large | A | 192 | 263 | 0.7300380228136882 | 350 | 0.7514285714285714 | true |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -131,6 +194,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Weighted Stratum Gap | Determined by priority: an empty string if the stratum gap is blank; in all other cases, the stratum gap times the stratum fraction. | _StratumGap × StratumFraction: the contribution of this stratum's treatment-rate difference to the equal-weight pooled gap. Summing WeightedStratumGap across all TreatmentA rows for a study gives WeightedStratumGapSum — the pooled gap the study would show under balanced allocation. This is the per-stratum building block of the sign-flip test._ |
 | Abs Allocation Bias | Determined by priority: an empty string if the allocation bias is blank; in all other cases, the absolute value of the allocation bias. | _ABS(AllocationBias). MAXIFS-friendly unsigned magnitude so TreatmentRankings.MaxStratumImbalance can compute live via MAXIFS instead of a hand-written cache._ |
 | Abs Stratum Gap | Determined by priority: an empty string if the stratum gap is blank; in all other cases, the absolute value of the stratum gap. | _ABS(StratumGap). MAXIFS-friendly unsigned magnitude so TreatmentRankings.MaxStratumGap can compute live via MAXIFS instead of a hand-written cache._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Stratum Label | Treatment Label | Stratum Successes ƒ | Stratum Cases ƒ | Stratum Success Rate ƒ | Stratum Successes a ƒ | Stratum Cases a ƒ | Stratum Rate a ƒ | Stratum Successes B ƒ | Stratum Cases B ƒ | Stratum Rate B ƒ | Stratum Winner ƒ | Study Total Cases ƒ | Stratum Total Cases ƒ | Stratum Fraction ƒ | Weighted Stratum Rate ƒ | Treatment a Cases Here ƒ | Treatment B Cases Here ƒ | Treatment a Total Cases ƒ | Treatment B Total Cases ƒ | Allocation Fraction a ƒ | Allocation Fraction B ƒ | Allocation Bias ƒ | Stratum Gap ƒ | Weighted Stratum Gap ƒ | Abs Allocation Bias ƒ | Abs Stratum Gap ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| kidney-1986-small-A | small | A | 81 | 87 | 0.9310344827586207 | 81 | 87 | 0.9310344827586207 | 234 | 270 | 0.8666666666666667 | A | 700 | 357 | 0.51 | 0.4748275862068965 | 87 | 270 | 350 | 350 | 0.24857142857142858 | 0.7714285714285715 | -0.5228571428571429 | 0.06436781609195397 | 0.03282758620689653 | 0.5228571428571429 | 0.06436781609195397 |
+| kidney-1986-small-B | small | B | 234 | 270 | 0.8666666666666667 | 81 | 87 | 0.9310344827586207 | 234 | 270 | 0.8666666666666667 | A | 700 | 357 | 0.51 | 0.442 | 87 | 270 | 350 | 350 | 0.24857142857142858 | 0.7714285714285715 | -0.5228571428571429 | 0.06436781609195397 | 0.03282758620689653 | 0.5228571428571429 | 0.06436781609195397 |
+| kidney-1986-large-A | large | A | 192 | 263 | 0.7300380228136882 | 192 | 263 | 0.7300380228136882 | 55 | 80 | 0.6875 | A | 700 | 343 | 0.49 | 0.3577186311787072 | 263 | 80 | 350 | 350 | 0.7514285714285714 | 0.22857142857142856 | 0.5228571428571429 | 0.04253802281368824 | 0.020843631178707234 | 0.5228571428571429 | 0.04253802281368824 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -257,6 +333,17 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Corpus Pattern Superseded Fail Count | Computed as the number of the model summary's discovery findings that are not confirmed plus the number of the model summary's discovery findings that are not confirmed plus the number of the model summary's discovery findings that are not confirmed plus the number of the model summary's discovery findings that are not confirmed plus the number of the model summary's discovery findings that are not confirmed plus the number of the model summary's discovery findings that are not confirmed. | _Count of DiscoveryFindings rows for the 6 superseded-pattern hypotheses (H-econ-zero, H-domain-dist, H-catalog-flip-prediction, H-domain-flip-geometry-controlled, H-econ-encoding-selection, H-domain-profiles-stable) where IsConfirmed=FALSE. Six separate COUNTIFS summed with '+' because this rulebook's formula vocabulary has no IN-list/pipe-delimited OR criterion for COUNTIFS (loop-90 native promotion of the former 02b hand function)._ |
 | Expansion Wave3 Discovery Note | Computed as “superseded=”, followed by the corpus pattern superseded fail count, followed by “; econFlips=”, followed by the economics sign flip count, followed by “; flipPred=”, followed by the sign flip prediction match rate, followed by “; catalogExact=”, followed by the type prediction match rate, followed by “; theorems=”, followed by the theorem count. | _Expansion-wave-3 supersession-audit synthesis rollup (loop-78, promoted to native loop-90)._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Reversal Count ƒ | Non Reversal Count ƒ | Study Count ƒ | Explained Count ƒ | Total Paradox Strength ƒ | Avg Paradox Strength ƒ | Type a Count ƒ | Danger Tier Count ƒ | Caution Tier Count ƒ | Safe Tier Count ƒ | Type B Count ƒ | Type D Count ƒ | Type C Plus Count ƒ | Type C Minus Count ƒ | Type a Fraction ƒ | Distortion Taxonomy Coverage ƒ | Distortion Only Count ƒ | C Amplification Count ƒ | C Compression Count ƒ | Avg Signal Purity ƒ | Sweep Corrected Gap Max ƒ | Sweep Corrected Gap Min ƒ | Sweep Corrected Gap Range ƒ | Sweep Pooled Gap Range ƒ | Real Study Count ƒ | Avg Signal Purity Reversal ƒ | Avg Signal Purity Non Reversal ƒ | Signal Purity Gap ƒ | Medicine Study Count ƒ | Epidemiology Study Count ƒ | Other Domain Study Count ƒ | Domain Diversity Note ƒ | Synthetic Phase Count | Phase Diagram Complete | Phase Taxonomy Coverage | Ingestion Protocol Item Count ƒ | Corpus Passes Ingestion Contract ƒ | Ingestion Witness Note ƒ | Catalog Entry Count ƒ | Pending Import Count ƒ | Ready to Encode Count ƒ | Import Session Ready ƒ | Catalog Witness Note ƒ | Latent Type D Count ƒ | Stable Type D Count ƒ | Latent Type D Fraction ƒ | Cross Zero Count ƒ | Sign Flip Signal Purity Max ƒ | Economics Sign Flip Count ƒ | Sum Pooled Gap Latent D ƒ | Avg Pooled Gap Latent D ƒ | Sum Pooled Gap Stable D ƒ | Avg Pooled Gap Stable D ƒ | Epidemiology Avg Distortion ƒ | Education Avg Distortion ƒ | Confounder Sign Flip Count ƒ | Confounder Latent Only Count ƒ | Collider Selection Count ƒ | Collider Selection Manifest Count ƒ | Collider Selection Latent Only Count ƒ | Explained Confounder Count ƒ | Contested or Mediator Explained Count ƒ | Discovery Witness Note ƒ | Type Prediction Match Count ƒ | Type Prediction Mismatch Count ƒ | Type Prediction Match Rate ƒ | Sign Flip Prediction Match Rate ƒ | Catalog Prediction Witness Note ƒ | High Imbalance Sign Flip Threshold | Economics High Imbalance Sign Flip Count | Epidemiology High Imbalance Sign Flip Rate | Legal High Imbalance Sign Flip Rate | Sports High Imbalance Sign Flip Rate | C Plus Avg Distortion ƒ | C Minus Avg Distortion ƒ | Type D Avg Distortion ƒ | Sweep Fragile Count ƒ | Expansion Wave1 Economics Expected a Count ƒ | Expansion Wave1 Economics Expected AD Count ƒ | Economics Expected a Mismatch Rate ƒ | Unanimous Sign Flip Count ƒ | Max Study Sweep Corrected Gap Range ƒ | Corrected Gap Invariant Fail Count ƒ | False Positive Explained Count ƒ | Unexplained Confounder Sign Flip Count ƒ | Theorem Count ƒ | Education Latent Fraction ƒ | Sports Latent Fraction ƒ | Economics Sign Flip Rate ƒ | Education Type D Count ƒ | Education Latent D Count ƒ | Sports Type D Count ƒ | Sports Latent D Count ƒ | Economics Study Count ƒ | Expansion Wave2 Study Count ƒ | Confounder Identity Count ƒ | Mapped Stratum Variable Count ƒ | Unmapped Stratum Variable Count ƒ | Age Identity Manifest Flip Rate ƒ | Age Identity Study Count ƒ | Age Identity Latent Fraction Among Type D ƒ | Severity Identity Latent Fraction Among Type D ƒ | Identity Map Coverage Rate ƒ | Identity Cluster Witness Note | Severity Medicine Manifest Flip Rate ƒ | Severity Epi Manifest Flip Count ƒ | Identity Domain Cell Count ƒ | Selection Frailty Manifest Flip Count ƒ | Selection Frailty Study Count ƒ | Collider Identity Manifest Flip Rate ƒ | Geographic Type D Fraction ƒ | Severity Drift Direction ƒ | Geographic Drift Direction ƒ | Situational Drift Direction ƒ | Age Drift Direction ƒ | Institutional Drift Direction ƒ | Socioeconomic Drift Direction ƒ | Domain Flip Gap Survives Geometry Control ƒ | Corpus Pattern Superseded Fail Count ƒ | Expansion Wave3 Discovery Note ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| simpsons-paradox-v1 | 89 | 153 | 242 | 85 | 3.32859356515711 | 0.01375451886428558 | 79 | 89 | 15 | 138 | 10 | 138 | 8 | 7 | 0.32644628099173556 | A:79 B:10 C+:8 C-:7 D:138 | 15 | 8 | 7 | — | 0.0 | 0.0 | 0.0 | 0.0 | 290 | — | — | 0.0 | 47 | 46 | 197 | real=290 studies; wave2=; eduLatent=0%; sportsLatent=0%; econFlipRate=0% | — | — | — | 17 | — | — | — | — | — | — | — | — | — | 0.0 | — | — | — | 0.0 | 0.0 | 5.210535331210709 | 0.0 | — | — | — | — | — | — | — | 85 | 0 | sweep: latentD=0 purityMax= catalogExact= identities=19 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 0.0 | 0 | 0 | 0 | — | — | — | — | — | — | — | — | — | — | 19 | 238 | — | — | — | — | — | 0.8206896551724138 | — | — | — | 8 | — | — | — | — | — | — | — | — | — | — | false | — | superseded=; econFlips=; flipPred=; catalogExact=; theorems= |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Stratum Variable** | A stratum variable is identified by its name and is related to a study. | — |
@@ -274,6 +361,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Annotation Commit Date | A defined attribute. | _ISO date (YYYY-MM-DD) of AnnotationCommitHash._ |
 | Annotation Commit Subject | A defined attribute. | _Git commit subject line of AnnotationCommitHash — the loop/change that landed this row's causal-role judgment call._ |
 | Causal Role Ever Revised | True when an empty string. | _TRUE if this row's CausalRole value differs across any two points in its git history (a real reclassification); FALSE if the value has been identical since AnnotationCommitHash. Computed once at loop-97 backfill via full-history diff, not re-derived live — re-run the backfill script after any future CausalRole edit to keep this accurate._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Variable Name | Causal Role | Affects Treatment Assignment | Affects Outcome | Is Confounder ƒ | Mechanism Note | Conditioning Risk | Confounder Identity ƒ | Annotation Commit Hash | Annotation Commit Date | Annotation Commit Subject | Causal Role Ever Revised |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| kidney-1986-stone-size | stone_size | confounder | true | true | true | Large kidney stones were preferentially assigned to Treatment A (the more aggressive procedure), while small stones more often received Treatment B. Independently, large stones have lower baseline cure rates regardless of treatment. This dual influence — on both assignment and on outcome — is what drives the pooled reversal. | confounder | — | b96e0fe6e3402d85b16e9772518d9241c64c1b1e | 2026-06-27 | loop-05: StratumVariables + IsParadoxExplained — the DAG witnesses its own explanation | false |
+| berkeley-1973-department | department | contested | true | true | false | Department choice correlates with both gender (women applied disproportionately to competitive departments) and admission rate (competitive departments admit fewer applicants regardless of gender). However, department choice may itself be downstream of gender — if women systematically self-select into harder departments due to societal factors, then department is a mediator, not a confounder. The causal role is genuinely contested in the literature. IsConfounder=FALSE because CausalRole='contested', not because the flags are false. | confounder | — | 29337f5cd3855ee5aa53d969d59a67994458059b | 2026-06-27 | loop-10: ModelSummary — the DAG witnesses its own epistemic state | false |
+| kidney-balanced-stone-size | stone_size | confounder | false | true | false | In this counterfactual, stone size still affects outcome (hard cases have lower success rates) but does NOT affect treatment assignment — both treatments receive exactly 50% of their cases in each stratum. Because treatment assignment is now independent of stone size, no confounding occurs and AllocationBias=0 everywhere. IsConfounder=FALSE (AffectsTreatmentAssignment=false). The reversal is impossible by construction. | confounder | — | 49f01e7cafcdb6b529db5743081ee7b32d708b01 | 2026-06-27 | loop-15: ReversalThreshold — intensity and margin witness paradox robustness vs fragility | false |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -339,6 +439,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Arm Size Ratio | Determined by priority: 0 if the total cases a plus the total cases b is 0; in all other cases, the total cases a divided by the total cases a plus the total cases b. | _TotalCasesA / (TotalCasesA + TotalCasesB) — the share of total cases allocated to TreatmentA. Promoted loop-90 (see DistortionRatio for why the empty-string zero-denominator idiom is unsafe on a numeric field). Returns 0 for the degenerate zero-case-count edge (never occurs in this corpus, kept for defensive symmetry with DistortionRatio)._ |
 | Symmetry Departure | Computed as the absolute value of the arm size ratio minus 0.5. | _ABS(ArmSizeRatio - 0.5) — how far the case allocation departs from a balanced 50/50 split. Promoted loop-90 (see DistortionRatio)._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Treatment a | Treatment B | Total Cases a ƒ | Total Successes a ƒ | Pooled Rate a ƒ | Total Cases B ƒ | Total Successes B ƒ | Pooled Rate B ƒ | Pooled Winner ƒ | Stratum Count ƒ | Strata Won by a ƒ | Strata Won by B ƒ | Per Stratum Winner ƒ | Is Stratum Unanimous ƒ | Is Reversal ƒ | Confounders in Study ƒ | Is Paradox Explained ƒ | Pooled Gap ƒ | Strata Won by Loser ƒ | Paradox Strength ƒ | Pooled Rate From Weights a ƒ | Pooled Rate From Weights B ƒ | Reversal Intensity ƒ | Threshold Margin ƒ | Signed Pooled Gap ƒ | Weighted Stratum Gap Sum ƒ | Is Sign Flip ƒ | Allocation Distortion ƒ | Distortion Type ƒ | Policy Implication ƒ | Corrected Gap ƒ | Corrected Winner ƒ | Corrected Vs Pooled Agreement ƒ | Corrected Policy Implication ƒ | Allocation Direction ƒ | Signal Purity ƒ | Pooled Gap Crosses Zero ƒ | Sweep Pooled Gap Range ƒ | Latent Flip Potential ƒ | Allocation Fragility ƒ | Max Stratum Imbalance ƒ | Max Stratum Gap ƒ | Is Sweep Fragile ƒ | Study Domain ƒ | Stratum Causal Role ƒ | Is Latent Only Flip ƒ | Confirmed Causal Role Count ƒ | Mediator Risk Count ƒ | Contested Stratum Count ƒ | Unknown Causal Role Count ƒ | Causal Claim Status ƒ | Adjustment Appropriate ƒ | Adjustment Rationale | Purity Trap Flag ƒ | Distortion Ratio ƒ | Screening Tier ƒ | Arm Size Ratio ƒ | Symmetry Departure ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| kidney-1986-A-vs-B | A | B | 350 | 273 | 0.78 | 350 | 289 | 0.8257142857142857 | B | 2 | 2 | 0 | A | true | true | 1 | true | 0.04571428571428571 | 2 | 0.04571428571428571 | 0.8325462173856037 | 0.778875 | 1.0 | 0.5 | -0.04571428571428571 | 0.053671217385603764 | true | 0.09938550309988947 | A | stratify-immediately | 0.053671217385603764 | A | false | use-corrected-winner | reversal | 0.35066227223057966 | — | — | false | 0.0 | 0.5228571428571429 | 0.06436781609195397 | false | — | — | — | 1 | 0 | 0 | 0 | established | true | Stone size is a confirmed confounder (affects both assignment and outcome via baseline severity). Conditioning recovers the true per-stratum treatment effect. | — | -0.8517467637420808 | DANGER | 0.5 | 0.0 |
+| kidney-balanced-A-vs-B | A | B | 350 | 291 | 0.8314285714285714 | 350 | 272 | 0.7771428571428571 | A | 2 | 2 | 0 | A | true | false | 0 | false | 0.05428571428571427 | 0 | 0.0 | 0.8314285714285714 | 0.7771428571428571 | 0.0 | -0.5 | 0.05428571428571427 | 0.05428571428571427 | false | 0.0 | D | pooled-analysis-trustworthy | 0.05428571428571427 | A | true | pooled-analysis-trustworthy | neutral | 1.0 | — | — | false | 0.0 | 0.0 | 0.06285714285714283 | false | — | — | — | 1 | 0 | 0 | 0 | established | true | Balanced allocation; stone size is a confounder but allocation distortion is negligible (Type D). CorrectedGap = SignedPooledGap. Adjustment appropriate but immaterial. | — | 1.0 | SAFE | 0.5 | 0.0 |
+| balanced-synthetic-A-vs-B | A | B | 200 | 120 | 0.6 | 200 | 100 | 0.5 | A | 2 | 2 | 0 | A | true | false | 0 | false | 0.09999999999999998 | 0 | 0.0 | 0.6 | 0.5 | 0.0 | -0.5 | 0.09999999999999998 | 0.09999999999999998 | false | 0.0 | D | pooled-analysis-trustworthy | 0.09999999999999998 | A | true | pooled-analysis-trustworthy | neutral | 1.0 | — | — | false | 0.0 | 0.0 | 0.09999999999999998 | false | — | — | — | 0 | 0 | 0 | 1 | geometric-only | false | Synthetic study with balanced allocation and unknown causal role. No causal warrant for adjustment — CorrectedGap is a geometric identity here. | — | 1.0 | SAFE | 0.5 | 0.0 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Invariant Check** | An invariant check is identified by its name. | — |
@@ -363,6 +476,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Protects Conclusion Title | The value of LOOKUP(ProtectsConclusion, Conclusions[ConclusionId], Conclusions[Title]). | _Lookup: Conclusions.Title via ProtectsConclusion._ |
 | Protects Conclusion Category | The value of LOOKUP(ProtectsConclusion, Conclusions[ConclusionId], Conclusions[Category]). | _Lookup: Conclusions.Category via ProtectsConclusion._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Algebraic Statement | Natural Language | Source Table | Filter Expression | Assertion Expression | SQL Filter | SQL Assertion | Pass Count | Fail Count | Universe Count ƒ | Is Green ƒ | Status Label ƒ | Severity | Tradition ID | Protects Conclusion | Tradition Name ƒ | Tradition Key Claim Summary ƒ | Protects Conclusion Title ƒ | Protects Conclusion Category ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| inv-taxonomy-complete | DistortionType ∈ {A,B,C+,C-,D} for all rows | Every TreatmentRanking row in the 40-study corpus must have a non-null five-type DistortionType. A blank classification means the DAG has a gap. | TreatmentRankings | — | DistortionType IS NOT NULL AND DistortionType <> '' | — | distortion_type IS NOT NULL AND distortion_type <> '' | 40 | 0 | 40 | true | PASS | critical | tradition-historical | conc-01-paradox-is-derived | — | — | — | — |
+| inv-type-ab-sign-flip | DistortionType ∈ {A,B} → IsSignFlip=TRUE | Types A and B are sign-flip reversals. A study classified A or B where IsSignFlip is FALSE violates the type definition. | TreatmentRankings | DistortionType IN ('A','B') | IsSignFlip = TRUE | distortion_type IN ('A','B') | is_sign_flip = TRUE | 12 | 0 | 12 | true | PASS | critical | tradition-historical | conc-03-binary-excludes-partial | — | — | — | — |
+| inv-type-cd-no-sign-flip | DistortionType ∈ {C+,C-,D} → IsSignFlip=FALSE | Types C+, C-, and D are non-reversal types. Any such study where IsSignFlip is TRUE is a classification contradiction. | TreatmentRankings | DistortionType IN ('C+','C-','D') | IsSignFlip = FALSE | distortion_type LIKE 'C%' OR distortion_type = 'D' | (is_sign_flip = FALSE OR is_sign_flip IS NULL) | 28 | 0 | 28 | true | PASS | critical | tradition-historical | conc-04-type-c-exists | — | — | — | — |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Materialized Entity** | A materialized entity is identified by its name. | — |
@@ -372,6 +498,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Refresh Function | A defined attribute. | _The SQL function (in the customize-* override files) that recomputes this entity's materialized fields from its upstream SSoT tables._ |
 | Upstream Tables | A defined attribute. | _Comma-separated list of the tables this materialization is derived from — its sealed/stable upstream._ |
 | Justification | A defined attribute. | _The measured cost or evidence that justified materializing this entity instead of leaving it as a live calculated/aggregation field._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Entity Table | Refresh Contract | Refresh Function | Upstream Tables | Justification |
+|---|---|---|---|---|---|
+| mat-sweep-study-summary | SweepStudySummary | eager-on-write | refresh_sweep_study_summary() | AllocationSweep, SweepStudyConfig | Loop-93: computing calc_model_summary_latent_type_d_count (or any ModelSummary/DiscoveryFindings field touching PooledGapCrossesZero/SweepPooledGapRange) fanned a 242-study TreatmentRankings scan out into 242 independent 10-row AllocationSweep sub-scans with zero memoization, measured at 22.5s for a single field (single-study sub-scan alone: 67.7ms). AllocationSweep/SweepStudyConfig are both sealed per build (raw sweep-simulation input, unchanged unless the sweep is re-run), so materializing SweepStudySummary once collapses every downstream consumer (TreatmentRankings.PooledGapCrossesZero/SweepPooledGapRange, 37+ ModelSummary aggregates, DiscoveryFindings rows keyed to H-latent-d and related hypotheses) from a nested function fan-out to a single indexed row read. |
+| mat-identity-cluster-summaries | IdentityClusterSummaries | eager-on-write | refresh_identity_cluster_summaries() | StratumVariableIdentityMaps, StratumVariables, Studies, TreatmentRankings | Loop-81 (retroactively recorded here in loop-93): an N-way join over a sealed set of stratum-variable identity maps, refreshed as an explicit container-level action rather than recomputed per read. Pre-existing principled materialization; this row documents it under the same governance convention introduced for SweepStudySummary. |
+| mat-identity-domain-cells | IdentityDomainCells | eager-on-write | refresh_identity_domain_cells() | StratumVariableIdentityMaps, StratumVariables, Studies, TreatmentRankings | Loop-82 (retroactively recorded here in loop-93): domain × identity cross-tabulation over the same sealed identity-map set as IdentityClusterSummaries, same refresh-on-write contract. Pre-existing principled materialization; this row documents it under the same governance convention introduced for SweepStudySummary. |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -389,6 +528,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Pioneering Researcher Name | The value of LOOKUP(PioneeringResearcher, Researchers[ResearcherId], Researchers[Name]). | _Lookup: Researchers.Name via PioneeringResearcher._ |
 | Pioneering Researcher Affiliation | The value of LOOKUP(PioneeringResearcher, Researchers[ResearcherId], Researchers[Affiliation]). | _Lookup: Researchers.Affiliation via PioneeringResearcher._ |
 | Loop Count | The number of loops related to the methodology. | _Count of Loops whose TraditionId matches this methodology entry's TraditionId — how many build iterations this methodological tradition has driven._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Phase | Title | Statement | Why It Matters | Illustrated by Loop | Tradition ID | Pioneering Researcher | Tradition Name ƒ | Tradition Primary Venue ƒ | Pioneering Researcher Name ƒ | Pioneering Researcher Affiliation ƒ | Loop Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| method-01-cmcc | axiom | CMCC: any sufficiently crisp conceptual world decomposes into a DAG of S/D/L/A/F primitives | The Conceptual Model Conjecture (CMCC) holds that every domain can be decomposed into Schema, Data, Lookups, Aggregations, and Functions arranged as a directed acyclic graph. Each node is locally simple; complexity emerges from composition, not from any single node. This is the working assumption for the entire model, not a hypothesis to relitigate each turn. | If CMCC holds, the paradox can be derived rather than modeled. The model does not need a 'ReversalDetection' entity — it just needs the right leaf data and the right DAG edges. The paradox falls out as a consequence. | loop-01 | tradition-historical | — | — | — | — | — | 29 |
+| method-02-dag-first | decomposition | Model the domain entities first; derived facts emerge from the DAG | Start with the empirical leaf data: Cases and Successes in each (Study, Stratum, Treatment) cell. Never model the phenomenon of interest (the paradox) directly. The paradox is a derived fact — it emerges when you ask the right questions of a correctly-shaped DAG. | Modeling the paradox directly (e.g. a 'ReversalDetection' table) would conflate the phenomenon with the domain. The domain is Studies, Treatments, Strata, and CaseCells. The paradox is a read on that domain. | loop-01, loop-04 | tradition-dag | researcher-spirtes-glymour-scheines | — | — | — | — | 38 |
+| method-03-effortless-loops | decomposition | Build the model incrementally via Effortless Loops — one new concept per loop | Each loop introduces exactly one new first-class concept and asks the natural-language question that concept answers. The loop ends when the new derived fact is witnessed in the database. Loop N's NextSuggestion seeds Loop N+1. | Introducing multiple concepts per loop makes it hard to witness whether each concept earns its place. One concept per loop forces the question: 'what new thing can I now ask that I couldn't before?' | loop-01, loop-02, loop-03, loop-04, loop-05 | tradition-historical | — | — | — | — | — | 29 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -419,6 +571,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Witnessed in Loop Git Tag | The value of LOOKUP(WitnessedInLoop, Loops[LoopId], Loops[GitTag]). | _Lookup: Loops.GitTag via WitnessedInLoop — preferred replay entry point when a milestone tag exists._ |
 | Invariant Protecting Count | The number of invariant checks related to the conclusion. | _Count of InvariantChecks whose ProtectsConclusion FK points to this conclusion — how many algebraic invariants stand behind this finding._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Category | Status | Report Tier | Validating Hypothesis | Live Status Confirmed ƒ | Live Status Observed Metric ƒ | Title | Evidence | Witnessed in Loop | Target Loop | Tradition ID | Researcher ID | Challenges Researcher | Tradition Name ƒ | Tradition Key Claim Summary ƒ | Researcher Name ƒ | Researcher Affiliation ƒ | Challenges Researcher Name ƒ | Witnessed in Loop Title ƒ | Witnessed in Loop Commit Hash ƒ | Witnessed in Loop Commit Short ƒ | Witnessed in Loop Commit Date ƒ | Witnessed in Loop Git Tag ƒ | Invariant Protecting Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| conc-01-paradox-is-derived | domain | witnessed | supporting | — | — | — | Simpson's Paradox is a derived fact from the DAG, not a modeled entity | IsReversal (and later IsSignFlip) falls out as a calculated field on TreatmentRankings, derived from aggregated CaseCell counts. No 'ReversalDetection' entity was ever needed. | loop-04 | — | tradition-historical | researcher-blyth | — | — | — | — | — | — | — | — | — | — | — | 2 |
+| conc-02-reversal-from-allocation | domain | witnessed | supporting | — | — | — | The reversal in kidney-1986 is entirely an allocation artifact — same rates with balanced allocation produce no reversal | kidney-balanced uses identical stratum success rates to kidney-1986 but with equal allocation (175 cases per cell). IsReversal=FALSE, AllocationDistortion=0. The paradox is algebraically isolated as a property of allocation, not of treatment efficacy. | loop-14 | — | tradition-historical | researcher-pearson | — | — | — | — | — | — | — | — | — | — | — | 3 |
+| conc-03-binary-excludes-partial | instrument | witnessed | supporting | — | — | — | The unanimity criterion (IsReversal) incorrectly excludes Berkeley 1973 despite its being a Simpson-type paradox | Berkeley: WSGSUM=−0.0642, SignedPooledGap=+0.1292, IsSignFlip=TRUE, AllocationDistortion=0.1934 — greater distortion than kidney-1986. But IsReversal=FALSE because dept-C marginally favors male. The unanimity criterion is a strict subtype, not the primary definition. | loop-17 | — | tradition-historical | researcher-blyth | researcher-cohen-nagel | — | — | — | — | — | — | — | — | — | — | 5 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **UI Screen** | A UI screen is identified by its name. | — |
@@ -436,6 +601,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Primary Conclusion Title | The value of LOOKUP(PrimaryConclusion, Conclusions[ConclusionId], Conclusions[Title]). | _Lookup: Conclusions.Title via PrimaryConclusion._ |
 | Primary Conclusion Evidence | The value of LOOKUP(PrimaryConclusion, Conclusions[ConclusionId], Conclusions[Evidence]). | _Lookup: Conclusions.Evidence via PrimaryConclusion._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Route | Primary Entity | Purpose | Key Fields | User Action | Tradition ID | Primary Conclusion | Tradition Name ƒ | Tradition Core Conern ƒ | Primary Conclusion Title ƒ | Primary Conclusion Evidence ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| screen-01-study-list | Study List | / | Studies | Show all studies with their DistortionType badge and AllocationDistortion magnitude so a user can immediately see which studies exhibit the paradox and how severely. | Title, DistortionType (from TreatmentRankings), AllocationDistortion, PolicyImplication, IsSignFlip, TotalCases | Click a study row to navigate to the Study Detail screen. | tradition-historical | conc-05-real-data-generalizes | — | — | — | — |
+| screen-02-study-detail | Study Detail | /study/:studyId | TreatmentRankings | Show one study's complete geometry: pooled rates, per-stratum rates, allocation fractions, AllocationDistortion, DistortionType, and PolicyImplication — the full causal picture for this study. | PooledRateA, PooledRateB, PooledWinner, PerStratumWinner, IsReversal, IsSignFlip, WeightedStratumGapSum, SignedPooledGap, AllocationDistortion, DistortionType, PolicyImplication, ConfoundersInStudy, IsParadoxExplained | Expand strata panel to see per-stratum breakdown; navigate to Strata Detail. | tradition-historical | conc-01-paradox-is-derived | — | — | — | — |
+| screen-03-strata-detail | Strata Detail | /study/:studyId/strata | StratumSummaries | Show every (stratum, treatment) cell for a study: StratumSuccessRate, AllocationBias, StratumGap, WeightedStratumGap — the leaf-level evidence for why the pooled conclusion is or isn't misleading. | StratumLabel, TreatmentLabel, StratumSuccessRate, StratumRateA, StratumRateB, StratumWinner, AllocationBias, AllocationFractionA, AllocationFractionB, StratumGap, WeightedStratumGap, StratumFraction | Hover a cell for the raw Successes/Cases count from CaseCells. | tradition-epidemiology | conc-02-reversal-from-allocation | — | — | — | — |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **UI Component** | A UI component is identified by its name. | — |
@@ -446,6 +624,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Description | A defined attribute. | _What this component renders and what decisions a developer must make to implement it._ |
 | Required Fields | A defined attribute. | _Comma-separated rulebook fields this component must receive as props._ |
 | Visual Spec | A defined attribute. | _Plain-English description of the visual output: shape, color coding, interactivity._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Component Name | Used on Screens | Primary Entity | Description | Required Fields | Visual Spec |
+|---|---|---|---|---|---|---|
+| comp-01-distortion-badge | DistortionBadge | screen-01-study-list, screen-02-study-detail, screen-05-distortion-plane | TreatmentRankings | A colored pill/chip that shows DistortionType (A/B/C/D) and PolicyImplication for one study. Color-coded: A=red (stratify-immediately), B=orange (investigate-confounder), C=yellow (check-allocation-bias), D=green (pooled-analysis-trustworthy). | DistortionType, PolicyImplication | Pill shape, 2–3 chars for the type letter, tooltip on hover showing PolicyImplication text. Consistent color across all screens. |
+| comp-02-rate-comparison-bar | RateComparisonBar | screen-02-study-detail, screen-03-strata-detail | TreatmentRankings | A side-by-side horizontal bar chart comparing PooledRateA vs PooledRateB (or StratumRateA vs StratumRateB for strata). The bar for the loser under equal-weight allocation is visually distinguished from the bar for the pooled loser. | PooledRateA, PooledRateB, PooledWinner, WeightedStratumGapSum, SignedPooledGap, IsSignFlip | Two horizontal bars, labeled A and B. Arrow or bracket showing the gap. IsSignFlip=TRUE triggers a 'reversal' annotation. Width proportional to rate (0–1 scale). |
+| comp-03-allocation-heatmap | AllocationHeatmap | screen-03-strata-detail | StratumSummaries | A grid of (Stratum × Treatment) cells where cell color encodes AllocationBias magnitude and sign. Positive bias (A over-allocated here) in one color; negative (B over-allocated) in another. Cell text shows AllocationFractionA and AllocationFractionB. | StratumLabel, TreatmentLabel, AllocationBias, AllocationFractionA, AllocationFractionB, StratumSuccessRate | Matrix layout: rows=strata, cols=treatments. Diverging color scale centered at 0. Tooltip shows raw Cases and Successes from CaseCells. |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -458,6 +649,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Formula | A defined attribute. | _The ERB formula or derivation rule for this component._ |
 | Natural Language | A defined attribute. | _Plain-English statement of what this component represents or requires._ |
 | Adapter Note | A defined attribute. | _What a researcher must supply or verify to satisfy this component when hydrating a new study._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Component Type | Field Name | Data Type | Source Table | Formula | Natural Language | Adapter Note |
+|---|---|---|---|---|---|---|---|
+| input-study | input | Study | string | CaseCells | — | A unique identifier for the study being classified (e.g. 'kidney-1986'). | Assign a slug that is stable and unique. All rows for a study share this value. |
+| input-stratum | input | StratumLabel | string | CaseCells | — | The label of the subgroup (stratum) for this cell — the variable being stratified on (e.g. 'large', 'high-risk', 'male'). | Must be consistent across the A and B cells within the same stratum. At least 2 strata required. |
+| input-treatment | input | TreatmentLabel | string | CaseCells | — | Which treatment (exposure, group, class) this cell belongs to — 'A' or 'B'. | Exactly two treatment labels per study. Encode the group you want to investigate as 'A'; comparator as 'B'. |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -481,6 +685,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Sweep Corrected Gap | Computed as the value of LOOKUP(StudyId, SweepStudyConfig[StudyId], SweepStudyConfig[SweepCorrectedGap]). | _Allocation-free signal: sum over strata of (n_s/N) * (rate_As - rate_Bs). Constant across the sweep by construction — the allocation variable does not appear. This is the conserved quantity under re-stratification._ |
 | Allocation Distortion Witness | Determined by priority: an empty string if the sweep pooled gap is blank; in all other cases, the sweep pooled gap minus the sweep corrected gap. | _SweepPooledGap minus SweepCorrectedGap. The allocation distortion: how much the pooled signal has been inflated or deflated by differential stratum allocation. Zero only when allocation is balanced._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Study ID | Alloc Fraction a | Is Original ƒ | N Sweep Stratum Total ƒ | N Sweep a ƒ | N Sweep B ƒ | N Fixed a ƒ | N Fixed B ƒ | Sweep Rate a ƒ | Sweep Rate B ƒ | Fixed Rate a ƒ | Fixed Rate B ƒ | Sweep Pooled Rate a ƒ | Sweep Pooled Rate B ƒ | Sweep Pooled Gap ƒ | Sweep Corrected Gap ƒ | Allocation Distortion Witness ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| kidney-1986-f005 | kidney-1986 | 0.05 | — | — | 0.0 | 0.0 | — | — | — | — | — | — | — | — | — | — | — |
+| kidney-1986-f015 | kidney-1986 | 0.15 | — | — | 0.0 | 0.0 | — | — | — | — | — | — | — | — | — | — | — |
+| kidney-1986-f025 | kidney-1986 | 0.25 | — | — | 0.0 | 0.0 | — | — | — | — | — | — | — | — | — | — | — |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Sweep Study Summary** | A sweep study summary is identified by its name. | — |
@@ -496,6 +713,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Pooled Gap Crosses Zero | True when an empty string. | _Principled materialization (refresh_sweep_study_summary()). TRUE when SweepPooledGapMin < 0 and SweepPooledGapMax > 0 — the pooled gap changes sign somewhere in the sweep, meaning the paradox can be created or destroyed by pure allocation. See CorrectedGapConstant for why this is materialized rather than calculated._ |
 | Invariant Witness | Determined by priority: “PASS: CorrectedGap invariant across allocation sweep” if the sweep corrected gap range is less than 0.0001; in all other cases, “FAIL: CorrectedGap varies — formula error”. | _Summary witness statement: PASS if CorrectedGap is invariant (range < 0.0001), FAIL otherwise._ |
 | Sweep Stratum Label | Computed as the value of LOOKUP(SweepStudyId, SweepStudyConfig[StudyId], SweepStudyConfig[SweepStratumLabel]). | _Which stratum is being swept for this study._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Distortion Type Label ƒ | Corrected Gap Constant | Sweep Corrected Gap Max | Sweep Corrected Gap Min | Sweep Corrected Gap Range | Sweep Pooled Gap Max | Sweep Pooled Gap Min | Sweep Pooled Gap Range | Pooled Gap Crosses Zero | Invariant Witness ƒ | Sweep Stratum Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| kidney-1986 | — | — | — | — | — | — | — | — | — | PASS: CorrectedGap invariant across allocation sweep | — |
+| balanced-synthetic | — | — | — | — | — | — | — | — | — | PASS: CorrectedGap invariant across allocation sweep | — |
+| kidney-balanced | — | — | — | — | — | — | — | — | — | PASS: CorrectedGap invariant across allocation sweep | — |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -518,6 +748,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Study Count | The number of studies related to the research tradition. | _Count of studies in this model whose TraditionId matches this tradition._ |
 | Loop Count | The number of loops related to the research tradition. | _Count of Effortless Loops that drew primarily on this tradition's conceptual vocabulary._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name | Era | Core Concern | Primary Venue | Key Claim | Open Question | Verified by Deep Research | Illustrated by Study | Supporting Conclusion | Illustrated by Study Title ƒ | Illustrated by Study Source ƒ | Illustrated by Study Distortion Type ƒ | Supporting Conclusion Title ƒ | Supporting Conclusion Category ƒ | Researcher Count ƒ | Study Count ƒ | Loop Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Historical Statistical Origins | 1899–1972 | Documenting that aggregate and partial associations can differ or reverse | Biometrika; Journal of the Royal Statistical Society | The reversal is a well-defined mathematical property of weighted averages, not a logical paradox — formalised by Blyth (1972) | Whether "disappearing association" (Pearson/Yule) and "sign reversal" (Cohen/Nagel) are the same phenomenon or two distinct effects | true | kidney-1986 | conc-01-paradox-is-derived | — | — | — | — | — | 5 | 97 | 29 |
+| Philosophy of Science / Probabilistic Causality | 1956–present | Whether probabilistic associations alone can ground causal claims — the paradox is the stress test | Philosophy of Science; Nous; Cambridge studies in probability/induction | Cartwright (1979): causes must raise probabilities relative to ALL background contexts, not just the aggregate. Statistical accounts of causation fail without this constraint. | Whether the probabilistic causality framework is ultimately reducible to a causal graph account (Pearl) or remains genuinely distinct | true | berkeley-1973 | conc-09-causal-vs-geometric | — | — | — | — | — | 4 | 0 | 0 |
+| Causal Graphical / DAG Tradition | 1988–present | Identifying the structural (graph) conditions under which stratification resolves or worsens the paradox | JMLR; UAI; Artificial Intelligence; MIT Press books | The paradox is a confounding problem solvable via the back-door criterion; a DAG over observed variables determines which table (pooled or stratified) is the correct one | Dong, Cai & Zhao (2024): confounding is not the universal source — inter-unit causation and accidental associations also produce the paradox, so DAG adjustment alone is insufficient | true | birth-weight-paradox | conc-09-causal-vs-geometric | — | — | — | — | — | 2 | 65 | 38 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Researcher** | A researcher is identified by its name. | — |
@@ -539,6 +782,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Canonical Study Policy Implication | The value of LOOKUP(CanonicalStudyId, TreatmentRankings[Study], TreatmentRankings[CorrectedPolicyImplication]). | _Lookup: TreatmentRankings.CorrectedPolicyImplication for the canonical study._ |
 | Illustrates Conclusion Title | The value of LOOKUP(IllustratesConclusion, Conclusions[ConclusionId], Conclusions[Title]). | _Lookup: Conclusions.Title via IllustratesConclusion._ |
 | Tradition Key Claim Summary | The value of LOOKUP(TraditionId, ResearchTraditions[TraditionId], ResearchTraditions[KeyClaim]). | _Lookup: ResearchTraditions.KeyClaim via TraditionId — the tradition's signature thesis this researcher contributed to._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name | Tradition ID | Active Period | Affiliation | Key Contribution | Signature Work | Relation to Hannan Pearl | Verified by Deep Research | Confidence Level | Canonical Study ID | Illustrates Conclusion | Tradition Name ƒ | Tradition Era ƒ | Canonical Study Title ƒ | Canonical Study Distortion Type ƒ | Canonical Study Policy Implication ƒ | Illustrates Conclusion Title ƒ | Tradition Key Claim Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Karl Pearson | tradition-historical | 1899 | University College London | First (1899) observed that marginal and partial associations between continuous variables can differ, producing spurious correlations — the pre-Simpson precursor. | Pearson et al. (1899) — early work on genetic inheritance and spurious correlation | Predates both; Pearl's DAG tradition explicitly cites Pearson as the origin point of the confusion his framework resolves | true | high | kidney-1986 | — | — | — | — | — | — | — | — |
+| G. Udny Yule | tradition-historical | 1903 | University of Cambridge | Extended Pearson's observation (1903) to categorical data; the phenomenon is sometimes called the Yule–Simpson effect. | Yule (1903) — Notes on the theory of association of attributes in statistics | Provides the categorical-data framing that Hannan's aggregation bias literature builds on; Pearl's back-door criterion addresses exactly what Yule's correlations could not distinguish | true | high | kidney-1986 | — | — | — | — | — | — | — | — |
+| Cohen & Nagel | tradition-historical | 1934 | Columbia University | First documented sign reversal specifically (association flipping direction, not merely disappearing), predating Simpson's 1951 paper. | Cohen & Nagel (1934) — An Introduction to Logic and Scientific Method | Provided the logical/philosophical framing that the philosophy-of-science tradition (Cartwright, Eells) built on | true | high | berkeley-1973 | conc-03-binary-excludes-partial | — | — | — | — | — | — | — |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -567,6 +823,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Phase Allocation Distortion | Computed as the absolute value of the phase corrected gap minus the phase signed pooled gap. | _\|PhaseCorrectedGap − PhaseSignedPooledGap\|._ |
 | Phase Distortion Type | Determined by priority: “A” if all of the following hold: the phase is sign flip flag is set and the phase reversal intensity is 1; “B” if all of the following hold: the phase is sign flip flag is set and the phase reversal intensity is less than 1; “C+” if all of the following hold: the phase is sign flip flag is not set; the phase allocation distortion is greater than 0.01; and the absolute value of the phase signed pooled gap is greater than the absolute value of the phase corrected gap plus 0.001; “C-” if all of the following hold: the phase is sign flip flag is not set; the phase allocation distortion is greater than 0.01; and the absolute value of the phase signed pooled gap is less than the absolute value of the phase corrected gap minus 0.001; in all other cases, “D”. | _Five-type geometric classification at this parameter point._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Param Stratum Fraction | Param Stratum Gap1 | Param Stratum Gap2 | Param Allocation Bias | Phase S1 Total ƒ | Phase NA1 ƒ | Phase NB1 ƒ | Phase NA2 ƒ | Phase NB2 ƒ | Phase Rate A1 ƒ | Phase Rate B1 ƒ | Phase Rate A2 ƒ | Phase Rate B2 ƒ | Phase Pooled Rate a ƒ | Phase Pooled Rate B ƒ | Phase Signed Pooled Gap ƒ | Phase Corrected Gap ƒ | Phase Strata Won by Loser ƒ | Phase Reversal Intensity ƒ | Phase is Sign Flip ƒ | Phase Allocation Distortion ƒ | Phase Distortion Type ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| phase-w30-g104-g200-b00 | 0.3 | 0.04 | -0.08 | 0.0 | 60.0 | 30.0 | 30.0 | 70.0 | 70.0 | 0.47000000000000003 | 0.43 | 0.71 | 0.79 | 0.638 | 0.682 | -0.04400000000000004 | -0.044 | 1.0 | 0.5 | false | 4.163336342344337e-17 | D |
+| phase-w30-g104-g200-b30 | 0.3 | 0.04 | -0.08 | 0.3 | 60.0 | 39.0 | 21.0 | 61.0 | 79.0 | 0.47000000000000003 | 0.43 | 0.71 | 0.79 | 0.6164000000000001 | 0.7143999999999999 | -0.09799999999999986 | -0.044 | 1.0 | 0.5 | false | 0.05399999999999987 | C+ |
+| phase-w30-g104-g200-b60 | 0.3 | 0.04 | -0.08 | 0.6 | 60.0 | 48.0 | 12.0 | 52.0 | 88.0 | 0.47000000000000003 | 0.43 | 0.71 | 0.79 | 0.5948 | 0.7468 | -0.15200000000000002 | -0.044 | 1.0 | 0.5 | false | 0.10800000000000003 | C+ |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Phase Diagram Summary** | A phase diagram summary is identified by its name. | — |
@@ -581,6 +850,17 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Phase Taxonomy Witness | Computed as “A:”, followed by the phase type a count, followed by “ B:”, followed by the phase type b count, followed by “ C+:”, followed by the phase type c plus count, followed by “ C-:”, followed by the phase type c minus count, followed by “ D:”, followed by the phase type d count. | _Human-readable witness string of type counts across the grid._ |
 | Phase Witness Note | Determined by priority: “PASS: all five distortion types populated in parameter space” if the all five types present flag is set; in all other cases, “FAIL: missing distortion type in grid”. | _PASS/FAIL summary for taxonomy completeness._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Phase Point Count ƒ | Phase Type a Count | Phase Type B Count | Phase Type C Plus Count | Phase Type C Minus Count | Phase Type D Count | All Five Types Present ƒ | Phase Taxonomy Witness ƒ | Phase Witness Note ƒ |
+|---|---|---|---|---|---|---|---|---|---|
+| phase-diagram-v1 | 0 | 0 | 0 | 0 | 0 | 0 | false | A:0 B:0 C+:0 C-:0 D:0 | FAIL: missing distortion type in grid |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Ingestion Protocol** | An ingestion protocol is identified by its name. | — |
@@ -591,6 +871,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Requirement Statement | A defined attribute. | _Plain-English statement of the requirement._ |
 | Mechanical Check | A defined attribute. | _How to verify compliance before classification._ |
 | Sort Order | A defined attribute. | _Display order in the ingestion checklist._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Rule Type | Target Table | Field Name | Requirement Statement | Mechanical Check | Sort Order |
+|---|---|---|---|---|---|---|
+| ingest-input-study | required-input | CaseCells | Study | Every cell row must name its parent study with a stable unique slug. | Non-empty string; identical across all cells in the study; matches Studies.StudyId. | 1 |
+| ingest-input-stratum | required-input | CaseCells | StratumLabel | Every cell must name its stratum — the subgroup being stratified on. | Non-empty string; consistent label for both A and B cells within the same stratum. | 2 |
+| ingest-input-treatment | required-input | CaseCells | TreatmentLabel | Every cell must be labeled A or B — exactly two treatments per study. | Value in {A, B}; both labels appear. | 3 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -608,6 +901,17 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | All Real Studies Compliant | True when the real fully compliant count is the real study count. | _All real studies fully compliant._ |
 | Ingestion Contract Passes | True when all of the following hold: the all cells valid flag is set; the all studies structural flag is set; and the all real studies compliant flag is set. | _Full contract passes._ |
 | Ingestion Witness Note | Determined by priority: “PASS: ”, followed by the protocol item count, followed by “ contract items; ”, followed by the corpus cell count, followed by “ cells valid; ”, followed by the real fully compliant count, followed by a slash, followed by the real study count, followed by “ real studies fully compliant” if the ingestion contract passes flag is set; in all other cases, “FAIL: ingestion contract violated”. | _PASS/FAIL summary._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Protocol Item Count ƒ | Corpus Cell Count ƒ | Valid Cell Count ƒ | All Cells Valid ƒ | Study Count ƒ | Structural Compliant Count ƒ | All Studies Structural ƒ | Real Study Count ƒ | Real Fully Compliant Count ƒ | All Real Studies Compliant ƒ | Ingestion Contract Passes ƒ | Ingestion Witness Note ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ingestion-v1 | 17 | 1524 | 1524 | true | 242 | 0 | false | 233 | 0 | false | false | FAIL: ingestion contract violated |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -639,6 +943,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Expansion Wave | A defined attribute. | _Catalog wave tag; loop-67 expansion rows = expansion-wave-1._ |
 | Is Data Ready | True when at least one of the following holds: the data acquisition status is “downloaded” or the data acquisition status is “manual_only”. | _TRUE when stratified data is downloaded or available from published tables._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Proposed Study ID | Title | Citation | Source URL | Domain | Stratum Variable Name | Expected Distortion Type | Ingestion Status | Priority | Stratum Count Estimate | Data Source Note | Linked Study ID | Publication Year | Is Ready to Encode ƒ | Is Imported ƒ | Observed Distortion Type ƒ | Type Prediction Match ƒ | Expected Sign Flip ƒ | Observed Sign Flip Type ƒ | Sign Flip Prediction Match ƒ | Data Acquisition Status | Reversal Mechanism | Paradox Confirmation | Expansion Wave | Is Data Ready ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| cand-kidney-1986 | kidney-1986 | Kidney Stone Treatment (Charig 1986) | Charig CR et al. BMJ 1986;292:879. | https://www.bmj.com/content/292/6524/879 | medicine | stone_size | A | imported | 0 | 2 | Already in corpus. | kidney-1986 | 1986 | false | true | — | false | true | false | false | manual_only | Encoded in prior import wave. | confirmed | — | true |
+| cand-berkeley-1973 | berkeley-1973 | UC Berkeley Admissions (Bickel 1975) | Bickel PJ et al. Science 1975;187:398-404. | https://www.science.org/doi/10.1126/science.187.4175.398 | social-science | department | B | imported | 0 | 2 | Already in corpus. | berkeley-1973 | 1975 | false | true | — | false | true | false | false | manual_only | Encoded in prior import wave. | confirmed | — | true |
+| cand-reintjes-2000 | reintjes-2000 | Antibiotic Prophylaxis UTI (Reintjes 2000) | Reintjes R et al. Epidemiology 2000;11(1):81-83. | https://pubmed.ncbi.nlm.nih.gov/10615849/ | epidemiology | hospital_incidence_level | A | imported | 0 | 2 | Already in corpus. | reintjes-2000 | 2000 | false | true | — | false | true | false | false | manual_only | Encoded in prior import wave. | confirmed | — | true |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Corpus Catalog Summary** | A corpus catalog summary is identified by its name. | — |
@@ -662,6 +979,17 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Encode Pipeline Ready Count | The number of the corpus catalog summary's candidate study catalog that are data-ready. | _Candidates both data-ready and encode-ready._ |
 | Expansion Candidate Count | The number of candidate study catalog related to the corpus catalog summary. | _Loop-67 expansion-wave-1 candidates._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Total Catalog Entries ƒ | Imported Count ƒ | Candidate Count ƒ | Blocked Count ƒ | Ready to Encode Count ƒ | High Priority Count ƒ | Import Session Ready ƒ | Type Prediction Match Count ƒ | Type Prediction Mismatch Count ƒ | Sign Flip Prediction Eligible Count ƒ | Sign Flip Prediction Match Count ƒ | Type Prediction Match Rate ƒ | Sign Flip Prediction Match Rate ƒ | Catalog Witness Note ƒ | Catalog Prediction Witness Note ƒ | Data Ready Count ƒ | Encode Pipeline Ready Count ƒ | Expansion Candidate Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| catalog-v1 | 237 | 235 | 0 | 2 | 0 | 0 | false | 0 | 235 | 159 | 0 | 0.0 | 0.0 | BUILDING: 0 candidates — 0 data-ready, 0 encode-ready | exact=0/235 (0%); flipPred=0/159 (0%) | 0 | 0 | 130 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Domain Expansion Target** | A domain expansion target is identified by its name. | — |
@@ -675,6 +1003,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Gap Count | Computed as the largest of 0 and the target min count minus the projected count. | _Studies still needed to hit target after queued imports._ |
 | Is Under Represented | True when the projected count is less than the target min count. | _TRUE when projected count still below target._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Domain | Legacy Domain Alias | Target Min Count | Current Imported Count ƒ | Candidate Queued Count ƒ | Projected Count ƒ | Gap Count ƒ | Is Under Represented ƒ |
+|---|---|---|---|---|---|---|---|---|
+| domain-target-economics | economics | economics | 25 | — | 0 | 0 | 25 | true |
+| domain-target-criminal-justice | criminal-justice | legal | 15 | — | 0 | 0 | 15 | true |
+| domain-target-higher-education | higher-education | education | 15 | — | 0 | 0 | 15 | true |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Study Import Template** | A study import template is identified by its name. | — |
@@ -684,6 +1025,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Row Description | A defined attribute. | _What rows to create._ |
 | Required Fields | A defined attribute. | _Key columns that must be populated._ |
 | Mechanical Check | A defined attribute. | _How to verify step complete._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Sort Order | Target Table | Row Description | Required Fields | Mechanical Check |
+|---|---|---|---|---|---|
+| import-step-studies | 1 | Studies | One Studies row with StudyId, Title, Source, SourceUrl, Domain, PublicationYear, IsSynthetic=FALSE. | StudyId, Title, Source, SourceUrl | StudyId unique; Source is citation string. |
+| import-step-stratum-var | 2 | StratumVariables | One StratumVariables row naming the confounder before classification. | VariableName, CausalRole, MechanismNote | CausalRole in {confounder, mediator, contested, unknown}. |
+| import-step-treatments | 3 | Treatments | Two Treatments rows (A and B) with human-readable descriptions. | TreatmentId, Study, TreatmentLabel, Description | Exactly two rows per study. |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -701,6 +1055,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Original Alloc Fraction a | A defined attribute. | _Observed fraction of sweep-stratum cases assigned to treatment A._ |
 | Sweep Corrected Gap | A defined attribute. | _Allocation-free gap: sum_s (n_s/N)*(rate_As-rate_Bs). Invariant under within-stratum reallocation._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Study ID | Sweep Stratum Label | N Sweep Stratum Total | Sweep Rate a | Sweep Rate B | N Fixed a | N Fixed B | Fixed Rate a | Fixed Rate B | Original Alloc Fraction a | Sweep Corrected Gap |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| kidney-1986 | kidney-1986 | large | 343.0 | 0.730038 | 0.6875 | 87.0 | 270.0 | 0.931034 | 0.866667 | 0.766764 | 0.053671 |
+| balanced-synthetic | balanced-synthetic | easy | 200.0 | 0.6 | 0.5 | 100.0 | 100.0 | 0.6 | 0.5 | 0.5 | 0.1 |
+| kidney-balanced | kidney-balanced | small | 350.0 | 0.931429 | 0.868571 | 175.0 | 175.0 | 0.731429 | 0.685714 | 0.5 | 0.054286 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Substrate Conformance Field** | A substrate conformance field is identified by its name. | — |
@@ -713,6 +1080,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Assert From Postgres | True when an empty string. | _TRUE when OWL cannot derive this field yet and Postgres value is asserted before SHACL fixpoint._ |
 | In Compare Set | True when an empty string. | _TRUE when reason.py diffs this field between substrates._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Source Table | Field Name | Pg Column | Owl Local Name | Data Type | Assert From Postgres | In Compare Set |
+|---|---|---|---|---|---|---|---|
+| tr-pooled-rate-a | TreatmentRankings | PooledRateA | pooled_rate_a | pooledRateA | float | false | true |
+| tr-pooled-rate-b | TreatmentRankings | PooledRateB | pooled_rate_b | pooledRateB | float | false | true |
+| tr-pooled-winner | TreatmentRankings | PooledWinner | pooled_winner | pooledWinner | str | true | true |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Discovery Hypothesis** | A discovery hypothesis is identified by its name. | — |
@@ -722,6 +1102,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Registered in Loop | A defined attribute. | _LoopId where this hypothesis was registered._ |
 | Tradition ID | A defined attribute. | _FK → ResearchTraditions.TraditionId._ |
 | Epistemic Tier | A defined attribute. | _consistency-check (definition-linked regression) \| corpus-hypothesis (contingent corpus pattern)_ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Statement | Expected Outcome | Registered in Loop | Tradition ID | Epistemic Tier |
+|---|---|---|---|---|---|
+| H-latent-d | More than half of Type-D (SAFE) studies would flip their pooled winner under counterfactual allocation reweighting. | LatentTypeDFraction > 0.5 | loop-61 | tradition-historical | corpus-hypothesis |
+| H-purity | Every sign-flip study has SignalPurity strictly below 0.5. | SignFlipSignalPurityMax < 0.5 | loop-61 | tradition-dag | consistency-check |
+| H-small-effect | Allocation-stable Type-D studies carry larger observed pooled gaps than latent Type-D studies. | AvgPooledGapStableD > AvgPooledGapLatentD | loop-61 | tradition-epidemiology | corpus-hypothesis |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -734,6 +1127,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Evidence | Determined by priority: “PASS: ”, followed by the observed metric if the is confirmed is true; “FAIL: ”, followed by the observed metric if the is confirmed is false; in all other cases, an empty string. | _Pass/fail witness string for UI and conclusions._ |
 | Witnessed in Loop | A defined attribute. | _LoopId where this finding was witnessed._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Hypothesis ID | Hypothesis Statement ƒ | Observed Metric ƒ | Is Confirmed ƒ | Evidence ƒ | Witnessed in Loop |
+|---|---|---|---|---|---|---|
+| find-H-latent-d | H-latent-d | — | — | — | FAIL:  | loop-61 |
+| find-H-purity | H-purity | — | SignFlipSignalPurityMax=0.4827 (<0.5); melanoma-altman-1991 near-miss: purity=0.479, is_sign_flip=FALSE | true | FAIL:  | loop-64 |
+| find-H-small-effect | H-small-effect | — | — | — | FAIL:  | loop-61 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Corpus Domain** | A corpus domain is identified by its name. | — |
@@ -742,6 +1148,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Expansion Target | A defined attribute. | _Target study count from corpus-expansion-plan.md._ |
 | Legacy Studies Domain | A defined attribute. | _Studies.Domain alias for counting already-imported corpus rows._ |
 | Plan Source Section | A defined attribute. | _Section heading in corpus-expansion-plan.md._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Display Name | Expansion Target | Legacy Studies Domain | Plan Source Section |
+|---|---|---|---|---|
+| economics | Economics | 25 | economics | Domain 1: Economics |
+| criminal-justice | Criminal Justice | 15 | legal | Domain 2: Criminal Justice |
+| higher-education | Higher Education | 15 | education | Domain 3: Higher Education |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -753,6 +1172,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Policy Default | A defined attribute. | _Default analytic policy for this confounding archetype._ |
 | Study Count | The number of stratum variable identity maps related to the confounder identity. | _Studies with a StratumVariable mapped to this identity._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Display Name | Mechanism Class | Description | Policy Default | Study Count ƒ |
+|---|---|---|---|---|---|
+| id-age-composition | Age Composition | demographic-composition | Age or cohort stratification shifts treatment exposure and baseline outcome rates independently — classic demographic confounding (CFR by age, trial subgroups, school entry age). | stratify-by-age | 35 |
+| id-disease-severity | Disease Severity / Case Mix | severity-case-mix | Illness severity, stage, or case-mix drives both treatment selection and prognosis — dominant in medicine and epidemiology reversals. | stratify-by-severity | 23 |
+| id-institutional-unit | Institutional Unit | organizational-unit | School, department, hospital, or center choice correlates with both treatment exposure and outcomes — admissions and quality comparisons. | investigate-unit-choice | 34 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Stratum Variable Identity Map** | A stratum variable identity map is identified by its name and is related to a stratum variable and a confounder identity. | — |
@@ -760,6 +1192,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Stratum Variable | A defined attribute. | _FK → StratumVariables._ |
 | Confounder Identity | A defined attribute. | _FK → ConfounderIdentities._ |
 | Variable Name Normalized | A defined attribute. | _Lowercase normalized variable token for dedup audit._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Variable Name Normalized |
+|---|---|
+| map-kidney-1986-stone-size | stone_size |
+| map-berkeley-1973-department | department |
+| map-kidney-balanced-stone-size | stone_size |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -776,6 +1221,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Domain Count | A defined attribute. | _Distinct Studies.Domain values in cluster._ |
 | Manifest Flip Rate | Determined by priority: an empty string if the study count is 0; in all other cases, the manifest flip count divided by the study count. | _ManifestFlipCount / StudyCount._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Display Name ƒ | Study Count | Manifest Flip Count | Latent Flip Count | Type D Count | Avg Allocation Distortion | Latent Fraction Among Type D | Domain Count | Manifest Flip Rate ƒ |
+|---|---|---|---|---|---|---|---|---|---|
+| cluster-id-age-composition | — | — | — | — | — | — | — | — | — |
+| cluster-id-disease-severity | — | — | — | — | — | — | — | — | — |
+| cluster-id-institutional-unit | — | — | — | — | — | — | — | — | — |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Identity Domain Cell** | An identity domain cell is identified by its name and is related to a confounder identity. | — |
@@ -789,6 +1247,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Latent Fraction Among Type D | A defined attribute. | _Fraction of Type-D rows with LatentFlipPotential in cell._ |
 | Manifest Flip Rate | Determined by priority: an empty string if the study count is 0; in all other cases, the manifest flip count divided by the study count. | _ManifestFlipCount / StudyCount._ |
 | Identity Display Name | The value of LOOKUP(ConfounderIdentity, ConfounderIdentities[ConfounderIdentityId], ConfounderIdentities[DisplayName]). | _Lookup archetype display name._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Domain | Study Count | Manifest Flip Count | Latent Flip Count | Type D Count | Latent Fraction Among Type D | Manifest Flip Rate ƒ | Identity Display Name ƒ |
+|---|---|---|---|---|---|---|---|---|
+| cell-id-disease-severity-x-medicine | medicine | — | — | — | — | — | — | — |
+| cell-id-disease-severity-x-epidemiology | epidemiology | — | — | — | — | — | — | — |
+| cell-id-disease-severity-x-education | education | — | — | — | — | — | — | — |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -813,6 +1284,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Identity Latest Type D Fraction | The value of LOOKUP(CONCAT(ConfounderIdentity, "-x-", IdentityLatestDecade), ConfounderDistortionTimeline[CellId], ConfounderDistortionTimeline[TypeDFraction]). | _TypeDFraction of this ConfounderIdentity's latest decade cell -- the end point for the drift comparison._ |
 | Drift Direction | Determined by priority: “single-decade” if the identity earliest decade is the identity latest decade; an empty string if at least one of the following holds: the identity earliest type d fraction is blank or the identity latest type d fraction is blank; “rising” if the identity latest type d fraction is greater than the identity earliest type d fraction plus 0.05; “falling” if the identity latest type d fraction is less than the identity earliest type d fraction minus 0.05; in all other cases, “flat”. | _rising \| falling \| flat \| single-decade -- compares this ConfounderIdentity's earliest-decade TypeDFraction to its latest-decade TypeDFraction across the whole table (same value on every row for a given ConfounderIdentity by construction)._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Valid Time Decade | Study Count | Type D Count | Sign Flip Count | Sum Signal Purity | Sum Allocation Distortion | Type D Fraction ƒ | Sign Flip Fraction ƒ | Mean Signal Purity ƒ | Mean Allocation Distortion ƒ | Identity Display Name ƒ | Mechanism Class ƒ | Identity Earliest Decade ƒ | Identity Latest Decade ƒ | Identity Earliest Type D Fraction ƒ | Identity Latest Type D Fraction ƒ | Drift Direction ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| id-age-composition-x-1900 | 1900 | — | — | — | — | — | — | — | — | — | — | — | 1900 | 2020 | — | — | — |
+| id-age-composition-x-1950 | 1950 | — | — | — | — | — | — | — | — | — | — | — | 1900 | 2020 | — | — | — |
+| id-age-composition-x-1960 | 1960 | — | — | — | — | — | — | — | — | — | — | — | 1900 | 2020 | — | — | — |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Corpus Balance** | A corpus balance is identified by its name. | — |
@@ -821,6 +1305,17 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Simpson Study Count | The number of studies related to the corpus balance. | _Studies where IsControlStudy=FALSE. Fixed loop-90 (see TotalStudyCount)._ |
 | Control Study Count | The number of studies related to the corpus balance. | _Studies where IsControlStudy=TRUE. Fixed loop-90 (see TotalStudyCount)._ |
 | Control Fraction | Determined by priority: 0 if the total study count is 0; in all other cases, the control study count divided by the total study count. | _ControlStudyCount / TotalStudyCount. Fixed loop-90 (see TotalStudyCount); returns 0 for the degenerate empty-corpus edge instead of "" (see TreatmentRankings.DistortionRatio for why IF(x=0,"",...) is unsafe on a numeric-typed field)._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Total Study Count ƒ | Simpson Study Count ƒ | Control Study Count ƒ | Control Fraction ƒ |
+|---|---|---|---|---|
+| corpus-balance | 299 | 242 | 57 | 0.19063545150501673 |
+
+_ƒ marks a computed column._
+
+</details>
 
 ## 2 Fact Types
 

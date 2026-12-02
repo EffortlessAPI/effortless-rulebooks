@@ -36,7 +36,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), () => F.Of(new EvaluationContext().AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
         }
 
         // Formula DaysSinceRegistered (rulebook: =DATETIME_DIFF({{AsOfInstant}}, {{RegisteredAt}}, "days"))
@@ -64,28 +64,28 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? CurrentStewardRole
         {
-            get => F.AsString(F.Memo(this, "CurrentStewardRole", () => F.Lookup<ModelCharter>(this, "ModelCharters", "ModelCharterId", __c => __c.ModelCharters, __r => F.Of(__r.ModelCharterId), F.Of(this.CurrentCharter), __r => F.Of(__r.StewardRole), () => F.Of(new ModelCharter().StewardRole)))); set { }
+            get => F.AsString(F.Memo(this, "CurrentStewardRole", () => F.Lookup<ModelCharter>(this, "ModelCharters", "ModelCharterId", __c => __c.ModelCharters, __r => F.Of(__r.ModelCharterId), F.Of(this.CurrentCharter), __r => F.Of(__r.StewardRole)))); set { }
         }
 
         // Formula CurrentStewardAgent (rulebook: =INDEX(ModelCharters!{{StewardAgent}}, MATCH({{CurrentCharter}}, ModelCharters!{{ModelCharterId}}, 0)))
         [NotMapped]
         public string? CurrentStewardAgent
         {
-            get => F.AsString(F.Memo(this, "CurrentStewardAgent", () => F.Lookup<ModelCharter>(this, "ModelCharters", "ModelCharterId", __c => __c.ModelCharters, __r => F.Of(__r.ModelCharterId), F.Of(this.CurrentCharter), __r => F.Of(__r.StewardAgent), () => F.Of(new ModelCharter().StewardAgent)))); set { }
+            get => F.AsString(F.Memo(this, "CurrentStewardAgent", () => F.Lookup<ModelCharter>(this, "ModelCharters", "ModelCharterId", __c => __c.ModelCharters, __r => F.Of(__r.ModelCharterId), F.Of(this.CurrentCharter), __r => F.Of(__r.StewardAgent)))); set { }
         }
 
         // Formula CurrentAuthorityRole (rulebook: =INDEX(ModelCharters!{{AuthorityRole}}, MATCH({{CurrentCharter}}, ModelCharters!{{ModelCharterId}}, 0)))
         [NotMapped]
         public string? CurrentAuthorityRole
         {
-            get => F.AsString(F.Memo(this, "CurrentAuthorityRole", () => F.Lookup<ModelCharter>(this, "ModelCharters", "ModelCharterId", __c => __c.ModelCharters, __r => F.Of(__r.ModelCharterId), F.Of(this.CurrentCharter), __r => F.Of(__r.AuthorityRole), () => F.Of(new ModelCharter().AuthorityRole)))); set { }
+            get => F.AsString(F.Memo(this, "CurrentAuthorityRole", () => F.Lookup<ModelCharter>(this, "ModelCharters", "ModelCharterId", __c => __c.ModelCharters, __r => F.Of(__r.ModelCharterId), F.Of(this.CurrentCharter), __r => F.Of(__r.AuthorityRole)))); set { }
         }
 
         // Formula CurrentAuthorityAgent (rulebook: =INDEX(ModelCharters!{{AuthorityAgent}}, MATCH({{CurrentCharter}}, ModelCharters!{{ModelCharterId}}, 0)))
         [NotMapped]
         public string? CurrentAuthorityAgent
         {
-            get => F.AsString(F.Memo(this, "CurrentAuthorityAgent", () => F.Lookup<ModelCharter>(this, "ModelCharters", "ModelCharterId", __c => __c.ModelCharters, __r => F.Of(__r.ModelCharterId), F.Of(this.CurrentCharter), __r => F.Of(__r.AuthorityAgent), () => F.Of(new ModelCharter().AuthorityAgent)))); set { }
+            get => F.AsString(F.Memo(this, "CurrentAuthorityAgent", () => F.Lookup<ModelCharter>(this, "ModelCharters", "ModelCharterId", __c => __c.ModelCharters, __r => F.Of(__r.ModelCharterId), F.Of(this.CurrentCharter), __r => F.Of(__r.AuthorityAgent)))); set { }
         }
 
         // Formula IsOwnerless (rulebook: ={{CurrentCharterCount}} = 0)
@@ -295,7 +295,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? ProcedureHasNoExplicitSteps
         {
-            get => F.AsBool(F.Memo(this, "ProcedureHasNoExplicitSteps", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.HasNoExplicitSteps), () => F.Of(new Procedure().HasNoExplicitSteps)))); set { }
+            get => F.AsBool(F.Memo(this, "ProcedureHasNoExplicitSteps", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.HasNoExplicitSteps)))); set { }
         }
 
         // Formula IsUnmanageableUndocumentedWork (rulebook: =AND({{ModelKind}} = "ProcedureFamily", {{Procedure}} <> "", {{ProcedureHasNoExplicitSteps}}))

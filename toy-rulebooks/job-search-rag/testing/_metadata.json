@@ -11,7 +11,7 @@
     "computed_columns": [
       "job_board_name"
     ],
-    "record_count": 8
+    "record_count": 11
   },
   "resumes": {
     "primary_key": "resume_id",
@@ -26,6 +26,45 @@
     "computed_columns": [
       "resume_name"
     ],
-    "record_count": 4
+    "record_count": 8
+  },
+  "search_runs": {
+    "primary_key": "search_run_id",
+    "computed_columns": [
+      "resume_name",
+      "score_results"
+    ],
+    "record_count": 1
+  },
+  "job_listings": {
+    "primary_key": "job_listing_id",
+    "computed_columns": [
+      "job_board_name",
+      "score_results",
+      "decisions"
+    ],
+    "record_count": 6
+  },
+  "score_results": {
+    "primary_key": "score_result_id",
+    "computed_columns": [
+      "name",
+      "final_score",
+      "job_listing_name",
+      "search_run_name",
+      "company"
+    ],
+    "record_count": 6
+  },
+  "decisions": {
+    "primary_key": "decision_id",
+    "computed_columns": [
+      "name",
+      "is_scoring_signal",
+      "job_listing_name",
+      "company",
+      "board"
+    ],
+    "record_count": 3
   }
 }
