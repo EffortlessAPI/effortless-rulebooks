@@ -75,6 +75,31 @@ ALTER TABLE grandparenthoods DROP CONSTRAINT IF EXISTS fk_grandparenthoods_lower
 ALTER TABLE grandparenthoods ADD CONSTRAINT fk_grandparenthoods_lower_link
   FOREIGN KEY (lower_link) REFERENCES parenthoods (parenthood_id);
 
+-- Ancestries
+ALTER TABLE ancestries DROP CONSTRAINT IF EXISTS fk_ancestries_reasoning;
+ALTER TABLE ancestries ADD CONSTRAINT fk_ancestries_reasoning
+  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
+ALTER TABLE ancestries DROP CONSTRAINT IF EXISTS fk_ancestries_ancestor;
+ALTER TABLE ancestries ADD CONSTRAINT fk_ancestries_ancestor
+  FOREIGN KEY (ancestor) REFERENCES individuals (individual_id);
+ALTER TABLE ancestries DROP CONSTRAINT IF EXISTS fk_ancestries_descendant;
+ALTER TABLE ancestries ADD CONSTRAINT fk_ancestries_descendant
+  FOREIGN KEY (descendant) REFERENCES individuals (individual_id);
+
+-- AncestryPaths
+ALTER TABLE ancestry_paths DROP CONSTRAINT IF EXISTS fk_ancestry_paths_reasoning;
+ALTER TABLE ancestry_paths ADD CONSTRAINT fk_ancestry_paths_reasoning
+  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
+ALTER TABLE ancestry_paths DROP CONSTRAINT IF EXISTS fk_ancestry_paths_upper;
+ALTER TABLE ancestry_paths ADD CONSTRAINT fk_ancestry_paths_upper
+  FOREIGN KEY (upper) REFERENCES ancestries (ancestry_id);
+ALTER TABLE ancestry_paths DROP CONSTRAINT IF EXISTS fk_ancestry_paths_lower;
+ALTER TABLE ancestry_paths ADD CONSTRAINT fk_ancestry_paths_lower
+  FOREIGN KEY (lower) REFERENCES ancestries (ancestry_id);
+ALTER TABLE ancestry_paths DROP CONSTRAINT IF EXISTS fk_ancestry_paths_whole;
+ALTER TABLE ancestry_paths ADD CONSTRAINT fk_ancestry_paths_whole
+  FOREIGN KEY (whole) REFERENCES ancestries (ancestry_id);
+
 -- GradeLevelRecords
 ALTER TABLE grade_level_records DROP CONSTRAINT IF EXISTS fk_grade_level_records_reasoning;
 ALTER TABLE grade_level_records ADD CONSTRAINT fk_grade_level_records_reasoning
@@ -101,4 +126,4 @@ ALTER TABLE other_properties DROP CONSTRAINT IF EXISTS fk_other_properties_reaso
 ALTER TABLE other_properties ADD CONSTRAINT fk_other_properties_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
 
--- 23 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- 30 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

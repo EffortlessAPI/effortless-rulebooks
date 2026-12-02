@@ -33,6 +33,7 @@
         "BuiltInSourceText": "https://example.org/talismans-south-park-ontology-explainer#builtInSourceText",
         "UserSourceText": "https://example.org/talismans-south-park-ontology-explainer#userSourceText",
         "NoConclusionsText": "https://example.org/talismans-south-park-ontology-explainer#noConclusionsText",
+        "Rounds": "https://example.org/talismans-south-park-ontology-explainer#rounds",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name",
         "CountOfStatedFacts": "https://example.org/talismans-south-park-ontology-explainer#countOfStatedFacts",
         "CountOfConclusions": "https://example.org/talismans-south-park-ontology-explainer#countOfConclusions",
@@ -216,7 +217,6 @@
         "CountOfFiringsInRound5": "https://example.org/talismans-south-park-ontology-explainer#countOfFiringsInRound5",
         "HoldsAfterRound5": "https://example.org/talismans-south-park-ontology-explainer#holdsAfterRound5",
         "CountOfFiringsInRound6": "https://example.org/talismans-south-park-ontology-explainer#countOfFiringsInRound6",
-        "HoldsAfterRound6": "https://example.org/talismans-south-park-ontology-explainer#holdsAfterRound6",
         "Holds": "https://example.org/talismans-south-park-ontology-explainer#holds",
         "IsConclusion": "https://example.org/talismans-south-park-ontology-explainer#isConclusion",
         "HoldsUnit": "https://example.org/talismans-south-park-ontology-explainer#holdsUnit",
@@ -756,8 +756,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 181,
-    "fromAbsence": 117,
+    "derivedFields": 180,
+    "fromAbsence": 116,
     "neverFromAbsence": 64,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
@@ -1388,12 +1388,12 @@
         "field": "ConcludedRound",
         "restsOn": [],
         "inherits": [
+          "Statements.Holds",
           "Statements.HoldsAfterRound1",
           "Statements.HoldsAfterRound2",
           "Statements.HoldsAfterRound3",
           "Statements.HoldsAfterRound4",
           "Statements.HoldsAfterRound5",
-          "Statements.HoldsAfterRound6",
           "Statements.IsInEffect"
         ]
       },
@@ -1587,7 +1587,8 @@
         "field": "Holds",
         "restsOn": [],
         "inherits": [
-          "Statements.HoldsAfterRound6"
+          "Statements.CountOfFiringsInRound6",
+          "Statements.IsInEffect"
         ]
       },
       {
@@ -1605,7 +1606,7 @@
         "restsOn": [],
         "inherits": [
           "Statements.CountOfFiringsInRound2",
-          "Statements.HoldsAfterRound1"
+          "Statements.IsInEffect"
         ]
       },
       {
@@ -1614,7 +1615,7 @@
         "restsOn": [],
         "inherits": [
           "Statements.CountOfFiringsInRound3",
-          "Statements.HoldsAfterRound2"
+          "Statements.IsInEffect"
         ]
       },
       {
@@ -1623,7 +1624,7 @@
         "restsOn": [],
         "inherits": [
           "Statements.CountOfFiringsInRound4",
-          "Statements.HoldsAfterRound3"
+          "Statements.IsInEffect"
         ]
       },
       {
@@ -1632,16 +1633,7 @@
         "restsOn": [],
         "inherits": [
           "Statements.CountOfFiringsInRound5",
-          "Statements.HoldsAfterRound4"
-        ]
-      },
-      {
-        "table": "Statements",
-        "field": "HoldsAfterRound6",
-        "restsOn": [],
-        "inherits": [
-          "Statements.CountOfFiringsInRound6",
-          "Statements.HoldsAfterRound5"
+          "Statements.IsInEffect"
         ]
       },
       {

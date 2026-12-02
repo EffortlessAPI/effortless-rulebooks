@@ -9,7 +9,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const project = path.resolve(here, '../..');
 const repo = path.resolve(project, '../..');
 
-const COPIES = ['orchestration/ontology_form.py', 'scripts/rulebook_layout.py', 'orchestration/live_substrates.py', 'orchestration/shared.py',
+const COPIES = ['orchestration/ontology_form.py', 'orchestration/ontology_owl.py', 'orchestration/owl_reasoner.py', 'scripts/rulebook_layout.py', 'orchestration/live_substrates.py', 'orchestration/shared.py',
   'scripts/erb_project.py', 'execution-substrates/owl/take-test.py'];
 for (const file of COPIES) {
   test(`app/platform/${file} is the platform's ${file}`, () => {

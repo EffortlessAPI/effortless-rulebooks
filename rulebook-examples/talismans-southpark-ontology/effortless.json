@@ -41,6 +41,14 @@
     },
     {
       "IsSSoTTranspiler": false,
+      "Name": "ontologytoowl",
+      "RelativePath": "/owl",
+      "CommandLine": "http://127.0.0.1:4242/oss-ontology-rulebook-to-owl -i ../effortless-rulebook/effortless-rulebook.json",
+      "IsDisabled": false,
+      "Description": "Write the ontology as real OWL 2 in Turtle (owl/effortless-rulebook.ttl): classes, properties with their axioms, individuals, the facts in effect and the links to outside vocabularies, from the hub compile-rulebook just baked. orchestration/ontology_owl.py is the one writer; tools/publish-namespace.py puts the same file where the ontology's namespace IRI answers."
+    },
+    {
+      "IsSSoTTranspiler": false,
       "Name": "rulebooktopostgres",
       "RelativePath": "/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/effortless-rulebook.json -p stage=dev -p database=erb_talismans_southpark_ontology -p memo_fields=Firings.RuleEnabled,Statements.IsInEffect,Statements.CountOfFiringsInRound1,Statements.CountOfFiringsInRound2,Statements.CountOfFiringsInRound3,Statements.CountOfFiringsInRound4,Statements.CountOfFiringsInRound5,Statements.CountOfFiringsInRound6,Statements.CountOfPendingFirings,Statements.FirstRoundOneOrderKey,Statements.FirstFiredOrderKey,Things.CountAsPlace,Things.CountOfChildren,Things.CountOfGrandchildren,Things.CountOfDescendants,Things.CountAsSubject,Things.CountAsObject,Graphs.CountOfStatedFacts,Graphs.CountOfConclusions,Graphs.CountOfViolations,Graphs.CountOfPendingConclusions,Graphs.CountOfFactsToAdd,Graphs.NextFactSortOrder,Graphs.MaxActivationSeq,Graphs.MaxListedSortOrder,Graphs.MaxSortOrder",

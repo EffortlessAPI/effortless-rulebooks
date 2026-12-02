@@ -33,7 +33,7 @@
       "IsSSoTTranspiler": false,
       "Name": "rulebooktopostgres",
       "RelativePath": "/postgres-bootstrap",
-      "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p mode=drop-all -p stage=dev -p drop_all=true -p database=erb_talismans_southpark_sdlaf",
+      "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p mode=drop-all -p stage=dev -p drop_all=true -p database=erb_talismans_southpark_sdlaf -p memo_fields=Ancestries.CountOfPathsInRound1,Ancestries.CountOfPathsInRound2,Ancestries.CountOfPathsInRound3,Ancestries.CountOfPathsInRound4,Ancestries.CountOfPathsInRound5,Ancestries.CountOfPathsInRound6,Ancestries.HoldingParenthoodCount,Ancestries.CountOfPendingPaths",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.11.26.1400",
       "LastUrl": "https://effortless-rulebook-to-postgres-v2026-11-26-1400-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
@@ -83,8 +83,8 @@
       "RelativePath": "/effortless-xlsx",
       "CommandLine": "rulebook-to-xlsx -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.15.1835",
-      "LastUrl": "https://effortless-rulebook-to-xlsx-v2026-11-15-1835-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.11.29.1336",
+      "LastUrl": "https://effortless-rulebook-to-xlsx-v2026-11-29-1336-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Excel workbook with every rule as a live formula."
     },
     {

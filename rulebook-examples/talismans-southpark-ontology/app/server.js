@@ -16,6 +16,7 @@ import { createEngines, display } from './lib/engines.mjs';
 import { createExplainer } from './lib/explainer.mjs';
 import { syncCandidates } from './lib/candidates.mjs';
 import { createConcepts } from './lib/concepts.mjs';
+import { createOwl } from './lib/owl.mjs';
 import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
 import { createVersions, contentHash, NAME_KEY, VERSION_KEY } from './lib/versions.mjs';
 import { rulebookWithRows, readHub, storedRows, layOut } from './lib/hub.mjs';
@@ -74,6 +75,7 @@ function rememberFile(hub) {
 const engines = createEngines({ ws, projectDir: PROJECT, repoRoot: REPO, databaseUrl: DATABASE_URL });
 const explainer = createExplainer({ ws });
 const concepts = createConcepts({ ws, repoRoot: REPO });
+const owl = createOwl({ ws, concepts });
 // The model's rows are her facts as of the ontology's last change (town.level()); the same
 // engines compute them, from the model's own generated code and database.
 const model = new Workspace(SDLAF_FILE);
@@ -430,6 +432,48 @@ app.post('/api/concepts/rulebook', route((req) => write(async () => {
   const result = await concepts.lay(engine, req.body);
   return { ...result, ...(await conceptView(engine)) };
 })));
+
+// ------------------------------------------------------------------ the ontology as OWL, and a reasoner's reading of it
+// The same live rows as real OWL 2 in Turtle (lib/owl.mjs, the platform's orchestration/ontology_owl.py): the file an
+// ontologist opens in Protege or hands to a reasoner. ?switched=1 writes only the axioms of the rules that are on.
+const owlFileName = () => `${ws.get('__meta__', 'model_prefix')?.StringValue || SLUG}.ttl`;
+app.get('/api/owl/ontology.ttl', async (req, res) => {
+  try {
+    const text = await owl.turtle(engineOf(req), { switched: req.query.switched === '1' });
+    res.type('text/turtle').set('Content-Disposition', `${req.query.view === '1' ? 'inline' : 'attachment'}; filename="${owlFileName()}"`).send(text);
+  } catch (e) {
+    console.error(e.message);
+    res.status(400).json({ error: e.message });
+  }
+});
+// A Turtle file taken in: its classes, properties, axioms, individuals and facts become the ontology's, as unsaved
+// changes to review. What the model cannot hold refuses the whole file, in the tool's own words.
+app.post('/api/owl/import', express.text({ type: () => true, limit: '10mb' }), route((req) => write(async () => {
+  const result = await owl.take(engineOf(req), req.body);
+  // What the file changed, by the tool's own account (per table, the keys added, removed and changed): not the
+  // count of everything unsaved, which may hold a reader's earlier changes.
+  const rows = Object.values(result.imported).reduce((n, t) => n + t.added.length + t.removed.length + t.changed.length, 0);
+  return { message: rows ? fill(explainer.text('owl-imported'), { rows }) : explainer.text('owl-imported-same'), rows, changes: ws.changes(), imported: result.imported, candidates: result.candidates };
+})));
+// HermiT reads the ontology as OWL (the axioms of the rules that are on) and its conclusions are held against this
+// engine's, fact for fact. The words are the rulebook's; what is compared is the platform's (orchestration/owl_reasoner.py).
+app.post('/api/owl/check', route(async (req) => {
+  const engine = engineOf(req), r = await owl.check(engine);
+  const T = (key, values = {}) => fill(explainer.text(key), values);
+  const some = (list) => list.slice(0, 6).join('; ') + (list.length > 6 ? '…' : '');
+  let message;
+  if (!r.ran) message = T('owl-check-unavailable', { reason: r.reason });
+  else if (!r.consistent) message = r.agree ? T('owl-check-agree-contradiction') : T('owl-check-differ-contradiction');
+  else if (!r.here.consistent) message = T('owl-check-differ-consistent');
+  else {
+    message = r.agree ? T('owl-check-agree', { facts: r.here.facts })
+      : T('owl-check-differ', { count: r.onlyHere.length + r.onlyReasoner.length, reasoner: some(r.onlyReasoner) || T('concepts-none'), here: some(r.onlyHere) || T('concepts-none') });
+    if (r.pending.length) message += ' ' + T('owl-check-pending', { count: r.pending.length, facts: some(r.pending) });
+    if (r.selfLinks.length) message += ' ' + T('owl-check-self', { count: r.selfLinks.length, facts: some(r.selfLinks.map((f) => f.join(' '))) });
+    if (r.afterSelfLinks.length) message += ' ' + T('owl-check-after-self', { count: r.afterSelfLinks.length, facts: some(r.afterSelfLinks) });
+  }
+  return { ...r, message };
+}));
 
 // The concept rulebook as a file: the concept form of version 1, which the build and Make v1 write
 // (Save never does). That editor's own Save rewrites the file, and the file is then taken in (see "a

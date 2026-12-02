@@ -86,6 +86,23 @@ window.RulebookAdmin = (function () {
     }).join('');
   }
 
+  // Ask HermiT: the ontology as OWL, read by a description-logic reasoner, and its conclusions held against
+  // this page's. The server says it in the rulebook's words; here it is only shown.
+  async function askReasoner({ api, T, box }) {
+    box.className = 'conformance';
+    box.textContent = T('owl-check-running');
+    try {
+      const r = await api('POST', '/api/owl/check');
+      const good = r.ran && r.agree;
+      box.className = 'conformance' + (good ? '' : ' differ');
+      box.innerHTML = `<button type="button" class="x close" data-close-conformance aria-label="${esc(T('bar-close'))}">×</button>` + esc(r.message) +
+        (r.ran ? `<div class="muted">${esc(r.reasoner)}</div>` : '');
+    } catch (e) {
+      box.className = 'conformance differ';
+      box.textContent = e.message;
+    }
+  }
+
   // Compare the engines on the current facts, and say in the conformance box how they agree.
   // url: the form's own comparison (the model compares its own engines).
   async function compareEngines({ api, T, box, show = 12, url = '/api/conformance' }) {
@@ -229,7 +246,11 @@ window.RulebookAdmin = (function () {
                   <button type="button" id="export" data-kind="download"></button>
                   <label class="buttonish" id="import-label" data-kind="upload"><span id="import-text"></span><input type="file" id="import" accept=".xlsx" hidden></label>
                   <a class="link" id="editor" target="_blank" rel="noopener" data-kind="newtab" data-h="bar-editor"></a>
-                </div>
+                </div>${form === 'sdlaf' ? '' : `
+                <div class="pop-actions" id="owl-menu">
+                  <button type="button" id="owl-download" data-kind="download" data-h="owl-download"></button>
+                  <label class="buttonish" id="owl-import-label" data-kind="upload"><span data-h="owl-import"></span><input type="file" id="owl-import" accept=".ttl,.owl,.n3,text/turtle" hidden></label>
+                </div>`}
               </section>
               <ul class="tool-list" id="tools"></ul>
               <div class="pop-actions" id="form-actions">${
@@ -245,7 +266,8 @@ window.RulebookAdmin = (function () {
         <span class="engine-label" data-h="engine-label"></span>
         <span id="engines" class="engine-choices switch"></span>
         <span id="engine-timing" class="engine-timing"></span>
-        <button type="button" id="compare" class="small" data-h="bar-compare"></button>
+        <button type="button" id="compare" class="small" data-h="bar-compare"></button>${form === 'sdlaf' ? '' : `
+        <button type="button" id="ask-reasoner" class="small" data-h="bar-reasoner"></button>`}
       </div>
       <div class="tray" id="tray">
         <div id="message" class="form-message" role="status" aria-live="polite"></div>
@@ -376,6 +398,29 @@ window.RulebookAdmin = (function () {
       catch (e) { console.error(e); engineId = was; renderEngines(); say(e.message, true); }
     }
     $('compare').addEventListener('click', () => compareEngines({ api, T, box: $('conformance'), show: 25, url: form === 'sdlaf' ? '/api/sdlaf/conformance' : '/api/conformance' }));
+    // The ontology as OWL: a reasoner's reading of it beside this page's, the file itself, and a file taken in.
+    if ($('ask-reasoner')) {
+      $('ask-reasoner').addEventListener('click', () => askReasoner({ api, T, box: $('conformance') }));
+      $('owl-download').addEventListener('click', () => {
+        $('more-menu').open = false;
+        const a = document.createElement('a');
+        a.href = `/api/owl/ontology.ttl?backend=${encodeURIComponent(engineId)}`;
+        a.download = '';
+        document.body.append(a); a.click(); a.remove();
+      });
+      $('owl-import').addEventListener('change', (e) => act(async () => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const body = await file.text();
+        e.target.value = '';
+        $('more-menu').open = false;
+        const res = await fetch('/api/owl/import', { method: 'POST', headers: { 'content-type': 'text/turtle', 'X-ERB-Backend': engineId }, body });
+        const r = await res.json();
+        if (!res.ok) throw new Error(r.error);
+        await again();
+        say(r.message);
+      }));
+    }
     $('save').addEventListener('click', () => act(async () => {
       saving = true; show(state);
       try {
@@ -473,6 +518,7 @@ window.RulebookAdmin = (function () {
       $('changes-open').title = T('bar-changes-label');
       $('save').title = T('bar-save-hint');
       $('compare').title = T('conformance-button');
+      if ($('ask-reasoner')) $('ask-reasoner').title = T('reasoner-button');
       if ($('peek')) $('peek').title = T('peek-hint');
       $('more-heading').textContent = step === 1 ? T('bar-more-heading-explainer') : T('bar-more-heading', { form: T(FORM_NAME[form]) });
       $('excel-menu').title = T('bar-excel-heading', { form: T(FORM_NAME[form]) });

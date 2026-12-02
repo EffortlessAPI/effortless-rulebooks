@@ -21,8 +21,9 @@ try {
     if (changes.total) { console.error(`${args.sdlaf} is not level with ${args.ontology}: ${changes.total} rows differ (${Object.keys(changes.tables).join(', ')}). Run node tools/ontology-to-sdlaf.mjs`); process.exit(1); }
     console.log(`${args.sdlaf} is level with ${args.ontology}`);
   } else {
-    const rows = model.save();
-    console.log(rows ? `${rows} rows written to ${args.sdlaf} (version ${model.rulebookVersion()})` : `${args.sdlaf} already holds these facts`);
+    // The file is written as Make v1 writes it: stored rows only, as its version 1 (the build bakes the computed copies).
+    if (changes.total) model.writeFile();
+    console.log(changes.total ? `${changes.total} rows written to ${args.sdlaf} (version ${model.rulebookVersion()})` : `${args.sdlaf} already holds these facts`);
   }
 } catch (e) {
   console.error(`ERROR: ${e.message}`);

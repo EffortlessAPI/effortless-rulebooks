@@ -55,7 +55,7 @@ export function createExplainer({ ws }) {
 
   async function page(engine) {
     const started = Date.now();
-    const [graph] = await engine.read('Graphs', ['GraphId', 'CountOfStatedFacts', 'CountOfConclusions', 'CountOfViolations', 'IsConsistent', 'CountOfPendingConclusions', 'IsComplete', 'ConclusionsMessage', 'HasFactsToAdd']);
+    const [graph] = await engine.read('Graphs', ['GraphId', 'CountOfStatedFacts', 'CountOfConclusions', 'CountOfViolations', 'IsConsistent', 'CountOfPendingConclusions', 'IsComplete', 'Rounds', 'ConclusionsMessage', 'HasFactsToAdd']);
     const scenarios = (await engine.read('Scenarios', ['ScenarioId', 'Label', 'ButtonGroup', 'IsPrimary', 'IsAvailable', 'SortOrder'])).sort(bySort);
     const things = (await engine.read('Things', THING_FIELDS)).sort(bySort);
     const facts = (await engine.read('Statements', FACT_FIELDS, { IsListed: true })).sort(bySort);

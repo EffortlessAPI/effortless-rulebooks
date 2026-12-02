@@ -72,14 +72,17 @@ export function expectedCandidates(ws) {
     if (p.RangeClass && o) fire('range', statementId(o, isA, p.RangeClass), r.StatementId);
   }
   // A rule that reads two facts that meet in the middle: a chain of two properties, and a transitive property,
-  // which is the chain of itself with itself. No fact links a thing to itself (her page's reasoner drops those).
+  // which is the chain of itself with itself. No rule concludes that a thing is linked to itself (her page's
+  // reasoner refuses those), so the two ends differ. The middle may be one of the ends: her reasoner does read
+  // a link from a thing to itself when a reader stated one, and such a fact is a row only then (fire() skips
+  // an application whose premise is no row).
   const twoLinks = [
     ...axiomsOf('chain').filter((x) => x.Second != null).map((g) => ({ kind: 'chain', target: g.Property, first: g.First, second: g.Second })),
     ...properties.filter((p) => p.IsTransitive && p.PropertyKind === 'object').map((p) => ({ kind: 'transitive', target: p.PropertyId, first: p.PropertyId, second: p.PropertyId })),
   ];
   for (const g of twoLinks) {
     for (const a of individuals) for (const b of individuals) for (const c of individuals) {
-      if (a !== b && b !== c && a !== c) fire(g.kind, statementId(a, g.target, c), statementId(a, g.first, b), statementId(b, g.second, c));
+      if (a !== c) fire(g.kind, statementId(a, g.target, c), statementId(a, g.first, b), statementId(b, g.second, c));
     }
   }
 

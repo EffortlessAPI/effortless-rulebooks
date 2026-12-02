@@ -277,7 +277,7 @@ talismans-south-park-ontology-explainer:alarmText a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:DisjointChecks ;
     rdfs:range xsd:string ;
     rdfs:label "AlarmText" ;
-    rdfs:comment "Order 31. The page's contradiction alert, blank when there is none." .
+    rdfs:comment "Order 30. The page's contradiction alert, blank when there is none." .
 
 talismans-south-park-ontology-explainer:amount a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBProposalLines ;
@@ -289,7 +289,7 @@ talismans-south-park-ontology-explainer:ancestorUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "AncestorUnit" ;
-    rdfs:comment "Order 29. 1 for a holding ancestor link." .
+    rdfs:comment "Order 28. 1 for a holding ancestor link." .
 
 talismans-south-park-ontology-explainer:baseNumber a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:RulebookVersions ;
@@ -373,37 +373,37 @@ talismans-south-park-ontology-explainer:conclusionUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "ConclusionUnit" ;
-    rdfs:comment "Order 30. 1 when the fact is a conclusion." .
+    rdfs:comment "Order 29. 1 when the fact is a conclusion." .
 
 talismans-south-park-ontology-explainer:conclusionsMessage a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
     rdfs:range xsd:string ;
     rdfs:label "ConclusionsMessage" ;
-    rdfs:comment "Order 32. The empty-state message for the conclusions panel, blank when there are conclusions." .
+    rdfs:comment "Order 31. The empty-state message for the conclusions panel, blank when there are conclusions." .
 
 talismans-south-park-ontology-explainer:countAsObject a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:integer ;
     rdfs:label "CountAsObject" ;
-    rdfs:comment "Order 30. Holding facts that point at this thing." .
+    rdfs:comment "Order 29. Holding facts that point at this thing." .
 
 talismans-south-park-ontology-explainer:countAsPlace a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:integer ;
     rdfs:label "CountAsPlace" ;
-    rdfs:comment "Order 30. Holding attends facts whose object is this thing." .
+    rdfs:comment "Order 29. Holding attends facts whose object is this thing." .
 
 talismans-south-park-ontology-explainer:countAsSubject a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:integer ;
     rdfs:label "CountAsSubject" ;
-    rdfs:comment "Order 30. Holding facts about this thing." .
+    rdfs:comment "Order 29. Holding facts about this thing." .
 
 talismans-south-park-ontology-explainer:countOfChildren a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfChildren" ;
-    rdfs:comment "Order 30. People this thing is a parent of, stated or concluded." .
+    rdfs:comment "Order 29. People this thing is a parent of, stated or concluded." .
 
 talismans-south-park-ontology-explainer:countOfChosenFirings a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -415,13 +415,13 @@ talismans-south-park-ontology-explainer:countOfConclusions a owl:DatatypePropert
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfConclusions" ;
-    rdfs:comment "Order 31. Facts that hold only because an enabled rule concluded them." .
+    rdfs:comment "Order 30. Facts that hold only because an enabled rule concluded them." .
 
 talismans-south-park-ontology-explainer:countOfDescendants a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfDescendants" ;
-    rdfs:comment "Order 30. People this thing is an ancestor of." .
+    rdfs:comment "Order 29. People this thing is an ancestor of." .
 
 talismans-south-park-ontology-explainer:countOfFactsToAdd a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
@@ -439,43 +439,43 @@ talismans-south-park-ontology-explainer:countOfFiringsInRound1 a owl:DatatypePro
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfFiringsInRound1" ;
-    rdfs:comment "Order 6. Rule applications that conclude this fact in the first round." .
+    rdfs:comment "Order 6. Rule applications that conclude this fact by the first round: those whose premises hold after the round before. One that fires in a round fires in every later round." .
 
 talismans-south-park-ontology-explainer:countOfFiringsInRound2 a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfFiringsInRound2" ;
-    rdfs:comment "Order 10. Rule applications that conclude this fact in the second round." .
+    rdfs:comment "Order 10. Rule applications that conclude this fact by the second round: those whose premises hold after the round before. One that fires in a round fires in every later round." .
 
 talismans-south-park-ontology-explainer:countOfFiringsInRound3 a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfFiringsInRound3" ;
-    rdfs:comment "Order 14. Rule applications that conclude this fact in the third round." .
+    rdfs:comment "Order 14. Rule applications that conclude this fact by the third round: those whose premises hold after the round before. One that fires in a round fires in every later round." .
 
 talismans-south-park-ontology-explainer:countOfFiringsInRound4 a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfFiringsInRound4" ;
-    rdfs:comment "Order 18. Rule applications that conclude this fact in the fourth round." .
+    rdfs:comment "Order 18. Rule applications that conclude this fact by the fourth round: those whose premises hold after the round before. One that fires in a round fires in every later round." .
 
 talismans-south-park-ontology-explainer:countOfFiringsInRound5 a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfFiringsInRound5" ;
-    rdfs:comment "Order 22. Rule applications that conclude this fact in the fifth round." .
+    rdfs:comment "Order 22. Rule applications that conclude this fact by the fifth round: those whose premises hold after the round before. One that fires in a round fires in every later round." .
 
 talismans-south-park-ontology-explainer:countOfFiringsInRound6 a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfFiringsInRound6" ;
-    rdfs:comment "Order 26. Rule applications that conclude this fact in the sixth round." .
+    rdfs:comment "Order 26. Rule applications that conclude this fact by the sixth round: those whose premises hold after the round before. One that fires in a round fires in every later round." .
 
 talismans-south-park-ontology-explainer:countOfGrandchildren a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfGrandchildren" ;
-    rdfs:comment "Order 30. People this thing is a grandparent of." .
+    rdfs:comment "Order 29. People this thing is a grandparent of." .
 
 talismans-south-park-ontology-explainer:countOfLinks a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Vocabularies ;
@@ -487,13 +487,13 @@ talismans-south-park-ontology-explainer:countOfPendingConclusions a owl:Datatype
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfPendingConclusions" ;
-    rdfs:comment "Order 33. Facts the rules that are on conclude and six rounds did not reach." .
+    rdfs:comment "Order 32. Facts the rules that are on conclude and six rounds did not reach." .
 
 talismans-south-park-ontology-explainer:countOfPendingFirings a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfPendingFirings" ;
-    rdfs:comment "Order 31. Rule applications whose premises hold while this fact does not: what a further round would conclude." .
+    rdfs:comment "Order 30. Rule applications whose premises hold while this fact does not: what a further round would conclude." .
 
 talismans-south-park-ontology-explainer:countOfStatedFacts a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
@@ -505,19 +505,19 @@ talismans-south-park-ontology-explainer:countOfViolations a owl:DatatypeProperty
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfViolations" ;
-    rdfs:comment "Order 31. Disjointness checks that found both links between the same pair." .
+    rdfs:comment "Order 30. Disjointness checks that found both links between the same pair." .
 
 talismans-south-park-ontology-explainer:countOfViolationsAsFirst a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfViolationsAsFirst" ;
-    rdfs:comment "Order 31. Violated disjointness checks naming this fact first." .
+    rdfs:comment "Order 30. Violated disjointness checks naming this fact first." .
 
 talismans-south-park-ontology-explainer:countOfViolationsAsSecond a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfViolationsAsSecond" ;
-    rdfs:comment "Order 31. Violated disjointness checks naming this fact second." .
+    rdfs:comment "Order 30. Violated disjointness checks naming this fact second." .
 
 talismans-south-park-ontology-explainer:criteriaAccepted a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBStatusSnapshots ;
@@ -972,7 +972,7 @@ talismans-south-park-ontology-explainer:grandparentUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "GrandparentUnit" ;
-    rdfs:comment "Order 29. 1 for a holding grandparent link." .
+    rdfs:comment "Order 28. 1 for a holding grandparent link." .
 
 talismans-south-park-ontology-explainer:graph a owl:ObjectProperty ;
     rdfs:range talismans-south-park-ontology-explainer:Graphs ;
@@ -1018,7 +1018,7 @@ talismans-south-park-ontology-explainer:holds a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:boolean ;
     rdfs:label "Holds" ;
-    rdfs:comment "Order 28. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over (HoldsAfterRound1 to 6), as her page's own reasoner loops; Graphs.IsComplete says whether a seventh would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)." .
+    rdfs:comment "Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)." .
 
 talismans-south-park-ontology-explainer:holdsAfterRound1 a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -1050,17 +1050,11 @@ talismans-south-park-ontology-explainer:holdsAfterRound5 a owl:DatatypeProperty 
     rdfs:label "HoldsAfterRound5" ;
     rdfs:comment "Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)." .
 
-talismans-south-park-ontology-explainer:holdsAfterRound6 a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Statements ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "HoldsAfterRound6" ;
-    rdfs:comment "Order 27. TRUE when the fact is in effect or a rule has concluded it by the end of the sixth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)." .
-
 talismans-south-park-ontology-explainer:holdsUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "HoldsUnit" ;
-    rdfs:comment "Order 29. 1 when the fact holds." .
+    rdfs:comment "Order 28. 1 when the fact holds." .
 
 talismans-south-park-ontology-explainer:homepage a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Vocabularies ;
@@ -1160,19 +1154,19 @@ talismans-south-park-ontology-explainer:isComplete a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsComplete" ;
-    rdfs:comment "Order 34. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail." .
+    rdfs:comment "Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail." .
 
 talismans-south-park-ontology-explainer:isConclusion a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsConclusion" ;
-    rdfs:comment "Order 29. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)." .
+    rdfs:comment "Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)." .
 
 talismans-south-park-ontology-explainer:isConsistent a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsConsistent" ;
-    rdfs:comment "Order 32. True when no enabled disjointness rule is violated." .
+    rdfs:comment "Order 31. True when no enabled disjointness rule is violated." .
 
 talismans-south-park-ontology-explainer:isCurrentBid a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBBuildPhases ;
@@ -1206,7 +1200,7 @@ talismans-south-park-ontology-explainer:isInContradiction a owl:DatatypeProperty
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsInContradiction" ;
-    rdfs:comment "Order 32. Part of a contradiction the disjoint rule found; drawn in the alarm colour." .
+    rdfs:comment "Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour." .
 
 talismans-south-park-ontology-explainer:isInEffect a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -1224,7 +1218,7 @@ talismans-south-park-ontology-explainer:isInGraph a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsInGraph" ;
-    rdfs:comment "Order 31. True when the graph draws this thing." .
+    rdfs:comment "Order 30. True when the graph draws this thing." .
 
 talismans-south-park-ontology-explainer:isInScope a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBUserStories ;
@@ -1492,7 +1486,7 @@ talismans-south-park-ontology-explainer:nodeKind a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:string ;
     rdfs:label "NodeKind" ;
-    rdfs:comment "Order 31. How the graph draws the thing: a class, a place someone attends, or a person." .
+    rdfs:comment "Order 30. How the graph draws the thing: a class, a place someone attends, or a person." .
 
 talismans-south-park-ontology-explainer:nodeLayoutId a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:NodeLayouts ;
@@ -1530,7 +1524,7 @@ talismans-south-park-ontology-explainer:objectNodeKind a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:string ;
     rdfs:label "ObjectNodeKind" ;
-    rdfs:comment "Order 33. How the graph draws the object: a value, a class, a place or a person." .
+    rdfs:comment "Order 32. How the graph draws the object: a value, a class, a place or a person." .
 
 talismans-south-park-ontology-explainer:objectText a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -1548,7 +1542,7 @@ talismans-south-park-ontology-explainer:objectThingNodeKind a owl:DatatypeProper
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:string ;
     rdfs:label "ObjectThingNodeKind" ;
-    rdfs:comment "Order 32. How the graph draws the object thing." .
+    rdfs:comment "Order 31. How the graph draws the object thing." .
 
 talismans-south-park-ontology-explainer:objectValue a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -1584,7 +1578,7 @@ talismans-south-park-ontology-explainer:parentUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "ParentUnit" ;
-    rdfs:comment "Order 29. 1 for a holding parent link." .
+    rdfs:comment "Order 28. 1 for a holding parent link." .
 
 talismans-south-park-ontology-explainer:pendingUnit a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
@@ -1610,7 +1604,7 @@ talismans-south-park-ontology-explainer:placeUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "PlaceUnit" ;
-    rdfs:comment "Order 29. 1 for a holding attends link." .
+    rdfs:comment "Order 28. 1 for a holding attends link." .
 
 talismans-south-park-ontology-explainer:portrait a owl:ObjectProperty ;
     rdfs:range talismans-south-park-ontology-explainer:Portraits ;
@@ -1807,6 +1801,12 @@ talismans-south-park-ontology-explainer:roundOneSingleFiredUnit a owl:DatatypePr
     rdfs:range xsd:integer ;
     rdfs:label "RoundOneSingleFiredUnit" ;
     rdfs:comment "Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round." .
+
+talismans-south-park-ontology-explainer:rounds a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
+    rdfs:range xsd:integer ;
+    rdfs:label "Rounds" ;
+    rdfs:comment "How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)." .
 
 talismans-south-park-ontology-explainer:rowFilter a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBRoleTablePermissions ;
@@ -2019,7 +2019,7 @@ talismans-south-park-ontology-explainer:subjectNodeKind a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:string ;
     rdfs:label "SubjectNodeKind" ;
-    rdfs:comment "Order 32. How the graph draws the subject." .
+    rdfs:comment "Order 31. How the graph draws the subject." .
 
 talismans-south-park-ontology-explainer:subjectPropertyKey a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -2061,13 +2061,13 @@ talismans-south-park-ontology-explainer:targetHolds a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:boolean ;
     rdfs:label "TargetHolds" ;
-    rdfs:comment "Order 29. Whether the concluded fact holds." .
+    rdfs:comment "Order 28. Whether the concluded fact holds." .
 
 talismans-south-park-ontology-explainer:targetIsConclusion a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:boolean ;
     rdfs:label "TargetIsConclusion" ;
-    rdfs:comment "Order 30. Whether the concluded fact is new." .
+    rdfs:comment "Order 29. Whether the concluded fact is new." .
 
 talismans-south-park-ontology-explainer:targetName a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
@@ -2189,7 +2189,7 @@ talismans-south-park-ontology-explainer:violationUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:DisjointChecks ;
     rdfs:range xsd:integer ;
     rdfs:label "ViolationUnit" ;
-    rdfs:comment "Order 30. 1 when both links hold." .
+    rdfs:comment "Order 29. 1 when both links hold." .
 
 talismans-south-park-ontology-explainer:vocabulary a owl:ObjectProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:VocabularyLinks ;
@@ -2357,7 +2357,7 @@ talismans-south-park-ontology-explainer:ERBUsers
 talismans-south-park-ontology-explainer:Engines
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:postgres talismans-south-park-ontology-explainer:typescript talismans-south-park-ontology-explainer:owl ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:postgres talismans-south-park-ontology-explainer:typescript talismans-south-park-ontology-explainer:Engines-owl ) .
 
 talismans-south-park-ontology-explainer:FiringKinds
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:rule ; owl:someValuesFrom talismans-south-park-ontology-explainer:Rules ] ;
@@ -2394,7 +2394,7 @@ talismans-south-park-ontology-explainer:NodeLayouts
 talismans-south-park-ontology-explainer:PageTexts
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:page-title talismans-south-park-ontology-explainer:byline-prefix talismans-south-park-ontology-explainer:byline-author talismans-south-park-ontology-explainer:byline-author-url talismans-south-park-ontology-explainer:byline-suffix talismans-south-park-ontology-explainer:title talismans-south-park-ontology-explainer:intro talismans-south-park-ontology-explainer:link-article talismans-south-park-ontology-explainer:link-article-url talismans-south-park-ontology-explainer:link-original talismans-south-park-ontology-explainer:link-original-url talismans-south-park-ontology-explainer:key-stated talismans-south-park-ontology-explainer:key-conclusion talismans-south-park-ontology-explainer:key-class talismans-south-park-ontology-explainer:key-individual talismans-south-park-ontology-explainer:key-help talismans-south-park-ontology-explainer:image-note talismans-south-park-ontology-explainer:statements-heading talismans-south-park-ontology-explainer:statements-hint talismans-south-park-ontology-explainer:scenario-heading talismans-south-park-ontology-explainer:scenario-hint talismans-south-park-ontology-explainer:rules-heading talismans-south-park-ontology-explainer:rules-hint talismans-south-park-ontology-explainer:conclusions-heading talismans-south-park-ontology-explainer:add-heading talismans-south-park-ontology-explainer:add-hint talismans-south-park-ontology-explainer:label-subject talismans-south-park-ontology-explainer:label-predicate talismans-south-park-ontology-explainer:label-object talismans-south-park-ontology-explainer:add-button talismans-south-park-ontology-explainer:grade-input-note talismans-south-park-ontology-explainer:integer-error talismans-south-park-ontology-explainer:form-replaced talismans-south-park-ontology-explainer:remove talismans-south-park-ontology-explainer:remove-label talismans-south-park-ontology-explainer:focus-appears talismans-south-park-ontology-explainer:focus-appears-one talismans-south-park-ontology-explainer:focus-source talismans-south-park-ontology-explainer:fandom-link talismans-south-park-ontology-explainer:original-image talismans-south-park-ontology-explainer:record-subject talismans-south-park-ontology-explainer:record-person-yes talismans-south-park-ontology-explainer:record-person-no talismans-south-park-ontology-explainer:record-value talismans-south-park-ontology-explainer:record-none talismans-south-park-ontology-explainer:sublabel-class talismans-south-park-ontology-explainer:title-class talismans-south-park-ontology-explainer:title-literal talismans-south-park-ontology-explainer:mode-label talismans-south-park-ontology-explainer:mode-original talismans-south-park-ontology-explainer:mode-tools talismans-south-park-ontology-explainer:engine-label talismans-south-park-ontology-explainer:engine-timing talismans-south-park-ontology-explainer:engine-unavailable talismans-south-park-ontology-explainer:conformance-button talismans-south-park-ontology-explainer:conformance-running talismans-south-park-ontology-explainer:conformance-agree talismans-south-park-ontology-explainer:conformance-differ talismans-south-park-ontology-explainer:admin-hub-changed talismans-south-park-ontology-explainer:admin-import-schema talismans-south-park-ontology-explainer:admin-title talismans-south-park-ontology-explainer:admin-intro talismans-south-park-ontology-explainer:admin-save talismans-south-park-ontology-explainer:admin-discard talismans-south-park-ontology-explainer:admin-rebuild talismans-south-park-ontology-explainer:admin-export talismans-south-park-ontology-explainer:admin-import talismans-south-park-ontology-explainer:admin-add-row talismans-south-park-ontology-explainer:admin-delete-row talismans-south-park-ontology-explainer:admin-show-computed talismans-south-park-ontology-explainer:admin-filter talismans-south-park-ontology-explainer:admin-status talismans-south-park-ontology-explainer:admin-status-linked talismans-south-park-ontology-explainer:admin-status-stated talismans-south-park-ontology-explainer:admin-status-concluded talismans-south-park-ontology-explainer:admin-status-unlinked talismans-south-park-ontology-explainer:admin-status-all talismans-south-park-ontology-explainer:admin-any talismans-south-park-ontology-explainer:admin-show-meta talismans-south-park-ontology-explainer:admin-ontology-tables talismans-south-park-ontology-explainer:admin-other-tables talismans-south-park-ontology-explainer:admin-meta-tables talismans-south-park-ontology-explainer:admin-saved talismans-south-park-ontology-explainer:admin-nothing-to-save talismans-south-park-ontology-explainer:admin-discarded talismans-south-park-ontology-explainer:admin-candidates talismans-south-park-ontology-explainer:admin-rows talismans-south-park-ontology-explainer:admin-changes-heading talismans-south-park-ontology-explainer:admin-imported talismans-south-park-ontology-explainer:admin-conformance-heading talismans-south-park-ontology-explainer:admin-build-running talismans-south-park-ontology-explainer:admin-build-done talismans-south-park-ontology-explainer:admin-build-failed talismans-south-park-ontology-explainer:admin-export-running talismans-south-park-ontology-explainer:admin-exported talismans-south-park-ontology-explainer:admin-import-running talismans-south-park-ontology-explainer:admin-import-stale talismans-south-park-ontology-explainer:admin-rebuild-running talismans-south-park-ontology-explainer:record-class talismans-south-park-ontology-explainer:hood-consistent talismans-south-park-ontology-explainer:focus-children talismans-south-park-ontology-explainer:focus-grandchildren talismans-south-park-ontology-explainer:workbook-url talismans-south-park-ontology-explainer:credits-summary talismans-south-park-ontology-explainer:footer-credit talismans-south-park-ontology-explainer:form-switch-ontology talismans-south-park-ontology-explainer:form-switch-concepts talismans-south-park-ontology-explainer:concepts-title talismans-south-park-ontology-explainer:concepts-intro talismans-south-park-ontology-explainer:concepts-see-page talismans-south-park-ontology-explainer:concepts-applied talismans-south-park-ontology-explainer:concepts-group-individuals talismans-south-park-ontology-explainer:concepts-group-class talismans-south-park-ontology-explainer:concepts-group-relationship talismans-south-park-ontology-explainer:concepts-group-values talismans-south-park-ontology-explainer:concepts-group-attributes talismans-south-park-ontology-explainer:concepts-group-support talismans-south-park-ontology-explainer:concepts-group-meta talismans-south-park-ontology-explainer:concepts-new-class talismans-south-park-ontology-explainer:concepts-new-relationship talismans-south-park-ontology-explainer:concepts-new-values talismans-south-park-ontology-explainer:concepts-new-class-intro talismans-south-park-ontology-explainer:concepts-new-relationship-intro talismans-south-park-ontology-explainer:concepts-new-values-intro talismans-south-park-ontology-explainer:concepts-new-name talismans-south-park-ontology-explainer:concepts-new-label talismans-south-park-ontology-explainer:concepts-add talismans-south-park-ontology-explainer:concepts-cancel talismans-south-park-ontology-explainer:concepts-any-thing talismans-south-park-ontology-explainer:concepts-a-member talismans-south-park-ontology-explainer:concepts-role-individuals talismans-south-park-ontology-explainer:concepts-role-class talismans-south-park-ontology-explainer:concepts-role-relationship talismans-south-park-ontology-explainer:concepts-role-values talismans-south-park-ontology-explainer:concepts-role-attributes talismans-south-park-ontology-explainer:concepts-role-support talismans-south-park-ontology-explainer:concepts-role-meta talismans-south-park-ontology-explainer:concepts-label talismans-south-park-ontology-explainer:concepts-subject-is talismans-south-park-ontology-explainer:concepts-object-is talismans-south-park-ontology-explainer:concepts-value-is talismans-south-park-ontology-explainer:concepts-symmetric talismans-south-park-ontology-explainer:concepts-inverse-of talismans-south-park-ontology-explainer:concepts-chain talismans-south-park-ontology-explainer:concepts-chain-then talismans-south-park-ontology-explainer:concepts-disjoint-with talismans-south-park-ontology-explainer:concepts-disjoint-placeholder talismans-south-park-ontology-explainer:concepts-user-addable talismans-south-park-ontology-explainer:concepts-none talismans-south-park-ontology-explainer:concepts-columns talismans-south-park-ontology-explainer:concepts-no-columns talismans-south-park-ontology-explainer:concepts-column-name talismans-south-park-ontology-explainer:concepts-column-label talismans-south-park-ontology-explainer:concepts-add-column talismans-south-park-ontology-explainer:concepts-holds-value talismans-south-park-ontology-explainer:concepts-holds-link talismans-south-park-ontology-explainer:concepts-remove-column talismans-south-park-ontology-explainer:concepts-remove-class talismans-south-park-ontology-explainer:concepts-remove-property talismans-south-park-ontology-explainer:concepts-remove-confirm talismans-south-park-ontology-explainer:concepts-load-file talismans-south-park-ontology-explainer:concepts-write-file talismans-south-park-ontology-explainer:concepts-file-changed talismans-south-park-ontology-explainer:concepts-file-loaded talismans-south-park-ontology-explainer:concepts-file-missing talismans-south-park-ontology-explainer:concepts-file-written talismans-south-park-ontology-explainer:concepts-file-kept talismans-south-park-ontology-explainer:concepts-file-failed talismans-south-park-ontology-explainer:kind-page talismans-south-park-ontology-explainer:kind-newtab talismans-south-park-ontology-explainer:kind-download talismans-south-park-ontology-explainer:kind-upload talismans-south-park-ontology-explainer:version-label talismans-south-park-ontology-explainer:version-label-unsaved talismans-south-park-ontology-explainer:version-hint talismans-south-park-ontology-explainer:effortless-tag talismans-south-park-ontology-explainer:tool-here talismans-south-park-ontology-explainer:editor-starts talismans-south-park-ontology-explainer:editor-heading-ontology talismans-south-park-ontology-explainer:editor-heading-concept talismans-south-park-ontology-explainer:editor-starting talismans-south-park-ontology-explainer:editor-failed talismans-south-park-ontology-explainer:editor-retry talismans-south-park-ontology-explainer:file-taken-concept talismans-south-park-ontology-explainer:file-taken-hub talismans-south-park-ontology-explainer:file-refused-hub talismans-south-park-ontology-explainer:file-held-start talismans-south-park-ontology-explainer:file-held-base talismans-south-park-ontology-explainer:file-held-earlier talismans-south-park-ontology-explainer:file-held-refused talismans-south-park-ontology-explainer:file-waiting-unsaved talismans-south-park-ontology-explainer:files-both-changed talismans-south-park-ontology-explainer:jsonfile-heading-ontology talismans-south-park-ontology-explainer:jsonfile-heading-concept talismans-south-park-ontology-explainer:jsonfile-heading-concept-live talismans-south-park-ontology-explainer:jsonfile-about talismans-south-park-ontology-explainer:jsonfile-about-live talismans-south-park-ontology-explainer:jsonfile-jump talismans-south-park-ontology-explainer:jsonfile-jump-choose talismans-south-park-ontology-explainer:jsonfile-wrap talismans-south-park-ontology-explainer:jsonfile-raw talismans-south-park-ontology-explainer:jsonfile-size talismans-south-park-ontology-explainer:jsonfile-computed talismans-south-park-ontology-explainer:jsonfile-stored-only talismans-south-park-ontology-explainer:jsonfile-folded talismans-south-park-ontology-explainer:jsonfile-tables talismans-south-park-ontology-explainer:jsonfile-table-folded talismans-south-park-ontology-explainer:jsonfile-behind-folded talismans-south-park-ontology-explainer:step-label talismans-south-park-ontology-explainer:step-1 talismans-south-park-ontology-explainer:step-1-hint talismans-south-park-ontology-explainer:step-2 talismans-south-park-ontology-explainer:step-2-hint talismans-south-park-ontology-explainer:step-3 talismans-south-park-ontology-explainer:step-3-hint talismans-south-park-ontology-explainer:editor-heading-sdlaf talismans-south-park-ontology-explainer:form-switch-sdlaf talismans-south-park-ontology-explainer:versions-title talismans-south-park-ontology-explainer:versions-intro talismans-south-park-ontology-explainer:versions-current talismans-south-park-ontology-explainer:versions-unsaved talismans-south-park-ontology-explainer:versions-name-label talismans-south-park-ontology-explainer:versions-col-number talismans-south-park-ontology-explainer:versions-col-name talismans-south-park-ontology-explainer:versions-col-hash talismans-south-park-ontology-explainer:versions-col-saved talismans-south-park-ontology-explainer:versions-original talismans-south-park-ontology-explainer:versions-same-as talismans-south-park-ontology-explainer:versions-here talismans-south-park-ontology-explainer:versions-switch talismans-south-park-ontology-explainer:versions-switched talismans-south-park-ontology-explainer:versions-reset talismans-south-park-ontology-explainer:versions-reset-hint talismans-south-park-ontology-explainer:versions-reset-confirm talismans-south-park-ontology-explainer:versions-reset-done talismans-south-park-ontology-explainer:versions-make-first talismans-south-park-ontology-explainer:versions-make-first-confirm talismans-south-park-ontology-explainer:versions-make-first-done talismans-south-park-ontology-explainer:versions-make-first-already talismans-south-park-ontology-explainer:conflict-unsaved talismans-south-park-ontology-explainer:conflict-saved talismans-south-park-ontology-explainer:conflict-keep-mine talismans-south-park-ontology-explainer:conflict-keep-file-drop talismans-south-park-ontology-explainer:conflict-keep-file talismans-south-park-ontology-explainer:conflict-none talismans-south-park-ontology-explainer:conflict-kept-mine talismans-south-park-ontology-explainer:conflict-file-kept talismans-south-park-ontology-explainer:conflict-file-not-kept talismans-south-park-ontology-explainer:conflict-kept-file talismans-south-park-ontology-explainer:conflict-file-same talismans-south-park-ontology-explainer:bar-compare talismans-south-park-ontology-explainer:bar-saved talismans-south-park-ontology-explainer:bar-save-one talismans-south-park-ontology-explainer:bar-save-count talismans-south-park-ontology-explainer:bar-saving talismans-south-park-ontology-explainer:bar-conflict talismans-south-park-ontology-explainer:bar-changes-label talismans-south-park-ontology-explainer:bar-nothing-unsaved talismans-south-park-ontology-explainer:bar-model-rows talismans-south-park-ontology-explainer:bar-versions-link talismans-south-park-ontology-explainer:bar-excel talismans-south-park-ontology-explainer:bar-excel-heading talismans-south-park-ontology-explainer:bar-editor talismans-south-park-ontology-explainer:bar-more talismans-south-park-ontology-explainer:bar-more-heading talismans-south-park-ontology-explainer:bar-close talismans-south-park-ontology-explainer:jsonfile-heading-sdlaf talismans-south-park-ontology-explainer:step-4 talismans-south-park-ontology-explainer:step-4-hint talismans-south-park-ontology-explainer:step-1-short talismans-south-park-ontology-explainer:step-2-short talismans-south-park-ontology-explainer:step-3-short talismans-south-park-ontology-explainer:step-4-short talismans-south-park-ontology-explainer:step-changed talismans-south-park-ontology-explainer:bar-more-heading-explainer talismans-south-park-ontology-explainer:version-label-short talismans-south-park-ontology-explainer:bar-save-hint talismans-south-park-ontology-explainer:peek-button talismans-south-park-ontology-explainer:peek-hint talismans-south-park-ontology-explainer:peek-title talismans-south-park-ontology-explainer:peek-redrawn talismans-south-park-ontology-explainer:peek-open-tab talismans-south-park-ontology-explainer:back-to talismans-south-park-ontology-explainer:hood-line talismans-south-park-ontology-explainer:hood-inconsistent talismans-south-park-ontology-explainer:editor-unavailable talismans-south-park-ontology-explainer:editor-unavailable-page talismans-south-park-ontology-explainer:file-taken-model talismans-south-park-ontology-explainer:file-model-waiting-unsaved talismans-south-park-ontology-explainer:file-model-held-base talismans-south-park-ontology-explainer:file-model-refused talismans-south-park-ontology-explainer:hood-complete talismans-south-park-ontology-explainer:hood-incomplete talismans-south-park-ontology-explainer:incomplete-note talismans-south-park-ontology-explainer:rules-added-note talismans-south-park-ontology-explainer:focus-descendants ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:page-title talismans-south-park-ontology-explainer:byline-prefix talismans-south-park-ontology-explainer:byline-author talismans-south-park-ontology-explainer:byline-author-url talismans-south-park-ontology-explainer:byline-suffix talismans-south-park-ontology-explainer:title talismans-south-park-ontology-explainer:intro talismans-south-park-ontology-explainer:link-article talismans-south-park-ontology-explainer:link-article-url talismans-south-park-ontology-explainer:link-original talismans-south-park-ontology-explainer:link-original-url talismans-south-park-ontology-explainer:key-stated talismans-south-park-ontology-explainer:key-conclusion talismans-south-park-ontology-explainer:key-class talismans-south-park-ontology-explainer:key-individual talismans-south-park-ontology-explainer:key-help talismans-south-park-ontology-explainer:image-note talismans-south-park-ontology-explainer:statements-heading talismans-south-park-ontology-explainer:statements-hint talismans-south-park-ontology-explainer:scenario-heading talismans-south-park-ontology-explainer:scenario-hint talismans-south-park-ontology-explainer:rules-heading talismans-south-park-ontology-explainer:rules-hint talismans-south-park-ontology-explainer:conclusions-heading talismans-south-park-ontology-explainer:add-heading talismans-south-park-ontology-explainer:add-hint talismans-south-park-ontology-explainer:label-subject talismans-south-park-ontology-explainer:label-predicate talismans-south-park-ontology-explainer:label-object talismans-south-park-ontology-explainer:add-button talismans-south-park-ontology-explainer:grade-input-note talismans-south-park-ontology-explainer:integer-error talismans-south-park-ontology-explainer:form-replaced talismans-south-park-ontology-explainer:remove talismans-south-park-ontology-explainer:remove-label talismans-south-park-ontology-explainer:focus-appears talismans-south-park-ontology-explainer:focus-appears-one talismans-south-park-ontology-explainer:focus-source talismans-south-park-ontology-explainer:fandom-link talismans-south-park-ontology-explainer:original-image talismans-south-park-ontology-explainer:record-subject talismans-south-park-ontology-explainer:record-person-yes talismans-south-park-ontology-explainer:record-person-no talismans-south-park-ontology-explainer:record-value talismans-south-park-ontology-explainer:record-none talismans-south-park-ontology-explainer:sublabel-class talismans-south-park-ontology-explainer:title-class talismans-south-park-ontology-explainer:title-literal talismans-south-park-ontology-explainer:mode-label talismans-south-park-ontology-explainer:mode-original talismans-south-park-ontology-explainer:mode-tools talismans-south-park-ontology-explainer:engine-label talismans-south-park-ontology-explainer:engine-timing talismans-south-park-ontology-explainer:engine-unavailable talismans-south-park-ontology-explainer:conformance-button talismans-south-park-ontology-explainer:conformance-running talismans-south-park-ontology-explainer:conformance-agree talismans-south-park-ontology-explainer:conformance-differ talismans-south-park-ontology-explainer:admin-hub-changed talismans-south-park-ontology-explainer:admin-import-schema talismans-south-park-ontology-explainer:admin-title talismans-south-park-ontology-explainer:admin-intro talismans-south-park-ontology-explainer:admin-save talismans-south-park-ontology-explainer:admin-discard talismans-south-park-ontology-explainer:admin-rebuild talismans-south-park-ontology-explainer:admin-export talismans-south-park-ontology-explainer:admin-import talismans-south-park-ontology-explainer:admin-add-row talismans-south-park-ontology-explainer:admin-delete-row talismans-south-park-ontology-explainer:admin-show-computed talismans-south-park-ontology-explainer:admin-filter talismans-south-park-ontology-explainer:admin-status talismans-south-park-ontology-explainer:admin-status-linked talismans-south-park-ontology-explainer:admin-status-stated talismans-south-park-ontology-explainer:admin-status-concluded talismans-south-park-ontology-explainer:admin-status-unlinked talismans-south-park-ontology-explainer:admin-status-all talismans-south-park-ontology-explainer:admin-any talismans-south-park-ontology-explainer:admin-show-meta talismans-south-park-ontology-explainer:admin-ontology-tables talismans-south-park-ontology-explainer:admin-other-tables talismans-south-park-ontology-explainer:admin-meta-tables talismans-south-park-ontology-explainer:admin-saved talismans-south-park-ontology-explainer:admin-nothing-to-save talismans-south-park-ontology-explainer:admin-discarded talismans-south-park-ontology-explainer:admin-candidates talismans-south-park-ontology-explainer:admin-rows talismans-south-park-ontology-explainer:admin-changes-heading talismans-south-park-ontology-explainer:admin-imported talismans-south-park-ontology-explainer:admin-conformance-heading talismans-south-park-ontology-explainer:admin-build-running talismans-south-park-ontology-explainer:admin-build-done talismans-south-park-ontology-explainer:admin-build-failed talismans-south-park-ontology-explainer:admin-export-running talismans-south-park-ontology-explainer:admin-exported talismans-south-park-ontology-explainer:admin-import-running talismans-south-park-ontology-explainer:admin-import-stale talismans-south-park-ontology-explainer:admin-rebuild-running talismans-south-park-ontology-explainer:record-class talismans-south-park-ontology-explainer:hood-consistent talismans-south-park-ontology-explainer:focus-children talismans-south-park-ontology-explainer:focus-grandchildren talismans-south-park-ontology-explainer:workbook-url talismans-south-park-ontology-explainer:credits-summary talismans-south-park-ontology-explainer:footer-credit talismans-south-park-ontology-explainer:form-switch-ontology talismans-south-park-ontology-explainer:form-switch-concepts talismans-south-park-ontology-explainer:concepts-title talismans-south-park-ontology-explainer:concepts-intro talismans-south-park-ontology-explainer:concepts-see-page talismans-south-park-ontology-explainer:concepts-applied talismans-south-park-ontology-explainer:concepts-group-individuals talismans-south-park-ontology-explainer:concepts-group-class talismans-south-park-ontology-explainer:concepts-group-relationship talismans-south-park-ontology-explainer:concepts-group-values talismans-south-park-ontology-explainer:concepts-group-attributes talismans-south-park-ontology-explainer:concepts-group-support talismans-south-park-ontology-explainer:concepts-group-meta talismans-south-park-ontology-explainer:concepts-new-class talismans-south-park-ontology-explainer:concepts-new-relationship talismans-south-park-ontology-explainer:concepts-new-values talismans-south-park-ontology-explainer:concepts-new-class-intro talismans-south-park-ontology-explainer:concepts-new-relationship-intro talismans-south-park-ontology-explainer:concepts-new-values-intro talismans-south-park-ontology-explainer:concepts-new-name talismans-south-park-ontology-explainer:concepts-new-label talismans-south-park-ontology-explainer:concepts-add talismans-south-park-ontology-explainer:concepts-cancel talismans-south-park-ontology-explainer:concepts-any-thing talismans-south-park-ontology-explainer:concepts-a-member talismans-south-park-ontology-explainer:concepts-role-individuals talismans-south-park-ontology-explainer:concepts-role-class talismans-south-park-ontology-explainer:concepts-role-relationship talismans-south-park-ontology-explainer:concepts-role-values talismans-south-park-ontology-explainer:concepts-role-attributes talismans-south-park-ontology-explainer:concepts-role-support talismans-south-park-ontology-explainer:concepts-role-meta talismans-south-park-ontology-explainer:concepts-label talismans-south-park-ontology-explainer:concepts-subject-is talismans-south-park-ontology-explainer:concepts-object-is talismans-south-park-ontology-explainer:concepts-value-is talismans-south-park-ontology-explainer:concepts-symmetric talismans-south-park-ontology-explainer:concepts-inverse-of talismans-south-park-ontology-explainer:concepts-chain talismans-south-park-ontology-explainer:concepts-chain-then talismans-south-park-ontology-explainer:concepts-disjoint-with talismans-south-park-ontology-explainer:concepts-disjoint-placeholder talismans-south-park-ontology-explainer:concepts-user-addable talismans-south-park-ontology-explainer:concepts-none talismans-south-park-ontology-explainer:concepts-columns talismans-south-park-ontology-explainer:concepts-no-columns talismans-south-park-ontology-explainer:concepts-column-name talismans-south-park-ontology-explainer:concepts-column-label talismans-south-park-ontology-explainer:concepts-add-column talismans-south-park-ontology-explainer:concepts-holds-value talismans-south-park-ontology-explainer:concepts-holds-link talismans-south-park-ontology-explainer:concepts-remove-column talismans-south-park-ontology-explainer:concepts-remove-class talismans-south-park-ontology-explainer:concepts-remove-property talismans-south-park-ontology-explainer:concepts-remove-confirm talismans-south-park-ontology-explainer:concepts-load-file talismans-south-park-ontology-explainer:concepts-write-file talismans-south-park-ontology-explainer:concepts-file-changed talismans-south-park-ontology-explainer:concepts-file-loaded talismans-south-park-ontology-explainer:concepts-file-missing talismans-south-park-ontology-explainer:concepts-file-written talismans-south-park-ontology-explainer:concepts-file-kept talismans-south-park-ontology-explainer:concepts-file-failed talismans-south-park-ontology-explainer:kind-page talismans-south-park-ontology-explainer:kind-newtab talismans-south-park-ontology-explainer:kind-download talismans-south-park-ontology-explainer:kind-upload talismans-south-park-ontology-explainer:version-label talismans-south-park-ontology-explainer:version-label-unsaved talismans-south-park-ontology-explainer:version-hint talismans-south-park-ontology-explainer:effortless-tag talismans-south-park-ontology-explainer:tool-here talismans-south-park-ontology-explainer:editor-starts talismans-south-park-ontology-explainer:editor-heading-ontology talismans-south-park-ontology-explainer:editor-heading-concept talismans-south-park-ontology-explainer:editor-starting talismans-south-park-ontology-explainer:editor-failed talismans-south-park-ontology-explainer:editor-retry talismans-south-park-ontology-explainer:file-taken-concept talismans-south-park-ontology-explainer:file-taken-hub talismans-south-park-ontology-explainer:file-refused-hub talismans-south-park-ontology-explainer:file-held-start talismans-south-park-ontology-explainer:file-held-base talismans-south-park-ontology-explainer:file-held-earlier talismans-south-park-ontology-explainer:file-held-refused talismans-south-park-ontology-explainer:file-waiting-unsaved talismans-south-park-ontology-explainer:files-both-changed talismans-south-park-ontology-explainer:jsonfile-heading-ontology talismans-south-park-ontology-explainer:jsonfile-heading-concept talismans-south-park-ontology-explainer:jsonfile-heading-concept-live talismans-south-park-ontology-explainer:jsonfile-about talismans-south-park-ontology-explainer:jsonfile-about-live talismans-south-park-ontology-explainer:jsonfile-jump talismans-south-park-ontology-explainer:jsonfile-jump-choose talismans-south-park-ontology-explainer:jsonfile-wrap talismans-south-park-ontology-explainer:jsonfile-raw talismans-south-park-ontology-explainer:jsonfile-size talismans-south-park-ontology-explainer:jsonfile-computed talismans-south-park-ontology-explainer:jsonfile-stored-only talismans-south-park-ontology-explainer:jsonfile-folded talismans-south-park-ontology-explainer:jsonfile-tables talismans-south-park-ontology-explainer:jsonfile-table-folded talismans-south-park-ontology-explainer:jsonfile-behind-folded talismans-south-park-ontology-explainer:step-label talismans-south-park-ontology-explainer:step-1 talismans-south-park-ontology-explainer:step-1-hint talismans-south-park-ontology-explainer:step-2 talismans-south-park-ontology-explainer:step-2-hint talismans-south-park-ontology-explainer:step-3 talismans-south-park-ontology-explainer:step-3-hint talismans-south-park-ontology-explainer:editor-heading-sdlaf talismans-south-park-ontology-explainer:form-switch-sdlaf talismans-south-park-ontology-explainer:versions-title talismans-south-park-ontology-explainer:versions-intro talismans-south-park-ontology-explainer:versions-current talismans-south-park-ontology-explainer:versions-unsaved talismans-south-park-ontology-explainer:versions-name-label talismans-south-park-ontology-explainer:versions-col-number talismans-south-park-ontology-explainer:versions-col-name talismans-south-park-ontology-explainer:versions-col-hash talismans-south-park-ontology-explainer:versions-col-saved talismans-south-park-ontology-explainer:versions-original talismans-south-park-ontology-explainer:versions-same-as talismans-south-park-ontology-explainer:versions-here talismans-south-park-ontology-explainer:versions-switch talismans-south-park-ontology-explainer:versions-switched talismans-south-park-ontology-explainer:versions-reset talismans-south-park-ontology-explainer:versions-reset-hint talismans-south-park-ontology-explainer:versions-reset-confirm talismans-south-park-ontology-explainer:versions-reset-done talismans-south-park-ontology-explainer:versions-make-first talismans-south-park-ontology-explainer:versions-make-first-confirm talismans-south-park-ontology-explainer:versions-make-first-done talismans-south-park-ontology-explainer:versions-make-first-already talismans-south-park-ontology-explainer:conflict-unsaved talismans-south-park-ontology-explainer:conflict-saved talismans-south-park-ontology-explainer:conflict-keep-mine talismans-south-park-ontology-explainer:conflict-keep-file-drop talismans-south-park-ontology-explainer:conflict-keep-file talismans-south-park-ontology-explainer:conflict-none talismans-south-park-ontology-explainer:conflict-kept-mine talismans-south-park-ontology-explainer:conflict-file-kept talismans-south-park-ontology-explainer:conflict-file-not-kept talismans-south-park-ontology-explainer:conflict-kept-file talismans-south-park-ontology-explainer:conflict-file-same talismans-south-park-ontology-explainer:bar-compare talismans-south-park-ontology-explainer:bar-saved talismans-south-park-ontology-explainer:bar-save-one talismans-south-park-ontology-explainer:bar-save-count talismans-south-park-ontology-explainer:bar-saving talismans-south-park-ontology-explainer:bar-conflict talismans-south-park-ontology-explainer:bar-changes-label talismans-south-park-ontology-explainer:bar-nothing-unsaved talismans-south-park-ontology-explainer:bar-model-rows talismans-south-park-ontology-explainer:bar-versions-link talismans-south-park-ontology-explainer:bar-excel talismans-south-park-ontology-explainer:bar-excel-heading talismans-south-park-ontology-explainer:bar-editor talismans-south-park-ontology-explainer:bar-more talismans-south-park-ontology-explainer:bar-more-heading talismans-south-park-ontology-explainer:bar-close talismans-south-park-ontology-explainer:jsonfile-heading-sdlaf talismans-south-park-ontology-explainer:step-4 talismans-south-park-ontology-explainer:step-4-hint talismans-south-park-ontology-explainer:step-1-short talismans-south-park-ontology-explainer:step-2-short talismans-south-park-ontology-explainer:step-3-short talismans-south-park-ontology-explainer:step-4-short talismans-south-park-ontology-explainer:step-changed talismans-south-park-ontology-explainer:bar-more-heading-explainer talismans-south-park-ontology-explainer:version-label-short talismans-south-park-ontology-explainer:bar-save-hint talismans-south-park-ontology-explainer:peek-button talismans-south-park-ontology-explainer:peek-hint talismans-south-park-ontology-explainer:peek-title talismans-south-park-ontology-explainer:peek-redrawn talismans-south-park-ontology-explainer:peek-open-tab talismans-south-park-ontology-explainer:back-to talismans-south-park-ontology-explainer:hood-line talismans-south-park-ontology-explainer:hood-inconsistent talismans-south-park-ontology-explainer:editor-unavailable talismans-south-park-ontology-explainer:editor-unavailable-page talismans-south-park-ontology-explainer:file-taken-model talismans-south-park-ontology-explainer:file-model-waiting-unsaved talismans-south-park-ontology-explainer:file-model-held-base talismans-south-park-ontology-explainer:file-model-refused talismans-south-park-ontology-explainer:hood-complete talismans-south-park-ontology-explainer:hood-incomplete talismans-south-park-ontology-explainer:incomplete-note talismans-south-park-ontology-explainer:rules-added-note talismans-south-park-ontology-explainer:focus-descendants talismans-south-park-ontology-explainer:bar-reasoner talismans-south-park-ontology-explainer:reasoner-button talismans-south-park-ontology-explainer:owl-check-running talismans-south-park-ontology-explainer:owl-check-agree talismans-south-park-ontology-explainer:owl-check-agree-contradiction talismans-south-park-ontology-explainer:owl-check-differ-contradiction talismans-south-park-ontology-explainer:owl-check-differ-consistent talismans-south-park-ontology-explainer:owl-check-differ talismans-south-park-ontology-explainer:owl-check-pending talismans-south-park-ontology-explainer:owl-check-self talismans-south-park-ontology-explainer:owl-check-after-self talismans-south-park-ontology-explainer:owl-check-unavailable talismans-south-park-ontology-explainer:owl-download talismans-south-park-ontology-explainer:concepts-transitive talismans-south-park-ontology-explainer:concepts-subproperty-of talismans-south-park-ontology-explainer:owl-import talismans-south-park-ontology-explainer:owl-imported talismans-south-park-ontology-explainer:owl-imported-same ) .
 
 talismans-south-park-ontology-explainer:PortraitAliases
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:portrait ; owl:someValuesFrom talismans-south-park-ontology-explainer:Portraits ] ;
@@ -2430,7 +2430,7 @@ talismans-south-park-ontology-explainer:PropertyAxioms
 talismans-south-park-ontology-explainer:RulebookTools
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:engines talismans-south-park-ontology-explainer:conformance talismans-south-park-ontology-explainer:RulebookTools-explainer talismans-south-park-ontology-explainer:docs talismans-south-park-ontology-explainer:RulebookTools-admin talismans-south-park-ontology-explainer:concepts talismans-south-park-ontology-explainer:xlsx talismans-south-park-ontology-explainer:editor talismans-south-park-ontology-explainer:rulebook talismans-south-park-ontology-explainer:concept-engines talismans-south-park-ontology-explainer:concept-conformance talismans-south-park-ontology-explainer:concept-explainer talismans-south-park-ontology-explainer:concept-docs talismans-south-park-ontology-explainer:concept-ontology talismans-south-park-ontology-explainer:concept-admin talismans-south-park-ontology-explainer:concept-xlsx talismans-south-park-ontology-explainer:concept-editor talismans-south-park-ontology-explainer:concept-rulebook talismans-south-park-ontology-explainer:sdlaf-explainer talismans-south-park-ontology-explainer:sdlaf-docs talismans-south-park-ontology-explainer:sdlaf-xlsx talismans-south-park-ontology-explainer:sdlaf-editor talismans-south-park-ontology-explainer:sdlaf-rulebook ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:engines talismans-south-park-ontology-explainer:conformance talismans-south-park-ontology-explainer:RulebookTools-explainer talismans-south-park-ontology-explainer:docs talismans-south-park-ontology-explainer:RulebookTools-admin talismans-south-park-ontology-explainer:concepts talismans-south-park-ontology-explainer:xlsx talismans-south-park-ontology-explainer:RulebookTools-owl talismans-south-park-ontology-explainer:editor talismans-south-park-ontology-explainer:rulebook talismans-south-park-ontology-explainer:concept-engines talismans-south-park-ontology-explainer:concept-conformance talismans-south-park-ontology-explainer:concept-explainer talismans-south-park-ontology-explainer:concept-docs talismans-south-park-ontology-explainer:concept-ontology talismans-south-park-ontology-explainer:concept-admin talismans-south-park-ontology-explainer:concept-xlsx talismans-south-park-ontology-explainer:concept-owl talismans-south-park-ontology-explainer:concept-editor talismans-south-park-ontology-explainer:concept-rulebook talismans-south-park-ontology-explainer:sdlaf-explainer talismans-south-park-ontology-explainer:sdlaf-docs talismans-south-park-ontology-explainer:sdlaf-xlsx talismans-south-park-ontology-explainer:sdlaf-editor talismans-south-park-ontology-explainer:sdlaf-rulebook ) .
 
 talismans-south-park-ontology-explainer:RulebookVersions
     owl:hasKey ( erb:key ) .
@@ -4361,7 +4361,7 @@ talismans-south-park-ontology-explainer:typescript a owl:NamedIndividual , talis
     talismans-south-park-ontology-explainer:description "The generated TypeScript computes every field from the same rows, with no database." ;
     talismans-south-park-ontology-explainer:sortOrder 2 .
 
-talismans-south-park-ontology-explainer:owl a owl:NamedIndividual , talismans-south-park-ontology-explainer:Engines ;
+talismans-south-park-ontology-explainer:Engines-owl a owl:NamedIndividual , talismans-south-park-ontology-explainer:Engines ;
     erb:key "owl" ;
     talismans-south-park-ontology-explainer:engineId "owl" ;
     talismans-south-park-ontology-explainer:label "OWL and SHACL rules" ;
@@ -10596,7 +10596,8 @@ talismans-south-park-ontology-explainer:south-park a owl:NamedIndividual , talis
     talismans-south-park-ontology-explainer:literalTypeMarker "^^" ;
     talismans-south-park-ontology-explainer:builtInSourceText "Stated as a teaching example on this page." ;
     talismans-south-park-ontology-explainer:userSourceText "Stated by you on this page." ;
-    talismans-south-park-ontology-explainer:noConclusionsText "These facts and selected rules add no further conclusions. Try another fact or rule." .
+    talismans-south-park-ontology-explainer:noConclusionsText "These facts and selected rules add no further conclusions. Try another fact or rule." ;
+    talismans-south-park-ontology-explainer:rounds 6 .
 
 # === Individuals: LayoutSlots ===
 
@@ -11541,7 +11542,7 @@ talismans-south-park-ontology-explainer:concepts-role-values a owl:NamedIndividu
 talismans-south-park-ontology-explainer:concepts-role-attributes a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "concepts-role-attributes" ;
     talismans-south-park-ontology-explainer:pageTextId "concepts-role-attributes" ;
-    talismans-south-park-ontology-explainer:text "One row per table (ERBTables) and one per field (ERBFields), as the platform's Schema module keeps them. On the row of a class, a property or a column that is a property is what its fields cannot say: its label, its wording on the page, whether it is symmetric, its inverse, chain and disjoint properties. The other columns follow the table or field the row is about." .
+    talismans-south-park-ontology-explainer:text "One row per table (ERBTables) and one per field (ERBFields), as the platform's Schema module keeps them. On the row of a class, a property or a column that is a property is what its fields cannot say: its label, its wording on the page, whether it is symmetric or transitive, its inverse, the properties it is a kind of, its chain and its disjoint properties. The other columns follow the table or field the row is about." .
 
 talismans-south-park-ontology-explainer:concepts-role-support a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "concepts-role-support" ;
@@ -12336,7 +12337,7 @@ talismans-south-park-ontology-explainer:hood-incomplete a owl:NamedIndividual , 
 talismans-south-park-ontology-explainer:incomplete-note a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "incomplete-note" ;
     talismans-south-park-ontology-explainer:pageTextId "incomplete-note" ;
-    talismans-south-park-ontology-explainer:text "The rules that are switched on conclude {count} more facts than this page shows: it applies every rule six times over, and these need more. What is shown is right; the list is not finished." .
+    talismans-south-park-ontology-explainer:text "The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished." .
 
 talismans-south-park-ontology-explainer:rules-added-note a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "rules-added-note" ;
@@ -12347,6 +12348,96 @@ talismans-south-park-ontology-explainer:focus-descendants a owl:NamedIndividual 
     erb:key "focus-descendants" ;
     talismans-south-park-ontology-explainer:pageTextId "focus-descendants" ;
     talismans-south-park-ontology-explainer:text "descendants" .
+
+talismans-south-park-ontology-explainer:bar-reasoner a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "bar-reasoner" ;
+    talismans-south-park-ontology-explainer:pageTextId "bar-reasoner" ;
+    talismans-south-park-ontology-explainer:text "Ask HermiT" .
+
+talismans-south-park-ontology-explainer:reasoner-button a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "reasoner-button" ;
+    talismans-south-park-ontology-explainer:pageTextId "reasoner-button" ;
+    talismans-south-park-ontology-explainer:text "Write this ontology as OWL, hand it to the HermiT reasoner, and hold what it concludes against what this page concludes" .
+
+talismans-south-park-ontology-explainer:owl-check-running a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-running" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-running" ;
+    talismans-south-park-ontology-explainer:text "Asking HermiT…" .
+
+talismans-south-park-ontology-explainer:owl-check-agree a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-agree" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-agree" ;
+    talismans-south-park-ontology-explainer:text "HermiT, a description-logic reasoner, read this ontology as OWL and concludes what this page concludes: the same {facts} facts hold." .
+
+talismans-south-park-ontology-explainer:owl-check-agree-contradiction a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-agree-contradiction" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-agree-contradiction" ;
+    talismans-south-park-ontology-explainer:text "HermiT read this ontology as OWL and finds it inconsistent: the contradiction this page shows." .
+
+talismans-south-park-ontology-explainer:owl-check-differ-contradiction a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-differ-contradiction" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-differ-contradiction" ;
+    talismans-south-park-ontology-explainer:text "HermiT finds this ontology inconsistent, and this page shows no contradiction." .
+
+talismans-south-park-ontology-explainer:owl-check-differ-consistent a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-differ-consistent" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-differ-consistent" ;
+    talismans-south-park-ontology-explainer:text "This page shows a contradiction, and HermiT finds the ontology consistent." .
+
+talismans-south-park-ontology-explainer:owl-check-differ a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-differ" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-differ" ;
+    talismans-south-park-ontology-explainer:text "HermiT and this page differ on {count} facts. Only HermiT: {reasoner}. Only here: {here}." .
+
+talismans-south-park-ontology-explainer:owl-check-pending a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-pending" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-pending" ;
+    talismans-south-park-ontology-explainer:text "HermiT concludes {count} more, the ones this page says are still to come ({facts})." .
+
+talismans-south-park-ontology-explainer:owl-check-self a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-self" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-self" ;
+    talismans-south-park-ontology-explainer:text "HermiT also concludes {count} links from a thing to itself ({facts}). Her page’s reasoner never concludes one, so this page does not." .
+
+talismans-south-park-ontology-explainer:owl-check-after-self a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-after-self" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-after-self" ;
+    talismans-south-park-ontology-explainer:text "And {count} more that may follow from those links ({facts})." .
+
+talismans-south-park-ontology-explainer:owl-check-unavailable a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-unavailable" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-unavailable" ;
+    talismans-south-park-ontology-explainer:text "HermiT could not be asked: {reason}" .
+
+talismans-south-park-ontology-explainer:owl-download a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-download" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-download" ;
+    talismans-south-park-ontology-explainer:text "Download as OWL" .
+
+talismans-south-park-ontology-explainer:concepts-transitive a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "concepts-transitive" ;
+    talismans-south-park-ontology-explainer:pageTextId "concepts-transitive" ;
+    talismans-south-park-ontology-explainer:text "Transitive: carries along itself (an ancestor of an ancestor is an ancestor)" .
+
+talismans-south-park-ontology-explainer:concepts-subproperty-of a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "concepts-subproperty-of" ;
+    talismans-south-park-ontology-explainer:pageTextId "concepts-subproperty-of" ;
+    talismans-south-park-ontology-explainer:text "A kind of (subproperty of)" .
+
+talismans-south-park-ontology-explainer:owl-import a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-import" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-import" ;
+    talismans-south-park-ontology-explainer:text "Import OWL" .
+
+talismans-south-park-ontology-explainer:owl-imported a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-imported" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-imported" ;
+    talismans-south-park-ontology-explainer:text "The ontology was read from the file: {rows} of its rows changed. Review them, then save or discard." .
+
+talismans-south-park-ontology-explainer:owl-imported-same a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-imported-same" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-imported-same" ;
+    talismans-south-park-ontology-explainer:text "The file says what the ontology already says: nothing changed." .
 
 # === Individuals: PortraitAliases ===
 
@@ -12902,6 +12993,14 @@ talismans-south-park-ontology-explainer:xlsx a owl:NamedIndividual , talismans-s
     talismans-south-park-ontology-explainer:sortOrder 7 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
+talismans-south-park-ontology-explainer:RulebookTools-owl a owl:NamedIndividual , talismans-south-park-ontology-explainer:RulebookTools ;
+    erb:key "owl" ;
+    talismans-south-park-ontology-explainer:rulebookToolId "owl" ;
+    talismans-south-park-ontology-explainer:label "OWL, both ways" ;
+    talismans-south-park-ontology-explainer:adds "The ontology as the OWL an ontologist opens: classes, properties with their axioms, the individuals, the facts in effect, and the links to schema.org, FOAF and RELATIONSHIP. Download it as Turtle, import a Turtle file, or ask HermiT whether it concludes what this page concludes." ;
+    talismans-south-park-ontology-explainer:sortOrder 8 ;
+    talismans-south-park-ontology-explainer:form "ontology" .
+
 talismans-south-park-ontology-explainer:editor a owl:NamedIndividual , talismans-south-park-ontology-explainer:RulebookTools ;
     erb:key "editor" ;
     talismans-south-park-ontology-explainer:rulebookToolId "editor" ;
@@ -12909,7 +13008,7 @@ talismans-south-park-ontology-explainer:editor a owl:NamedIndividual , talismans
     talismans-south-park-ontology-explainer:adds "The generated editor for tables, fields and formulas, with its own database and API. Its Save writes the rulebook file, and this app takes it in as the next version." ;
     talismans-south-park-ontology-explainer:href "editor" ;
     talismans-south-park-ontology-explainer:linkText "Open the rulebook editor" ;
-    talismans-south-park-ontology-explainer:sortOrder 8 ;
+    talismans-south-park-ontology-explainer:sortOrder 9 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
 talismans-south-park-ontology-explainer:rulebook a owl:NamedIndividual , talismans-south-park-ontology-explainer:RulebookTools ;
@@ -12919,7 +13018,7 @@ talismans-south-park-ontology-explainer:rulebook a owl:NamedIndividual , talisma
     talismans-south-park-ontology-explainer:adds "One JSON file holds the whole model, one field or one row per line. Everything on this page is built from it." ;
     talismans-south-park-ontology-explainer:href "/file.html?form=ontology" ;
     talismans-south-park-ontology-explainer:linkText "Open the file" ;
-    talismans-south-park-ontology-explainer:sortOrder 9 ;
+    talismans-south-park-ontology-explainer:sortOrder 10 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
 talismans-south-park-ontology-explainer:concept-engines a owl:NamedIndividual , talismans-south-park-ontology-explainer:RulebookTools ;
@@ -12986,6 +13085,14 @@ talismans-south-park-ontology-explainer:concept-xlsx a owl:NamedIndividual , tal
     talismans-south-park-ontology-explainer:sortOrder 7 ;
     talismans-south-park-ontology-explainer:form "concept" .
 
+talismans-south-park-ontology-explainer:concept-owl a owl:NamedIndividual , talismans-south-park-ontology-explainer:RulebookTools ;
+    erb:key "concept-owl" ;
+    talismans-south-park-ontology-explainer:rulebookToolId "concept-owl" ;
+    talismans-south-park-ontology-explainer:label "OWL, both ways" ;
+    talismans-south-park-ontology-explainer:adds "The same ontology as OWL: download it as Turtle, import a Turtle file (it comes in as the matching change of these tables), or ask HermiT whether it concludes what the rules here conclude." ;
+    talismans-south-park-ontology-explainer:sortOrder 8 ;
+    talismans-south-park-ontology-explainer:form "concept" .
+
 talismans-south-park-ontology-explainer:concept-editor a owl:NamedIndividual , talismans-south-park-ontology-explainer:RulebookTools ;
     erb:key "concept-editor" ;
     talismans-south-park-ontology-explainer:rulebookToolId "concept-editor" ;
@@ -12993,7 +13100,7 @@ talismans-south-park-ontology-explainer:concept-editor a owl:NamedIndividual , t
     talismans-south-park-ontology-explainer:adds "The generated editor for tables, fields and formulas, opened on the concept rulebook, with its own database and API. Its Save writes the concept rulebook file, and this app takes it into the ontology as the next version." ;
     talismans-south-park-ontology-explainer:href "editor" ;
     talismans-south-park-ontology-explainer:linkText "Open the concept rulebook editor" ;
-    talismans-south-park-ontology-explainer:sortOrder 8 ;
+    talismans-south-park-ontology-explainer:sortOrder 9 ;
     talismans-south-park-ontology-explainer:form "concept" .
 
 talismans-south-park-ontology-explainer:concept-rulebook a owl:NamedIndividual , talismans-south-park-ontology-explainer:RulebookTools ;
@@ -13003,7 +13110,7 @@ talismans-south-park-ontology-explainer:concept-rulebook a owl:NamedIndividual ,
     talismans-south-park-ontology-explainer:adds "One JSON file holds the concept rulebook, one field or one row per line. The build writes it from the rulebook, and so does Save." ;
     talismans-south-park-ontology-explainer:href "/file.html?form=concept" ;
     talismans-south-park-ontology-explainer:linkText "Open the file" ;
-    talismans-south-park-ontology-explainer:sortOrder 9 ;
+    talismans-south-park-ontology-explainer:sortOrder 10 ;
     talismans-south-park-ontology-explainer:form "concept" .
 
 talismans-south-park-ontology-explainer:sdlaf-explainer a owl:NamedIndividual , talismans-south-park-ontology-explainer:RulebookTools ;

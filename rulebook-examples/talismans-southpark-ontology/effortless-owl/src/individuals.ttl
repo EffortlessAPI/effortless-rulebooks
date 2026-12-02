@@ -1861,7 +1861,7 @@ talismans-south-park-ontology-explainer:typescript a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:description "The generated TypeScript computes every field from the same rows, with no database." ;
     talismans-south-park-ontology-explainer:sortOrder 2 .
 
-talismans-south-park-ontology-explainer:owl a talismans-south-park-ontology-explainer:Engines ;
+talismans-south-park-ontology-explainer:Engines-owl a talismans-south-park-ontology-explainer:Engines ;
     erb:key "owl" ;
     talismans-south-park-ontology-explainer:engineId "owl" ;
     talismans-south-park-ontology-explainer:label "OWL and SHACL rules" ;
@@ -8096,7 +8096,8 @@ talismans-south-park-ontology-explainer:south-park a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:literalTypeMarker "^^" ;
     talismans-south-park-ontology-explainer:builtInSourceText "Stated as a teaching example on this page." ;
     talismans-south-park-ontology-explainer:userSourceText "Stated by you on this page." ;
-    talismans-south-park-ontology-explainer:noConclusionsText "These facts and selected rules add no further conclusions. Try another fact or rule." .
+    talismans-south-park-ontology-explainer:noConclusionsText "These facts and selected rules add no further conclusions. Try another fact or rule." ;
+    talismans-south-park-ontology-explainer:rounds 6 .
 
 # === Individuals: LayoutSlots ===
 
@@ -9041,7 +9042,7 @@ talismans-south-park-ontology-explainer:concepts-role-values a talismans-south-p
 talismans-south-park-ontology-explainer:concepts-role-attributes a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "concepts-role-attributes" ;
     talismans-south-park-ontology-explainer:pageTextId "concepts-role-attributes" ;
-    talismans-south-park-ontology-explainer:text "One row per table (ERBTables) and one per field (ERBFields), as the platform's Schema module keeps them. On the row of a class, a property or a column that is a property is what its fields cannot say: its label, its wording on the page, whether it is symmetric, its inverse, chain and disjoint properties. The other columns follow the table or field the row is about." .
+    talismans-south-park-ontology-explainer:text "One row per table (ERBTables) and one per field (ERBFields), as the platform's Schema module keeps them. On the row of a class, a property or a column that is a property is what its fields cannot say: its label, its wording on the page, whether it is symmetric or transitive, its inverse, the properties it is a kind of, its chain and its disjoint properties. The other columns follow the table or field the row is about." .
 
 talismans-south-park-ontology-explainer:concepts-role-support a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "concepts-role-support" ;
@@ -9836,7 +9837,7 @@ talismans-south-park-ontology-explainer:hood-incomplete a talismans-south-park-o
 talismans-south-park-ontology-explainer:incomplete-note a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "incomplete-note" ;
     talismans-south-park-ontology-explainer:pageTextId "incomplete-note" ;
-    talismans-south-park-ontology-explainer:text "The rules that are switched on conclude {count} more facts than this page shows: it applies every rule six times over, and these need more. What is shown is right; the list is not finished." .
+    talismans-south-park-ontology-explainer:text "The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished." .
 
 talismans-south-park-ontology-explainer:rules-added-note a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "rules-added-note" ;
@@ -9847,6 +9848,96 @@ talismans-south-park-ontology-explainer:focus-descendants a talismans-south-park
     erb:key "focus-descendants" ;
     talismans-south-park-ontology-explainer:pageTextId "focus-descendants" ;
     talismans-south-park-ontology-explainer:text "descendants" .
+
+talismans-south-park-ontology-explainer:bar-reasoner a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "bar-reasoner" ;
+    talismans-south-park-ontology-explainer:pageTextId "bar-reasoner" ;
+    talismans-south-park-ontology-explainer:text "Ask HermiT" .
+
+talismans-south-park-ontology-explainer:reasoner-button a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "reasoner-button" ;
+    talismans-south-park-ontology-explainer:pageTextId "reasoner-button" ;
+    talismans-south-park-ontology-explainer:text "Write this ontology as OWL, hand it to the HermiT reasoner, and hold what it concludes against what this page concludes" .
+
+talismans-south-park-ontology-explainer:owl-check-running a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-running" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-running" ;
+    talismans-south-park-ontology-explainer:text "Asking HermiT…" .
+
+talismans-south-park-ontology-explainer:owl-check-agree a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-agree" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-agree" ;
+    talismans-south-park-ontology-explainer:text "HermiT, a description-logic reasoner, read this ontology as OWL and concludes what this page concludes: the same {facts} facts hold." .
+
+talismans-south-park-ontology-explainer:owl-check-agree-contradiction a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-agree-contradiction" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-agree-contradiction" ;
+    talismans-south-park-ontology-explainer:text "HermiT read this ontology as OWL and finds it inconsistent: the contradiction this page shows." .
+
+talismans-south-park-ontology-explainer:owl-check-differ-contradiction a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-differ-contradiction" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-differ-contradiction" ;
+    talismans-south-park-ontology-explainer:text "HermiT finds this ontology inconsistent, and this page shows no contradiction." .
+
+talismans-south-park-ontology-explainer:owl-check-differ-consistent a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-differ-consistent" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-differ-consistent" ;
+    talismans-south-park-ontology-explainer:text "This page shows a contradiction, and HermiT finds the ontology consistent." .
+
+talismans-south-park-ontology-explainer:owl-check-differ a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-differ" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-differ" ;
+    talismans-south-park-ontology-explainer:text "HermiT and this page differ on {count} facts. Only HermiT: {reasoner}. Only here: {here}." .
+
+talismans-south-park-ontology-explainer:owl-check-pending a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-pending" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-pending" ;
+    talismans-south-park-ontology-explainer:text "HermiT concludes {count} more, the ones this page says are still to come ({facts})." .
+
+talismans-south-park-ontology-explainer:owl-check-self a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-self" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-self" ;
+    talismans-south-park-ontology-explainer:text "HermiT also concludes {count} links from a thing to itself ({facts}). Her page’s reasoner never concludes one, so this page does not." .
+
+talismans-south-park-ontology-explainer:owl-check-after-self a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-after-self" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-after-self" ;
+    talismans-south-park-ontology-explainer:text "And {count} more that may follow from those links ({facts})." .
+
+talismans-south-park-ontology-explainer:owl-check-unavailable a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-check-unavailable" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-check-unavailable" ;
+    talismans-south-park-ontology-explainer:text "HermiT could not be asked: {reason}" .
+
+talismans-south-park-ontology-explainer:owl-download a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-download" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-download" ;
+    talismans-south-park-ontology-explainer:text "Download as OWL" .
+
+talismans-south-park-ontology-explainer:concepts-transitive a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "concepts-transitive" ;
+    talismans-south-park-ontology-explainer:pageTextId "concepts-transitive" ;
+    talismans-south-park-ontology-explainer:text "Transitive: carries along itself (an ancestor of an ancestor is an ancestor)" .
+
+talismans-south-park-ontology-explainer:concepts-subproperty-of a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "concepts-subproperty-of" ;
+    talismans-south-park-ontology-explainer:pageTextId "concepts-subproperty-of" ;
+    talismans-south-park-ontology-explainer:text "A kind of (subproperty of)" .
+
+talismans-south-park-ontology-explainer:owl-import a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-import" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-import" ;
+    talismans-south-park-ontology-explainer:text "Import OWL" .
+
+talismans-south-park-ontology-explainer:owl-imported a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-imported" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-imported" ;
+    talismans-south-park-ontology-explainer:text "The ontology was read from the file: {rows} of its rows changed. Review them, then save or discard." .
+
+talismans-south-park-ontology-explainer:owl-imported-same a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "owl-imported-same" ;
+    talismans-south-park-ontology-explainer:pageTextId "owl-imported-same" ;
+    talismans-south-park-ontology-explainer:text "The file says what the ontology already says: nothing changed." .
 
 # === Individuals: PortraitAliases ===
 
@@ -10410,6 +10501,14 @@ talismans-south-park-ontology-explainer:xlsx a talismans-south-park-ontology-exp
     talismans-south-park-ontology-explainer:sortOrder 7 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
+talismans-south-park-ontology-explainer:RulebookTools-owl a talismans-south-park-ontology-explainer:RulebookTools ;
+    erb:key "owl" ;
+    talismans-south-park-ontology-explainer:rulebookToolId "owl" ;
+    talismans-south-park-ontology-explainer:label "OWL, both ways" ;
+    talismans-south-park-ontology-explainer:adds "The ontology as the OWL an ontologist opens: classes, properties with their axioms, the individuals, the facts in effect, and the links to schema.org, FOAF and RELATIONSHIP. Download it as Turtle, import a Turtle file, or ask HermiT whether it concludes what this page concludes." ;
+    talismans-south-park-ontology-explainer:sortOrder 8 ;
+    talismans-south-park-ontology-explainer:form "ontology" .
+
 talismans-south-park-ontology-explainer:editor a talismans-south-park-ontology-explainer:RulebookTools ;
     erb:key "editor" ;
     talismans-south-park-ontology-explainer:rulebookToolId "editor" ;
@@ -10417,7 +10516,7 @@ talismans-south-park-ontology-explainer:editor a talismans-south-park-ontology-e
     talismans-south-park-ontology-explainer:adds "The generated editor for tables, fields and formulas, with its own database and API. Its Save writes the rulebook file, and this app takes it in as the next version." ;
     talismans-south-park-ontology-explainer:href "editor" ;
     talismans-south-park-ontology-explainer:linkText "Open the rulebook editor" ;
-    talismans-south-park-ontology-explainer:sortOrder 8 ;
+    talismans-south-park-ontology-explainer:sortOrder 9 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
 talismans-south-park-ontology-explainer:rulebook a talismans-south-park-ontology-explainer:RulebookTools ;
@@ -10427,7 +10526,7 @@ talismans-south-park-ontology-explainer:rulebook a talismans-south-park-ontology
     talismans-south-park-ontology-explainer:adds "One JSON file holds the whole model, one field or one row per line. Everything on this page is built from it." ;
     talismans-south-park-ontology-explainer:href "/file.html?form=ontology" ;
     talismans-south-park-ontology-explainer:linkText "Open the file" ;
-    talismans-south-park-ontology-explainer:sortOrder 9 ;
+    talismans-south-park-ontology-explainer:sortOrder 10 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
 talismans-south-park-ontology-explainer:concept-engines a talismans-south-park-ontology-explainer:RulebookTools ;
@@ -10494,6 +10593,14 @@ talismans-south-park-ontology-explainer:concept-xlsx a talismans-south-park-onto
     talismans-south-park-ontology-explainer:sortOrder 7 ;
     talismans-south-park-ontology-explainer:form "concept" .
 
+talismans-south-park-ontology-explainer:concept-owl a talismans-south-park-ontology-explainer:RulebookTools ;
+    erb:key "concept-owl" ;
+    talismans-south-park-ontology-explainer:rulebookToolId "concept-owl" ;
+    talismans-south-park-ontology-explainer:label "OWL, both ways" ;
+    talismans-south-park-ontology-explainer:adds "The same ontology as OWL: download it as Turtle, import a Turtle file (it comes in as the matching change of these tables), or ask HermiT whether it concludes what the rules here conclude." ;
+    talismans-south-park-ontology-explainer:sortOrder 8 ;
+    talismans-south-park-ontology-explainer:form "concept" .
+
 talismans-south-park-ontology-explainer:concept-editor a talismans-south-park-ontology-explainer:RulebookTools ;
     erb:key "concept-editor" ;
     talismans-south-park-ontology-explainer:rulebookToolId "concept-editor" ;
@@ -10501,7 +10608,7 @@ talismans-south-park-ontology-explainer:concept-editor a talismans-south-park-on
     talismans-south-park-ontology-explainer:adds "The generated editor for tables, fields and formulas, opened on the concept rulebook, with its own database and API. Its Save writes the concept rulebook file, and this app takes it into the ontology as the next version." ;
     talismans-south-park-ontology-explainer:href "editor" ;
     talismans-south-park-ontology-explainer:linkText "Open the concept rulebook editor" ;
-    talismans-south-park-ontology-explainer:sortOrder 8 ;
+    talismans-south-park-ontology-explainer:sortOrder 9 ;
     talismans-south-park-ontology-explainer:form "concept" .
 
 talismans-south-park-ontology-explainer:concept-rulebook a talismans-south-park-ontology-explainer:RulebookTools ;
@@ -10511,7 +10618,7 @@ talismans-south-park-ontology-explainer:concept-rulebook a talismans-south-park-
     talismans-south-park-ontology-explainer:adds "One JSON file holds the concept rulebook, one field or one row per line. The build writes it from the rulebook, and so does Save." ;
     talismans-south-park-ontology-explainer:href "/file.html?form=concept" ;
     talismans-south-park-ontology-explainer:linkText "Open the file" ;
-    talismans-south-park-ontology-explainer:sortOrder 9 ;
+    talismans-south-park-ontology-explainer:sortOrder 10 ;
     talismans-south-park-ontology-explainer:form "concept" .
 
 talismans-south-park-ontology-explainer:sdlaf-explainer a talismans-south-park-ontology-explainer:RulebookTools ;

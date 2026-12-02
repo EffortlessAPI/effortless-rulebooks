@@ -73,7 +73,7 @@ def calc_graphs_name(label):
 
 def calc_graphs_is_consistent(count_of_violations):
     """
-    Order 32. True when no enabled disjointness rule is violated.
+    Order 31. True when no enabled disjointness rule is violated.
     
     Formula: ={{CountOfViolations}} = 0
     """
@@ -81,7 +81,7 @@ def calc_graphs_is_consistent(count_of_violations):
 
 def calc_graphs_is_complete(count_of_pending_conclusions):
     """
-    Order 34. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail.
+    Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail.
     
     Formula: ={{CountOfPendingConclusions}} = 0
     """
@@ -89,7 +89,7 @@ def calc_graphs_is_complete(count_of_pending_conclusions):
 
 def calc_graphs_conclusions_message(count_of_conclusions, no_conclusions_text):
     """
-    Order 32. The empty-state message for the conclusions panel, blank when there are conclusions.
+    Order 31. The empty-state message for the conclusions panel, blank when there are conclusions.
     
     Formula: =IF({{CountOfConclusions}} = 0, {{NoConclusionsText}}, "")
     """
@@ -286,7 +286,7 @@ def calc_things_node_key(thing_id):
 
 def calc_things_is_in_graph(count_as_subject, count_as_object):
     """
-    Order 31. True when the graph draws this thing.
+    Order 30. True when the graph draws this thing.
     
     Formula: =OR({{CountAsSubject}} > 0, {{CountAsObject}} > 0)
     """
@@ -294,7 +294,7 @@ def calc_things_is_in_graph(count_as_subject, count_as_object):
 
 def calc_things_node_kind(kind, count_as_place):
     """
-    Order 31. How the graph draws the thing: a class, a place someone attends, or a person.
+    Order 30. How the graph draws the thing: a class, a place someone attends, or a person.
     
     Formula: =IF({{Kind}} = "", "", IF({{Kind}} = "class", "class", IF({{CountAsPlace}} > 0, "place", "person")))
     """
@@ -579,7 +579,7 @@ def calc_statements_object_node_key(object_thing, object_value, property_datatyp
 
 def calc_statements_object_node_kind(object_thing, object_thing_node_kind):
     """
-    Order 33. How the graph draws the object: a value, a class, a place or a person.
+    Order 32. How the graph draws the object: a value, a class, a place or a person.
     
     Formula: =IF({{ObjectThing}} = "", "value", {{ObjectThingNodeKind}})
     """
@@ -587,7 +587,7 @@ def calc_statements_object_node_kind(object_thing, object_thing_node_kind):
 
 def calc_statements_is_in_contradiction(count_of_violations_as_first, count_of_violations_as_second):
     """
-    Order 32. Part of a contradiction the disjoint rule found; drawn in the alarm colour.
+    Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour.
     
     Formula: =OR({{CountOfViolationsAsFirst}} > 0, {{CountOfViolationsAsSecond}} > 0)
     """
@@ -595,7 +595,7 @@ def calc_statements_is_in_contradiction(count_of_violations_as_first, count_of_v
 
 def calc_statements_pending_unit(count_of_pending_firings):
     """
-    Order 32. 1 when the rules that are on conclude this fact, and six rounds did not reach it.
+    Order 31. 1 when the rules that are on conclude this fact, and six rounds did not reach it.
     
     Formula: =IF({{CountOfPendingFirings}} > 0, 1, 0)
     """
@@ -635,6 +635,46 @@ def calc_statements_holds_after_round1(is_in_effect, count_of_firings_in_round1)
     """
     return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(is_in_effect), _erb.erb_bool3(_erb.erb_cmp(count_of_firings_in_round1, '>', 0)))) else None)
 
+def calc_statements_holds_after_round2(is_in_effect, count_of_firings_in_round2):
+    """
+    Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
+    
+    Formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound2}} > 0), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(is_in_effect), _erb.erb_bool3(_erb.erb_cmp(count_of_firings_in_round2, '>', 0)))) else None)
+
+def calc_statements_holds_after_round3(is_in_effect, count_of_firings_in_round3):
+    """
+    Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
+    
+    Formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound3}} > 0), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(is_in_effect), _erb.erb_bool3(_erb.erb_cmp(count_of_firings_in_round3, '>', 0)))) else None)
+
+def calc_statements_holds_after_round4(is_in_effect, count_of_firings_in_round4):
+    """
+    Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
+    
+    Formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound4}} > 0), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(is_in_effect), _erb.erb_bool3(_erb.erb_cmp(count_of_firings_in_round4, '>', 0)))) else None)
+
+def calc_statements_holds_after_round5(is_in_effect, count_of_firings_in_round5):
+    """
+    Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
+    
+    Formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound5}} > 0), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(is_in_effect), _erb.erb_bool3(_erb.erb_cmp(count_of_firings_in_round5, '>', 0)))) else None)
+
+def calc_statements_holds(is_in_effect, count_of_firings_in_round6):
+    """
+    Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
+    
+    Formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound6}} > 0), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(is_in_effect), _erb.erb_bool3(_erb.erb_cmp(count_of_firings_in_round6, '>', 0)))) else None)
+
 # Level 3
 
 def calc_statements_is_next_to_add(listed_off_unit, sort_order, next_fact_sort_order):
@@ -645,77 +685,9 @@ def calc_statements_is_next_to_add(listed_off_unit, sort_order, next_fact_sort_o
     """
     return _erb.erb_and(_erb.erb_bool3(_erb.erb_eq(listed_off_unit, 1)), _erb.erb_bool3(_erb.erb_eq(_erb.erb_nullif(sort_order), next_fact_sort_order)))
 
-def calc_statements_holds_after_round2(holds_after_round1, count_of_firings_in_round2):
-    """
-    Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-    
-    Formula: =IF(OR({{HoldsAfterRound1}}, {{CountOfFiringsInRound2}} > 0), TRUE())
-    """
-    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(holds_after_round1), _erb.erb_bool3(_erb.erb_cmp(count_of_firings_in_round2, '>', 0)))) else None)
-
-# Level 4
-
-def calc_statements_holds_after_round3(holds_after_round2, count_of_firings_in_round3):
-    """
-    Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-    
-    Formula: =IF(OR({{HoldsAfterRound2}}, {{CountOfFiringsInRound3}} > 0), TRUE())
-    """
-    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(holds_after_round2), _erb.erb_bool3(_erb.erb_cmp(count_of_firings_in_round3, '>', 0)))) else None)
-
-# Level 5
-
-def calc_statements_holds_after_round4(holds_after_round3, count_of_firings_in_round4):
-    """
-    Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-    
-    Formula: =IF(OR({{HoldsAfterRound3}}, {{CountOfFiringsInRound4}} > 0), TRUE())
-    """
-    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(holds_after_round3), _erb.erb_bool3(_erb.erb_cmp(count_of_firings_in_round4, '>', 0)))) else None)
-
-# Level 6
-
-def calc_statements_holds_after_round5(holds_after_round4, count_of_firings_in_round5):
-    """
-    Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-    
-    Formula: =IF(OR({{HoldsAfterRound4}}, {{CountOfFiringsInRound5}} > 0), TRUE())
-    """
-    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(holds_after_round4), _erb.erb_bool3(_erb.erb_cmp(count_of_firings_in_round5, '>', 0)))) else None)
-
-# Level 7
-
-def calc_statements_holds_after_round6(holds_after_round5, count_of_firings_in_round6):
-    """
-    Order 27. TRUE when the fact is in effect or a rule has concluded it by the end of the sixth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-    
-    Formula: =IF(OR({{HoldsAfterRound5}}, {{CountOfFiringsInRound6}} > 0), TRUE())
-    """
-    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(holds_after_round5), _erb.erb_bool3(_erb.erb_cmp(count_of_firings_in_round6, '>', 0)))) else None)
-
-# Level 8
-
-def calc_statements_holds(holds_after_round6):
-    """
-    Order 28. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over (HoldsAfterRound1 to 6), as her page's own reasoner loops; Graphs.IsComplete says whether a seventh would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-    
-    Formula: =IF({{HoldsAfterRound6}}, TRUE())
-    """
-    return (True if _erb.erb_bool3(holds_after_round6) else None)
-
-def calc_statements_concluded_round(is_in_effect, holds_after_round1, holds_after_round2, holds_after_round3, holds_after_round4, holds_after_round5, holds_after_round6):
-    """
-    Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known.
-    
-    Formula: =IF({{IsInEffect}}, 0, IF({{HoldsAfterRound1}}, 1, IF({{HoldsAfterRound2}}, 2, IF({{HoldsAfterRound3}}, 3, IF({{HoldsAfterRound4}}, 4, IF({{HoldsAfterRound5}}, 5, IF({{HoldsAfterRound6}}, 6, 0)))))))
-    """
-    return _erb.erb_integer((0 if _erb.erb_bool3(is_in_effect) else (1 if _erb.erb_bool3(holds_after_round1) else (2 if _erb.erb_bool3(holds_after_round2) else (3 if _erb.erb_bool3(holds_after_round3) else (4 if _erb.erb_bool3(holds_after_round4) else (5 if _erb.erb_bool3(holds_after_round5) else (6 if _erb.erb_bool3(holds_after_round6) else 0))))))))
-
-# Level 9
-
 def calc_statements_is_conclusion(holds, is_in_effect):
     """
-    Order 29. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE).
+    Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE).
     
     Formula: =IF(AND({{Holds}}, NOT({{IsInEffect}})), TRUE())
     """
@@ -723,15 +695,23 @@ def calc_statements_is_conclusion(holds, is_in_effect):
 
 def calc_statements_holds_unit(holds):
     """
-    Order 29. 1 when the fact holds.
+    Order 28. 1 when the fact holds.
     
     Formula: =IF({{Holds}}, 1, 0)
     """
     return _erb.erb_integer((1 if _erb.erb_bool3(holds) else 0))
 
+def calc_statements_concluded_round(is_in_effect, holds_after_round1, holds_after_round2, holds_after_round3, holds_after_round4, holds_after_round5, holds):
+    """
+    Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known.
+    
+    Formula: =IF({{IsInEffect}}, 0, IF({{HoldsAfterRound1}}, 1, IF({{HoldsAfterRound2}}, 2, IF({{HoldsAfterRound3}}, 3, IF({{HoldsAfterRound4}}, 4, IF({{HoldsAfterRound5}}, 5, IF({{Holds}}, 6, 0)))))))
+    """
+    return _erb.erb_integer((0 if _erb.erb_bool3(is_in_effect) else (1 if _erb.erb_bool3(holds_after_round1) else (2 if _erb.erb_bool3(holds_after_round2) else (3 if _erb.erb_bool3(holds_after_round3) else (4 if _erb.erb_bool3(holds_after_round4) else (5 if _erb.erb_bool3(holds_after_round5) else (6 if _erb.erb_bool3(holds) else 0))))))))
+
 def calc_statements_ancestor_unit(holds, property):
     """
-    Order 29. 1 for a holding ancestor link.
+    Order 28. 1 for a holding ancestor link.
     
     Formula: =IF(AND({{Holds}}, {{Property}} = "isAncestorOf"), 1, 0)
     """
@@ -739,7 +719,7 @@ def calc_statements_ancestor_unit(holds, property):
 
 def calc_statements_parent_unit(holds, property):
     """
-    Order 29. 1 for a holding parent link.
+    Order 28. 1 for a holding parent link.
     
     Formula: =IF(AND({{Holds}}, {{Property}} = "isParentOf"), 1, 0)
     """
@@ -747,7 +727,7 @@ def calc_statements_parent_unit(holds, property):
 
 def calc_statements_grandparent_unit(holds, property):
     """
-    Order 29. 1 for a holding grandparent link.
+    Order 28. 1 for a holding grandparent link.
     
     Formula: =IF(AND({{Holds}}, {{Property}} = "isGrandparentOf"), 1, 0)
     """
@@ -755,11 +735,21 @@ def calc_statements_grandparent_unit(holds, property):
 
 def calc_statements_place_unit(holds, property):
     """
-    Order 29. 1 for a holding attends link.
+    Order 28. 1 for a holding attends link.
     
     Formula: =IF(AND({{Holds}}, {{Property}} = "attends"), 1, 0)
     """
     return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(holds), _erb.erb_bool3(_erb.erb_eq(_erb.erb_nullif(property), 'attends')))) else 0))
+
+# Level 4
+
+def calc_statements_conclusion_unit(is_conclusion):
+    """
+    Order 29. 1 when the fact is a conclusion.
+    
+    Formula: =IF({{IsConclusion}}, 1, 0)
+    """
+    return _erb.erb_integer((1 if _erb.erb_bool3(is_conclusion) else 0))
 
 def calc_statements_snap_position(is_in_effect, sort_order, first_round_one_order_key, holds, concluded_round):
     """
@@ -768,16 +758,6 @@ def calc_statements_snap_position(is_in_effect, sort_order, first_round_one_orde
     Formula: =IF({{IsInEffect}}, {{SortOrder}}, IF({{FirstRoundOneOrderKey}} > 0, 100000 + {{FirstRoundOneOrderKey}}, IF({{Holds}}, ({{ConcludedRound}} * 1000000) + {{SortOrder}}, 0)))
     """
     return (sort_order if _erb.erb_bool3(is_in_effect) else (_erb.erb_add(100000, first_round_one_order_key) if _erb.erb_bool3(_erb.erb_cmp(first_round_one_order_key, '>', 0)) else (_erb.erb_add(_erb.erb_mul(concluded_round, 1000000), sort_order) if _erb.erb_bool3(holds) else 0)))
-
-# Level 10
-
-def calc_statements_conclusion_unit(is_conclusion):
-    """
-    Order 30. 1 when the fact is a conclusion.
-    
-    Formula: =IF({{IsConclusion}}, 1, 0)
-    """
-    return _erb.erb_integer((1 if _erb.erb_bool3(is_conclusion) else 0))
 
 
 def compute_statements_fields(record: dict) -> dict:
@@ -876,6 +856,31 @@ def compute_statements_fields(record: dict) -> dict:
     except Exception as _field_exc:
         result['holds_after_round1'] = None
         result.setdefault('_erb_errors', {})['holds_after_round1'] = str(_field_exc)
+    try:
+        result['holds_after_round2'] = calc_statements_holds_after_round2(result.get('is_in_effect'), result.get('count_of_firings_in_round2'))
+    except Exception as _field_exc:
+        result['holds_after_round2'] = None
+        result.setdefault('_erb_errors', {})['holds_after_round2'] = str(_field_exc)
+    try:
+        result['holds_after_round3'] = calc_statements_holds_after_round3(result.get('is_in_effect'), result.get('count_of_firings_in_round3'))
+    except Exception as _field_exc:
+        result['holds_after_round3'] = None
+        result.setdefault('_erb_errors', {})['holds_after_round3'] = str(_field_exc)
+    try:
+        result['holds_after_round4'] = calc_statements_holds_after_round4(result.get('is_in_effect'), result.get('count_of_firings_in_round4'))
+    except Exception as _field_exc:
+        result['holds_after_round4'] = None
+        result.setdefault('_erb_errors', {})['holds_after_round4'] = str(_field_exc)
+    try:
+        result['holds_after_round5'] = calc_statements_holds_after_round5(result.get('is_in_effect'), result.get('count_of_firings_in_round5'))
+    except Exception as _field_exc:
+        result['holds_after_round5'] = None
+        result.setdefault('_erb_errors', {})['holds_after_round5'] = str(_field_exc)
+    try:
+        result['holds'] = calc_statements_holds(result.get('is_in_effect'), result.get('count_of_firings_in_round6'))
+    except Exception as _field_exc:
+        result['holds'] = None
+        result.setdefault('_erb_errors', {})['holds'] = str(_field_exc)
 
     # Level 3 calculations
     try:
@@ -883,53 +888,6 @@ def compute_statements_fields(record: dict) -> dict:
     except Exception as _field_exc:
         result['is_next_to_add'] = None
         result.setdefault('_erb_errors', {})['is_next_to_add'] = str(_field_exc)
-    try:
-        result['holds_after_round2'] = calc_statements_holds_after_round2(result.get('holds_after_round1'), result.get('count_of_firings_in_round2'))
-    except Exception as _field_exc:
-        result['holds_after_round2'] = None
-        result.setdefault('_erb_errors', {})['holds_after_round2'] = str(_field_exc)
-
-    # Level 4 calculations
-    try:
-        result['holds_after_round3'] = calc_statements_holds_after_round3(result.get('holds_after_round2'), result.get('count_of_firings_in_round3'))
-    except Exception as _field_exc:
-        result['holds_after_round3'] = None
-        result.setdefault('_erb_errors', {})['holds_after_round3'] = str(_field_exc)
-
-    # Level 5 calculations
-    try:
-        result['holds_after_round4'] = calc_statements_holds_after_round4(result.get('holds_after_round3'), result.get('count_of_firings_in_round4'))
-    except Exception as _field_exc:
-        result['holds_after_round4'] = None
-        result.setdefault('_erb_errors', {})['holds_after_round4'] = str(_field_exc)
-
-    # Level 6 calculations
-    try:
-        result['holds_after_round5'] = calc_statements_holds_after_round5(result.get('holds_after_round4'), result.get('count_of_firings_in_round5'))
-    except Exception as _field_exc:
-        result['holds_after_round5'] = None
-        result.setdefault('_erb_errors', {})['holds_after_round5'] = str(_field_exc)
-
-    # Level 7 calculations
-    try:
-        result['holds_after_round6'] = calc_statements_holds_after_round6(result.get('holds_after_round5'), result.get('count_of_firings_in_round6'))
-    except Exception as _field_exc:
-        result['holds_after_round6'] = None
-        result.setdefault('_erb_errors', {})['holds_after_round6'] = str(_field_exc)
-
-    # Level 8 calculations
-    try:
-        result['holds'] = calc_statements_holds(result.get('holds_after_round6'))
-    except Exception as _field_exc:
-        result['holds'] = None
-        result.setdefault('_erb_errors', {})['holds'] = str(_field_exc)
-    try:
-        result['concluded_round'] = calc_statements_concluded_round(result.get('is_in_effect'), result.get('holds_after_round1'), result.get('holds_after_round2'), result.get('holds_after_round3'), result.get('holds_after_round4'), result.get('holds_after_round5'), result.get('holds_after_round6'))
-    except Exception as _field_exc:
-        result['concluded_round'] = None
-        result.setdefault('_erb_errors', {})['concluded_round'] = str(_field_exc)
-
-    # Level 9 calculations
     try:
         result['is_conclusion'] = calc_statements_is_conclusion(result.get('holds'), result.get('is_in_effect'))
     except Exception as _field_exc:
@@ -940,6 +898,11 @@ def compute_statements_fields(record: dict) -> dict:
     except Exception as _field_exc:
         result['holds_unit'] = None
         result.setdefault('_erb_errors', {})['holds_unit'] = str(_field_exc)
+    try:
+        result['concluded_round'] = calc_statements_concluded_round(result.get('is_in_effect'), result.get('holds_after_round1'), result.get('holds_after_round2'), result.get('holds_after_round3'), result.get('holds_after_round4'), result.get('holds_after_round5'), result.get('holds'))
+    except Exception as _field_exc:
+        result['concluded_round'] = None
+        result.setdefault('_erb_errors', {})['concluded_round'] = str(_field_exc)
     try:
         result['ancestor_unit'] = calc_statements_ancestor_unit(result.get('holds'), result.get('property'))
     except Exception as _field_exc:
@@ -960,18 +923,18 @@ def compute_statements_fields(record: dict) -> dict:
     except Exception as _field_exc:
         result['place_unit'] = None
         result.setdefault('_erb_errors', {})['place_unit'] = str(_field_exc)
-    try:
-        result['snap_position'] = calc_statements_snap_position(result.get('is_in_effect'), result.get('sort_order'), result.get('first_round_one_order_key'), result.get('holds'), result.get('concluded_round'))
-    except Exception as _field_exc:
-        result['snap_position'] = None
-        result.setdefault('_erb_errors', {})['snap_position'] = str(_field_exc)
 
-    # Level 10 calculations
+    # Level 4 calculations
     try:
         result['conclusion_unit'] = calc_statements_conclusion_unit(result.get('is_conclusion'))
     except Exception as _field_exc:
         result['conclusion_unit'] = None
         result.setdefault('_erb_errors', {})['conclusion_unit'] = str(_field_exc)
+    try:
+        result['snap_position'] = calc_statements_snap_position(result.get('is_in_effect'), result.get('sort_order'), result.get('first_round_one_order_key'), result.get('holds'), result.get('concluded_round'))
+    except Exception as _field_exc:
+        result['snap_position'] = None
+        result.setdefault('_erb_errors', {})['snap_position'] = str(_field_exc)
 
     # Convert empty strings to None for string fields
     for key in ['object_text', 'name', 'words', 'source', 'subject_property_key', 'subject_node_key', 'object_node_key', 'object_node_kind']:
@@ -1045,7 +1008,7 @@ def calc_firings_round_one_order_key(first_sort_order, kind_sort_order):
 
 def calc_firings_pending_unit(rule_enabled, first_holds, second, second_holds, target_holds):
     """
-    Order 30. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it.
+    Order 29. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it.
     
     Formula: =IF(AND({{RuleEnabled}}, {{FirstHolds}}, OR({{Second}} = "", {{SecondHolds}}), NOT({{TargetHolds}})), 1, 0)
     """
@@ -1238,7 +1201,7 @@ def compute_firings_fields(record: dict) -> dict:
 
 def calc_disjoint_checks_violation_unit(rule_enabled, first_holds, second_holds):
     """
-    Order 30. 1 when both links hold.
+    Order 29. 1 when both links hold.
     
     Formula: =IF(AND({{RuleEnabled}}, {{FirstHolds}}, {{SecondHolds}}), 1, 0)
     """
@@ -1256,7 +1219,7 @@ def calc_disjoint_checks_name(disjoint_check_id):
 
 def calc_disjoint_checks_alarm_text(violation_unit, subject_label, object_label):
     """
-    Order 31. The page's contradiction alert, blank when there is none.
+    Order 30. The page's contradiction alert, blank when there is none.
     
     Formula: =IF({{ViolationUnit}} = 1, CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both parent and spouse of ", {{ObjectLabel}}, ". Check those facts and the selected disjoint rule."), "")
     """
@@ -2203,7 +2166,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 86
+CALCULATED_FIELD_COUNT = 85
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2216,9 +2179,9 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Graphs', 'file': 'graphs', 'rulebook_rows': 1,
      'compute': compute_graphs_fields,
-     'fields': ['graph_id', 'label', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'no_conclusions_text', 'name', 'count_of_stated_facts', 'count_of_conclusions', 'count_of_violations', 'is_consistent', 'count_of_pending_conclusions', 'is_complete', 'conclusions_message', 'count_of_facts_to_add', 'has_facts_to_add', 'next_fact_sort_order', 'max_activation_seq', 'next_activation_seq', 'max_listed_sort_order', 'next_listed_sort_order', 'max_sort_order', 'next_candidate_sort_order'],
+     'fields': ['graph_id', 'label', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'no_conclusions_text', 'rounds', 'name', 'count_of_stated_facts', 'count_of_conclusions', 'count_of_violations', 'is_consistent', 'count_of_pending_conclusions', 'is_complete', 'conclusions_message', 'count_of_facts_to_add', 'has_facts_to_add', 'next_fact_sort_order', 'max_activation_seq', 'next_activation_seq', 'max_listed_sort_order', 'next_listed_sort_order', 'max_sort_order', 'next_candidate_sort_order'],
      'datatypes': {'name': 'string', 'count_of_stated_facts': 'integer', 'count_of_conclusions': 'integer', 'count_of_violations': 'integer', 'is_consistent': 'boolean', 'count_of_pending_conclusions': 'integer', 'is_complete': 'boolean', 'conclusions_message': 'string', 'count_of_facts_to_add': 'integer', 'has_facts_to_add': 'boolean', 'next_fact_sort_order': 'integer', 'max_activation_seq': 'integer', 'next_activation_seq': 'integer', 'max_listed_sort_order': 'integer', 'next_listed_sort_order': 'integer', 'max_sort_order': 'integer', 'next_candidate_sort_order': 'integer'},
-     'calculated': {'is_consistent', 'name', 'conclusions_message', 'next_candidate_sort_order', 'next_listed_sort_order', 'next_activation_seq', 'is_complete', 'has_facts_to_add'},
+     'calculated': {'is_consistent', 'is_complete', 'name', 'next_listed_sort_order', 'has_facts_to_add', 'next_activation_seq', 'next_candidate_sort_order', 'conclusions_message'},
      'lookups': [],
      'aggregations': [
         {'field': 'count_of_stated_facts', 'op': 'SUM', 'table': 'statements', 'target': 'in_effect_unit', 'criteria': [('graph', 'raw_field', 'graph_id')], 'suffix': None},
@@ -2250,7 +2213,7 @@ ERB_TABLES = [
      'compute': compute_things_fields,
      'fields': ['thing_id', 'label', 'kind', 'sort_order', 'portrait', 'portrait_name', 'portrait_page', 'portrait_image', 'portrait_crop', 'portrait_width', 'portrait_height', 'name', 'node_key', 'count_of_children', 'count_of_grandchildren', 'count_of_descendants', 'count_as_place', 'count_as_subject', 'count_as_object', 'is_in_graph', 'node_kind'],
      'datatypes': {'portrait_name': 'string', 'portrait_page': 'string', 'portrait_image': 'string', 'portrait_crop': 'string', 'portrait_width': 'integer', 'portrait_height': 'integer', 'name': 'string', 'node_key': 'string', 'count_of_children': 'integer', 'count_of_grandchildren': 'integer', 'count_of_descendants': 'integer', 'count_as_place': 'integer', 'count_as_subject': 'integer', 'count_as_object': 'integer', 'is_in_graph': 'boolean', 'node_kind': 'string'},
-     'calculated': {'node_kind', 'name', 'node_key', 'is_in_graph'},
+     'calculated': {'is_in_graph', 'node_key', 'name', 'node_kind'},
      'lookups': [
         {'field': 'portrait_name', 'target': 'portraits', 'return': 'display_name', 'key': 'portrait', 'match': 'portrait_id'},
         {'field': 'portrait_page', 'target': 'portraits', 'return': 'page', 'key': 'portrait', 'match': 'portrait_id'},
@@ -2295,9 +2258,9 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Statements', 'file': 'statements', 'rulebook_rows': 312,
      'compute': compute_statements_fields,
-     'fields': ['statement_id', 'graph', 'subject', 'property', 'object_thing', 'object_value', 'is_listed', 'is_built_in', 'is_detail', 'is_stated', 'activation_seq', 'sort_order', 'subject_label', 'property_label', 'object_label', 'property_datatype', 'property_has_one_current_value', 'property_domain_class', 'property_range_class', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'next_fact_sort_order', 'is_literal', 'object_text', 'name', 'words', 'source', 'subject_property_key', 'latest_sibling_activation_seq', 'is_in_effect_when_stated', 'is_in_effect', 'listed_unit', 'in_effect_unit', 'listed_off_unit', 'is_next_to_add', 'count_of_firings_in_round1', 'holds_after_round1', 'count_of_firings_in_round2', 'holds_after_round2', 'count_of_firings_in_round3', 'holds_after_round3', 'count_of_firings_in_round4', 'holds_after_round4', 'count_of_firings_in_round5', 'holds_after_round5', 'count_of_firings_in_round6', 'holds_after_round6', 'holds', 'is_conclusion', 'holds_unit', 'conclusion_unit', 'concluded_round', 'ancestor_unit', 'parent_unit', 'grandparent_unit', 'place_unit', 'first_round_one_order_key', 'snap_position', 'first_fired_order_key', 'count_of_chosen_firings', 'subject_node_key', 'object_node_key', 'subject_node_kind', 'object_thing_node_kind', 'object_node_kind', 'object_value_node_label', 'count_of_violations_as_first', 'count_of_violations_as_second', 'is_in_contradiction', 'count_of_pending_firings', 'pending_unit'],
-     'datatypes': {'subject_label': 'string', 'property_label': 'string', 'object_label': 'string', 'property_datatype': 'string', 'property_has_one_current_value': 'boolean', 'property_domain_class': 'string', 'property_range_class': 'string', 'literal_quote': 'string', 'literal_type_marker': 'string', 'built_in_source_text': 'string', 'user_source_text': 'string', 'next_fact_sort_order': 'integer', 'is_literal': 'boolean', 'object_text': 'string', 'name': 'string', 'words': 'string', 'source': 'string', 'subject_property_key': 'string', 'latest_sibling_activation_seq': 'integer', 'is_in_effect_when_stated': 'boolean', 'is_in_effect': 'boolean', 'listed_unit': 'integer', 'in_effect_unit': 'integer', 'listed_off_unit': 'integer', 'is_next_to_add': 'boolean', 'count_of_firings_in_round1': 'integer', 'holds_after_round1': 'boolean', 'count_of_firings_in_round2': 'integer', 'holds_after_round2': 'boolean', 'count_of_firings_in_round3': 'integer', 'holds_after_round3': 'boolean', 'count_of_firings_in_round4': 'integer', 'holds_after_round4': 'boolean', 'count_of_firings_in_round5': 'integer', 'holds_after_round5': 'boolean', 'count_of_firings_in_round6': 'integer', 'holds_after_round6': 'boolean', 'holds': 'boolean', 'is_conclusion': 'boolean', 'holds_unit': 'integer', 'conclusion_unit': 'integer', 'concluded_round': 'integer', 'ancestor_unit': 'integer', 'parent_unit': 'integer', 'grandparent_unit': 'integer', 'place_unit': 'integer', 'first_round_one_order_key': 'number', 'snap_position': 'number', 'first_fired_order_key': 'number', 'count_of_chosen_firings': 'integer', 'subject_node_key': 'string', 'object_node_key': 'string', 'subject_node_kind': 'string', 'object_thing_node_kind': 'string', 'object_node_kind': 'string', 'object_value_node_label': 'string', 'count_of_violations_as_first': 'integer', 'count_of_violations_as_second': 'integer', 'is_in_contradiction': 'boolean', 'count_of_pending_firings': 'integer', 'pending_unit': 'integer'},
-     'calculated': {'object_node_kind', 'holds_after_round1', 'is_in_contradiction', 'listed_unit', 'holds_after_round3', 'ancestor_unit', 'concluded_round', 'parent_unit', 'holds_unit', 'grandparent_unit', 'in_effect_unit', 'is_next_to_add', 'pending_unit', 'holds_after_round4', 'is_in_effect_when_stated', 'subject_property_key', 'is_conclusion', 'words', 'holds', 'place_unit', 'conclusion_unit', 'subject_node_key', 'object_text', 'is_literal', 'holds_after_round5', 'snap_position', 'name', 'is_in_effect', 'source', 'holds_after_round6', 'holds_after_round2', 'object_node_key', 'listed_off_unit'},
+     'fields': ['statement_id', 'graph', 'subject', 'property', 'object_thing', 'object_value', 'is_listed', 'is_built_in', 'is_detail', 'is_stated', 'activation_seq', 'sort_order', 'subject_label', 'property_label', 'object_label', 'property_datatype', 'property_has_one_current_value', 'property_domain_class', 'property_range_class', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'next_fact_sort_order', 'is_literal', 'object_text', 'name', 'words', 'source', 'subject_property_key', 'latest_sibling_activation_seq', 'is_in_effect_when_stated', 'is_in_effect', 'listed_unit', 'in_effect_unit', 'listed_off_unit', 'is_next_to_add', 'count_of_firings_in_round1', 'holds_after_round1', 'count_of_firings_in_round2', 'holds_after_round2', 'count_of_firings_in_round3', 'holds_after_round3', 'count_of_firings_in_round4', 'holds_after_round4', 'count_of_firings_in_round5', 'holds_after_round5', 'count_of_firings_in_round6', 'holds', 'is_conclusion', 'holds_unit', 'conclusion_unit', 'concluded_round', 'ancestor_unit', 'parent_unit', 'grandparent_unit', 'place_unit', 'first_round_one_order_key', 'snap_position', 'first_fired_order_key', 'count_of_chosen_firings', 'subject_node_key', 'object_node_key', 'subject_node_kind', 'object_thing_node_kind', 'object_node_kind', 'object_value_node_label', 'count_of_violations_as_first', 'count_of_violations_as_second', 'is_in_contradiction', 'count_of_pending_firings', 'pending_unit'],
+     'datatypes': {'subject_label': 'string', 'property_label': 'string', 'object_label': 'string', 'property_datatype': 'string', 'property_has_one_current_value': 'boolean', 'property_domain_class': 'string', 'property_range_class': 'string', 'literal_quote': 'string', 'literal_type_marker': 'string', 'built_in_source_text': 'string', 'user_source_text': 'string', 'next_fact_sort_order': 'integer', 'is_literal': 'boolean', 'object_text': 'string', 'name': 'string', 'words': 'string', 'source': 'string', 'subject_property_key': 'string', 'latest_sibling_activation_seq': 'integer', 'is_in_effect_when_stated': 'boolean', 'is_in_effect': 'boolean', 'listed_unit': 'integer', 'in_effect_unit': 'integer', 'listed_off_unit': 'integer', 'is_next_to_add': 'boolean', 'count_of_firings_in_round1': 'integer', 'holds_after_round1': 'boolean', 'count_of_firings_in_round2': 'integer', 'holds_after_round2': 'boolean', 'count_of_firings_in_round3': 'integer', 'holds_after_round3': 'boolean', 'count_of_firings_in_round4': 'integer', 'holds_after_round4': 'boolean', 'count_of_firings_in_round5': 'integer', 'holds_after_round5': 'boolean', 'count_of_firings_in_round6': 'integer', 'holds': 'boolean', 'is_conclusion': 'boolean', 'holds_unit': 'integer', 'conclusion_unit': 'integer', 'concluded_round': 'integer', 'ancestor_unit': 'integer', 'parent_unit': 'integer', 'grandparent_unit': 'integer', 'place_unit': 'integer', 'first_round_one_order_key': 'number', 'snap_position': 'number', 'first_fired_order_key': 'number', 'count_of_chosen_firings': 'integer', 'subject_node_key': 'string', 'object_node_key': 'string', 'subject_node_kind': 'string', 'object_thing_node_kind': 'string', 'object_node_kind': 'string', 'object_value_node_label': 'string', 'count_of_violations_as_first': 'integer', 'count_of_violations_as_second': 'integer', 'is_in_contradiction': 'boolean', 'count_of_pending_firings': 'integer', 'pending_unit': 'integer'},
+     'calculated': {'pending_unit', 'is_in_effect', 'holds_after_round3', 'grandparent_unit', 'holds_after_round5', 'parent_unit', 'object_node_key', 'subject_node_key', 'is_conclusion', 'place_unit', 'ancestor_unit', 'listed_off_unit', 'object_node_kind', 'source', 'is_in_effect_when_stated', 'conclusion_unit', 'holds_after_round4', 'subject_property_key', 'listed_unit', 'is_literal', 'concluded_round', 'is_next_to_add', 'holds_after_round2', 'in_effect_unit', 'holds_unit', 'snap_position', 'name', 'object_text', 'holds_after_round1', 'words', 'is_in_contradiction', 'holds'},
      'lookups': [
         {'field': 'subject_label', 'target': 'things', 'return': 'label', 'key': 'subject', 'match': 'thing_id'},
         {'field': 'property_label', 'target': 'properties', 'return': 'label', 'key': 'property', 'match': 'property_id'},
@@ -2332,7 +2295,7 @@ ERB_TABLES = [
      'compute': compute_firings_fields,
      'fields': ['firing_id', 'kind', 'rule', 'target', 'first', 'second', 'rule_enabled', 'kind_wording', 'kind_sort_order', 'target_name', 'target_subject_label', 'target_property_label', 'target_object_text', 'target_is_conclusion', 'target_subject_node_key', 'target_object_node_key', 'target_first_fired_order_key', 'first_words', 'second_words', 'first_is_in_effect', 'first_property', 'first_property_domain_class', 'first_property_range_class', 'first_sort_order', 'second_is_in_effect', 'first_holds_after_round1', 'second_holds_after_round1', 'first_holds_after_round2', 'second_holds_after_round2', 'first_holds_after_round3', 'second_holds_after_round3', 'first_holds_after_round4', 'second_holds_after_round4', 'first_holds_after_round5', 'second_holds_after_round5', 'first_holds', 'second_holds', 'target_holds', 'target_property', 'first_snap_position', 'second_snap_position', 'fired_in_round1_unit', 'fired_in_round2_unit', 'fired_in_round3_unit', 'fired_in_round4_unit', 'fired_in_round5_unit', 'fired_in_round6_unit', 'round_one_single_fired_unit', 'round_one_order_key', 'pending_unit', 'fired_unit', 'round', 'order_key', 'is_chosen', 'chosen_unit', 'card_text', 'name'],
      'datatypes': {'rule_enabled': 'boolean', 'kind_wording': 'string', 'kind_sort_order': 'integer', 'target_name': 'string', 'target_subject_label': 'string', 'target_property_label': 'string', 'target_object_text': 'string', 'target_is_conclusion': 'boolean', 'target_subject_node_key': 'string', 'target_object_node_key': 'string', 'target_first_fired_order_key': 'number', 'first_words': 'string', 'second_words': 'string', 'first_is_in_effect': 'boolean', 'first_property': 'string', 'first_property_domain_class': 'string', 'first_property_range_class': 'string', 'first_sort_order': 'integer', 'second_is_in_effect': 'boolean', 'first_holds_after_round1': 'boolean', 'second_holds_after_round1': 'boolean', 'first_holds_after_round2': 'boolean', 'second_holds_after_round2': 'boolean', 'first_holds_after_round3': 'boolean', 'second_holds_after_round3': 'boolean', 'first_holds_after_round4': 'boolean', 'second_holds_after_round4': 'boolean', 'first_holds_after_round5': 'boolean', 'second_holds_after_round5': 'boolean', 'first_holds': 'boolean', 'second_holds': 'boolean', 'target_holds': 'boolean', 'target_property': 'string', 'first_snap_position': 'number', 'second_snap_position': 'number', 'fired_in_round1_unit': 'integer', 'fired_in_round2_unit': 'integer', 'fired_in_round3_unit': 'integer', 'fired_in_round4_unit': 'integer', 'fired_in_round5_unit': 'integer', 'fired_in_round6_unit': 'integer', 'round_one_single_fired_unit': 'integer', 'round_one_order_key': 'number', 'pending_unit': 'integer', 'fired_unit': 'integer', 'round': 'integer', 'order_key': 'number', 'is_chosen': 'boolean', 'chosen_unit': 'integer', 'card_text': 'string', 'name': 'string'},
-     'calculated': {'name', 'order_key', 'fired_in_round4_unit', 'round_one_order_key', 'fired_in_round3_unit', 'round_one_single_fired_unit', 'card_text', 'round', 'fired_in_round1_unit', 'chosen_unit', 'fired_in_round5_unit', 'is_chosen', 'fired_unit', 'fired_in_round6_unit', 'fired_in_round2_unit', 'pending_unit'},
+     'calculated': {'pending_unit', 'name', 'chosen_unit', 'fired_unit', 'fired_in_round6_unit', 'is_chosen', 'order_key', 'fired_in_round1_unit', 'fired_in_round3_unit', 'round_one_single_fired_unit', 'fired_in_round4_unit', 'fired_in_round5_unit', 'round', 'fired_in_round2_unit', 'card_text', 'round_one_order_key'},
      'lookups': [
         {'field': 'rule_enabled', 'target': 'rules', 'return': 'is_enabled', 'key': 'rule', 'match': 'rule_id'},
         {'field': 'kind_wording', 'target': 'firing_kinds', 'return': 'wording', 'key': 'kind', 'match': 'firing_kind_id'},
@@ -2374,7 +2337,7 @@ ERB_TABLES = [
      'compute': compute_disjoint_checks_fields,
      'fields': ['disjoint_check_id', 'graph', 'rule', 'first', 'second', 'rule_enabled', 'first_holds', 'second_holds', 'subject_label', 'object_label', 'violation_unit', 'alarm_text', 'name'],
      'datatypes': {'rule_enabled': 'boolean', 'first_holds': 'boolean', 'second_holds': 'boolean', 'subject_label': 'string', 'object_label': 'string', 'violation_unit': 'integer', 'alarm_text': 'string', 'name': 'string'},
-     'calculated': {'name', 'violation_unit', 'alarm_text'},
+     'calculated': {'violation_unit', 'name', 'alarm_text'},
      'lookups': [
         {'field': 'rule_enabled', 'target': 'rules', 'return': 'is_enabled', 'key': 'rule', 'match': 'rule_id'},
         {'field': 'first_holds', 'target': 'statements', 'return': 'holds', 'key': 'first', 'match': 'statement_id'},
@@ -2394,7 +2357,7 @@ ERB_TABLES = [
      'compute': compute_vocabulary_links_fields,
      'fields': ['vocabulary_link_id', 'thing', 'property', 'relation', 'vocabulary', 'local_name', 'sort_order', 'namespace', 'thing_label', 'property_label', 'iri', 'curie', 'term_label', 'name'],
      'datatypes': {'namespace': 'string', 'thing_label': 'string', 'property_label': 'string', 'iri': 'string', 'curie': 'string', 'term_label': 'string', 'name': 'string'},
-     'calculated': {'name', 'curie', 'term_label', 'iri'},
+     'calculated': {'curie', 'iri', 'name', 'term_label'},
      'lookups': [
         {'field': 'namespace', 'target': 'vocabularies', 'return': 'namespace', 'key': 'vocabulary', 'match': 'vocabulary_id'},
         {'field': 'thing_label', 'target': 'things', 'return': 'label', 'key': 'thing', 'match': 'thing_id'},
@@ -2404,7 +2367,7 @@ ERB_TABLES = [
      'compute': compute_scenarios_fields,
      'fields': ['scenario_id', 'graph', 'label', 'note', 'sort_order', 'button_group', 'is_primary', 'fact_baseline', 'layout', 'clears_selection', 'clears_form_message', 'name', 'graph_has_facts_to_add', 'is_available'],
      'datatypes': {'name': 'string', 'graph_has_facts_to_add': 'boolean', 'is_available': 'boolean'},
-     'calculated': {'name', 'is_available'},
+     'calculated': {'is_available', 'name'},
      'lookups': [
         {'field': 'graph_has_facts_to_add', 'target': 'graphs', 'return': 'has_facts_to_add', 'key': 'graph', 'match': 'graph_id'},],
      'aggregations': []},
@@ -2436,7 +2399,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 296,
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 314,
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},
@@ -2450,7 +2413,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'RulebookTools', 'file': 'rulebook_tools', 'rulebook_rows': 23,
+    {'name': 'RulebookTools', 'file': 'rulebook_tools', 'rulebook_rows': 25,
      'compute': compute_rulebook_tools_fields,
      'fields': ['rulebook_tool_id', 'label', 'adds', 'href', 'link_text', 'sort_order', 'form', 'name'],
      'datatypes': {'name': 'string'},

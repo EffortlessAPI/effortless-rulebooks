@@ -68,7 +68,7 @@ export function liveRoot(repoRoot) {
 // starts with none), they are installed once into a temporary folder and found through PYTHONPATH.
 const PYDEPS = path.join(os.tmpdir(), 'southpark-pydeps');
 let packages = null;
-const pythonEnv = () => ({ ...process.env, PYTHONPATH: [PYDEPS, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) });
+export const pythonEnv = () => ({ ...process.env, PYTHONPATH: [PYDEPS, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) });
 export function ensurePythonPackages() {
   if (!packages) {
     const check = ['-c', 'import rdflib, pyoxigraph'];
@@ -153,9 +153,11 @@ class TypeScriptSdkEngine {
     const sdk = await this.load();
     const version = this.ws.version;
     const started = performance.now();
-    // The SDK computes every table of the rulebook and must be handed each one. A table whose rows live in the
-    // app's database and are no part of the town (hub.mjs DATABASE_TABLES: the versions) is handed empty.
-    const tables = sdk.evaluate({ ...Object.fromEntries([...DATABASE_TABLES].map((name) => [name, []])), ...this.ws.data });
+    // The SDK computes every table of the rulebook and must be handed each one, and no other. A table of this
+    // rulebook whose rows live in the app's database and are no part of the town (hub.mjs DATABASE_TABLES: the
+    // versions) is handed empty; a rulebook that has no such table (the model's) is handed none.
+    const kept = [...DATABASE_TABLES].filter((name) => Array.isArray(this.ws.hub.doc[name]?.schema));
+    const tables = sdk.evaluate({ ...Object.fromEntries(kept.map((name) => [name, []])), ...this.ws.data });
     this.lastMs = Math.round(performance.now() - started);
     this.cache = { version, tables };
     return tables;

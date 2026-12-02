@@ -1,0 +1,11 @@
+{
+  "name": "oss-ontology-rulebook-to-owl",
+  "runtime": "script",
+  "entry": "transpiler.py",
+  "description": "Write a rulebook in the South Park ontology form as the OWL 2 an ontologist opens (Turtle, <stem>.ttl): each class of Things an owl:Class, each individual an owl:NamedIndividual, each property an owl:ObjectProperty or owl:DatatypeProperty with its domain, range, symmetry and transitivity, each PropertyAxioms row an owl:inverseOf, rdfs:subPropertyOf, owl:propertyChainAxiom or owl:propertyDisjointWith, each fact in effect a triple, and each VocabularyLinks row a link to a term of an outside vocabulary. This is the domain itself, for a reasoner such as HermiT; oss-rulebook-to-owl is the other tool, which encodes any rulebook's tables and formulas. The rulebook must be built first: which facts are in effect is its own computed value.",
+  "tags": [
+    "oss",
+    "ontology",
+    "owl"
+  ]
+}

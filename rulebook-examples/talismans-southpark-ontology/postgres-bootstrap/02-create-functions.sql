@@ -1031,6 +1031,15 @@ RETURNS TEXT AS $$
   SELECT (SELECT no_conclusions_text FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_graphs_rounds
+-- Helper function: Get Rounds from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_rounds(p_graph_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT rounds FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_statements_is_literal
 -- Field: Statements.IsLiteral
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -1198,7 +1207,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_holds_after_round2(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE((calc_statements_holds_after_round1(p_statement_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round2(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_statements_is_in_effect(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round2(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_count_of_firings_in_round3
@@ -1218,7 +1227,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_holds_after_round3(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE((calc_statements_holds_after_round2(p_statement_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round3(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_statements_is_in_effect(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round3(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_count_of_firings_in_round4
@@ -1238,7 +1247,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_holds_after_round4(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE((calc_statements_holds_after_round3(p_statement_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round4(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_statements_is_in_effect(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round4(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_count_of_firings_in_round5
@@ -1258,7 +1267,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_holds_after_round5(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE((calc_statements_holds_after_round4(p_statement_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round5(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_statements_is_in_effect(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round5(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_count_of_firings_in_round6
@@ -1271,16 +1280,6 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round5(erb_r1.firing_id) = 'true'), FALSE) AND COALESCE((COALESCE(((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round5(erb_r1.firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_holds_after_round6
--- Field: Statements.HoldsAfterRound6
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_statements_holds_after_round6(p_statement_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE((calc_statements_holds_after_round5(p_statement_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round6(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
 -- calc_statements_holds
 -- Field: Statements.Holds
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -1288,7 +1287,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_holds(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (calc_statements_holds_after_round6(p_statement_id) = 'true') THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_statements_is_in_effect(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round6(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_is_conclusion
@@ -1328,7 +1327,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_concluded_round(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_statements_is_in_effect(p_statement_id) THEN (0)::text ELSE (CASE WHEN (calc_statements_holds_after_round1(p_statement_id) = 'true') THEN (1)::text ELSE (CASE WHEN (calc_statements_holds_after_round2(p_statement_id) = 'true') THEN (2)::text ELSE (CASE WHEN (calc_statements_holds_after_round3(p_statement_id) = 'true') THEN (3)::text ELSE (CASE WHEN (calc_statements_holds_after_round4(p_statement_id) = 'true') THEN (4)::text ELSE (CASE WHEN (calc_statements_holds_after_round5(p_statement_id) = 'true') THEN (5)::text ELSE (CASE WHEN (calc_statements_holds_after_round6(p_statement_id) = 'true') THEN (6)::text ELSE (0)::text END)::text END)::text END)::text END)::text END)::text END)::text END)::integer;
+  SELECT (CASE WHEN calc_statements_is_in_effect(p_statement_id) THEN (0)::text ELSE (CASE WHEN (calc_statements_holds_after_round1(p_statement_id) = 'true') THEN (1)::text ELSE (CASE WHEN (calc_statements_holds_after_round2(p_statement_id) = 'true') THEN (2)::text ELSE (CASE WHEN (calc_statements_holds_after_round3(p_statement_id) = 'true') THEN (3)::text ELSE (CASE WHEN (calc_statements_holds_after_round4(p_statement_id) = 'true') THEN (4)::text ELSE (CASE WHEN (calc_statements_holds_after_round5(p_statement_id) = 'true') THEN (5)::text ELSE (CASE WHEN calc_statements_holds(p_statement_id) THEN (6)::text ELSE (0)::text END)::text END)::text END)::text END)::text END)::text END)::text END)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_ancestor_unit

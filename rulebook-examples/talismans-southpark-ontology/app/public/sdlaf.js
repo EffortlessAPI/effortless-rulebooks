@@ -169,12 +169,13 @@
   const twoColumns = window.matchMedia('(min-width: 981px)');
   const isWide = () => twoColumns.matches || $('stage').clientWidth >= 520;
 
-  // Where each individual stands. Generations come from the link tables that keep a closure (a
-  // parenthood leads on to another); everybody else stands with the first one a line joins them to.
+  // Where each individual stands. Generations come from the links the model's lineage patterns name (a
+  // parenthood: its subject stands a generation above its object, whichever end stated it and whatever
+  // the rules say); everybody else stands with the first one a line joins them to.
   function layout(ids, edges, wide) {
     const order = new Map(ids.map((id, i) => [id, i]));
     const byOrder = (a, b) => order.get(a) - order.get(b);
-    const lineages = kind('link').filter((p, i, all) => all.findIndex((x) => x.TableName === p.TableName) === i && table(p.TableName).fields.some((f) => f.type === 'closure'));
+    const lineages = kind('lineage');
     const above = new Map(), below = new Map();
     for (const p of lineages) {
       for (const r of table(p.TableName).rows) {
@@ -415,10 +416,12 @@
       const cls = p.Property === 'concluded' ? 'concluded' : p.Property === 'contradiction' ? `clash${w[f.name] > 0 ? ' some' : ''}` : '';
       return `<div class="${cls}" title="${esc(f.description)}"><dt>${esc(p.Wording)}</dt><dd>${townCount(f.name, esc(w[f.name]))}</dd></div>`;
     }).join('');
-    $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('');
+    // A contradiction is an alarm; so is a conclusion the rounds did not reach (a pending pattern's count), never passed over.
+    $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('') +
+      kind('pending').filter((p) => w[p.ObjectField] > 0).map((p) => `<div class="alarm pending">${townCount(p.ObjectField, esc(T('incomplete-note', { count: w[p.ObjectField], what: p.Wording })))}</div>`).join('');
 
     // Each rule is her checkbox, with what it concludes right now: one count per kind of conclusion it answers for.
-    $('rules').innerHTML = kind('switch').map((p) => {
+    const ruleRow = (p) => {
       const f = fields.find((x) => x.name === p.ObjectField);
       const effects = outcomes.filter((o) => F.rulesOf.get(o.FactPatternId).includes(p)).map((o) => {
         const count = counted.get(o.FactPatternId), n = count ? w[count.name] : null;
@@ -427,17 +430,22 @@
       return `<li data-light="rule:${esc(p.Property)}"><label class="row" title="${esc(f.description)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${w[p.ObjectField] ? 'checked' : ''}>` +
         `<span><span class="rule-name">${esc(p.Wording)}</span><span class="rule-desc">${esc(f.description)}</span>` +
         `<span class="effects" aria-label="${esc(T('rule-effects', { rule: p.Wording }))}">${effects}</span></span></label></li>`;
-    }).join('');
+    };
+    // Her five rules, then the ones this rebuild added (the switch's own pattern row says which: IsAddition).
+    const hers = kind('switch').filter((p) => p.IsAddition !== true), added = kind('switch').filter((p) => p.IsAddition === true);
+    $('rules').innerHTML = hers.map(ruleRow).join('') +
+      (added.length ? `<li class="rules-added"><span>${esc(T('rules-added-title'))}</span></li>` + added.map(ruleRow).join('') : '');
 
     const by = (rules) => (rules.length ? `<span class="by" title="${esc(T('concluded-by', { rule: ruleNames(rules) }))}">${esc(ruleNames(rules))}</span>` : '');
     const clashes = F.clashes.map((c) => `<li class="clash"><span>${dag(c.p.TableName, c.p.FlagField, c.key, esc(T('contradiction', { sentence: c.sentence })))}</span><span class="by">${esc(ruleNames(c.rules))}</span></li>`);
     const concluded = V.conclusions.map((id) => {
       const [s, p, o] = id.split('|');
-      const pattern = kind('conclusion').find((x) => x.Property === p && (isBlank(x.ObjectClass) || x.ObjectClass === o));
+      // The flag that says "concluded" on the row that holds the fact: a link's row, or the individual's own for a class.
+      // Two rules can conclude one kind of fact (an ancestor: a parent, or an ancestor of an ancestor): the pattern is the one whose flag is set.
+      const fact = F.facts.find((x) => x.id === id && x.state === 'concluded');
+      const pattern = fact ? fact.p : kind('conclusion').find((x) => x.Property === p && (isBlank(x.ObjectClass) || x.ObjectClass === o));
       const rules = pattern ? F.rulesOf.get(pattern.FactPatternId) : [];
       const sentence = triple(nameOf(s), pattern ? pattern.Wording : p, pattern && !isBlank(pattern.ObjectClass) ? pattern.ObjectClass : nameOf(o));
-      // The flag that says "concluded" on the row that holds the fact: a link's row, or the individual's own for a class.
-      const fact = F.facts.find((x) => x.id === id && x.state === 'concluded');
       const key = fact ? fact.key : (pattern && !isBlank(pattern.ObjectClass) ? s : null);
       return `<li data-light="fact:${esc(id)}">${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>`;
     });
@@ -599,12 +607,17 @@
     const lanes = [];                                    // one per fact a row can hold: a property read from one end to the other
     for (const p of [...links, ...conclusions]) {
       let lane = lanes.find((x) => x.Property === p.Property && x.SubjectField === p.SubjectField && x.ObjectField === p.ObjectField);
-      if (!lane) lanes.push(lane = { Property: p.Property, SubjectField: p.SubjectField, ObjectField: p.ObjectField, Wording: p.Wording });
-      lane[p.Kind] = p;
+      if (!lane) lanes.push(lane = { Property: p.Property, SubjectField: p.SubjectField, ObjectField: p.ObjectField, Wording: p.Wording, conclusions: [] });
+      if (p.Kind === 'link') lane.link = p; else lane.conclusions.push(p);
     }
-    const rows = t.rows.map((r) => {
+    // Candidate rows (a pairs pattern fills the table) are every pair there could be: only the ones that say something are listed.
+    const candidates = kind('pairs').some((p) => p.TableName === name);
+    const says = (r) => lanes.some((lane) => { const id = factId(String(r[lane.SubjectField]), lane.Property, String(r[lane.ObjectField])); return F.is(id, 'stated') || F.is(id, 'concluded'); });
+    const rows = t.rows.filter((r) => !candidates || says(r)).map((r) => {
       const key = r[t.key], a = String(r[links[0].SubjectField]), b = String(r[links[0].ObjectField]);
-      const body = lanes.map((lane) => {
+      const body = lanes.map((source) => {
+        // The conclusion pattern whose flag is set on this row (two rules can conclude the same kind of fact).
+        const lane = { ...source, conclusion: source.conclusions.find((c) => r[c.FlagField] === true) };
         const s = String(r[lane.SubjectField]), o = String(r[lane.ObjectField]), id = factId(s, lane.Property, o);
         const stated = F.is(id, 'stated'), concluded = F.is(id, 'concluded'), bad = F.clashing.has(id) && (stated || concluded);
         const own = lane.link && !isBlank(lane.link.FlagField);
@@ -618,7 +631,7 @@
       const clashes = F.clashes.filter((c) => c.p.TableName === name && c.key === key).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
       return `<li class="linkrow${clashes ? ' bad' : ''}${selected && (a === selected || b === selected) ? ' sel' : ''}" data-s="${esc(a)}" data-o="${esc(b)}">` +
         `<div class="pair">${avatar(person(a), 'mid')}<span>${esc(nameOf(a))}</span><span class="tie"></span>${avatar(person(b), 'mid')}<span>${esc(nameOf(b))}</span>` +
-        `<button type="button" class="x" data-remove="${esc(name)}" data-key="${esc(key)}" aria-label="${esc(T('remove'))}">×</button></div>${body}${clashes}</li>`;
+        (candidates ? '' : `<button type="button" class="x" data-remove="${esc(name)}" data-key="${esc(key)}" aria-label="${esc(T('remove'))}">×</button>`) + `</div>${body}${clashes}</li>`;
     }).join('');
     const pick = links.length > 1 ? `<select name="pattern" aria-label="${esc(T('add-fact-what'))}">${links.map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('')}</select>`
       : `<input type="hidden" name="pattern" value="${esc(links[0].FactPatternId)}"><span class="wording">${esc(links[0].Wording)}</span>`;
@@ -672,7 +685,8 @@
   }
   function renderRelationships() {
     $('relationships').innerHTML = [...new Set(kind('link').map((p) => p.TableName))].map(linkSection).join('') +
-      kind('pairs').map(pairsSection).join('') + kind('record').map(recordSection).join('') + kind('other').map(otherSection).join('');
+      kind('pairs').filter((p) => !kind('link').some((l) => l.TableName === p.TableName) && kind('conclusion').some((c) => c.TableName === p.TableName)).map(pairsSection).join('') +
+      kind('record').map(recordSection).join('') + kind('other').map(otherSection).join('');
   }
 
   // ---- every table of the model, as a grid: stored cells are edited in place, computed ones are shown
@@ -691,16 +705,25 @@
     const text = f.datatype === 'boolean' ? (v === true ? '✓' : v === false ? T('value-no') : '') : (v ?? '');
     return `<td class="${f.stored ? '' : 'computed'}" title="${esc(f.formula || '')}">${f.stored ? esc(text) : dag(t.name, f.name, row[t.key], esc(text))}</td>`;
   }
+  // A long table of candidate rows (hundreds: every two ancestries that meet) is drawn when a reader opens it.
+  const LONG = 30, openGrids = new Set();
   function grid(name) {
     const t = table(name);
     const generated = kind('pairs').some((p) => p.TableName === name);     // candidate rows are made, not typed
+    const folded = generated && t.rows.length > LONG;
+    if (folded && !openGrids.has(name)) {
+      return `<div class="tablehead" id="table-${esc(name)}"><h3>${esc(name)}</h3><p>${esc(t.description)}</p></div>` +
+        `<details class="candidates" data-grid="${esc(name)}"><summary>${esc(T('grid-candidates', { count: t.rows.length }))}</summary></details>`;
+    }
     const head = t.fields.map((f) => `<th class="${f.stored ? '' : 'computed'}" title="${esc(f.description)}">${esc(f.name)}<span class="kind">${esc(T(`kind-${f.type}`))}</span></th>`).join('');
     const body = t.rows.map((row) => `<tr data-key="${esc(row[t.key])}">${t.fields.map((f) => cell(t, f, row, !generated)).join('')}` +
       `<td>${generated ? '' : `<button type="button" class="x" data-remove="${esc(name)}" data-key="${esc(row[t.key])}" aria-label="${esc(T('remove'))}">×</button>`}</td></tr>`).join('');
     const adder = generated ? '' : `<tr class="new">${t.fields.map((f) => (f.stored
       ? `<td>${control(f, f.relatedTo === worldTable().name ? worldKey() : null, `data-new-cell="${esc(f.name)}" placeholder="${esc(f.name)}" aria-label="${esc(f.name)}"`)}</td>` : '<td></td>')).join('')}` +
       `<td><button type="button" class="small" data-insert="${esc(name)}">${esc(T('add-row'))}</button></td></tr>`;
-    return `<div class="tablehead" id="table-${esc(name)}"><h3>${esc(name)}</h3><p>${esc(t.description)}</p></div><div class="gridwrap"><table class="rows" data-table="${esc(name)}"><thead><tr>${head}<th></th></tr></thead><tbody>${body}${adder}</tbody></table></div>`;
+    const rowsHtml = `<div class="gridwrap"><table class="rows" data-table="${esc(name)}"><thead><tr>${head}<th></th></tr></thead><tbody>${body}${adder}</tbody></table></div>`;
+    return `<div class="tablehead" id="table-${esc(name)}"><h3>${esc(name)}</h3><p>${esc(t.description)}</p></div>` +
+      (folded ? `<details class="candidates" data-grid="${esc(name)}" open><summary>${esc(T('grid-candidates', { count: t.rows.length }))}</summary>${rowsHtml}</details>` : rowsHtml);
   }
   function renderGrids() {
     const names = Object.keys(V.tables);
@@ -876,6 +899,14 @@
       holder.classList.add('nopic');
       holder.textContent = holder.dataset.initial;
     }
+  }, true);
+  // Opening a folded table of candidates draws it (toggle does not bubble: it is caught on the way down).
+  document.addEventListener('toggle', (e) => {
+    const name = e.target.dataset?.grid;
+    if (!name || e.target.open === openGrids.has(name)) return;
+    if (e.target.open) openGrids.add(name); else openGrids.delete(name);
+    renderGrids();
+    explain().catch((err) => { console.error(err); say(err.message, true); });
   }, true);
   document.addEventListener('pointerover', (e) => {
     const key = e.target.closest?.('[data-light]')?.dataset.light || '';
