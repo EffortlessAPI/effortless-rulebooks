@@ -561,6 +561,7 @@ _ƒ marks a computed column._
 | Object Field | A defined attribute. | _For a relationship table: the field naming the other individual._ |
 | Value Field | A defined attribute. | _For a records table: the field holding the value._ |
 | Stated Field | A defined attribute. | _A yes/no field: a row is a stated fact only when it is TRUE._ |
+| Current by | A defined attribute. | _A records table's stored field that orders a subject's records: of the rows switched on, only each subject's greatest is in effect, so a value that was replaced is not stated in the ontology._ |
 | Inverse Label | A defined attribute. | _The property read from the other end (owl:inverseOf)._ |
 | Inverse Stated Field | A defined attribute. | _A yes/no field: the row is stated as the inverse property when it is TRUE._ |
 | Is Symmetric | True when an empty string. | _The relationship holds both ways (owl:SymmetricProperty)._ |
@@ -574,11 +575,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Table Name | Ontology Role | Ontology Label | Subject Field | Object Field | Value Field | Stated Field | Inverse Label | Inverse Stated Field | Is Symmetric | Is Transitive | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Parenthoods | relationship | isParentOf | Parent | Child | — | IsStatedAsParentOf | isChildOf | IsStatedAsChildOf | — | — | isAncestorOf | isSpouseOf | — | — | — |
-| Marriages | relationship | isSpouseOf | PartnerA | PartnerB | — | — | — | — | true | — | — | — | — | — | — |
+| Table Name | Ontology Role | Ontology Label | Subject Field | Object Field | Value Field | Stated Field | Current by | Inverse Label | Inverse Stated Field | Is Symmetric | Is Transitive | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Parenthoods | relationship | isParentOf | Parent | Child | — | IsStatedAsParentOf | — | isChildOf | IsStatedAsChildOf | — | — | isAncestorOf | isSpouseOf | — | — | — |
+| Marriages | relationship | isSpouseOf | PartnerA | PartnerB | — | — | — | — | — | true | — | — | — | — | — | — |
 
 </details>
 
@@ -662,7 +663,7 @@ _ƒ marks a computed column._
 |---|---|---|---|---|---|---|
 | A school nobody said was a school | Is South Park Elementary a school? | — | Yes. attends has the range School, so whatever Stan attends is a school. | Not as stated: the shapes check that what a person attends is a School, and nothing states it of South Park Elementary. | The same range is a conclusion in the open world and a check in the closed one. After the conclusion is added, the check passes. | 1 |
 | Absence is not a no | Is Kyle an only child? | — | Not known. Nothing states or concludes a sibling of Kyle, and nothing follows from a fact being absent. | Yes, of the rows in hand: Kyle has no parent row, so a count of his siblings is 0. | A count over the rows in hand answers for the data, not for the world. The ontology never turns "not stated" into "false". | 2 |
-| Two current grades | What if Stan is put in grade 5 while grade 4 stays switched on? | [{"op": "insert", "table": "GradeLevelRecords", "values": {"GradeLevelRecordId": "Stan\|hasGradeLevel\|case-5", "Individual": "Stan", "GradeLevel": 5, "StatedSeq": 99, "IsOn": true}}] | Stan has grade 4 and grade 5: both are stated, and "one current grade" is the page's policy, not an axiom. | A violation: the shapes allow one grade level per person (sh:maxCount 1). | One value in effect is a rule about the data you keep, so it is a check, never an OWL axiom. | 3 |
+| A new grade replaces the old one | What if Stan is put in grade 6? | [{"op": "insert", "table": "GradeLevelRecords", "values": {"GradeLevelRecordId": "Stan\|hasGradeLevel\|case-6", "Individual": "Stan", "GradeLevel": 6, "StatedSeq": 999, "IsOn": true, "Reasoning": "south-park"}}] | Stan has grade 6, and his earlier grade is no longer stated: the town writes a person's latest grade only (CurrentBy, a row of ERBTables). That choice is made when the town is written out; the reasoner itself only adds. | One current grade per person, so the check passes. | Which value is current is a policy of the data you keep, applied before anything is reasoned over. Inside the ontology nothing is ever taken back, and one current value stays a check (sh:maxCount 1), never an OWL axiom. | 3 |
 
 </details>
 

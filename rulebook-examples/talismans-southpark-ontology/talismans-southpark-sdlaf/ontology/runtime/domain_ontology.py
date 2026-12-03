@@ -29,6 +29,9 @@ as further triples.
   InverseStatedField a yes/no field: the row is (also) stated as that inverse property
   InEffectField      a records table's computed yes/no field saying which rows are in effect; the rulebook must
                      then carry its computed values. Without it, every row whose StatedField is TRUE is a fact.
+  CurrentBy          a records table's stored field that orders a subject's records (a sequence, a date): of the
+                     rows that are stated, only each subject's greatest is in effect, so a value that was replaced
+                     is not stated. Read from stored values, so it needs no build.
   IsSymmetric, IsTransitive, IsFunctional, SubPropertyOf, DisjointWith, ChainOf ("first, second"),
   DomainClass, RangeClass                 the property's axioms
   SubClassOf, DisjointClasses             a class's axioms (comma-separated class names)
@@ -371,8 +374,20 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                 add_property(label, "datatype", source, Datatype=of.to_xsd(fields[value_field].get("datatype")),
                              HasOneCurrentValue=True, RecordKind=name)
                 stated_field = get_t("StatedField")
-                for row in table["data"]:
-                    if stated_field is not None and row.get(stated_field) is not True:
+                current_by = get_t("CurrentBy")
+                if current_by is not None and current_by not in fields:
+                    raise OntologyFormError(f"ERBTables {name}: CurrentBy names {current_by}, which is not a field of {name}")
+                stated_rows = [row for row in table["data"] if stated_field is None or row.get(stated_field) is True]
+                latest = {}
+                if current_by is not None:
+                    for row in stated_rows:
+                        order = row.get(current_by)
+                        if order is None or order == "":
+                            raise OntologyFormError(f"{name}: a stated record has no {current_by}, so which one is current is not known")
+                        who = row.get(subject_field)
+                        latest[who] = order if who not in latest else max(latest[who], order)
+                for row in stated_rows:
+                    if current_by is not None and row.get(current_by) != latest[row.get(subject_field)]:
                         continue
                     if in_effect is not None:
                         if in_effect not in row:

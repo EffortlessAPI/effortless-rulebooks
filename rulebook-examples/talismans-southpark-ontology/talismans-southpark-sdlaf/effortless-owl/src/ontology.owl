@@ -444,6 +444,12 @@ south-park-ontology-in-sdlaf:crop a owl:DatatypeProperty ;
     rdfs:label "Crop" ;
     rdfs:comment "The crop as an SVG viewBox: x y width height." .
 
+south-park-ontology-in-sdlaf:currentBy a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
+    rdfs:range xsd:string ;
+    rdfs:label "CurrentBy" ;
+    rdfs:comment "A records table's stored field that orders a subject's records: of the rows switched on, only each subject's greatest is in effect, so a value that was replaced is not stated in the ontology." .
+
 south-park-ontology-in-sdlaf:currentGradeLevelRecord a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:string ;

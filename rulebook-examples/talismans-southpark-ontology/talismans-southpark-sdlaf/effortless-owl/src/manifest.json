@@ -454,6 +454,7 @@
         "ObjectField": "https://example.org/south-park-ontology-in-sdlaf#objectField",
         "ValueField": "https://example.org/south-park-ontology-in-sdlaf#valueField",
         "StatedField": "https://example.org/south-park-ontology-in-sdlaf#statedField",
+        "CurrentBy": "https://example.org/south-park-ontology-in-sdlaf#currentBy",
         "InverseLabel": "https://example.org/south-park-ontology-in-sdlaf#inverseLabel",
         "InverseStatedField": "https://example.org/south-park-ontology-in-sdlaf#inverseStatedField",
         "IsSymmetric": "https://example.org/south-park-ontology-in-sdlaf#isSymmetric",
