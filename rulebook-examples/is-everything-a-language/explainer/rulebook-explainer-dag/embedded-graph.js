@@ -203,7 +203,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "type": "aggregation",
         "nullable": true,
         "Description": "How many of Hockett's design features this candidate has a published assessment for. Zero means nobody has assessed it, which is not the same as failing.",
-        "formula": "=COUNTIFS(HockettAssessments!{{LanguageCandidate}}, {{Name}})"
+        "formula": "=COUNTIFS(HockettAssessments!{{LanguageCandidate}}, LanguageCandidates!{{LanguageCandidateId}})"
       },
       {
         "name": "HockettYesCount",
@@ -211,7 +211,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "type": "aggregation",
         "nullable": true,
         "Description": "How many assessed design features this candidate satisfies outright.",
-        "formula": "=SUMIFS(HockettAssessments!{{IsYesFlag}}, HockettAssessments!{{LanguageCandidate}}, {{Name}})"
+        "formula": "=SUMIFS(HockettAssessments!{{IsYesFlag}}, HockettAssessments!{{LanguageCandidate}}, LanguageCandidates!{{LanguageCandidateId}})"
       },
       {
         "name": "IsHockettAssessed",
@@ -1748,7 +1748,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "type": "aggregation",
         "nullable": true,
         "Description": "How many candidates have been assessed against this feature.",
-        "formula": "=COUNTIFS(HockettAssessments!{{HockettFeature}}, {{Name}})"
+        "formula": "=COUNTIFS(HockettAssessments!{{HockettFeature}}, HockettFeatures!{{HockettFeatureId}})"
       },
       {
         "name": "YesCount",
@@ -1756,7 +1756,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "type": "aggregation",
         "nullable": true,
         "Description": "How many assessed candidates satisfy this feature outright.",
-        "formula": "=SUMIFS(HockettAssessments!{{IsYesFlag}}, HockettAssessments!{{HockettFeature}}, {{Name}})"
+        "formula": "=SUMIFS(HockettAssessments!{{IsYesFlag}}, HockettAssessments!{{HockettFeature}}, HockettFeatures!{{HockettFeatureId}})"
       }
     ],
     "data": [
@@ -1945,7 +1945,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "type": "calculated",
         "nullable": true,
         "Description": "Logical key: the candidate and the feature being assessed.",
-        "formula": "={{LanguageCandidate}} & \" / \" & {{HockettFeature}}"
+        "formula": "={{LanguageCandidateName}} & \" / \" & {{HockettFeatureName}}"
       },
       {
         "name": "LanguageCandidate",
@@ -1962,6 +1962,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "nullable": false,
         "RelatedTo": "HockettFeatures",
         "Description": "FK to the design feature being applied."
+      },
+      {
+        "name": "LanguageCandidateName",
+        "datatype": "string",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "The assessed candidate's name.",
+        "formula": "=INDEX(LanguageCandidates!{{Name}}, MATCH({{LanguageCandidate}}, LanguageCandidates!{{LanguageCandidateId}}, 0))"
+      },
+      {
+        "name": "HockettFeatureName",
+        "datatype": "string",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "The assessed feature's name.",
+        "formula": "=INDEX(HockettFeatures!{{Name}}, MATCH({{HockettFeature}}, HockettFeatures!{{HockettFeatureId}}, 0))"
       },
       {
         "name": "Verdict",
@@ -2004,717 +2020,847 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "HockettAssessmentId": "honeybee-waggle-dance--vocal-auditory-channel",
         "Name": "Honeybee Waggle Dance / Vocal-Auditory Channel",
-        "LanguageCandidate": "Honeybee Waggle Dance",
-        "HockettFeature": "Vocal-Auditory Channel",
+        "LanguageCandidate": "honeybee-waggle-dance",
+        "HockettFeature": "vocal-auditory-channel",
         "Verdict": "No",
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Vocal-Auditory Channel"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--broadcast-transmission-and-directional-reception",
         "Name": "Honeybee Waggle Dance / Broadcast Transmission And Directional Reception",
-        "LanguageCandidate": "Honeybee Waggle Dance",
-        "HockettFeature": "Broadcast Transmission And Directional Reception",
+        "LanguageCandidate": "honeybee-waggle-dance",
+        "HockettFeature": "broadcast-transmission-and-directional-reception",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Broadcast Transmission And Directional Reception"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--rapid-fading",
         "Name": "Honeybee Waggle Dance / Rapid Fading",
-        "LanguageCandidate": "Honeybee Waggle Dance",
-        "HockettFeature": "Rapid Fading",
+        "LanguageCandidate": "honeybee-waggle-dance",
+        "HockettFeature": "rapid-fading",
         "Verdict": "Unknown",
         "VerbatimAssessment": "?",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Rapid Fading"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--interchangeability",
         "Name": "Honeybee Waggle Dance / Interchangeability",
-        "LanguageCandidate": "Honeybee Waggle Dance",
-        "HockettFeature": "Interchangeability",
+        "LanguageCandidate": "honeybee-waggle-dance",
+        "HockettFeature": "interchangeability",
         "Verdict": "Partial",
         "VerbatimAssessment": "Limited",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Interchangeability"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--total-feedback",
         "Name": "Honeybee Waggle Dance / Total Feedback",
-        "LanguageCandidate": "Honeybee Waggle Dance",
-        "HockettFeature": "Total Feedback",
+        "LanguageCandidate": "honeybee-waggle-dance",
+        "HockettFeature": "total-feedback",
         "Verdict": "Unknown",
         "VerbatimAssessment": "?",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Total Feedback"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--specialization",
         "Name": "Honeybee Waggle Dance / Specialization",
-        "LanguageCandidate": "Honeybee Waggle Dance",
-        "HockettFeature": "Specialization",
+        "LanguageCandidate": "honeybee-waggle-dance",
+        "HockettFeature": "specialization",
         "Verdict": "Unknown",
         "VerbatimAssessment": "?",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Specialization"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--semanticity",
         "Name": "Honeybee Waggle Dance / Semanticity",
-        "LanguageCandidate": "Honeybee Waggle Dance",
-        "HockettFeature": "Semanticity",
+        "LanguageCandidate": "honeybee-waggle-dance",
+        "HockettFeature": "semanticity",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Semanticity"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--arbitrariness",
         "Name": "Honeybee Waggle Dance / Arbitrariness",
-        "LanguageCandidate": "Honeybee Waggle Dance",
-        "HockettFeature": "Arbitrariness",
+        "LanguageCandidate": "honeybee-waggle-dance",
+        "HockettFeature": "arbitrariness",
         "Verdict": "No",
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Arbitrariness"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--discreteness",
         "Name": "Honeybee Waggle Dance / Discreteness",
-        "LanguageCandidate": "Honeybee Waggle Dance",
-        "HockettFeature": "Discreteness",
+        "LanguageCandidate": "honeybee-waggle-dance",
+        "HockettFeature": "discreteness",
         "Verdict": "No",
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Discreteness"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--displacement",
         "Name": "Honeybee Waggle Dance / Displacement",
-        "LanguageCandidate": "Honeybee Waggle Dance",
-        "HockettFeature": "Displacement",
+        "LanguageCandidate": "honeybee-waggle-dance",
+        "HockettFeature": "displacement",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes, always",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Displacement"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--productivity",
         "Name": "Honeybee Waggle Dance / Productivity",
-        "LanguageCandidate": "Honeybee Waggle Dance",
-        "HockettFeature": "Productivity",
+        "LanguageCandidate": "honeybee-waggle-dance",
+        "HockettFeature": "productivity",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Productivity"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--traditional-transmission",
         "Name": "Honeybee Waggle Dance / Traditional Transmission",
-        "LanguageCandidate": "Honeybee Waggle Dance",
-        "HockettFeature": "Traditional Transmission",
+        "LanguageCandidate": "honeybee-waggle-dance",
+        "HockettFeature": "traditional-transmission",
         "Verdict": "No",
         "VerbatimAssessment": "Probably not",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Traditional Transmission"
       },
       {
         "HockettAssessmentId": "honeybee-waggle-dance--duality-of-patterning",
         "Name": "Honeybee Waggle Dance / Duality Of Patterning",
-        "LanguageCandidate": "Honeybee Waggle Dance",
-        "HockettFeature": "Duality Of Patterning",
+        "LanguageCandidate": "honeybee-waggle-dance",
+        "HockettFeature": "duality-of-patterning",
         "Verdict": "No",
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Bee dancing\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Honeybee Waggle Dance",
+        "HockettFeatureName": "Duality Of Patterning"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--vocal-auditory-channel",
         "Name": "Bonobo/Lexigram Keyboard Communication / Vocal-Auditory Channel",
-        "LanguageCandidate": "Bonobo/Lexigram Keyboard Communication",
-        "HockettFeature": "Vocal-Auditory Channel",
+        "LanguageCandidate": "bonobo-lexigram-keyboard-communication",
+        "HockettFeature": "vocal-auditory-channel",
         "Verdict": "No",
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Vocal-Auditory Channel"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--broadcast-transmission-and-directional-reception",
         "Name": "Bonobo/Lexigram Keyboard Communication / Broadcast Transmission And Directional Reception",
-        "LanguageCandidate": "Bonobo/Lexigram Keyboard Communication",
-        "HockettFeature": "Broadcast Transmission And Directional Reception",
+        "LanguageCandidate": "bonobo-lexigram-keyboard-communication",
+        "HockettFeature": "broadcast-transmission-and-directional-reception",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Broadcast Transmission And Directional Reception"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--rapid-fading",
         "Name": "Bonobo/Lexigram Keyboard Communication / Rapid Fading",
-        "LanguageCandidate": "Bonobo/Lexigram Keyboard Communication",
-        "HockettFeature": "Rapid Fading",
+        "LanguageCandidate": "bonobo-lexigram-keyboard-communication",
+        "HockettFeature": "rapid-fading",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Rapid Fading"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--interchangeability",
         "Name": "Bonobo/Lexigram Keyboard Communication / Interchangeability",
-        "LanguageCandidate": "Bonobo/Lexigram Keyboard Communication",
-        "HockettFeature": "Interchangeability",
+        "LanguageCandidate": "bonobo-lexigram-keyboard-communication",
+        "HockettFeature": "interchangeability",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Interchangeability"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--total-feedback",
         "Name": "Bonobo/Lexigram Keyboard Communication / Total Feedback",
-        "LanguageCandidate": "Bonobo/Lexigram Keyboard Communication",
-        "HockettFeature": "Total Feedback",
+        "LanguageCandidate": "bonobo-lexigram-keyboard-communication",
+        "HockettFeature": "total-feedback",
         "Verdict": "No",
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Total Feedback"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--specialization",
         "Name": "Bonobo/Lexigram Keyboard Communication / Specialization",
-        "LanguageCandidate": "Bonobo/Lexigram Keyboard Communication",
-        "HockettFeature": "Specialization",
+        "LanguageCandidate": "bonobo-lexigram-keyboard-communication",
+        "HockettFeature": "specialization",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Specialization"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--semanticity",
         "Name": "Bonobo/Lexigram Keyboard Communication / Semanticity",
-        "LanguageCandidate": "Bonobo/Lexigram Keyboard Communication",
-        "HockettFeature": "Semanticity",
+        "LanguageCandidate": "bonobo-lexigram-keyboard-communication",
+        "HockettFeature": "semanticity",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Semanticity"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--arbitrariness",
         "Name": "Bonobo/Lexigram Keyboard Communication / Arbitrariness",
-        "LanguageCandidate": "Bonobo/Lexigram Keyboard Communication",
-        "HockettFeature": "Arbitrariness",
+        "LanguageCandidate": "bonobo-lexigram-keyboard-communication",
+        "HockettFeature": "arbitrariness",
         "Verdict": "Partial",
         "VerbatimAssessment": "Largely yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Arbitrariness"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--discreteness",
         "Name": "Bonobo/Lexigram Keyboard Communication / Discreteness",
-        "LanguageCandidate": "Bonobo/Lexigram Keyboard Communication",
-        "HockettFeature": "Discreteness",
+        "LanguageCandidate": "bonobo-lexigram-keyboard-communication",
+        "HockettFeature": "discreteness",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Discreteness"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--displacement",
         "Name": "Bonobo/Lexigram Keyboard Communication / Displacement",
-        "LanguageCandidate": "Bonobo/Lexigram Keyboard Communication",
-        "HockettFeature": "Displacement",
+        "LanguageCandidate": "bonobo-lexigram-keyboard-communication",
+        "HockettFeature": "displacement",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Displacement"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--productivity",
         "Name": "Bonobo/Lexigram Keyboard Communication / Productivity",
-        "LanguageCandidate": "Bonobo/Lexigram Keyboard Communication",
-        "HockettFeature": "Productivity",
+        "LanguageCandidate": "bonobo-lexigram-keyboard-communication",
+        "HockettFeature": "productivity",
         "Verdict": "Unknown",
         "VerbatimAssessment": "Debatable",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Productivity"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--traditional-transmission",
         "Name": "Bonobo/Lexigram Keyboard Communication / Traditional Transmission",
-        "LanguageCandidate": "Bonobo/Lexigram Keyboard Communication",
-        "HockettFeature": "Traditional Transmission",
+        "LanguageCandidate": "bonobo-lexigram-keyboard-communication",
+        "HockettFeature": "traditional-transmission",
         "Verdict": "Partial",
         "VerbatimAssessment": "Limited",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Traditional Transmission"
       },
       {
         "HockettAssessmentId": "bonobo-lexigram-keyboard-communication--duality-of-patterning",
         "Name": "Bonobo/Lexigram Keyboard Communication / Duality Of Patterning",
-        "LanguageCandidate": "Bonobo/Lexigram Keyboard Communication",
-        "HockettFeature": "Duality Of Patterning",
+        "LanguageCandidate": "bonobo-lexigram-keyboard-communication",
+        "HockettFeature": "duality-of-patterning",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Signing apes\".",
         "MappingNote": "Approximate mapping: the source column is \"Signing apes\". This candidate is a lexigram-keyboard system rather than manual signing, so the row is indicative of ape symbol use generally, not of this exact apparatus.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Bonobo/Lexigram Keyboard Communication",
+        "HockettFeatureName": "Duality Of Patterning"
       },
       {
         "HockettAssessmentId": "sign-language--vocal-auditory-channel",
         "Name": "Sign Language / Vocal-Auditory Channel",
-        "LanguageCandidate": "Sign Language",
-        "HockettFeature": "Vocal-Auditory Channel",
+        "LanguageCandidate": "sign-language",
+        "HockettFeature": "vocal-auditory-channel",
         "Verdict": "No",
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Vocal-Auditory Channel"
       },
       {
         "HockettAssessmentId": "sign-language--broadcast-transmission-and-directional-reception",
         "Name": "Sign Language / Broadcast Transmission And Directional Reception",
-        "LanguageCandidate": "Sign Language",
-        "HockettFeature": "Broadcast Transmission And Directional Reception",
+        "LanguageCandidate": "sign-language",
+        "HockettFeature": "broadcast-transmission-and-directional-reception",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Broadcast Transmission And Directional Reception"
       },
       {
         "HockettAssessmentId": "sign-language--rapid-fading",
         "Name": "Sign Language / Rapid Fading",
-        "LanguageCandidate": "Sign Language",
-        "HockettFeature": "Rapid Fading",
+        "LanguageCandidate": "sign-language",
+        "HockettFeature": "rapid-fading",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Rapid Fading"
       },
       {
         "HockettAssessmentId": "sign-language--interchangeability",
         "Name": "Sign Language / Interchangeability",
-        "LanguageCandidate": "Sign Language",
-        "HockettFeature": "Interchangeability",
+        "LanguageCandidate": "sign-language",
+        "HockettFeature": "interchangeability",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Interchangeability"
       },
       {
         "HockettAssessmentId": "sign-language--total-feedback",
         "Name": "Sign Language / Total Feedback",
-        "LanguageCandidate": "Sign Language",
-        "HockettFeature": "Total Feedback",
+        "LanguageCandidate": "sign-language",
+        "HockettFeature": "total-feedback",
         "Verdict": "No",
         "VerbatimAssessment": "No",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Total Feedback"
       },
       {
         "HockettAssessmentId": "sign-language--specialization",
         "Name": "Sign Language / Specialization",
-        "LanguageCandidate": "Sign Language",
-        "HockettFeature": "Specialization",
+        "LanguageCandidate": "sign-language",
+        "HockettFeature": "specialization",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Specialization"
       },
       {
         "HockettAssessmentId": "sign-language--semanticity",
         "Name": "Sign Language / Semanticity",
-        "LanguageCandidate": "Sign Language",
-        "HockettFeature": "Semanticity",
+        "LanguageCandidate": "sign-language",
+        "HockettFeature": "semanticity",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Semanticity"
       },
       {
         "HockettAssessmentId": "sign-language--arbitrariness",
         "Name": "Sign Language / Arbitrariness",
-        "LanguageCandidate": "Sign Language",
-        "HockettFeature": "Arbitrariness",
+        "LanguageCandidate": "sign-language",
+        "HockettFeature": "arbitrariness",
         "Verdict": "Partial",
         "VerbatimAssessment": "Largely yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 0
+        "IsYesFlag": 0,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Arbitrariness"
       },
       {
         "HockettAssessmentId": "sign-language--discreteness",
         "Name": "Sign Language / Discreteness",
-        "LanguageCandidate": "Sign Language",
-        "HockettFeature": "Discreteness",
+        "LanguageCandidate": "sign-language",
+        "HockettFeature": "discreteness",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Discreteness"
       },
       {
         "HockettAssessmentId": "sign-language--displacement",
         "Name": "Sign Language / Displacement",
-        "LanguageCandidate": "Sign Language",
-        "HockettFeature": "Displacement",
+        "LanguageCandidate": "sign-language",
+        "HockettFeature": "displacement",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes, often",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Displacement"
       },
       {
         "HockettAssessmentId": "sign-language--productivity",
         "Name": "Sign Language / Productivity",
-        "LanguageCandidate": "Sign Language",
-        "HockettFeature": "Productivity",
+        "LanguageCandidate": "sign-language",
+        "HockettFeature": "productivity",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Productivity"
       },
       {
         "HockettAssessmentId": "sign-language--traditional-transmission",
         "Name": "Sign Language / Traditional Transmission",
-        "LanguageCandidate": "Sign Language",
-        "HockettFeature": "Traditional Transmission",
+        "LanguageCandidate": "sign-language",
+        "HockettFeature": "traditional-transmission",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Traditional Transmission"
       },
       {
         "HockettAssessmentId": "sign-language--duality-of-patterning",
         "Name": "Sign Language / Duality Of Patterning",
-        "LanguageCandidate": "Sign Language",
-        "HockettFeature": "Duality Of Patterning",
+        "LanguageCandidate": "sign-language",
+        "HockettFeature": "duality-of-patterning",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Human sign languages\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Sign Language",
+        "HockettFeatureName": "Duality Of Patterning"
       },
       {
         "HockettAssessmentId": "spoken-words--vocal-auditory-channel",
         "Name": "Spoken Words / Vocal-Auditory Channel",
-        "LanguageCandidate": "Spoken Words",
-        "HockettFeature": "Vocal-Auditory Channel",
+        "LanguageCandidate": "spoken-words",
+        "HockettFeature": "vocal-auditory-channel",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Vocal-Auditory Channel"
       },
       {
         "HockettAssessmentId": "spoken-words--broadcast-transmission-and-directional-reception",
         "Name": "Spoken Words / Broadcast Transmission And Directional Reception",
-        "LanguageCandidate": "Spoken Words",
-        "HockettFeature": "Broadcast Transmission And Directional Reception",
+        "LanguageCandidate": "spoken-words",
+        "HockettFeature": "broadcast-transmission-and-directional-reception",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Broadcast Transmission And Directional Reception"
       },
       {
         "HockettAssessmentId": "spoken-words--rapid-fading",
         "Name": "Spoken Words / Rapid Fading",
-        "LanguageCandidate": "Spoken Words",
-        "HockettFeature": "Rapid Fading",
+        "LanguageCandidate": "spoken-words",
+        "HockettFeature": "rapid-fading",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Rapid Fading"
       },
       {
         "HockettAssessmentId": "spoken-words--interchangeability",
         "Name": "Spoken Words / Interchangeability",
-        "LanguageCandidate": "Spoken Words",
-        "HockettFeature": "Interchangeability",
+        "LanguageCandidate": "spoken-words",
+        "HockettFeature": "interchangeability",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Interchangeability"
       },
       {
         "HockettAssessmentId": "spoken-words--total-feedback",
         "Name": "Spoken Words / Total Feedback",
-        "LanguageCandidate": "Spoken Words",
-        "HockettFeature": "Total Feedback",
+        "LanguageCandidate": "spoken-words",
+        "HockettFeature": "total-feedback",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Total Feedback"
       },
       {
         "HockettAssessmentId": "spoken-words--specialization",
         "Name": "Spoken Words / Specialization",
-        "LanguageCandidate": "Spoken Words",
-        "HockettFeature": "Specialization",
+        "LanguageCandidate": "spoken-words",
+        "HockettFeature": "specialization",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Specialization"
       },
       {
         "HockettAssessmentId": "spoken-words--semanticity",
         "Name": "Spoken Words / Semanticity",
-        "LanguageCandidate": "Spoken Words",
-        "HockettFeature": "Semanticity",
+        "LanguageCandidate": "spoken-words",
+        "HockettFeature": "semanticity",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Semanticity"
       },
       {
         "HockettAssessmentId": "spoken-words--arbitrariness",
         "Name": "Spoken Words / Arbitrariness",
-        "LanguageCandidate": "Spoken Words",
-        "HockettFeature": "Arbitrariness",
+        "LanguageCandidate": "spoken-words",
+        "HockettFeature": "arbitrariness",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Arbitrariness"
       },
       {
         "HockettAssessmentId": "spoken-words--discreteness",
         "Name": "Spoken Words / Discreteness",
-        "LanguageCandidate": "Spoken Words",
-        "HockettFeature": "Discreteness",
+        "LanguageCandidate": "spoken-words",
+        "HockettFeature": "discreteness",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Discreteness"
       },
       {
         "HockettAssessmentId": "spoken-words--displacement",
         "Name": "Spoken Words / Displacement",
-        "LanguageCandidate": "Spoken Words",
-        "HockettFeature": "Displacement",
+        "LanguageCandidate": "spoken-words",
+        "HockettFeature": "displacement",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes, often",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Displacement"
       },
       {
         "HockettAssessmentId": "spoken-words--productivity",
         "Name": "Spoken Words / Productivity",
-        "LanguageCandidate": "Spoken Words",
-        "HockettFeature": "Productivity",
+        "LanguageCandidate": "spoken-words",
+        "HockettFeature": "productivity",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Productivity"
       },
       {
         "HockettAssessmentId": "spoken-words--traditional-transmission",
         "Name": "Spoken Words / Traditional Transmission",
-        "LanguageCandidate": "Spoken Words",
-        "HockettFeature": "Traditional Transmission",
+        "LanguageCandidate": "spoken-words",
+        "HockettFeature": "traditional-transmission",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Traditional Transmission"
       },
       {
         "HockettAssessmentId": "spoken-words--duality-of-patterning",
         "Name": "Spoken Words / Duality Of Patterning",
-        "LanguageCandidate": "Spoken Words",
-        "HockettFeature": "Duality Of Patterning",
+        "LanguageCandidate": "spoken-words",
+        "HockettFeature": "duality-of-patterning",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "Spoken Words",
+        "HockettFeatureName": "Duality Of Patterning"
       },
       {
         "HockettAssessmentId": "english--vocal-auditory-channel",
         "Name": "English / Vocal-Auditory Channel",
-        "LanguageCandidate": "English",
-        "HockettFeature": "Vocal-Auditory Channel",
+        "LanguageCandidate": "english",
+        "HockettFeature": "vocal-auditory-channel",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Vocal-Auditory Channel"
       },
       {
         "HockettAssessmentId": "english--broadcast-transmission-and-directional-reception",
         "Name": "English / Broadcast Transmission And Directional Reception",
-        "LanguageCandidate": "English",
-        "HockettFeature": "Broadcast Transmission And Directional Reception",
+        "LanguageCandidate": "english",
+        "HockettFeature": "broadcast-transmission-and-directional-reception",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Broadcast Transmission And Directional Reception"
       },
       {
         "HockettAssessmentId": "english--rapid-fading",
         "Name": "English / Rapid Fading",
-        "LanguageCandidate": "English",
-        "HockettFeature": "Rapid Fading",
+        "LanguageCandidate": "english",
+        "HockettFeature": "rapid-fading",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Rapid Fading"
       },
       {
         "HockettAssessmentId": "english--interchangeability",
         "Name": "English / Interchangeability",
-        "LanguageCandidate": "English",
-        "HockettFeature": "Interchangeability",
+        "LanguageCandidate": "english",
+        "HockettFeature": "interchangeability",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Interchangeability"
       },
       {
         "HockettAssessmentId": "english--total-feedback",
         "Name": "English / Total Feedback",
-        "LanguageCandidate": "English",
-        "HockettFeature": "Total Feedback",
+        "LanguageCandidate": "english",
+        "HockettFeature": "total-feedback",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Total Feedback"
       },
       {
         "HockettAssessmentId": "english--specialization",
         "Name": "English / Specialization",
-        "LanguageCandidate": "English",
-        "HockettFeature": "Specialization",
+        "LanguageCandidate": "english",
+        "HockettFeature": "specialization",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Specialization"
       },
       {
         "HockettAssessmentId": "english--semanticity",
         "Name": "English / Semanticity",
-        "LanguageCandidate": "English",
-        "HockettFeature": "Semanticity",
+        "LanguageCandidate": "english",
+        "HockettFeature": "semanticity",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Semanticity"
       },
       {
         "HockettAssessmentId": "english--arbitrariness",
         "Name": "English / Arbitrariness",
-        "LanguageCandidate": "English",
-        "HockettFeature": "Arbitrariness",
+        "LanguageCandidate": "english",
+        "HockettFeature": "arbitrariness",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Arbitrariness"
       },
       {
         "HockettAssessmentId": "english--discreteness",
         "Name": "English / Discreteness",
-        "LanguageCandidate": "English",
-        "HockettFeature": "Discreteness",
+        "LanguageCandidate": "english",
+        "HockettFeature": "discreteness",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Discreteness"
       },
       {
         "HockettAssessmentId": "english--displacement",
         "Name": "English / Displacement",
-        "LanguageCandidate": "English",
-        "HockettFeature": "Displacement",
+        "LanguageCandidate": "english",
+        "HockettFeature": "displacement",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes, often",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Displacement"
       },
       {
         "HockettAssessmentId": "english--productivity",
         "Name": "English / Productivity",
-        "LanguageCandidate": "English",
-        "HockettFeature": "Productivity",
+        "LanguageCandidate": "english",
+        "HockettFeature": "productivity",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Productivity"
       },
       {
         "HockettAssessmentId": "english--traditional-transmission",
         "Name": "English / Traditional Transmission",
-        "LanguageCandidate": "English",
-        "HockettFeature": "Traditional Transmission",
+        "LanguageCandidate": "english",
+        "HockettFeature": "traditional-transmission",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Traditional Transmission"
       },
       {
         "HockettAssessmentId": "english--duality-of-patterning",
         "Name": "English / Duality Of Patterning",
-        "LanguageCandidate": "English",
-        "HockettFeature": "Duality Of Patterning",
+        "LanguageCandidate": "english",
+        "HockettFeature": "duality-of-patterning",
         "Verdict": "Yes",
         "VerbatimAssessment": "Yes",
         "SourceCitation": "Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column \"Spoken language\".",
         "MappingNote": "Approximate mapping: the source column is \"Spoken language\" in general. English is taken as an instance of it.",
-        "IsYesFlag": 1
+        "IsYesFlag": 1,
+        "LanguageCandidateName": "English",
+        "HockettFeatureName": "Duality Of Patterning"
       }
     ]
   },
@@ -3238,8 +3384,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null
@@ -3263,8 +3409,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null
@@ -3409,8 +3555,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null
@@ -3434,8 +3580,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null
@@ -3444,18 +3590,68 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "A hockett assessment's name is computed as the language candidate, followed by “ / ”, followed by the hockett feature.",
+        "rule": "A hockett assessment's name is computed as the language candidate name, followed by “ / ”, followed by the hockett feature name.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "A hockett assessment's language candidate name — taken from the linked language candidate.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
+          }
+        ],
+        "structure": null
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "A hockett assessment's hockett feature name — taken from the linked hockett feature.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
             "table": "HockettAssessments",
             "field": "HockettFeature",
             "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null
@@ -3828,12 +4024,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «hockett assessments» التي يتحقق فيها أنّ حقل «language candidate» يساوي هذا السجل"
+        "plain": "عدد سجلات «hockett assessments» التي يتحقق فيها أنّ حقل «language candidate» يساوي language candidate ID"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -3854,12 +4050,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "مجموع «is yes flag» في جميع سجلات «hockett assessments» التي يتحقق فيها أنّ حقل «language candidate» يساوي هذا السجل"
+        "plain": "مجموع «is yes flag» في جميع سجلات «hockett assessments» التي يتحقق فيها أنّ حقل «language candidate» يساوي language candidate ID"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -4004,12 +4200,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «hockett assessments» التي يتحقق فيها أنّ حقل «hockett feature» يساوي هذا السجل"
+        "plain": "عدد سجلات «hockett assessments» التي يتحقق فيها أنّ حقل «hockett feature» يساوي hockett feature ID"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -4030,33 +4226,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "مجموع «is yes flag» في جميع سجلات «hockett assessments» التي يتحقق فيها أنّ حقل «hockett feature» يساوي هذا السجل"
+        "plain": "مجموع «is yes flag» في جميع سجلات «hockett assessments» التي يتحقق فيها أنّ حقل «hockett feature» يساوي hockett feature ID"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "حقل «name» في سجل «hockett assessment» يُحسب على النحو الآتي: حقل «language candidate»، ثم « / »، ثم حقل «hockett feature».",
+        "rule": "حقل «name» في سجل «hockett assessment» يُحسب على النحو الآتي: حقل «language candidate name»، ثم « / »، ثم حقل «hockett feature name».",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name يليه \" / \") يليه hockett feature name"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "حقل «language candidate name» في سجل «hockett assessment» مأخوذ من السجل المرتبط به عبر حقل «language candidate».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate يليه \" / \") يليه hockett feature"
+        "plain": "حقل «name» من السجل المرتبط عبر «language candidate»"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "حقل «hockett feature name» في سجل «hockett assessment» مأخوذ من السجل المرتبط به عبر حقل «hockett feature».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «name» من السجل المرتبط عبر «hockett feature»"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -4427,12 +4675,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Hockett Assessments, deren Language Candidate ist dieser hier"
+        "plain": "Anzahl der Hockett Assessments, deren Language Candidate ist Language Candidate ID"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -4453,12 +4701,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Summe von Is Yes Flag über alle Hockett Assessments, deren Language Candidate ist dieser hier"
+        "plain": "Summe von Is Yes Flag über alle Hockett Assessments, deren Language Candidate ist Language Candidate ID"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -4603,12 +4851,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Hockett Assessments, deren Hockett Feature ist dieser hier"
+        "plain": "Anzahl der Hockett Assessments, deren Hockett Feature ist Hockett Feature ID"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -4629,33 +4877,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Summe von Is Yes Flag über alle Hockett Assessments, deren Hockett Feature ist dieser hier"
+        "plain": "Summe von Is Yes Flag über alle Hockett Assessments, deren Hockett Feature ist Hockett Feature ID"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "Ein Hockett Assessment: Name wird berechnet als die Language Candidate, gefolgt von „ / “, gefolgt von die Hockett Feature.",
+        "rule": "Ein Hockett Assessment: Name wird berechnet als die Language Candidate Name, gefolgt von „ / “, gefolgt von die Hockett Feature Name.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(Language Candidate Name verbunden mit \" / \") verbunden mit Hockett Feature Name"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "Ein Hockett Assessment: Language Candidate Name — aus dem zugehörigen Language Candidate übernommen.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(Language Candidate verbunden mit \" / \") verbunden mit Hockett Feature"
+        "plain": "Der Name des verknüpften Language Candidate"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "Ein Hockett Assessment: Hockett Feature Name — aus dem zugehörigen Hockett Feature übernommen.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Name des verknüpften Hockett Feature"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -5026,12 +5326,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Recuento de hockett assessments cuyo language candidate es este"
+        "plain": "Recuento de hockett assessments cuyo language candidate es language candidate ID"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -5052,12 +5352,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Suma de is yes flag entre todos los hockett assessments cuyo language candidate es este"
+        "plain": "Suma de is yes flag entre todos los hockett assessments cuyo language candidate es language candidate ID"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -5202,12 +5502,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Recuento de hockett assessments cuyo hockett feature es este"
+        "plain": "Recuento de hockett assessments cuyo hockett feature es hockett feature ID"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -5228,33 +5528,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Suma de is yes flag entre todos los hockett assessments cuyo hockett feature es este"
+        "plain": "Suma de is yes flag entre todos los hockett assessments cuyo hockett feature es hockett feature ID"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "Un hockett assessment: name se calcula como el language candidate, seguido de « / », seguido de el hockett feature.",
+        "rule": "Un hockett assessment: name se calcula como el language candidate name, seguido de « / », seguido de el hockett feature name.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name unido con \" / \") unido con hockett feature name"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "Un hockett assessment: language candidate name — tomado del language candidate vinculado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate unido con \" / \") unido con hockett feature"
+        "plain": "El name del language candidate vinculado"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "Un hockett assessment: hockett feature name — tomado del hockett feature vinculado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El name del hockett feature vinculado"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -5625,12 +5977,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Décompte des hockett assessments dont language candidate est celui-ci"
+        "plain": "Décompte des hockett assessments dont language candidate est language candidate ID"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -5651,12 +6003,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Somme de is yes flag sur tous les hockett assessments dont language candidate est celui-ci"
+        "plain": "Somme de is yes flag sur tous les hockett assessments dont language candidate est language candidate ID"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -5801,12 +6153,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Décompte des hockett assessments dont hockett feature est celui-ci"
+        "plain": "Décompte des hockett assessments dont hockett feature est hockett feature ID"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -5827,33 +6179,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Somme de is yes flag sur tous les hockett assessments dont hockett feature est celui-ci"
+        "plain": "Somme de is yes flag sur tous les hockett assessments dont hockett feature est hockett feature ID"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "Un hockett assessment : name est calculé comme le language candidate, suivi de « / », suivi de l'hockett feature.",
+        "rule": "Un hockett assessment : name est calculé comme le language candidate name, suivi de « / », suivi de l'hockett feature name.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name joint à \" / \") joint à hockett feature name"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "Un hockett assessment : language candidate name — repris du language candidate lié.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate joint à \" / \") joint à hockett feature"
+        "plain": "Le name du language candidate lié"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "Un hockett assessment : hockett feature name — repris du hockett feature lié.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le name du hockett feature lié"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -6224,12 +6628,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "उन “hockett assessments” की संख्या, जिनका language candidate यह रिकॉर्ड है"
+        "plain": "उन “hockett assessments” की संख्या, जिनका language candidate language candidate ID है"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -6250,12 +6654,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "उन सभी “hockett assessments” पर योग is yes flag, जिनका language candidate यह रिकॉर्ड है"
+        "plain": "उन सभी “hockett assessments” पर योग is yes flag, जिनका language candidate language candidate ID है"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -6400,12 +6804,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "उन “hockett assessments” की संख्या, जिनका hockett feature यह रिकॉर्ड है"
+        "plain": "उन “hockett assessments” की संख्या, जिनका hockett feature hockett feature ID है"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -6426,33 +6830,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "उन सभी “hockett assessments” पर योग is yes flag, जिनका hockett feature यह रिकॉर्ड है"
+        "plain": "उन सभी “hockett assessments” पर योग is yes flag, जिनका hockett feature hockett feature ID है"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "hockett assessment का “name” language candidate, उसके बाद “ / ”, उसके बाद hockett feature के रूप में गणना किया जाता है।",
+        "rule": "hockett assessment का “name” language candidate name, उसके बाद “ / ”, उसके बाद hockett feature name के रूप में गणना किया जाता है।",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name \" / \" से जुड़ा हुआ) hockett feature name से जुड़ा हुआ"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "hockett assessment का “language candidate name” — लिंक किए गए “language candidate” से लिया जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate \" / \" से जुड़ा हुआ) hockett feature से जुड़ा हुआ"
+        "plain": "लिंक किए गए “language candidate” का name"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "hockett assessment का “hockett feature name” — लिंक किए गए “hockett feature” से लिया जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “hockett feature” का name"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -6823,12 +7279,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Jumlah hockett assessments dengan syarat language candidate adalah entri ini"
+        "plain": "Jumlah hockett assessments dengan syarat language candidate adalah language candidate ID"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -6849,12 +7305,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Total is yes flag pada semua hockett assessments dengan syarat language candidate adalah entri ini"
+        "plain": "Total is yes flag pada semua hockett assessments dengan syarat language candidate adalah language candidate ID"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -6999,12 +7455,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Jumlah hockett assessments dengan syarat hockett feature adalah entri ini"
+        "plain": "Jumlah hockett assessments dengan syarat hockett feature adalah hockett feature ID"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -7025,33 +7481,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Total is yes flag pada semua hockett assessments dengan syarat hockett feature adalah entri ini"
+        "plain": "Total is yes flag pada semua hockett assessments dengan syarat hockett feature adalah hockett feature ID"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "Untuk setiap hockett assessment, name dihitung sebagai language candidate, diikuti “ / ”, diikuti hockett feature.",
+        "rule": "Untuk setiap hockett assessment, name dihitung sebagai language candidate name, diikuti “ / ”, diikuti hockett feature name.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name digabung dengan \" / \") digabung dengan hockett feature name"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "Untuk setiap hockett assessment, language candidate name diambil dari language candidate yang tertaut.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate digabung dengan \" / \") digabung dengan hockett feature"
+        "plain": "Name dari language candidate yang tertaut"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "Untuk setiap hockett assessment, hockett feature name diambil dari hockett feature yang tertaut.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name dari hockett feature yang tertaut"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -7422,12 +7930,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei hockett assessments il cui language candidate è questo"
+        "plain": "Conteggio dei hockett assessments il cui language candidate è language candidate ID"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -7448,12 +7956,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Somma di is yes flag su tutti i hockett assessments il cui language candidate è questo"
+        "plain": "Somma di is yes flag su tutti i hockett assessments il cui language candidate è language candidate ID"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -7598,12 +8106,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei hockett assessments il cui hockett feature è questo"
+        "plain": "Conteggio dei hockett assessments il cui hockett feature è hockett feature ID"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -7624,33 +8132,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Somma di is yes flag su tutti i hockett assessments il cui hockett feature è questo"
+        "plain": "Somma di is yes flag su tutti i hockett assessments il cui hockett feature è hockett feature ID"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "Un hockett assessment: name è calcolato come il language candidate, seguito da « / », seguito da il hockett feature.",
+        "rule": "Un hockett assessment: name è calcolato come il language candidate name, seguito da « / », seguito da il hockett feature name.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name unito a \" / \") unito a hockett feature name"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "Un hockett assessment: language candidate name — ripreso dal language candidate collegato.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate unito a \" / \") unito a hockett feature"
+        "plain": "Il name del language candidate collegato"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "Un hockett assessment: hockett feature name — ripreso dal hockett feature collegato.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il name del hockett feature collegato"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -8021,12 +8581,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Language candidate が このレコード である「hockett assessments」の件数"
+        "plain": "Language candidate が language candidate ID である「hockett assessments」の件数"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -8047,12 +8607,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Language candidate が このレコード であるすべての「hockett assessments」にわたる is yes flag の合計"
+        "plain": "Language candidate が language candidate ID であるすべての「hockett assessments」にわたる is yes flag の合計"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -8197,12 +8757,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Hockett feature が このレコード である「hockett assessments」の件数"
+        "plain": "Hockett feature が hockett feature ID である「hockett assessments」の件数"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -8223,33 +8783,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Hockett feature が このレコード であるすべての「hockett assessments」にわたる is yes flag の合計"
+        "plain": "Hockett feature が hockett feature ID であるすべての「hockett assessments」にわたる is yes flag の合計"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "hockett assessmentの「name」は language candidate、続いて 「 / 」、続いて hockett feature として計算されます。",
+        "rule": "hockett assessmentの「name」は language candidate name、続いて 「 / 」、続いて hockett feature name として計算されます。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name と \" / \" を連結) と hockett feature name を連結"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "hockett assessmentの「language candidate name」— リンクされた「language candidate」から取得されます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate と \" / \" を連結) と hockett feature を連結"
+        "plain": "リンクされた「language candidate」の name"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "hockett assessmentの「hockett feature name」— リンクされた「hockett feature」から取得されます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「hockett feature」の name"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -8620,12 +9232,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "조건(language candidate 값이 이 레코드임)에 맞는 hockett assessments 레코드의 개수"
+        "plain": "조건(language candidate 값이 language candidate ID임)에 맞는 hockett assessments 레코드의 개수"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -8646,12 +9258,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "조건(language candidate 값이 이 레코드임)에 맞는 모든 hockett assessments 레코드의 is yes flag 합계"
+        "plain": "조건(language candidate 값이 language candidate ID임)에 맞는 모든 hockett assessments 레코드의 is yes flag 합계"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -8796,12 +9408,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "조건(hockett feature 값이 이 레코드임)에 맞는 hockett assessments 레코드의 개수"
+        "plain": "조건(hockett feature 값이 hockett feature ID임)에 맞는 hockett assessments 레코드의 개수"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -8822,33 +9434,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "조건(hockett feature 값이 이 레코드임)에 맞는 모든 hockett assessments 레코드의 is yes flag 합계"
+        "plain": "조건(hockett feature 값이 hockett feature ID임)에 맞는 모든 hockett assessments 레코드의 is yes flag 합계"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "‘hockett assessment’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘language candidate’, 이어서 “ / ”, 이어서 ‘hockett feature’.",
+        "rule": "‘hockett assessment’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘language candidate name’, 이어서 “ / ”, 이어서 ‘hockett feature name’.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name 뒤에 \" / \" 연결한 결과) 뒤에 hockett feature name 연결한 결과"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "‘hockett assessment’ 레코드의 ‘language candidate name’ 값은 연결된 ‘language candidate’ 레코드에서 가져옵니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate 뒤에 \" / \" 연결한 결과) 뒤에 hockett feature 연결한 결과"
+        "plain": "연결된 language candidate 레코드의 name"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "‘hockett assessment’ 레코드의 ‘hockett feature name’ 값은 연결된 ‘hockett feature’ 레코드에서 가져옵니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 hockett feature 레코드의 name"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -9219,12 +9883,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Aantal hockett assessments waarvan language candidate is deze"
+        "plain": "Aantal hockett assessments waarvan language candidate is language candidate ID"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -9245,12 +9909,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Som van is yes flag over alle hockett assessments waarvan language candidate is deze"
+        "plain": "Som van is yes flag over alle hockett assessments waarvan language candidate is language candidate ID"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -9395,12 +10059,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Aantal hockett assessments waarvan hockett feature is deze"
+        "plain": "Aantal hockett assessments waarvan hockett feature is hockett feature ID"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -9421,33 +10085,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Som van is yes flag over alle hockett assessments waarvan hockett feature is deze"
+        "plain": "Som van is yes flag over alle hockett assessments waarvan hockett feature is hockett feature ID"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "Een hockett assessment: name wordt berekend als de language candidate, gevolgd door ‘ / ’, gevolgd door de hockett feature.",
+        "rule": "Een hockett assessment: name wordt berekend als de language candidate name, gevolgd door ‘ / ’, gevolgd door de hockett feature name.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name samengevoegd met \" / \") samengevoegd met hockett feature name"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "Een hockett assessment: language candidate name — overgenomen van de gekoppelde language candidate.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate samengevoegd met \" / \") samengevoegd met hockett feature"
+        "plain": "De name van de gekoppelde language candidate"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "Een hockett assessment: hockett feature name — overgenomen van de gekoppelde hockett feature.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De name van de gekoppelde hockett feature"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -9818,12 +10534,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Contagem de hockett assessments cujo language candidate é este"
+        "plain": "Contagem de hockett assessments cujo language candidate é language candidate ID"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -9844,12 +10560,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Soma de is yes flag entre todos os hockett assessments cujo language candidate é este"
+        "plain": "Soma de is yes flag entre todos os hockett assessments cujo language candidate é language candidate ID"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -9994,12 +10710,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Contagem de hockett assessments cujo hockett feature é este"
+        "plain": "Contagem de hockett assessments cujo hockett feature é hockett feature ID"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -10020,33 +10736,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Soma de is yes flag entre todos os hockett assessments cujo hockett feature é este"
+        "plain": "Soma de is yes flag entre todos os hockett assessments cujo hockett feature é hockett feature ID"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "Um hockett assessment: name é calculado como o language candidate, seguido de “ / ”, seguido de o hockett feature.",
+        "rule": "Um hockett assessment: name é calculado como o language candidate name, seguido de “ / ”, seguido de o hockett feature name.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name unido a \" / \") unido a hockett feature name"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "Um hockett assessment: language candidate name — obtido do language candidate vinculado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate unido a \" / \") unido a hockett feature"
+        "plain": "O name do language candidate vinculado"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "Um hockett assessment: hockett feature name — obtido do hockett feature vinculado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O name do hockett feature vinculado"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -10417,12 +11185,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Число «hockett assessments», у которых language candidate равно эта запись"
+        "plain": "Число «hockett assessments», у которых language candidate равно language candidate ID"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -10443,12 +11211,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Сумма is yes flag по всем «hockett assessments», у которых language candidate равно эта запись"
+        "plain": "Сумма is yes flag по всем «hockett assessments», у которых language candidate равно language candidate ID"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -10593,12 +11361,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Число «hockett assessments», у которых hockett feature равно эта запись"
+        "plain": "Число «hockett assessments», у которых hockett feature равно hockett feature ID"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -10619,33 +11387,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Сумма is yes flag по всем «hockett assessments», у которых hockett feature равно эта запись"
+        "plain": "Сумма is yes flag по всем «hockett assessments», у которых hockett feature равно hockett feature ID"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "Hockett assessment: «name» вычисляется как language candidate, затем « / », затем hockett feature.",
+        "rule": "Hockett assessment: «name» вычисляется как language candidate name, затем « / », затем hockett feature name.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name соединено с \" / \") соединено с hockett feature name"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "Hockett assessment: «language candidate name» — берётся из связанного «language candidate».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate соединено с \" / \") соединено с hockett feature"
+        "plain": "Name связанного «language candidate»"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "Hockett assessment: «hockett feature name» — берётся из связанного «hockett feature».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name связанного «hockett feature»"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -11016,12 +11836,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Language candidate değeri bu kayıt olan hockett assessments kayıtlarının sayısı"
+        "plain": "Language candidate değeri language candidate ID olan hockett assessments kayıtlarının sayısı"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -11042,12 +11862,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Language candidate değeri bu kayıt olan tüm hockett assessments kayıtlarındaki is yes flag değerlerinin toplamı"
+        "plain": "Language candidate değeri language candidate ID olan tüm hockett assessments kayıtlarındaki is yes flag değerlerinin toplamı"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -11192,12 +12012,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Hockett feature değeri bu kayıt olan hockett assessments kayıtlarının sayısı"
+        "plain": "Hockett feature değeri hockett feature ID olan hockett assessments kayıtlarının sayısı"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -11218,33 +12038,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Hockett feature değeri bu kayıt olan tüm hockett assessments kayıtlarındaki is yes flag değerlerinin toplamı"
+        "plain": "Hockett feature değeri hockett feature ID olan tüm hockett assessments kayıtlarındaki is yes flag değerlerinin toplamı"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "“hockett assessment” kaydının “name” alanı, “language candidate” alanı, ardından “ / ”, ardından “hockett feature” alanı olarak hesaplanır.",
+        "rule": "“hockett assessment” kaydının “name” alanı, “language candidate name” alanı, ardından “ / ”, ardından “hockett feature name” alanı olarak hesaplanır.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name ile \" / \" birleşimi) ile hockett feature name birleşimi"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "“hockett assessment” kaydının “language candidate name” alanı, “language candidate” alanı üzerinden bağlı kayıttan alınır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate ile \" / \" birleşimi) ile hockett feature birleşimi"
+        "plain": "Bağlı language candidate kaydının name değeri"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "“hockett assessment” kaydının “hockett feature name” alanı, “hockett feature” alanı üzerinden bağlı kayıttan alınır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı hockett feature kaydının name değeri"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -11615,12 +12487,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Số lượng hockett assessments có language candidate là bản ghi này"
+        "plain": "Số lượng hockett assessments có language candidate là language candidate ID"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -11641,12 +12513,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Tổng is yes flag trên tất cả hockett assessments có language candidate là bản ghi này"
+        "plain": "Tổng is yes flag trên tất cả hockett assessments có language candidate là language candidate ID"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -11791,12 +12663,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Số lượng hockett assessments có hockett feature là bản ghi này"
+        "plain": "Số lượng hockett assessments có hockett feature là hockett feature ID"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -11817,33 +12689,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Tổng is yes flag trên tất cả hockett assessments có hockett feature là bản ghi này"
+        "plain": "Tổng is yes flag trên tất cả hockett assessments có hockett feature là hockett feature ID"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "Trường “name” của mỗi hockett assessment được tính bằng language candidate, tiếp theo là “ / ”, tiếp theo là hockett feature.",
+        "rule": "Trường “name” của mỗi hockett assessment được tính bằng language candidate name, tiếp theo là “ / ”, tiếp theo là hockett feature name.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name nối với \" / \") nối với hockett feature name"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "Trường “language candidate name” của mỗi hockett assessment được lấy từ bản ghi liên kết qua trường “language candidate”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate nối với \" / \") nối với hockett feature"
+        "plain": "Name của bản ghi liên kết qua language candidate"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "Trường “hockett feature name” của mỗi hockett assessment được lấy từ bản ghi liên kết qua trường “hockett feature”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name của bản ghi liên kết qua hockett feature"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -12214,12 +13138,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "Language candidate为本记录的“hockett assessments”的数量"
+        "plain": "Language candidate为language candidate ID的“hockett assessments”的数量"
       },
       "LanguageCandidates.HockettYesCount": {
         "table": "LanguageCandidates",
@@ -12240,12 +13164,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "LanguageCandidates",
-            "field": "Name",
-            "label": "name"
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "所有language candidate为本记录的“hockett assessments”的is yes flag的总和"
+        "plain": "所有language candidate为language candidate ID的“hockett assessments”的is yes flag的总和"
       },
       "LanguageCandidates.IsHockettAssessed": {
         "table": "LanguageCandidates",
@@ -12390,12 +13314,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "Hockett feature为本记录的“hockett assessments”的数量"
+        "plain": "Hockett feature为hockett feature ID的“hockett assessments”的数量"
       },
       "HockettFeatures.YesCount": {
         "table": "HockettFeatures",
@@ -12416,33 +13340,85 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "HockettFeatures",
-            "field": "Name",
-            "label": "name"
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
           }
         ],
         "structure": null,
-        "plain": "所有hockett feature为本记录的“hockett assessments”的is yes flag的总和"
+        "plain": "所有hockett feature为hockett feature ID的“hockett assessments”的is yes flag的总和"
       },
       "HockettAssessments.Name": {
         "table": "HockettAssessments",
         "field": "Name",
         "kind": "formula",
-        "rule": "hockett assessment的“name”按 language candidate,接着是“ / ”,接着是hockett feature 计算。",
+        "rule": "hockett assessment的“name”按 language candidate name,接着是“ / ”,接着是hockett feature name 计算。",
         "mechanical": false,
         "refs": [
+          {
+            "table": "HockettAssessments",
+            "field": "LanguageCandidateName",
+            "label": "language candidate name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeatureName",
+            "label": "hockett feature name"
+          }
+        ],
+        "structure": null,
+        "plain": "(language candidate name与\" / \"拼接)与hockett feature name拼接"
+      },
+      "HockettAssessments.LanguageCandidateName": {
+        "table": "HockettAssessments",
+        "field": "LanguageCandidateName",
+        "kind": "lookup",
+        "rule": "hockett assessment的“language candidate name”——取自所关联的“language candidate”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "LanguageCandidates",
+            "field": "Name",
+            "label": "name"
+          },
           {
             "table": "HockettAssessments",
             "field": "LanguageCandidate",
             "label": "language candidate"
           },
           {
-            "table": "HockettAssessments",
-            "field": "HockettFeature",
-            "label": "hockett feature"
+            "table": "LanguageCandidates",
+            "field": "LanguageCandidateId",
+            "label": "language candidate ID"
           }
         ],
         "structure": null,
-        "plain": "(language candidate与\" / \"拼接)与hockett feature拼接"
+        "plain": "所关联的“language candidate”的name"
+      },
+      "HockettAssessments.HockettFeatureName": {
+        "table": "HockettAssessments",
+        "field": "HockettFeatureName",
+        "kind": "lookup",
+        "rule": "hockett assessment的“hockett feature name”——取自所关联的“hockett feature”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "HockettFeatures",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "HockettAssessments",
+            "field": "HockettFeature",
+            "label": "hockett feature"
+          },
+          {
+            "table": "HockettFeatures",
+            "field": "HockettFeatureId",
+            "label": "hockett feature ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“hockett feature”的name"
       },
       "HockettAssessments.IsYesFlag": {
         "table": "HockettAssessments",
@@ -12500,4 +13476,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBCustomizations": "ERB customization"
     }
   }
-}, stamp: "2b0a4a60eed2c56c" };
+}, stamp: "25dff10c029d748e" };

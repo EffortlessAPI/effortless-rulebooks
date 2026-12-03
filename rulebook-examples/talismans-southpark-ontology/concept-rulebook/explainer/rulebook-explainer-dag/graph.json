@@ -160,6 +160,13 @@
         "nullable": true,
         "Description": "The portrait drawn for this thing; set when its name matches a portrait alias.",
         "RelatedTo": "Portraits"
+      },
+      {
+        "name": "SubClassOf",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here."
       }
     ],
     "data": [
@@ -167,43 +174,50 @@
         "ThingId": "Marvin",
         "Label": "Marvin",
         "SortOrder": 1,
-        "Portrait": "Marvin"
+        "Portrait": "Marvin",
+        "SubClassOf": null
       },
       {
         "ThingId": "Randy",
         "Label": "Randy",
         "SortOrder": 2,
-        "Portrait": "Randy"
+        "Portrait": "Randy",
+        "SubClassOf": null
       },
       {
         "ThingId": "Sharon",
         "Label": "Sharon",
         "SortOrder": 3,
-        "Portrait": "Sharon"
+        "Portrait": "Sharon",
+        "SubClassOf": null
       },
       {
         "ThingId": "Stan",
         "Label": "Stan",
         "SortOrder": 4,
-        "Portrait": "Stan"
+        "Portrait": "Stan",
+        "SubClassOf": null
       },
       {
         "ThingId": "Shelly",
         "Label": "Shelly",
         "SortOrder": 5,
-        "Portrait": "Shelly"
+        "Portrait": "Shelly",
+        "SubClassOf": null
       },
       {
         "ThingId": "Kyle",
         "Label": "Kyle",
         "SortOrder": 6,
-        "Portrait": "Kyle"
+        "Portrait": "Kyle",
+        "SubClassOf": null
       },
       {
         "ThingId": "SouthParkElementary",
         "Label": "South Park Elementary",
         "SortOrder": 7,
-        "Portrait": "SouthParkElementary"
+        "Portrait": "SouthParkElementary",
+        "SubClassOf": null
       }
     ]
   },
@@ -852,6 +866,13 @@
         "RelatedTo": "Portraits"
       },
       {
+        "name": "SubClassOf",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here."
+      },
+      {
         "name": "IsUserAddable",
         "datatype": "boolean",
         "type": "raw",
@@ -955,6 +976,7 @@
         "SortOrder": null,
         "Label": null,
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -980,6 +1002,7 @@
         "SortOrder": 8,
         "Label": "Person",
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1005,6 +1028,7 @@
         "SortOrder": 9,
         "Label": "School",
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1030,6 +1054,7 @@
         "SortOrder": 1,
         "Label": "is parent of",
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -1055,6 +1080,7 @@
         "SortOrder": 2,
         "Label": "is child of",
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -1080,6 +1106,7 @@
         "SortOrder": 3,
         "Label": "is spouse of",
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": true,
         "IsSymmetric": true,
         "IsTransitive": false,
@@ -1105,6 +1132,7 @@
         "SortOrder": 4,
         "Label": "is friend of",
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": true,
         "IsSymmetric": true,
         "IsTransitive": false,
@@ -1130,6 +1158,7 @@
         "SortOrder": 5,
         "Label": "attends",
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -1155,6 +1184,7 @@
         "SortOrder": 6,
         "Label": "has age",
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -1180,6 +1210,7 @@
         "SortOrder": 9,
         "Label": "is grandparent of",
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": false,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -1205,6 +1236,7 @@
         "SortOrder": 11,
         "Label": "is ancestor of",
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": false,
         "IsSymmetric": false,
         "IsTransitive": true,
@@ -1230,6 +1262,7 @@
         "SortOrder": null,
         "Label": null,
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1255,6 +1288,7 @@
         "SortOrder": null,
         "Label": null,
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1280,6 +1314,7 @@
         "SortOrder": null,
         "Label": null,
         "Portrait": null,
+        "SubClassOf": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1536,6 +1571,30 @@
         "Datatype": "string",
         "IsPrimaryKey": false,
         "Description": "The portrait drawn for this thing; set when its name matches a portrait alias.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null
+      },
+      {
+        "ERBFieldId": "Things.SubClassOf",
+        "ERBTable": "Things",
+        "FieldName": "SubClassOf",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.",
         "Label": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
@@ -2760,6 +2819,30 @@
         "Datatype": "string",
         "IsPrimaryKey": false,
         "Description": "For a class: The portrait drawn for this thing; set when its name matches a portrait alias.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null
+      },
+      {
+        "ERBFieldId": "ERBTables.SubClassOf",
+        "ERBTable": "ERBTables",
+        "FieldName": "SubClassOf",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.",
         "Label": null,
         "IsUserAddable": null,
         "IsSymmetric": null,

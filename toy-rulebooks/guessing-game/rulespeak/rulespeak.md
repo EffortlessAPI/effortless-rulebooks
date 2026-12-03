@@ -15,10 +15,10 @@ _Number-guessing game tracking guesses, hints, and best-score records per player
 | 名称 | A defined attribute. | — |
 | Edges | A defined attribute. | — |
 | 边的类型 | Computed as the value matched against the 边的数量: “空” when it is 0; “点” when it is 1; “线” when it is 2; “三角形” when it is 3; “正方形” when it is 4; otherwise “--”. | — |
-| 边标签 | An empty string. | _Multi-value display string of the child edges' values (seeded; one entry per edge, ordered by label)._ |
-| 边长 | An empty string. | _Multi-value display string of the child edges' values (seeded; one entry per edge, ordered by label)._ |
+| 边标签 | The 标签 of the matching 边, joined together. | _The 标签 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids._ |
+| 边长 | The 长度 of the matching 边, joined together. | _The 长度 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids._ |
 | 边的数量 | The number of 边 related to the 形状. | — |
-| 边角 | An empty string. | _Multi-value display string of the child edges' values (seeded; one entry per edge, ordered by label)._ |
+| 边角 | The 角度 of the matching 边, joined together. | _The 角度 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids._ |
 | 角度总和 | The total 角度 across the 边 related to the 形状. | — |
 | 最大边长 | The total 长度 across the 边 related to the 形状. | — |
 | 非斜边角度总和 | The total 长度平方 across the 边 related to the 形状. | — |
@@ -85,10 +85,10 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | ID | Declarative rule |
 |----|------------------|
 | **DR-1 边的类型** | A 形状's 边的类型 is computed as the value matched against the 边的数量: “空” when it is 0; “点” when it is 1; “线” when it is 2; “三角形” when it is 3; “正方形” when it is 4; otherwise “--”. |
-| **DR-2 边标签** | A 形状's 边标签 is an empty string. |
-| **DR-3 边长** | A 形状's 边长 is an empty string. |
+| **DR-2 边标签** | A 形状's 边标签 is the 标签 of the matching 边, joined together. |
+| **DR-3 边长** | A 形状's 边长 is the 长度 of the matching 边, joined together. |
 | **DR-4 边的数量** | A 形状's 边的数量 is the number of 边 related to the 形状. |
-| **DR-5 边角** | A 形状's 边角 is an empty string. |
+| **DR-5 边角** | A 形状's 边角 is the 角度 of the matching 边, joined together. |
 | **DR-6 角度总和** | A 形状's 角度总和 is the total 角度 across the 边 related to the 形状. |
 | **DR-7 最大边长** | A 形状's 最大边长 is the total 长度 across the 边 related to the 形状. |
 | **DR-8 非斜边角度总和** | A 形状's 非斜边角度总和 is the total 长度平方 across the 边 related to the 形状. |
@@ -108,10 +108,10 @@ the same logic the rulebook stores, written for a business reader._
 | Schema element | Kind | Expression |
 |----------------|------|------------|
 | **形状.边的类型** | formula | `Switch(边的数量, 0, "空", 1, "点", 2, "线", 3, "三角形", 4, "正方形", "--")` |
-| **形状.边标签** | lookup | — |
-| **形状.边长** | lookup | — |
+| **形状.边标签** | rollup | `Arrayjoin(边.标签, 边.形状, 形状.形状Id)` |
+| **形状.边长** | rollup | `Arrayjoin(边.长度, 边.形状, 形状.形状Id)` |
 | **形状.边的数量** | rollup | `Count(边 via 形状)` |
-| **形状.边角** | lookup | — |
+| **形状.边角** | rollup | `Arrayjoin(边.角度, 边.形状, 形状.形状Id)` |
 | **形状.角度总和** | rollup | `Sum(边.角度 via 形状)` |
 | **形状.最大边长** | rollup | `Sum(边.长度 via 形状)` |
 | **形状.非斜边角度总和** | rollup | `Sum(边.长度平方 via 形状)` |

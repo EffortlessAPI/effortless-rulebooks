@@ -25,7 +25,7 @@ _Local LLM + RAG pipeline filtering jobs across boards using semantic search._
 
 | Name | Description | Is Enabled | Max Pages | Is Headless | Browser Channel | Job Listings ƒ |
 |---|---|---|---|---|---|---|
-| ZipRecruiter | Primary board. Uses Next.js SERP structure. Full adapter implemented. | true | 3 | true | — | 0 |
+| ZipRecruiter | Primary board. Uses Next.js SERP structure. Full adapter implemented. | true | 3 | true | — | 5 |
 | Indeed | High-volume general board. Adapter planned. | false | 3 | true | — | 0 |
 | LinkedIn | Overnight mode recommended. Stealth browsing, throttled requests. Stricter bot detection. | false | 2 | false | msedge | 0 |
 
@@ -108,7 +108,7 @@ _ƒ marks a computed column._
 
 | Name | Description | File Path | Indexed At | Resume Sections ƒ | Search Runs ƒ |
 |---|---|---|---|---|---|
-| Platform Engineer - 2026 Q1 | Emphasizes distributed systems, platform architecture, and AI/ML infrastructure. Targets staff+ IC and architect roles. | data/resume.md | 2026-04-01T07:45:00Z | 4 | 0 |
+| Platform Engineer - 2026 Q1 | Emphasizes distributed systems, platform architecture, and AI/ML infrastructure. Targets staff+ IC and architect roles. | data/resume.md | 2026-04-01T07:45:00Z | 8 | 1 |
 
 _ƒ marks a computed column._
 
@@ -160,6 +160,17 @@ _ƒ marks a computed column._
 | Resume Name | Taken from the linked resume. | _Display name of the resume used for this run._ |
 | Score Results | The number of score results related to the search run. | _Count of score results produced in this run._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name | Run Date | Archetype Weight | Fit Weight | History Weight | Comp Weight | Negative Weight | Culture Weight | Base Salary | Min Score Threshold | Disqualify on Llm Flag | Total Found | Total Scored | Total Excluded | Total Deduplicated | Failed Listings | Resume Name ƒ | Score Results ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-04-01 Morning Run | 2026-04-01T08:00:00Z | 0.25 | 0.25 | 0.15 | 0.15 | 0.1 | 0.1 | 220000 | 0.45 | true | 6 | 6 | 1 | 1 | 0 | Platform Engineer - 2026 Q1 | 6 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Job Listing** | A job listing is identified by its name and is related to a job board. | — |
@@ -178,6 +189,19 @@ _ƒ marks a computed column._
 | Job Board Name | Taken from the linked job board. | _Display name of the source job board._ |
 | Score Results | The number of score results related to the job listing. | _Number of times this listing has been scored across search runs._ |
 | Decisions | The number of decisions related to the job listing. | _Number of decisions recorded for this listing._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name | External ID | Company | Location | URL | Full Text | Posted At | Comp Min | Comp Max | Comp Source | Comp Text | Job Board Name ƒ | Score Results ƒ | Decisions ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Staff Platform Engineer | a1 | Acme Cloud | Remote | https://ziprecruiter.com/jobs/a1 | Staff Platform Engineer at Acme Cloud. Build distributed systems, design platform architecture, mentor teams. Kubernetes, Go, gRPC. Direct hire, full-time with equity. | 2026-03-28 | 200000 | 240000 | employer | $200,000 - $240,000/year | ZipRecruiter | 1 | 1 |
+| Principal ML Engineer | b2 | TechVentures Staffing | New York, NY | https://ziprecruiter.com/jobs/b2 | Principal ML Engineer. Build training pipelines, model serving infrastructure. W2 through TechVentures Staffing on behalf of unnamed Fortune 500 client. 6-month contract-to-hire. | 2026-03-29 | 190000 | 230000 | employer | $190,000 - $230,000/year | ZipRecruiter | 1 | 1 |
+| Junior Frontend Developer | c3 | SmallShop Inc | Austin, TX | https://ziprecruiter.com/jobs/c3 | Junior Frontend Developer. Build landing pages with WordPress and React. Entry-level, 0-2 years experience. Basic CRUD applications. | 2026-03-30 | 55000 | 75000 | employer | $55,000 - $75,000/year | ZipRecruiter | 1 | 0 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -199,6 +223,19 @@ _ƒ marks a computed column._
 | Search Run Name | Taken from the linked search run. | _Label of the parent search run._ |
 | Company | Taken from the linked job listing. | _Company name from the scored listing._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Fit Score | Archetype Score | History Score | Comp Score | Negative Score | Culture Score | Is Disqualified | Disqualifier Reason | Final Score ƒ | Duplicate Boards | Job Listing Name ƒ | Search Run Name ƒ | Company ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Staff Platform Engineer - 2026-04-01 Morning Run | 0.88 | 0.92 | 0.75 | 0.95 | 0.05 | 0.85 | false | — | 4.3 | — | Staff Platform Engineer | 2026-04-01 Morning Run | Acme Cloud |
+| Principal ML Engineer - 2026-04-01 Morning Run | 0.82 | 0.78 | 0.65 | 0.85 | 0.15 | 0.6 | true | Staffing agency (W2 through third party). Contract-to-hire, not direct employment. | 0.0 | — | Principal ML Engineer | 2026-04-01 Morning Run | TechVentures Staffing |
+| Junior Frontend Developer - 2026-04-01 Morning Run | 0.15 | 0.1 | 0.05 | 0.0 | 0.8 | 0.1 | false | — | 0.0 | — | Junior Frontend Developer | 2026-04-01 Morning Run | SmallShop Inc |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Decision** | A decision is identified by its name and is related to a job listing. | — |
@@ -211,6 +248,19 @@ _ƒ marks a computed column._
 | Job Listing Name | Taken from the linked job listing. | _Title of the decided job listing._ |
 | Company | Taken from the linked job listing. | _Company name from the decided listing._ |
 | Board | The job board of the decision's job listing. | _Job board the decided listing came from._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Verdict | Reason | Recorded At | Is Scoring Signal ƒ | Job Listing Name ƒ | Company ƒ | Board ƒ |
+|---|---|---|---|---|---|---|---|
+| YES: Staff Platform Engineer | yes | Perfect archetype match. Direct hire, strong comp, platform scope. | 2026-04-01T09:15:00Z | true | Staff Platform Engineer | Acme Cloud | ziprecruiter |
+| NO: Principal ML Engineer | no | Staffing agency. Contract-to-hire is a dealbreaker. | 2026-04-01T09:20:00Z | false | Principal ML Engineer | TechVentures Staffing | ziprecruiter |
+| MAYBE: AI Infrastructure Lead | maybe | Great role but hybrid in SF. Need to check if fully remote is negotiable. | 2026-04-01T09:25:00Z | false | AI Infrastructure Lead | DeepTech AI | ziprecruiter |
+
+_ƒ marks a computed column._
+
+</details>
 
 ## 2 Fact Types
 

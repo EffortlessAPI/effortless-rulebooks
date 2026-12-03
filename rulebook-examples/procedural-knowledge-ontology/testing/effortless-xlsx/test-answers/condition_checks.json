@@ -17,7 +17,7 @@
     "failed_check_requirement_key": null,
     "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null,
-    "is_scored_breach": null
+    "is_scored_breach": false
   },
   {
     "condition_check_id": "cc-0708-07-locks",
@@ -33,11 +33,11 @@
     "is_violated_invariant": false,
     "failed_precondition_execution_key": null,
     "violated_invariant_execution_key": null,
-    "enforced_requirement": null,
+    "enforced_requirement": "req-loto-personal-lock",
     "failed_check_requirement_key": null,
-    "enforced_requirement_is_computed": null,
-    "enforced_requirement_statement": null,
-    "is_scored_breach": null
+    "enforced_requirement_is_computed": false,
+    "enforced_requirement_statement": "Every person working on the machine applies and removes their own lock.",
+    "is_scored_breach": false
   },
   {
     "condition_check_id": "cc-0708-07-zero",
@@ -53,11 +53,11 @@
     "is_violated_invariant": false,
     "failed_precondition_execution_key": null,
     "violated_invariant_execution_key": null,
-    "enforced_requirement": null,
+    "enforced_requirement": "req-loto-zero-energy",
     "failed_check_requirement_key": null,
-    "enforced_requirement_is_computed": null,
-    "enforced_requirement_statement": null,
-    "is_scored_breach": null
+    "enforced_requirement_is_computed": false,
+    "enforced_requirement_statement": "No maintenance starts until zero energy is verified at every isolation point.",
+    "is_scored_breach": false
   },
   {
     "condition_check_id": "cc-0709-03-notified",
@@ -77,14 +77,14 @@
     "failed_check_requirement_key": null,
     "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null,
-    "is_scored_breach": null
+    "is_scored_breach": false
   },
   {
     "condition_check_id": "cc-0709-07-locks",
     "step_execution": "se-loto0709-07",
     "step_condition": "cond-loto07-inv-locks",
     "held": false,
-    "checked_at": "2026-07-10 06:30:00",
+    "checked_at": "2026-07-10 07:30:00",
     "checked_by_agent": "ken-watanabe",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConditionCheck",
     "name": "se-loto0709-07 / cond-loto07-inv-locks",
@@ -93,11 +93,11 @@
     "is_violated_invariant": true,
     "failed_precondition_execution_key": null,
     "violated_invariant_execution_key": "se-loto0709-07",
-    "enforced_requirement": null,
-    "failed_check_requirement_key": null,
-    "enforced_requirement_is_computed": null,
-    "enforced_requirement_statement": null,
-    "is_scored_breach": null
+    "enforced_requirement": "req-loto-personal-lock",
+    "failed_check_requirement_key": "req-loto-personal-lock",
+    "enforced_requirement_is_computed": false,
+    "enforced_requirement_statement": "Every person working on the machine applies and removes their own lock.",
+    "is_scored_breach": false
   },
   {
     "condition_check_id": "cc-0709-07-zero",
@@ -113,11 +113,11 @@
     "is_violated_invariant": false,
     "failed_precondition_execution_key": "se-loto0709-07",
     "violated_invariant_execution_key": null,
-    "enforced_requirement": null,
-    "failed_check_requirement_key": null,
-    "enforced_requirement_is_computed": null,
-    "enforced_requirement_statement": null,
-    "is_scored_breach": null
+    "enforced_requirement": "req-loto-zero-energy",
+    "failed_check_requirement_key": "req-loto-zero-energy",
+    "enforced_requirement_is_computed": false,
+    "enforced_requirement_statement": "No maintenance starts until zero energy is verified at every isolation point.",
+    "is_scored_breach": false
   },
   {
     "condition_check_id": "cc-dep0301-04-approved",
@@ -137,6 +137,6 @@
     "failed_check_requirement_key": null,
     "enforced_requirement_is_computed": null,
     "enforced_requirement_statement": null,
-    "is_scored_breach": null
+    "is_scored_breach": false
   }
 ]

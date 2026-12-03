@@ -2169,7 +2169,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": "representative-example",
         "Name": "audit-c-0002-2026-05-25t14-30-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 4475
+        "EntryAgeHours": 4590
       },
       {
         "AuditLogEntrieId": "audit-0002-scheduled",
@@ -2187,7 +2187,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": "manager-example",
         "Name": "audit-c-0002-2026-05-26t09-10-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 4456
+        "EntryAgeHours": 4572
       },
       {
         "AuditLogEntrieId": "audit-0003-dismissed",
@@ -2205,7 +2205,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": "manager-example",
         "Name": "audit-c-0003-2026-04-15t15-00-00-review-decision",
         "IsOverrideAction": false,
-        "EntryAgeHours": 5434
+        "EntryAgeHours": 5550
       },
       {
         "AuditLogEntrieId": "audit-0003-notowed-override",
@@ -2223,7 +2223,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": "admin-example",
         "Name": "audit-c-0003-2026-04-15t15-05-00-override",
         "IsOverrideAction": true,
-        "EntryAgeHours": 5434
+        "EntryAgeHours": 5550
       },
       {
         "AuditLogEntrieId": "audit-0005-paid",
@@ -2241,7 +2241,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": "representative-example",
         "Name": "audit-c-0005-2026-05-18t19-22-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 4638
+        "EntryAgeHours": 4753
       },
       {
         "AuditLogEntrieId": "audit-0004-late",
@@ -2258,7 +2258,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": null,
         "Name": "audit-c-0004-2026-03-01t00-00-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 6529
+        "EntryAgeHours": 6645
       },
       {
         "AuditLogEntrieId": "audit-0001-overdue",
@@ -2275,7 +2275,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedBy": null,
         "Name": "audit-c-0001-2026-05-22t00-00-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 4561
+        "EntryAgeHours": 4677
       }
     ]
   },
@@ -8435,7 +8435,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-06T12:00:00Z",
         "ModifiedBy": "admin-example",
         "Name": "wq-citations-tc-2026-0001",
-        "DueInDays": -189,
+        "DueInDays": -194,
         "IsOverdue": true,
         "UrgencyBucket": "urgent",
         "IsUrgent": true
@@ -8453,7 +8453,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-06T12:00:00Z",
         "ModifiedBy": "admin-example",
         "Name": "wq-citations-tc-2026-0006",
-        "DueInDays": -156,
+        "DueInDays": -161,
         "IsOverdue": true,
         "UrgencyBucket": "urgent",
         "IsUrgent": true
@@ -8471,7 +8471,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-06T12:00:00Z",
         "ModifiedBy": "admin-example",
         "Name": "wq-citations-tc-2026-0002",
-        "DueInDays": -160,
+        "DueInDays": -165,
         "IsOverdue": true,
         "UrgencyBucket": "urgent",
         "IsUrgent": true
@@ -8489,7 +8489,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-06T12:00:00Z",
         "ModifiedBy": "admin-example",
         "Name": "wq-citations-tc-2026-0004",
-        "DueInDays": -226,
+        "DueInDays": -231,
         "IsOverdue": true,
         "UrgencyBucket": "urgent",
         "IsUrgent": true
@@ -9520,18 +9520,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "name": "FeatureCount",
         "datatype": "number",
-        "type": "calculated",
+        "type": "aggregation",
         "nullable": true,
         "Description": "Count of child ERBFeatures rows.",
-        "formula": "=COUNT({{ERBFeatures}})"
+        "formula": "=COUNTIFS(ERBFeatures!{{ERBPackage}}, ERBPackages!{{ERBPackageId}})"
       },
       {
         "name": "ShippedFeatureCount",
         "datatype": "number",
-        "type": "calculated",
+        "type": "aggregation",
         "nullable": true,
         "Description": "Count of child features with Status = SHIPPED.",
-        "formula": "=COUNTIF({{ERBFeatures.Status}}, \"shipped\")"
+        "formula": "=COUNTIFS(ERBFeatures!{{ERBPackage}}, ERBPackages!{{ERBPackageId}}, ERBFeatures!{{Status}}, \"shipped\")"
       },
       {
         "name": "CreatedAt",
@@ -9580,8 +9580,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SortOrder": 1,
         "IsKey": false,
         "Name": "citations",
-        "FeatureCount": 6,
-        "ShippedFeatureCount": 55
+        "FeatureCount": 16,
+        "ShippedFeatureCount": 11
       },
       {
         "ERBPackageId": "core",
@@ -9593,8 +9593,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SortOrder": 2,
         "IsKey": true,
         "Name": "core",
-        "FeatureCount": 6,
-        "ShippedFeatureCount": 55
+        "FeatureCount": 16,
+        "ShippedFeatureCount": 12
       },
       {
         "ERBPackageId": "platform-meta",
@@ -9606,8 +9606,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SortOrder": 3,
         "IsKey": true,
         "Name": "platform-meta",
-        "FeatureCount": 6,
-        "ShippedFeatureCount": 55
+        "FeatureCount": 19,
+        "ShippedFeatureCount": 15
       },
       {
         "ERBPackageId": "access-control",
@@ -9619,8 +9619,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SortOrder": 4,
         "IsKey": false,
         "Name": "access-control",
-        "FeatureCount": 6,
-        "ShippedFeatureCount": 55
+        "FeatureCount": 17,
+        "ShippedFeatureCount": 12
       },
       {
         "ERBPackageId": "state-machines",
@@ -9632,8 +9632,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SortOrder": 5,
         "IsKey": false,
         "Name": "state-machines",
-        "FeatureCount": 6,
-        "ShippedFeatureCount": 55
+        "FeatureCount": 3,
+        "ShippedFeatureCount": 2
       },
       {
         "ERBPackageId": "assistant",
@@ -9645,8 +9645,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "SortOrder": 6,
         "IsKey": false,
         "Name": "assistant",
-        "FeatureCount": 6,
-        "ShippedFeatureCount": 55
+        "FeatureCount": 4,
+        "ShippedFeatureCount": 3
       }
     ]
   },
@@ -30484,7 +30484,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ERBFieldId": "ERBPackages.FeatureCount",
         "ERBTable": "ERBPackages",
         "FieldName": "FeatureCount",
-        "FieldType": "calculated",
+        "FieldType": "aggregation",
         "Datatype": "number",
         "Description": "Count of child ERBFeatures rows.",
         "CreatedAt": "2026-06-07T00:00:00Z",
@@ -30515,7 +30515,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ERBFieldId": "ERBPackages.ShippedFeatureCount",
         "ERBTable": "ERBPackages",
         "FieldName": "ShippedFeatureCount",
-        "FieldType": "calculated",
+        "FieldType": "aggregation",
         "Datatype": "number",
         "Description": "Count of child features with Status = SHIPPED.",
         "CreatedAt": "2026-06-07T00:00:00Z",
@@ -48730,6 +48730,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValueType": "object",
         "StringValue": null,
         "JsonValue": "{\"version\": \"1\", \"claim-ref-source\": \"folder-slug\", \"manifest-filename\": \"claim-datapoints.json\", \"minimum-import-fields\": [\"client-name\", \"claim-number\"], \"llm\": {\"use-llm-parameter\": \"optional-on-transitions\", \"default\": false, \"fail-loud-without-key\": true, \"lazy-enrich-default\": true, \"rep-initiated-claim-update\": \"allowed-gated\"}, \"stale\": {\"definition\": \"per-file local.mtime < remote.mtime OR local missing\", \"computed-in\": \"rulebook-views\", \"workbench-window-days-default\": 14}, \"cache\": {\"layout\": \"{sftp-local-dir}/{claim-ref}/\", \"pull-granularity\": \"per-file\"}, \"sftp\": {\"remote-dir-poc\": \"/Examples\", \"remote-dir-production\": \"/LiveClaims\", \"port\": 8000}}"
+      },
+      {
+        "MetaKey": "answer-key-as-of",
+        "Name": "answer-key-as-of",
+        "ValueType": "string",
+        "StringValue": "2026-12-02T20:42:33Z",
+        "JsonValue": null
       }
     ]
   },
@@ -49259,7 +49266,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "type": "aggregation",
         "nullable": true,
         "Description": "Count of child TestExpectations.",
-        "formula": "=COUNT(TestExpectation!{{TestCase}}=TestCaseId)"
+        "formula": "=COUNTIFS(TestExpectation!{{TestCase}}, TestCase!{{TestCaseId}})"
       },
       {
         "name": "CreatedAt",
@@ -49309,7 +49316,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-citation-intake",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-driver-response",
@@ -49329,7 +49336,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-driver-response",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-citation-statemachine",
@@ -49349,7 +49356,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-citation-statemachine",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-contest-track",
@@ -49369,7 +49376,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-contest-track",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-payment-track",
@@ -49389,7 +49396,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-payment-track",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-license-points",
@@ -49409,7 +49416,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-license-points",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-jurisdiction-rules",
@@ -49429,7 +49436,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-jurisdiction-rules",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-hearing-scheduling",
@@ -49449,7 +49456,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-hearing-scheduling",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-payment-checkout",
@@ -49469,7 +49476,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-payment-checkout",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-work-queue",
@@ -49489,7 +49496,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-work-queue",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-audit-trail",
@@ -49509,7 +49516,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-audit-trail",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-ai-assistant",
@@ -49529,7 +49536,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-ai-assistant",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-glossary",
@@ -49549,7 +49556,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-glossary",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-business-rules-browser",
@@ -49569,7 +49576,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-business-rules-browser",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-jurisdiction-library",
@@ -49589,7 +49596,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-jurisdiction-library",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-multi-jurisdiction-dashboard",
@@ -49609,7 +49616,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-multi-jurisdiction-dashboard",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-roles-vocabulary",
@@ -49629,7 +49636,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-roles-vocabulary",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-role-permission-model",
@@ -49649,7 +49656,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-role-permission-model",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-table-where-policies",
@@ -49669,7 +49676,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-table-where-policies",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-role-specific-schemas",
@@ -49689,7 +49696,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-role-specific-schemas",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-enforced-crud-api",
@@ -49709,7 +49716,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-enforced-crud-api",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-rls-plan",
@@ -49729,7 +49736,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-rls-plan",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-api-endpoints",
@@ -49749,7 +49756,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-api-endpoints",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-schema-catalog",
@@ -49769,7 +49776,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-schema-catalog",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-state-machine-backbone",
@@ -49789,7 +49796,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-state-machine-backbone",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-work-queue",
@@ -49809,7 +49816,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-work-queue",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-feature-status-tracking",
@@ -49829,7 +49836,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-feature-status-tracking",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-build-pipeline",
@@ -49849,7 +49856,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-build-pipeline",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-magic-link-auth",
@@ -49869,7 +49876,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-magic-link-auth",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-roles-catalog-admin",
@@ -49889,7 +49896,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-roles-catalog-admin",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-app-users-directory",
@@ -49909,7 +49916,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-app-users-directory",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-admin-equivalent-access",
@@ -49929,7 +49936,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-admin-equivalent-access",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-role-url-worlds",
@@ -49949,7 +49956,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-role-url-worlds",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-role-impersonation",
@@ -49969,7 +49976,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-role-impersonation",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-default-crud-editor",
@@ -49989,7 +49996,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-default-crud-editor",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-table-where-policy-editor",
@@ -50009,7 +50016,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-table-where-policy-editor",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-field-crud-grid",
@@ -50029,7 +50036,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-field-crud-grid",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-redaction-sweep",
@@ -50049,7 +50056,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-redaction-sweep",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-redacted-projection",
@@ -50069,7 +50076,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-redacted-projection",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-derived-rls",
@@ -50089,7 +50096,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-derived-rls",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-live-identity",
@@ -50109,7 +50116,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-live-identity",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-route-designer",
@@ -50129,7 +50136,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-route-designer",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-live-sidebar",
@@ -50149,7 +50156,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-live-sidebar",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-pin-to-top",
@@ -50169,7 +50176,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-pin-to-top",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-route-galleries",
@@ -50189,7 +50196,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-route-galleries",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-route-access-gating",
@@ -50209,7 +50216,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-route-access-gating",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-nav-backed-pages",
@@ -50229,7 +50236,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-nav-backed-pages",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-dev-quick-connect",
@@ -50249,7 +50256,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-dev-quick-connect",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-unlicensed-reveal",
@@ -50269,7 +50276,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-unlicensed-reveal",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-save-to-rulebook",
@@ -50289,7 +50296,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-save-to-rulebook",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-drift-guard",
@@ -50309,7 +50316,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-drift-guard",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-config-export-scope",
@@ -50329,7 +50336,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-config-export-scope",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-permission-sync",
@@ -50349,7 +50356,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-permission-sync",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-endpoint-access-editor",
@@ -50369,7 +50376,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-endpoint-access-editor",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-package-toggle",
@@ -50389,7 +50396,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-package-toggle",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-package-licensing",
@@ -50409,7 +50416,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-package-licensing",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-feature-licensing",
@@ -50429,7 +50436,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-feature-licensing",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-table-route-licensing",
@@ -50449,7 +50456,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-table-route-licensing",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-table-catalog",
@@ -50469,7 +50476,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-table-catalog",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-fields-catalog",
@@ -50489,7 +50496,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-fields-catalog",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-explainer-dag",
@@ -50509,7 +50516,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-explainer-dag",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-feature-catalog-grid",
@@ -50529,7 +50536,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-feature-catalog-grid",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-feature-detail-editor",
@@ -50549,7 +50556,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-feature-detail-editor",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-feature-vocab-editors",
@@ -50569,7 +50576,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-feature-vocab-editors",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-feature-logo-system",
@@ -50589,7 +50596,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-feature-logo-system",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-glossary-admin",
@@ -50609,7 +50616,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-glossary-admin",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-business-rule-admin",
@@ -50629,7 +50636,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-business-rule-admin",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-site-branding",
@@ -50649,7 +50656,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-site-branding",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-global-ui-settings",
@@ -50669,7 +50676,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-global-ui-settings",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-state-machine-admin",
@@ -50689,7 +50696,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-state-machine-admin",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-claim-lifecycle-sim",
@@ -50709,7 +50716,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-claim-lifecycle-sim",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-as-portal-assistant",
@@ -50729,7 +50736,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-as-portal-assistant",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-as-cost-dashboard",
@@ -50749,7 +50756,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-as-cost-dashboard",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-as-cost-telemetry",
@@ -50769,7 +50776,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-as-cost-telemetry",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-as-ocr-cost-estimator",
@@ -50789,7 +50796,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-as-ocr-cost-estimator",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-citation-respond",
@@ -50809,7 +50816,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-respond",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-citation-request-hearing",
@@ -50829,7 +50836,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-request-hearing",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-hearing-schedule",
@@ -50849,7 +50856,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-hearing-schedule",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-hearing-record-outcome",
@@ -50869,7 +50876,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-hearing-record-outcome",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-payment-checkout",
@@ -50889,7 +50896,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-payment-checkout",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-jurisdiction-recompute",
@@ -50909,7 +50916,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-jurisdiction-recompute",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-work-queue-report",
@@ -50929,7 +50936,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-work-queue-report",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-assistant-ask",
@@ -50949,7 +50956,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-assistant-ask",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-collections-sweep",
@@ -50969,7 +50976,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-collections-sweep",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-citation-contest",
@@ -50989,7 +50996,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-contest",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-citation-withdraw-contest",
@@ -51009,7 +51016,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-withdraw-contest",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-hearing-reschedule",
@@ -51029,7 +51036,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-hearing-reschedule",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-hearing-prep",
@@ -51049,7 +51056,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-hearing-prep",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-determination-issue",
@@ -51069,7 +51076,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-determination-issue",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-determination-letter-generate",
@@ -51089,7 +51096,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-determination-letter-generate",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-citation-dismiss",
@@ -51109,7 +51116,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-dismiss",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-payment-refund",
@@ -51129,7 +51136,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-payment-refund",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-payment-plan-enroll",
@@ -51149,7 +51156,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-payment-plan-enroll",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-payment-plan-installment",
@@ -51169,7 +51176,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-payment-plan-installment",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-late-penalty-accrue",
@@ -51189,7 +51196,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-late-penalty-accrue",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-points-assess",
@@ -51209,7 +51216,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-points-assess",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-points-recompute",
@@ -51229,7 +51236,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-points-recompute",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-license-suspension-check",
@@ -51249,7 +51256,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-license-suspension-check",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-citation-import",
@@ -51269,7 +51276,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-import",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-citation-ocr",
@@ -51289,7 +51296,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-ocr",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-driver-lookup",
@@ -51309,7 +51316,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-driver-lookup",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-citation-advance-state",
@@ -51329,7 +51336,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-advance-state",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-ocr-cost-estimate",
@@ -51349,7 +51356,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-ocr-cost-estimate",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-cost-rollup",
@@ -51369,7 +51376,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-cost-rollup",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-deadline-report",
@@ -51389,7 +51396,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-deadline-report",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-case-timeline-report",
@@ -51409,7 +51416,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-case-timeline-report",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-config-save",
@@ -51429,7 +51436,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-config-save",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-config-drift-check",
@@ -51449,7 +51456,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-config-drift-check",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-package-toggle",
@@ -51469,7 +51476,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-package-toggle",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-feature-toggle-license",
@@ -51489,7 +51496,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-feature-toggle-license",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-impersonate-role",
@@ -51509,7 +51516,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-impersonate-role",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-citation-lifecycle--issued->responded",
@@ -51529,7 +51536,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-citation-lifecycle--issued->responded",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-citation-lifecycle--responded->incontest",
@@ -51549,7 +51556,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-citation-lifecycle--responded->incontest",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-citation-lifecycle--issued->adjudicated",
@@ -51569,7 +51576,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-citation-lifecycle--issued->adjudicated",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-citation-lifecycle--incontest->adjudicated",
@@ -51589,7 +51596,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-citation-lifecycle--incontest->adjudicated",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-citation-lifecycle--adjudicated->closed",
@@ -51609,7 +51616,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-citation-lifecycle--adjudicated->closed",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--notcontested->hearingrequested",
@@ -51629,7 +51636,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--notcontested->hearingrequested",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--hearingrequested->scheduled",
@@ -51649,7 +51656,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--hearingrequested->scheduled",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--scheduled->heard",
@@ -51669,7 +51676,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--scheduled->heard",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--pending->due",
@@ -51689,7 +51696,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--pending->due",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--due->paid",
@@ -51709,7 +51716,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--due->paid",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--due->late",
@@ -51729,7 +51736,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--due->late",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--late->collections",
@@ -51749,7 +51756,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--late->collections",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--pending->notowed",
@@ -51769,7 +51776,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--pending->notowed",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-license-track--valid->warning",
@@ -51789,7 +51796,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-license-track--valid->warning",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-license-track--warning->suspended",
@@ -51809,7 +51816,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-license-track--warning->suspended",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-citation-lifecycle--incontest->dismissed",
@@ -51830,7 +51837,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-citation-lifecycle--incontest->dismissed",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--hearingrequested->withdrawn",
@@ -51851,7 +51858,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--hearingrequested->withdrawn",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--scheduled->withdrawn",
@@ -51872,7 +51879,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--scheduled->withdrawn",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--heard->upheld",
@@ -51893,7 +51900,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--heard->upheld",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--heard->dismissed",
@@ -51914,7 +51921,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--heard->dismissed",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--heard->reduced",
@@ -51935,7 +51942,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--heard->reduced",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--collections->paid",
@@ -51956,7 +51963,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--collections->paid",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--paid->notowed",
@@ -51977,7 +51984,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--paid->notowed",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-license-track--valid->pointsassessed",
@@ -51998,7 +52005,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-license-track--valid->pointsassessed",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-license-track--pointsassessed->warning",
@@ -52019,7 +52026,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-license-track--pointsassessed->warning",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-license-track--suspended->reinstated",
@@ -52040,7 +52047,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-license-track--suspended->reinstated",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-rule-R1",
@@ -52059,7 +52066,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R1",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R2",
@@ -52078,7 +52085,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R2",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R3",
@@ -52097,7 +52104,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R3",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R10",
@@ -52116,7 +52123,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R10",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R11",
@@ -52135,7 +52142,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R11",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R12",
@@ -52154,7 +52161,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R12",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R13",
@@ -52173,7 +52180,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R13",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R20",
@@ -52192,7 +52199,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R20",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R21",
@@ -52211,7 +52218,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R21",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R22",
@@ -52230,7 +52237,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R22",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R23",
@@ -52249,7 +52256,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R23",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R30",
@@ -52268,7 +52275,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R30",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R31",
@@ -52287,7 +52294,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R31",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R40",
@@ -52306,7 +52313,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R40",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R50",
@@ -52325,7 +52332,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R50",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R51",
@@ -52344,7 +52351,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R51",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R60",
@@ -52363,7 +52370,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R60",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R70",
@@ -52382,7 +52389,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R70",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-INTAKE-01",
@@ -52401,7 +52408,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-INTAKE-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-INTAKE-02",
@@ -52420,7 +52427,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-INTAKE-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-INTAKE-03",
@@ -52439,7 +52446,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-INTAKE-03",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-DEADLINE-01",
@@ -52458,7 +52465,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-DEADLINE-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-CITATION-01",
@@ -52477,7 +52484,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-CITATION-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-CITATION-02",
@@ -52496,7 +52503,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-CITATION-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-CONTEST-01",
@@ -52515,7 +52522,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-CONTEST-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-CONTEST-02",
@@ -52534,7 +52541,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-CONTEST-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-CONTEST-03",
@@ -52553,7 +52560,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-CONTEST-03",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-HEARING-01",
@@ -52572,7 +52579,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-HEARING-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-HEARING-02",
@@ -52591,7 +52598,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-HEARING-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-PAYMENT-01",
@@ -52610,7 +52617,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-PAYMENT-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-PAYMENT-02",
@@ -52629,7 +52636,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-PAYMENT-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-PAYMENT-03",
@@ -52648,7 +52655,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-PAYMENT-03",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-FEE-01",
@@ -52667,7 +52674,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-FEE-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-LICENSE-01",
@@ -52686,7 +52693,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-LICENSE-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-LICENSE-02",
@@ -52705,7 +52712,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-LICENSE-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-QUEUE-01",
@@ -52724,7 +52731,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-QUEUE-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-AUDIT-01",
@@ -52743,7 +52750,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-AUDIT-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-AUDIT-02",
@@ -52762,7 +52769,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-AUDIT-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-ASSISTANT-01",
@@ -52781,7 +52788,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-ASSISTANT-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-ASSISTANT-02",
@@ -52800,7 +52807,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-ASSISTANT-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-RULES-01",
@@ -52819,7 +52826,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-RULES-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-RULES-02",
@@ -52838,7 +52845,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-RULES-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-RBAC-01",
@@ -52857,7 +52864,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-RBAC-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-RBAC-02",
@@ -52876,7 +52883,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-RBAC-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-RBAC-03",
@@ -52895,7 +52902,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-RBAC-03",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-RBAC-04",
@@ -52914,7 +52921,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-RBAC-04",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-NAV-01",
@@ -52933,7 +52940,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-NAV-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-NAV-02",
@@ -52952,7 +52959,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-NAV-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-AUTH-01",
@@ -52971,7 +52978,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-AUTH-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-LICENSE-PKG-01",
@@ -52990,7 +52997,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-LICENSE-PKG-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-PLATFORM-01",
@@ -53009,7 +53016,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-PLATFORM-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-PLATFORM-02",
@@ -53028,7 +53035,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-PLATFORM-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-PLATFORM-03",
@@ -53047,7 +53054,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-PLATFORM-03",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-GLOSSARY-01",
@@ -53066,7 +53073,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-GLOSSARY-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-DETERMINATION-01",
@@ -53085,7 +53092,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-DETERMINATION-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-DETERMINATION-02",
@@ -53104,7 +53111,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-DETERMINATION-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-STATE-01",
@@ -53123,7 +53130,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-STATE-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       }
     ]
   },
@@ -73247,14 +73254,19 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBPackages.FeatureCount": {
         "table": "ERBPackages",
         "field": "FeatureCount",
-        "kind": "formula",
-        "rule": "An ERB package's feature count is computed as the count of the ERB features.",
+        "kind": "rollup",
+        "rule": "An ERB package's feature count is the number of ERB features related to the ERB package.",
         "mechanical": false,
         "refs": [
           {
+            "table": "ERBFeatures",
+            "field": "ERBPackage",
+            "label": "ERB package"
+          },
+          {
             "table": "ERBPackages",
-            "field": "ERBFeatures",
-            "label": "ERB features"
+            "field": "ERBPackageId",
+            "label": "ERB package ID"
           }
         ],
         "structure": null
@@ -73262,10 +73274,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBPackages.ShippedFeatureCount": {
         "table": "ERBPackages",
         "field": "ShippedFeatureCount",
-        "kind": "formula",
+        "kind": "rollup",
         "rule": "An ERB package's shipped feature count is the number of the ERB package's ERB features that have a status of “shipped”.",
         "mechanical": false,
         "refs": [
+          {
+            "table": "ERBFeatures",
+            "field": "ERBPackage",
+            "label": "ERB package"
+          },
+          {
+            "table": "ERBPackages",
+            "field": "ERBPackageId",
+            "label": "ERB package ID"
+          },
           {
             "table": "ERBFeatures",
             "field": "Status",
@@ -76245,13 +76267,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "TestCase",
         "field": "ExpectationCount",
         "kind": "rollup",
-        "rule": "A test case's expectation count is the number of the test case's expectations.",
+        "rule": "A test case's expectation count is the number of test expectation related to the test case.",
         "mechanical": false,
         "refs": [
           {
             "table": "TestExpectation",
             "field": "TestCase",
             "label": "test case"
+          },
+          {
+            "table": "TestCase",
+            "field": "TestCaseId",
+            "label": "test case ID"
           }
         ],
         "structure": null
@@ -76599,4 +76626,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "BuildPhases": "build phase"
     }
   }
-}, stamp: "00af172fffa3cb40" };
+}, stamp: "a1738b1c3aa2c955" };

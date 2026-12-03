@@ -2,25 +2,27 @@
 
 ## Configuration
 
-- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/toy-rulebooks/acme-llc/effortless-rulebook/acme-llc-rulebook.json`
-- **Substrates Tested:** 0
-- **Computed Columns Tested:** 0
+- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/rulebook-examples/traffic-ticket-contest/effortless-rulebook/traffic-ticket-contest-rulebook.json`
+- **Substrates Tested:** 2
+- **Computed Columns Tested:** 108
 
 ## Summary by Substrate
 
 | Substrate | Passed | Failed | Total | Score | Duration | Status |
 |-----------|--------|--------|-------|-------|----------|--------|
+| effortless-python | 23685 | 0 | 23685 | 100.0% | 2s | PASS |
+| effortless-postgres | 23685 | 0 | 23685 | 100.0% | 7s | PASS |
 
 ## Overall Statistics
 
 | Metric | Value |
 |--------|-------|
-| Total Substrates | 0 |
-| Total Fields Tested | 0 |
-| Total Passed | 0 |
+| Total Substrates | 2 |
+| Total Fields Tested | 47370 |
+| Total Passed | 47370 |
 | Total Failed | 0 |
-| Overall Score | 0.0% |
-| Total Duration | < 1s |
+| Overall Score | 100.0% |
+| Total Duration | 8s |
 
 ---
 

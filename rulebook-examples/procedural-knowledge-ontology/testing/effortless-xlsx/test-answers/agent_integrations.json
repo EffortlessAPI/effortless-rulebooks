@@ -60,7 +60,7 @@
     "pathway": "pathway-a2a-gateway",
     "serves_snapshot": "snap-2026-07-15",
     "delivery_mode": "Runtime",
-    "registry_entry_key": "",
+    "registry_entry_key": null,
     "connected_at": "2026-07-12 14:00:00",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AgentIntegration",
     "name": "release-assistant-0-9 via pathway-a2a-gateway",

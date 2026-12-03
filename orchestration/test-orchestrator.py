@@ -907,10 +907,11 @@ def get_substrates() -> list:
 
     declared = get_active_project_substrates(domain)  # raises if still missing
     if not declared:
-        raise RuntimeError(
-            f"effortless.json in {domain_dir_abs} has no enabled "
-            "ProjectTranspilers. Add transpilers and rebuild."
-        )
+        # Its steps name no graded tool (documentation, an explainer, an editor): there is no substrate to
+        # run. That is an answer, not a crash: the caller decides whether a project that grades nothing is
+        # what its suite declares (scripts/run-conformance.py --allow-no-substrates) or an error.
+        print(f"No step of {domain_dir_abs}/effortless.json names a graded tool: there is no substrate to run.", flush=True)
+        return []
 
     allowed = [s for s in declared if s in discovered]
     allowed_set = set(allowed)

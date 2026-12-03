@@ -183,7 +183,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_assessments_intelligence_name(p_assessments_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_intelligences_name((SELECT intelligence FROM assessments WHERE assessments_id = p_assessments_id));
+  SELECT (SELECT calc_intelligences_name(intelligences_id) FROM intelligences WHERE intelligences_id = (SELECT intelligence FROM assessments WHERE assessments_id = p_assessments_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_assessments_capability_name
@@ -194,7 +194,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_assessments_capability_name(p_assessments_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_capabilities_name((SELECT capability FROM assessments WHERE assessments_id = p_assessments_id));
+  SELECT (SELECT calc_capabilities_name(capabilities_id) FROM capabilities WHERE capabilities_id = (SELECT capability FROM assessments WHERE assessments_id = p_assessments_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_assessments_capability_tier

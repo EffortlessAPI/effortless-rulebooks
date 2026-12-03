@@ -13,11 +13,11 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { expectedCandidates, syncCandidates } from '../../app/lib/candidates.mjs';
-import { PROJECT, loadDatabase, startApp, committedHub } from '../her-app/lib.mjs';
+import { PROJECT, loadDatabase, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 
 const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
 function copyOfHub() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-hub-'));
+  const dir = tempDir('southpark-hub-');
   const file = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(HUB, file);
   return file;
@@ -183,7 +183,7 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
 // must still reach the page, quickly. (Until 2026-11-26 every click went
 // python3 -> node -> temp files, about 0.5 s each.)
 test('the TypeScript engine computes in the app process, with no python3 on the PATH', async () => {
-  const bin = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-bin-'));
+  const bin = tempDir('southpark-bin-');
   for (const tool of ['node', 'npm']) {
     const found = spawnSync('which', [tool], { encoding: 'utf8' }).stdout.trim();
     assert.ok(found, `${tool} is on this machine`);
@@ -371,7 +371,7 @@ test('Excel round trip, in the background: the export with one cell edited impor
     assert.equal(exportJob.ok, true, exportJob.error);
     const exported = await fetch(`${base}/api/admin/jobs/export/download`);
     assert.equal(exported.status, 200, 'the finished export downloads');
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-xlsx-'));
+    const dir = tempDir('southpark-xlsx-');
     const original = path.join(dir, 'exported.xlsx'), edited = path.join(dir, 'edited.xlsx');
     fs.writeFileSync(original, Buffer.from(await exported.arrayBuffer()));
     assert.equal(fs.statSync(original).size, exportJob.result.bytes);

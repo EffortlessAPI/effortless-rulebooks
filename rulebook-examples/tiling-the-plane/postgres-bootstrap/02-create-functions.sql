@@ -473,7 +473,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_tiling_prototiles_prototile_interior_angle(p_tiling_prototile_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_prototiles_interior_angle_deg((SELECT prototile FROM tiling_prototiles WHERE tiling_prototile_id = p_tiling_prototile_id));
+  SELECT (SELECT calc_prototiles_interior_angle_deg(prototile_id) FROM prototiles WHERE prototile_id = (SELECT prototile FROM tiling_prototiles WHERE tiling_prototile_id = p_tiling_prototile_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_tilings_display_name
@@ -662,7 +662,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_regions_covered_area(p_region_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT calc_prototiles_area(erb_r1.prototile)))::numeric)::numeric), 0) FROM placements erb_r1 WHERE region = p_region_id))::numeric;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (SELECT calc_prototiles_area(prototile_id) FROM prototiles WHERE prototile_id = erb_r1.prototile)))::numeric)::numeric), 0) FROM placements erb_r1 WHERE region = p_region_id))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_regions_overlap_count
@@ -713,7 +713,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_placements_tile_area(p_placement_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_prototiles_area((SELECT prototile FROM placements WHERE placement_id = p_placement_id));
+  SELECT (SELECT calc_prototiles_area(prototile_id) FROM prototiles WHERE prototile_id = (SELECT prototile FROM placements WHERE placement_id = p_placement_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_placements_tile_sides

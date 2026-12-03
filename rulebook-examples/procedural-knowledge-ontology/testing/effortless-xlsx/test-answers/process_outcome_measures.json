@@ -8,7 +8,7 @@
     "observed_value": 10,
     "measured_over_period": "July 2026",
     "business_outcome": null,
-    "link_rationale": "",
+    "link_rationale": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessOutcomeMeasure",
     "name": "conveyor-maintenance: Rollers replaced per shift",
     "is_unlinked_to_business_outcome": true

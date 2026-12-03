@@ -29,21 +29,21 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? PrincipalIsAdmin
         {
-            get => F.AsBool(F.Memo(this, "PrincipalIsAdmin", () => F.Lookup<AccessPrincipal>(this, "AccessPrincipals", "AccessPrincipalId", __c => __c.AccessPrincipals, __r => F.Of(__r.AccessPrincipalId), F.Of(this.Principal), __r => F.Of(__r.IsAdministrator), () => F.Of(new AccessPrincipal().IsAdministrator)))); set { }
+            get => F.AsBool(F.Memo(this, "PrincipalIsAdmin", () => F.Lookup<AccessPrincipal>(this, "AccessPrincipals", "AccessPrincipalId", __c => __c.AccessPrincipals, __r => F.Of(__r.AccessPrincipalId), F.Of(this.Principal), __r => F.Of(__r.IsAdministrator)))); set { }
         }
 
         // Formula UserOrganization (rulebook: =INDEX(AppUsers!{{Organization}}, MATCH({{AppUser}}, AppUsers!{{AppUserId}}, 0)))
         [NotMapped]
         public string? UserOrganization
         {
-            get => F.AsString(F.Memo(this, "UserOrganization", () => F.Lookup<AppUser>(this, "AppUsers", "AppUserId", __c => __c.AppUsers, __r => F.Of(__r.AppUserId), F.Of(this.AppUser), __r => F.Of(__r.Organization), () => F.Of(new AppUser().Organization)))); set { }
+            get => F.AsString(F.Memo(this, "UserOrganization", () => F.Lookup<AppUser>(this, "AppUsers", "AppUserId", __c => __c.AppUsers, __r => F.Of(__r.AppUserId), F.Of(this.AppUser), __r => F.Of(__r.Organization)))); set { }
         }
 
         // Formula PrincipalOrganization (rulebook: =INDEX(AccessPrincipals!{{OrganizationScope}}, MATCH({{Principal}}, AccessPrincipals!{{AccessPrincipalId}}, 0)))
         [NotMapped]
         public string? PrincipalOrganization
         {
-            get => F.AsString(F.Memo(this, "PrincipalOrganization", () => F.Lookup<AccessPrincipal>(this, "AccessPrincipals", "AccessPrincipalId", __c => __c.AccessPrincipals, __r => F.Of(__r.AccessPrincipalId), F.Of(this.Principal), __r => F.Of(__r.OrganizationScope), () => F.Of(new AccessPrincipal().OrganizationScope)))); set { }
+            get => F.AsString(F.Memo(this, "PrincipalOrganization", () => F.Lookup<AccessPrincipal>(this, "AccessPrincipals", "AccessPrincipalId", __c => __c.AccessPrincipals, __r => F.Of(__r.AccessPrincipalId), F.Of(this.Principal), __r => F.Of(__r.OrganizationScope)))); set { }
         }
 
         // Formula IsCrossOrganizationGrant (rulebook: =AND({{UserOrganization}} <> "", {{PrincipalOrganization}} <> "", {{UserOrganization}} <> {{PrincipalOrganization}}))

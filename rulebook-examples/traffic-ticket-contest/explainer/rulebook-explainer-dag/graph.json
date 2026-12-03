@@ -2168,7 +2168,7 @@
         "ModifiedBy": "representative-example",
         "Name": "audit-c-0002-2026-05-25t14-30-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 4475
+        "EntryAgeHours": 4590
       },
       {
         "AuditLogEntrieId": "audit-0002-scheduled",
@@ -2186,7 +2186,7 @@
         "ModifiedBy": "manager-example",
         "Name": "audit-c-0002-2026-05-26t09-10-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 4456
+        "EntryAgeHours": 4572
       },
       {
         "AuditLogEntrieId": "audit-0003-dismissed",
@@ -2204,7 +2204,7 @@
         "ModifiedBy": "manager-example",
         "Name": "audit-c-0003-2026-04-15t15-00-00-review-decision",
         "IsOverrideAction": false,
-        "EntryAgeHours": 5434
+        "EntryAgeHours": 5550
       },
       {
         "AuditLogEntrieId": "audit-0003-notowed-override",
@@ -2222,7 +2222,7 @@
         "ModifiedBy": "admin-example",
         "Name": "audit-c-0003-2026-04-15t15-05-00-override",
         "IsOverrideAction": true,
-        "EntryAgeHours": 5434
+        "EntryAgeHours": 5550
       },
       {
         "AuditLogEntrieId": "audit-0005-paid",
@@ -2240,7 +2240,7 @@
         "ModifiedBy": "representative-example",
         "Name": "audit-c-0005-2026-05-18t19-22-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 4638
+        "EntryAgeHours": 4753
       },
       {
         "AuditLogEntrieId": "audit-0004-late",
@@ -2257,7 +2257,7 @@
         "ModifiedBy": null,
         "Name": "audit-c-0004-2026-03-01t00-00-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 6529
+        "EntryAgeHours": 6645
       },
       {
         "AuditLogEntrieId": "audit-0001-overdue",
@@ -2274,7 +2274,7 @@
         "ModifiedBy": null,
         "Name": "audit-c-0001-2026-05-22t00-00-00-status_change",
         "IsOverrideAction": false,
-        "EntryAgeHours": 4561
+        "EntryAgeHours": 4677
       }
     ]
   },
@@ -8434,7 +8434,7 @@
         "ModifiedAt": "2026-06-06T12:00:00Z",
         "ModifiedBy": "admin-example",
         "Name": "wq-citations-tc-2026-0001",
-        "DueInDays": -189,
+        "DueInDays": -194,
         "IsOverdue": true,
         "UrgencyBucket": "urgent",
         "IsUrgent": true
@@ -8452,7 +8452,7 @@
         "ModifiedAt": "2026-06-06T12:00:00Z",
         "ModifiedBy": "admin-example",
         "Name": "wq-citations-tc-2026-0006",
-        "DueInDays": -156,
+        "DueInDays": -161,
         "IsOverdue": true,
         "UrgencyBucket": "urgent",
         "IsUrgent": true
@@ -8470,7 +8470,7 @@
         "ModifiedAt": "2026-06-06T12:00:00Z",
         "ModifiedBy": "admin-example",
         "Name": "wq-citations-tc-2026-0002",
-        "DueInDays": -160,
+        "DueInDays": -165,
         "IsOverdue": true,
         "UrgencyBucket": "urgent",
         "IsUrgent": true
@@ -8488,7 +8488,7 @@
         "ModifiedAt": "2026-06-06T12:00:00Z",
         "ModifiedBy": "admin-example",
         "Name": "wq-citations-tc-2026-0004",
-        "DueInDays": -226,
+        "DueInDays": -231,
         "IsOverdue": true,
         "UrgencyBucket": "urgent",
         "IsUrgent": true
@@ -9519,18 +9519,18 @@
       {
         "name": "FeatureCount",
         "datatype": "number",
-        "type": "calculated",
+        "type": "aggregation",
         "nullable": true,
         "Description": "Count of child ERBFeatures rows.",
-        "formula": "=COUNT({{ERBFeatures}})"
+        "formula": "=COUNTIFS(ERBFeatures!{{ERBPackage}}, ERBPackages!{{ERBPackageId}})"
       },
       {
         "name": "ShippedFeatureCount",
         "datatype": "number",
-        "type": "calculated",
+        "type": "aggregation",
         "nullable": true,
         "Description": "Count of child features with Status = SHIPPED.",
-        "formula": "=COUNTIF({{ERBFeatures.Status}}, \"shipped\")"
+        "formula": "=COUNTIFS(ERBFeatures!{{ERBPackage}}, ERBPackages!{{ERBPackageId}}, ERBFeatures!{{Status}}, \"shipped\")"
       },
       {
         "name": "CreatedAt",
@@ -9579,8 +9579,8 @@
         "SortOrder": 1,
         "IsKey": false,
         "Name": "citations",
-        "FeatureCount": 6,
-        "ShippedFeatureCount": 55
+        "FeatureCount": 16,
+        "ShippedFeatureCount": 11
       },
       {
         "ERBPackageId": "core",
@@ -9592,8 +9592,8 @@
         "SortOrder": 2,
         "IsKey": true,
         "Name": "core",
-        "FeatureCount": 6,
-        "ShippedFeatureCount": 55
+        "FeatureCount": 16,
+        "ShippedFeatureCount": 12
       },
       {
         "ERBPackageId": "platform-meta",
@@ -9605,8 +9605,8 @@
         "SortOrder": 3,
         "IsKey": true,
         "Name": "platform-meta",
-        "FeatureCount": 6,
-        "ShippedFeatureCount": 55
+        "FeatureCount": 19,
+        "ShippedFeatureCount": 15
       },
       {
         "ERBPackageId": "access-control",
@@ -9618,8 +9618,8 @@
         "SortOrder": 4,
         "IsKey": false,
         "Name": "access-control",
-        "FeatureCount": 6,
-        "ShippedFeatureCount": 55
+        "FeatureCount": 17,
+        "ShippedFeatureCount": 12
       },
       {
         "ERBPackageId": "state-machines",
@@ -9631,8 +9631,8 @@
         "SortOrder": 5,
         "IsKey": false,
         "Name": "state-machines",
-        "FeatureCount": 6,
-        "ShippedFeatureCount": 55
+        "FeatureCount": 3,
+        "ShippedFeatureCount": 2
       },
       {
         "ERBPackageId": "assistant",
@@ -9644,8 +9644,8 @@
         "SortOrder": 6,
         "IsKey": false,
         "Name": "assistant",
-        "FeatureCount": 6,
-        "ShippedFeatureCount": 55
+        "FeatureCount": 4,
+        "ShippedFeatureCount": 3
       }
     ]
   },
@@ -30483,7 +30483,7 @@
         "ERBFieldId": "ERBPackages.FeatureCount",
         "ERBTable": "ERBPackages",
         "FieldName": "FeatureCount",
-        "FieldType": "calculated",
+        "FieldType": "aggregation",
         "Datatype": "number",
         "Description": "Count of child ERBFeatures rows.",
         "CreatedAt": "2026-06-07T00:00:00Z",
@@ -30514,7 +30514,7 @@
         "ERBFieldId": "ERBPackages.ShippedFeatureCount",
         "ERBTable": "ERBPackages",
         "FieldName": "ShippedFeatureCount",
-        "FieldType": "calculated",
+        "FieldType": "aggregation",
         "Datatype": "number",
         "Description": "Count of child features with Status = SHIPPED.",
         "CreatedAt": "2026-06-07T00:00:00Z",
@@ -48729,6 +48729,13 @@
         "ValueType": "object",
         "StringValue": null,
         "JsonValue": "{\"version\": \"1\", \"claim-ref-source\": \"folder-slug\", \"manifest-filename\": \"claim-datapoints.json\", \"minimum-import-fields\": [\"client-name\", \"claim-number\"], \"llm\": {\"use-llm-parameter\": \"optional-on-transitions\", \"default\": false, \"fail-loud-without-key\": true, \"lazy-enrich-default\": true, \"rep-initiated-claim-update\": \"allowed-gated\"}, \"stale\": {\"definition\": \"per-file local.mtime < remote.mtime OR local missing\", \"computed-in\": \"rulebook-views\", \"workbench-window-days-default\": 14}, \"cache\": {\"layout\": \"{sftp-local-dir}/{claim-ref}/\", \"pull-granularity\": \"per-file\"}, \"sftp\": {\"remote-dir-poc\": \"/Examples\", \"remote-dir-production\": \"/LiveClaims\", \"port\": 8000}}"
+      },
+      {
+        "MetaKey": "answer-key-as-of",
+        "Name": "answer-key-as-of",
+        "ValueType": "string",
+        "StringValue": "2026-12-02T20:42:33Z",
+        "JsonValue": null
       }
     ]
   },
@@ -49258,7 +49265,7 @@
         "type": "aggregation",
         "nullable": true,
         "Description": "Count of child TestExpectations.",
-        "formula": "=COUNT(TestExpectation!{{TestCase}}=TestCaseId)"
+        "formula": "=COUNTIFS(TestExpectation!{{TestCase}}, TestCase!{{TestCaseId}})"
       },
       {
         "name": "CreatedAt",
@@ -49308,7 +49315,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-citation-intake",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-driver-response",
@@ -49328,7 +49335,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-driver-response",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-citation-statemachine",
@@ -49348,7 +49355,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-citation-statemachine",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-contest-track",
@@ -49368,7 +49375,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-contest-track",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-payment-track",
@@ -49388,7 +49395,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-payment-track",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-license-points",
@@ -49408,7 +49415,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-license-points",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-jurisdiction-rules",
@@ -49428,7 +49435,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-jurisdiction-rules",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-hearing-scheduling",
@@ -49448,7 +49455,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-hearing-scheduling",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-payment-checkout",
@@ -49468,7 +49475,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-payment-checkout",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-work-queue",
@@ -49488,7 +49495,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-work-queue",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-audit-trail",
@@ -49508,7 +49515,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-audit-trail",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-ai-assistant",
@@ -49528,7 +49535,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-ai-assistant",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-glossary",
@@ -49548,7 +49555,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-glossary",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-business-rules-browser",
@@ -49568,7 +49575,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-business-rules-browser",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-jurisdiction-library",
@@ -49588,7 +49595,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-jurisdiction-library",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-multi-jurisdiction-dashboard",
@@ -49608,7 +49615,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-multi-jurisdiction-dashboard",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-roles-vocabulary",
@@ -49628,7 +49635,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-roles-vocabulary",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-role-permission-model",
@@ -49648,7 +49655,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-role-permission-model",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-table-where-policies",
@@ -49668,7 +49675,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-table-where-policies",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-role-specific-schemas",
@@ -49688,7 +49695,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-role-specific-schemas",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-enforced-crud-api",
@@ -49708,7 +49715,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-enforced-crud-api",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-rls-plan",
@@ -49728,7 +49735,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-rls-plan",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-api-endpoints",
@@ -49748,7 +49755,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-api-endpoints",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-schema-catalog",
@@ -49768,7 +49775,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-schema-catalog",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-state-machine-backbone",
@@ -49788,7 +49795,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-state-machine-backbone",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-work-queue",
@@ -49808,7 +49815,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-work-queue",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-feature-status-tracking",
@@ -49828,7 +49835,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-feature-status-tracking",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-build-pipeline",
@@ -49848,7 +49855,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-build-pipeline",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-magic-link-auth",
@@ -49868,7 +49875,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-magic-link-auth",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-roles-catalog-admin",
@@ -49888,7 +49895,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-roles-catalog-admin",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-app-users-directory",
@@ -49908,7 +49915,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-app-users-directory",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-admin-equivalent-access",
@@ -49928,7 +49935,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-admin-equivalent-access",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-role-url-worlds",
@@ -49948,7 +49955,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-role-url-worlds",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-role-impersonation",
@@ -49968,7 +49975,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-role-impersonation",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-default-crud-editor",
@@ -49988,7 +49995,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-default-crud-editor",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-table-where-policy-editor",
@@ -50008,7 +50015,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-table-where-policy-editor",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-field-crud-grid",
@@ -50028,7 +50035,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-field-crud-grid",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-redaction-sweep",
@@ -50048,7 +50055,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-redaction-sweep",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-redacted-projection",
@@ -50068,7 +50075,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-redacted-projection",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-derived-rls",
@@ -50088,7 +50095,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-derived-rls",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-live-identity",
@@ -50108,7 +50115,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-live-identity",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-route-designer",
@@ -50128,7 +50135,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-route-designer",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-live-sidebar",
@@ -50148,7 +50155,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-live-sidebar",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-pin-to-top",
@@ -50168,7 +50175,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-pin-to-top",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-route-galleries",
@@ -50188,7 +50195,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-route-galleries",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-route-access-gating",
@@ -50208,7 +50215,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-route-access-gating",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-nav-backed-pages",
@@ -50228,7 +50235,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-nav-backed-pages",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-dev-quick-connect",
@@ -50248,7 +50255,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-dev-quick-connect",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-unlicensed-reveal",
@@ -50268,7 +50275,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-unlicensed-reveal",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-save-to-rulebook",
@@ -50288,7 +50295,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-save-to-rulebook",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-drift-guard",
@@ -50308,7 +50315,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-drift-guard",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-config-export-scope",
@@ -50328,7 +50335,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-config-export-scope",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-permission-sync",
@@ -50348,7 +50355,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-permission-sync",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-endpoint-access-editor",
@@ -50368,7 +50375,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-endpoint-access-editor",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-package-toggle",
@@ -50388,7 +50395,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-package-toggle",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-package-licensing",
@@ -50408,7 +50415,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-package-licensing",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-feature-licensing",
@@ -50428,7 +50435,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-feature-licensing",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-table-route-licensing",
@@ -50448,7 +50455,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-table-route-licensing",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-table-catalog",
@@ -50468,7 +50475,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-table-catalog",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-fields-catalog",
@@ -50488,7 +50495,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-fields-catalog",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-explainer-dag",
@@ -50508,7 +50515,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-explainer-dag",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-feature-catalog-grid",
@@ -50528,7 +50535,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-feature-catalog-grid",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-feature-detail-editor",
@@ -50548,7 +50555,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-feature-detail-editor",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-feature-vocab-editors",
@@ -50568,7 +50575,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-feature-vocab-editors",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-feature-logo-system",
@@ -50588,7 +50595,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-feature-logo-system",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-glossary-admin",
@@ -50608,7 +50615,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-glossary-admin",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-business-rule-admin",
@@ -50628,7 +50635,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-business-rule-admin",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-site-branding",
@@ -50648,7 +50655,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-site-branding",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-global-ui-settings",
@@ -50668,7 +50675,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-global-ui-settings",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-state-machine-admin",
@@ -50688,7 +50695,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-state-machine-admin",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-core-claim-lifecycle-sim",
@@ -50708,7 +50715,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-core-claim-lifecycle-sim",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-as-portal-assistant",
@@ -50728,7 +50735,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-as-portal-assistant",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-as-cost-dashboard",
@@ -50748,7 +50755,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-as-cost-dashboard",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-as-cost-telemetry",
@@ -50768,7 +50775,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-as-cost-telemetry",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-feature-as-ocr-cost-estimator",
@@ -50788,7 +50795,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-feature-as-ocr-cost-estimator",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-citation-respond",
@@ -50808,7 +50815,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-respond",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-citation-request-hearing",
@@ -50828,7 +50835,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-request-hearing",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-hearing-schedule",
@@ -50848,7 +50855,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-hearing-schedule",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-hearing-record-outcome",
@@ -50868,7 +50875,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-hearing-record-outcome",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-payment-checkout",
@@ -50888,7 +50895,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-payment-checkout",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-jurisdiction-recompute",
@@ -50908,7 +50915,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-jurisdiction-recompute",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-work-queue-report",
@@ -50928,7 +50935,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-work-queue-report",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-assistant-ask",
@@ -50948,7 +50955,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-assistant-ask",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-collections-sweep",
@@ -50968,7 +50975,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-collections-sweep",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-citation-contest",
@@ -50988,7 +50995,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-contest",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-citation-withdraw-contest",
@@ -51008,7 +51015,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-withdraw-contest",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-hearing-reschedule",
@@ -51028,7 +51035,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-hearing-reschedule",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-hearing-prep",
@@ -51048,7 +51055,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-hearing-prep",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-determination-issue",
@@ -51068,7 +51075,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-determination-issue",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-determination-letter-generate",
@@ -51088,7 +51095,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-determination-letter-generate",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-citation-dismiss",
@@ -51108,7 +51115,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-dismiss",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-payment-refund",
@@ -51128,7 +51135,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-payment-refund",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-payment-plan-enroll",
@@ -51148,7 +51155,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-payment-plan-enroll",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-payment-plan-installment",
@@ -51168,7 +51175,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-payment-plan-installment",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-late-penalty-accrue",
@@ -51188,7 +51195,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-late-penalty-accrue",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-points-assess",
@@ -51208,7 +51215,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-points-assess",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-points-recompute",
@@ -51228,7 +51235,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-points-recompute",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-license-suspension-check",
@@ -51248,7 +51255,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-license-suspension-check",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-citation-import",
@@ -51268,7 +51275,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-import",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-citation-ocr",
@@ -51288,7 +51295,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-ocr",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-driver-lookup",
@@ -51308,7 +51315,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-driver-lookup",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-citation-advance-state",
@@ -51328,7 +51335,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-citation-advance-state",
-        "ExpectationCount": 351
+        "ExpectationCount": 3
       },
       {
         "TestCaseId": "tc-endpoint-ocr-cost-estimate",
@@ -51348,7 +51355,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-ocr-cost-estimate",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-cost-rollup",
@@ -51368,7 +51375,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-cost-rollup",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-deadline-report",
@@ -51388,7 +51395,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-deadline-report",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-case-timeline-report",
@@ -51408,7 +51415,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-case-timeline-report",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-config-save",
@@ -51428,7 +51435,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-config-save",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-config-drift-check",
@@ -51448,7 +51455,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-config-drift-check",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-package-toggle",
@@ -51468,7 +51475,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-package-toggle",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-feature-toggle-license",
@@ -51488,7 +51495,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-feature-toggle-license",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-endpoint-impersonate-role",
@@ -51508,7 +51515,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-endpoint-impersonate-role",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-citation-lifecycle--issued->responded",
@@ -51528,7 +51535,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-citation-lifecycle--issued->responded",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-citation-lifecycle--responded->incontest",
@@ -51548,7 +51555,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-citation-lifecycle--responded->incontest",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-citation-lifecycle--issued->adjudicated",
@@ -51568,7 +51575,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-citation-lifecycle--issued->adjudicated",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-citation-lifecycle--incontest->adjudicated",
@@ -51588,7 +51595,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-citation-lifecycle--incontest->adjudicated",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-citation-lifecycle--adjudicated->closed",
@@ -51608,7 +51615,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-citation-lifecycle--adjudicated->closed",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--notcontested->hearingrequested",
@@ -51628,7 +51635,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--notcontested->hearingrequested",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--hearingrequested->scheduled",
@@ -51648,7 +51655,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--hearingrequested->scheduled",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--scheduled->heard",
@@ -51668,7 +51675,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--scheduled->heard",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--pending->due",
@@ -51688,7 +51695,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--pending->due",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--due->paid",
@@ -51708,7 +51715,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--due->paid",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--due->late",
@@ -51728,7 +51735,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--due->late",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--late->collections",
@@ -51748,7 +51755,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--late->collections",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--pending->notowed",
@@ -51768,7 +51775,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--pending->notowed",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-license-track--valid->warning",
@@ -51788,7 +51795,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-license-track--valid->warning",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-license-track--warning->suspended",
@@ -51808,7 +51815,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-license-track--warning->suspended",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-citation-lifecycle--incontest->dismissed",
@@ -51829,7 +51836,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-citation-lifecycle--incontest->dismissed",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--hearingrequested->withdrawn",
@@ -51850,7 +51857,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--hearingrequested->withdrawn",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--scheduled->withdrawn",
@@ -51871,7 +51878,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--scheduled->withdrawn",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--heard->upheld",
@@ -51892,7 +51899,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--heard->upheld",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--heard->dismissed",
@@ -51913,7 +51920,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--heard->dismissed",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-contest-track--heard->reduced",
@@ -51934,7 +51941,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-contest-track--heard->reduced",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--collections->paid",
@@ -51955,7 +51962,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--collections->paid",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-payment-track--paid->notowed",
@@ -51976,7 +51983,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-payment-track--paid->notowed",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-license-track--valid->pointsassessed",
@@ -51997,7 +52004,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-license-track--valid->pointsassessed",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-license-track--pointsassessed->warning",
@@ -52018,7 +52025,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-license-track--pointsassessed->warning",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-transition-license-track--suspended->reinstated",
@@ -52039,7 +52046,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-transition-license-track--suspended->reinstated",
-        "ExpectationCount": 351
+        "ExpectationCount": 2
       },
       {
         "TestCaseId": "tc-rule-R1",
@@ -52058,7 +52065,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R1",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R2",
@@ -52077,7 +52084,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R2",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R3",
@@ -52096,7 +52103,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R3",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R10",
@@ -52115,7 +52122,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R10",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R11",
@@ -52134,7 +52141,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R11",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R12",
@@ -52153,7 +52160,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R12",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R13",
@@ -52172,7 +52179,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R13",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R20",
@@ -52191,7 +52198,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R20",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R21",
@@ -52210,7 +52217,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R21",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R22",
@@ -52229,7 +52236,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R22",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R23",
@@ -52248,7 +52255,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R23",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R30",
@@ -52267,7 +52274,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R30",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R31",
@@ -52286,7 +52293,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R31",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R40",
@@ -52305,7 +52312,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R40",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R50",
@@ -52324,7 +52331,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R50",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R51",
@@ -52343,7 +52350,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R51",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R60",
@@ -52362,7 +52369,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R60",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-R70",
@@ -52381,7 +52388,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-R70",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-INTAKE-01",
@@ -52400,7 +52407,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-INTAKE-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-INTAKE-02",
@@ -52419,7 +52426,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-INTAKE-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-INTAKE-03",
@@ -52438,7 +52445,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-INTAKE-03",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-DEADLINE-01",
@@ -52457,7 +52464,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-DEADLINE-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-CITATION-01",
@@ -52476,7 +52483,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-CITATION-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-CITATION-02",
@@ -52495,7 +52502,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-CITATION-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-CONTEST-01",
@@ -52514,7 +52521,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-CONTEST-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-CONTEST-02",
@@ -52533,7 +52540,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-CONTEST-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-CONTEST-03",
@@ -52552,7 +52559,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-CONTEST-03",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-HEARING-01",
@@ -52571,7 +52578,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-HEARING-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-HEARING-02",
@@ -52590,7 +52597,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-HEARING-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-PAYMENT-01",
@@ -52609,7 +52616,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-PAYMENT-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-PAYMENT-02",
@@ -52628,7 +52635,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-PAYMENT-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-PAYMENT-03",
@@ -52647,7 +52654,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-PAYMENT-03",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-FEE-01",
@@ -52666,7 +52673,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-FEE-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-LICENSE-01",
@@ -52685,7 +52692,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-LICENSE-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-LICENSE-02",
@@ -52704,7 +52711,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-LICENSE-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-QUEUE-01",
@@ -52723,7 +52730,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-QUEUE-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-AUDIT-01",
@@ -52742,7 +52749,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-AUDIT-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-AUDIT-02",
@@ -52761,7 +52768,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-AUDIT-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-ASSISTANT-01",
@@ -52780,7 +52787,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-ASSISTANT-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-ASSISTANT-02",
@@ -52799,7 +52806,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-ASSISTANT-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-RULES-01",
@@ -52818,7 +52825,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-RULES-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-RULES-02",
@@ -52837,7 +52844,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-RULES-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-RBAC-01",
@@ -52856,7 +52863,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-RBAC-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-RBAC-02",
@@ -52875,7 +52882,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-RBAC-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-RBAC-03",
@@ -52894,7 +52901,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-RBAC-03",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-RBAC-04",
@@ -52913,7 +52920,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-RBAC-04",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-NAV-01",
@@ -52932,7 +52939,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-NAV-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-NAV-02",
@@ -52951,7 +52958,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-NAV-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-AUTH-01",
@@ -52970,7 +52977,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-AUTH-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-LICENSE-PKG-01",
@@ -52989,7 +52996,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-LICENSE-PKG-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-PLATFORM-01",
@@ -53008,7 +53015,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-PLATFORM-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-PLATFORM-02",
@@ -53027,7 +53034,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-PLATFORM-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-PLATFORM-03",
@@ -53046,7 +53053,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-PLATFORM-03",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-GLOSSARY-01",
@@ -53065,7 +53072,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-GLOSSARY-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-DETERMINATION-01",
@@ -53084,7 +53091,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-DETERMINATION-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-DETERMINATION-02",
@@ -53103,7 +53110,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-DETERMINATION-02",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       },
       {
         "TestCaseId": "tc-rule-TT-STATE-01",
@@ -53122,7 +53129,7 @@
         "ModifiedAt": "2026-06-07T19:30:00Z",
         "ModifiedBy": "admin-example",
         "Name": "tc-rule-TT-STATE-01",
-        "ExpectationCount": 351
+        "ExpectationCount": 1
       }
     ]
   },

@@ -27,7 +27,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? CapabilitySchemeDimension
         {
-            get => F.AsString(F.Memo(this, "CapabilitySchemeDimension", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.CapabilityTerm), __r => F.Of(__r.SchemeGovernedDimension), () => F.Of(new VocabularyTerm().SchemeGovernedDimension)))); set { }
+            get => F.AsString(F.Memo(this, "CapabilitySchemeDimension", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.CapabilityTerm), __r => F.Of(__r.SchemeGovernedDimension)))); set { }
         }
 
         // Formula IsTagOutsideCapabilityScheme (rulebook: ={{CapabilitySchemeDimension}} <> "AgentCapability")

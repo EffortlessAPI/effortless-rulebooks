@@ -3,16 +3,8 @@
     "entity": "AuditLogEntries",
     "field": "EntryAgeHours",
     "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
-    "record_id": "audit-0002-hearing-req",
-    "error": "drift: stored=4475 python-recompute=4575",
-    "severity": "drift"
-  },
-  {
-    "entity": "AuditLogEntries",
-    "field": "EntryAgeHours",
-    "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
     "record_id": "audit-0002-scheduled",
-    "error": "drift: stored=4456 python-recompute=4556",
+    "error": "drift: stored=4572 python-recompute=4571",
     "severity": "drift"
   },
   {
@@ -20,7 +12,7 @@
     "field": "EntryAgeHours",
     "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
     "record_id": "audit-0003-dismissed",
-    "error": "drift: stored=5434 python-recompute=5534",
+    "error": "drift: stored=5550 python-recompute=5549",
     "severity": "drift"
   },
   {
@@ -28,15 +20,7 @@
     "field": "EntryAgeHours",
     "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
     "record_id": "audit-0003-notowed-override",
-    "error": "drift: stored=5434 python-recompute=5534",
-    "severity": "drift"
-  },
-  {
-    "entity": "AuditLogEntries",
-    "field": "EntryAgeHours",
-    "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
-    "record_id": "audit-0005-paid",
-    "error": "drift: stored=4638 python-recompute=4738",
+    "error": "drift: stored=5550 python-recompute=5549",
     "severity": "drift"
   },
   {
@@ -44,7 +28,7 @@
     "field": "EntryAgeHours",
     "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
     "record_id": "audit-0004-late",
-    "error": "drift: stored=6529 python-recompute=6629",
+    "error": "drift: stored=6645 python-recompute=6644",
     "severity": "drift"
   },
   {
@@ -52,7 +36,7 @@
     "field": "EntryAgeHours",
     "formula": "=DATETIME_DIFF(NOW(), {{Timestamp}}, 'hours')",
     "record_id": "audit-0001-overdue",
-    "error": "drift: stored=4561 python-recompute=4661",
+    "error": "drift: stored=4677 python-recompute=4676",
     "severity": "drift"
   },
   {
@@ -60,7 +44,7 @@
     "field": "DueInDays",
     "formula": "=DATETIME_DIFF({{DueDate}}, TODAY(), 'days')",
     "record_id": "wq-citations-tc-2026-0001",
-    "error": "drift: stored=-189 python-recompute=-195",
+    "error": "drift: stored=-194 python-recompute=-195",
     "severity": "drift"
   },
   {
@@ -68,7 +52,7 @@
     "field": "DueInDays",
     "formula": "=DATETIME_DIFF({{DueDate}}, TODAY(), 'days')",
     "record_id": "wq-citations-tc-2026-0006",
-    "error": "drift: stored=-156 python-recompute=-162",
+    "error": "drift: stored=-161 python-recompute=-162",
     "severity": "drift"
   },
   {
@@ -76,7 +60,7 @@
     "field": "DueInDays",
     "formula": "=DATETIME_DIFF({{DueDate}}, TODAY(), 'days')",
     "record_id": "wq-citations-tc-2026-0002",
-    "error": "drift: stored=-160 python-recompute=-166",
+    "error": "drift: stored=-165 python-recompute=-166",
     "severity": "drift"
   },
   {
@@ -84,7 +68,7 @@
     "field": "DueInDays",
     "formula": "=DATETIME_DIFF({{DueDate}}, TODAY(), 'days')",
     "record_id": "wq-citations-tc-2026-0004",
-    "error": "drift: stored=-226 python-recompute=-232",
+    "error": "drift: stored=-231 python-recompute=-232",
     "severity": "drift"
   },
   {
@@ -93,54 +77,6 @@
     "formula": "={{InputCost}}+{{OutputCost}}",
     "record_id": "turn-0004-penalty",
     "error": "drift: stored=0.0002685 python-recompute=0.00026849999999999997",
-    "severity": "drift"
-  },
-  {
-    "entity": "ERBPackages",
-    "field": "FeatureCount",
-    "formula": "=COUNT({{ERBFeatures}})",
-    "record_id": "citations",
-    "error": "drift: stored=6 python-recompute=0",
-    "severity": "drift"
-  },
-  {
-    "entity": "ERBPackages",
-    "field": "FeatureCount",
-    "formula": "=COUNT({{ERBFeatures}})",
-    "record_id": "core",
-    "error": "drift: stored=6 python-recompute=0",
-    "severity": "drift"
-  },
-  {
-    "entity": "ERBPackages",
-    "field": "FeatureCount",
-    "formula": "=COUNT({{ERBFeatures}})",
-    "record_id": "platform-meta",
-    "error": "drift: stored=6 python-recompute=0",
-    "severity": "drift"
-  },
-  {
-    "entity": "ERBPackages",
-    "field": "FeatureCount",
-    "formula": "=COUNT({{ERBFeatures}})",
-    "record_id": "access-control",
-    "error": "drift: stored=6 python-recompute=0",
-    "severity": "drift"
-  },
-  {
-    "entity": "ERBPackages",
-    "field": "FeatureCount",
-    "formula": "=COUNT({{ERBFeatures}})",
-    "record_id": "state-machines",
-    "error": "drift: stored=6 python-recompute=0",
-    "severity": "drift"
-  },
-  {
-    "entity": "ERBPackages",
-    "field": "FeatureCount",
-    "formula": "=COUNT({{ERBFeatures}})",
-    "record_id": "assistant",
-    "error": "drift: stored=6 python-recompute=0",
     "severity": "drift"
   },
   {

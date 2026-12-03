@@ -20,7 +20,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ParentPath
         {
-            get => F.AsString(F.Memo(this, "ParentPath", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.Role), __r => F.Of(__r.RelativePath), () => F.Of(new Role().RelativePath)))); set { }
+            get => F.AsString(F.Memo(this, "ParentPath", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.Role), __r => F.Of(__r.RelativePath)))); set { }
         }
 
         // Formula RelativePath (rulebook: ={{ParentPath}} & "/assignments/" & {{RoleAssignmentId}})

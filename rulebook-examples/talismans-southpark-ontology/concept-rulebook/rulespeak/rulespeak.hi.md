@@ -15,15 +15,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Label | एक परिभाषित विशेषता। | _The name the page shows._ |
 | Sort Order | एक परिभाषित विशेषता। | _Position in the cast._ |
 | Portrait | एक परिभाषित विशेषता। | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
+| Sub Class of | एक परिभाषित विशेषता। | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Label | Sort Order |
-|---|---|
-| Marvin | 1 |
-| Randy | 2 |
-| Sharon | 3 |
+| Label | Sort Order | Sub Class of |
+|---|---|---|
+| Marvin | 1 | — |
+| Randy | 2 | — |
+| Sharon | 3 | — |
 
 </details>
 
@@ -153,6 +154,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Sort Order | एक परिभाषित विशेषता। | _Display order. For a class: Position in the cast. For a property: Position in the Add fact form's property list._ |
 | Label | एक परिभाषित विशेषता। | _For a class: The name the page shows. For a property: The property's wording on the page._ |
 | Portrait | एक परिभाषित विशेषता। | _For a class: The portrait drawn for this thing; set when its name matches a portrait alias._ |
+| Sub Class of | एक परिभाषित विशेषता। | _For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Is User Addable | तब सत्य, जब एक खाली स्ट्रिंग। | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | तब सत्य, जब एक खाली स्ट्रिंग। | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | तब सत्य, जब एक खाली स्ट्रिंग। | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
@@ -170,11 +172,11 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Is User Addable | Is Symmetric | Is Transitive | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is User Addable | Is Symmetric | Is Transitive | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 

@@ -30,7 +30,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? SolverIsStillEngaged
         {
-            get => F.AsBool(F.Memo(this, "SolverIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.SolvedByAgent), __r => F.Of(__r.IsStillEngaged), () => F.Of(new Agent().IsStillEngaged)))); set { }
+            get => F.AsBool(F.Memo(this, "SolverIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.SolvedByAgent), __r => F.Of(__r.IsStillEngaged)))); set { }
         }
 
         // Formula IsSolved (rulebook: ={{SolvedAt}} <> "")
@@ -44,28 +44,28 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? PriorWasSolved
         {
-            get => F.AsBool(F.Memo(this, "PriorWasSolved", () => F.Lookup<ProblemOccurrence>(this, "ProblemOccurrences", "ProblemOccurrenceId", __c => __c.ProblemOccurrences, __r => F.Of(__r.ProblemOccurrenceId), F.Of(this.PriorOccurrence), __r => F.Of(__r.IsSolved), () => F.Of(new ProblemOccurrence().IsSolved)))); set { }
+            get => F.AsBool(F.Memo(this, "PriorWasSolved", () => F.Lookup<ProblemOccurrence>(this, "ProblemOccurrences", "ProblemOccurrenceId", __c => __c.ProblemOccurrences, __r => F.Of(__r.ProblemOccurrenceId), F.Of(this.PriorOccurrence), __r => F.Of(__r.IsSolved)))); set { }
         }
 
         // Formula PriorSolutionEntry (rulebook: =INDEX(ProblemOccurrences!{{SolutionEntry}}, MATCH({{PriorOccurrence}}, ProblemOccurrences!{{ProblemOccurrenceId}}, 0)))
         [NotMapped]
         public string? PriorSolutionEntry
         {
-            get => F.AsString(F.Memo(this, "PriorSolutionEntry", () => F.Lookup<ProblemOccurrence>(this, "ProblemOccurrences", "ProblemOccurrenceId", __c => __c.ProblemOccurrences, __r => F.Of(__r.ProblemOccurrenceId), F.Of(this.PriorOccurrence), __r => F.Of(__r.SolutionEntry), () => F.Of(new ProblemOccurrence().SolutionEntry)))); set { }
+            get => F.AsString(F.Memo(this, "PriorSolutionEntry", () => F.Lookup<ProblemOccurrence>(this, "ProblemOccurrences", "ProblemOccurrenceId", __c => __c.ProblemOccurrences, __r => F.Of(__r.ProblemOccurrenceId), F.Of(this.PriorOccurrence), __r => F.Of(__r.SolutionEntry)))); set { }
         }
 
         // Formula PriorSolver (rulebook: =INDEX(ProblemOccurrences!{{SolvedByAgent}}, MATCH({{PriorOccurrence}}, ProblemOccurrences!{{ProblemOccurrenceId}}, 0)))
         [NotMapped]
         public string? PriorSolver
         {
-            get => F.AsString(F.Memo(this, "PriorSolver", () => F.Lookup<ProblemOccurrence>(this, "ProblemOccurrences", "ProblemOccurrenceId", __c => __c.ProblemOccurrences, __r => F.Of(__r.ProblemOccurrenceId), F.Of(this.PriorOccurrence), __r => F.Of(__r.SolvedByAgent), () => F.Of(new ProblemOccurrence().SolvedByAgent)))); set { }
+            get => F.AsString(F.Memo(this, "PriorSolver", () => F.Lookup<ProblemOccurrence>(this, "ProblemOccurrences", "ProblemOccurrenceId", __c => __c.ProblemOccurrences, __r => F.Of(__r.ProblemOccurrenceId), F.Of(this.PriorOccurrence), __r => F.Of(__r.SolvedByAgent)))); set { }
         }
 
         // Formula PriorSolverIsStillEngaged (rulebook: =INDEX(ProblemOccurrences!{{SolverIsStillEngaged}}, MATCH({{PriorOccurrence}}, ProblemOccurrences!{{ProblemOccurrenceId}}, 0)))
         [NotMapped]
         public bool? PriorSolverIsStillEngaged
         {
-            get => F.AsBool(F.Memo(this, "PriorSolverIsStillEngaged", () => F.Lookup<ProblemOccurrence>(this, "ProblemOccurrences", "ProblemOccurrenceId", __c => __c.ProblemOccurrences, __r => F.Of(__r.ProblemOccurrenceId), F.Of(this.PriorOccurrence), __r => F.Of(__r.SolverIsStillEngaged), () => F.Of(new ProblemOccurrence().SolverIsStillEngaged)))); set { }
+            get => F.AsBool(F.Memo(this, "PriorSolverIsStillEngaged", () => F.Lookup<ProblemOccurrence>(this, "ProblemOccurrences", "ProblemOccurrenceId", __c => __c.ProblemOccurrences, __r => F.Of(__r.ProblemOccurrenceId), F.Of(this.PriorOccurrence), __r => F.Of(__r.SolverIsStillEngaged)))); set { }
         }
 
         // Formula IsSolvedWithoutRecordedSolution (rulebook: =AND({{IsSolved}}, {{SolutionEntry}} = ""))

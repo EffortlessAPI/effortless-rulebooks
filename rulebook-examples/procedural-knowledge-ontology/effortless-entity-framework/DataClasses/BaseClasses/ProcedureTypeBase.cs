@@ -53,7 +53,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? BroaderIsDetached
         {
-            get => F.AsBool(F.Memo(this, "BroaderIsDetached", () => F.Lookup<ProcedureType>(this, "ProcedureTypes", "ProcedureTypeId", __c => __c.ProcedureTypes, __r => F.Of(__r.ProcedureTypeId), F.Of(this.BroaderProcedureType), __r => F.Of(__r.IsDetachedFromTaxonomy), () => F.Of(new ProcedureType().IsDetachedFromTaxonomy)))); set { }
+            get => F.AsBool(F.Memo(this, "BroaderIsDetached", () => F.Lookup<ProcedureType>(this, "ProcedureTypes", "ProcedureTypeId", __c => __c.ProcedureTypes, __r => F.Of(__r.ProcedureTypeId), F.Of(this.BroaderProcedureType), __r => F.Of(__r.IsDetachedFromTaxonomy)))); set { }
         }
 
         // Formula IsUnreachableByNavigation (rulebook: =OR({{IsDetachedFromTaxonomy}}, AND({{BroaderProcedureType}} <> "", {{BroaderIsDetached}} = TRUE)))

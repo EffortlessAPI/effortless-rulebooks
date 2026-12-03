@@ -33,21 +33,21 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? TriagerKind
         {
-            get => F.AsString(F.Memo(this, "TriagerKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.TriagedByAgent), __r => F.Of(__r.AgentKind), () => F.Of(new Agent().AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "TriagerKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.TriagedByAgent), __r => F.Of(__r.AgentKind)))); set { }
         }
 
         // Formula ResultRoute (rulebook: =INDEX(ModelChangeRequests!{{Route}}, MATCH({{ResultingChangeRequest}}, ModelChangeRequests!{{ModelChangeRequestId}}, 0)))
         [NotMapped]
         public string? ResultRoute
         {
-            get => F.AsString(F.Memo(this, "ResultRoute", () => F.Lookup<ModelChangeRequest>(this, "ModelChangeRequests", "ModelChangeRequestId", __c => __c.ModelChangeRequests, __r => F.Of(__r.ModelChangeRequestId), F.Of(this.ResultingChangeRequest), __r => F.Of(__r.Route), () => F.Of(new ModelChangeRequest().Route)))); set { }
+            get => F.AsString(F.Memo(this, "ResultRoute", () => F.Lookup<ModelChangeRequest>(this, "ModelChangeRequests", "ModelChangeRequestId", __c => __c.ModelChangeRequests, __r => F.Of(__r.ModelChangeRequestId), F.Of(this.ResultingChangeRequest), __r => F.Of(__r.Route)))); set { }
         }
 
         // Formula AsOfInstant (rulebook: =INDEX(EvaluationContexts!{{AsOfInstant}}, MATCH({{EvaluationContext}}, EvaluationContexts!{{EvaluationContextId}}, 0)))
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), () => F.Of(new EvaluationContext().AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
         }
 
         // Formula DaysOpen (rulebook: =IF({{AnsweredAt}} = "", DATETIME_DIFF({{AsOfInstant}}, {{AskedAt}}, "days"), DATETIME_DIFF({{AnsweredAt}}, {{AskedAt}}, "days")))

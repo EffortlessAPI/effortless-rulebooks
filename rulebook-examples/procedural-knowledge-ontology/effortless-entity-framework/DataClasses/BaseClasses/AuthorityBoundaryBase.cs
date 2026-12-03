@@ -32,7 +32,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), () => F.Of(new EvaluationContext().AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
         }
 
         // Formula IsCurrentlyBinding (rulebook: =AND({{Status}} = "Approved", {{ValidFrom}} <= {{AsOfInstant}}, OR({{ValidTo}} = "", {{ValidTo}} > {{AsOfInstant}})))
@@ -46,7 +46,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? RatifyingFragmentIsValid
         {
-            get => F.AsBool(F.Memo(this, "RatifyingFragmentIsValid", () => F.Lookup<KnowledgeFragment>(this, "KnowledgeFragments", "KnowledgeFragmentId", __c => __c.KnowledgeFragments, __r => F.Of(__r.KnowledgeFragmentId), F.Of(this.RatifiedByKnowledgeFragment), __r => F.Of(__r.IsCurrentlyValid), () => F.Of(new KnowledgeFragment().IsCurrentlyValid)))); set { }
+            get => F.AsBool(F.Memo(this, "RatifyingFragmentIsValid", () => F.Lookup<KnowledgeFragment>(this, "KnowledgeFragments", "KnowledgeFragmentId", __c => __c.KnowledgeFragments, __r => F.Of(__r.KnowledgeFragmentId), F.Of(this.RatifiedByKnowledgeFragment), __r => F.Of(__r.IsCurrentlyValid)))); set { }
         }
 
         // Formula StepWhenBinding (rulebook: =IF({{IsCurrentlyBinding}}, {{Step}}, ""))
@@ -95,14 +95,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? RatifyingFragmentIsOverdue
         {
-            get => F.AsBool(F.Memo(this, "RatifyingFragmentIsOverdue", () => F.Lookup<KnowledgeFragment>(this, "KnowledgeFragments", "KnowledgeFragmentId", __c => __c.KnowledgeFragments, __r => F.Of(__r.KnowledgeFragmentId), F.Of(this.RatifiedByKnowledgeFragment), __r => F.Of(__r.IsOverdueForReview), () => F.Of(new KnowledgeFragment().IsOverdueForReview)))); set { }
+            get => F.AsBool(F.Memo(this, "RatifyingFragmentIsOverdue", () => F.Lookup<KnowledgeFragment>(this, "KnowledgeFragments", "KnowledgeFragmentId", __c => __c.KnowledgeFragments, __r => F.Of(__r.KnowledgeFragmentId), F.Of(this.RatifiedByKnowledgeFragment), __r => F.Of(__r.IsOverdueForReview)))); set { }
         }
 
         // Formula RatifyingFragmentIsSingleWitness (rulebook: =INDEX(KnowledgeFragments!{{IsFromSingleWitness}}, MATCH({{RatifiedByKnowledgeFragment}}, KnowledgeFragments!{{KnowledgeFragmentId}}, 0)))
         [NotMapped]
         public bool? RatifyingFragmentIsSingleWitness
         {
-            get => F.AsBool(F.Memo(this, "RatifyingFragmentIsSingleWitness", () => F.Lookup<KnowledgeFragment>(this, "KnowledgeFragments", "KnowledgeFragmentId", __c => __c.KnowledgeFragments, __r => F.Of(__r.KnowledgeFragmentId), F.Of(this.RatifiedByKnowledgeFragment), __r => F.Of(__r.IsFromSingleWitness), () => F.Of(new KnowledgeFragment().IsFromSingleWitness)))); set { }
+            get => F.AsBool(F.Memo(this, "RatifyingFragmentIsSingleWitness", () => F.Lookup<KnowledgeFragment>(this, "KnowledgeFragments", "KnowledgeFragmentId", __c => __c.KnowledgeFragments, __r => F.Of(__r.KnowledgeFragmentId), F.Of(this.RatifiedByKnowledgeFragment), __r => F.Of(__r.IsFromSingleWitness)))); set { }
         }
 
         // Formula WarrantIsThin (rulebook: =AND({{IsCurrentlyBinding}}, OR({{RatifyingFragmentIsOverdue}}, {{RatifyingFragmentIsSingleWitness}})))
@@ -137,7 +137,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? RatifyingFragmentStatus
         {
-            get => F.AsString(F.Memo(this, "RatifyingFragmentStatus", () => F.Lookup<KnowledgeFragment>(this, "KnowledgeFragments", "KnowledgeFragmentId", __c => __c.KnowledgeFragments, __r => F.Of(__r.KnowledgeFragmentId), F.Of(this.RatifiedByKnowledgeFragment), __r => F.Of(__r.Status), () => F.Of(new KnowledgeFragment().Status)))); set { }
+            get => F.AsString(F.Memo(this, "RatifyingFragmentStatus", () => F.Lookup<KnowledgeFragment>(this, "KnowledgeFragments", "KnowledgeFragmentId", __c => __c.KnowledgeFragments, __r => F.Of(__r.KnowledgeFragmentId), F.Of(this.RatifiedByKnowledgeFragment), __r => F.Of(__r.Status)))); set { }
         }
 
         // Formula RatificationLapsed (rulebook: =AND({{HasRatifyingFragment}}, NOT({{RatifyingFragmentIsValid}})))

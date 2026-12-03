@@ -140,7 +140,27 @@ def _compare_operands(left, right):
         return left, right
     if isinstance(left, bool) and isinstance(right, bool):
         return left, right
+    if isinstance(left, datetime.date) or isinstance(right, datetime.date):
+        return _instants(left, right)
     return None
+
+
+def _instants(left, right):
+    """(left, right) as instants when one is a date or datetime a formula computed and
+    the other is one too, or text that starts YYYY-MM-DD (a stored date); else None. A
+    reading with no time is its midnight and one with no offset is in erbTimezone, as
+    the oracle compares a date with a timestamptz."""
+    pair = []
+    for value in (left, right):
+        if isinstance(value, str) and not re.match(r'^\s*\d{4}-\d{2}-\d{2}', value):
+            return None
+        if not isinstance(value, (str, datetime.date)):
+            return None
+        try:
+            pair.append(_as_datetime(value))
+        except ValueError:
+            return None
+    return pair[0], pair[1]
 
 
 _TRUE_SPELLINGS = ('t', 'true', 'y', 'yes', 'on', '1')
@@ -284,6 +304,15 @@ def erb_find(needle, haystack, start=None):
     return str(haystack).find(str(needle)) + 1
 
 
+def erb_not_found(position):
+    """ISERROR(FIND(...)) / ISERROR(SEARCH(...)): the text is not there. FIND gives 0 for
+    that and raises nothing, so the oracle reads this ISERROR as `position = 0`: TRUE when
+    absent, FALSE when found, NULL when the position is NULL (a blank text)."""
+    if position is None:
+        return None
+    return position == 0
+
+
 def erb_round(value, digits=0):
     """ROUND half away from zero, as SQL ROUND does. NULL propagates."""
     if value is None or value == '':
@@ -303,9 +332,13 @@ def erb_roundup(value, digits=0):
 
 
 def erb_integer(value):
-    """A value on a field declared integer: half away from zero, as ::integer casts."""
-    if value is None or isinstance(value, bool):
+    """A value on a field declared integer: half away from zero, as ::integer casts.
+    A boolean is 1 or 0 (the oracle: CASE WHEN ... THEN 1 ELSE 0 END), so the field
+    holds a number and arithmetic on it reads that number."""
+    if value is None:
         return value
+    if isinstance(value, bool):
+        return 1 if value else 0
     number = _to_number(value)
     if number is None:
         return value
@@ -423,8 +456,14 @@ def erb_json_value(value):
 
 
 def erb_date_or_none(value):
-    """A naive datetime for text that starts YYYY-MM-DD, else None — the test that
-    decides whether `+`/`-` is date arithmetic."""
+    """A naive datetime for a date, a datetime, or text that starts YYYY-MM-DD, else
+    None — the test that decides whether `+`/`-` is date arithmetic. A date another
+    formula computed (DATEVALUE(...), a date plus days) arrives here as a date or a
+    datetime, not as text, and is as much a date."""
+    if isinstance(value, datetime.datetime):
+        return value.replace(tzinfo=None)
+    if isinstance(value, datetime.date):
+        return datetime.datetime.combine(value, datetime.time())
     if isinstance(value, str):
         s = value.strip()
         if re.match(r'^\d{4}-\d{2}-\d{2}', s):
@@ -1182,7 +1221,6 @@ class Dataset:
         self.by_file = {t['file']: t for t in tables}
         self.rows = {}
         self.closures = {}
-        self.blank = {}
         self.closure_specs = closures
 
     def table_rows(self, file):
@@ -1212,40 +1250,20 @@ class Dataset:
                 pk = target.get(spec['match'])
                 if pk is not None:
                     index[pk] = target.get(spec['return'])
-            no_match = self.blank_join_value(spec['target'], spec['return'])
         except Exception as exc:
             for record in rows:
                 record[field] = None
                 record.setdefault('_erb_errors', {})[field] = str(exc)
             return
+        # A lookup whose link is empty, or names no row, is BLANK (docs/ERB-BUILD-PARAMETERS.md,
+        # fixed rules, 2026-12-02). Until then it rendered "the blank-join value": the target
+        # field's formula on an all-NULL row, as a LEFT JOIN evaluates a calculated column, so
+        # IsUnfunded (={{Budget}} = 0) read TRUE and a formula built on literal text read that
+        # text through a link to nothing.
         key_field = spec['key']
         for record in rows:
             key = record.get(key_field)
-            if key is not None and key in index:
-                record[field] = index[key]
-            else:
-                record[field] = no_match
-
-    def blank_join_value(self, file, field):
-        """What a lookup renders when nothing matches: the joined table's field
-        evaluated against an all-NULL row, as a LEFT JOIN evaluates a calculated
-        column — a formula built on literal text still yields text."""
-        cache_key = (file, field)
-        if cache_key in self.blank:
-            return self.blank[cache_key]
-        table = self.by_file.get(file)
-        value = None
-        if table is not None:
-            lookup = next((l for l in table['lookups'] if l['field'] == field), None)
-            if lookup is not None:
-                value = None if lookup.get('error') else self.blank_join_value(lookup['target'], lookup['return'])
-            elif field in table['calculated']:
-                try:
-                    value = table['compute']({f: None for f in table['fields']}).get(field)
-                except Exception:
-                    value = None
-        self.blank[cache_key] = value
-        return value
+            record[field] = index[key] if key is not None and key in index else None
 
     # --- aggregations -------------------------------------------------------
 
@@ -1285,8 +1303,14 @@ class Dataset:
             target = spec['target']
             targets = [row.get(target) for row in matching]
         if op == 'ARRAYJOIN':
-            # COALESCE(string_agg(target::text, ', '), ''): NULLs skipped, rows in table order,
-            # and '' when nothing is left, as rulebook-to-postgres writes it.
+            # COALESCE(string_agg(target::text, ', ' ORDER BY key::text COLLATE "C"), ''): NULLs skipped,
+            # '' when nothing is left, and the rows in the order of the joined table's key, as text, by
+            # code point (docs/ERB-BUILD-PARAMETERS.md, fixed rules, 2026-12-02). Until then they were
+            # joined in the order the rows happened to be listed in, and Postgres in the heap's.
+            key = (self.by_file.get(spec['table']) or {}).get('key')
+            if key is not None:
+                order = sorted(range(len(matching)), key=lambda i: _key_order(matching[i].get(key)))
+                targets = [targets[i] for i in order]
             values = [erb_text(v) for v in targets if v is not None]
             return ', '.join(values)
         if op in ('MIN', 'MAX'):
@@ -1313,6 +1337,12 @@ class Dataset:
         if op == 'SUM':
             return sum(numbers) if numbers else 0
         return (sum(numbers) / len(numbers)) if numbers else spec.get('empty')
+
+
+def _key_order(value):
+    """Where a row's key sorts: as text, by code point, a missing key last (Postgres: ::text COLLATE "C",
+    NULLS LAST). Python compares str by code point."""
+    return (value is None, '' if value is None else erb_text(value))
 
 
 def _criteria_compare(cell_value, op, target) -> bool:
@@ -1400,7 +1430,7 @@ def _compute_in_row_order(dataset, table, self_lookups, rows):
     in this same pass, so the whole chain settles at once.
 
     A lookup resolves exactly as compute_lookup does — the LAST row whose match
-    field equals the key wins, and no match renders the blank-join value — but
+    field equals the key wins, and no match is blank — but
     against this pass's rows instead of the previous pass's. If the row-to-row
     references contain a genuine cycle there is no order: fall back to the
     table-wide computation against the previous pass, so the outer pass bound
@@ -1408,19 +1438,19 @@ def _compute_in_row_order(dataset, table, self_lookups, rows):
     """
     compute = table['compute']
     n = len(rows)
-    resolved = []  # (spec, {match value: row index}, blank-join value)
+    resolved = []  # (spec, {match value: row index})
     for spec in self_lookups:
         index = {}
         for i, r in enumerate(rows):
             pk = r.get(spec['match'])
             if pk is not None:
                 index[pk] = i
-        resolved.append((spec, index, dataset.blank_join_value(spec['target'], spec['return'])))
+        resolved.append((spec, index))
 
     parents = [[] for _ in range(n)]
     children = [[] for _ in range(n)]
     for i, r in enumerate(rows):
-        for spec, index, _ in resolved:
+        for spec, index in resolved:
             key = r.get(spec['key'])
             j = index.get(key) if key is not None else None
             if j is not None and j != i:
@@ -1454,10 +1484,10 @@ def _compute_in_row_order(dataset, table, self_lookups, rows):
     out = [None] * n
     for i in order:
         record = rows[i]
-        for spec, index, no_match in resolved:
+        for spec, index in resolved:
             key = record.get(spec['key'])
             j = index.get(key) if key is not None else None
-            record[spec['field']] = out[j].get(spec['return']) if j is not None else no_match
+            record[spec['field']] = out[j].get(spec['return']) if j is not None else None
         out[i] = _type_computed(table, [compute(record)])[0]
     return out
 

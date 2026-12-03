@@ -13,7 +13,9 @@
     "description": "Coverage row: citing source was retracted, so the citation is no longer current.",
     "name": "src-experimental-preprint-cites-src-sawin-2026",
     "is_dependency": false,
-    "is_improvement": false
+    "is_improvement": false,
+    "citing_year": 2026,
+    "cited_year": 2026
   },
   {
     "citation_link_id": "cite-openai-depends-gs",
@@ -29,7 +31,9 @@
     "description": "The reasoning model autonomously connected the unit-distance problem to algebraic number theory via the Golod\u2013Shafarevich criterion \u2014 making the cited dependency explicit.",
     "name": "src-openai-2026-cites-src-golod-shafarevich-1964",
     "is_dependency": true,
-    "is_improvement": false
+    "is_improvement": false,
+    "citing_year": 2026,
+    "cited_year": 1964
   },
   {
     "citation_link_id": "cite-openai-improves-erdos",
@@ -45,7 +49,9 @@
     "description": "OpenAI's autonomous proof refutes the central conjecture from Erd\u0151s 1946 that square-grid constructions are optimal.",
     "name": "src-openai-2026-cites-src-erdos-1946",
     "is_dependency": false,
-    "is_improvement": true
+    "is_improvement": true,
+    "citing_year": 2026,
+    "cited_year": 1946
   },
   {
     "citation_link_id": "cite-sawin-context-spencer-st",
@@ -61,7 +67,9 @@
     "description": "Spencer\u2013Szemer\u00e9di\u2013Trotter's n^{4/3} upper bound \u2014 Sawin's lower bound is far below this ceiling.",
     "name": "src-sawin-2026-cites-src-spencer-st-1984",
     "is_dependency": false,
-    "is_improvement": false
+    "is_improvement": false,
+    "citing_year": 2026,
+    "cited_year": 1984
   },
   {
     "citation_link_id": "cite-sawin-context-st",
@@ -77,7 +85,9 @@
     "description": "Szemer\u00e9di\u2013Trotter is the upper-bound side; Sawin cites it for context, not as a dependency.",
     "name": "src-sawin-2026-cites-src-szemeredi-trotter-1983",
     "is_dependency": false,
-    "is_improvement": false
+    "is_improvement": false,
+    "citing_year": 2026,
+    "cited_year": 1983
   },
   {
     "citation_link_id": "cite-sawin-depends-gs",
@@ -93,7 +103,9 @@
     "description": "Sawin's construction depends on number fields satisfying the Golod\u2013Shafarevich criterion.",
     "name": "src-sawin-2026-cites-src-golod-shafarevich-1964",
     "is_dependency": true,
-    "is_improvement": false
+    "is_improvement": false,
+    "citing_year": 2026,
+    "cited_year": 1964
   },
   {
     "citation_link_id": "cite-sawin-improves-erdos",
@@ -109,7 +121,9 @@
     "description": "Sawin's n^1.014 explicit-exponent bound improves on Erd\u0151s's existential n^{1+c/loglogn}.",
     "name": "src-sawin-2026-cites-src-erdos-1946",
     "is_dependency": false,
-    "is_improvement": true
+    "is_improvement": true,
+    "citing_year": 2026,
+    "cited_year": 1946
   },
   {
     "citation_link_id": "cite-sawin-refines-openai",
@@ -125,7 +139,9 @@
     "description": "Sawin's companion paper makes the OpenAI model's inexplicit superlinear exponent explicit at n^{1.014}. Companion paper; same publication day.",
     "name": "src-sawin-2026-cites-src-openai-2026",
     "is_dependency": false,
-    "is_improvement": false
+    "is_improvement": false,
+    "citing_year": 2026,
+    "cited_year": 2026
   },
   {
     "citation_link_id": "cite-spencer-extends-st",
@@ -141,7 +157,9 @@
     "description": "Spencer-S-T extends the original ST incidence bound to specifically unit distances.",
     "name": "src-spencer-st-1984-cites-src-szemeredi-trotter-1983",
     "is_dependency": false,
-    "is_improvement": false
+    "is_improvement": false,
+    "citing_year": 1984,
+    "cited_year": 1983
   },
   {
     "citation_link_id": "cite-unclassified-folklore",
@@ -157,6 +175,8 @@
     "description": "Coverage row: IsLoadBearing=null, IsCurrentlyValid=null.",
     "name": "src-sawin-2026-cites-src-folklore-construction",
     "is_dependency": false,
-    "is_improvement": false
+    "is_improvement": false,
+    "citing_year": 2026,
+    "cited_year": null
   }
 ]

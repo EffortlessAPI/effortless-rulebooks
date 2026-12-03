@@ -64,7 +64,7 @@
         "datatype": "string",
         "type": "lookup",
         "Description": "The speaker's introduction, looked up from their HelloWho.",
-        "formula": "=IFNA(INDEX(HelloWhos!{{Introduction}}, MATCH({{Phrase}},HelloWhos!{{HelloWhoId}}, 0)), \"\")"
+        "formula": "=INDEX(HelloWhos!{{Introduction}}, MATCH({{Phrase}},HelloWhos!{{HelloWhoId}}, 0))"
       }
     ],
     "data": [

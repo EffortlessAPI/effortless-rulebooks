@@ -673,7 +673,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_goal_updates_goal_client_therapist(p_goal_updates_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_goals_client_therapist((SELECT goal FROM goal_updates WHERE goal_updates_id = p_goal_updates_id));
+  SELECT (SELECT calc_goals_client_therapist(goals_id) FROM goals WHERE goals_id = (SELECT goal FROM goal_updates WHERE goal_updates_id = p_goal_updates_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_goal_updates_session_label

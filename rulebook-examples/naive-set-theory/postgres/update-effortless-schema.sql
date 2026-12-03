@@ -611,7 +611,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_membership_facts_is_bivalent(p_membership_fact_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_truth_values_is_classical((SELECT membership_value FROM membership_facts WHERE membership_fact_id = p_membership_fact_id));
+  SELECT (SELECT calc_truth_values_is_classical(truth_value_id) FROM truth_values WHERE truth_value_id = (SELECT membership_value FROM membership_facts WHERE membership_fact_id = p_membership_fact_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_sets_label

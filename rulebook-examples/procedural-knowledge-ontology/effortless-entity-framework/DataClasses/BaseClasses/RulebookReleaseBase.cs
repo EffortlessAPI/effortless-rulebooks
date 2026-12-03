@@ -47,35 +47,35 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? PrevMajor
         {
-            get => F.AsInt(F.Memo(this, "PrevMajor", () => F.Integer(F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.PreviousRelease), __r => F.Of(__r.VersionMajor), () => F.Of(new RulebookRelease().VersionMajor))))); set { }
+            get => F.AsInt(F.Memo(this, "PrevMajor", () => F.Integer(F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.PreviousRelease), __r => F.Of(__r.VersionMajor))))); set { }
         }
 
         // Formula PrevMinor (rulebook: =INDEX(RulebookReleases!{{VersionMinor}}, MATCH({{PreviousRelease}}, RulebookReleases!{{RulebookReleaseId}}, 0)))
         [NotMapped]
         public int? PrevMinor
         {
-            get => F.AsInt(F.Memo(this, "PrevMinor", () => F.Integer(F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.PreviousRelease), __r => F.Of(__r.VersionMinor), () => F.Of(new RulebookRelease().VersionMinor))))); set { }
+            get => F.AsInt(F.Memo(this, "PrevMinor", () => F.Integer(F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.PreviousRelease), __r => F.Of(__r.VersionMinor))))); set { }
         }
 
         // Formula PrevPatch (rulebook: =INDEX(RulebookReleases!{{VersionPatch}}, MATCH({{PreviousRelease}}, RulebookReleases!{{RulebookReleaseId}}, 0)))
         [NotMapped]
         public int? PrevPatch
         {
-            get => F.AsInt(F.Memo(this, "PrevPatch", () => F.Integer(F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.PreviousRelease), __r => F.Of(__r.VersionPatch), () => F.Of(new RulebookRelease().VersionPatch))))); set { }
+            get => F.AsInt(F.Memo(this, "PrevPatch", () => F.Integer(F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.PreviousRelease), __r => F.Of(__r.VersionPatch))))); set { }
         }
 
         // Formula PrevIssuedAt (rulebook: =INDEX(RulebookReleases!{{IssuedAt}}, MATCH({{PreviousRelease}}, RulebookReleases!{{RulebookReleaseId}}, 0)))
         [NotMapped]
         public DateTimeOffset? PrevIssuedAt
         {
-            get => F.AsDateTime(F.Memo(this, "PrevIssuedAt", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.PreviousRelease), __r => F.Of(__r.IssuedAt), () => F.Of(new RulebookRelease().IssuedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "PrevIssuedAt", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.PreviousRelease), __r => F.Of(__r.IssuedAt)))); set { }
         }
 
         // Formula ModelCurrentRelease (rulebook: =INDEX(GovernedModels!{{CurrentRelease}}, MATCH({{GovernedModel}}, GovernedModels!{{GovernedModelId}}, 0)))
         [NotMapped]
         public string? ModelCurrentRelease
         {
-            get => F.AsString(F.Memo(this, "ModelCurrentRelease", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.CurrentRelease), () => F.Of(new GovernedModel().CurrentRelease)))); set { }
+            get => F.AsString(F.Memo(this, "ModelCurrentRelease", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.CurrentRelease)))); set { }
         }
 
         // Formula ExpectedMajor (rulebook: =IF({{DeclaredScale}} = "Major", {{PrevMajor}} + 1, {{PrevMajor}}))
@@ -257,14 +257,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public decimal? PrevCqCoveragePercent
         {
-            get => F.AsDecimal(F.Memo(this, "PrevCqCoveragePercent", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.PreviousRelease), __r => F.Of(__r.CqCoveragePercent), () => F.Of(new RulebookRelease().CqCoveragePercent)))); set { }
+            get => F.AsDecimal(F.Memo(this, "PrevCqCoveragePercent", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.PreviousRelease), __r => F.Of(__r.CqCoveragePercent)))); set { }
         }
 
         // Formula PrevCqRunCount (rulebook: =INDEX(RulebookReleases!{{CqRunCount}}, MATCH({{PreviousRelease}}, RulebookReleases!{{RulebookReleaseId}}, 0)))
         [NotMapped]
         public int? PrevCqRunCount
         {
-            get => F.AsInt(F.Memo(this, "PrevCqRunCount", () => F.Integer(F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.PreviousRelease), __r => F.Of(__r.CqRunCount), () => F.Of(new RulebookRelease().CqRunCount))))); set { }
+            get => F.AsInt(F.Memo(this, "PrevCqRunCount", () => F.Integer(F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.PreviousRelease), __r => F.Of(__r.CqRunCount))))); set { }
         }
 
         // Formula ScoredCriterionCount (rulebook: =COUNTIFS(QualityAssessments!{{RulebookRelease}}, {{RulebookReleaseId}}))

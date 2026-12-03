@@ -2,7 +2,7 @@ using System;
 
 namespace SqlOnAir.DotNet.Lib.DataClasses
 {
-    public abstract class SoAEntityBase
+    public abstract partial class SoAEntityBase
     {
         public SoAEFContext? SoAContext { get; set; }
 

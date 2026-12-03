@@ -27,14 +27,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? DeclaredSourceStep
         {
-            get => F.AsString(F.Memo(this, "DeclaredSourceStep", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.StepVariable), __r => F.Of(__r.SourceStep), () => F.Of(new StepVariable().SourceStep)))); set { }
+            get => F.AsString(F.Memo(this, "DeclaredSourceStep", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.StepVariable), __r => F.Of(__r.SourceStep)))); set { }
         }
 
         // Formula DeclaredConsumerStep (rulebook: =INDEX(StepVariables!{{Step}}, MATCH({{StepVariable}}, StepVariables!{{StepVariableId}}, 0)))
         [NotMapped]
         public string? DeclaredConsumerStep
         {
-            get => F.AsString(F.Memo(this, "DeclaredConsumerStep", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.StepVariable), __r => F.Of(__r.Step), () => F.Of(new StepVariable().Step)))); set { }
+            get => F.AsString(F.Memo(this, "DeclaredConsumerStep", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.StepVariable), __r => F.Of(__r.Step)))); set { }
         }
 
         // Formula DisagreesWithDeclaredVariable (rulebook: =OR({{FromStep}} <> {{DeclaredSourceStep}}, {{ToStep}} <> {{DeclaredConsumerStep}}))

@@ -86,7 +86,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? IsInLatestRun
         {
-            get => F.AsBool(F.Memo(this, "IsInLatestRun", () => F.Lookup<ConformanceRun>(this, "ConformanceRuns", "ConformanceRunId", __c => __c.ConformanceRuns, __r => F.Of(__r.ConformanceRunId), F.Of(this.Run), __r => F.Of(__r.IsLatest), () => F.Of(new ConformanceRun().IsLatest)))); set { }
+            get => F.AsBool(F.Memo(this, "IsInLatestRun", () => F.Lookup<ConformanceRun>(this, "ConformanceRuns", "ConformanceRunId", __c => __c.ConformanceRuns, __r => F.Of(__r.ConformanceRunId), F.Of(this.Run), __r => F.Of(__r.IsLatest)))); set { }
         }
 
         // Formula LatestCellsTested (rulebook: =IF({{IsInLatestRun}}, {{CellsTested}}, 0))
@@ -114,7 +114,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? SubstrateLabel
         {
-            get => F.AsString(F.Memo(this, "SubstrateLabel", () => F.Lookup<ConformanceSubstrate>(this, "ConformanceSubstrates", "ConformanceSubstrateId", __c => __c.ConformanceSubstrates, __r => F.Of(__r.ConformanceSubstrateId), F.Of(this.Substrate), __r => F.Of(__r.Label), () => F.Of(new ConformanceSubstrate().Label)))); set { }
+            get => F.AsString(F.Memo(this, "SubstrateLabel", () => F.Lookup<ConformanceSubstrate>(this, "ConformanceSubstrates", "ConformanceSubstrateId", __c => __c.ConformanceSubstrates, __r => F.Of(__r.ConformanceSubstrateId), F.Of(this.Substrate), __r => F.Of(__r.Label)))); set { }
         }
 
         public string? SemanticTypeIri { get; set; }

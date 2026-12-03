@@ -30,7 +30,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), () => F.Of(new EvaluationContext().AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
         }
 
         // Formula IsLiveInProduction (rulebook: =AND({{Environment}} = "Production", {{DeployedAt}} <= {{AsOfInstant}}, OR({{RetiredAt}} = "", {{RetiredAt}} > {{AsOfInstant}})))
@@ -44,7 +44,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? AgentIdentifier
         {
-            get => F.AsString(F.Memo(this, "AgentIdentifier", () => F.Lookup<AiRegistryModelVersion>(this, "AiRegistryModelVersions", "AiRegistryModelVersionId", __c => __c.AiRegistryModelVersions, __r => F.Of(__r.AiRegistryModelVersionId), F.Of(this.ModelVersion), __r => F.Of(__r.DcIdentifier), () => F.Of(new AiRegistryModelVersion().DcIdentifier)))); set { }
+            get => F.AsString(F.Memo(this, "AgentIdentifier", () => F.Lookup<AiRegistryModelVersion>(this, "AiRegistryModelVersions", "AiRegistryModelVersionId", __c => __c.AiRegistryModelVersions, __r => F.Of(__r.AiRegistryModelVersionId), F.Of(this.ModelVersion), __r => F.Of(__r.DcIdentifier)))); set { }
         }
 
         // Formula AssignmentLinkCount (rulebook: =COUNTIFS(RoleAssignments!{{Agent}}, {{AgentIdentifier}}))

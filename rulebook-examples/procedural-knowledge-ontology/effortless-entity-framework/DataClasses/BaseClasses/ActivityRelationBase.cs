@@ -28,7 +28,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? RelationTypeIsDefined
         {
-            get => F.AsBool(F.Memo(this, "RelationTypeIsDefined", () => F.Lookup<RelationType>(this, "RelationTypes", "RelationTypeId", __c => __c.RelationTypes, __r => F.Of(__r.RelationTypeId), F.Of(this.RelationType), __r => F.Of(__r.IsDefined), () => F.Of(new RelationType().IsDefined)))); set { }
+            get => F.AsBool(F.Memo(this, "RelationTypeIsDefined", () => F.Lookup<RelationType>(this, "RelationTypes", "RelationTypeId", __c => __c.RelationTypes, __r => F.Of(__r.RelationTypeId), F.Of(this.RelationType), __r => F.Of(__r.IsDefined)))); set { }
         }
 
         // Formula UsesUndefinedRelationType (rulebook: ={{RelationTypeIsDefined}} = FALSE)
@@ -42,7 +42,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? FromStepVersion
         {
-            get => F.AsString(F.Memo(this, "FromStepVersion", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.FromStep), __r => F.Of(__r.ProcedureVersion), () => F.Of(new Step().ProcedureVersion)))); set { }
+            get => F.AsString(F.Memo(this, "FromStepVersion", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.FromStep), __r => F.Of(__r.ProcedureVersion)))); set { }
         }
 
         // Formula OverlapsVersionKey (rulebook: =IF({{RelationType}} = "Overlaps", {{FromStepVersion}}, ""))

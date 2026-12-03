@@ -27,7 +27,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? RequirementIsBlocking
         {
-            get => F.AsBool(F.Memo(this, "RequirementIsBlocking", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.IsBlocking), () => F.Of(new Requirement().IsBlocking)))); set { }
+            get => F.AsBool(F.Memo(this, "RequirementIsBlocking", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.IsBlocking)))); set { }
         }
 
         // Formula BlockingStepKey (rulebook: =IF({{RequirementIsBlocking}}, {{Step}}, ""))
@@ -48,7 +48,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? RequirementLacksWitness
         {
-            get => F.AsBool(F.Memo(this, "RequirementLacksWitness", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.IsUnwitnessedBlockingControl), () => F.Of(new Requirement().IsUnwitnessedBlockingControl)))); set { }
+            get => F.AsBool(F.Memo(this, "RequirementLacksWitness", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.IsUnwitnessedBlockingControl)))); set { }
         }
 
         // Formula UnwitnessedStepKey (rulebook: =IF({{RequirementLacksWitness}}, {{Step}}, ""))
@@ -90,7 +90,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? RequirementIsRegulatory
         {
-            get => F.AsBool(F.Memo(this, "RequirementIsRegulatory", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.IsRegulatoryRequirement), () => F.Of(new Requirement().IsRegulatoryRequirement)))); set { }
+            get => F.AsBool(F.Memo(this, "RequirementIsRegulatory", () => F.Lookup<Requirement>(this, "Requirements", "RequirementId", __c => __c.Requirements, __r => F.Of(__r.RequirementId), F.Of(this.Requirement), __r => F.Of(__r.IsRegulatoryRequirement)))); set { }
         }
 
         // Formula PassCountOnStep (rulebook: =COUNTIFS(StepExecutions!{{Step}}, {{Step}}, StepExecutions!{{VerificationResult}}, "PASS"))

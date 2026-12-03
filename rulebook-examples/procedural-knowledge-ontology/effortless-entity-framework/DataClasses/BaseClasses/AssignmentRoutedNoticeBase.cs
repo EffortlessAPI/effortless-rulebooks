@@ -30,7 +30,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? NoticeRole
         {
-            get => F.AsString(F.Memo(this, "NoticeRole", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.NoticeStep), __r => F.Of(__r.AssignedRole), () => F.Of(new Step().AssignedRole)))); set { }
+            get => F.AsString(F.Memo(this, "NoticeRole", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.NoticeStep), __r => F.Of(__r.AssignedRole)))); set { }
         }
 
         // Formula RecipientRoleKey (rulebook: ={{RoutedToAgent}} & "|" & {{NoticeRole}})

@@ -8,7 +8,8 @@
     "bridge_used": null,
     "is_validated": false,
     "description": "Coverage row: marked invalid \u2014 shortcut bypasses load-bearing bridges.",
-    "name": "rte-experimental-shortcut-1"
+    "name": "rte-experimental-shortcut-1",
+    "bridge_is_load_bearing": false
   },
   {
     "semantic_route_step_id": "geo-1",
@@ -18,7 +19,8 @@
     "to_concept": "PointSets",
     "bridge_used": null,
     "is_validated": true,
-    "name": "rte-geometry-to-graph-1"
+    "name": "rte-geometry-to-graph-1",
+    "bridge_is_load_bearing": false
   },
   {
     "semantic_route_step_id": "geo-2",
@@ -28,7 +30,8 @@
     "to_concept": "PointPairs",
     "bridge_used": null,
     "is_validated": true,
-    "name": "rte-geometry-to-graph-2"
+    "name": "rte-geometry-to-graph-2",
+    "bridge_is_load_bearing": false
   },
   {
     "semantic_route_step_id": "geo-3",
@@ -39,7 +42,8 @@
     "bridge_used": "bridge-metric-to-graph",
     "is_validated": false,
     "description": "Coverage row: not yet validated.",
-    "name": "rte-geometry-to-graph-3"
+    "name": "rte-geometry-to-graph-3",
+    "bridge_is_load_bearing": true
   },
   {
     "semantic_route_step_id": "spine-1",
@@ -49,7 +53,8 @@
     "to_concept": "FieldEmbeddings",
     "bridge_used": null,
     "is_validated": true,
-    "name": "rte-full-semantic-spine-1"
+    "name": "rte-full-semantic-spine-1",
+    "bridge_is_load_bearing": false
   },
   {
     "semantic_route_step_id": "spine-10",
@@ -59,7 +64,8 @@
     "to_concept": "AsymptoticLowerBounds",
     "bridge_used": null,
     "is_validated": true,
-    "name": "rte-full-semantic-spine-10"
+    "name": "rte-full-semantic-spine-10",
+    "bridge_is_load_bearing": false
   },
   {
     "semantic_route_step_id": "spine-11",
@@ -69,7 +75,8 @@
     "to_concept": "Theorems",
     "bridge_used": "bridge-asymptotic-to-theorem",
     "is_validated": true,
-    "name": "rte-full-semantic-spine-11"
+    "name": "rte-full-semantic-spine-11",
+    "bridge_is_load_bearing": true
   },
   {
     "semantic_route_step_id": "spine-2",
@@ -79,7 +86,8 @@
     "to_concept": "MinkowskiEmbeddings",
     "bridge_used": null,
     "is_validated": true,
-    "name": "rte-full-semantic-spine-2"
+    "name": "rte-full-semantic-spine-2",
+    "bridge_is_load_bearing": false
   },
   {
     "semantic_route_step_id": "spine-3",
@@ -89,7 +97,8 @@
     "to_concept": "MinkowskiLattices",
     "bridge_used": "bridge-field-to-lattice",
     "is_validated": true,
-    "name": "rte-full-semantic-spine-3"
+    "name": "rte-full-semantic-spine-3",
+    "bridge_is_load_bearing": true
   },
   {
     "semantic_route_step_id": "spine-4",
@@ -99,7 +108,8 @@
     "to_concept": "GramMatrices",
     "bridge_used": null,
     "is_validated": true,
-    "name": "rte-full-semantic-spine-4"
+    "name": "rte-full-semantic-spine-4",
+    "bridge_is_load_bearing": false
   },
   {
     "semantic_route_step_id": "spine-5",
@@ -109,7 +119,8 @@
     "to_concept": "ShortVectors",
     "bridge_used": null,
     "is_validated": true,
-    "name": "rte-full-semantic-spine-5"
+    "name": "rte-full-semantic-spine-5",
+    "bridge_is_load_bearing": false
   },
   {
     "semantic_route_step_id": "spine-6",
@@ -119,7 +130,8 @@
     "to_concept": "PlanarProjections",
     "bridge_used": "bridge-lattice-to-plane",
     "is_validated": true,
-    "name": "rte-full-semantic-spine-6"
+    "name": "rte-full-semantic-spine-6",
+    "bridge_is_load_bearing": true
   },
   {
     "semantic_route_step_id": "spine-7",
@@ -129,7 +141,8 @@
     "to_concept": "ProjectedShortVectors",
     "bridge_used": null,
     "is_validated": true,
-    "name": "rte-full-semantic-spine-7"
+    "name": "rte-full-semantic-spine-7",
+    "bridge_is_load_bearing": false
   },
   {
     "semantic_route_step_id": "spine-8",
@@ -139,7 +152,8 @@
     "to_concept": "ConstructionInstances",
     "bridge_used": null,
     "is_validated": true,
-    "name": "rte-full-semantic-spine-8"
+    "name": "rte-full-semantic-spine-8",
+    "bridge_is_load_bearing": false
   },
   {
     "semantic_route_step_id": "spine-9",
@@ -149,6 +163,7 @@
     "to_concept": "GrowthSequences",
     "bridge_used": "bridge-local-to-asymptotic",
     "is_validated": true,
-    "name": "rte-full-semantic-spine-9"
+    "name": "rte-full-semantic-spine-9",
+    "bridge_is_load_bearing": true
   }
 ]

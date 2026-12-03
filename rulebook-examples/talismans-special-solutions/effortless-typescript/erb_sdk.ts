@@ -73,6 +73,9 @@ import {
   erbCoalesce,
   erbTry,
   erbIsError,
+  erbNotFound,
+  erbWhen,
+  erbDatevalue,
   erbLower,
   erbUpper,
   erbTrim,
@@ -1040,7 +1043,7 @@ export function calcRoleAssignmentsIsCurrent(tc: RoleAssignmentsRow): boolean | 
  *  NTWF's signature temporal query: 'which agent was executing this step on March 1, 2026?'. TRUE iff this binding's validity period contains 2026-03-01 (ValidFrom <= the date AND (ValidTo blank OR ValidTo > the date)). ISO dates compare lexically. The single row that is TRUE for a given role names the agent active on the audit date — answerable only because history is retained.
  *  Formula: =AND({{ValidFrom}} <= "2026-03-01", OR(ISBLANK({{ValidTo}}), {{ValidTo}} > "2026-03-01")) */
 export function calcRoleAssignmentsWasActiveAsOfAuditDate(tc: RoleAssignmentsRow): boolean | null {
-  return toBoolPtr(erbAnd(erbBool3(erbCmp(erbNullif(vStrPlain(tc.valid_from)), "<=", vS("2026-03-01"))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.valid_to))), erbBool3(erbCmp(erbNullif(vStr(tc.valid_to)), ">", vS("2026-03-01")))))));
+  return toBoolPtr(erbAnd(erbBool3(erbCmp(erbWhen(erbNullif(vStrPlain(tc.valid_from))), "<=", vS("2026-03-01"))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.valid_to))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.valid_to))), ">", vS("2026-03-01")))))));
 }
 
 /** Computes the IsAgentTypeChange calculated field.
@@ -2564,7 +2567,7 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeConformanceTests(row as ConformanceTestsRow),
     lookups: [],
     aggregations: [] },
-  { name: "__meta__", file: "__meta__", rulebookRows: 14, fields: __meta__FieldTypes,
+  { name: "__meta__", file: "__meta__", rulebookRows: 15, fields: __meta__FieldTypes,
     columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
     stored: ["meta_key", "value_type", "string_value", "json_value"],
     compute: (row: any) => compute__meta__(row as __meta__Row),

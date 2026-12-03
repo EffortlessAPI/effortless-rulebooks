@@ -1,0 +1,50 @@
+[
+  {
+    "minkowski_embedding_id": "minkowski-degenerate-test",
+    "name": "q-sqrt-neg3-minkowski-embedding",
+    "number_field": "q-sqrt-neg3",
+    "target_lattice": null,
+    "ambient_dimension": 2,
+    "target_lattice_dimension": null,
+    "dimension_match": false,
+    "is_canonical": false,
+    "preserves_additive_structure": false,
+    "description": "Coverage row: hypothetical non-additive map."
+  },
+  {
+    "minkowski_embedding_id": "minkowski-q-sqrt-neg3",
+    "name": "q-sqrt-neg3-minkowski-embedding",
+    "number_field": "q-sqrt-neg3",
+    "target_lattice": "lat-q-sqrt-neg3",
+    "ambient_dimension": 2,
+    "target_lattice_dimension": 2,
+    "dimension_match": true,
+    "is_canonical": true,
+    "preserves_additive_structure": true,
+    "description": "Canonical Minkowski embedding of Q(sqrt(-3)) into R^2."
+  },
+  {
+    "minkowski_embedding_id": "minkowski-q-zeta-7",
+    "name": "q-zeta-7-minkowski-embedding",
+    "number_field": "q-zeta-7",
+    "target_lattice": "lat-q-zeta-7",
+    "ambient_dimension": 6,
+    "target_lattice_dimension": 6,
+    "dimension_match": true,
+    "is_canonical": true,
+    "preserves_additive_structure": true,
+    "description": "Canonical embedding of Q(\u03b6_7) into R^6 (signature (0,3) means 3 complex pairs \u21d2 ambient R^6)."
+  },
+  {
+    "minkowski_embedding_id": "minkowski-unknown-test",
+    "name": "q-sqrt-neg3-minkowski-embedding",
+    "number_field": "q-sqrt-neg3",
+    "target_lattice": null,
+    "ambient_dimension": 2,
+    "target_lattice_dimension": null,
+    "dimension_match": false,
+    "is_canonical": false,
+    "preserves_additive_structure": null,
+    "description": "Coverage row: unevaluated additivity."
+  }
+]

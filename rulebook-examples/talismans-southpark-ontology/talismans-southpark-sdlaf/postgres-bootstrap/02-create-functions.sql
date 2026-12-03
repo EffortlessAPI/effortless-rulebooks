@@ -1257,6 +1257,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT is_asserted_school FROM individuals WHERE individual_id = p_individual_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_individuals_is_asserted_student
+-- Helper function: Get IsAssertedStudent from Individuals by IndividualId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_individuals_is_asserted_student(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_asserted_student FROM individuals WHERE individual_id = p_individual_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_individuals_age
 -- Helper function: Get Age from Individuals by IndividualId
 -- Used for join-free cross-table references in aggregations
@@ -1716,7 +1725,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_grandparenthoods_grandparent_label(p_grandparenthood_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_parenthoods_parent_label((SELECT upper_link FROM grandparenthoods WHERE grandparenthood_id = p_grandparenthood_id));
+  SELECT (SELECT calc_parenthoods_parent_label(parenthood_id) FROM parenthoods WHERE parenthood_id = (SELECT upper_link FROM grandparenthoods WHERE grandparenthood_id = p_grandparenthood_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_grandparenthoods_grandchild_label
@@ -1727,7 +1736,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_grandparenthoods_grandchild_label(p_grandparenthood_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_parenthoods_child_label((SELECT lower_link FROM grandparenthoods WHERE grandparenthood_id = p_grandparenthood_id));
+  SELECT (SELECT calc_parenthoods_child_label(parenthood_id) FROM parenthoods WHERE parenthood_id = (SELECT lower_link FROM grandparenthoods WHERE grandparenthood_id = p_grandparenthood_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_grandparenthoods_upper_holds
@@ -1738,7 +1747,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_grandparenthoods_upper_holds(p_grandparenthood_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_parenthoods_parent_of_holds((SELECT upper_link FROM grandparenthoods WHERE grandparenthood_id = p_grandparenthood_id));
+  SELECT (SELECT calc_parenthoods_parent_of_holds(parenthood_id) FROM parenthoods WHERE parenthood_id = (SELECT upper_link FROM grandparenthoods WHERE grandparenthood_id = p_grandparenthood_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_grandparenthoods_lower_holds
@@ -1749,7 +1758,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_grandparenthoods_lower_holds(p_grandparenthood_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_parenthoods_parent_of_holds((SELECT lower_link FROM grandparenthoods WHERE grandparenthood_id = p_grandparenthood_id));
+  SELECT (SELECT calc_parenthoods_parent_of_holds(parenthood_id) FROM parenthoods WHERE parenthood_id = (SELECT lower_link FROM grandparenthoods WHERE grandparenthood_id = p_grandparenthood_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_grandparenthoods_chain_is_on
@@ -2122,7 +2131,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_ancestor_label(p_ancestry_path_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_ancestries_ancestor_label((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_ancestor_label(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_middle_label
@@ -2133,7 +2142,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_middle_label(p_ancestry_path_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_ancestries_descendant_label((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_descendant_label(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_descendant_label
@@ -2144,7 +2153,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_descendant_label(p_ancestry_path_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_ancestries_descendant_label((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_descendant_label(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_transitive_is_on
@@ -2166,7 +2175,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds_directly(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds_directly((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds_directly(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_lower_holds_directly
@@ -2177,7 +2186,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds_directly(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds_directly((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds_directly(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_upper_holds_after_round1
@@ -2188,7 +2197,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds_after_round1(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds_after_round1((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds_after_round1(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_lower_holds_after_round1
@@ -2199,7 +2208,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds_after_round1(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds_after_round1((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds_after_round1(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_upper_holds_after_round2
@@ -2210,7 +2219,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds_after_round2(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds_after_round2((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds_after_round2(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_lower_holds_after_round2
@@ -2221,7 +2230,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds_after_round2(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds_after_round2((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds_after_round2(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_upper_holds_after_round3
@@ -2232,7 +2241,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds_after_round3(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds_after_round3((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds_after_round3(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_lower_holds_after_round3
@@ -2243,7 +2252,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds_after_round3(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds_after_round3((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds_after_round3(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_upper_holds_after_round4
@@ -2254,7 +2263,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds_after_round4(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds_after_round4((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds_after_round4(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_lower_holds_after_round4
@@ -2265,7 +2274,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds_after_round4(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds_after_round4((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds_after_round4(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_upper_holds_after_round5
@@ -2276,7 +2285,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds_after_round5(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds_after_round5((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds_after_round5(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_lower_holds_after_round5
@@ -2287,7 +2296,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds_after_round5(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds_after_round5((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds_after_round5(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_upper_holds
@@ -2298,7 +2307,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_upper_holds(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds((SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT upper FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_lower_holds
@@ -2309,7 +2318,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_lower_holds(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds((SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT lower FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestry_paths_whole_holds
@@ -2320,7 +2329,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestry_paths_whole_holds(p_ancestry_path_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ancestries_holds((SELECT whole FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
+  SELECT (SELECT calc_ancestries_holds(ancestry_id) FROM ancestries WHERE ancestry_id = (SELECT whole FROM ancestry_paths WHERE ancestry_path_id = p_ancestry_path_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_ancestries_pair_number
@@ -2440,7 +2449,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_grade_level_records_individual_latest_seq(p_grade_level_record_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_individuals_latest_grade_level_seq((SELECT individual FROM grade_level_records WHERE grade_level_record_id = p_grade_level_record_id));
+  SELECT (SELECT calc_individuals_latest_grade_level_seq(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM grade_level_records WHERE grade_level_record_id = p_grade_level_record_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_grade_level_records_name
@@ -2492,7 +2501,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_role_records_individual_latest_seq(p_role_record_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_individuals_latest_role_seq((SELECT individual FROM role_records WHERE role_record_id = p_role_record_id));
+  SELECT (SELECT calc_individuals_latest_role_seq(individual_id) FROM individuals WHERE individual_id = (SELECT individual FROM role_records WHERE role_record_id = p_role_record_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_role_records_name
@@ -2583,6 +2592,42 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_page_texts_name(p_page_text_id TEXT)
 RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(page_text_id, '') FROM page_texts WHERE page_text_id = p_page_text_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- get_vocabularies_label
+-- Helper function: Get Label from Vocabularies by VocabularyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_vocabularies_label(p_vocabulary_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_vocabularies_namespace
+-- Helper function: Get Namespace from Vocabularies by VocabularyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_vocabularies_namespace(p_vocabulary_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT namespace FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_vocabularies_homepage
+-- Helper function: Get Homepage from Vocabularies by VocabularyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_vocabularies_homepage(p_vocabulary_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT homepage FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_vocabularies_sort_order
+-- Helper function: Get SortOrder from Vocabularies by VocabularyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_vocabularies_sort_order(p_vocabulary_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
 $$ LANGUAGE sql STABLE;
 
 -- ============================================================================
@@ -2712,3 +2757,8 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_facts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_properties;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON fact_patterns;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON page_texts;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_tables;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_fields;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON vocabularies;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON vocabulary_links;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON world_cases;

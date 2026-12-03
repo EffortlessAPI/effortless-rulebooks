@@ -264,5 +264,6 @@
     "tablesCountedWithoutBeingDeclaredComplete": [],
     "tablesDeclaredComplete": [],
     "fields": []
-  }
+  },
+  "closures": []
 }

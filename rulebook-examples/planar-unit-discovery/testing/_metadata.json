@@ -1,0 +1,410 @@
+{
+  "domains": {
+    "primary_key": "domain_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 6
+  },
+  "contexts": {
+    "primary_key": "context_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 3
+  },
+  "points": {
+    "primary_key": "point_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 15
+  },
+  "point_sets": {
+    "primary_key": "point_set_id",
+    "computed_columns": [
+      "name",
+      "point_count",
+      "unit_distance_pair_count",
+      "max_possible_edges",
+      "edge_density",
+      "density_exponent_estimate"
+    ],
+    "record_count": 3
+  },
+  "point_set_members": {
+    "primary_key": "point_set_member_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 15
+  },
+  "point_pairs": {
+    "primary_key": "point_pair_id",
+    "computed_columns": [
+      "name",
+      "point_ax",
+      "point_ay",
+      "point_bx",
+      "point_by",
+      "delta_x",
+      "delta_y",
+      "delta_x_squared",
+      "delta_y_squared",
+      "distance_squared",
+      "distance",
+      "distance_from_unit",
+      "is_unit_distance"
+    ],
+    "record_count": 18
+  },
+  "unit_distance_graphs": {
+    "primary_key": "unit_distance_graph_id",
+    "computed_columns": [
+      "name",
+      "vertex_count",
+      "edge_count",
+      "max_possible_edges",
+      "edge_density",
+      "density_exponent_estimate"
+    ],
+    "record_count": 3
+  },
+  "number_fields": {
+    "primary_key": "number_field_id",
+    "computed_columns": [
+      "name",
+      "ambient_lattice_dimension",
+      "is_totally_real",
+      "is_totally_complex",
+      "is_pid",
+      "small_norm_prime_ideal_count",
+      "golod_shafarevich_passing_count",
+      "satisfies_golod_shafarevich",
+      "is_algebraic_source_candidate",
+      "field_embedding_count",
+      "field_embedding_count_matches_signature"
+    ],
+    "record_count": 2
+  },
+  "prime_ideals": {
+    "primary_key": "prime_ideal_id",
+    "computed_columns": [
+      "name",
+      "is_small_norm"
+    ],
+    "record_count": 8
+  },
+  "minkowski_lattices": {
+    "primary_key": "minkowski_lattice_id",
+    "computed_columns": [
+      "name",
+      "dimension",
+      "field_discriminant",
+      "determinant_squared",
+      "absolute_field_discriminant",
+      "determinant_squared_equals_discriminant",
+      "short_vector_count",
+      "source_field_degree",
+      "source_field_satisfies_golod_shafarevich",
+      "source_field_is_algebraic_source_candidate",
+      "projection_count",
+      "has_any_planar_projection",
+      "is_load_bearing_for_unit_distance_construction"
+    ],
+    "record_count": 2
+  },
+  "short_vectors": {
+    "primary_key": "short_vector_id",
+    "computed_columns": [
+      "name",
+      "threshold_squared",
+      "is_short"
+    ],
+    "record_count": 10
+  },
+  "construction_families": {
+    "primary_key": "construction_family_id",
+    "computed_columns": [
+      "name",
+      "instance_count",
+      "source_field_satisfies_golod_shafarevich",
+      "source_lattice_is_load_bearing",
+      "is_algebraic_construction"
+    ],
+    "record_count": 3
+  },
+  "construction_instances": {
+    "primary_key": "construction_instance_id",
+    "computed_columns": [
+      "name",
+      "point_count",
+      "edge_count",
+      "density_exponent_estimate",
+      "param_n_matches_point_count",
+      "family_is_algebraic",
+      "is_explicit_superlinear",
+      "is_algebraic_superlinear_witness"
+    ],
+    "record_count": 5
+  },
+  "growth_sequences": {
+    "primary_key": "growth_sequence_id",
+    "computed_columns": [
+      "name",
+      "observed_instance_count",
+      "max_param_n",
+      "max_edge_count",
+      "max_observed_density_exponent_estimate"
+    ],
+    "record_count": 3
+  },
+  "asymptotic_functions": {
+    "primary_key": "asymptotic_function_id",
+    "computed_columns": [
+      "name",
+      "lower_bound_count",
+      "best_known_lower_bound_exponent",
+      "best_known_current_lower_bound_exponent",
+      "retracted_lower_bound_count",
+      "max_overclaimed_exponent"
+    ],
+    "record_count": 1
+  },
+  "asymptotic_lower_bounds": {
+    "primary_key": "asymptotic_lower_bound_id",
+    "computed_columns": [
+      "name",
+      "is_superlinear",
+      "exceeds_trivial_linear_bound",
+      "witnessed_by_max_density_exponent",
+      "witness_consistent",
+      "witness_source_family",
+      "witness_family_is_algebraic",
+      "is_algebraically_anchored",
+      "obligation_count",
+      "satisfied_obligation_count",
+      "open_obligation_count",
+      "all_obligations_satisfied",
+      "is_algebraic_tower_proof",
+      "is_combinatorial_proof",
+      "is_auditable_via_its_pathway"
+    ],
+    "record_count": 5
+  },
+  "theorems": {
+    "primary_key": "theorem_id",
+    "computed_columns": [
+      "name",
+      "anchored_bound_exponent",
+      "anchored_bound_is_superlinear",
+      "anchor_matches_bound_exponent",
+      "anchored_bound_witness_consistent",
+      "anchored_bound_is_algebraically_anchored",
+      "algebraic_chain_closed",
+      "applies_to_function",
+      "is_unit_distance_theorem",
+      "anchored_bound_all_obligations_satisfied",
+      "anchored_bound_open_obligation_count",
+      "fully_audited_and_closed",
+      "anchored_bound_is_currently_valid",
+      "is_historically_anchored",
+      "anchored_bound_is_auditable_via_its_pathway",
+      "is_audited_and_closed"
+    ],
+    "record_count": 6
+  },
+  "metrics": {
+    "primary_key": "metric_id",
+    "computed_columns": [
+      "name",
+      "is_euclidean",
+      "is_lattice_gram"
+    ],
+    "record_count": 5
+  },
+  "field_embeddings": {
+    "primary_key": "field_embedding_id",
+    "computed_columns": [
+      "name",
+      "is_real_embedding",
+      "is_complex_embedding"
+    ],
+    "record_count": 6
+  },
+  "minkowski_embeddings": {
+    "primary_key": "minkowski_embedding_id",
+    "computed_columns": [
+      "name",
+      "ambient_dimension",
+      "target_lattice_dimension",
+      "dimension_match"
+    ],
+    "record_count": 4
+  },
+  "gram_matrices": {
+    "primary_key": "gram_matrix_id",
+    "computed_columns": [
+      "name",
+      "dimension",
+      "lattice_determinant",
+      "encodes_valid_lattice_metric"
+    ],
+    "record_count": 5
+  },
+  "planar_projections": {
+    "primary_key": "planar_projection_id",
+    "computed_columns": [
+      "name",
+      "is_scaling_preserving",
+      "projected_short_vector_count",
+      "unit_distance_vector_count",
+      "unit_distance_vector_yield",
+      "source_lattice_is_load_bearing"
+    ],
+    "record_count": 5
+  },
+  "projected_short_vectors": {
+    "primary_key": "projected_short_vector_id",
+    "computed_columns": [
+      "name",
+      "projected_x_squared",
+      "projected_y_squared",
+      "projected_norm_squared",
+      "source_norm_squared",
+      "source_is_short",
+      "distance_squared_from_unit",
+      "projects_to_unit_distance_vector",
+      "is_valid_witness",
+      "norm_preserved_under_projection"
+    ],
+    "record_count": 11
+  },
+  "golod_shafarevich_criteria": {
+    "primary_key": "golod_shafarevich_criterion_id",
+    "computed_columns": [
+      "name",
+      "field_degree",
+      "criterion_threshold",
+      "relation_count_exceeds_threshold",
+      "satisfies_golod_shafarevich_tower"
+    ],
+    "record_count": 3
+  },
+  "semantic_bridges": {
+    "primary_key": "semantic_bridge_id",
+    "computed_columns": [
+      "name",
+      "is_analogy"
+    ],
+    "record_count": 8
+  },
+  "semantic_routes": {
+    "primary_key": "semantic_route_id",
+    "computed_columns": [
+      "name",
+      "step_count",
+      "validated_step_count",
+      "all_steps_validated"
+    ],
+    "record_count": 5
+  },
+  "semantic_route_steps": {
+    "primary_key": "semantic_route_step_id",
+    "computed_columns": [
+      "name",
+      "bridge_is_load_bearing"
+    ],
+    "record_count": 15
+  },
+  "source_references": {
+    "primary_key": "source_reference_id",
+    "computed_columns": [
+      "name",
+      "lemma_count",
+      "outbound_citation_count",
+      "inbound_citation_count"
+    ],
+    "record_count": 8
+  },
+  "lemmas": {
+    "primary_key": "lemma_id",
+    "computed_columns": [
+      "name",
+      "obligation_count"
+    ],
+    "record_count": 10
+  },
+  "mirror_contract": {
+    "primary_key": "mirror_contract_id",
+    "computed_columns": [
+      "name",
+      "is_rejection_rule"
+    ],
+    "record_count": 7
+  },
+  "conjectures": {
+    "primary_key": "conjecture_id",
+    "computed_columns": [
+      "name",
+      "is_still_open"
+    ],
+    "record_count": 5
+  },
+  "proof_obligations": {
+    "primary_key": "proof_obligation_id",
+    "computed_columns": [
+      "name",
+      "is_necessary",
+      "is_lemma_loaded",
+      "is_lemma_load_bearing",
+      "bound_claimed_exponent",
+      "is_currently_open"
+    ],
+    "record_count": 9
+  },
+  "citation_links": {
+    "primary_key": "citation_link_id",
+    "computed_columns": [
+      "name",
+      "is_dependency",
+      "is_improvement",
+      "citing_year",
+      "cited_year"
+    ],
+    "record_count": 10
+  },
+  "answer_key": {
+    "primary_key": "answer_key_id",
+    "computed_columns": [
+      "name",
+      "is_blocking"
+    ],
+    "record_count": 14
+  },
+  "temporal_snapshots": {
+    "primary_key": "temporal_snapshot_id",
+    "computed_columns": [
+      "name",
+      "valid_lower_bound_count_at_this_moment",
+      "best_known_lower_bound_exponent_at_this_moment",
+      "curator_confirmed_best_known_lower_bound_exponent_at_this_moment",
+      "pending_but_valid_by_date_count",
+      "bounds_validated_or_retracted_this_moment"
+    ],
+    "record_count": 8
+  },
+  "lower_bound_validity_at_snapshot": {
+    "primary_key": "lower_bound_validity_at_snapshot_id",
+    "computed_columns": [
+      "name",
+      "bound_exponent",
+      "bound_valid_from",
+      "bound_valid_to",
+      "snapshot_date",
+      "bound_is_currently_valid",
+      "is_curator_confirmed_at_this_snapshot"
+    ],
+    "record_count": 40
+  }
+}

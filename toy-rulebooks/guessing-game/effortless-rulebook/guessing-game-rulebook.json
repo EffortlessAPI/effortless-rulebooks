@@ -36,16 +36,18 @@
       {
         "name": "边标签",
         "datatype": "string",
-        "type": "lookup",
+        "type": "aggregation",
         "nullable": true,
-        "Description": "Multi-value display string of the child edges' values (seeded; one entry per edge, ordered by label)."
+        "Description": "The 标签 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.",
+        "formula": "=ARRAYJOIN(边!{{标签}}, 边!{{形状}}, 形状!{{形状Id}})"
       },
       {
         "name": "边长",
         "datatype": "string",
-        "type": "lookup",
+        "type": "aggregation",
         "nullable": true,
-        "Description": "Multi-value display string of the child edges' values (seeded; one entry per edge, ordered by label)."
+        "Description": "The 长度 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.",
+        "formula": "=ARRAYJOIN(边!{{长度}}, 边!{{形状}}, 形状!{{形状Id}})"
       },
       {
         "name": "边的数量",
@@ -57,9 +59,10 @@
       {
         "name": "边角",
         "datatype": "string",
-        "type": "lookup",
+        "type": "aggregation",
         "nullable": true,
-        "Description": "Multi-value display string of the child edges' values (seeded; one entry per edge, ordered by label)."
+        "Description": "The 角度 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.",
+        "formula": "=ARRAYJOIN(边!{{角度}}, 边!{{形状}}, 形状!{{形状Id}})"
       },
       {
         "name": "角度总和",

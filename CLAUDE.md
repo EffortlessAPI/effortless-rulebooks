@@ -66,6 +66,24 @@ call to the new tool with `react=true`. `python3 scripts/migrate-explainer-step.
 The `rulebook-to-rulespeak` steps are unchanged: that tool is now a call to `rulebook-to-documentation` and still writes
 `rulespeak/rulespeak.html` (with "Docs" wording and a note that RuleSpeak® is coming).
 
+## Any rulebook as an ontology: `rulebook-to-ontology` and `ontology-to-rulebook` (2026-12-02)
+
+Two catalog tools (Versioned-Stable-SSoTme-Tools, beside `rulebook-to-owl`) own the ontology mappings. Rulebook in,
+four files out: the concept form, the ontology form, OWL 2 in Turtle (inside OWL 2 RL and OWL 2 DL; ROBOT and HermiT
+hold it in the tool's tests), and SHACL shapes for the closed-world checks. A rulebook whose `ERBTables` /
+`ERBFields` carry an `OntologyRole` column is read as a DOMAIN model (a relationship table is a property, a records
+table states its rows switched on, a yes/no field is class membership; inverse, symmetric, transitive, chain,
+subproperty, disjoint, domain, range, subclass are declared there; `ERBOntologyAxioms` holds what belongs to the
+ontology alone); what the structure says is inferred (one cell is `owl:FunctionalProperty` and `sh:maxCount 1`) and
+a declaration wins. `ontology-to-rulebook` is the other way (any Turtle in, a rulebook out that writes back the same
+graph; what tables cannot hold is kept in `ERBOntologyAxioms`). The column list is the docstring of
+`domain_ontology.py` in the tool.
+
+**`orchestration/ontology_form.py`, `orchestration/ontology_owl.py` and `scripts/rulebook_layout.py` are the tool's
+own Python, not copies:** each loads `orchestration/rulebook-to-ontology/runtime/`, which the root build step
+`rulebooktoontologyruntime` writes (`-p runtime=true`). Change the tool, publish it, build; never edit the runtime.
+The South Park app's `app/platform/` carries the same runtime (`testing/app/platform-copies.test.mjs`).
+
 ## The ontology form: any rulebook in the South Park model, and back (2026-11-26)
 
 `oss-rulebook-to-ontology-rulebook` writes any rulebook in the ontology form of `rulebook-examples/talismans-southpark-ontology`
@@ -127,6 +145,12 @@ a folder to get out of it. Owner: "use commercial tools, do not update the oss t
 `python3 scripts/erb_project.py <slug> --output-dir <substrate>` (`--substrates` lists a project's), never from its own
 name; `effortless-xlsx` reads the workbook the step writes (its `-o`, or the rulebook's Name as the tool spells a file),
 never the first `*.xlsx` by alphabet. Test: `scripts/tests/test_step_is_graded_as_its_tool.py`.
+
+**Which results must be green (owner, 2026-12-02).** The commercial tools are the licensed ones: they must be green on
+every project of the corpus, and a red one is a tool to fix. The open-source tools (`oss-*`) are for demonstration and
+are not semantically complete; they are not fixed to make a project green, and their results still count, so a project
+graded on one may stay red: that red says the open-source tool is incomplete. Never make an open-source result
+"informational" to hide it. The one exception is `acme-llc`, which must be green on every engine, open-source included.
 
 ## Consistency governance
 

@@ -321,7 +321,7 @@ _ƒ marks a computed column._
 |---|---|---|---|---|---|---|---|
 | sqrt-lattice-projection | Sqrt Lattice Projection | Project the first n short vectors of the Minkowski lattice of Q(sqrt(-3)) into R^2 via the embedding's first two real coordinates. | 2 | true | true | true | — |
 | q(ζ_7)-σ_1-projection | Q(ζ_7) σ_1 Projection | Project the n smallest elements of Z[ζ_7] under σ_1 into R^2. The n=8 instance is the heptagon-with-center; larger n loads additional non-unit lattice elements (sums and differences). Sawin-style higher n configurations involve restricting to elements with controlled multi-σ norms — not loaded here. | 1 | true | true | true | — |
-| non-algebraic-baseline | Non-Algebraic Baseline | A purely geometric family (unit triangle, unit square, etc.) with no algebraic source. Used as a contrast — IsAlgebraicConstruction is FALSE for this family. | 2 | false | false | false | Coverage row: a non-algebraic family. Its instances point at PointSets that aren't projections of any lattice. |
+| non-algebraic-baseline | Non-Algebraic Baseline | A purely geometric family (unit triangle, unit square, etc.) with no algebraic source. Used as a contrast — IsAlgebraicConstruction is FALSE for this family. | 2 | — | — | false | Coverage row: a non-algebraic family. Its instances point at PointSets that aren't projections of any lattice. |
 
 _ƒ marks a computed column._
 
@@ -488,7 +488,7 @@ _ƒ marks a computed column._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | superlinear-unit-distance-theorem-(autonomous-ai-proof,-2026) | Superlinear Unit-Distance Theorem (autonomous-AI proof, 2026) | U(n) > n^{1.014} for arbitrarily large n. First open problem central to a subfield of mathematics solved autonomously by AI — OpenAI's internal reasoning model produced the proof (inexplicit superlinear exponent) on 2026-05-20; Sawin's companion paper made the exponent explicit at 1.014 the same day. The model was general-purpose: not domain-trained, not scaffolded for proof search, not targeted at the unit-distance problem. Disproves Erdős 1946's polynomial-improvement conjecture (the long-held belief that square-grid constructions were optimal). | true | true | OpenAI (2026-05-20) autonomous announcement + Sawin (2026), arXiv:2605.20579 | 1.014 | true | 1.014 | true | false | false | false | U(n) | true | false | 1 | false | 2026-05-20 | — | 2026-05-27 | — | true | true | true | false | false |
 | erdős-unit-distance-lower-bound | Erdős Unit-Distance Lower Bound | U(n) ≥ n^{1+c/log log n} (Erdős 1946). | true | true | Erdős, 1946 | 1.0 | false | 1 | true | true | false | false | U(n) | true | true | 0 | false | 1946-01-01 | — | 2026-05-27 | — | true | true | true | true | true |
-| szemerédi–trotter-theorem | Szemerédi–Trotter Theorem | The number of point-line incidences among n points and m lines in R^2 is O((nm)^{2/3} + n + m). | true | true | Szemerédi–Trotter, 1983 | — | false | — | true | true | false | false | U(n) | true | true | — | false | 1983-01-01 | — | 2026-05-27 | — | true | — | false | false | false |
+| szemerédi–trotter-theorem | Szemerédi–Trotter Theorem | The number of point-line incidences among n points and m lines in R^2 is O((nm)^{2/3} + n + m). | true | true | Szemerédi–Trotter, 1983 | — | — | — | true | — | — | false | U(n) | true | — | — | false | 1983-01-01 | — | 2026-05-27 | — | true | — | false | — | false |
 
 _ƒ marks a computed column._
 
@@ -566,7 +566,7 @@ _ƒ marks a computed column._
 |---|---|---|---|---|---|---|
 | q-sqrt-neg3-minkowski-embedding | 2 | 2 | true | true | true | Canonical Minkowski embedding of Q(sqrt(-3)) into R^2. |
 | q-zeta-7-minkowski-embedding | 6 | 6 | true | true | true | Canonical embedding of Q(ζ_7) into R^6 (signature (0,3) means 3 complex pairs ⇒ ambient R^6). |
-| q-sqrt-neg3-minkowski-embedding | 2 | 0 | false | false | false | Coverage row: hypothetical non-additive map. |
+| q-sqrt-neg3-minkowski-embedding | 2 | — | false | false | false | Coverage row: hypothetical non-additive map. |
 
 _ƒ marks a computed column._
 
@@ -1022,9 +1022,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Label | Snapshot Date | Description | Is Historical | Valid Lower Bound Count At This Moment ƒ | Best Known Lower Bound Exponent At This Moment ƒ | Curator Confirmed Best Known Lower Bound Exponent At This Moment ƒ | Pending But Valid by Date Count ƒ | Bounds Validated or Retracted This Moment ƒ |
 |---|---|---|---|---|---|---|---|---|---|
-| erdős-1946-publication | Erdős 1946 publication | 1946-01-01 | Erdős's original 'On sets of distances of n points' establishes U(n) ≥ n^{1+c/loglogn}. The starting line of the lower-bound program. | true | 1 | 1.0 | 1.0 | — | 5 |
-| szemerédi–trotter-1983 | Szemerédi–Trotter 1983 | 1983-01-01 | Szemerédi–Trotter incidence bound published. Sets up the upper-bound side. | true | 1 | 1.0 | 1.0 | — | 5 |
-| spencer–szemerédi–trotter-1984 | Spencer–Szemerédi–Trotter 1984 | 1984-01-01 | Specialization of ST to unit distances: U(n) = O(n^{4/3}). The ceiling. | true | 1 | 1.0 | 1.0 | — | 5 |
+| erdős-1946-publication | Erdős 1946 publication | 1946-01-01 | Erdős's original 'On sets of distances of n points' establishes U(n) ≥ n^{1+c/loglogn}. The starting line of the lower-bound program. | true | 1 | 1.0 | 1.0 | 0 | 5 |
+| szemerédi–trotter-1983 | Szemerédi–Trotter 1983 | 1983-01-01 | Szemerédi–Trotter incidence bound published. Sets up the upper-bound side. | true | 1 | 1.0 | 1.0 | 0 | 5 |
+| spencer–szemerédi–trotter-1984 | Spencer–Szemerédi–Trotter 1984 | 1984-01-01 | Specialization of ST to unit distances: U(n) = O(n^{4/3}). The ceiling. | true | 1 | 1.0 | 1.0 | 0 | 5 |
 
 _ƒ marks a computed column._
 

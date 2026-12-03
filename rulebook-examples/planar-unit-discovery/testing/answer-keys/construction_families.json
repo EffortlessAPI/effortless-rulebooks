@@ -7,6 +7,9 @@
     "source_minkowski_lattice": null,
     "description": "Coverage row: a non-algebraic family. Its instances point at PointSets that aren't projections of any lattice.",
     "name": "non-algebraic-baseline",
+    "instance_count": 2,
+    "source_field_satisfies_golod_shafarevich": false,
+    "source_lattice_is_load_bearing": false,
     "is_algebraic_construction": false
   },
   {
@@ -16,7 +19,10 @@
     "source_number_field": "q-sqrt-neg3",
     "source_minkowski_lattice": "lat-q-sqrt-neg3",
     "name": "sqrt-lattice-projection",
-    "is_algebraic_construction": false
+    "instance_count": 2,
+    "source_field_satisfies_golod_shafarevich": true,
+    "source_lattice_is_load_bearing": true,
+    "is_algebraic_construction": true
   },
   {
     "construction_family_id": "zeta7-sigma1-projection",
@@ -25,6 +31,9 @@
     "source_number_field": "q-zeta-7",
     "source_minkowski_lattice": "lat-q-zeta-7",
     "name": "q(\u03b6_7)-\u03c3_1-projection",
-    "is_algebraic_construction": false
+    "instance_count": 1,
+    "source_field_satisfies_golod_shafarevich": true,
+    "source_lattice_is_load_bearing": true,
+    "is_algebraic_construction": true
   }
 ]

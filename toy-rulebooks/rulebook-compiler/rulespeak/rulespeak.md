@@ -1,6 +1,4 @@
-# 📘 rulebook-compiler — RuleSpeak®
-
-_A starter rulebook. Replace the HelloWhos entity with your own._
+# 📘 Untitled Rulebook — Docs
 
 > Declarative business rules rendered from the rulebook. Every statement
 > below expresses truth in the business domain — it is neither a procedure
@@ -11,17 +9,42 @@ _A starter rulebook. Replace the HelloWhos entity with your own._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Hello Who** | The smallest complete rulebook: an id, a display name, and a rule that derives a greeting from it. | — |
+| **Hello Who** | A hello who is identified by its name. | — |
 | Name | A defined attribute. | — |
 | Introduction | Computed as “Hi... ”, followed by the name, followed by a period. | — |
-| **Speaker** | A speaker, identified by which HelloWho they are, with the introduction looked up from that HelloWho. | — |
+
+<details open>
+<summary>Example data</summary>
+
+| Name | Introduction ƒ |
+|---|---|
+| World | Hi... World. |
+| Bob | Hi... Bob. |
+| All | Hi... All. |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Speaker** | A speaker is identified by its name. | — |
 | Name | A defined attribute. | — |
 | Phrase | A defined attribute. | _The HelloWho this speaker is._ |
 | Introduction | Taken from the linked phrase. | _The speaker's introduction, looked up from their HelloWho._ |
 
-## 2 Fact Types
+<details open>
+<summary>Example data</summary>
 
-- a **speaker** references exactly one **hello who**
+| Name | Phrase | Introduction ƒ |
+|---|---|---|
+| speaker-1 | world | Hi... World. |
+| speaker-2 | loui | Hi... LOU. |
+| speaker-3 | everyone | Hi... All. |
+
+_ƒ marks a computed column._
+
+</details>
 
 ## 3 Operative Rules
 
@@ -33,8 +56,7 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 ### Structural Constraints (from the schema)
 
 - A hello who **must** have a name.
-- A speaker **must** reference exactly one hello who as its phrase.
-- A speaker **must** have a name.
+- A speaker **must** have a name and a phrase.
 
 ## 4 Definitional Rules
 
@@ -51,7 +73,7 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 
 ## 5 Traceability to Schema
 
-_The expression column is the rule's definition in RuleSpeak® notation —
+_The expression column is the rule's definition in Docs notation —
 the same logic the rulebook stores, written for a business reader._
 
 | Schema element | Kind | Expression |
@@ -61,8 +83,4 @@ the same logic the rulebook stores, written for a business reader._
 
 ---
 
-_This document is rendered in **RuleSpeak®**, the declarative business-rule
-notation created by **Ronald G. Ross**, and follows the conventions of
-**SBVR** (Semantics of Business Vocabulary and Business Rules). With thanks to
-Ronald G. Ross for RuleSpeak® and his foundational work on business rules —
-[www.RonRoss.info](https://www.RonRoss.info)._
+> **RuleSpeak®** — the declarative business-rule notation created by **Ronald G. Ross**, following the conventions of **SBVR** — is coming soon. Until then this page shows the regular documentation. [www.RonRoss.info](https://www.RonRoss.info)

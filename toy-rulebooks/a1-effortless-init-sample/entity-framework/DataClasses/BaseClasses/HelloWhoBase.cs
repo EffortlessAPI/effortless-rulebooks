@@ -21,7 +21,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? Introduction
         {
-            get => F.AsString(F.Memo(this, "Introduction", () => F.Concat(F.S("Hello "), F.TextOr(F.Of(this.Name)), F.S("!!!")))); set { }
+            get => F.AsString(F.Memo(this, "Introduction", () => F.Concat(F.S("Hello "), F.Text(F.Of(this.Name)), F.S("!!!")))); set { }
         }
 
 

@@ -13,7 +13,8 @@
     "tx_from": "2026-05-27",
     "tx_to": null,
     "is_currently_valid": true,
-    "name": "explicit-n^1.014-anchor"
+    "name": "explicit-n^1.014-anchor",
+    "obligation_count": 1
   },
   {
     "lemma_id": "lemma-density-margin",
@@ -29,7 +30,8 @@
     "tx_from": "2026-05-27",
     "tx_to": null,
     "is_currently_valid": true,
-    "name": "edge-density-margin-over-linear"
+    "name": "edge-density-margin-over-linear",
+    "obligation_count": 2
   },
   {
     "lemma_id": "lemma-erdos-context",
@@ -46,7 +48,8 @@
     "tx_to": null,
     "is_currently_valid": true,
     "description": "Updated in Loop 5 with real proof content. IsLoadBearing flipped from false to true; this IS what supports the Erd\u0151s bound.",
-    "name": "erd\u0151s-1946-main-theorem"
+    "name": "erd\u0151s-1946-main-theorem",
+    "obligation_count": 1
   },
   {
     "lemma_id": "lemma-erdos-divisor-function",
@@ -63,7 +66,8 @@
     "tx_to": null,
     "is_currently_valid": true,
     "description": "NEW in Loop 5. The number-theoretic supporting lemma \u2014 Erd\u0151s's bound rides on this multiplicative structure of r\u2082(k). Cited in 1946 to Landau; FeedsObject is the grid-construction lemma above (lemma chain: divisor-function \u2192 grid-construction \u2192 main-theorem).",
-    "name": "sum-of-two-squares-representation-count-r\u2082(k)"
+    "name": "sum-of-two-squares-representation-count-r\u2082(k)",
+    "obligation_count": 1
   },
   {
     "lemma_id": "lemma-erdos-grid-construction",
@@ -80,7 +84,8 @@
     "tx_to": null,
     "is_currently_valid": true,
     "description": "NEW in Loop 5. The 'grid \u2192 distance histogram' step of Erd\u0151s's proof. The integer-distance restriction is what makes pigeonhole work \u2014 distances on a real-coordinate point set don't concentrate, integer-grid distances do.",
-    "name": "integer-grid-pigeonhole-construction"
+    "name": "integer-grid-pigeonhole-construction",
+    "obligation_count": 1
   },
   {
     "lemma_id": "lemma-future-improvement",
@@ -97,7 +102,8 @@
     "tx_to": null,
     "is_currently_valid": false,
     "description": "Inherits retraction from src-experimental-preprint.",
-    "name": "future-improvement-lemma-slot"
+    "name": "future-improvement-lemma-slot",
+    "obligation_count": 1
   },
   {
     "lemma_id": "lemma-historical-background-context",
@@ -114,7 +120,8 @@
     "tx_to": null,
     "is_currently_valid": true,
     "description": "Coverage row for IsLoadBearing=FALSE \u2014 historical context that is loaded but doesn't underwrite any specific bound.",
-    "name": "historical-context-(background,-not-load-bearing)"
+    "name": "historical-context-(background,-not-load-bearing)",
+    "obligation_count": 0
   },
   {
     "lemma_id": "lemma-short-vector-counting",
@@ -130,7 +137,8 @@
     "tx_from": "2026-05-27",
     "tx_to": null,
     "is_currently_valid": true,
-    "name": "short-vector-counting-for-gs-fields"
+    "name": "short-vector-counting-for-gs-fields",
+    "obligation_count": 1
   },
   {
     "lemma_id": "lemma-spencer-auxiliary",
@@ -147,7 +155,8 @@
     "tx_to": null,
     "is_currently_valid": false,
     "description": "Named but not extracted as data yet; coverage row for IsCurrentlyValid=null.",
-    "name": "spencer-1984-auxiliary-count"
+    "name": "spencer-1984-auxiliary-count",
+    "obligation_count": 1
   },
   {
     "lemma_id": "lemma-spencer-st-crossing-inequality",
@@ -164,6 +173,7 @@
     "tx_to": null,
     "is_currently_valid": true,
     "description": "NEW in Loop 5. The crossing-number-inequality lemma that powers the upper-bound side of the sandwich on U(n). Real content from training, not placeholder.",
-    "name": "crossing-number-inequality-(acns-1982)"
+    "name": "crossing-number-inequality-(acns-1982)",
+    "obligation_count": 0
   }
 ]

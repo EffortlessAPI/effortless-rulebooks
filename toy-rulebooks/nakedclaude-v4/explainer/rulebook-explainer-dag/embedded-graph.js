@@ -191,7 +191,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=COUNTIFS(Invoices!{{Client}}, Clients!{{ClientId}})"
+        "formula": "=COUNTIFS(Invoices!{{Client}}, Clients!{{ClientId}}, Invoices!{{IsBigOrder}}, TRUE())"
       },
       {
         "name": "Email",
@@ -282,7 +282,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "datatype": "datetime",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=SUMIFS(Invoices!{{OrderDate}}, Invoices!{{Client}}, Clients!{{ClientId}})"
+        "formula": "=MAXIFS(Invoices!{{OrderDate}}, Invoices!{{Client}}, Clients!{{ClientId}})"
       },
       {
         "name": "CustomerSinceDays",
@@ -306,7 +306,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "ClientId": "bob",
         "Addresses": "742-evergreen-terrace-springfield-il-illinois-97477",
-        "IsStopped": "True",
+        "IsStopped": true,
         "Category": "active",
         "CountOfBigInvoices": 0,
         "StatusDisplayName": "On-Hold",
@@ -317,16 +317,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "CompanyName": "Launchpad LLC",
         "CreatedAt": "2025-08-14T09:30:00Z",
         "Notes": "A customer currently in launch.",
-        "BillingAddressStateTaxRate": "0.0625",
-        "CategoryDiscount": "0.05",
+        "BillingAddressStateTaxRate": 0.0625,
+        "CategoryDiscount": 0.05,
         "Phone": "+1-415-555-0101",
-        "CustomerSinceDays": 285,
+        "CustomerSinceDays": 475,
         "BillingAddress": "742 Evergreen Terrace, Springfield, il-illinois 97477",
-        "LastInvoice": "2025-09-15T10:30:00Z",
+        "LastInvoice": "2025-09-15T05:30:00-05:00",
         "Invoices": "bob-1001",
         "Status": "on-hold",
         "StatusDescription": "This status indicates the customer or request is on hold and temporarily paused.",
-        "ShippingAddress": "",
+        "ShippingAddress": "742 Evergreen Terrace, Springfield, il-illinois 97477",
         "IsVIP": false,
         "HasRecentInvoices": false,
         "ClientApprovals": ""
@@ -334,36 +334,36 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "ClientId": "alice-johnson",
         "Addresses": "500-pine-st-suite-200-seattle-wa-washington-98101",
-        "IsStopped": "True",
+        "IsStopped": true,
         "Category": "active",
         "CountOfBigInvoices": 1,
         "StatusDisplayName": "Pending",
-        "AverageOrderValue": 5412.103687499999,
+        "AverageOrderValue": 5412.1036875,
         "CategoryName": "Active",
         "Email": "alice.johnson@northwind.example",
         "Name": "Alice Johnson",
         "CompanyName": "Northwind Traders",
         "CreatedAt": "2025-09-02T14:15:00Z",
         "Notes": "Initial mock entry for Alice.",
-        "BillingAddressStateTaxRate": "0.065",
-        "CategoryDiscount": "0.05",
+        "BillingAddressStateTaxRate": 0.065,
+        "CategoryDiscount": 0.05,
         "Phone": "+1-206-555-0142",
-        "CustomerSinceDays": 266,
+        "CustomerSinceDays": 456,
         "BillingAddress": "500 Pine St, Suite 200, Seattle, wa-washington 98101",
-        "LastInvoice": "2025-10-05T09:00:00Z",
+        "LastInvoice": "2025-10-05T04:00:00-05:00",
         "Invoices": "alice-johnson-1010",
         "ClientApprovals": "alice-johnson-apvd",
         "Status": "pending",
         "StatusDescription": "This status shows the customer or request is pending further action or review.",
-        "ShippingAddress": "",
+        "ShippingAddress": "500 Pine St, Suite 200, Seattle, wa-washington 98101",
         "IsVIP": false,
         "HasRecentInvoices": false
       },
       {
         "ClientId": "brian-lee",
         "Addresses": "88-industrial-way-austin-tx-texas-78701",
-        "IsStopped": "",
-        "HasRecentInvoices": true,
+        "IsStopped": false,
+        "HasRecentInvoices": false,
         "Category": "prospect",
         "CountOfBigInvoices": 2,
         "StatusDisplayName": "New",
@@ -373,25 +373,25 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Name": "Brian Lee",
         "CompanyName": "Contoso Manufacturing",
         "CreatedAt": "2025-10-11T11:00:00Z",
-        "IsVIP": true,
+        "IsVIP": false,
         "Notes": "Initial mock entry for Brian.",
-        "BillingAddressStateTaxRate": "0.0625",
-        "CategoryDiscount": "0",
+        "BillingAddressStateTaxRate": 0.0625,
+        "CategoryDiscount": 0,
         "Phone": "+1-512-555-0177",
-        "CustomerSinceDays": 227,
+        "CustomerSinceDays": 417,
         "BillingAddress": "88 Industrial Way, Austin, tx-texas 78701",
-        "LastInvoice": "2026-02-20T13:15:00Z",
+        "LastInvoice": "2026-02-20T07:15:00-06:00",
         "Invoices": "brian-lee-1018, brian-lee-1037, brian-lee-1042",
         "ClientApprovals": "brian-lee-apvd, brian-lee-pend",
         "Status": "new",
         "StatusDescription": "This status indicates a newly created customer or request that has not yet been processed.",
-        "ShippingAddress": ""
+        "ShippingAddress": "88 Industrial Way, Austin, tx-texas 78701"
       },
       {
         "ClientId": "carla-smith",
         "Addresses": "1200-ocean-dr-miami-fl-florida-33139",
-        "IsStopped": "",
-        "HasRecentInvoices": true,
+        "IsStopped": false,
+        "HasRecentInvoices": false,
         "Category": "active",
         "CountOfBigInvoices": 0,
         "StatusDisplayName": "Delayed",
@@ -402,24 +402,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "CompanyName": "Bluewave Logistics",
         "CreatedAt": "2025-11-22T16:45:00Z",
         "Notes": "Initial mock entry for Carla.",
-        "BillingAddressStateTaxRate": "0.06",
-        "CategoryDiscount": "0.05",
+        "BillingAddressStateTaxRate": 0.06,
+        "CategoryDiscount": 0.05,
         "Phone": "+1-305-555-0188",
-        "CustomerSinceDays": 185,
+        "CustomerSinceDays": 375,
         "BillingAddress": "1200 Ocean Dr, Miami, fl-florida 33139",
-        "LastInvoice": "2025-12-01T11:20:00Z",
+        "LastInvoice": "2025-12-01T05:20:00-06:00",
         "Invoices": "carla-smith-1024",
         "Status": "delayed",
         "StatusDescription": "This status is used when the customer or request has been delayed and is not progressing as scheduled.",
-        "ShippingAddress": "",
+        "ShippingAddress": "1200 Ocean Dr, Miami, fl-florida 33139",
         "IsVIP": false,
         "ClientApprovals": ""
       },
       {
         "ClientId": "caroline",
         "Addresses": "23-hudson-lane-brooklyn-ny-new-york-11201",
-        "IsStopped": "",
-        "HasRecentInvoices": true,
+        "IsStopped": false,
+        "HasRecentInvoices": false,
         "Category": "gold",
         "CountOfBigInvoices": 0,
         "StatusDisplayName": "Delayed",
@@ -429,17 +429,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Name": "Caroline",
         "CompanyName": "Solo Studio",
         "CreatedAt": "2026-01-08T08:20:00Z",
-        "BillingAddressStateTaxRate": "0.04",
-        "CategoryDiscount": "0.15",
+        "BillingAddressStateTaxRate": 0.04,
+        "CategoryDiscount": 0.15,
         "Phone": "+1-718-555-0199",
-        "CustomerSinceDays": 138,
+        "CustomerSinceDays": 328,
         "BillingAddress": "23 Hudson Lane, Brooklyn, ny-new-york 11201",
-        "LastInvoice": "2026-03-12T10:00:00Z",
+        "LastInvoice": "2026-03-12T05:00:00-05:00",
         "Invoices": "caroline-1045",
         "Status": "delayed",
         "StatusDescription": "This status is used when the customer or request has been delayed and is not progressing as scheduled.",
         "Notes": "",
-        "ShippingAddress": "",
+        "ShippingAddress": "23 Hudson Lane, Brooklyn, ny-new-york 11201",
         "IsVIP": false,
         "ClientApprovals": ""
       }
@@ -574,7 +574,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ClientPhone": "+1-206-555-0142",
         "ApprovedByContactName": "EJ Alexandra",
         "ApprovedBy": "ej-ssot-me-admin",
-        "Name": "Alice Johnson-APVD",
+        "Name": "alice-johnson-APVD",
         "ApprovedByRole": "Admin",
         "Client": "alice-johnson",
         "ClientName": "Alice Johnson",
@@ -590,7 +590,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ClientPhone": "+1-512-555-0177",
         "ApprovedByContactName": "EJ Alexandra",
         "ApprovedBy": "ej-ssot-me-admin",
-        "Name": "Brian Lee-APVD",
+        "Name": "brian-lee-APVD",
         "ApprovedByRole": "Admin",
         "Client": "brian-lee",
         "ClientName": "Brian Lee",
@@ -601,14 +601,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ClientCategory": "prospect",
         "ClientEmail": "brian.lee@contoso.example",
         "ClientPhone": "+1-512-555-0177",
-        "Name": "Brian Lee-PEND",
+        "Name": "brian-lee-PEND",
         "Client": "brian-lee",
         "ClientName": "Brian Lee",
         "ApprovedBy": "",
-        "ApprovedByContactName": "",
-        "ApprovedByEmailAddress": "",
-        "ApprovedByPhoneNumber": "",
-        "ApprovedByRole": "",
+        "ApprovedByContactName": null,
+        "ApprovedByEmailAddress": null,
+        "ApprovedByPhoneNumber": null,
+        "ApprovedByRole": null,
         "IsApproved": false,
         "Notes": ""
       }
@@ -955,7 +955,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "datatype": "integer",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=COUNTIFS(InvoiceLineItems!{{Product}}, Products!{{ProductId}})"
+        "formula": "=COUNTIFS(InvoiceLineItems!{{Product}}, Products!{{ProductId}}, InvoiceLineItems!{{ClientIsVIP}}, TRUE())"
       },
       {
         "name": "HasBeenOrderedByVIPCustomers",
@@ -968,7 +968,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "data": [
       {
         "ProductId": "gadget-200",
-        "CountOfVIPOrders": 2,
+        "CountOfVIPOrders": 0,
         "InventoryAdjustments": "gadget-200-2026-04-06-qty75",
         "Description": "Professional-grade gadget with extended battery life.",
         "COGS": 2400,
@@ -987,7 +987,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       },
       {
         "ProductId": "hub-7port",
-        "CountOfVIPOrders": 2,
+        "CountOfVIPOrders": 0,
         "InventoryAdjustments": "hub-7port-2026-04-25-qty240",
         "Description": "Powered 7-port USB-A hub with individual switches.",
         "COGS": 2832,
@@ -996,7 +996,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "DisplayName": "7-Port USB Hub",
         "InvoiceLineItems": "brian-lee-1042-line-2, brian-lee-1018-line-1",
         "SKU": "HUB-7PORT",
-        "Margin": 0.662760788796799,
+        "Margin": 0.6627607887967991,
         "Name": "hub-7port",
         "Cost": 11.8,
         "IsHighMargin": true,
@@ -1006,9 +1006,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       },
       {
         "ProductId": "cable-usb-c",
-        "CountOfVIPOrders": 1,
+        "CountOfVIPOrders": 0,
         "InventoryAdjustments": "cable-usb-c-2026-04-22-qty1240",
-        "HasBeenOrderedByVIPCustomers": true,
+        "HasBeenOrderedByVIPCustomers": false,
         "Description": "Two-meter braided USB-C to USB-C cable, 100W power delivery.",
         "COGS": 4216,
         "StockQuantity": 1240,
@@ -1025,7 +1025,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       },
       {
         "ProductId": "stand-alu",
-        "CountOfVIPOrders": 1,
+        "CountOfVIPOrders": 0,
         "InventoryAdjustments": "stand-alu-2026-04-16-qty92",
         "Description": "Adjustable aluminum stand for laptops and tablets.",
         "COGS": 1725,
@@ -1034,7 +1034,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "DisplayName": "Aluminum Stand",
         "InvoiceLineItems": "bob-1001-line-3, carla-smith-1024-line-1, brian-lee-1037-line-1",
         "SKU": "STAND-ALU",
-        "Margin": 0.5833333333333333,
+        "Margin": 0.5833333333333334,
         "Name": "stand-alu",
         "Cost": 18.75,
         "IsActive": true,
@@ -1049,7 +1049,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Description": "Premium widget with reinforced housing and extended warranty.",
         "COGS": 2556,
         "StockQuantity": 180,
-        "Profit": 25.790000000000003,
+        "Profit": 25.79,
         "DisplayName": "Deluxe Widget",
         "InvoiceLineItems": "alice-johnson-1010-line-2, caroline-1045-line-1",
         "SKU": "WIDGET-002",
@@ -1068,7 +1068,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Description": "Our flagship widget. Multipurpose, durable, and affordable.",
         "COGS": 3187.5,
         "StockQuantity": 425,
-        "Profit": 12.489999999999998,
+        "Profit": 12.49,
         "DisplayName": "Standard Widget",
         "InvoiceLineItems": "bob-1001-line-1, alice-johnson-1010-line-1",
         "SKU": "WIDGET-001",
@@ -1344,7 +1344,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "datatype": "datetime",
         "type": "aggregation",
         "nullable": true,
-        "formula": "=SUMIFS(Payments!{{PaymentDate}}, Payments!{{Invoice}}, Invoices!{{InvoiceId}})"
+        "formula": "=MAXIFS(Payments!{{PaymentDate}}, Payments!{{Invoice}}, Invoices!{{InvoiceId}})"
       },
       {
         "name": "PaymentStatusLabel",
@@ -1364,23 +1364,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "AmountDue": 131.74,
         "ClientEmail": "brian.lee@contoso.example",
         "ItemCount": 2,
-        "TaxAmount": 7.749375000000001,
+        "TaxAmount": 7.749375,
         "OrderDate": "2026-02-20T13:15:00Z",
         "OrderStatus": "Pending",
         "PaymentCount": 1,
         "ClientCategoryName": "Prospect",
-        "ClientHastRecentInvoices": "True",
-        "SubTotal": 123.99000000000001,
-        "ClientCategoryDiscount": "0",
+        "ClientHastRecentInvoices": false,
+        "SubTotal": 123.99,
+        "ClientCategoryDiscount": 0,
         "ClientCompanyName": "Contoso Manufacturing",
         "TotalQuantity": 2,
         "Notes": "Awaiting payment confirmation. Customer is on-hold.",
-        "LastPaymentDate": "2026-02-20",
+        "LastPaymentDate": "2026-02-20T07:20:00-06:00",
         "PaymentStatusLabel": "Unpaid",
-        "ClientIsVIP": "True",
+        "ClientIsVIP": false,
         "Name": "brian-lee-1042",
         "InvoiceLineItems": "brian-lee-1042-line-1, brian-lee-1042-line-2",
-        "TaxRate": "0.0625",
+        "TaxRate": 0.0625,
         "BillingAddress": "742 Evergreen Terrace\nSpringfield, OR 97477",
         "invoiceNumber": "1042",
         "Payments": "brian-lee-1042-pmt-1",
@@ -1397,23 +1397,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "AmountDue": -23.85,
         "ClientEmail": "caroline@solo.example",
         "ItemCount": 3,
-        "TaxAmount": 3.9603200000000003,
+        "TaxAmount": 3.96032,
         "OrderDate": "2026-03-12T10:00:00Z",
         "IsPaidInFull": true,
         "OrderStatus": "New",
         "PaymentCount": 2,
         "ClientCategoryName": "Gold",
-        "ClientHastRecentInvoices": "True",
-        "SubTotal": 99.00800000000001,
-        "ClientCategoryDiscount": "0.15",
+        "ClientHastRecentInvoices": false,
+        "SubTotal": 99.008,
+        "ClientCategoryDiscount": 0.15,
         "ClientCompanyName": "Solo Studio",
         "TotalQuantity": 4,
         "Notes": "First-time customer. Marketing wants white-glove handling.",
-        "LastPaymentDate": "2026-03-12",
+        "LastPaymentDate": "2026-03-12T06:30:00-05:00",
         "PaymentStatusLabel": "Paid",
         "Name": "caroline-1045",
         "InvoiceLineItems": "caroline-1045-line-1, caroline-1045-line-2, caroline-1045-line-3",
-        "TaxRate": "0.04",
+        "TaxRate": 0.04,
         "BillingAddress": "23 Hudson Lane\nBrooklyn, NY 11201",
         "invoiceNumber": "1045",
         "Payments": "caroline-1045-pmt-1, caroline-1045-pmt-2",
@@ -1423,29 +1423,29 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       },
       {
         "InvoiceId": "alice-johnson-1010",
-        "InvoiceTotal": 5412.103687499999,
-        "TotalPaid": 4770.4400000000005,
+        "InvoiceTotal": 5412.1036875,
+        "TotalPaid": 4770.44,
         "IsBigOrder": true,
         "ShippingAddress": "500 Pine St, Suite 200\nSeattle, WA 98101",
         "ClientPhone": "+1-206-555-0142",
         "AmountDue": 641.66,
         "ClientEmail": "alice.johnson@northwind.example",
         "ItemCount": 4,
-        "TaxAmount": 330.31618749999996,
+        "TaxAmount": 330.3161875,
         "OrderDate": "2025-10-05T09:00:00Z",
         "OrderStatus": "Shipped",
         "PaymentCount": 2,
         "ClientCategoryName": "Active",
-        "SubTotal": 5081.787499999999,
-        "ClientCategoryDiscount": "0.05",
+        "SubTotal": 5081.7875,
+        "ClientCategoryDiscount": 0.05,
         "ClientCompanyName": "Northwind Traders",
         "TotalQuantity": 250,
         "Notes": "Bulk order for Q4 inventory.",
-        "LastPaymentDate": "2025-10-12",
+        "LastPaymentDate": "2025-10-12T06:30:00-05:00",
         "PaymentStatusLabel": "Partial",
         "Name": "alice-johnson-1010",
         "InvoiceLineItems": "alice-johnson-1010-line-1, alice-johnson-1010-line-2, alice-johnson-1010-line-3, alice-johnson-1010-line-4",
-        "TaxRate": "0.065",
+        "TaxRate": 0.065,
         "BillingAddress": "500 Pine St, Suite 200\nSeattle, WA 98101",
         "invoiceNumber": "1010",
         "Payments": "alice-johnson-1010-pmt-1, alice-johnson-1010-pmt-2",
@@ -1470,15 +1470,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "PaymentCount": 1,
         "ClientCategoryName": "Active",
         "SubTotal": 141.512,
-        "ClientCategoryDiscount": "0.05",
+        "ClientCategoryDiscount": 0.05,
         "ClientCompanyName": "Launchpad LLC",
         "TotalQuantity": 7,
         "Notes": "Customer requested gift wrap.",
-        "LastPaymentDate": "2025-09-15",
+        "LastPaymentDate": "2025-09-15T05:35:00-05:00",
         "PaymentStatusLabel": "Paid",
         "Name": "bob-1001",
         "InvoiceLineItems": "bob-1001-line-1, bob-1001-line-2, bob-1001-line-3",
-        "TaxRate": "0.0625",
+        "TaxRate": 0.0625,
         "BillingAddress": "742 Evergreen Terrace\nSpringfield, OR 97477",
         "invoiceNumber": "1001",
         "Payments": "bob-1001-pmt-1",
@@ -1501,17 +1501,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "OrderStatus": "Returned",
         "PaymentCount": 1,
         "ClientCategoryName": "Active",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "SubTotal": 212.8,
-        "ClientCategoryDiscount": "0.05",
+        "ClientCategoryDiscount": 0.05,
         "ClientCompanyName": "Bluewave Logistics",
         "TotalQuantity": 4,
         "Notes": "Customer reported damaged shipment; full return processed.",
-        "LastPaymentDate": "2025-12-01",
+        "LastPaymentDate": "2025-12-01T05:25:00-06:00",
         "PaymentStatusLabel": "Unpaid",
         "Name": "carla-smith-1024",
         "InvoiceLineItems": "carla-smith-1024-line-1, carla-smith-1024-line-2",
-        "TaxRate": "0.06",
+        "TaxRate": 0.06,
         "BillingAddress": "1200 Ocean Dr\nMiami, FL 33139",
         "invoiceNumber": "1024",
         "Payments": "carla-smith-1024-pmt-1",
@@ -1535,18 +1535,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "OrderStatus": "Processing",
         "PaymentCount": 1,
         "ClientCategoryName": "Prospect",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "SubTotal": 1025,
-        "ClientCategoryDiscount": "0",
+        "ClientCategoryDiscount": 0,
         "ClientCompanyName": "Contoso Manufacturing",
         "TotalQuantity": 13,
         "Notes": "Replacement order following 1024.",
-        "LastPaymentDate": "2026-01-28",
+        "LastPaymentDate": "2026-01-28T08:05:00-06:00",
         "PaymentStatusLabel": "Partial",
-        "ClientIsVIP": "True",
+        "ClientIsVIP": false,
         "Name": "brian-lee-1037",
         "InvoiceLineItems": "brian-lee-1037-line-1, brian-lee-1037-line-2",
-        "TaxRate": "0.0625",
+        "TaxRate": 0.0625,
         "BillingAddress": "1200 Ocean Dr\nMiami, FL 33139",
         "invoiceNumber": "1037",
         "Payments": "brian-lee-1037-pmt-1",
@@ -1568,18 +1568,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "OrderStatus": "Delivered",
         "PaymentCount": 1,
         "ClientCategoryName": "Prospect",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "SubTotal": 707.88,
-        "ClientCategoryDiscount": "0",
+        "ClientCategoryDiscount": 0,
         "ClientCompanyName": "Contoso Manufacturing",
         "TotalQuantity": 36,
         "Notes": "Deliver to loading dock B between 8am-4pm.",
-        "LastPaymentDate": "2025-11-15",
+        "LastPaymentDate": "2025-11-15T03:00:00-06:00",
         "PaymentStatusLabel": "Partial",
-        "ClientIsVIP": "True",
+        "ClientIsVIP": false,
         "Name": "brian-lee-1018",
         "InvoiceLineItems": "brian-lee-1018-line-1, brian-lee-1018-line-2",
-        "TaxRate": "0.0625",
+        "TaxRate": 0.0625,
         "BillingAddress": "88 Industrial Way\nAustin, TX 78701",
         "invoiceNumber": "1018",
         "Payments": "brian-lee-1018-pmt-1",
@@ -1740,41 +1740,41 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "InvoiceLineItemId": "brian-lee-1037-line-2",
         "Name": "brian-lee-1037-line-2",
         "Invoice": "brian-lee-1037",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "PreDiscount": 890,
         "Quantity": 10,
-        "InvoiceTotalPaid": "203.73",
+        "InvoiceTotalPaid": 203.73,
         "ProductDisplayName": "Pro Gadget",
         "Notes": "Goodwill discount for prior return.",
         "invoiceNumber": "1037",
         "ProductSKU": "GADGET-200",
-        "InvoiceTotal": "1089.0625",
-        "UnitPrice": "89",
+        "InvoiceTotal": 1089.0625,
+        "UnitPrice": 89,
         "DiscountAmount": 0,
-        "ClientIsVIP": "True",
+        "ClientIsVIP": false,
         "SubTotal": 890,
         "LineNumber": "2",
-        "DiscountPercent": "0",
+        "DiscountPercent": 0,
         "Product": "gadget-200"
       },
       {
         "InvoiceLineItemId": "carla-smith-1024-line-2",
         "Name": "carla-smith-1024-line-2",
         "Invoice": "carla-smith-1024",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "PreDiscount": 89,
         "Quantity": 1,
-        "InvoiceTotalPaid": "0",
+        "InvoiceTotalPaid": 0,
         "ProductDisplayName": "Pro Gadget",
         "Notes": "Returned: damaged in transit.",
         "invoiceNumber": "1024",
         "ProductSKU": "GADGET-200",
-        "InvoiceTotal": "225.568",
-        "UnitPrice": "89",
+        "InvoiceTotal": 225.568,
+        "UnitPrice": 89,
         "DiscountAmount": 4.45,
         "SubTotal": 84.55,
         "LineNumber": "2",
-        "DiscountPercent": "0.05",
+        "DiscountPercent": 0.05,
         "Product": "gadget-200",
         "ClientIsVIP": false
       },
@@ -1782,20 +1782,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "InvoiceLineItemId": "caroline-1045-line-3",
         "Name": "caroline-1045-line-3",
         "Invoice": "caroline-1045",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "PreDiscount": 12,
         "Quantity": 1,
-        "InvoiceTotalPaid": "126.82",
+        "InvoiceTotalPaid": 126.82,
         "ProductDisplayName": "USB-C Cable (2m)",
         "Notes": "Free with welcome bundle.",
         "invoiceNumber": "1045",
         "ProductSKU": "CABLE-USB-C",
-        "InvoiceTotal": "102.96832",
-        "UnitPrice": "12",
-        "DiscountAmount": 1.7999999999999998,
+        "InvoiceTotal": 102.96832,
+        "UnitPrice": 12,
+        "DiscountAmount": 1.8,
         "SubTotal": 10.2,
         "LineNumber": "3",
-        "DiscountPercent": "0.15",
+        "DiscountPercent": 0.15,
         "Product": "cable-usb-c",
         "ClientIsVIP": false
       },
@@ -1803,21 +1803,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "InvoiceLineItemId": "brian-lee-1037-line-1",
         "Name": "brian-lee-1037-line-1",
         "Invoice": "brian-lee-1037",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "PreDiscount": 135,
         "Quantity": 3,
-        "InvoiceTotalPaid": "203.73",
+        "InvoiceTotalPaid": 203.73,
         "ProductDisplayName": "Aluminum Stand",
         "Notes": "Goodwill discount for prior return.",
         "invoiceNumber": "1037",
         "ProductSKU": "STAND-ALU",
-        "InvoiceTotal": "1089.0625",
-        "UnitPrice": "45",
+        "InvoiceTotal": 1089.0625,
+        "UnitPrice": 45,
         "DiscountAmount": 0,
-        "ClientIsVIP": "True",
+        "ClientIsVIP": false,
         "SubTotal": 135,
         "LineNumber": "1",
-        "DiscountPercent": "0",
+        "DiscountPercent": 0,
         "Product": "stand-alu"
       },
       {
@@ -1826,17 +1826,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Invoice": "alice-johnson-1010",
         "PreDiscount": 999.75,
         "Quantity": 25,
-        "InvoiceTotalPaid": "4770.4400000000005",
+        "InvoiceTotalPaid": 4770.44,
         "ProductDisplayName": "Deluxe Widget",
         "Notes": "Bulk pricing tier 1.",
         "invoiceNumber": "1010",
         "ProductSKU": "WIDGET-002",
-        "InvoiceTotal": "5412.103687499999",
-        "UnitPrice": "39.99",
-        "DiscountAmount": 49.987500000000004,
+        "InvoiceTotal": 5412.1036875,
+        "UnitPrice": 39.99,
+        "DiscountAmount": 49.9875,
         "SubTotal": 949.7625,
         "LineNumber": "2",
-        "DiscountPercent": "0.05",
+        "DiscountPercent": 0.05,
         "Product": "widget-002",
         "ClientIsVIP": false,
         "ClientHastRecentInvoices": false
@@ -1845,82 +1845,82 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "InvoiceLineItemId": "brian-lee-1018-line-2",
         "Name": "brian-lee-1018-line-2",
         "Invoice": "brian-lee-1018",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "PreDiscount": 288,
         "Quantity": 24,
-        "InvoiceTotalPaid": "649.51",
+        "InvoiceTotalPaid": 649.51,
         "ProductDisplayName": "USB-C Cable (2m)",
         "Notes": "Volume discount.",
         "invoiceNumber": "1018",
         "ProductSKU": "CABLE-USB-C",
-        "InvoiceTotal": "752.1225",
-        "UnitPrice": "12",
+        "InvoiceTotal": 752.1225,
+        "UnitPrice": 12,
         "DiscountAmount": 0,
-        "ClientIsVIP": "True",
+        "ClientIsVIP": false,
         "SubTotal": 288,
         "LineNumber": "2",
-        "DiscountPercent": "0",
+        "DiscountPercent": 0,
         "Product": "cable-usb-c"
       },
       {
         "InvoiceLineItemId": "brian-lee-1042-line-1",
         "Name": "brian-lee-1042-line-1",
         "Invoice": "brian-lee-1042",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "PreDiscount": 89,
         "Quantity": 1,
-        "InvoiceTotalPaid": "0",
+        "InvoiceTotalPaid": 0,
         "ProductDisplayName": "Pro Gadget",
         "Notes": "Backordered until 2026-04-15.",
         "invoiceNumber": "1042",
         "ProductSKU": "GADGET-200",
-        "InvoiceTotal": "131.739375",
-        "UnitPrice": "89",
+        "InvoiceTotal": 131.739375,
+        "UnitPrice": 89,
         "DiscountAmount": 0,
-        "ClientIsVIP": "True",
+        "ClientIsVIP": false,
         "SubTotal": 89,
         "LineNumber": "1",
-        "DiscountPercent": "0",
+        "DiscountPercent": 0,
         "Product": "gadget-200"
       },
       {
         "InvoiceLineItemId": "brian-lee-1018-line-1",
         "Name": "brian-lee-1018-line-1",
         "Invoice": "brian-lee-1018",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "PreDiscount": 419.88,
         "Quantity": 12,
-        "InvoiceTotalPaid": "649.51",
+        "InvoiceTotalPaid": 649.51,
         "ProductDisplayName": "7-Port USB Hub",
         "Notes": "Volume discount.",
         "invoiceNumber": "1018",
         "ProductSKU": "HUB-7PORT",
-        "InvoiceTotal": "752.1225",
-        "UnitPrice": "34.99",
+        "InvoiceTotal": 752.1225,
+        "UnitPrice": 34.99,
         "DiscountAmount": 0,
-        "ClientIsVIP": "True",
+        "ClientIsVIP": false,
         "SubTotal": 419.88,
         "LineNumber": "1",
-        "DiscountPercent": "0",
+        "DiscountPercent": 0,
         "Product": "hub-7port"
       },
       {
         "InvoiceLineItemId": "caroline-1045-line-2",
         "Name": "caroline-1045-line-2",
         "Invoice": "caroline-1045",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "PreDiscount": 24.5,
         "Quantity": 1,
-        "InvoiceTotalPaid": "126.82",
+        "InvoiceTotalPaid": 126.82,
         "ProductDisplayName": "Pocket Gadget",
         "invoiceNumber": "1045",
         "ProductSKU": "GADGET-100",
-        "InvoiceTotal": "102.96832",
-        "UnitPrice": "24.5",
+        "InvoiceTotal": 102.96832,
+        "UnitPrice": 24.5,
         "DiscountAmount": 3.675,
         "SubTotal": 20.825,
         "LineNumber": "2",
-        "DiscountPercent": "0.15",
+        "DiscountPercent": 0.15,
         "Product": "gadget-100",
         "ClientIsVIP": false,
         "Notes": ""
@@ -1931,17 +1931,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Invoice": "bob-1001",
         "PreDiscount": 24,
         "Quantity": 2,
-        "InvoiceTotalPaid": "156.74",
+        "InvoiceTotalPaid": 156.74,
         "ProductDisplayName": "USB-C Cable (2m)",
         "Notes": "Add to gift wrap.",
         "invoiceNumber": "1001",
         "ProductSKU": "CABLE-USB-C",
-        "InvoiceTotal": "150.3565",
-        "UnitPrice": "12",
-        "DiscountAmount": 1.2000000000000002,
+        "InvoiceTotal": 150.3565,
+        "UnitPrice": 12,
+        "DiscountAmount": 1.2,
         "SubTotal": 22.8,
         "LineNumber": "2",
-        "DiscountPercent": "0.05",
+        "DiscountPercent": 0.05,
         "Product": "cable-usb-c",
         "ClientIsVIP": false,
         "ClientHastRecentInvoices": false
@@ -1950,20 +1950,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "InvoiceLineItemId": "carla-smith-1024-line-1",
         "Name": "carla-smith-1024-line-1",
         "Invoice": "carla-smith-1024",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "PreDiscount": 135,
         "Quantity": 3,
-        "InvoiceTotalPaid": "0",
+        "InvoiceTotalPaid": 0,
         "ProductDisplayName": "Aluminum Stand",
         "Notes": "Returned: damaged in transit.",
         "invoiceNumber": "1024",
         "ProductSKU": "STAND-ALU",
-        "InvoiceTotal": "225.568",
-        "UnitPrice": "45",
+        "InvoiceTotal": 225.568,
+        "UnitPrice": 45,
         "DiscountAmount": 6.75,
         "SubTotal": 128.25,
         "LineNumber": "1",
-        "DiscountPercent": "0.05",
+        "DiscountPercent": 0.05,
         "Product": "stand-alu",
         "ClientIsVIP": false
       },
@@ -1971,20 +1971,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "InvoiceLineItemId": "caroline-1045-line-1",
         "Name": "caroline-1045-line-1",
         "Invoice": "caroline-1045",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "PreDiscount": 79.98,
         "Quantity": 2,
-        "InvoiceTotalPaid": "126.82",
+        "InvoiceTotalPaid": 126.82,
         "ProductDisplayName": "Deluxe Widget",
         "Notes": "First-order welcome bundle.",
         "invoiceNumber": "1045",
         "ProductSKU": "WIDGET-002",
-        "InvoiceTotal": "102.96832",
-        "UnitPrice": "39.99",
+        "InvoiceTotal": 102.96832,
+        "UnitPrice": 39.99,
         "DiscountAmount": 11.997,
         "SubTotal": 67.983,
         "LineNumber": "1",
-        "DiscountPercent": "0.15",
+        "DiscountPercent": 0.15,
         "Product": "widget-002",
         "ClientIsVIP": false
       },
@@ -1992,19 +1992,19 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "InvoiceLineItemId": "alice-johnson-1010-line-1",
         "Name": "alice-johnson-1010-line-1",
         "Invoice": "alice-johnson-1010",
-        "PreDiscount": 999.4999999999999,
+        "PreDiscount": 999.5,
         "Quantity": 50,
-        "InvoiceTotalPaid": "4770.4400000000005",
+        "InvoiceTotalPaid": 4770.44,
         "ProductDisplayName": "Standard Widget",
         "Notes": "Bulk pricing tier 1.",
         "invoiceNumber": "1010",
         "ProductSKU": "WIDGET-001",
-        "InvoiceTotal": "5412.103687499999",
-        "UnitPrice": "19.99",
-        "DiscountAmount": 49.974999999999994,
-        "SubTotal": 949.5249999999999,
+        "InvoiceTotal": 5412.1036875,
+        "UnitPrice": 19.99,
+        "DiscountAmount": 49.975,
+        "SubTotal": 949.525,
         "LineNumber": "1",
-        "DiscountPercent": "0.05",
+        "DiscountPercent": 0.05,
         "Product": "widget-001",
         "ClientIsVIP": false,
         "ClientHastRecentInvoices": false
@@ -2015,17 +2015,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Invoice": "bob-1001",
         "PreDiscount": 45,
         "Quantity": 1,
-        "InvoiceTotalPaid": "156.74",
+        "InvoiceTotalPaid": 156.74,
         "ProductDisplayName": "Aluminum Stand",
         "Notes": "Loyalty discount applied.",
         "invoiceNumber": "1001",
         "ProductSKU": "STAND-ALU",
-        "InvoiceTotal": "150.3565",
-        "UnitPrice": "45",
+        "InvoiceTotal": 150.3565,
+        "UnitPrice": 45,
         "DiscountAmount": 2.25,
         "SubTotal": 42.75,
         "LineNumber": "3",
-        "DiscountPercent": "0.05",
+        "DiscountPercent": 0.05,
         "Product": "stand-alu",
         "ClientIsVIP": false,
         "ClientHastRecentInvoices": false
@@ -2036,17 +2036,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Invoice": "alice-johnson-1010",
         "PreDiscount": 2450,
         "Quantity": 100,
-        "InvoiceTotalPaid": "4770.4400000000005",
+        "InvoiceTotalPaid": 4770.44,
         "ProductDisplayName": "Pocket Gadget",
         "Notes": "Bulk pricing tier 2.",
         "invoiceNumber": "1010",
         "ProductSKU": "GADGET-100",
-        "InvoiceTotal": "5412.103687499999",
-        "UnitPrice": "24.5",
+        "InvoiceTotal": 5412.1036875,
+        "UnitPrice": 24.5,
         "DiscountAmount": 122.5,
         "SubTotal": 2327.5,
         "LineNumber": "3",
-        "DiscountPercent": "0.05",
+        "DiscountPercent": 0.05,
         "Product": "gadget-100",
         "ClientIsVIP": false,
         "ClientHastRecentInvoices": false
@@ -2055,20 +2055,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "InvoiceLineItemId": "brian-lee-1042-line-2",
         "Name": "brian-lee-1042-line-2",
         "Invoice": "brian-lee-1042",
-        "ClientHastRecentInvoices": "True",
+        "ClientHastRecentInvoices": false,
         "PreDiscount": 34.99,
         "Quantity": 1,
-        "InvoiceTotalPaid": "0",
+        "InvoiceTotalPaid": 0,
         "ProductDisplayName": "7-Port USB Hub",
         "invoiceNumber": "1042",
         "ProductSKU": "HUB-7PORT",
-        "InvoiceTotal": "131.739375",
-        "UnitPrice": "34.99",
+        "InvoiceTotal": 131.739375,
+        "UnitPrice": 34.99,
         "DiscountAmount": 0,
-        "ClientIsVIP": "True",
+        "ClientIsVIP": false,
         "SubTotal": 34.99,
         "LineNumber": "2",
-        "DiscountPercent": "0",
+        "DiscountPercent": 0,
         "Product": "hub-7port",
         "Notes": ""
       },
@@ -2078,17 +2078,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Invoice": "bob-1001",
         "PreDiscount": 79.96,
         "Quantity": 4,
-        "InvoiceTotalPaid": "156.74",
+        "InvoiceTotalPaid": 156.74,
         "ProductDisplayName": "Standard Widget",
         "Notes": "Standard packaging.",
         "invoiceNumber": "1001",
         "ProductSKU": "WIDGET-001",
-        "InvoiceTotal": "150.3565",
-        "UnitPrice": "19.99",
-        "DiscountAmount": 3.9979999999999998,
-        "SubTotal": 75.96199999999999,
+        "InvoiceTotal": 150.3565,
+        "UnitPrice": 19.99,
+        "DiscountAmount": 3.998,
+        "SubTotal": 75.962,
         "LineNumber": "1",
-        "DiscountPercent": "0.05",
+        "DiscountPercent": 0.05,
         "Product": "widget-001",
         "ClientIsVIP": false,
         "ClientHastRecentInvoices": false
@@ -2099,17 +2099,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Invoice": "alice-johnson-1010",
         "PreDiscount": 900,
         "Quantity": 75,
-        "InvoiceTotalPaid": "4770.4400000000005",
+        "InvoiceTotalPaid": 4770.44,
         "ProductDisplayName": "USB-C Cable (2m)",
         "Notes": "Bulk pricing tier 2.",
         "invoiceNumber": "1010",
         "ProductSKU": "CABLE-USB-C",
-        "InvoiceTotal": "5412.103687499999",
-        "UnitPrice": "12",
+        "InvoiceTotal": 5412.1036875,
+        "UnitPrice": 12,
         "DiscountAmount": 45,
         "SubTotal": 855,
         "LineNumber": "4",
-        "DiscountPercent": "0.05",
+        "DiscountPercent": 0.05,
         "Product": "cable-usb-c",
         "ClientIsVIP": false,
         "ClientHastRecentInvoices": false
@@ -2408,16 +2408,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "caroline-1045-pmt-1",
         "PaymentStatus": "Failed",
-        "OrderAmountDue": "-23.85",
+        "OrderAmountDue": -23.85,
         "Name": "caroline-1045-pmt-1",
-        "OrderIsPaidInFull": "True",
-        "InvoiceDate": "2026-03-12",
+        "OrderIsPaidInFull": true,
+        "InvoiceDate": "2026-03-12T05:00:00-05:00",
         "PaymentDate": "2026-03-12T10:05:00Z",
         "Amount": 126.82,
         "Notes": "Card declined; customer to retry.",
         "TransactionId": "ch_failed_9981",
         "PaymentMethod": "CreditCard",
-        "InvoiceTotal": "102.96832",
+        "InvoiceTotal": 102.96832,
         "PaymentNumber": "1",
         "InvoiceNumber": "1045",
         "InvoiceStatus": "New",
@@ -2428,17 +2428,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "caroline-1045-pmt-2",
         "PaymentStatus": "Completed",
-        "OrderAmountDue": "-23.85",
+        "OrderAmountDue": -23.85,
         "Name": "caroline-1045-pmt-2",
-        "OrderIsPaidInFull": "True",
-        "InvoiceDate": "2026-03-12",
+        "OrderIsPaidInFull": true,
+        "InvoiceDate": "2026-03-12T05:00:00-05:00",
         "PaymentDate": "2026-03-12T11:30:00Z",
         "Amount": 126.82,
         "Notes": "Customer paid in cash at pickup.",
         "TransactionId": "CASH-NY-20260312-001",
         "PaymentMethod": "Cash",
         "IsCompleted": true,
-        "InvoiceTotal": "102.96832",
+        "InvoiceTotal": 102.96832,
         "PaymentNumber": "2",
         "InvoiceNumber": "1045",
         "InvoiceStatus": "New",
@@ -2448,16 +2448,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "alice-johnson-1010-pmt-2",
         "PaymentStatus": "Completed",
-        "OrderAmountDue": "641.66",
+        "OrderAmountDue": 641.66,
         "Name": "alice-johnson-1010-pmt-2",
-        "InvoiceDate": "2025-10-05",
+        "InvoiceDate": "2025-10-05T04:00:00-05:00",
         "PaymentDate": "2025-10-12T11:30:00Z",
         "Amount": 3270.44,
         "Notes": "Final balance.",
         "TransactionId": "wire_NWT_20251012_b",
         "PaymentMethod": "BankTransfer",
         "IsCompleted": true,
-        "InvoiceTotal": "5412.103687499999",
+        "InvoiceTotal": 5412.1036875,
         "PaymentNumber": "2",
         "InvoiceNumber": "1010",
         "InvoiceStatus": "Shipped",
@@ -2468,15 +2468,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "carla-smith-1024-pmt-1",
         "PaymentStatus": "Refunded",
-        "OrderAmountDue": "225.57",
+        "OrderAmountDue": 225.57,
         "Name": "carla-smith-1024-pmt-1",
-        "InvoiceDate": "2025-12-01",
+        "InvoiceDate": "2025-12-01T05:20:00-06:00",
         "PaymentDate": "2025-12-01T11:25:00Z",
         "Amount": 239.68,
         "Notes": "Refunded in full on 2025-12-08 due to damaged shipment.",
         "TransactionId": "ch_3PrB9y3lM8No0OcS",
         "PaymentMethod": "CreditCard",
-        "InvoiceTotal": "225.568",
+        "InvoiceTotal": 225.568,
         "PaymentNumber": "1",
         "InvoiceNumber": "1024",
         "InvoiceStatus": "Returned",
@@ -2488,16 +2488,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "brian-lee-1018-pmt-1",
         "PaymentStatus": "Completed",
-        "OrderAmountDue": "102.61",
+        "OrderAmountDue": 102.61,
         "Name": "brian-lee-1018-pmt-1",
-        "InvoiceDate": "2025-11-12",
+        "InvoiceDate": "2025-11-12T09:45:00-06:00",
         "PaymentDate": "2025-11-15T09:00:00Z",
         "Amount": 649.51,
         "Notes": "Net-30 paid early.",
         "TransactionId": "CHK-4471",
         "PaymentMethod": "Check",
         "IsCompleted": true,
-        "InvoiceTotal": "752.1225",
+        "InvoiceTotal": 752.1225,
         "PaymentNumber": "1",
         "InvoiceNumber": "1018",
         "InvoiceStatus": "Delivered",
@@ -2508,16 +2508,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "alice-johnson-1010-pmt-1",
         "PaymentStatus": "Completed",
-        "OrderAmountDue": "641.66",
+        "OrderAmountDue": 641.66,
         "Name": "alice-johnson-1010-pmt-1",
-        "InvoiceDate": "2025-10-05",
+        "InvoiceDate": "2025-10-05T04:00:00-05:00",
         "PaymentDate": "2025-10-05T09:05:00Z",
         "Amount": 1500,
         "Notes": "Deposit payment.",
         "TransactionId": "wire_NWT_20251005_a",
         "PaymentMethod": "BankTransfer",
         "IsCompleted": true,
-        "InvoiceTotal": "5412.103687499999",
+        "InvoiceTotal": 5412.1036875,
         "PaymentNumber": "1",
         "InvoiceNumber": "1010",
         "InvoiceStatus": "Shipped",
@@ -2528,17 +2528,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "bob-1001-pmt-1",
         "PaymentStatus": "Completed",
-        "OrderAmountDue": "-6.38",
+        "OrderAmountDue": -6.38,
         "Name": "bob-1001-pmt-1",
-        "OrderIsPaidInFull": "True",
-        "InvoiceDate": "2025-09-15",
+        "OrderIsPaidInFull": true,
+        "InvoiceDate": "2025-09-15T05:30:00-05:00",
         "PaymentDate": "2025-09-15T10:35:00Z",
         "Amount": 156.74,
         "Notes": "Visa ending 4242. Authorized at checkout.",
         "TransactionId": "ch_3PqA8x2jK7Lm9NbR",
         "PaymentMethod": "CreditCard",
         "IsCompleted": true,
-        "InvoiceTotal": "150.3565",
+        "InvoiceTotal": 150.3565,
         "PaymentNumber": "1",
         "InvoiceNumber": "1001",
         "InvoiceStatus": "Delivered",
@@ -2548,16 +2548,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "brian-lee-1037-pmt-1",
         "PaymentStatus": "Completed",
-        "OrderAmountDue": "885.33",
+        "OrderAmountDue": 885.33,
         "Name": "brian-lee-1037-pmt-1",
-        "InvoiceDate": "2026-01-28",
+        "InvoiceDate": "2026-01-28T08:00:00-06:00",
         "PaymentDate": "2026-01-28T14:05:00Z",
         "Amount": 203.73,
         "Notes": "Charged to card on file.",
         "TransactionId": "ch_3PsC0z4mN9Op1PdT",
         "PaymentMethod": "CreditCard",
         "IsCompleted": true,
-        "InvoiceTotal": "1089.0625",
+        "InvoiceTotal": 1089.0625,
         "PaymentNumber": "1",
         "InvoiceNumber": "1037",
         "InvoiceStatus": "Processing",
@@ -2568,15 +2568,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "PaymentId": "brian-lee-1042-pmt-1",
         "PaymentStatus": "Pending",
-        "OrderAmountDue": "131.74",
+        "OrderAmountDue": 131.74,
         "Name": "brian-lee-1042-pmt-1",
-        "InvoiceDate": "2026-02-20",
+        "InvoiceDate": "2026-02-20T07:15:00-06:00",
         "PaymentDate": "2026-02-20T13:20:00Z",
         "Amount": 134.53,
         "Notes": "ACH initiated; awaiting clearance.",
         "TransactionId": "ach_pending_8821",
         "PaymentMethod": "BankTransfer",
-        "InvoiceTotal": "131.739375",
+        "InvoiceTotal": 131.739375,
         "PaymentNumber": "1",
         "InvoiceNumber": "1042",
         "InvoiceStatus": "Pending",
@@ -2696,7 +2696,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "AddresseId": "500-pine-st-suite-200-seattle-wa-washington-98101",
         "State": "wa-washington",
-        "StateTaxRate": "0.065",
+        "StateTaxRate": 0.065,
         "City": "Seattle",
         "Name": "500 Pine St, Suite 200, Seattle, wa-washington 98101",
         "Zip": "98101",
@@ -2704,15 +2704,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "StateCode": "WA",
         "Clients": "alice-johnson",
         "TypeOfAddress": "billing",
-        "TypeOfAddressIsShippingAddress": "",
-        "TypeOfAddressIsBillingAddress": "True",
+        "TypeOfAddressIsShippingAddress": false,
+        "TypeOfAddressIsBillingAddress": true,
         "Attention": "",
         "Address2": ""
       },
       {
         "AddresseId": "742-evergreen-terrace-springfield-il-illinois-97477",
         "State": "il-illinois",
-        "StateTaxRate": "0.0625",
+        "StateTaxRate": 0.0625,
         "City": "Springfield",
         "Name": "742 Evergreen Terrace, Springfield, il-illinois 97477",
         "Zip": "97477",
@@ -2720,15 +2720,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "StateCode": "IL",
         "Clients": "bob",
         "TypeOfAddress": "billing",
-        "TypeOfAddressIsShippingAddress": "",
-        "TypeOfAddressIsBillingAddress": "True",
+        "TypeOfAddressIsShippingAddress": false,
+        "TypeOfAddressIsBillingAddress": true,
         "Attention": "",
         "Address2": ""
       },
       {
         "AddresseId": "23-hudson-lane-brooklyn-ny-new-york-11201",
         "State": "ny-new-york",
-        "StateTaxRate": "0.04",
+        "StateTaxRate": 0.04,
         "City": "Brooklyn",
         "Name": "23 Hudson Lane, Brooklyn, ny-new-york 11201",
         "Zip": "11201",
@@ -2736,23 +2736,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "StateCode": "NY",
         "Clients": "caroline",
         "TypeOfAddress": "billing",
-        "TypeOfAddressIsShippingAddress": "",
-        "TypeOfAddressIsBillingAddress": "True",
+        "TypeOfAddressIsShippingAddress": false,
+        "TypeOfAddressIsBillingAddress": true,
         "Attention": "",
         "Address2": ""
       },
       {
         "AddresseId": "90-industrial-way-loading-dock-b-austin-tx-texas-78701",
         "State": "tx-texas",
-        "StateTaxRate": "0.0625",
+        "StateTaxRate": 0.0625,
         "City": "Austin",
         "Name": "90 Industrial Way (Loading Dock B), Austin, tx-texas 78701",
         "Zip": "78701",
         "Address1": "90 Industrial Way (Loading Dock B)",
         "StateCode": "TX",
         "TypeOfAddress": "shipping",
-        "TypeOfAddressIsShippingAddress": "True",
-        "TypeOfAddressIsBillingAddress": "",
+        "TypeOfAddressIsShippingAddress": true,
+        "TypeOfAddressIsBillingAddress": false,
         "Clients": "",
         "Attention": "",
         "Address2": ""
@@ -2760,7 +2760,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "AddresseId": "88-industrial-way-austin-tx-texas-78701",
         "State": "tx-texas",
-        "StateTaxRate": "0.0625",
+        "StateTaxRate": 0.0625,
         "City": "Austin",
         "Name": "88 Industrial Way, Austin, tx-texas 78701",
         "Zip": "78701",
@@ -2768,15 +2768,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "StateCode": "TX",
         "Clients": "brian-lee",
         "TypeOfAddress": "billing",
-        "TypeOfAddressIsShippingAddress": "",
-        "TypeOfAddressIsBillingAddress": "True",
+        "TypeOfAddressIsShippingAddress": false,
+        "TypeOfAddressIsBillingAddress": true,
         "Attention": "",
         "Address2": ""
       },
       {
         "AddresseId": "1200-ocean-dr-miami-fl-florida-33139",
         "State": "fl-florida",
-        "StateTaxRate": "0.06",
+        "StateTaxRate": 0.06,
         "City": "Miami",
         "Name": "1200 Ocean Dr, Miami, fl-florida 33139",
         "Zip": "33139",
@@ -2784,8 +2784,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "StateCode": "FL",
         "Clients": "carla-smith",
         "TypeOfAddress": "billing",
-        "TypeOfAddressIsShippingAddress": "",
-        "TypeOfAddressIsBillingAddress": "True",
+        "TypeOfAddressIsShippingAddress": false,
+        "TypeOfAddressIsBillingAddress": true,
         "Attention": "",
         "Address2": ""
       }
@@ -3574,6 +3574,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValueType": "object",
         "StringValue": null,
         "JsonValue": "{\"source_base_id\": \"appeUOAaOIdoqPSx3\", \"table_count\": 15, \"tool_version\": \"2.0.0\", \"field_type_mapping\": \"checkbox→boolean, number→number/integer, multipleRecordLinks→relationship, multipleLookupValues→lookup, rollup→aggregation, count→aggregation, formula→calculated\", \"export_mode\": \"schema_first_type_mapping\", \"type_inference\": {\"enabled\": true, \"priority\": \"airtable_metadata (NO COERCION) → formula_analysis → reference_resolution → data_analysis (fallback only)\", \"airtable_type_mapping\": \"checkbox→boolean, singleLineText→string, multilineText→string, number→number/integer, datetime→datetime, singleSelect→string, email→string, url→string, phoneNumber→string\", \"data_coercion_hierarchy\": \"Only used as fallback when Airtable schema unavailable: datetime → number → integer → boolean → base64 → json → string\", \"nullable_support\": true, \"error_value_handling\": \"#NUM!, #ERROR!, #N/A, #REF!, #DIV/0!, #VALUE!, #NAME? are treated as NULL\"}}"
+      },
+      {
+        "MetaKey": "answer-key-as-of",
+        "Name": "answer-key-as-of",
+        "ValueType": "string",
+        "StringValue": "2026-12-02T09:00:33Z",
+        "JsonValue": null
       }
     ]
   }
@@ -3746,7 +3753,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "A client's count of big invoices is the number of invoices related to the client.",
+        "rule": "A client's count of big invoices is the number of the client's invoices that are big orders.",
         "mechanical": false,
         "refs": [
           {
@@ -3758,6 +3765,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null
@@ -3944,7 +3956,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "A client's last invoice is the total order date across the invoices related to the client.",
+        "rule": "A client's last invoice is the largest order date across the invoices related to the client.",
         "mechanical": false,
         "refs": [
           {
@@ -4406,7 +4418,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "A product's count of VIP orders is the number of invoice line items related to the product.",
+        "rule": "A product's count of VIP orders is the number of the product's invoice line items that are client is VIP.",
         "mechanical": false,
         "refs": [
           {
@@ -4418,6 +4430,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null
@@ -4914,7 +4931,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "An invoice's last payment date is the total payment date across the payments related to the invoice.",
+        "rule": "An invoice's last payment date is the largest payment date across the payments related to the invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -5883,7 +5900,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "حقل «count of big invoices» في سجل «client» هو عدد سجلات «invoices» المرتبطة بسجل «client».",
+        "rule": "حقل «count of big invoices» في سجل «client» هو عدد سجلات «invoices» المرتبطة بسجل «client» التي تُصنّف على أنها «big order».",
         "mechanical": false,
         "refs": [
           {
@@ -5895,10 +5912,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «invoices» التي يتحقق فيها أنّ حقل «client» يساوي client ID"
+        "plain": "عدد سجلات «invoices» التي يتحقق فيها أنّ حقل «client» يساوي client ID وحقل «is big order» يساوي true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -6088,7 +6110,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "حقل «last invoice» في سجل «client» هو مجموع قيم حقل «order date» عبر سجلات «invoices» المرتبطة بسجل «client».",
+        "rule": "حقل «last invoice» في سجل «client» هو أكبر قيم حقل «order date» عبر سجلات «invoices» المرتبطة بسجل «client».",
         "mechanical": false,
         "refs": [
           {
@@ -6108,7 +6130,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "مجموع «order date» في جميع سجلات «invoices» التي يتحقق فيها أنّ حقل «client» يساوي client ID"
+        "plain": "أكبر قيم «order date» في جميع سجلات «invoices» التي يتحقق فيها أنّ حقل «client» يساوي client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -6571,7 +6593,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "حقل «count of VIP orders» في سجل «product» هو عدد سجلات «invoice line items» المرتبطة بسجل «product».",
+        "rule": "حقل «count of VIP orders» في سجل «product» هو عدد سجلات «invoice line items» المرتبطة بسجل «product» التي تحمل علامة «client is VIP».",
         "mechanical": false,
         "refs": [
           {
@@ -6583,10 +6605,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "عدد سجلات «invoice line items» التي يتحقق فيها أنّ حقل «product» يساوي product ID"
+        "plain": "عدد سجلات «invoice line items» التي يتحقق فيها أنّ حقل «product» يساوي product ID وحقل «client is VIP» يساوي true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -7100,7 +7127,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "حقل «last payment date» في سجل «invoice» هو مجموع قيم حقل «payment date» عبر سجلات «payments» المرتبطة بسجل «invoice».",
+        "rule": "حقل «last payment date» في سجل «invoice» هو أكبر قيم حقل «payment date» عبر سجلات «payments» المرتبطة بسجل «invoice».",
         "mechanical": false,
         "refs": [
           {
@@ -7120,7 +7147,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "مجموع «payment date» في جميع سجلات «payments» التي يتحقق فيها أنّ حقل «invoice» يساوي invoice ID"
+        "plain": "أكبر قيم «payment date» في جميع سجلات «payments» التي يتحقق فيها أنّ حقل «invoice» يساوي invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -8100,7 +8127,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Ein Client: Count of Big Invoices ist die Anzahl der mit dem Client verbundenen Invoices.",
+        "rule": "Ein Client: Count of Big Invoices ist die Anzahl der Invoices des Client, die big order sind.",
         "mechanical": false,
         "refs": [
           {
@@ -8112,10 +8139,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Invoices, deren Client ist Client ID"
+        "plain": "Anzahl der Invoices, deren Client ist Client ID und Is Big Order ist true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -8305,7 +8337,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Ein Client: Last Invoice ist die Gesamtsumme von Order Date über die mit dem Client verbundenen Invoices.",
+        "rule": "Ein Client: Last Invoice ist der größte Wert von Order Date über die mit dem Client verbundenen Invoices.",
         "mechanical": false,
         "refs": [
           {
@@ -8325,7 +8357,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Summe von Order Date über alle Invoices, deren Client ist Client ID"
+        "plain": "Größter Wert von Order Date über alle Invoices, deren Client ist Client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -8788,7 +8820,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Ein Product: Count of VIP Orders ist die Anzahl der mit dem Product verbundenen Invoice Line Items.",
+        "rule": "Ein Product: Count of VIP Orders ist die Anzahl der Invoice Line Items des Product, die Client is VIP sind.",
         "mechanical": false,
         "refs": [
           {
@@ -8800,10 +8832,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Anzahl der Invoice Line Items, deren Product ist Product ID"
+        "plain": "Anzahl der Invoice Line Items, deren Product ist Product ID und Client is VIP ist true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -9317,7 +9354,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Eine Invoice: Last Payment Date ist die Gesamtsumme von Payment Date über die mit der Invoice verbundenen Payments.",
+        "rule": "Eine Invoice: Last Payment Date ist der größte Wert von Payment Date über die mit der Invoice verbundenen Payments.",
         "mechanical": false,
         "refs": [
           {
@@ -9337,7 +9374,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Summe von Payment Date über alle Payments, deren Invoice ist Invoice ID"
+        "plain": "Größter Wert von Payment Date über alle Payments, deren Invoice ist Invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -10317,7 +10354,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Un client: count of big invoices es el número de invoices relacionados con el client.",
+        "rule": "Un client: count of big invoices es el número de invoices del client que son big order.",
         "mechanical": false,
         "refs": [
           {
@@ -10329,10 +10366,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Recuento de invoices cuyo client es client ID"
+        "plain": "Recuento de invoices cuyo client es client ID y is big order es true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -10522,7 +10564,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Un client: last invoice es el total de order date entre los invoices relacionados con el client.",
+        "rule": "Un client: last invoice es el mayor valor de order date entre los invoices relacionados con el client.",
         "mechanical": false,
         "refs": [
           {
@@ -10542,7 +10584,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Suma de order date entre todos los invoices cuyo client es client ID"
+        "plain": "Mayor valor de order date entre todos los invoices cuyo client es client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -11005,7 +11047,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Un product: count of VIP orders es el número de invoice line items relacionados con el product.",
+        "rule": "Un product: count of VIP orders es el número de invoice line items del product que son client is VIP.",
         "mechanical": false,
         "refs": [
           {
@@ -11017,10 +11059,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Recuento de invoice line items cuyo product es product ID"
+        "plain": "Recuento de invoice line items cuyo product es product ID y client is VIP es true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -11534,7 +11581,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Un invoice: last payment date es el total de payment date entre los payments relacionados con el invoice.",
+        "rule": "Un invoice: last payment date es el mayor valor de payment date entre los payments relacionados con el invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -11554,7 +11601,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Suma de payment date entre todos los payments cuyo invoice es invoice ID"
+        "plain": "Mayor valor de payment date entre todos los payments cuyo invoice es invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -12534,7 +12581,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Un client : count of big invoices est le nombre de invoices liés à le client.",
+        "rule": "Un client : count of big invoices est le nombre de invoices du client qui sont big order.",
         "mechanical": false,
         "refs": [
           {
@@ -12546,10 +12593,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Décompte des invoices dont client est client ID"
+        "plain": "Décompte des invoices dont client est client ID et is big order est true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -12739,7 +12791,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Un client : last invoice est le total de order date sur les invoices liés à le client.",
+        "rule": "Un client : last invoice est la plus grande valeur de order date sur les invoices liés à le client.",
         "mechanical": false,
         "refs": [
           {
@@ -12759,7 +12811,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Somme de order date sur tous les invoices dont client est client ID"
+        "plain": "Plus grande valeur de order date sur tous les invoices dont client est client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -13222,7 +13274,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Un product : count of VIP orders est le nombre de invoice line items liés à le product.",
+        "rule": "Un product : count of VIP orders est le nombre de invoice line items du product qui sont client is VIP.",
         "mechanical": false,
         "refs": [
           {
@@ -13234,10 +13286,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Décompte des invoice line items dont product est product ID"
+        "plain": "Décompte des invoice line items dont product est product ID et client is VIP est true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -13751,7 +13808,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Un invoice : last payment date est le total de payment date sur les payments liés à l'invoice.",
+        "rule": "Un invoice : last payment date est la plus grande valeur de payment date sur les payments liés à l'invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -13771,7 +13828,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Somme de payment date sur tous les payments dont invoice est invoice ID"
+        "plain": "Plus grande valeur de payment date sur tous les payments dont invoice est invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -14751,7 +14808,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "client का “count of big invoices” client से संबंधित “invoices” की संख्या है।",
+        "rule": "client का “count of big invoices” client के उन “invoices” की संख्या, जो “big order” हैं है।",
         "mechanical": false,
         "refs": [
           {
@@ -14763,10 +14820,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "उन “invoices” की संख्या, जिनका client client ID है"
+        "plain": "उन “invoices” की संख्या, जिनका client client ID है और is big order true() है"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -14956,7 +15018,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "client का “last invoice” client से संबंधित “invoices” पर कुल “order date” है।",
+        "rule": "client का “last invoice” client से संबंधित “invoices” पर अधिकतम “order date” है।",
         "mechanical": false,
         "refs": [
           {
@@ -14976,7 +15038,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "उन सभी “invoices” पर योग order date, जिनका client client ID है"
+        "plain": "उन सभी “invoices” पर अधिकतम order date, जिनका client client ID है"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -15439,7 +15501,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "product का “count of VIP orders” product से संबंधित “invoice line items” की संख्या है।",
+        "rule": "product का “count of VIP orders” product के उन “invoice line items” की संख्या, जो “client is VIP” हैं है।",
         "mechanical": false,
         "refs": [
           {
@@ -15451,10 +15513,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "उन “invoice line items” की संख्या, जिनका product product ID है"
+        "plain": "उन “invoice line items” की संख्या, जिनका product product ID है और client is VIP true() है"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -15968,7 +16035,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "invoice का “last payment date” invoice से संबंधित “payments” पर कुल “payment date” है।",
+        "rule": "invoice का “last payment date” invoice से संबंधित “payments” पर अधिकतम “payment date” है।",
         "mechanical": false,
         "refs": [
           {
@@ -15988,7 +16055,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "उन सभी “payments” पर योग payment date, जिनका invoice invoice ID है"
+        "plain": "उन सभी “payments” पर अधिकतम payment date, जिनका invoice invoice ID है"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -16968,7 +17035,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Untuk setiap client, count of big invoices adalah jumlah invoices yang terkait dengan client tersebut.",
+        "rule": "Untuk setiap client, count of big invoices adalah jumlah invoices dari client tersebut yang tergolong “big order”.",
         "mechanical": false,
         "refs": [
           {
@@ -16980,10 +17047,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Jumlah invoices dengan syarat client adalah client ID"
+        "plain": "Jumlah invoices dengan syarat client adalah client ID dan is big order adalah true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -17173,7 +17245,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Untuk setiap client, last invoice adalah nilai total order date pada seluruh invoices yang terkait dengan client tersebut.",
+        "rule": "Untuk setiap client, last invoice adalah nilai maksimum order date pada seluruh invoices yang terkait dengan client tersebut.",
         "mechanical": false,
         "refs": [
           {
@@ -17193,7 +17265,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Total order date pada semua invoices dengan syarat client adalah client ID"
+        "plain": "Nilai maksimum order date pada semua invoices dengan syarat client adalah client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -17656,7 +17728,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Untuk setiap product, count of VIP orders adalah jumlah invoice line items yang terkait dengan product tersebut.",
+        "rule": "Untuk setiap product, count of VIP orders adalah jumlah invoice line items dari product tersebut yang tergolong “client is VIP”.",
         "mechanical": false,
         "refs": [
           {
@@ -17668,10 +17740,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Jumlah invoice line items dengan syarat product adalah product ID"
+        "plain": "Jumlah invoice line items dengan syarat product adalah product ID dan client is VIP adalah true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -18185,7 +18262,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Untuk setiap invoice, last payment date adalah nilai total payment date pada seluruh payments yang terkait dengan invoice tersebut.",
+        "rule": "Untuk setiap invoice, last payment date adalah nilai maksimum payment date pada seluruh payments yang terkait dengan invoice tersebut.",
         "mechanical": false,
         "refs": [
           {
@@ -18205,7 +18282,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Total payment date pada semua payments dengan syarat invoice adalah invoice ID"
+        "plain": "Nilai maksimum payment date pada semua payments dengan syarat invoice adalah invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -19185,7 +19262,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Un client: count of big invoices è il numero di invoices collegati a il client.",
+        "rule": "Un client: count of big invoices è il numero di invoices del client che sono big order.",
         "mechanical": false,
         "refs": [
           {
@@ -19197,10 +19274,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei invoices il cui client è client ID"
+        "plain": "Conteggio dei invoices il cui client è client ID e is big order è true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -19390,7 +19472,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Un client: last invoice è il totale di order date tra i invoices collegati a il client.",
+        "rule": "Un client: last invoice è il valore massimo di order date tra i invoices collegati a il client.",
         "mechanical": false,
         "refs": [
           {
@@ -19410,7 +19492,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Somma di order date su tutti i invoices il cui client è client ID"
+        "plain": "Valore massimo di order date su tutti i invoices il cui client è client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -19873,7 +19955,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Un product: count of VIP orders è il numero di invoice line items collegati a il product.",
+        "rule": "Un product: count of VIP orders è il numero di invoice line items del product che sono client is VIP.",
         "mechanical": false,
         "refs": [
           {
@@ -19885,10 +19967,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Conteggio dei invoice line items il cui product è product ID"
+        "plain": "Conteggio dei invoice line items il cui product è product ID e client is VIP è true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -20402,7 +20489,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Un invoice: last payment date è il totale di payment date tra i payments collegati a l'invoice.",
+        "rule": "Un invoice: last payment date è il valore massimo di payment date tra i payments collegati a l'invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -20422,7 +20509,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Somma di payment date su tutti i payments il cui invoice è invoice ID"
+        "plain": "Valore massimo di payment date su tutti i payments il cui invoice è invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -21402,7 +21489,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "clientの「count of big invoices」は clientに関連する「invoices」の件数 です。",
+        "rule": "clientの「count of big invoices」は clientの「invoices」のうち、「Big Order」であるものの件数 です。",
         "mechanical": false,
         "refs": [
           {
@@ -21414,10 +21501,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Client が client ID である「invoices」の件数"
+        "plain": "Client が client IDおよびis big order が true() である「invoices」の件数"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -21607,7 +21699,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "clientの「last invoice」は clientに関連する「invoices」全体での「order date」の合計 です。",
+        "rule": "clientの「last invoice」は clientに関連する「invoices」全体での「order date」の最大値 です。",
         "mechanical": false,
         "refs": [
           {
@@ -21627,7 +21719,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Client が client ID であるすべての「invoices」にわたる order date の合計"
+        "plain": "Client が client ID であるすべての「invoices」にわたる order date の最大"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -22090,7 +22182,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "productの「count of VIP orders」は productに関連する「invoice line items」の件数 です。",
+        "rule": "productの「count of VIP orders」は productの「invoice line items」のうち、「Client is VIP」であるものの件数 です。",
         "mechanical": false,
         "refs": [
           {
@@ -22102,10 +22194,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Product が product ID である「invoice line items」の件数"
+        "plain": "Product が product IDおよびclient is VIP が true() である「invoice line items」の件数"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -22619,7 +22716,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "invoiceの「last payment date」は invoiceに関連する「payments」全体での「payment date」の合計 です。",
+        "rule": "invoiceの「last payment date」は invoiceに関連する「payments」全体での「payment date」の最大値 です。",
         "mechanical": false,
         "refs": [
           {
@@ -22639,7 +22736,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Invoice が invoice ID であるすべての「payments」にわたる payment date の合計"
+        "plain": "Invoice が invoice ID であるすべての「payments」にわたる payment date の最大"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -23619,7 +23716,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "‘client’ 레코드의 ‘count of big invoices’ 값은 해당 ‘client’ 레코드에 연결된 ‘invoices’ 레코드의 개수입니다.",
+        "rule": "‘client’ 레코드의 ‘count of big invoices’ 값은 해당 ‘client’ 레코드에 연결된 ‘invoices’ 레코드 중 ‘big order’에 해당하는 것의 개수입니다.",
         "mechanical": false,
         "refs": [
           {
@@ -23631,10 +23728,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "조건(client 값이 client ID임)에 맞는 invoices 레코드의 개수"
+        "plain": "조건(client 값이 client ID임 및 is big order 값이 true()임)에 맞는 invoices 레코드의 개수"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -23824,7 +23926,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "‘client’ 레코드의 ‘last invoice’ 값은 해당 ‘client’ 레코드에 연결된 모든 ‘invoices’ 레코드의 총 ‘order date’입니다.",
+        "rule": "‘client’ 레코드의 ‘last invoice’ 값은 해당 ‘client’ 레코드에 연결된 모든 ‘invoices’ 레코드의 최대 ‘order date’입니다.",
         "mechanical": false,
         "refs": [
           {
@@ -23844,7 +23946,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "조건(client 값이 client ID임)에 맞는 모든 invoices 레코드의 order date 합계"
+        "plain": "조건(client 값이 client ID임)에 맞는 모든 invoices 레코드의 order date 최댓값"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -24307,7 +24409,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "‘product’ 레코드의 ‘count of VIP orders’ 값은 해당 ‘product’ 레코드에 연결된 ‘invoice line items’ 레코드의 개수입니다.",
+        "rule": "‘product’ 레코드의 ‘count of VIP orders’ 값은 해당 ‘product’ 레코드에 연결된 ‘invoice line items’ 레코드 중 ‘client is VIP’에 해당하는 것의 개수입니다.",
         "mechanical": false,
         "refs": [
           {
@@ -24319,10 +24421,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "조건(product 값이 product ID임)에 맞는 invoice line items 레코드의 개수"
+        "plain": "조건(product 값이 product ID임 및 client is VIP 값이 true()임)에 맞는 invoice line items 레코드의 개수"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -24836,7 +24943,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "‘invoice’ 레코드의 ‘last payment date’ 값은 해당 ‘invoice’ 레코드에 연결된 모든 ‘payments’ 레코드의 총 ‘payment date’입니다.",
+        "rule": "‘invoice’ 레코드의 ‘last payment date’ 값은 해당 ‘invoice’ 레코드에 연결된 모든 ‘payments’ 레코드의 최대 ‘payment date’입니다.",
         "mechanical": false,
         "refs": [
           {
@@ -24856,7 +24963,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "조건(invoice 값이 invoice ID임)에 맞는 모든 payments 레코드의 payment date 합계"
+        "plain": "조건(invoice 값이 invoice ID임)에 맞는 모든 payments 레코드의 payment date 최댓값"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -25836,7 +25943,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Een client: count of big invoices is het aantal invoices dat is gekoppeld aan de client.",
+        "rule": "Een client: count of big invoices is het aantal invoices van de client dat big order zijn.",
         "mechanical": false,
         "refs": [
           {
@@ -25848,10 +25955,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Aantal invoices waarvan client is client ID"
+        "plain": "Aantal invoices waarvan client is client ID en is big order is true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -26041,7 +26153,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Een client: last invoice is het totaal van order date over de invoices gekoppeld aan de client.",
+        "rule": "Een client: last invoice is de hoogste waarde van order date over de invoices gekoppeld aan de client.",
         "mechanical": false,
         "refs": [
           {
@@ -26061,7 +26173,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Som van order date over alle invoices waarvan client is client ID"
+        "plain": "Hoogste waarde van order date over alle invoices waarvan client is client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -26524,7 +26636,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Een product: count of VIP orders is het aantal invoice line items dat is gekoppeld aan de product.",
+        "rule": "Een product: count of VIP orders is het aantal invoice line items van de product dat client is VIP zijn.",
         "mechanical": false,
         "refs": [
           {
@@ -26536,10 +26648,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Aantal invoice line items waarvan product is product ID"
+        "plain": "Aantal invoice line items waarvan product is product ID en client is VIP is true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -27053,7 +27170,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Een invoice: last payment date is het totaal van payment date over de payments gekoppeld aan de invoice.",
+        "rule": "Een invoice: last payment date is de hoogste waarde van payment date over de payments gekoppeld aan de invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -27073,7 +27190,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Som van payment date over alle payments waarvan invoice is invoice ID"
+        "plain": "Hoogste waarde van payment date over alle payments waarvan invoice is invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -28053,7 +28170,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Um client: count of big invoices é o número de invoices relacionados a o client.",
+        "rule": "Um client: count of big invoices é o número de invoices do client que são big order.",
         "mechanical": false,
         "refs": [
           {
@@ -28065,10 +28182,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Contagem de invoices cujo client é client ID"
+        "plain": "Contagem de invoices cujo client é client ID e is big order é true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -28258,7 +28380,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Um client: last invoice é o total de order date entre os invoices relacionados a o client.",
+        "rule": "Um client: last invoice é o maior valor de order date entre os invoices relacionados a o client.",
         "mechanical": false,
         "refs": [
           {
@@ -28278,7 +28400,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Soma de order date entre todos os invoices cujo client é client ID"
+        "plain": "Maior valor de order date entre todos os invoices cujo client é client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -28741,7 +28863,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Um product: count of VIP orders é o número de invoice line items relacionados a o product.",
+        "rule": "Um product: count of VIP orders é o número de invoice line items do product que são client is VIP.",
         "mechanical": false,
         "refs": [
           {
@@ -28753,10 +28875,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Contagem de invoice line items cujo product é product ID"
+        "plain": "Contagem de invoice line items cujo product é product ID e client is VIP é true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -29270,7 +29397,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Uma invoice: last payment date é o total de payment date entre os payments relacionados a a invoice.",
+        "rule": "Uma invoice: last payment date é o maior valor de payment date entre os payments relacionados a a invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -29290,7 +29417,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Soma de payment date entre todos os payments cujo invoice é invoice ID"
+        "plain": "Maior valor de payment date entre todos os payments cujo invoice é invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -30270,7 +30397,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Client: «count of big invoices» — это число записей «invoices», связанных с client.",
+        "rule": "Client: «count of big invoices» — это число записей «invoices» (client), которые являются «big order».",
         "mechanical": false,
         "refs": [
           {
@@ -30282,10 +30409,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Число «invoices», у которых client равно client ID"
+        "plain": "Число «invoices», у которых client равно client ID и is big order равно true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -30475,7 +30607,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Client: «last invoice» — это сумма «order date» по записям «invoices», связанным с client.",
+        "rule": "Client: «last invoice» — это наибольшее значение «order date» по записям «invoices», связанным с client.",
         "mechanical": false,
         "refs": [
           {
@@ -30495,7 +30627,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Сумма order date по всем «invoices», у которых client равно client ID"
+        "plain": "Наибольшее order date по всем «invoices», у которых client равно client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -30958,7 +31090,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Product: «count of VIP orders» — это число записей «invoice line items», связанных с product.",
+        "rule": "Product: «count of VIP orders» — это число записей «invoice line items» (product), которые являются «client is VIP».",
         "mechanical": false,
         "refs": [
           {
@@ -30970,10 +31102,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Число «invoice line items», у которых product равно product ID"
+        "plain": "Число «invoice line items», у которых product равно product ID и client is VIP равно true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -31487,7 +31624,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Invoice: «last payment date» — это сумма «payment date» по записям «payments», связанным с invoice.",
+        "rule": "Invoice: «last payment date» — это наибольшее значение «payment date» по записям «payments», связанным с invoice.",
         "mechanical": false,
         "refs": [
           {
@@ -31507,7 +31644,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Сумма payment date по всем «payments», у которых invoice равно invoice ID"
+        "plain": "Наибольшее payment date по всем «payments», у которых invoice равно invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -32487,7 +32624,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "“client” kaydının “count of big invoices” alanı, “client” kaydıyla ilişkili “invoices” kayıtlarının sayısı olarak belirlenir.",
+        "rule": "“client” kaydının “count of big invoices” alanı, “client” kaydıyla ilişkili, “big order” olan “invoices” kayıtlarının sayısı olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
@@ -32499,10 +32636,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Client değeri client ID olan invoices kayıtlarının sayısı"
+        "plain": "Client değeri client ID ve is big order değeri true() olan invoices kayıtlarının sayısı"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -32692,7 +32834,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "“client” kaydının “last invoice” alanı, “client” kaydıyla ilişkili “invoices” kayıtları üzerinden hesaplanan toplam “order date” değeri olarak belirlenir.",
+        "rule": "“client” kaydının “last invoice” alanı, “client” kaydıyla ilişkili “invoices” kayıtları üzerinden hesaplanan en büyük “order date” değeri olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
@@ -32712,7 +32854,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Client değeri client ID olan tüm invoices kayıtlarındaki order date değerlerinin toplamı"
+        "plain": "Client değeri client ID olan tüm invoices kayıtlarındaki order date değerlerinin en büyüğü"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -33175,7 +33317,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "“product” kaydının “count of VIP orders” alanı, “product” kaydıyla ilişkili “invoice line items” kayıtlarının sayısı olarak belirlenir.",
+        "rule": "“product” kaydının “count of VIP orders” alanı, “product” kaydıyla ilişkili, “client is VIP” olarak işaretli olan “invoice line items” kayıtlarının sayısı olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
@@ -33187,10 +33329,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Product değeri product ID olan invoice line items kayıtlarının sayısı"
+        "plain": "Product değeri product ID ve client is VIP değeri true() olan invoice line items kayıtlarının sayısı"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -33704,7 +33851,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "“invoice” kaydının “last payment date” alanı, “invoice” kaydıyla ilişkili “payments” kayıtları üzerinden hesaplanan toplam “payment date” değeri olarak belirlenir.",
+        "rule": "“invoice” kaydının “last payment date” alanı, “invoice” kaydıyla ilişkili “payments” kayıtları üzerinden hesaplanan en büyük “payment date” değeri olarak belirlenir.",
         "mechanical": false,
         "refs": [
           {
@@ -33724,7 +33871,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Invoice değeri invoice ID olan tüm payments kayıtlarındaki payment date değerlerinin toplamı"
+        "plain": "Invoice değeri invoice ID olan tüm payments kayıtlarındaki payment date değerlerinin en büyüğü"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -34704,7 +34851,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "Trường “count of big invoices” của mỗi client là số lượng invoices liên quan đến client đó.",
+        "rule": "Trường “count of big invoices” của mỗi client là số lượng invoices liên quan đến client đó, chỉ tính các bản ghi là “big order”.",
         "mechanical": false,
         "refs": [
           {
@@ -34716,10 +34863,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Số lượng invoices có client là client ID"
+        "plain": "Số lượng invoices có client là client ID và is big order là true()"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -34909,7 +35061,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "Trường “last invoice” của mỗi client là giá trị tổng cộng của trường “order date” trên các invoices liên quan đến client đó.",
+        "rule": "Trường “last invoice” của mỗi client là giá trị lớn nhất của trường “order date” trên các invoices liên quan đến client đó.",
         "mechanical": false,
         "refs": [
           {
@@ -34929,7 +35081,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Tổng order date trên tất cả invoices có client là client ID"
+        "plain": "Giá trị lớn nhất của order date trên tất cả invoices có client là client ID"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -35392,7 +35544,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "Trường “count of VIP orders” của mỗi product là số lượng invoice line items liên quan đến product đó.",
+        "rule": "Trường “count of VIP orders” của mỗi product là số lượng invoice line items liên quan đến product đó, chỉ tính các bản ghi là “client is VIP”.",
         "mechanical": false,
         "refs": [
           {
@@ -35404,10 +35556,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Số lượng invoice line items có product là product ID"
+        "plain": "Số lượng invoice line items có product là product ID và client is VIP là true()"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -35921,7 +36078,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "Trường “last payment date” của mỗi invoice là giá trị tổng cộng của trường “payment date” trên các payments liên quan đến invoice đó.",
+        "rule": "Trường “last payment date” của mỗi invoice là giá trị lớn nhất của trường “payment date” trên các payments liên quan đến invoice đó.",
         "mechanical": false,
         "refs": [
           {
@@ -35941,7 +36098,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "Tổng payment date trên tất cả payments có invoice là invoice ID"
+        "plain": "Giá trị lớn nhất của payment date trên tất cả payments có invoice là invoice ID"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -36921,7 +37078,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "CountOfBigInvoices",
         "kind": "rollup",
-        "rule": "client的“count of big invoices”为 与client相关的“invoices”的数量。",
+        "rule": "client的“count of big invoices”为 client的“invoices”中是“Big Order”的数量。",
         "mechanical": false,
         "refs": [
           {
@@ -36933,10 +37090,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Clients",
             "field": "ClientId",
             "label": "client ID"
+          },
+          {
+            "table": "Invoices",
+            "field": "IsBigOrder",
+            "label": "is big order"
           }
         ],
         "structure": null,
-        "plain": "Client为client ID的“invoices”的数量"
+        "plain": "Client为client ID且is big order为true()的“invoices”的数量"
       },
       "Clients.BillingAddressStateTaxRate": {
         "table": "Clients",
@@ -37126,7 +37288,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Clients",
         "field": "LastInvoice",
         "kind": "rollup",
-        "rule": "client的“last invoice”为 与client相关的所有“invoices”的“order date”的总和。",
+        "rule": "client的“last invoice”为 与client相关的所有“invoices”的“order date”的最大值。",
         "mechanical": false,
         "refs": [
           {
@@ -37146,7 +37308,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "所有client为client ID的“invoices”的order date的总和"
+        "plain": "所有client为client ID的“invoices”的order date的最大值"
       },
       "Clients.CustomerSinceDays": {
         "table": "Clients",
@@ -37609,7 +37771,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Products",
         "field": "CountOfVIPOrders",
         "kind": "rollup",
-        "rule": "product的“count of VIP orders”为 与product相关的“invoice line items”的数量。",
+        "rule": "product的“count of VIP orders”为 product的“invoice line items”中是“Client is VIP”的数量。",
         "mechanical": false,
         "refs": [
           {
@@ -37621,10 +37783,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Products",
             "field": "ProductId",
             "label": "product ID"
+          },
+          {
+            "table": "InvoiceLineItems",
+            "field": "ClientIsVIP",
+            "label": "client is VIP"
           }
         ],
         "structure": null,
-        "plain": "Product为product ID的“invoice line items”的数量"
+        "plain": "Product为product ID且client is VIP为true()的“invoice line items”的数量"
       },
       "Products.HasBeenOrderedByVIPCustomers": {
         "table": "Products",
@@ -38138,7 +38305,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Invoices",
         "field": "LastPaymentDate",
         "kind": "rollup",
-        "rule": "invoice的“last payment date”为 与invoice相关的所有“payments”的“payment date”的总和。",
+        "rule": "invoice的“last payment date”为 与invoice相关的所有“payments”的“payment date”的最大值。",
         "mechanical": false,
         "refs": [
           {
@@ -38158,7 +38325,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null,
-        "plain": "所有invoice为invoice ID的“payments”的payment date的总和"
+        "plain": "所有invoice为invoice ID的“payments”的payment date的最大值"
       },
       "Invoices.PaymentStatusLabel": {
         "table": "Invoices",
@@ -38981,4 +39148,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBCustomizations": "ERB customization"
     }
   }
-}, stamp: "c8107fa14ee19a7b" };
+}, stamp: "e3a98a3c3433983f" };

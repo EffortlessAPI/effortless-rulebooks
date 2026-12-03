@@ -1,4 +1,5 @@
 {
   "ran": false,
-  "reason": "the Docker image obolibrary/robot is not here (docker pull obolibrary/robot), or Docker is not running"
+  "reason": "reason ran out of memory (ROBOT_JAVA_ARGS=-Xmx<n>G gives HermiT more heap, up to what Docker has)",
+  "owl2dl": true
 }

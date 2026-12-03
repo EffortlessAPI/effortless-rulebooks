@@ -24,8 +24,8 @@
       "RelativePath": "/effortless-postgres",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/simpsons-paradox-rulebook.json -p memoize_repeated_calls=true -p database=erb_simpsons_paradox",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.26.1400",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-11-26-1400-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.02.0230",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-02-0230-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Generate Postgres schema + seed data from the rulebook"
     },
     {
@@ -41,8 +41,8 @@
       "RelativePath": "/rulespeak",
       "CommandLine": "rulebook-to-rulespeak -i ../effortless-rulebook/simpsons-paradox-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.22.1524",
-      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-11-22-1524-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.02.0630",
+      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-02-0630-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Generate human-readable RuleSpeak narrative from the rulebook"
     },
     {
@@ -51,8 +51,8 @@
       "RelativePath": "/owl",
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook/simpsons-paradox-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1353",
-      "LastUrl": "https://effortless-rulebook-to-owl-v2026-11-27-1353-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.02.0441",
+      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-02-0441-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Generate OWL ontology + SHACL rules from the rulebook"
     },
     {

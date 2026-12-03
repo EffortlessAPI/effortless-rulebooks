@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { PROJECT, startApp, committedHub } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 
 const PORT = 43292;
 const REPO = path.resolve(PROJECT, '../..');
@@ -35,7 +35,7 @@ test('the download is the platform tool\'s own writing of the rows, in her IRIs 
     assert.match(type, /^text\/turtle/);
     assert.match(disposition, /^attachment; filename="southpark\.ttl"$/);
     // The same file the build writes from the committed rulebook (ontology/): one writer, the platform's.
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-owl-'));
+    const dir = tempDir('southpark-owl-');
     const out = path.join(dir, 'file.ttl');
     execFileSync('python3', [path.join(REPO, 'orchestration/ontology_owl.py'), 'export', committedHub(), out]);
     assert.equal(text, fs.readFileSync(out, 'utf8'));
@@ -123,7 +123,7 @@ test('a file that says what this ontology cannot hold is refused whole, in words
 });
 
 test('the build\'s ontology/ file and the published namespace are the export of the committed rulebook', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-owl-'));
+  const dir = tempDir('southpark-owl-');
   const out = path.join(dir, 'file.ttl');
   execFileSync('python3', [path.join(REPO, 'orchestration/ontology_owl.py'), 'export', committedHub(), out]);
   const expected = fs.readFileSync(out, 'utf8');

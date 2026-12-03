@@ -5,17 +5,17 @@
 | Metric | Value |
 |--------|-------|
 | Total Fields Tested | 276656 |
-| Passed | 276632 |
-| Failed | 24 |
+| Passed | 276656 |
+| Failed | 0 |
 | Score | 100.0% |
-| Duration | 19s |
+| Duration | 36s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
 | Scalar (calculated) | 173757 | 173757 | 100.0% |
-| Lookup (INDEX/MATCH) | 79069 | 79093 | 100.0% |
+| Lookup (INDEX/MATCH) | 79093 | 79093 | 100.0% |
 | Aggregation (COUNTIFS/SUMIFS) | 23806 | 23806 | 100.0% |
 
 ## Results by Entity
@@ -27,27 +27,8 @@
 
 ### ontology_profiles
 
-- Fields: 389/405 (96.0%)
+- Fields: 405/405 (100.0%)
 - Computed columns: name, mapping_count, as_of_instant, days_since_last_revision, days_since_major_revision, days_since_dependency_reviewed, recent_deprecation_count, requires_frequent_review, change_rate_profile, is_review_overdue_for_change_rate, prerequisite_adopted_at, skips_adoption_path, namespace_is_http, namespace_dereferences, publishes_following_linked_data_principles
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| adms-2 | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| bibo | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| bpmn-2-0 | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| dcterms | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| erb-pko-extension-1.0.0 | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| m4ing | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| odrl | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| owl-2-ontology-annotations | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| owl-time | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| pko-industry-2.0.0 | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| pro | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| prov-o | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| shacl | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| sparql-1-1 | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| spin-sparql | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
-| vann | as_of_instant | None | 0001-01-01T00:00:00+00:00 |
 
 ### evaluation_contexts
 
@@ -821,19 +802,8 @@
 
 ### snapshot_assertions
 
-- Fields: 142/150 (94.7%)
+- Fields: 150/150 (100.0%)
 - Computed columns: name, source_version_status, source_assignment_is_current, snapshot_consistent_run_count, snapshot_is_reasoned, is_stale_role_assertion, presents_deprecated_as_current, lacks_provenance, has_opaque_identifier, lacks_dublin_core
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| sa-0601-approver-text | source_assignment_is_current | True | False |
-| sa-0601-loto1-current | source_assignment_is_current | True | False |
-| sa-0715-deploy03-role | source_assignment_is_current | True | False |
-| sa-0715-loto05-lock | source_assignment_is_current | True | False |
-| sa-0715-loto06-verifies | source_assignment_is_current | True | False |
-| sa-0715-omar-backup | source_assignment_is_current | True | False |
-| sa-0715-uuid-tool | source_assignment_is_current | True | False |
-| sa-0718-deploy04 | source_assignment_is_current | True | False |
 
 ### retrieval_segments
 

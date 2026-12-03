@@ -103,6 +103,8 @@ SELECT
   calc_hockett_assessments_name(t.hockett_assessment_id) AS name,               -- Logical key: the candidate and the feature being assessed.
   t.language_candidate,                                                         -- FK to the candidate being assessed.
   t.hockett_feature,                                                            -- FK to the design feature being applied.
+  calc_hockett_assessments_language_candidate_name(t.hockett_assessment_id) AS language_candidate_name,-- The assessed candidate's name.
+  calc_hockett_assessments_hockett_feature_name(t.hockett_assessment_id) AS hockett_feature_name,-- The assessed feature's name.
   t.verdict,                                                                    -- Yes, No, Partial or Unknown. Partial and Unknown exist because the published assessments hedge, and flattening a hedge into a boolean would bury a judgement call in the data.
   t.verbatim_assessment,                                                        -- The source's exact wording for this cell, so every resolution to Verdict stays auditable.
   t.source_citation,                                                            -- Where this cell came from, including which column.

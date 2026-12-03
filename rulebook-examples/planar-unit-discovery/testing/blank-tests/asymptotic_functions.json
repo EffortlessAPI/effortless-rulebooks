@@ -1,0 +1,13 @@
+[
+  {
+    "asymptotic_function_id": "u-n",
+    "display_name": "U(n)",
+    "definition_text": "U(n) = max over P \u2282 R^2 with |P|=n of e(G(P)) \u2014 the maximum number of unit-distance pairs among n planar points.",
+    "name": null,
+    "lower_bound_count": null,
+    "best_known_lower_bound_exponent": null,
+    "best_known_current_lower_bound_exponent": null,
+    "retracted_lower_bound_count": null,
+    "max_overclaimed_exponent": null
+  }
+]

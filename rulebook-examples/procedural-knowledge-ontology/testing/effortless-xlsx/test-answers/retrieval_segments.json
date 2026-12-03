@@ -70,8 +70,8 @@
     "author_agent_kind": "Human",
     "related_from_count": 0,
     "is_isolated_chunk": false,
-    "contradicted_is_indexed": null,
-    "is_inconsistent_grounding": false,
+    "contradicted_is_indexed": true,
+    "is_inconsistent_grounding": true,
     "is_machine_held_knowledge": false
   },
   {
@@ -206,8 +206,8 @@
     "decision_point": null,
     "boundary_kind": "CharacterWindow",
     "character_count": 1000,
-    "position_in_process": "",
-    "applicability_condition": "",
+    "position_in_process": null,
+    "applicability_condition": null,
     "related_segment": null,
     "source_resource": "res-loto-sop-2019",
     "segment_text": "...and tags shall be applied. 4.2 Power disconnection. The authorized employee shall...",

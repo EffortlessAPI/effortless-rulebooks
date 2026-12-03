@@ -115,7 +115,7 @@ const calculatedFieldCount = 1
 
 // erbTables is every table, in rulebook order.
 var erbTables = []TableSpec{
-	{Name: "HelloWhos", File: "hello_whos", RulebookRows: 3, New: func() Record { return &HelloWho{} },
+	{Name: "HelloWhos", File: "hello_whos", RulebookRows: 3, Key: "hello_who_id", New: func() Record { return &HelloWho{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
 }

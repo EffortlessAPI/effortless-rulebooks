@@ -108,9 +108,11 @@ _ƒ marks a computed column._
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Hockett Assessment** | A hockett assessment is identified by its name and is related to a language candidate and a hockett feature. | — |
-| Name | Computed as the language candidate, followed by “ / ”, followed by the hockett feature. | _Logical key: the candidate and the feature being assessed._ |
+| Name | Computed as the language candidate name, followed by “ / ”, followed by the hockett feature name. | _Logical key: the candidate and the feature being assessed._ |
 | Language Candidate | A defined attribute. | _FK to the candidate being assessed._ |
 | Hockett Feature | A defined attribute. | _FK to the design feature being applied._ |
+| Language Candidate Name | Taken from the linked language candidate. | _The assessed candidate's name._ |
+| Hockett Feature Name | Taken from the linked hockett feature. | _The assessed feature's name._ |
 | Verdict | A defined attribute. | _Yes, No, Partial or Unknown. Partial and Unknown exist because the published assessments hedge, and flattening a hedge into a boolean would bury a judgement call in the data._ |
 | Verbatim Assessment | A defined attribute. | _The source's exact wording for this cell, so every resolution to Verdict stays auditable._ |
 | Source Citation | A defined attribute. | _Where this cell came from, including which column._ |
@@ -120,11 +122,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Verdict | Verbatim Assessment | Source Citation | Mapping Note | Is Yes Flag ƒ |
-|---|---|---|---|---|---|
-| Honeybee Waggle Dance / Vocal-Auditory Channel | No | No | Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column "Bee dancing". | — | 0 |
-| Honeybee Waggle Dance / Broadcast Transmission And Directional Reception | Yes | Yes | Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column "Bee dancing". | — | 1 |
-| Honeybee Waggle Dance / Rapid Fading | Unknown | ? | Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column "Bee dancing". | — | 0 |
+| Name ƒ | Language Candidate Name ƒ | Hockett Feature Name ƒ | Verdict | Verbatim Assessment | Source Citation | Mapping Note | Is Yes Flag ƒ |
+|---|---|---|---|---|---|---|---|
+| Honeybee Waggle Dance / Vocal-Auditory Channel | Honeybee Waggle Dance | Vocal-Auditory Channel | No | No | Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column "Bee dancing". | — | 0 |
+| Honeybee Waggle Dance / Broadcast Transmission And Directional Reception | Honeybee Waggle Dance | Broadcast Transmission And Directional Reception | Yes | Yes | Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column "Bee dancing". | — | 1 |
+| Honeybee Waggle Dance / Rapid Fading | Honeybee Waggle Dance | Rapid Fading | Unknown | ? | Comparative chart of Hockett's design features, J. Coleman, University of Oxford Phonetics Laboratory, phon.ox.ac.uk/jcoleman/design_features.htm, column "Bee dancing". | — | 0 |
 
 _ƒ marks a computed column._
 
@@ -192,8 +194,10 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-13 Hockett Vs Gate** | The language candidate's hockett vs gate is determined by the following priority:<br>1. an empty string, if the hockett assessed count is 0;<br>2. “The eight-clause gate says language; Hockett's features hold for only ”, followed by the hockett yes count, followed by “ of ”, followed by the hockett assessed count, followed by a period, if all of the following hold: the predicted answer flag is set and the hockett yes count is less than the hockett assessed count;<br>3. “Hockett's features all hold, and the eight-clause gate says not a language.”, if all of the following hold: the predicted answer flag is not set and the hockett yes count is the hockett assessed count;<br>4. in all other cases, an empty string. |
 | **DR-14 Assessment Count** | A hockett feature's assessment count is the number of hockett assessments related to the hockett feature. |
 | **DR-15 Yes Count** | A hockett feature's yes count is the total is yes flag across the hockett assessments related to the hockett feature. |
-| **DR-16 Name** | A hockett assessment's name is computed as the language candidate, followed by “ / ”, followed by the hockett feature. |
-| **DR-17 Is Yes Flag** | A hockett assessment is considered a yes flag if the verdict is “Yes”. |
+| **DR-16 Name** | A hockett assessment's name is computed as the language candidate name, followed by “ / ”, followed by the hockett feature name. |
+| **DR-17 Language Candidate Name** | A hockett assessment's language candidate name — taken from the linked language candidate. |
+| **DR-18 Hockett Feature Name** | A hockett assessment's hockett feature name — taken from the linked hockett feature. |
+| **DR-19 Is Yes Flag** | A hockett assessment is considered a yes flag if the verdict is “Yes”. |
 
 ## 5 Traceability to Schema
 
@@ -217,7 +221,9 @@ the same logic the rulebook stores, written for a business reader._
 | **LanguageCandidates.HockettVsGate** | formula | `If(HockettAssessedCount = 0, "", If(And(PredictedAnswer, HockettYesCount < HockettAssessedCount), "The eight-clause gate says language; Hockett's features hold for only " & HockettYesCount & " of " & HockettAssessedCount & ".", If(And(Not(PredictedAnswer), HockettYesCount = HockettAssessedCount), "Hockett's features all hold, and the eight-clause gate says not a language.", "")))` |
 | **HockettFeatures.AssessmentCount** | rollup | `Count(HockettAssessments via HockettFeature)` |
 | **HockettFeatures.YesCount** | rollup | `Sum(HockettAssessments.IsYesFlag via HockettFeature)` |
-| **HockettAssessments.Name** | formula | `LanguageCandidate & " / " & HockettFeature` |
+| **HockettAssessments.Name** | formula | `LanguageCandidateName & " / " & HockettFeatureName` |
+| **HockettAssessments.LanguageCandidateName** | lookup | `Lookup(LanguageCandidates.Name via LanguageCandidate)` |
+| **HockettAssessments.HockettFeatureName** | lookup | `Lookup(HockettFeatures.Name via HockettFeature)` |
 | **HockettAssessments.IsYesFlag** | formula | `If(Verdict = "Yes", 1, 0)` |
 
 ---

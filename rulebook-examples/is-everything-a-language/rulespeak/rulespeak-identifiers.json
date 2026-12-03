@@ -1,6 +1,6 @@
 {
   "_comment": "Stable DR-number ledger for rulebook-to-rulespeak. Auto-maintained; feed this file back in on the next build to keep rule numbers stable. Numbers in 'Retired' are tombstones and are never reissued. Hand-edit an Assignments number only to deliberately re-pin a rule.",
-  "NextId": 18,
+  "NextId": 20,
   "Assignments": {
     "LanguageCandidates.HasGrammar": 1,
     "LanguageCandidates.Question": 2,
@@ -18,7 +18,9 @@
     "HockettFeatures.AssessmentCount": 14,
     "HockettFeatures.YesCount": 15,
     "HockettAssessments.Name": 16,
-    "HockettAssessments.IsYesFlag": 17
+    "HockettAssessments.LanguageCandidateName": 17,
+    "HockettAssessments.HockettFeatureName": 18,
+    "HockettAssessments.IsYesFlag": 19
   },
   "Retired": []
 }

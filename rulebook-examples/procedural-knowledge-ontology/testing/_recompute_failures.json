@@ -4529,46 +4529,6 @@
   },
   {
     "entity": "ProcedureTypes",
-    "field": "IsUnreachableByNavigation",
-    "formula": "=OR({{IsDetachedFromTaxonomy}}, AND({{BroaderProcedureType}} <> \"\", {{BroaderIsDetached}} = TRUE))",
-    "record_id": "domain-operations",
-    "error": "drift: stored=False python-recompute=True",
-    "severity": "drift"
-  },
-  {
-    "entity": "ProcedureTypes",
-    "field": "IsUnreachableByNavigation",
-    "formula": "=OR({{IsDetachedFromTaxonomy}}, AND({{BroaderProcedureType}} <> \"\", {{BroaderIsDetached}} = TRUE))",
-    "record_id": "domain-finance",
-    "error": "drift: stored=False python-recompute=True",
-    "severity": "drift"
-  },
-  {
-    "entity": "ProcedureTypes",
-    "field": "IsUnreachableByNavigation",
-    "formula": "=OR({{IsDetachedFromTaxonomy}}, AND({{BroaderProcedureType}} <> \"\", {{BroaderIsDetached}} = TRUE))",
-    "record_id": "domain-human-resources",
-    "error": "drift: stored=False python-recompute=True",
-    "severity": "drift"
-  },
-  {
-    "entity": "ProcedureTypes",
-    "field": "IsUnreachableByNavigation",
-    "formula": "=OR({{IsDetachedFromTaxonomy}}, AND({{BroaderProcedureType}} <> \"\", {{BroaderIsDetached}} = TRUE))",
-    "record_id": "domain-technology",
-    "error": "drift: stored=False python-recompute=True",
-    "severity": "drift"
-  },
-  {
-    "entity": "ProcedureTypes",
-    "field": "IsUnreachableByNavigation",
-    "formula": "=OR({{IsDetachedFromTaxonomy}}, AND({{BroaderProcedureType}} <> \"\", {{BroaderIsDetached}} = TRUE))",
-    "record_id": "domain-customer-service",
-    "error": "drift: stored=False python-recompute=True",
-    "severity": "drift"
-  },
-  {
-    "entity": "ProcedureTypes",
     "field": "IsDetachedFromTaxonomy",
     "formula": "=AND({{TaxonomyRank}} <> \"FunctionalDomain\", {{BroaderProcedureType}} = \"\")",
     "record_id": "group-metrology",
@@ -62728,6 +62688,14 @@
     "severity": "drift"
   },
   {
+    "entity": "SituationalVariants",
+    "field": "HasNoApplicabilityDimension",
+    "formula": "=OR({{ApplicabilityScope}} = \"\", {{ScopeDimensionCount}} = 0)",
+    "record_id": "var-loto-night-self-verify",
+    "error": "drift: stored=True python-recompute=False",
+    "severity": "drift"
+  },
+  {
     "entity": "CollectedSourceMaterials",
     "field": "IsCapturedInFlowOfWork",
     "formula": "={{CapturedDuringExecution}} <> \"\"",
@@ -63753,10 +63721,74 @@
   },
   {
     "entity": "SnapshotAssertions",
+    "field": "IsStaleRoleAssertion",
+    "formula": "=AND({{SourceRoleAssignment}} <> \"\", {{SourceAssignmentIsCurrent}} = FALSE)",
+    "record_id": "sa-0715-deploy03-role",
+    "error": "drift: stored=False python-recompute=True",
+    "severity": "drift"
+  },
+  {
+    "entity": "SnapshotAssertions",
+    "field": "IsStaleRoleAssertion",
+    "formula": "=AND({{SourceRoleAssignment}} <> \"\", {{SourceAssignmentIsCurrent}} = FALSE)",
+    "record_id": "sa-0715-omar-backup",
+    "error": "drift: stored=False python-recompute=True",
+    "severity": "drift"
+  },
+  {
+    "entity": "SnapshotAssertions",
+    "field": "IsStaleRoleAssertion",
+    "formula": "=AND({{SourceRoleAssignment}} <> \"\", {{SourceAssignmentIsCurrent}} = FALSE)",
+    "record_id": "sa-0715-loto06-verifies",
+    "error": "drift: stored=False python-recompute=True",
+    "severity": "drift"
+  },
+  {
+    "entity": "SnapshotAssertions",
+    "field": "IsStaleRoleAssertion",
+    "formula": "=AND({{SourceRoleAssignment}} <> \"\", {{SourceAssignmentIsCurrent}} = FALSE)",
+    "record_id": "sa-0715-uuid-tool",
+    "error": "drift: stored=False python-recompute=True",
+    "severity": "drift"
+  },
+  {
+    "entity": "SnapshotAssertions",
+    "field": "IsStaleRoleAssertion",
+    "formula": "=AND({{SourceRoleAssignment}} <> \"\", {{SourceAssignmentIsCurrent}} = FALSE)",
+    "record_id": "sa-0715-loto05-lock",
+    "error": "drift: stored=False python-recompute=True",
+    "severity": "drift"
+  },
+  {
+    "entity": "SnapshotAssertions",
+    "field": "IsStaleRoleAssertion",
+    "formula": "=AND({{SourceRoleAssignment}} <> \"\", {{SourceAssignmentIsCurrent}} = FALSE)",
+    "record_id": "sa-0601-loto1-current",
+    "error": "drift: stored=False python-recompute=True",
+    "severity": "drift"
+  },
+  {
+    "entity": "SnapshotAssertions",
+    "field": "IsStaleRoleAssertion",
+    "formula": "=AND({{SourceRoleAssignment}} <> \"\", {{SourceAssignmentIsCurrent}} = FALSE)",
+    "record_id": "sa-0601-approver-text",
+    "error": "drift: stored=False python-recompute=True",
+    "severity": "drift"
+  },
+  {
+    "entity": "SnapshotAssertions",
     "field": "LacksProvenance",
     "formula": "=AND({{ProvenanceUri}} = \"\", {{SourceProcedureVersion}} = \"\", {{SourceStep}} = \"\", {{SourceRoleAssignment}} = \"\")",
     "record_id": "sa-0601-approver-text",
     "error": "drift: stored=True python-recompute=False",
+    "severity": "drift"
+  },
+  {
+    "entity": "SnapshotAssertions",
+    "field": "IsStaleRoleAssertion",
+    "formula": "=AND({{SourceRoleAssignment}} <> \"\", {{SourceAssignmentIsCurrent}} = FALSE)",
+    "record_id": "sa-0718-deploy04",
+    "error": "drift: stored=False python-recompute=True",
     "severity": "drift"
   },
   {
@@ -63953,6 +63985,14 @@
   },
   {
     "entity": "AiAdoptionInitiatives",
+    "field": "BreaksElicitEncodeConnectOrder",
+    "formula": "=AND({{ConnectedToAiAt}} <> \"\", OR({{TargetVersion}} = \"\", {{TargetElicitationEvidenceCount}} = 0, {{ConnectedToAiAt}} < {{TargetVersionIssuedAt}}))",
+    "record_id": "ai-init-logistics-routing",
+    "error": "drift: stored=True python-recompute=False",
+    "severity": "drift"
+  },
+  {
+    "entity": "AiAdoptionInitiatives",
     "field": "NotAnchoredInProcessKnowledge",
     "formula": "=AND({{Status}} <> \"Proposed\", {{TargetProcedure}} = \"\")",
     "record_id": "ai-init-logistics-routing",
@@ -63963,6 +64003,14 @@
     "entity": "AiAdoptionInitiatives",
     "field": "IsAiOutcomeUnmeasured",
     "formula": "=AND(OR({{Status}} = \"Pilot\", {{Status}} = \"InProduction\"), OR({{LastOutcomeMeasuredAt}} = \"\", {{DaysSinceOutcomeMeasured}} > 30))",
+    "record_id": "ai-init-logistics-routing",
+    "error": "drift: stored=True python-recompute=False",
+    "severity": "drift"
+  },
+  {
+    "entity": "AiAdoptionInitiatives",
+    "field": "FailedWithoutFormalizedKnowledge",
+    "formula": "=AND({{Outcome}} = \"Failed\", {{Approach}} = \"PromptOnly\", OR({{TargetProcedure}} = \"\", AND({{TargetProcedure}} <> \"\", {{TargetHasNoExplicitSteps}})))",
     "record_id": "ai-init-logistics-routing",
     "error": "drift: stored=True python-recompute=False",
     "severity": "drift"

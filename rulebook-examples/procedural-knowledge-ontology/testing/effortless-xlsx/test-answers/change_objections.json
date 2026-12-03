@@ -20,7 +20,7 @@
     "objection": "Declaring people and software disjoint breaks the plant organization agent.",
     "resolved_at": null,
     "resolved_by_agent": null,
-    "resolution": "",
+    "resolution": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeObjection",
     "name": "mcr-04 objection by lin-zhao",
     "is_unresolved": true

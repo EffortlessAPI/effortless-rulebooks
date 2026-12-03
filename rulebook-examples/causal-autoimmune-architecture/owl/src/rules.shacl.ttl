@@ -210,7 +210,7 @@ effortless-ntwf-shapes:CalibrationBins_BinAbsError a sh:NodeShape ;
     $this a effortless-ntwf:CalibrationBins .
     OPTIONAL { $this effortless-ntwf:observedEventRate ?observed_event_rate . }
     OPTIONAL { $this effortless-ntwf:predictedProbabilityBand ?predicted_probability_band . }
-                BIND(IF(COALESCE((COALESCE(?predicted_probability_band, 0) >= COALESCE(?observed_event_rate, 0)), false), (?predicted_probability_band - ?observed_event_rate), (?observed_event_rate - ?predicted_probability_band)) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?predicted_probability_band, 0) >= COALESCE(?observed_event_rate, 0)), false), (COALESCE(?predicted_probability_band, 0) - COALESCE(?observed_event_rate, 0)), (COALESCE(?observed_event_rate, 0) - COALESCE(?predicted_probability_band, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -537,7 +537,7 @@ effortless-ntwf-shapes:CausalMechanisms_ReplicationFraction a sh:NodeShape ;
     $this a effortless-ntwf:CausalMechanisms .
     OPTIONAL { $this effortless-ntwf:countConcordantReplications ?count_concordant_replications . }
     OPTIONAL { $this effortless-ntwf:countReplications ?count_replications . }
-                BIND(IF(COALESCE((COALESCE(?count_replications, 0) > 0), false), xsd:double(?count_concordant_replications / ?count_replications), 0) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?count_replications, 0) > 0), false), xsd:double(COALESCE(?count_concordant_replications, 0) / ?count_replications), 0) AS ?_result)
             }
         """ ;
     ] .
@@ -674,7 +674,7 @@ effortless-ntwf-shapes:CausalMechanisms_CausalConfidence a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:countQualifiedEvidence ?count_qualified_evidence . }
     OPTIONAL { $this effortless-ntwf:replicationFraction ?replication_fraction . }
     OPTIONAL { $this effortless-ntwf:survivesNegativeControls ?survives_negative_controls . }
-                BIND(IF(COALESCE((COALESCE(((((0.3 * IF(COALESCE((COALESCE(?count_qualified_evidence, 0) >= 4), false), 1, xsd:double(?count_qualified_evidence / 4))) + (0.2 * IF(COALESCE((COALESCE(?count_modalities_supporting, 0) >= 3), false), 1, xsd:double(?count_modalities_supporting / 3)))) + (0.3 * ?replication_fraction)) + (0.2 * IF(COALESCE(?survives_negative_controls, false), 1, 0))), 0) > 1), false), 1, ((((0.3 * IF(COALESCE((COALESCE(?count_qualified_evidence, 0) >= 4), false), 1, xsd:double(?count_qualified_evidence / 4))) + (0.2 * IF(COALESCE((COALESCE(?count_modalities_supporting, 0) >= 3), false), 1, xsd:double(?count_modalities_supporting / 3)))) + (0.3 * ?replication_fraction)) + (0.2 * IF(COALESCE(?survives_negative_controls, false), 1, 0)))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(((((0.3 * IF(COALESCE((COALESCE(?count_qualified_evidence, 0) >= 4), false), 1, xsd:double(COALESCE(?count_qualified_evidence, 0) / 4))) + (0.2 * IF(COALESCE((COALESCE(?count_modalities_supporting, 0) >= 3), false), 1, xsd:double(COALESCE(?count_modalities_supporting, 0) / 3)))) + (0.3 * COALESCE(?replication_fraction, 0))) + (0.2 * IF(COALESCE(?survives_negative_controls, false), 1, 0))), 0) > 1), false), 1, ((((0.3 * IF(COALESCE((COALESCE(?count_qualified_evidence, 0) >= 4), false), 1, xsd:double(COALESCE(?count_qualified_evidence, 0) / 4))) + (0.2 * IF(COALESCE((COALESCE(?count_modalities_supporting, 0) >= 3), false), 1, xsd:double(COALESCE(?count_modalities_supporting, 0) / 3)))) + (0.3 * COALESCE(?replication_fraction, 0))) + (0.2 * IF(COALESCE(?survives_negative_controls, false), 1, 0)))) AS ?_result)
             }
         """ ;
     ] .
@@ -961,14 +961,15 @@ effortless-ntwf-shapes:CohortReplications_IsDifferentAncestryReplication a sh:No
         rdfs:label "rule_CohortReplications_IsDifferentAncestryReplication" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:isDifferentAncestryReplication ?_result .
             }
             WHERE {
     $this a effortless-ntwf:CohortReplications .
-    OPTIONAL { $this effortless-ntwf:mechanismPrimaryAncestry ?mechanism_primary_ancestry . }
-    OPTIONAL { $this effortless-ntwf:replicationAncestryLabel ?replication_ancestry_label . }
-                BIND(IF(COALESCE(COALESCE((?replication_ancestry_label = ?mechanism_primary_ancestry), ((!BOUND(?replication_ancestry_label) || STR(?replication_ancestry_label) = "") && (!BOUND(?mechanism_primary_ancestry) || STR(?mechanism_primary_ancestry) = ""))), false), false, true) AS ?_result)
+    OPTIONAL { $this effortless-ntwf:mechanismPrimaryAncestry ?mechanism_primary_ancestry . OPTIONAL { ?mechanism_primary_ancestry erb:key ?mechanism_primary_ancestry__key . } }
+    OPTIONAL { $this effortless-ntwf:replicationAncestryLabel ?replication_ancestry_label . OPTIONAL { ?replication_ancestry_label erb:key ?replication_ancestry_label__key . } }
+                BIND(IF(COALESCE((COALESCE(?replication_ancestry_label__key, COALESCE(IF(isIRI(?replication_ancestry_label), REPLACE(STR(?replication_ancestry_label), "^.*[#/]", ""), STR(?replication_ancestry_label)), "")) = COALESCE(?mechanism_primary_ancestry__key, COALESCE(IF(isIRI(?mechanism_primary_ancestry), REPLACE(STR(?mechanism_primary_ancestry), "^.*[#/]", ""), STR(?mechanism_primary_ancestry)), ""))), false), false, true) AS ?_result)
             }
         """ ;
     ] .
@@ -1608,7 +1609,7 @@ effortless-ntwf-shapes:EvidenceItems_ZStat a sh:NodeShape ;
     $this a effortless-ntwf:EvidenceItems .
     OPTIONAL { $this effortless-ntwf:effectSize ?effect_size . }
     OPTIONAL { $this effortless-ntwf:standardError ?standard_error . }
-                BIND(IF(COALESCE((COALESCE(?standard_error, 0) > 0), false), xsd:double(?effect_size / ?standard_error), 0) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?standard_error, 0) > 0), false), xsd:double(COALESCE(?effect_size, 0) / ?standard_error), 0) AS ?_result)
             }
         """ ;
     ] .
@@ -2223,7 +2224,7 @@ effortless-ntwf-shapes:IndividualPredictions_PredictedValue a sh:NodeShape ;
     $this a effortless-ntwf:IndividualPredictions .
     OPTIONAL { $this effortless-ntwf:individualCausalMass ?individual_causal_mass . }
     OPTIONAL { $this effortless-ntwf:individualConfirmedNodeCount ?individual_confirmed_node_count . }
-                BIND(IF(COALESCE((COALESCE(((2 * ?individual_causal_mass) + (1.5 * ?individual_confirmed_node_count)), 0) > 10), false), 10, ((2 * ?individual_causal_mass) + (1.5 * ?individual_confirmed_node_count))) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(((2 * COALESCE(?individual_causal_mass, 0)) + (1.5 * COALESCE(?individual_confirmed_node_count, 0))), 0) > 10), false), 10, ((2 * COALESCE(?individual_causal_mass, 0)) + (1.5 * COALESCE(?individual_confirmed_node_count, 0)))) AS ?_result)
             }
         """ ;
     ] .
@@ -2331,7 +2332,7 @@ effortless-ntwf-shapes:IndividualPredictions_MeanBinAbsError a sh:NodeShape ;
     $this a effortless-ntwf:IndividualPredictions .
     OPTIONAL { $this effortless-ntwf:countBins ?count_bins . }
     OPTIONAL { $this effortless-ntwf:sumBinAbsError ?sum_bin_abs_error . }
-                BIND(IF(COALESCE((COALESCE(?count_bins, 0) > 0), false), xsd:double(?sum_bin_abs_error / ?count_bins), 1) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?count_bins, 0) > 0), false), xsd:double(COALESCE(?sum_bin_abs_error, 0) / ?count_bins), 1) AS ?_result)
             }
         """ ;
     ] .
@@ -2351,7 +2352,7 @@ effortless-ntwf-shapes:IndividualPredictions_WellCalibratedFraction a sh:NodeSha
     $this a effortless-ntwf:IndividualPredictions .
     OPTIONAL { $this effortless-ntwf:countBins ?count_bins . }
     OPTIONAL { $this effortless-ntwf:countWellCalibratedBins ?count_well_calibrated_bins . }
-                BIND(IF(COALESCE((COALESCE(?count_bins, 0) > 0), false), xsd:double(?count_well_calibrated_bins / ?count_bins), 0) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?count_bins, 0) > 0), false), xsd:double(COALESCE(?count_well_calibrated_bins, 0) / ?count_bins), 0) AS ?_result)
             }
         """ ;
     ] .
@@ -2370,7 +2371,7 @@ effortless-ntwf-shapes:IndividualPredictions_CalibratedUncertainty a sh:NodeShap
     $this a effortless-ntwf:IndividualPredictions .
     OPTIONAL { $this effortless-ntwf:meanBinAbsError ?mean_bin_abs_error . }
     OPTIONAL { $this effortless-ntwf:wellCalibratedFraction ?well_calibrated_fraction . }
-                BIND((IF(COALESCE((COALESCE((1 - ?mean_bin_abs_error), 0) < 0), false), 0, (1 - ?mean_bin_abs_error)) * ?well_calibrated_fraction) AS ?_result)
+                BIND((IF(COALESCE((COALESCE((1 - COALESCE(?mean_bin_abs_error, 0)), 0) < 0), false), 0, (1 - COALESCE(?mean_bin_abs_error, 0))) * COALESCE(?well_calibrated_fraction, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -3001,7 +3002,7 @@ effortless-ntwf-shapes:Individuals_RareVariantBurdenScore a sh:NodeShape ;
     $this a effortless-ntwf:Individuals .
     OPTIONAL { $this effortless-ntwf:ageYears ?age_years . }
     OPTIONAL { $this effortless-ntwf:countOfGenomicVariants ?count_of_genomic_variants . }
-                BIND(IF(COALESCE((COALESCE(?age_years, 0) > 0), false), xsd:double(?count_of_genomic_variants / ?age_years), 0) AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?age_years, 0) > 0), false), xsd:double(COALESCE(?count_of_genomic_variants, 0) / ?age_years), 0) AS ?_result)
             }
         """ ;
     ] .
@@ -3021,7 +3022,7 @@ effortless-ntwf-shapes:Individuals_CausalArchitectureScore a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:countOfCausalMechanisms ?count_of_causal_mechanisms . }
     OPTIONAL { $this effortless-ntwf:countOfEpistaticInteractions ?count_of_epistatic_interactions . }
     OPTIONAL { $this effortless-ntwf:rareVariantBurdenScore ?rare_variant_burden_score . }
-                BIND((((?count_of_causal_mechanisms * 10) + (?count_of_epistatic_interactions * 5)) + ?rare_variant_burden_score) AS ?_result)
+                BIND((((COALESCE(?count_of_causal_mechanisms, 0) * 10) + (COALESCE(?count_of_epistatic_interactions, 0) * 5)) + COALESCE(?rare_variant_burden_score, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -3177,6 +3178,7 @@ effortless-ntwf-shapes:Individuals_MaxSeverityScore a sh:NodeShape ;
                     $this effortless-ntwf:individualId ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
                     OPTIONAL { ?child effortless-ntwf:severityScore ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -3388,6 +3390,7 @@ effortless-ntwf-shapes:Individuals_MaxProgressionStateOrder a sh:NodeShape ;
                     ?child effortless-ntwf:individual $this .
                     OPTIONAL { ?child effortless-ntwf:progressionStateOrder ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                         } GROUP BY $this ?child
                     } GROUP BY $this
                 }
@@ -3417,6 +3420,7 @@ effortless-ntwf-shapes:Individuals_LatestSledaiScore a sh:NodeShape ;
                     ?child effortless-ntwf:individual $this .
                     OPTIONAL { ?child effortless-ntwf:sledaiScore ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                         } GROUP BY $this ?child
                     } GROUP BY $this
                 }
@@ -3521,6 +3525,7 @@ effortless-ntwf-shapes:Individuals_TargetPathwayCode a sh:NodeShape ;
                     $this effortless-ntwf:individualId ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
                     OPTIONAL { ?child effortless-ntwf:targetPathwayCode ?sumraw . }
                     BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
                         } GROUP BY $this ?child
                     } GROUP BY $this
@@ -4631,7 +4636,7 @@ effortless-ntwf-shapes:SerologyObservations_AntiDsDnaTrend a sh:NodeShape ;
     $this a effortless-ntwf:SerologyObservations .
     OPTIONAL { $this effortless-ntwf:antiDsDnaIU ?anti_ds_dna_iu . }
     OPTIONAL { $this effortless-ntwf:priorAntiDsDnaIU ?prior_anti_ds_dna_iu . }
-                BIND(IF(COALESCE((!BOUND(?prior_anti_ds_dna_iu) || STR(?prior_anti_ds_dna_iu) = ""), false), "Stable", IF(COALESCE((COALESCE(?anti_ds_dna_iu, 0) > COALESCE((?prior_anti_ds_dna_iu * 1.25), 0)), false), "Rising", IF(COALESCE((COALESCE(?anti_ds_dna_iu, 0) < COALESCE((?prior_anti_ds_dna_iu * 0.8), 0)), false), "Falling", "Stable"))) AS ?_result)
+                BIND(IF(COALESCE((!BOUND(?prior_anti_ds_dna_iu) || STR(?prior_anti_ds_dna_iu) = ""), false), "Stable", IF(COALESCE((COALESCE(?anti_ds_dna_iu, 0) > COALESCE((COALESCE(?prior_anti_ds_dna_iu, 0) * 1.25), 0)), false), "Rising", IF(COALESCE((COALESCE(?anti_ds_dna_iu, 0) < COALESCE((COALESCE(?prior_anti_ds_dna_iu, 0) * 0.8), 0)), false), "Falling", "Stable"))) AS ?_result)
             }
         """ ;
     ] .
@@ -4652,7 +4657,7 @@ effortless-ntwf-shapes:SerologyObservations_ComplementTrend a sh:NodeShape ;
     OPTIONAL { $this effortless-ntwf:complementC4 ?complement_c4 . }
     OPTIONAL { $this effortless-ntwf:priorC3 ?prior_c3 . }
     OPTIONAL { $this effortless-ntwf:priorC4 ?prior_c4 . }
-                BIND(IF(COALESCE((!BOUND(?prior_c3) || STR(?prior_c3) = ""), false), "Stable", IF(COALESCE(COALESCE(((?complement_c3 + ?complement_c4) < ((?prior_c3 + ?prior_c4) * 0.85)), false), false), "Falling", IF(COALESCE(COALESCE(((?complement_c3 + ?complement_c4) > ((?prior_c3 + ?prior_c4) * 1.15)), false), false), "Rising", "Stable"))) AS ?_result)
+                BIND(IF(COALESCE((!BOUND(?prior_c3) || STR(?prior_c3) = ""), false), "Stable", IF(COALESCE(COALESCE(((COALESCE(?complement_c3, 0) + COALESCE(?complement_c4, 0)) < ((COALESCE(?prior_c3, 0) + COALESCE(?prior_c4, 0)) * 0.85)), false), false), "Falling", IF(COALESCE(COALESCE(((COALESCE(?complement_c3, 0) + COALESCE(?complement_c4, 0)) > ((COALESCE(?prior_c3, 0) + COALESCE(?prior_c4, 0)) * 1.15)), false), false), "Rising", "Stable"))) AS ?_result)
             }
         """ ;
     ] .
@@ -4767,7 +4772,7 @@ effortless-ntwf-shapes:SerologyObservations_SledaiScore a sh:NodeShape ;
     $this a effortless-ntwf:SerologyObservations .
     OPTIONAL { $this effortless-ntwf:sledaiRenalPoints ?sledai_renal_points . }
     OPTIONAL { $this effortless-ntwf:sledaiSerologyPoints ?sledai_serology_points . }
-                BIND((?sledai_renal_points + ?sledai_serology_points) AS ?_result)
+                BIND((COALESCE(?sledai_renal_points, 0) + COALESCE(?sledai_serology_points, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -5023,14 +5028,15 @@ effortless-ntwf-shapes:StateTransitionRules_IsForwardEdge a sh:NodeShape ;
         rdfs:label "rule_StateTransitionRules_IsForwardEdge" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:isForwardEdge ?_result .
             }
             WHERE {
     $this a effortless-ntwf:StateTransitionRules .
-    OPTIONAL { $this effortless-ntwf:fromStateKey ?from_state_key . }
-    OPTIONAL { $this effortless-ntwf:toStateKey ?to_state_key . }
-                BIND((!(COALESCE(COALESCE((?to_state_key = ?from_state_key), ((!BOUND(?to_state_key) || STR(?to_state_key) = "") && (!BOUND(?from_state_key) || STR(?from_state_key) = ""))), false))) AS ?_result)
+    OPTIONAL { $this effortless-ntwf:fromStateKey ?from_state_key . OPTIONAL { ?from_state_key erb:key ?from_state_key__key . } }
+    OPTIONAL { $this effortless-ntwf:toStateKey ?to_state_key . OPTIONAL { ?to_state_key erb:key ?to_state_key__key . } }
+                BIND((!(COALESCE((COALESCE(?to_state_key__key, COALESCE(IF(isIRI(?to_state_key), REPLACE(STR(?to_state_key), "^.*[#/]", ""), STR(?to_state_key)), "")) = COALESCE(?from_state_key__key, COALESCE(IF(isIRI(?from_state_key), REPLACE(STR(?from_state_key), "^.*[#/]", ""), STR(?from_state_key)), ""))), false))) AS ?_result)
             }
         """ ;
     ] .

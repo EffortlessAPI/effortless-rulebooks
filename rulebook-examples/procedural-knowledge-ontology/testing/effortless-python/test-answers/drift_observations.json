@@ -13,7 +13,7 @@
     "resolved_at": "2026-05-20T09:00:00-05:00",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DriftObservation",
     "name": "gm-quarter-end-close: A faster close calendar skips the documented secon",
-    "release_passed_validation": false,
+    "release_passed_validation": null,
     "release_issued_at": null,
     "is_open_practice_mismatch": false,
     "went_undetected_by_passing_suite": false,

@@ -9,8 +9,6 @@ _Digital mirror of Coulomb's Law of electrostatics. Entities: Charges, ChargeInt
 
 ## 1 Business Vocabulary
 
-_Example data is not shown: the formula simulator could not be generated: formula: '=LOOKUP({{SystemId}}, Systems[SystemId], Systems[Name])'. No value is displayed rather than a possibly-incorrect one._
-
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Loop** | A loop is identified by its name. | — |
@@ -24,6 +22,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Commit Hash | A defined attribute. | _Git SHA where this loop first landed._ |
 | Commit Date | A defined attribute. | _ISO date of the commit._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Status | New Concept | Domain Question | Mock Data Note | Next Suggestion | Commit Hash | Commit Date |
+|---|---|---|---|---|---|---|---|---|
+| loop-01 | Core domain: Charges + ChargeInteractions → ForceMagnitude falls out | complete | Charges, ChargeInteractions | For each pair of charges, what is the electrostatic force magnitude between them? | Hydrogen atom: proton at origin, electron 1 Bohr radius away. ForceMagnitude = k·\|q₁\|·\|q₂\|/r² ≈ 8.24×10⁻⁸ N. | Ask: what is the direction of the force — and decompose it into X/Y/Z components? That requires ForceComponents. | — | 2026-06-30 |
+| loop-02 | ForceComponents: decompose force vector into X, Y, Z projections | planned | ForceComponents | In what direction does each charge push/pull its partner? What are the X, Y, Z force components? | — | Ask: what is the electric field at an arbitrary observation point due to a source charge? That requires ElectricFieldPoints. | — | — |
+| loop-03 | ElectricFieldPoints: field strength and direction at observation points | planned | ElectricFieldPoints | At any point in space, what is the total electric field due to all charges in the system? | — | Ask: which charge dominates the field at each observation point? Add FieldDominantCharge as a derived fact. | — | — |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Physics Constant** | A physics constant is identified by its name. | — |
@@ -33,6 +44,17 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Units | A defined attribute. | _SI unit string_ |
 | Description | A defined attribute. | _What this constant represents_ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name | Symbol | Value | Units | Description |
+|---|---|---|---|---|
+| Coulomb's Constant | k | 8990000000 | N·m²·C⁻² | Proportionality constant in Coulomb's Law (= 1/(4πε₀)) |
+| Elementary Charge | e | 1.602e-19 | C | Magnitude of charge on a proton or electron |
+| Bohr Radius | a₀ | 5.292e-11 | m | Most probable distance from proton to electron in ground-state hydrogen |
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Particle** | A particle is identified by its name. | — |
@@ -41,6 +63,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Canonical Mass | A defined attribute. | _Rest mass in kg_ |
 | Charge Sign | Determined by priority: “positive” if the canonical charge is greater than 0; “negative” if the canonical charge is less than 0; in all other cases, “neutral”. | _positive \| negative \| neutral_ |
 | Description | A defined attribute. | _Physical description_ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name | Canonical Charge | Canonical Mass | Charge Sign ƒ | Description |
+|---|---|---|---|---|
+| Proton | 1.602e-19 | 1.67262192e-27 | positive | Positively charged baryon; nucleus constituent |
+| Electron | -1.602e-19 | 9.1093837015e-31 | negative | Negatively charged lepton; orbital particle |
+| Neutron | 0.0 | 1.67492749e-27 | neutral | Neutral baryon; nucleus constituent |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -59,6 +94,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Particle Name | The value of LOOKUP(ParticleId, Particles[ParticleId], Particles[Name]). | _Lookup: Particles.Name via ParticleId._ |
 | Interaction Count | The number of charge interactions related to the charge. | _Count of ChargeInteractions that reference this charge as Charge1 or Charge2._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name | System ID | Particle ID | Charge Value | Position X | Position Y | Position Z | Mass | Charge Sign ƒ | Charge Magnitude ƒ | System Name ƒ | Particle Name ƒ | Interaction Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Proton A | sys_hydrogen | particle_proton | 1.602e-19 | 0 | 0 | 0 | 1.67262192e-27 | positive | 1.602e-19 | Hydrogen Atom | Proton | 1 |
+| Electron B | sys_hydrogen | particle_electron | -1.602e-19 | 5.292e-11 | 0 | 0 | 9.1093837015e-31 | negative | 1.602e-19 | Hydrogen Atom | Electron | 0 |
+| Sodium Na⁺ | sys_nacl | particle_pos_ion | 1.602e-19 | 0 | 0 | 0 | 3.8175e-26 | positive | 1.602e-19 | NaCl Ion Pair | Cation | 1 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **System** | A system is identified by its name. | — |
@@ -72,6 +120,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Total Charge | The total charge value across the charges related to the system. | _Algebraic sum of all charges in the system (net charge)._ |
 | Is Neutral | True when the value of ABS(TotalCharge) < 1e-30. | _True when net charge is effectively zero._ |
 | Max Force Magnitude | The largest force magnitude across the charge interactions related to the system. | _Strongest pairwise interaction in this system._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name | Description | Is Synthetic | Charge Count ƒ | Interaction Count ƒ | Attractive Count ƒ | Repulsive Count ƒ | Total Charge ƒ | Is Neutral ƒ | Max Force Magnitude ƒ |
+|---|---|---|---|---|---|---|---|---|---|
+| Hydrogen Atom | Ground-state hydrogen: proton at origin, electron at 1 Bohr radius. The canonical Coulomb's Law demonstration. | false | 2 | 1 | 1 | 0 | 0.0 | true | 8.238441158776435e-08 |
+| NaCl Ion Pair | Sodium chloride: Na⁺ and Cl⁻ separated by the equilibrium bond length (282 pm). Ionic bond model. | false | 2 | 1 | 1 | 0 | 0.0 | true | 2.9012589859665005e-09 |
+| Charge Triangle | Two positive charges and one negative charge in an equilateral triangle. Tests superposition and mixed attractive/repulsive interactions. | true | 3 | 3 | 2 | 1 | 1.602e-19 | false | 2.3072987171435544e-08 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -104,6 +165,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Interaction Type | Determined by priority: “attractive” if the attractive flag is set; “repulsive” if the repulsive flag is set; in all other cases, “neutral”. | _attractive \| repulsive \| neutral — derived from sign of ChargeProduct._ |
 | Force in Atto Newtons | Computed as the force magnitude times 1000000000000000000. | _ForceMagnitude expressed in attonewtons (F × 10¹⁸). Human-readable at atomic scale._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | System ID | Charge1 ID | Charge2 ID | Charge1 Label | Charge2 Label | Q1 | Q2 | X1 | Y1 | Z1 | X2 | Y2 | Z2 | Coulomb K | Delta X ƒ | Delta Y ƒ | Delta Z ƒ | Distance Squared ƒ | Distance Meters ƒ | Distance Picometers ƒ | Charge Product ƒ | Force Magnitude ƒ | Is Attractive ƒ | Is Repulsive ƒ | Interaction Type ƒ | Force in Atto Newtons ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| int_h_p_e | sys_hydrogen | charge_h_proton | charge_h_electron | Proton A | Electron B | 1.602e-19 | -1.602e-19 | 0 | 0 | 0 | 5.292e-11 | 0 | 0 | 8990000000 | 5.292e-11 | 0.0 | 0.0 | 2.8005264000000003e-21 | 5.292e-11 | 52.92 | -2.566404e-38 | 8.238441158776435e-08 | true | false | attractive | 82384411587.76436 |
+| int_nacl | sys_nacl | charge_nacl_na | charge_nacl_cl | Sodium Na⁺ | Chloride Cl⁻ | 1.602e-19 | -1.602e-19 | 0 | 0 | 0 | 2.82e-10 | 0 | 0 | 8990000000 | 2.82e-10 | 0.0 | 0.0 | 7.952400000000001e-20 | 2.82e-10 | 282.0 | -2.566404e-38 | 2.9012589859665005e-09 | true | false | attractive | 2901258985.9665003 |
+| int_tri_ab | sys_triangle | charge_tri_a | charge_tri_b | Charge A (+) | Charge B (+) | 1.602e-19 | 1.602e-19 | 0 | 0 | 0 | 1e-10 | 0 | 0 | 8990000000 | 1e-10 | 0.0 | 0.0 | 1.0000000000000001e-20 | 1e-10 | 100.0 | 2.566404e-38 | 2.3071971959999998e-08 | false | true | repulsive | 23071971959.999996 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Force Vector** | A force vector is identified by its name. | — |
@@ -123,6 +197,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | FY | Computed as the force magnitude raw times the sign factor times the unit y. | _Y component of force on Charge1 in Newtons._ |
 | FZ | Computed as the force magnitude raw times the sign factor times the unit z. | _Z component of force on Charge1 in Newtons._ |
 | Force Dir Description | Determined by priority: “towards” if the attractive raw flag is set; in all other cases, “away-from”. | _towards (attractive) \| away-from (repulsive)._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Interaction ID | Force Magnitude Raw | DX | DY | DZ | Dist Raw | Is Attractive Raw | Unit X ƒ | Unit Y ƒ | Unit Z ƒ | Sign Factor ƒ | FX ƒ | FY ƒ | FZ ƒ | Force Dir Description ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| fv_h_p_e | int_h_p_e | 8.24e-08 | 5.292e-11 | 0 | 0 | 5.292e-11 | true | 1.0 | 0.0 | 0.0 | -1.0 | -8.24e-08 | -0.0 | -0.0 | towards |
+| fv_nacl | int_nacl | 2.89e-09 | 2.82e-10 | 0 | 0 | 2.82e-10 | true | 1.0 | 0.0 | 0.0 | -1.0 | -2.89e-09 | -0.0 | -0.0 | towards |
+| fv_tri_ab | int_tri_ab | 2.31e-08 | 1e-10 | 0 | 0 | 1e-10 | false | 1.0 | 0.0 | 0.0 | 1.0 | 2.31e-08 | 0.0 | 0.0 | away-from |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -151,6 +238,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | EY | Computed as the e field magnitude times the q sign times the d y divided by the distance. | _Y component of electric field contribution._ |
 | EZ | Computed as the e field magnitude times the q sign times the d z divided by the distance. | _Z component of electric field contribution._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | System ID | Source Charge ID | Source Charge Name | Observation Label | Obs X | Obs Y | Obs Z | Coulomb K | Source Q | Src X | Src Y | Src Z | d X ƒ | d Y ƒ | d Z ƒ | Distance Squared ƒ | Distance ƒ | E Field Magnitude ƒ | Q Sign ƒ | EX ƒ | EY ƒ | EZ ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| efp_h_mid_proton | sys_hydrogen | charge_h_proton | Proton A | midpoint of H atom | 2.646e-11 | 0 | 0 | 8990000000 | 1.602e-19 | 0 | 0 | 0 | 2.646e-11 | 0.0 | 0.0 | 7.001316000000001e-22 | 2.646e-11 | 2057038990955.4146 | 1.0 | 2057038990955.4146 | 0.0 | 0.0 |
+| efp_h_mid_electron | sys_hydrogen | charge_h_electron | Electron B | midpoint of H atom | 2.646e-11 | 0 | 0 | 8990000000 | -1.602e-19 | 5.292e-11 | 0 | 0 | -2.646e-11 | 0.0 | 0.0 | 7.001316000000001e-22 | 2.646e-11 | 2057038990955.4146 | -1.0 | 2057038990955.4146 | -0.0 | -0.0 |
+| efp_nacl_mid_na | sys_nacl | charge_nacl_na | Sodium Na⁺ | midpoint of NaCl bond | 1.41e-10 | 0 | 0 | 8990000000 | 1.602e-19 | 0 | 0 | 0 | 1.41e-10 | 0.0 | 0.0 | 1.9881000000000003e-20 | 1.41e-10 | 72440923494.79402 | 1.0 | 72440923494.79402 | 0.0 | 0.0 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Invariant Check** | An invariant check is identified by its name. | — |
@@ -159,6 +259,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | Natural Language | A defined attribute. | _Plain English: what must be true?_ |
 | Physics Law | A defined attribute. | _Which physics principle this invariant encodes_ |
 | Severity | A defined attribute. | _critical \| warning \| informational_ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Algebraic Statement | Natural Language | Physics Law | Severity |
+|---|---|---|---|---|
+| inv-force-symmetry | F(q1→q2) = F(q2→q1) | Newton's 3rd law: the magnitude of the force each charge exerts on the other must be equal. | Newton's Third Law | critical |
+| inv-distance-positive | DistanceMeters > 0 for all interactions | No two distinct charges can occupy the same position (would produce infinite force). | Coulomb's Law regularity | critical |
+| inv-attractive-negative | IsAttractive ↔ ChargeProduct < 0 | A pair is attractive if and only if their charges have opposite signs. | Coulomb's Law sign convention | critical |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -177,6 +290,19 @@ _Example data is not shown: the formula simulator could not be generated: formul
 | All Attractive | True when the attractive count is the interaction count. | _True when every interaction in the system is attractive._ |
 | All Repulsive | True when the repulsive count is the interaction count. | _True when every interaction in the system is repulsive._ |
 | Has Mixed Interactions | True when all of the following hold: the attractive count is greater than 0 and the repulsive count is greater than 0. | _True when the system has both attractive and repulsive interactions._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | System ID | System Name ƒ | Charge Count ƒ | Interaction Count ƒ | Attractive Count ƒ | Repulsive Count ƒ | Total Charge ƒ | Is Neutral ƒ | Max Force Magnitude ƒ | Min Distance Meters ƒ | All Attractive ƒ | All Repulsive ƒ | Has Mixed Interactions ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ss_hydrogen | sys_hydrogen | Hydrogen Atom | 2 | 1 | 1 | 0 | 0.0 | true | 8.238441158776435e-08 | 5.292e-11 | true | false | false |
+| ss_nacl | sys_nacl | NaCl Ion Pair | 2 | 1 | 1 | 0 | 0.0 | true | 2.9012589859665005e-09 | 2.82e-10 | true | false | false |
+| ss_triangle | sys_triangle | Charge Triangle | 3 | 3 | 2 | 1 | 1.602e-19 | false | 2.3072987171435544e-08 | 9.999779997579947e-11 | false | false | true |
+
+_ƒ marks a computed column._
+
+</details>
 
 ## 3 Operative Rules
 

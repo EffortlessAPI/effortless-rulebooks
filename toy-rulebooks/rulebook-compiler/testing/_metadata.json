@@ -1,0 +1,16 @@
+{
+  "hello_whos": {
+    "primary_key": "hello_who_id",
+    "computed_columns": [
+      "introduction"
+    ],
+    "record_count": 4
+  },
+  "speakers": {
+    "primary_key": "speaker_id",
+    "computed_columns": [
+      "introduction"
+    ],
+    "record_count": 3
+  }
+}

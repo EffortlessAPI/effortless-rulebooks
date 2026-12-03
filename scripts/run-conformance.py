@@ -326,6 +326,13 @@ def main() -> None:
                           "no_substrates": True, "report_path": None}))
         return
     results = json.loads(results_path.read_text(encoding="utf-8"))
+    if not results and args.allow_no_substrates:
+        # The harness ran and graded no substrate, and the suite declares that it grades none: the same
+        # answer as when it leaves no results file at all.
+        print(f"[run-conformance] {args.slug} graded no substrates, as its TestSuites row declares", flush=True)
+        print(json.dumps({"run_id": None, "substrates": 0, "substrates_passed": 0,
+                          "no_substrates": True, "report_path": None}))
+        return
     if not results:
         raise SystemExit(f"{results_path} is empty — refusing to record a run with zero substrates")
 
