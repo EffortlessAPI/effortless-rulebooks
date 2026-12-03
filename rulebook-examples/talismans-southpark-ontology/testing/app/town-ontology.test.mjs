@@ -84,6 +84,13 @@ test('the town as an ontology, in the page: the tab draws the properties and a c
     assert.doesNotMatch(await page.run(`document.querySelector('#ontology-terms').textContent`), /ERBTables|ERBFields|relationship table/, 'no word about how the rulebook stores it');
     await page.run(`document.querySelector('[data-ask-case="disjoint-contradiction"]').click()`);
     await page.until(`/Inconsistent/.test(document.querySelector('[data-case-id="disjoint-contradiction"] .case-answer').textContent)`, 'the case says the town would be inconsistent');
+    // Owner, 2026-12-03: the closed world is a choice of the engine that reads the facts, never of the rulebook ("Not 'So a
+    // database would simply store the row' ... the rulebook itself doesn't make that choice"), and the tab frames the town
+    // in its own words, not in the names of the tables that store it.
+    const tab = await page.run(`document.querySelector('#tab-ontology').textContent`);
+    assert.doesNotMatch(tab, /ERBTables|ERBFields/, 'the tab never names the tables that store the model');
+    assert.doesNotMatch(tab, /a database would store/, 'the closed world is not said to be what a database is');
+    assert.match(await page.run(`document.querySelector('[data-case-id="disjoint-contradiction"] .case-answer').textContent`), /the rulebook itself does not make that choice/);
     assert.equal(await page.run(`document.getElementById('message').classList.contains('bad') ? document.getElementById('message').textContent : ''`), '', 'no error is shown');
   } finally {
     app.stop();
