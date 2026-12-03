@@ -2256,6 +2256,8 @@ export interface FactPatternsRow {
   object_class: string | null;
   /** The fact in words, between subject and object. */
   wording: string | null;
+  /** How the fact reads from its object's side, for a card that lists it there (South Park Elementary: is attended by Stan). Blank: the object's card does not list it. */
+  inverse_wording: string | null;
   /** The table of this model that holds it. */
   table_name: string;
   /** The field holding the fact's subject. Blank: the row itself is the subject. */
@@ -2296,6 +2298,7 @@ const factPatternsFieldTypes: Record<string, FieldType> = {
   property: "*string",
   object_class: "*string",
   wording: "*string",
+  inverse_wording: "*string",
   table_name: "string",
   subject_field: "*string",
   object_field: "*string",
@@ -2995,15 +2998,15 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [
       { field: "count_of_stated_facts", op: "COUNTIFS", table: "other_facts", criteria: [{ range: "property", kind: "field", field: "other_property_id" }] },] },
-  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 40, fields: factPatternsFieldTypes,
-    columns: { fact_pattern_id: "FactPatternId", name: "Name", kind: "Kind", property: "Property", object_class: "ObjectClass", wording: "Wording", table_name: "TableName", subject_field: "SubjectField", object_field: "ObjectField", flag_field: "FlagField", in_effect_field: "InEffectField", seq_field: "SeqField", property_field: "PropertyField", source_table: "SourceTable", start_field: "StartField", end_field: "EndField", whole_field: "WholeField", rule: "Rule", count_field: "CountField", is_addition: "IsAddition", sort_order: "SortOrder" },
-    stored: ["fact_pattern_id", "kind", "property", "object_class", "wording", "table_name", "subject_field", "object_field", "flag_field", "in_effect_field", "seq_field", "property_field", "source_table", "start_field", "end_field", "whole_field", "rule", "count_field", "is_addition", "sort_order"],
+  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 44, fields: factPatternsFieldTypes,
+    columns: { fact_pattern_id: "FactPatternId", name: "Name", kind: "Kind", property: "Property", object_class: "ObjectClass", wording: "Wording", inverse_wording: "InverseWording", table_name: "TableName", subject_field: "SubjectField", object_field: "ObjectField", flag_field: "FlagField", in_effect_field: "InEffectField", seq_field: "SeqField", property_field: "PropertyField", source_table: "SourceTable", start_field: "StartField", end_field: "EndField", whole_field: "WholeField", rule: "Rule", count_field: "CountField", is_addition: "IsAddition", sort_order: "SortOrder" },
+    stored: ["fact_pattern_id", "kind", "property", "object_class", "wording", "inverse_wording", "table_name", "subject_field", "object_field", "flag_field", "in_effect_field", "seq_field", "property_field", "source_table", "start_field", "end_field", "whole_field", "rule", "count_field", "is_addition", "sort_order"],
     compute: (row: any) => computeFactPatterns(row as FactPatternsRow),
     calcs: [
       { field: "name", deps: ["fact_pattern_id"], run: (tc: any) => calcGuard(tc, factPatternsFieldTypes, "name", () => { tc.name = calcFactPatternsName(tc as FactPatternsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 173, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 181, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", name: "Name", text: "Text" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),

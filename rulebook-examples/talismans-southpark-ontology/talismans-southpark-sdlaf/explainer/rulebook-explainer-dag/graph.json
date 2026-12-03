@@ -5044,6 +5044,13 @@
         "Description": "The fact in words, between subject and object."
       },
       {
+        "name": "InverseWording",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "How the fact reads from its object's side, for a card that lists it there (South Park Elementary: is attended by Stan). Blank: the object's card does not list it."
+      },
+      {
         "name": "TableName",
         "datatype": "string",
         "type": "raw",
@@ -5368,7 +5375,8 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 10
+        "SortOrder": 10,
+        "InverseWording": "is descendant of"
       },
       {
         "FactPatternId": "isSpouseOf",
@@ -5434,7 +5442,8 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 13
+        "SortOrder": 13,
+        "InverseWording": "is attended by"
       },
       {
         "FactPatternId": "other",
@@ -5654,7 +5663,8 @@
         "Rule": "chain",
         "CountField": "CountOfGrandparentConclusions",
         "IsAddition": false,
-        "SortOrder": 23
+        "SortOrder": 23,
+        "InverseWording": "is grandchild of"
       },
       {
         "FactPatternId": "concluded:isAncestorOf:subproperty",
@@ -5676,7 +5686,8 @@
         "Rule": "subproperty",
         "CountField": "CountOfAncestorsFromParenthoods",
         "IsAddition": false,
-        "SortOrder": 24
+        "SortOrder": 24,
+        "InverseWording": "is descendant of"
       },
       {
         "FactPatternId": "concluded:isAncestorOf:transitive",
@@ -5698,7 +5709,8 @@
         "Rule": "transitive",
         "CountField": "CountOfAncestorsThroughOthers",
         "IsAddition": false,
-        "SortOrder": 25
+        "SortOrder": 25,
+        "InverseWording": "is descendant of"
       },
       {
         "FactPatternId": "concluded:isA:Person",
@@ -6029,6 +6041,55 @@
         "CountField": null,
         "IsAddition": false,
         "SortOrder": 40
+      },
+      {
+        "FactPatternId": "defined:isA:Student",
+        "Kind": "defined",
+        "Property": "isA",
+        "ObjectClass": "Student",
+        "Wording": "is a",
+        "TableName": "Individuals",
+        "SubjectField": "IndividualId",
+        "FlagField": "IsStudent",
+        "CountField": null,
+        "IsAddition": true,
+        "SortOrder": 41
+      },
+      {
+        "FactPatternId": "defined:isA:BigSchool",
+        "Kind": "defined",
+        "Property": "isA",
+        "ObjectClass": "BigSchool",
+        "Wording": "is a",
+        "TableName": "Individuals",
+        "SubjectField": "IndividualId",
+        "FlagField": "IsBigSchool",
+        "CountField": "CountOfBigSchools",
+        "IsAddition": true,
+        "SortOrder": 42
+      },
+      {
+        "FactPatternId": "defined:isA:BigSchoolStudent",
+        "Kind": "defined",
+        "Property": "isA",
+        "ObjectClass": "BigSchoolStudent",
+        "Wording": "is a",
+        "TableName": "Individuals",
+        "SubjectField": "IndividualId",
+        "FlagField": "AttendsBigSchool",
+        "CountField": null,
+        "IsAddition": true,
+        "SortOrder": 43
+      },
+      {
+        "FactPatternId": "setting:BigSchoolMoreThan",
+        "Kind": "setting",
+        "Property": "BigSchoolMoreThan",
+        "Wording": "A big school has more students than",
+        "TableName": "Reasoning",
+        "ObjectField": "BigSchoolMoreThan",
+        "IsAddition": true,
+        "SortOrder": 44
       }
     ]
   },
@@ -6750,6 +6811,38 @@
       {
         "PageTextId": "onto-asymmetric",
         "Text": "asymmetric: never both ways"
+      },
+      {
+        "PageTextId": "class-name-Student",
+        "Text": "Student"
+      },
+      {
+        "PageTextId": "class-name-BigSchool",
+        "Text": "Big school"
+      },
+      {
+        "PageTextId": "class-name-BigSchoolStudent",
+        "Text": "At a big school"
+      },
+      {
+        "PageTextId": "class-defined",
+        "Text": "Defined by the town: concluded from what it is, never stated. Talisman's explainer has no word for it."
+      },
+      {
+        "PageTextId": "defined-tag",
+        "Text": "defined"
+      },
+      {
+        "PageTextId": "setting-BigSchoolMoreThan",
+        "Text": "A big school has more students than"
+      },
+      {
+        "PageTextId": "settings-title",
+        "Text": "The town's settings: values the rules read, never lines of code"
+      },
+      {
+        "PageTextId": "link-instead",
+        "Text": "{sentence}, instead of {old}"
       }
     ]
   },

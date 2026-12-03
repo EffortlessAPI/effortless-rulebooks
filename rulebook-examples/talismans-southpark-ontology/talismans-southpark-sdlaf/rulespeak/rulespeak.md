@@ -517,6 +517,7 @@ _ƒ marks a computed column._
 | Property | A defined attribute. | _Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)._ |
 | Object Class | A defined attribute. | _For isA: the class._ |
 | Wording | A defined attribute. | _The fact in words, between subject and object._ |
+| Inverse Wording | A defined attribute. | _How the fact reads from its object's side, for a card that lists it there (South Park Elementary: is attended by Stan). Blank: the object's card does not list it._ |
 | Table Name | A defined attribute. | _The table of this model that holds it._ |
 | Subject Field | A defined attribute. | _The field holding the fact's subject. Blank: the row itself is the subject._ |
 | Object Field | A defined attribute. | _The field holding the fact's object or value._ |
@@ -536,11 +537,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ marks a computed column._
 

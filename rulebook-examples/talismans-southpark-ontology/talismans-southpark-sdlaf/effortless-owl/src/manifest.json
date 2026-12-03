@@ -430,6 +430,7 @@
         "Property": "https://example.org/south-park-ontology-in-sdlaf#property",
         "ObjectClass": "https://example.org/south-park-ontology-in-sdlaf#objectClass",
         "Wording": "https://example.org/south-park-ontology-in-sdlaf#wording",
+        "InverseWording": "https://example.org/south-park-ontology-in-sdlaf#inverseWording",
         "TableName": "https://example.org/south-park-ontology-in-sdlaf#tableName",
         "SubjectField": "https://example.org/south-park-ontology-in-sdlaf#subjectField",
         "ObjectField": "https://example.org/south-park-ontology-in-sdlaf#objectField",
