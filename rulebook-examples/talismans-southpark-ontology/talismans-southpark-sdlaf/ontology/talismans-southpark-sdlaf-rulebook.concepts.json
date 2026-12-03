@@ -33,7 +33,6 @@
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The world's name.", "formula": "={{Label}}"},
       {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "The name the page shows."},
       {"name": "BigSchoolMoreThan", "datatype": "integer", "type": "raw", "nullable": false, "Description": "A setting of the town: a school with more than this many students is a big school."},
-      {"name": "BigSchoolMinStudents", "datatype": "integer", "type": "calculated", "nullable": true, "formula": "={{BigSchoolMoreThan}} + 1", "Description": "The fewest students a big school has: one more than the setting. The ontology's definition of BigSchool reads it (at least this many attend)."},
       {"name": "InverseIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Inverse rule: a parenthood stated from one end is also true from the other."},
       {"name": "SymmetricIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Symmetric rule: a marriage or a friendship is true for both people."},
       {"name": "ChainIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Property chain rule: a parent of a parent is a grandparent."},
@@ -1048,7 +1047,7 @@
       {"name": "OnInverse", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column OnInverse."},
       {"name": "HasValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column HasValue."},
       {"name": "SomeValuesFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column SomeValuesFrom."},
-      {"name": "MinCountFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column MinCountFrom."},
+      {"name": "MoreThanFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1)."},
       {"name": "OnClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column OnClass."},
       {"name": "DisjointClasses", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with."}
     ],
@@ -1061,7 +1060,7 @@
       {"ERBFieldId": "Individuals.SortOrder", "ERBTable": "Individuals", "FieldName": "SortOrder", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null},
       {"ERBFieldId": "Individuals.Reasoning", "ERBTable": "Individuals", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null},
       {"ERBFieldId": "Individuals.IsStudent", "ERBTable": "Individuals", "FieldName": "IsStudent", "OntologyRole": "type", "TypeOf": "Student", "IntersectionOf": "Person", "OnProperty": "hasRole", "HasValue": "Student"},
-      {"ERBFieldId": "Individuals.IsBigSchool", "ERBTable": "Individuals", "FieldName": "IsBigSchool", "OntologyRole": "type", "TypeOf": "BigSchool", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "MinCountFrom": "Reasoning.BigSchoolMinStudents", "OnClass": "Person"},
+      {"ERBFieldId": "Individuals.IsBigSchool", "ERBTable": "Individuals", "FieldName": "IsBigSchool", "OntologyRole": "type", "TypeOf": "BigSchool", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "MoreThanFrom": "Reasoning.BigSchoolMoreThan", "OnClass": "Person"},
       {"ERBFieldId": "Individuals.AttendsBigSchool", "ERBTable": "Individuals", "FieldName": "AttendsBigSchool", "OntologyRole": "type", "TypeOf": "BigSchoolStudent", "OnProperty": "attends", "SomeValuesFrom": "BigSchool"}
     ]
   },

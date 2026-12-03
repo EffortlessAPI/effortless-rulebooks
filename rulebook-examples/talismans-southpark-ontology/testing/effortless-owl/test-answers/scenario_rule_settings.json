@@ -96,5 +96,19 @@
     "scenario": "grade-example",
     "rule": "transitive",
     "name": "grade-example:transitive"
+  },
+  {
+    "scenario_rule_setting_id": "reset-original:subclass",
+    "is_enabled": false,
+    "scenario": "reset-original",
+    "rule": "subclass",
+    "name": "reset-original:subclass"
+  },
+  {
+    "scenario_rule_setting_id": "grade-example:subclass",
+    "is_enabled": false,
+    "scenario": "grade-example",
+    "rule": "subclass",
+    "name": "grade-example:subclass"
   }
 ]

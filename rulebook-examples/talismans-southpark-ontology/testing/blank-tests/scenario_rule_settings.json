@@ -28,6 +28,13 @@
     "name": null
   },
   {
+    "scenario_rule_setting_id": "grade-example:subclass",
+    "scenario": "grade-example",
+    "rule": "subclass",
+    "is_enabled": false,
+    "name": null
+  },
+  {
     "scenario_rule_setting_id": "grade-example:subproperty",
     "scenario": "grade-example",
     "rule": "subproperty",
@@ -73,6 +80,13 @@
     "scenario_rule_setting_id": "reset-original:inverse",
     "scenario": "reset-original",
     "rule": "inverse",
+    "is_enabled": false,
+    "name": null
+  },
+  {
+    "scenario_rule_setting_id": "reset-original:subclass",
+    "scenario": "reset-original",
+    "rule": "subclass",
     "is_enabled": false,
     "name": null
   },

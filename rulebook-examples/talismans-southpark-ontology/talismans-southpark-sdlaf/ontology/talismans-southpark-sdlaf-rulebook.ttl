@@ -21,8 +21,10 @@
     dcterms:title "Talisman's South Park ontology explainer, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook. The rulebook is a rebuild of https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/, the work of Jessica Talisman, Intentional Arrangement: this file was written from the rebuild and is not the author's own." ;
     dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/0e982dc154a6d2a7> ;
-    owl:versionInfo "0e982dc154a6d2a7" .
+    erb:translationSummary "0 dl, 0 shacl, 2 sparql-only, 154 untranslated" ;
+    rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of southpark:BigSchool (a minimum cardinality); the definition of southpark:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/a54da7d2c8633dd6> ;
+    owl:versionInfo "a54da7d2c8633dd6" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -96,6 +98,218 @@ explainer:hasRole a owl:DatatypeProperty ;
     rdfs:domain explainer:Person ;
     rdfs:range xsd:string .
 
+southpark:Individuals_Name a owl:DatatypeProperty ;
+    rdfs:label "Individuals name" ;
+    rdfs:range xsd:string .
+
+southpark:Individuals_PortraitImage a owl:DatatypeProperty ;
+    rdfs:label "Individuals portrait image" ;
+    rdfs:range xsd:string .
+
+southpark:Individuals_PortraitName a owl:DatatypeProperty ;
+    rdfs:label "Individuals portrait name" ;
+    rdfs:range xsd:string .
+
+southpark:Individuals_PortraitPage a owl:DatatypeProperty ;
+    rdfs:label "Individuals portrait page" ;
+    rdfs:range xsd:string .
+
+southpark:Individuals_PortraitCrop a owl:DatatypeProperty ;
+    rdfs:label "Individuals portrait crop" ;
+    rdfs:range xsd:string .
+
+southpark:Individuals_PortraitWidth a owl:DatatypeProperty ;
+    rdfs:label "Individuals portrait width" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_PortraitHeight a owl:DatatypeProperty ;
+    rdfs:label "Individuals portrait height" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_SymmetricIsOn a owl:DatatypeProperty ;
+    rdfs:label "Individuals symmetric is on" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_DomainRangeIsOn a owl:DatatypeProperty ;
+    rdfs:label "Individuals domain range is on" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_HasAge a owl:DatatypeProperty ;
+    rdfs:label "Individuals has age" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_StatedFactCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals stated fact count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_CountOfGradeLevelRecords a owl:DatatypeProperty ;
+    rdfs:label "Individuals count of grade level records" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_LatestGradeLevelSeq a owl:DatatypeProperty ;
+    rdfs:label "Individuals latest grade level seq" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_LatestGradeLevelRecord a owl:DatatypeProperty ;
+    rdfs:label "Individuals latest grade level record" ;
+    rdfs:range xsd:string .
+
+southpark:Individuals_HasGradeLevel a owl:DatatypeProperty ;
+    rdfs:label "Individuals has grade level" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_CurrentGradeLevelRecord a owl:DatatypeProperty ;
+    rdfs:label "Individuals current grade level record" ;
+    rdfs:range xsd:string .
+
+southpark:Individuals_GradeLevel a owl:DatatypeProperty ;
+    rdfs:label "Individuals grade level" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_CountOfRoleRecords a owl:DatatypeProperty ;
+    rdfs:label "Individuals count of role records" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_LatestRoleSeq a owl:DatatypeProperty ;
+    rdfs:label "Individuals latest role seq" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_LatestRoleRecord a owl:DatatypeProperty ;
+    rdfs:label "Individuals latest role record" ;
+    rdfs:range xsd:string .
+
+southpark:Individuals_HasRole a owl:DatatypeProperty ;
+    rdfs:label "Individuals has role" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_CurrentRoleRecord a owl:DatatypeProperty ;
+    rdfs:label "Individuals current role record" ;
+    rdfs:range xsd:string .
+
+southpark:Individuals_Role a owl:DatatypeProperty ;
+    rdfs:label "Individuals role" ;
+    rdfs:range xsd:string .
+
+southpark:Individuals_SchoolCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals school count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_StudentCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals student count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_HasPersonEvidence a owl:DatatypeProperty ;
+    rdfs:label "Individuals has person evidence" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_IsPersonByDomain a owl:DatatypeProperty ;
+    rdfs:label "Individuals is person by domain" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_IsPerson a owl:DatatypeProperty ;
+    rdfs:label "Individuals is person" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_IsPersonConcluded a owl:DatatypeProperty ;
+    rdfs:label "Individuals is person concluded" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_IsSchoolByRange a owl:DatatypeProperty ;
+    rdfs:label "Individuals is school by range" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_IsSchool a owl:DatatypeProperty ;
+    rdfs:label "Individuals is school" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_IsSchoolConcluded a owl:DatatypeProperty ;
+    rdfs:label "Individuals is school concluded" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_Classes a owl:DatatypeProperty ;
+    rdfs:label "Individuals classes" ;
+    rdfs:range xsd:string .
+
+southpark:Individuals_ChildCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals child count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_ParentCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals parent count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_GrandchildCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals grandchild count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_GrandparentCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals grandparent count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_DescendantCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals descendant count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_AncestorCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals ancestor count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_RecordedDescendantCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals recorded descendant count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_RecordedAncestorCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals recorded ancestor count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_StatedSpouseCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals stated spouse count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_MirroredSpouseCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals mirrored spouse count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_SpouseCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals spouse count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_StatedFriendCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals stated friend count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_MirroredFriendCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals mirrored friend count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_FriendCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals friend count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_BigSchoolMoreThan a owl:DatatypeProperty ;
+    rdfs:label "Individuals big school more than" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_IsBigSchool a owl:DatatypeProperty ;
+    rdfs:label "Individuals is big school" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_BigSchoolEnrollmentCount a owl:DatatypeProperty ;
+    rdfs:label "Individuals big school enrollment count" ;
+    rdfs:range xsd:integer .
+
+southpark:Individuals_AttendsBigSchool a owl:DatatypeProperty ;
+    rdfs:label "Individuals attends big school" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_IsStudent a owl:DatatypeProperty ;
+    rdfs:label "Individuals is student" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_IsPersonAndSchool a owl:DatatypeProperty ;
+    rdfs:label "Individuals is person and school" ;
+    rdfs:range xsd:boolean .
+
 # Said by the rulebook beyond the ontology form (class axioms, ERBOntologyAxioms)
 
 [] a owl:AllDifferent ;
@@ -108,6 +322,330 @@ southpark:Shelly rdfs:seeAlso <https://southpark.fandom.com/wiki/Shelley_Marsh> 
 southpark:Kyle rdfs:seeAlso <https://southpark.fandom.com/wiki/Kyle_Broflovski> .
 explainer:SouthParkElementary rdfs:seeAlso <https://southpark.fandom.com/wiki/South_Park_Elementary> .
 explainer:Person owl:disjointWith explainer:School .
+southpark:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( explainer:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf explainer:attends ] ; owl:minQualifiedCardinality "4"^^xsd:nonNegativeInteger ; owl:onClass explainer:Person ] ) ] .
+southpark:BigSchool rdfs:comment "BigSchool is defined: a member is exactly something that is a School, and that is what at least 4 Person have attends to. Membership is concluded, never stated. At least 4 is more than 3, the value of Reasoning.BigSchoolMoreThan, pinned when the ontology was built: a change to that setting is a new ontology." .
+southpark:BigSchoolStudent owl:equivalentClass [ a owl:Restriction ; owl:onProperty explainer:attends ; owl:someValuesFrom southpark:BigSchool ] .
+southpark:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is exactly something that has attends to some BigSchool. Membership is concluded, never stated." .
+southpark:Student owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( explainer:Person [ a owl:Restriction ; owl:onProperty explainer:hasRole ; owl:hasValue "Student"^^xsd:string ] ) ] .
+southpark:Student rdfs:comment "Student is defined: a member is exactly something that is a Person, and that has hasRole \"Student\". Membership is concluded, never stated." .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.AncestorLabel: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of AncestorLabel" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.CountOfPathsInRound1: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of CountOfPathsInRound1" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.CountOfPathsInRound2: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of CountOfPathsInRound2" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.CountOfPathsInRound3: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of CountOfPathsInRound3" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.CountOfPathsInRound4: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of CountOfPathsInRound4" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.CountOfPathsInRound5: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of CountOfPathsInRound5" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.CountOfPathsInRound6: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of CountOfPathsInRound6" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.CountOfPendingPaths: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of CountOfPendingPaths" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.DescendantLabel: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of DescendantLabel" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.FollowsFromParenthood: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of FollowsFromParenthood" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.HoldingParenthoodCount: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of HoldingParenthoodCount" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.Holds: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of Holds" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.HoldsAfterRound1: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of HoldsAfterRound1" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.HoldsAfterRound2: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of HoldsAfterRound2" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.HoldsAfterRound3: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of HoldsAfterRound3" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.HoldsAfterRound4: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of HoldsAfterRound4" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.HoldsAfterRound5: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of HoldsAfterRound5" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.HoldsAfterRound6: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of HoldsAfterRound6" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.HoldsDirectly: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of HoldsDirectly" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.IsConcluded: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of IsConcluded" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.IsConcludedFromParenthood: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of IsConcludedFromParenthood" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.IsConcludedThroughOthers: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of IsConcludedThroughOthers" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.IsPending: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of IsPending" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.Name: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of Name" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.PairKey: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of PairKey" .
+southpark:isAncestorOf erb:untranslatedField "Ancestries.SubpropertyIsOn: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of SubpropertyIsOn" .
+explainer:attends erb:untranslatedField "Enrollments.Name: Enrollments is the property attends: its rows are facts, not individuals, so no row holds a value of Name" .
+explainer:attends erb:untranslatedField "Enrollments.SchoolIsBig: Enrollments is the property attends: its rows are facts, not individuals, so no row holds a value of SchoolIsBig" .
+explainer:attends erb:untranslatedField "Enrollments.SchoolLabel: Enrollments is the property attends: its rows are facts, not individuals, so no row holds a value of SchoolLabel" .
+explainer:attends erb:untranslatedField "Enrollments.StudentLabel: Enrollments is the property attends: its rows are facts, not individuals, so no row holds a value of StudentLabel" .
+southpark:isFriendOf erb:untranslatedField "Friendships.FriendALabel: Friendships is the property isFriendOf: its rows are facts, not individuals, so no row holds a value of FriendALabel" .
+southpark:isFriendOf erb:untranslatedField "Friendships.FriendBLabel: Friendships is the property isFriendOf: its rows are facts, not individuals, so no row holds a value of FriendBLabel" .
+southpark:isFriendOf erb:untranslatedField "Friendships.IsOnlyStatement: Friendships is the property isFriendOf: its rows are facts, not individuals, so no row holds a value of IsOnlyStatement" .
+southpark:isFriendOf erb:untranslatedField "Friendships.IsSelfLink: Friendships is the property isFriendOf: its rows are facts, not individuals, so no row holds a value of IsSelfLink" .
+southpark:isFriendOf erb:untranslatedField "Friendships.MirrorHolds: Friendships is the property isFriendOf: its rows are facts, not individuals, so no row holds a value of MirrorHolds" .
+southpark:isFriendOf erb:untranslatedField "Friendships.MirrorIsConcluded: Friendships is the property isFriendOf: its rows are facts, not individuals, so no row holds a value of MirrorIsConcluded" .
+southpark:isFriendOf erb:untranslatedField "Friendships.MirrorSentence: Friendships is the property isFriendOf: its rows are facts, not individuals, so no row holds a value of MirrorSentence" .
+southpark:isFriendOf erb:untranslatedField "Friendships.Name: Friendships is the property isFriendOf: its rows are facts, not individuals, so no row holds a value of Name" .
+southpark:isFriendOf erb:untranslatedField "Friendships.PairKey: Friendships is the property isFriendOf: its rows are facts, not individuals, so no row holds a value of PairKey" .
+southpark:isFriendOf erb:untranslatedField "Friendships.ReverseIsStated: Friendships is the property isFriendOf: its rows are facts, not individuals, so no row holds a value of ReverseIsStated" .
+southpark:isFriendOf erb:untranslatedField "Friendships.ReverseKey: Friendships is the property isFriendOf: its rows are facts, not individuals, so no row holds a value of ReverseKey" .
+southpark:isFriendOf erb:untranslatedField "Friendships.ReverseStatedCount: Friendships is the property isFriendOf: its rows are facts, not individuals, so no row holds a value of ReverseStatedCount" .
+southpark:isFriendOf erb:untranslatedField "Friendships.SymmetricIsOn: Friendships is the property isFriendOf: its rows are facts, not individuals, so no row holds a value of SymmetricIsOn" .
+explainer:hasGradeLevel erb:untranslatedField "GradeLevelRecords.IndividualLabel: GradeLevelRecords is the property hasGradeLevel: its rows are facts, not individuals, so no row holds a value of IndividualLabel" .
+explainer:hasGradeLevel erb:untranslatedField "GradeLevelRecords.IndividualLatestSeq: GradeLevelRecords is the property hasGradeLevel: its rows are facts, not individuals, so no row holds a value of IndividualLatestSeq" .
+explainer:hasGradeLevel erb:untranslatedField "GradeLevelRecords.IsCurrent: GradeLevelRecords is the property hasGradeLevel: its rows are facts, not individuals, so no row holds a value of IsCurrent" .
+explainer:hasGradeLevel erb:untranslatedField "GradeLevelRecords.KeyIsCanonical: GradeLevelRecords is the property hasGradeLevel: its rows are facts, not individuals, so no row holds a value of KeyIsCanonical" .
+explainer:hasGradeLevel erb:untranslatedField "GradeLevelRecords.Name: GradeLevelRecords is the property hasGradeLevel: its rows are facts, not individuals, so no row holds a value of Name" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.ChainIsOn: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of ChainIsOn" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.FirstHoldingPath: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of FirstHoldingPath" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.Grandchild: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of Grandchild" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.GrandchildLabel: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of GrandchildLabel" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.Grandparent: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of Grandparent" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.GrandparentLabel: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of GrandparentLabel" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.Holds: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of Holds" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.HoldsUnit: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of HoldsUnit" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.IsConcluded: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of IsConcluded" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.Links: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of Links" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.LowerHolds: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of LowerHolds" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.LowerParent: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of LowerParent" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.Name: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of Name" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.PairKey: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of PairKey" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.UpperChild: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of UpperChild" .
+southpark:isGrandparentOf erb:untranslatedField "Grandparenthoods.UpperHolds: Grandparenthoods is the property isGrandparentOf: its rows are facts, not individuals, so no row holds a value of UpperHolds" .
+southpark:Individuals_AncestorCount erb:translation "untranslated" .
+southpark:Individuals_AncestorCount erb:formula "=COUNTIFS(Ancestries!{{Descendant}}, Individuals!{{IndividualId}}, Ancestries!{{Holds}}, TRUE())" .
+southpark:Individuals_AncestorCount erb:fieldType "aggregation" .
+southpark:Individuals_AncestorCount rdfs:comment "Individuals.AncestorCount is derived (=COUNTIFS(Ancestries!{{Descendant}}, Individuals!{{IndividualId}}, Ancestries!{{Holds}}, TRUE())) and not read here: it reads Ancestries.Descendant: only the rows its IsStated marks are facts of isAncestorOf, so a count of its rows is not a count of edges." .
+southpark:Individuals_AttendsBigSchool erb:translation "untranslated" .
+southpark:Individuals_AttendsBigSchool erb:formula "=IF({{BigSchoolEnrollmentCount}} > 0, TRUE())" .
+southpark:Individuals_AttendsBigSchool erb:fieldType "calculated" .
+southpark:Individuals_AttendsBigSchool erb:defines southpark:BigSchoolStudent .
+southpark:Individuals_AttendsBigSchool rdfs:comment "Individuals.AttendsBigSchool is derived (=IF({{BigSchoolEnrollmentCount}} > 0, TRUE())) and not read here: it reads Individuals.BigSchoolEnrollmentCount: Individuals.BigSchoolEnrollmentCount is untranslated." .
+southpark:Individuals_BigSchoolEnrollmentCount erb:translation "untranslated" .
+southpark:Individuals_BigSchoolEnrollmentCount erb:formula "=COUNTIFS(Enrollments!{{Student}}, Individuals!{{IndividualId}}, Enrollments!{{SchoolIsBig}}, TRUE())" .
+southpark:Individuals_BigSchoolEnrollmentCount erb:fieldType "aggregation" .
+southpark:Individuals_BigSchoolEnrollmentCount rdfs:comment "Individuals.BigSchoolEnrollmentCount is derived (=COUNTIFS(Enrollments!{{Student}}, Individuals!{{IndividualId}}, Enrollments!{{SchoolIsBig}}, TRUE())) and not read here: it reads Enrollments.SchoolIsBig: Enrollments.SchoolIsBig is untranslated." .
+southpark:Individuals_BigSchoolMoreThan erb:translation "untranslated" .
+southpark:Individuals_BigSchoolMoreThan erb:formula "=INDEX(Reasoning!{{BigSchoolMoreThan}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))" .
+southpark:Individuals_BigSchoolMoreThan erb:fieldType "lookup" .
+southpark:Individuals_BigSchoolMoreThan rdfs:comment "Individuals.BigSchoolMoreThan is derived (=INDEX(Reasoning!{{BigSchoolMoreThan}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))) and not read here: it reads Individuals.Reasoning: the field is left out of the ontology." .
+southpark:Individuals_ChildCount erb:translation "untranslated" .
+southpark:Individuals_ChildCount erb:formula "=COUNTIFS(Parenthoods!{{Parent}}, Individuals!{{IndividualId}}, Parenthoods!{{ParentOfHolds}}, TRUE())" .
+southpark:Individuals_ChildCount erb:fieldType "aggregation" .
+southpark:Individuals_ChildCount rdfs:comment "Individuals.ChildCount is derived (=COUNTIFS(Parenthoods!{{Parent}}, Individuals!{{IndividualId}}, Parenthoods!{{ParentOfHolds}}, TRUE())) and not read here: it reads Parenthoods.Parent: only the rows its IsStatedAsParentOf marks are facts of isParentOf, so a count of its rows is not a count of edges." .
+southpark:Individuals_Classes erb:translation "untranslated" .
+southpark:Individuals_Classes erb:formula "=IF(AND({{IsPerson}}, {{IsSchool}}), \"Person, School\", IF({{IsPerson}}, \"Person\", IF({{IsSchool}}, \"School\", \"\")))" .
+southpark:Individuals_Classes erb:fieldType "calculated" .
+southpark:Individuals_Classes rdfs:comment "Individuals.Classes is derived (=IF(AND({{IsPerson}}, {{IsSchool}}), \"Person, School\", IF({{IsPerson}}, \"Person\", IF({{IsSchool}}, \"School\", \"\")))) and not read here: it reads Individuals.IsPerson: Individuals.IsPerson is untranslated." .
+southpark:Individuals_CountOfGradeLevelRecords erb:translation "untranslated" .
+southpark:Individuals_CountOfGradeLevelRecords erb:formula "=COUNTIFS(GradeLevelRecords!{{Individual}}, Individuals!{{IndividualId}})" .
+southpark:Individuals_CountOfGradeLevelRecords erb:fieldType "aggregation" .
+southpark:Individuals_CountOfGradeLevelRecords rdfs:comment "Individuals.CountOfGradeLevelRecords is derived (=COUNTIFS(GradeLevelRecords!{{Individual}}, Individuals!{{IndividualId}})) and not read here: it reads GradeLevelRecords.Individual: its rows are records of hasGradeLevel over time, not individuals." .
+southpark:Individuals_CountOfRoleRecords erb:translation "untranslated" .
+southpark:Individuals_CountOfRoleRecords erb:formula "=COUNTIFS(RoleRecords!{{Individual}}, Individuals!{{IndividualId}})" .
+southpark:Individuals_CountOfRoleRecords erb:fieldType "aggregation" .
+southpark:Individuals_CountOfRoleRecords rdfs:comment "Individuals.CountOfRoleRecords is derived (=COUNTIFS(RoleRecords!{{Individual}}, Individuals!{{IndividualId}})) and not read here: it reads RoleRecords.Individual: its rows are records of hasRole over time, not individuals." .
+southpark:Individuals_CurrentGradeLevelRecord erb:translation "untranslated" .
+southpark:Individuals_CurrentGradeLevelRecord erb:formula "=IF({{HasGradeLevel}}, {{LatestGradeLevelRecord}}, \"\")" .
+southpark:Individuals_CurrentGradeLevelRecord erb:fieldType "calculated" .
+southpark:Individuals_CurrentGradeLevelRecord rdfs:comment "Individuals.CurrentGradeLevelRecord is derived (=IF({{HasGradeLevel}}, {{LatestGradeLevelRecord}}, \"\")) and not read here: it reads Individuals.HasGradeLevel: Individuals.HasGradeLevel is untranslated." .
+southpark:Individuals_CurrentRoleRecord erb:translation "untranslated" .
+southpark:Individuals_CurrentRoleRecord erb:formula "=IF({{HasRole}}, {{LatestRoleRecord}}, \"\")" .
+southpark:Individuals_CurrentRoleRecord erb:fieldType "calculated" .
+southpark:Individuals_CurrentRoleRecord rdfs:comment "Individuals.CurrentRoleRecord is derived (=IF({{HasRole}}, {{LatestRoleRecord}}, \"\")) and not read here: it reads Individuals.HasRole: Individuals.HasRole is untranslated." .
+southpark:Individuals_DescendantCount erb:translation "untranslated" .
+southpark:Individuals_DescendantCount erb:formula "=COUNTIFS(Ancestries!{{Ancestor}}, Individuals!{{IndividualId}}, Ancestries!{{Holds}}, TRUE())" .
+southpark:Individuals_DescendantCount erb:fieldType "aggregation" .
+southpark:Individuals_DescendantCount rdfs:comment "Individuals.DescendantCount is derived (=COUNTIFS(Ancestries!{{Ancestor}}, Individuals!{{IndividualId}}, Ancestries!{{Holds}}, TRUE())) and not read here: it reads Ancestries.Ancestor: only the rows its IsStated marks are facts of isAncestorOf, so a count of its rows is not a count of edges." .
+southpark:Individuals_DomainRangeIsOn erb:translation "untranslated" .
+southpark:Individuals_DomainRangeIsOn erb:formula "=INDEX(Reasoning!{{DomainRangeIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))" .
+southpark:Individuals_DomainRangeIsOn erb:fieldType "lookup" .
+southpark:Individuals_DomainRangeIsOn rdfs:comment "Individuals.DomainRangeIsOn is derived (=INDEX(Reasoning!{{DomainRangeIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))) and not read here: it reads Individuals.Reasoning: the field is left out of the ontology." .
+southpark:Individuals_FriendCount erb:translation "untranslated" .
+southpark:Individuals_FriendCount erb:formula "={{StatedFriendCount}} + {{MirroredFriendCount}}" .
+southpark:Individuals_FriendCount erb:fieldType "calculated" .
+southpark:Individuals_FriendCount rdfs:comment "Individuals.FriendCount is derived (={{StatedFriendCount}} + {{MirroredFriendCount}}) and not read here: it reads Individuals.MirroredFriendCount: Individuals.MirroredFriendCount is untranslated." .
+southpark:Individuals_GradeLevel erb:translation "untranslated" .
+southpark:Individuals_GradeLevel erb:formula "=INDEX(GradeLevelRecords!{{GradeLevel}}, MATCH({{CurrentGradeLevelRecord}}, GradeLevelRecords!{{GradeLevelRecordId}}, 0))" .
+southpark:Individuals_GradeLevel erb:fieldType "lookup" .
+southpark:Individuals_GradeLevel rdfs:comment "Individuals.GradeLevel is derived (=INDEX(GradeLevelRecords!{{GradeLevel}}, MATCH({{CurrentGradeLevelRecord}}, GradeLevelRecords!{{GradeLevelRecordId}}, 0))) and not read here: it reads GradeLevelRecords.GradeLevel: its rows are records of hasGradeLevel over time, not individuals." .
+southpark:Individuals_GrandchildCount erb:translation "untranslated" .
+southpark:Individuals_GrandchildCount erb:formula "=COUNTIFS(Grandparenthoods!{{Grandparent}}, Individuals!{{IndividualId}}, Grandparenthoods!{{IsConcluded}}, TRUE())" .
+southpark:Individuals_GrandchildCount erb:fieldType "aggregation" .
+southpark:Individuals_GrandchildCount rdfs:comment "Individuals.GrandchildCount is derived (=COUNTIFS(Grandparenthoods!{{Grandparent}}, Individuals!{{IndividualId}}, Grandparenthoods!{{IsConcluded}}, TRUE())) and not read here: it reads Grandparenthoods.Grandparent: Grandparenthoods.Grandparent is untranslated." .
+southpark:Individuals_GrandparentCount erb:translation "untranslated" .
+southpark:Individuals_GrandparentCount erb:formula "=COUNTIFS(Grandparenthoods!{{Grandchild}}, Individuals!{{IndividualId}}, Grandparenthoods!{{IsConcluded}}, TRUE())" .
+southpark:Individuals_GrandparentCount erb:fieldType "aggregation" .
+southpark:Individuals_GrandparentCount rdfs:comment "Individuals.GrandparentCount is derived (=COUNTIFS(Grandparenthoods!{{Grandchild}}, Individuals!{{IndividualId}}, Grandparenthoods!{{IsConcluded}}, TRUE())) and not read here: it reads Grandparenthoods.Grandchild: Grandparenthoods.Grandchild is untranslated." .
+southpark:Individuals_HasAge erb:translation "sparql-only" .
+southpark:Individuals_HasAge erb:formula "={{Age}} <> \"\"" .
+southpark:Individuals_HasAge erb:fieldType "calculated" .
+southpark:Individuals_HasAge rdfs:comment "Individuals.HasAge is derived (={{Age}} <> \"\"): a value the closed world computes from the data in hand, by rulebook-to-owl's rule for it in the .shapes.ttl. OWL does not entail it." .
+southpark:Individuals_HasGradeLevel erb:translation "untranslated" .
+southpark:Individuals_HasGradeLevel erb:formula "=INDEX(GradeLevelRecords!{{IsOn}}, MATCH({{LatestGradeLevelRecord}}, GradeLevelRecords!{{GradeLevelRecordId}}, 0))" .
+southpark:Individuals_HasGradeLevel erb:fieldType "lookup" .
+southpark:Individuals_HasGradeLevel rdfs:comment "Individuals.HasGradeLevel is derived (=INDEX(GradeLevelRecords!{{IsOn}}, MATCH({{LatestGradeLevelRecord}}, GradeLevelRecords!{{GradeLevelRecordId}}, 0))) and not read here: it reads GradeLevelRecords.GradeLevelRecordId: its rows are records of hasGradeLevel over time, not individuals." .
+southpark:Individuals_HasPersonEvidence erb:translation "untranslated" .
+southpark:Individuals_HasPersonEvidence erb:formula "=OR({{SchoolCount}} > 0, {{HasGradeLevel}}, {{HasRole}})" .
+southpark:Individuals_HasPersonEvidence erb:fieldType "calculated" .
+southpark:Individuals_HasPersonEvidence rdfs:comment "Individuals.HasPersonEvidence is derived (=OR({{SchoolCount}} > 0, {{HasGradeLevel}}, {{HasRole}})) and not read here: it reads Individuals.HasGradeLevel: Individuals.HasGradeLevel is untranslated." .
+southpark:Individuals_HasRole erb:translation "untranslated" .
+southpark:Individuals_HasRole erb:formula "=INDEX(RoleRecords!{{IsOn}}, MATCH({{LatestRoleRecord}}, RoleRecords!{{RoleRecordId}}, 0))" .
+southpark:Individuals_HasRole erb:fieldType "lookup" .
+southpark:Individuals_HasRole rdfs:comment "Individuals.HasRole is derived (=INDEX(RoleRecords!{{IsOn}}, MATCH({{LatestRoleRecord}}, RoleRecords!{{RoleRecordId}}, 0))) and not read here: it reads Individuals.LatestRoleRecord: Individuals.LatestRoleRecord is untranslated." .
+southpark:Individuals_IsBigSchool erb:translation "untranslated" .
+southpark:Individuals_IsBigSchool erb:formula "=IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE())" .
+southpark:Individuals_IsBigSchool erb:fieldType "calculated" .
+southpark:Individuals_IsBigSchool erb:defines southpark:BigSchool .
+southpark:Individuals_IsBigSchool rdfs:comment "Individuals.IsBigSchool is derived (=IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE())) and not read here: it reads Individuals.BigSchoolMoreThan: Individuals.BigSchoolMoreThan is untranslated." .
+southpark:Individuals_IsPerson erb:translation "untranslated" .
+southpark:Individuals_IsPerson erb:formula "=IF(OR({{IsAssertedPerson}}, {{IsPersonByDomain}}), TRUE())" .
+southpark:Individuals_IsPerson erb:fieldType "calculated" .
+southpark:Individuals_IsPerson rdfs:comment "Individuals.IsPerson is derived (=IF(OR({{IsAssertedPerson}}, {{IsPersonByDomain}}), TRUE())) and not read here: it reads Individuals.IsAssertedPerson: it is held as class membership (rdf:type), not a value." .
+southpark:Individuals_IsPersonAndSchool erb:translation "untranslated" .
+southpark:Individuals_IsPersonAndSchool erb:formula "=IF(AND({{IsPerson}}, {{IsSchool}}), TRUE())" .
+southpark:Individuals_IsPersonAndSchool erb:fieldType "calculated" .
+southpark:Individuals_IsPersonAndSchool rdfs:comment "Individuals.IsPersonAndSchool is derived (=IF(AND({{IsPerson}}, {{IsSchool}}), TRUE())) and not read here: it reads Individuals.IsPerson: Individuals.IsPerson is untranslated." .
+southpark:Individuals_IsPersonByDomain erb:translation "untranslated" .
+southpark:Individuals_IsPersonByDomain erb:formula "=AND({{DomainRangeIsOn}}, {{HasPersonEvidence}})" .
+southpark:Individuals_IsPersonByDomain erb:fieldType "calculated" .
+southpark:Individuals_IsPersonByDomain rdfs:comment "Individuals.IsPersonByDomain is derived (=AND({{DomainRangeIsOn}}, {{HasPersonEvidence}})) and not read here: it reads Individuals.DomainRangeIsOn: Individuals.DomainRangeIsOn is untranslated." .
+southpark:Individuals_IsPersonConcluded erb:translation "untranslated" .
+southpark:Individuals_IsPersonConcluded erb:formula "=IF(AND({{IsPersonByDomain}}, NOT({{IsAssertedPerson}})), TRUE())" .
+southpark:Individuals_IsPersonConcluded erb:fieldType "calculated" .
+southpark:Individuals_IsPersonConcluded rdfs:comment "Individuals.IsPersonConcluded is derived (=IF(AND({{IsPersonByDomain}}, NOT({{IsAssertedPerson}})), TRUE())) and not read here: it reads Individuals.IsAssertedPerson: it is held as class membership (rdf:type), not a value." .
+southpark:Individuals_IsSchool erb:translation "untranslated" .
+southpark:Individuals_IsSchool erb:formula "=IF(OR({{IsAssertedSchool}}, {{IsSchoolByRange}}), TRUE())" .
+southpark:Individuals_IsSchool erb:fieldType "calculated" .
+southpark:Individuals_IsSchool rdfs:comment "Individuals.IsSchool is derived (=IF(OR({{IsAssertedSchool}}, {{IsSchoolByRange}}), TRUE())) and not read here: it reads Individuals.IsAssertedSchool: it is held as class membership (rdf:type), not a value." .
+southpark:Individuals_IsSchoolByRange erb:translation "untranslated" .
+southpark:Individuals_IsSchoolByRange erb:formula "=AND({{DomainRangeIsOn}}, {{StudentCount}} > 0)" .
+southpark:Individuals_IsSchoolByRange erb:fieldType "calculated" .
+southpark:Individuals_IsSchoolByRange rdfs:comment "Individuals.IsSchoolByRange is derived (=AND({{DomainRangeIsOn}}, {{StudentCount}} > 0)) and not read here: it reads Individuals.DomainRangeIsOn: Individuals.DomainRangeIsOn is untranslated." .
+southpark:Individuals_IsSchoolConcluded erb:translation "untranslated" .
+southpark:Individuals_IsSchoolConcluded erb:formula "=IF(AND({{IsSchoolByRange}}, NOT({{IsAssertedSchool}})), TRUE())" .
+southpark:Individuals_IsSchoolConcluded erb:fieldType "calculated" .
+southpark:Individuals_IsSchoolConcluded rdfs:comment "Individuals.IsSchoolConcluded is derived (=IF(AND({{IsSchoolByRange}}, NOT({{IsAssertedSchool}})), TRUE())) and not read here: it reads Individuals.IsAssertedSchool: it is held as class membership (rdf:type), not a value." .
+southpark:Individuals_IsStudent erb:translation "untranslated" .
+southpark:Individuals_IsStudent erb:formula "=IF(AND({{IsPerson}}, {{Role}} = \"Student\"), TRUE())" .
+southpark:Individuals_IsStudent erb:fieldType "calculated" .
+southpark:Individuals_IsStudent erb:defines southpark:Student .
+southpark:Individuals_IsStudent rdfs:comment "Individuals.IsStudent is derived (=IF(AND({{IsPerson}}, {{Role}} = \"Student\"), TRUE())) and not read here: it reads Individuals.IsPerson: Individuals.IsPerson is untranslated." .
+southpark:Individuals_LatestGradeLevelRecord erb:translation "untranslated" .
+southpark:Individuals_LatestGradeLevelRecord erb:formula "=IF({{CountOfGradeLevelRecords}} > 0, CONCAT({{IndividualId}}, \"|hasGradeLevel|\", {{LatestGradeLevelSeq}}), \"\")" .
+southpark:Individuals_LatestGradeLevelRecord erb:fieldType "calculated" .
+southpark:Individuals_LatestGradeLevelRecord rdfs:comment "Individuals.LatestGradeLevelRecord is derived (=IF({{CountOfGradeLevelRecords}} > 0, CONCAT({{IndividualId}}, \"|hasGradeLevel|\", {{LatestGradeLevelSeq}}), \"\")) and not read here: it reads Individuals.CountOfGradeLevelRecords: Individuals.CountOfGradeLevelRecords is untranslated." .
+southpark:Individuals_LatestGradeLevelSeq erb:translation "untranslated" .
+southpark:Individuals_LatestGradeLevelSeq erb:formula "=MAXIFS(GradeLevelRecords!{{StatedSeq}}, GradeLevelRecords!{{Individual}}, Individuals!{{IndividualId}})" .
+southpark:Individuals_LatestGradeLevelSeq erb:fieldType "aggregation" .
+southpark:Individuals_LatestGradeLevelSeq rdfs:comment "Individuals.LatestGradeLevelSeq is derived (=MAXIFS(GradeLevelRecords!{{StatedSeq}}, GradeLevelRecords!{{Individual}}, Individuals!{{IndividualId}})) and not read here: it reads GradeLevelRecords.Individual: its rows are records of hasGradeLevel over time, not individuals." .
+southpark:Individuals_LatestRoleRecord erb:translation "untranslated" .
+southpark:Individuals_LatestRoleRecord erb:formula "=IF({{CountOfRoleRecords}} > 0, CONCAT({{IndividualId}}, \"|hasRole|\", {{LatestRoleSeq}}), \"\")" .
+southpark:Individuals_LatestRoleRecord erb:fieldType "calculated" .
+southpark:Individuals_LatestRoleRecord rdfs:comment "Individuals.LatestRoleRecord is derived (=IF({{CountOfRoleRecords}} > 0, CONCAT({{IndividualId}}, \"|hasRole|\", {{LatestRoleSeq}}), \"\")) and not read here: it reads Individuals.CountOfRoleRecords: Individuals.CountOfRoleRecords is untranslated." .
+southpark:Individuals_LatestRoleSeq erb:translation "untranslated" .
+southpark:Individuals_LatestRoleSeq erb:formula "=MAXIFS(RoleRecords!{{StatedSeq}}, RoleRecords!{{Individual}}, Individuals!{{IndividualId}})" .
+southpark:Individuals_LatestRoleSeq erb:fieldType "aggregation" .
+southpark:Individuals_LatestRoleSeq rdfs:comment "Individuals.LatestRoleSeq is derived (=MAXIFS(RoleRecords!{{StatedSeq}}, RoleRecords!{{Individual}}, Individuals!{{IndividualId}})) and not read here: it reads RoleRecords.Individual: its rows are records of hasRole over time, not individuals." .
+southpark:Individuals_MirroredFriendCount erb:translation "untranslated" .
+southpark:Individuals_MirroredFriendCount erb:formula "=COUNTIFS(Friendships!{{FriendB}}, Individuals!{{IndividualId}}, Friendships!{{MirrorIsConcluded}}, TRUE())" .
+southpark:Individuals_MirroredFriendCount erb:fieldType "aggregation" .
+southpark:Individuals_MirroredFriendCount rdfs:comment "Individuals.MirroredFriendCount is derived (=COUNTIFS(Friendships!{{FriendB}}, Individuals!{{IndividualId}}, Friendships!{{MirrorIsConcluded}}, TRUE())) and not read here: it reads Friendships.FriendB: its subject and object (FriendA, FriendB) are not its first two links, which is how a table that is a property is read." .
+southpark:Individuals_MirroredSpouseCount erb:translation "untranslated" .
+southpark:Individuals_MirroredSpouseCount erb:formula "=COUNTIFS(Marriages!{{PartnerB}}, Individuals!{{IndividualId}}, Marriages!{{MirrorIsConcluded}}, TRUE())" .
+southpark:Individuals_MirroredSpouseCount erb:fieldType "aggregation" .
+southpark:Individuals_MirroredSpouseCount rdfs:comment "Individuals.MirroredSpouseCount is derived (=COUNTIFS(Marriages!{{PartnerB}}, Individuals!{{IndividualId}}, Marriages!{{MirrorIsConcluded}}, TRUE())) and not read here: it reads Marriages.MirrorIsConcluded: Marriages.MirrorIsConcluded is untranslated." .
+southpark:Individuals_Name erb:translation "sparql-only" .
+southpark:Individuals_Name erb:formula "={{Label}}" .
+southpark:Individuals_Name erb:fieldType "calculated" .
+southpark:Individuals_Name rdfs:comment "Individuals.Name is derived (={{Label}}): a value the closed world computes from the data in hand, by rulebook-to-owl's rule for it in the .shapes.ttl. OWL does not entail it." .
+southpark:Individuals_ParentCount erb:translation "untranslated" .
+southpark:Individuals_ParentCount erb:formula "=COUNTIFS(Parenthoods!{{Child}}, Individuals!{{IndividualId}}, Parenthoods!{{ChildOfHolds}}, TRUE())" .
+southpark:Individuals_ParentCount erb:fieldType "aggregation" .
+southpark:Individuals_ParentCount rdfs:comment "Individuals.ParentCount is derived (=COUNTIFS(Parenthoods!{{Child}}, Individuals!{{IndividualId}}, Parenthoods!{{ChildOfHolds}}, TRUE())) and not read here: it reads Parenthoods.Child: only the rows its IsStatedAsParentOf marks are facts of isParentOf, so a count of its rows is not a count of edges." .
+southpark:Individuals_PortraitCrop erb:translation "untranslated" .
+southpark:Individuals_PortraitCrop erb:formula "=INDEX(Portraits!{{Crop}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))" .
+southpark:Individuals_PortraitCrop erb:fieldType "lookup" .
+southpark:Individuals_PortraitCrop rdfs:comment "Individuals.PortraitCrop is derived (=INDEX(Portraits!{{Crop}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))) and not read here: it reads Individuals.Portrait: it is a page about the row (rdfs:seeAlso), not a value." .
+southpark:Individuals_PortraitHeight erb:translation "untranslated" .
+southpark:Individuals_PortraitHeight erb:formula "=INDEX(Portraits!{{Height}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))" .
+southpark:Individuals_PortraitHeight erb:fieldType "lookup" .
+southpark:Individuals_PortraitHeight rdfs:comment "Individuals.PortraitHeight is derived (=INDEX(Portraits!{{Height}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))) and not read here: it reads Individuals.Portrait: it is a page about the row (rdfs:seeAlso), not a value." .
+southpark:Individuals_PortraitImage erb:translation "untranslated" .
+southpark:Individuals_PortraitImage erb:formula "=INDEX(Portraits!{{Image}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))" .
+southpark:Individuals_PortraitImage erb:fieldType "lookup" .
+southpark:Individuals_PortraitImage rdfs:comment "Individuals.PortraitImage is derived (=INDEX(Portraits!{{Image}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))) and not read here: it reads Individuals.Portrait: it is a page about the row (rdfs:seeAlso), not a value." .
+southpark:Individuals_PortraitName erb:translation "untranslated" .
+southpark:Individuals_PortraitName erb:formula "=INDEX(Portraits!{{DisplayName}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))" .
+southpark:Individuals_PortraitName erb:fieldType "lookup" .
+southpark:Individuals_PortraitName rdfs:comment "Individuals.PortraitName is derived (=INDEX(Portraits!{{DisplayName}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))) and not read here: it reads Individuals.Portrait: it is a page about the row (rdfs:seeAlso), not a value." .
+southpark:Individuals_PortraitPage erb:translation "untranslated" .
+southpark:Individuals_PortraitPage erb:formula "=INDEX(Portraits!{{Page}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))" .
+southpark:Individuals_PortraitPage erb:fieldType "lookup" .
+southpark:Individuals_PortraitPage rdfs:comment "Individuals.PortraitPage is derived (=INDEX(Portraits!{{Page}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))) and not read here: it reads Individuals.Portrait: it is a page about the row (rdfs:seeAlso), not a value." .
+southpark:Individuals_PortraitWidth erb:translation "untranslated" .
+southpark:Individuals_PortraitWidth erb:formula "=INDEX(Portraits!{{Width}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))" .
+southpark:Individuals_PortraitWidth erb:fieldType "lookup" .
+southpark:Individuals_PortraitWidth rdfs:comment "Individuals.PortraitWidth is derived (=INDEX(Portraits!{{Width}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))) and not read here: it reads Individuals.Portrait: it is a page about the row (rdfs:seeAlso), not a value." .
+southpark:Individuals_RecordedAncestorCount erb:translation "untranslated" .
+southpark:Individuals_RecordedAncestorCount erb:formula "=COUNTIFS(vw_parenthoods_closure!{{ToId}}, Individuals!{{IndividualId}})" .
+southpark:Individuals_RecordedAncestorCount erb:fieldType "aggregation" .
+southpark:Individuals_RecordedAncestorCount rdfs:comment "Individuals.RecordedAncestorCount is derived (=COUNTIFS(vw_parenthoods_closure!{{ToId}}, Individuals!{{IndividualId}})) and not read here: it reads __closure_edges__.vw_parenthoods_closure: this ontology holds no value of __closure_edges__.vw_parenthoods_closure." .
+southpark:Individuals_RecordedDescendantCount erb:translation "untranslated" .
+southpark:Individuals_RecordedDescendantCount erb:formula "=COUNTIFS(vw_parenthoods_closure!{{FromId}}, Individuals!{{IndividualId}})" .
+southpark:Individuals_RecordedDescendantCount erb:fieldType "aggregation" .
+southpark:Individuals_RecordedDescendantCount rdfs:comment "Individuals.RecordedDescendantCount is derived (=COUNTIFS(vw_parenthoods_closure!{{FromId}}, Individuals!{{IndividualId}})) and not read here: it reads __closure_edges__.vw_parenthoods_closure: this ontology holds no value of __closure_edges__.vw_parenthoods_closure." .
+southpark:Individuals_Role erb:translation "untranslated" .
+southpark:Individuals_Role erb:formula "=INDEX(RoleRecords!{{Role}}, MATCH({{CurrentRoleRecord}}, RoleRecords!{{RoleRecordId}}, 0))" .
+southpark:Individuals_Role erb:fieldType "lookup" .
+southpark:Individuals_Role rdfs:comment "Individuals.Role is derived (=INDEX(RoleRecords!{{Role}}, MATCH({{CurrentRoleRecord}}, RoleRecords!{{RoleRecordId}}, 0))) and not read here: it reads Individuals.CurrentRoleRecord: Individuals.CurrentRoleRecord is untranslated." .
+southpark:Individuals_SchoolCount erb:translation "untranslated" .
+southpark:Individuals_SchoolCount erb:formula "=COUNTIFS(Enrollments!{{Student}}, Individuals!{{IndividualId}})" .
+southpark:Individuals_SchoolCount erb:fieldType "aggregation" .
+southpark:Individuals_SchoolCount rdfs:comment "Individuals.SchoolCount is derived (=COUNTIFS(Enrollments!{{Student}}, Individuals!{{IndividualId}})) and not read here: it reads Enrollments.Student: its subject and object (Student, School) are not its first two links, which is how a table that is a property is read." .
+southpark:Individuals_SpouseCount erb:translation "untranslated" .
+southpark:Individuals_SpouseCount erb:formula "={{StatedSpouseCount}} + {{MirroredSpouseCount}}" .
+southpark:Individuals_SpouseCount erb:fieldType "calculated" .
+southpark:Individuals_SpouseCount rdfs:comment "Individuals.SpouseCount is derived (={{StatedSpouseCount}} + {{MirroredSpouseCount}}) and not read here: it reads Individuals.MirroredSpouseCount: Individuals.MirroredSpouseCount is untranslated." .
+southpark:Individuals_StatedFactCount erb:translation "untranslated" .
+southpark:Individuals_StatedFactCount erb:formula "=IF({{IsAssertedPerson}}, 1, 0) + IF({{IsAssertedSchool}}, 1, 0) + IF({{HasAge}}, 1, 0)" .
+southpark:Individuals_StatedFactCount erb:fieldType "calculated" .
+southpark:Individuals_StatedFactCount rdfs:comment "Individuals.StatedFactCount is derived (=IF({{IsAssertedPerson}}, 1, 0) + IF({{IsAssertedSchool}}, 1, 0) + IF({{HasAge}}, 1, 0)) and not read here: it reads Individuals.IsAssertedPerson: it is held as class membership (rdf:type), not a value." .
+southpark:Individuals_StatedFriendCount erb:translation "untranslated" .
+southpark:Individuals_StatedFriendCount erb:formula "=COUNTIFS(Friendships!{{FriendA}}, Individuals!{{IndividualId}})" .
+southpark:Individuals_StatedFriendCount erb:fieldType "aggregation" .
+southpark:Individuals_StatedFriendCount rdfs:comment "Individuals.StatedFriendCount is derived (=COUNTIFS(Friendships!{{FriendA}}, Individuals!{{IndividualId}})) and not read here: it reads Friendships.FriendA: its subject and object (FriendA, FriendB) are not its first two links, which is how a table that is a property is read." .
+southpark:Individuals_StatedSpouseCount erb:translation "untranslated" .
+southpark:Individuals_StatedSpouseCount erb:formula "=COUNTIFS(Marriages!{{PartnerA}}, Individuals!{{IndividualId}})" .
+southpark:Individuals_StatedSpouseCount erb:fieldType "aggregation" .
+southpark:Individuals_StatedSpouseCount rdfs:comment "Individuals.StatedSpouseCount is derived (=COUNTIFS(Marriages!{{PartnerA}}, Individuals!{{IndividualId}})) and not read here: it reads Marriages.PartnerA: its subject and object (PartnerA, PartnerB) are not its first two links, which is how a table that is a property is read." .
+southpark:Individuals_StudentCount erb:translation "untranslated" .
+southpark:Individuals_StudentCount erb:formula "=COUNTIFS(Enrollments!{{School}}, Individuals!{{IndividualId}})" .
+southpark:Individuals_StudentCount erb:fieldType "aggregation" .
+southpark:Individuals_StudentCount rdfs:comment "Individuals.StudentCount is derived (=COUNTIFS(Enrollments!{{School}}, Individuals!{{IndividualId}})) and not read here: it reads Enrollments.School: its subject and object (Student, School) are not its first two links, which is how a table that is a property is read." .
+southpark:Individuals_SymmetricIsOn erb:translation "untranslated" .
+southpark:Individuals_SymmetricIsOn erb:formula "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))" .
+southpark:Individuals_SymmetricIsOn erb:fieldType "lookup" .
+southpark:Individuals_SymmetricIsOn rdfs:comment "Individuals.SymmetricIsOn is derived (=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))) and not read here: it reads Individuals.Reasoning: the field is left out of the ontology." .
+southpark:isSpouseOf erb:untranslatedField "Marriages.IsOnlyStatement: Marriages is the property isSpouseOf: its rows are facts, not individuals, so no row holds a value of IsOnlyStatement" .
+southpark:isSpouseOf erb:untranslatedField "Marriages.IsSelfLink: Marriages is the property isSpouseOf: its rows are facts, not individuals, so no row holds a value of IsSelfLink" .
+southpark:isSpouseOf erb:untranslatedField "Marriages.MirrorHolds: Marriages is the property isSpouseOf: its rows are facts, not individuals, so no row holds a value of MirrorHolds" .
+southpark:isSpouseOf erb:untranslatedField "Marriages.MirrorIsConcluded: Marriages is the property isSpouseOf: its rows are facts, not individuals, so no row holds a value of MirrorIsConcluded" .
+southpark:isSpouseOf erb:untranslatedField "Marriages.MirrorSentence: Marriages is the property isSpouseOf: its rows are facts, not individuals, so no row holds a value of MirrorSentence" .
+southpark:isSpouseOf erb:untranslatedField "Marriages.Name: Marriages is the property isSpouseOf: its rows are facts, not individuals, so no row holds a value of Name" .
+southpark:isSpouseOf erb:untranslatedField "Marriages.PairKey: Marriages is the property isSpouseOf: its rows are facts, not individuals, so no row holds a value of PairKey" .
+southpark:isSpouseOf erb:untranslatedField "Marriages.PartnerALabel: Marriages is the property isSpouseOf: its rows are facts, not individuals, so no row holds a value of PartnerALabel" .
+southpark:isSpouseOf erb:untranslatedField "Marriages.PartnerBLabel: Marriages is the property isSpouseOf: its rows are facts, not individuals, so no row holds a value of PartnerBLabel" .
+southpark:isSpouseOf erb:untranslatedField "Marriages.ReverseIsStated: Marriages is the property isSpouseOf: its rows are facts, not individuals, so no row holds a value of ReverseIsStated" .
+southpark:isSpouseOf erb:untranslatedField "Marriages.ReverseKey: Marriages is the property isSpouseOf: its rows are facts, not individuals, so no row holds a value of ReverseKey" .
+southpark:isSpouseOf erb:untranslatedField "Marriages.ReverseStatedCount: Marriages is the property isSpouseOf: its rows are facts, not individuals, so no row holds a value of ReverseStatedCount" .
+southpark:isSpouseOf erb:untranslatedField "Marriages.SymmetricIsOn: Marriages is the property isSpouseOf: its rows are facts, not individuals, so no row holds a value of SymmetricIsOn" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.ChildLabel: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of ChildLabel" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.ChildOfHolds: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of ChildOfHolds" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.ChildOfIsConcluded: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of ChildOfIsConcluded" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.ChildOfSentence: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of ChildOfSentence" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.ChildParentKey: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of ChildParentKey" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.DisjointIsOn: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of DisjointIsOn" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.InverseIsOn: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of InverseIsOn" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.IsContradiction: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of IsContradiction" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.IsReversed: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of IsReversed" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.IsSelfLink: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of IsSelfLink" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.LineageClosure: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of LineageClosure" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.Name: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of Name" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.ParentChildKey: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of ParentChildKey" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.ParentIsSpouseOfChild: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of ParentIsSpouseOfChild" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.ParentLabel: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of ParentLabel" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.ParentOfHolds: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of ParentOfHolds" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.ParentOfIsConcluded: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of ParentOfIsConcluded" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.ReverseRowCount: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of ReverseRowCount" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.SpouseAsMirroredCount: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of SpouseAsMirroredCount" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.SpouseAsStatedCount: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of SpouseAsStatedCount" .
+southpark:isParentOf erb:untranslatedField "Parenthoods.SymmetricIsOn: Parenthoods is the property isParentOf: its rows are facts, not individuals, so no row holds a value of SymmetricIsOn" .
+explainer:hasRole erb:untranslatedField "RoleRecords.IndividualLabel: RoleRecords is the property hasRole: its rows are facts, not individuals, so no row holds a value of IndividualLabel" .
+explainer:hasRole erb:untranslatedField "RoleRecords.IndividualLatestSeq: RoleRecords is the property hasRole: its rows are facts, not individuals, so no row holds a value of IndividualLatestSeq" .
+explainer:hasRole erb:untranslatedField "RoleRecords.IsCurrent: RoleRecords is the property hasRole: its rows are facts, not individuals, so no row holds a value of IsCurrent" .
+explainer:hasRole erb:untranslatedField "RoleRecords.KeyIsCanonical: RoleRecords is the property hasRole: its rows are facts, not individuals, so no row holds a value of KeyIsCanonical" .
+explainer:hasRole erb:untranslatedField "RoleRecords.Name: RoleRecords is the property hasRole: its rows are facts, not individuals, so no row holds a value of Name" .
 
 # Where each term of this ontology came from in the rulebook: the row that said it
 
@@ -129,6 +667,59 @@ southpark:isGrandparentOf prov:wasDerivedFrom <https://effortlessapi.github.io/e
 southpark:isAncestorOf prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBTables/Ancestries> .
 explainer:hasGradeLevel prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBTables/GradeLevelRecords> .
 explainer:hasRole prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBTables/RoleRecords> .
+southpark:Individuals_Name prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.Name> .
+southpark:Individuals_PortraitImage prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.PortraitImage> .
+southpark:Individuals_PortraitName prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.PortraitName> .
+southpark:Individuals_PortraitPage prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.PortraitPage> .
+southpark:Individuals_PortraitCrop prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.PortraitCrop> .
+southpark:Individuals_PortraitWidth prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.PortraitWidth> .
+southpark:Individuals_PortraitHeight prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.PortraitHeight> .
+southpark:Individuals_SymmetricIsOn prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.SymmetricIsOn> .
+southpark:Individuals_DomainRangeIsOn prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.DomainRangeIsOn> .
+southpark:Individuals_HasAge prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasAge> .
+southpark:Individuals_StatedFactCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.StatedFactCount> .
+southpark:Individuals_CountOfGradeLevelRecords prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.CountOfGradeLevelRecords> .
+southpark:Individuals_LatestGradeLevelSeq prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.LatestGradeLevelSeq> .
+southpark:Individuals_LatestGradeLevelRecord prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.LatestGradeLevelRecord> .
+southpark:Individuals_HasGradeLevel prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasGradeLevel> .
+southpark:Individuals_CurrentGradeLevelRecord prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.CurrentGradeLevelRecord> .
+southpark:Individuals_GradeLevel prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.GradeLevel> .
+southpark:Individuals_CountOfRoleRecords prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.CountOfRoleRecords> .
+southpark:Individuals_LatestRoleSeq prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.LatestRoleSeq> .
+southpark:Individuals_LatestRoleRecord prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.LatestRoleRecord> .
+southpark:Individuals_HasRole prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasRole> .
+southpark:Individuals_CurrentRoleRecord prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.CurrentRoleRecord> .
+southpark:Individuals_Role prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.Role> .
+southpark:Individuals_SchoolCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.SchoolCount> .
+southpark:Individuals_StudentCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.StudentCount> .
+southpark:Individuals_HasPersonEvidence prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasPersonEvidence> .
+southpark:Individuals_IsPersonByDomain prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonByDomain> .
+southpark:Individuals_IsPerson prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPerson> .
+southpark:Individuals_IsPersonConcluded prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonConcluded> .
+southpark:Individuals_IsSchoolByRange prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsSchoolByRange> .
+southpark:Individuals_IsSchool prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsSchool> .
+southpark:Individuals_IsSchoolConcluded prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsSchoolConcluded> .
+southpark:Individuals_Classes prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.Classes> .
+southpark:Individuals_ChildCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.ChildCount> .
+southpark:Individuals_ParentCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.ParentCount> .
+southpark:Individuals_GrandchildCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.GrandchildCount> .
+southpark:Individuals_GrandparentCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.GrandparentCount> .
+southpark:Individuals_DescendantCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.DescendantCount> .
+southpark:Individuals_AncestorCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.AncestorCount> .
+southpark:Individuals_RecordedDescendantCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.RecordedDescendantCount> .
+southpark:Individuals_RecordedAncestorCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.RecordedAncestorCount> .
+southpark:Individuals_StatedSpouseCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.StatedSpouseCount> .
+southpark:Individuals_MirroredSpouseCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.MirroredSpouseCount> .
+southpark:Individuals_SpouseCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.SpouseCount> .
+southpark:Individuals_StatedFriendCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.StatedFriendCount> .
+southpark:Individuals_MirroredFriendCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.MirroredFriendCount> .
+southpark:Individuals_FriendCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.FriendCount> .
+southpark:Individuals_BigSchoolMoreThan prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.BigSchoolMoreThan> .
+southpark:Individuals_IsBigSchool prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.IsBigSchool> .
+southpark:Individuals_BigSchoolEnrollmentCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.BigSchoolEnrollmentCount> .
+southpark:Individuals_AttendsBigSchool prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.AttendsBigSchool> .
+southpark:Individuals_IsStudent prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.IsStudent> .
+southpark:Individuals_IsPersonAndSchool prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonAndSchool> .
 
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.Age> a prov:Entity ;
     rdfs:label "the ERBFields row Individuals.Age" .
@@ -156,12 +747,130 @@ explainer:hasRole prov:wasDerivedFrom <https://effortlessapi.github.io/effortles
     rdfs:label "the ERBTables row Parenthoods" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBTables/RoleRecords> a prov:Entity ;
     rdfs:label "the ERBTables row RoleRecords" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.AncestorCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.AncestorCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.BigSchoolEnrollmentCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.BigSchoolEnrollmentCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.BigSchoolMoreThan> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.BigSchoolMoreThan" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.ChildCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.ChildCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.Classes> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.Classes" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.CountOfGradeLevelRecords> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.CountOfGradeLevelRecords" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.CountOfRoleRecords> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.CountOfRoleRecords" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.CurrentGradeLevelRecord> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.CurrentGradeLevelRecord" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.CurrentRoleRecord> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.CurrentRoleRecord" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.DescendantCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.DescendantCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.DomainRangeIsOn> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.DomainRangeIsOn" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.FriendCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.FriendCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.GradeLevel> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.GradeLevel" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.GrandchildCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.GrandchildCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.GrandparentCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.GrandparentCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasAge> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.HasAge" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasGradeLevel> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.HasGradeLevel" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasPersonEvidence> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.HasPersonEvidence" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasRole> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.HasRole" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPerson> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.IsPerson" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonAndSchool> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.IsPersonAndSchool" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonByDomain> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.IsPersonByDomain" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonConcluded> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.IsPersonConcluded" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsSchool> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.IsSchool" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsSchoolByRange> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.IsSchoolByRange" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsSchoolConcluded> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.IsSchoolConcluded" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.LatestGradeLevelRecord> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.LatestGradeLevelRecord" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.LatestGradeLevelSeq> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.LatestGradeLevelSeq" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.LatestRoleRecord> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.LatestRoleRecord" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.LatestRoleSeq> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.LatestRoleSeq" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.MirroredFriendCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.MirroredFriendCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.MirroredSpouseCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.MirroredSpouseCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.Name> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.Name" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.ParentCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.ParentCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.PortraitCrop> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.PortraitCrop" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.PortraitHeight> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.PortraitHeight" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.PortraitImage> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.PortraitImage" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.PortraitName> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.PortraitName" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.PortraitPage> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.PortraitPage" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.PortraitWidth> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.PortraitWidth" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.RecordedAncestorCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.RecordedAncestorCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.RecordedDescendantCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.RecordedDescendantCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.Role> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.Role" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.SchoolCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.SchoolCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.SpouseCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.SpouseCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.StatedFactCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.StatedFactCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.StatedFriendCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.StatedFriendCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.StatedSpouseCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.StatedSpouseCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.StudentCount> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.StudentCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.SymmetricIsOn> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.SymmetricIsOn" .
 
 # What the rulebook says that OWL has no word for
 
 erb:closedWorldCharacteristic a owl:AnnotationProperty ;
     rdfs:label "characteristic checked in the closed world" ;
     rdfs:comment "A characteristic the rulebook declares (irreflexive, asymmetric) of a property that is not simple (transitive, the head of a property chain, or with such a sub-property). OWL 2 DL does not allow the axiom on it, so it is checked over the data in hand by a SHACL shape of the .shapes.ttl file." .
+erb:translation a owl:AnnotationProperty ;
+    rdfs:label "how the formula is read" ;
+    rdfs:comment "How a derived field's formula is read: dl (a defined class, an OWL axiom), shacl (a SHACL Core check), sparql-only (a SHACL-SPARQL rule) or untranslated (its rdfs:comment says why)." .
+erb:formula a owl:AnnotationProperty ;
+    rdfs:label "rulebook formula" ;
+    rdfs:comment "The rulebook's formula of a derived field." .
+erb:fieldType a owl:AnnotationProperty ;
+    rdfs:label "rulebook field type" ;
+    rdfs:comment "The rulebook's type of a derived field: calculated, lookup or aggregation." .
+erb:defines a owl:AnnotationProperty ;
+    rdfs:label "defines the class" ;
+    rdfs:comment "The defined class a computed yes/no field concludes membership of." .
+erb:translationSummary a owl:AnnotationProperty ;
+    rdfs:label "formulas, by how they are read" ;
+    rdfs:comment "How many derived fields are read each way." .
+erb:untranslatedField a owl:AnnotationProperty ;
+    rdfs:label "derived field not read" ;
+    rdfs:comment "A derived field of a table whose rows are this property's facts: no row is an individual, so nothing holds its value." .
 
 # Terms of other vocabularies that the links above name
 

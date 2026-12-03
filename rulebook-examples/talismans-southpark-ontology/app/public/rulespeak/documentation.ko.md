@@ -64,8 +64,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
 |---|---|---|---|---|---|---|
 | Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
-| Symmetric | A friend link or a spouse link is true for both people. | false | 2 | false | Symmetric | 0 |
-| Property chain | A parent of a parent is a grandparent. | false | 3 | false | Property chain | 0 |
+| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric | 0 |
+| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain | 0 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 

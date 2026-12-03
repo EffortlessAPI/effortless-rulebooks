@@ -135,16 +135,6 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM reasoning WHERE reasoning_id = p_reasoning_id))::text;
 $$ LANGUAGE sql STABLE;
 
--- calc_reasoning_big_school_min_students
--- Field: Reasoning.BigSchoolMinStudents
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_reasoning_big_school_min_students(p_reasoning_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT big_school_more_than FROM reasoning WHERE reasoning_id = p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_reasoning_count_of_individuals
 -- Field: Reasoning.CountOfIndividuals
 -- Type: aggregation | DataType: integer | Returns: INTEGER

@@ -37,6 +37,7 @@ import ontology_form as of  # noqa: E402
 import ontology_owl as oo  # noqa: E402
 import domain_ontology  # noqa: E402
 import shapes  # noqa: E402
+import formulas  # noqa: E402
 import rulebook_layout  # noqa: E402
 
 OntologyFormError = of.OntologyFormError
@@ -81,11 +82,23 @@ def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str 
     if namespace is None:
         name = rulebook.get("Name") if isinstance(rulebook.get("Name"), str) and rulebook.get("Name").strip() else stem
         namespace = f"urn:effortless:{slug(name)}#"
+    # Every derived field, read by rulebook-to-owl's formula translation (formulas.py). An ontology-form rulebook's
+    # formulas are its model's own rule engine, written as the OWL axioms of its rules: not read here.
+    handed = [e for e in extra if e[0] == "#formulas"]
+    extra = [e for e in extra if e[0] != "#formulas"]
+    if handed:
+        names, derived = handed[0][1]["names"], handed[0][1]["derived"]
+    elif not is_ontology_form(rulebook):
+        names, derived = _names_of_an_ordinary_rulebook(rulebook)
+    else:
+        names, derived = None, []
+    reading = formulas.read(rulebook, ontology, names, derived, namespace, stated)
+    extra = extra + reading.extra
     out = {
         f"{stem}.concepts.json": rulebook_layout.format_document(concepts),
         f"{stem}.ontology.json": rulebook_layout.format_document(ontology),
         f"{stem}.ttl": oo.to_owl(ontology, namespace=namespace, stated=stated, extra=extra, functional=stated),
-        f"{stem}.shapes.ttl": shapes.to_shacl(ontology, namespace=namespace, stated=stated),
+        f"{stem}.shapes.ttl": shapes.to_shacl(ontology, namespace=namespace, stated=stated, additions=reading.shapes),
     }
     if profile == "exact-source":
         sources = sorted({link.get("Vocabulary") for link in (ontology.get("VocabularyLinks") or {}).get("data", [])
@@ -96,6 +109,25 @@ def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str 
         for vocabulary in sources:
             out[f"{stem}.{vocabulary}.ttl"] = oo.exact_source(ontology, vocabulary, namespace=namespace, stated=stated)
     return out
+
+
+def _names_of_an_ordinary_rulebook(rulebook: dict) -> tuple:
+    """How ontology_form.inject holds an ordinary rulebook (every table a class of its rows, every field the property
+    Table.Field, every link an object property), and its derived fields, for formulas.read."""
+    names = {"classes": {}, "rows": {}, "fields": {}, "keys": {}, "junctions": {}, "unreadable": {}}
+    derived = []
+    for table, definition in rulebook.items():
+        if not of.is_table(definition) or table == of.META_TABLE or not definition["schema"]:
+            continue
+        names["classes"][table] = table
+        names["keys"][table] = definition["schema"][0]["name"]
+        for field in definition["schema"]:
+            path = f"{table}.{field['name']}"
+            names["fields"][path] = path
+            if field.get("type") in formulas.DERIVED_TYPES and field.get("formula"):
+                derived.append({"table": table, "field": field["name"], "property": path, "formula": field["formula"],
+                                "type": field["type"], "datatype": field.get("datatype"), "defines": None})
+    return names, derived
 
 
 def main(argv: list) -> int:

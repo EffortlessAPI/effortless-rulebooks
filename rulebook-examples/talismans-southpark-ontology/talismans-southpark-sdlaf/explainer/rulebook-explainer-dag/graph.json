@@ -150,14 +150,6 @@
         "Description": "A setting of the town: a school with more than this many students is a big school."
       },
       {
-        "name": "BigSchoolMinStudents",
-        "datatype": "integer",
-        "type": "calculated",
-        "nullable": true,
-        "formula": "={{BigSchoolMoreThan}} + 1",
-        "Description": "The fewest students a big school has: one more than the setting. The ontology's definition of BigSchool reads it (at least this many attend)."
-      },
-      {
         "name": "InverseIsOn",
         "datatype": "boolean",
         "type": "raw",
@@ -7426,11 +7418,11 @@
         "Description": "rulebook-to-ontology column SomeValuesFrom."
       },
       {
-        "name": "MinCountFrom",
+        "name": "MoreThanFrom",
         "datatype": "string",
         "type": "raw",
         "nullable": true,
-        "Description": "rulebook-to-ontology column MinCountFrom."
+        "Description": "rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1)."
       },
       {
         "name": "OnClass",
@@ -7538,7 +7530,7 @@
         "IntersectionOf": "School",
         "OnProperty": "attends",
         "OnInverse": true,
-        "MinCountFrom": "Reasoning.BigSchoolMinStudents",
+        "MoreThanFrom": "Reasoning.BigSchoolMoreThan",
         "OnClass": "Person"
       },
       {

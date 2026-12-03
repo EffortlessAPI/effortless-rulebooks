@@ -43,7 +43,6 @@ SELECT
   calc_reasoning_name(t.reasoning_id) AS name,                                  -- The world's name.
   t.label,                                                                      -- The name the page shows.
   t.big_school_more_than,                                                       -- A setting of the town: a school with more than this many students is a big school.
-  calc_reasoning_big_school_min_students(t.reasoning_id) AS big_school_min_students,-- The fewest students a big school has: one more than the setting. The ontology's definition of BigSchool reads it (at least this many attend).
   t.inverse_is_on,                                                              -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   t.symmetric_is_on,                                                            -- Her Symmetric rule: a marriage or a friendship is true for both people.
   t.chain_is_on,                                                                -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -564,7 +563,7 @@ SELECT
   t.on_inverse,                                                                 -- rulebook-to-ontology column OnInverse.
   t.has_value,                                                                  -- rulebook-to-ontology column HasValue.
   t.some_values_from,                                                           -- rulebook-to-ontology column SomeValuesFrom.
-  t.min_count_from,                                                             -- rulebook-to-ontology column MinCountFrom.
+  t.more_than_from,                                                             -- rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).
   t.on_class,                                                                   -- rulebook-to-ontology column OnClass.
   t.disjoint_classes                                                            -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
 FROM erb_fields t;

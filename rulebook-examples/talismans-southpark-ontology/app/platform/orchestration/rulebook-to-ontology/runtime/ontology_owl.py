@@ -155,6 +155,28 @@ PROV_NS = "http://www.w3.org/ns/prov#"
 # Where a term came from: prov:wasDerivedFrom an IRI minted in the ontology's own namespace for the rulebook row that
 # said it (``<ns>rulebook/ERBTables/Parenthoods``), each typed prov:Entity. A reader of the ontology skips them.
 PROVENANCE_PATH = "rulebook/"
+# The header's note on what is outside OWL 2 RL (a defined class with an existential or a minimum cardinality).
+OUTSIDE_RL = "Outside OWL 2 RL (inside OWL 2 DL): "
+DEFINED_WORDS = " is defined: a member is exactly something that "     # how a defined class's comment says it
+# The tool's own annotations, each declared (with a label, for ROBOT report) when the file uses it.
+ERB_TERMS = {
+    "datatype": ("rulebook datatype", "The rulebook's own datatype of a property whose values OWL 2 holds as another "
+                                      "(a date is the xsd:dateTime of its first instant)."),
+    "closedWorldCharacteristic": ("characteristic checked in the closed world",
+                                  "A characteristic the rulebook declares (irreflexive, asymmetric) of a property that is "
+                                  "not simple (transitive, the head of a property chain, or with such a sub-property). OWL 2 "
+                                  "DL does not allow the axiom on it, so it is checked over the data in hand by a SHACL "
+                                  "shape of the .shapes.ttl file."),
+    "translation": ("how the formula is read", "How a derived field's formula is read: dl (a defined class, an OWL axiom), "
+                                               "shacl (a SHACL Core check), sparql-only (a SHACL-SPARQL rule) or untranslated "
+                                               "(its rdfs:comment says why)."),
+    "formula": ("rulebook formula", "The rulebook's formula of a derived field."),
+    "fieldType": ("rulebook field type", "The rulebook's type of a derived field: calculated, lookup or aggregation."),
+    "defines": ("defines the class", "The defined class a computed yes/no field concludes membership of."),
+    "translationSummary": ("formulas, by how they are read", "How many derived fields are read each way."),
+    "untranslatedField": ("derived field not read", "A derived field of a table whose rows are this property's facts: "
+                                                    "no row is an individual, so nothing holds its value."),
+}
 PROVENANCE_LABEL = {"ERBTables": "the ERBTables row {key}", "ERBFields": "the ERBFields row {key}",
                     "table": "the rulebook table {key}", "field": "the rulebook field {key}"}
 
@@ -589,6 +611,7 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
               ("dcterms:description", [_string(comment)] if "description" in dcterms else []),
               ("dcterms:license", license_), ("dcterms:source", sources)]
     header_at = len(out)
+    outside_rl = []         # the axioms outside OWL 2 RL, named in the header
     out.append(block(f"<{o.iri}>", header))
     out.append("".join(f"dcterms:{name} a owl:AnnotationProperty .\n" for name, used in
                        (("title", label_for_title), ("description", "description" in dcterms), ("license", license_),
@@ -702,9 +725,66 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
                 return text
             raise OntologyFormError(f"{where}: {text!r} is neither {{Name}}, <iri> nor a known prefix:name")
 
+        complex_ = not_simple(o.properties, o.axioms, on)
+
+        def defined(spec: dict) -> str:
+            """A defined class: owl:equivalentClass of its classes and its restriction, and its definition in words."""
+            where = spec["where"]
+            parts, words = [thing(c) for c in spec["intersection"]], [f"is a {c}" for c in spec["intersection"]]
+            pid = spec["on"]
+            if pid is not None:
+                on_term = f"[ owl:inverseOf {prop(pid)} ]" if spec["inverse"] else prop(pid)
+                said = ["a owl:Restriction", f"owl:onProperty {on_term}"]
+                if "value" in spec:
+                    _, text, datatype = spec["value"]
+                    owl_datatype = OWL_DATATYPE.get(datatype, datatype)
+                    said.append(f"owl:hasValue {_string(_lexical(owl_datatype, text, where))}^^{owl_datatype}")
+                    words.append(f"has {pid} {_string(text)}")
+                elif "individual" in spec:
+                    said.append(f"owl:hasValue {thing(spec['individual'])}")
+                    words.append(f"is what {spec['individual']} has {pid} to" if spec["inverse"] else f"has {pid} {spec['individual']}")
+                elif "some" in spec:
+                    said.append(f"owl:someValuesFrom {thing(spec['some'])}")
+                    words.append(f"is what some {spec['some']} has {pid} to" if spec["inverse"] else f"has {pid} to some {spec['some']}")
+                    outside_rl.append(f"the definition of {thing(spec['class'])} (an existential, owl:someValuesFrom, in an equivalence)")
+                else:
+                    if pid in complex_:
+                        raise OntologyFormError(
+                            f"{where}: a minimum count of {pid}, and OWL 2 DL allows a cardinality only on a simple property: "
+                            f"{pid} is not simple (transitive, the head of a property chain, or with such a sub-property)")
+                    number = f'"{spec["min"]}"^^xsd:nonNegativeInteger'
+                    if spec.get("on_class"):
+                        said += [f"owl:minQualifiedCardinality {number}", f"owl:onClass {thing(spec['on_class'])}"]
+                    many = f"at least {spec['min']} {spec['on_class'] or 'things'}"
+                    if not spec.get("on_class"):
+                        said.append(f"owl:minCardinality {number}")
+                    words.append(f"is what {many} have {pid} to" if spec["inverse"] else f"has {pid} to {many}")
+                    outside_rl.append(f"the definition of {thing(spec['class'])} (a minimum cardinality)")
+                parts.append("[ " + " ; ".join(said) + " ]")
+            expression = parts[0] if len(parts) == 1 else f"[ a owl:Class ; owl:intersectionOf ( {' '.join(parts)} ) ]"
+            comment = (f"{spec['class']}{DEFINED_WORDS}" + ", and that ".join(words)
+                       + ". Membership is concluded, never stated.")
+            if spec.get("pinned") and spec.get("more_than") is not None:
+                comment += (f" At least {spec['min']} is more than {spec['more_than']}, the value of {spec['pinned']}, "
+                            f"pinned when the ontology was built: a change to that setting is a new ontology.")
+            elif spec.get("pinned"):
+                comment += (f" The number {spec['min']} is pinned to the value of {spec['pinned']} when the ontology was "
+                            f"built: a change to that setting is a new ontology.")
+            return (f"{thing(spec['class'])} owl:equivalentClass {expression} .\n"
+                    f"{thing(spec['class'])} rdfs:comment {_string(comment)} .\n")
+
         lines, notes, entities = [], [], {}
         for number, (subject, predicate, obj) in enumerate(extra, 1):
             where = f"Further axiom {number} ({subject} {predicate} ...)"
+            if subject == "#defined":
+                lines.append(defined(predicate))
+                continue
+            if subject == "#ontology":
+                header.append((resolve(predicate, where), [resolve(obj, where)]))
+                uses_erb = uses_erb or str(predicate).startswith("erb:")
+                continue
+            if any(isinstance(t, str) and t.startswith("erb:") for t in (predicate, obj)):
+                uses_erb = True
             if subject == "#turtle":
                 lines.append(predicate.strip() + "\n")       # Turtle kept as it is (blank nodes)
                 continue
@@ -734,20 +814,15 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
                        "prov:Entity a owl:Class .\n\n" + "".join(notes) + "\n"
                        + "".join(f"<{iri}> a prov:Entity ;\n    rdfs:label {_string(words)} .\n"
                                  for iri, words in sorted(entities.items())))
+    if outside_rl:
+        header.append(("rdfs:comment", [_string(OUTSIDE_RL + "; ".join(outside_rl) + ".")]))
+    out[header_at] = block(f"<{o.iri}>", header)
     if uses_erb:
         out[1] += f"@prefix erb: <{ERB_NS}> .\n"
         notes_used = "\n".join(out)
-        out.append("# What the rulebook says that OWL has no word for\n\n"
-                   + ("erb:datatype a owl:AnnotationProperty ;\n"
-                      "    rdfs:label \"rulebook datatype\" ;\n"
-                      "    rdfs:comment \"The rulebook's own datatype of a property whose values OWL 2 holds as another "
-                      "(a date is the xsd:dateTime of its first instant).\" .\n" if "erb:datatype \"" in notes_used else "")
-                   + ("erb:closedWorldCharacteristic a owl:AnnotationProperty ;\n"
-                      "    rdfs:label \"characteristic checked in the closed world\" ;\n"
-                      "    rdfs:comment \"A characteristic the rulebook declares (irreflexive, asymmetric) of a property that "
-                      "is not simple (transitive, the head of a property chain, or with such a sub-property). OWL 2 DL does "
-                      "not allow the axiom on it, so it is checked over the data in hand by a SHACL shape of the "
-                      ".shapes.ttl file.\" .\n" if "erb:closedWorldCharacteristic \"" in notes_used else ""))
+        out.append("# What the rulebook says that OWL has no word for\n\n" + "".join(
+            f"erb:{name} a owl:AnnotationProperty ;\n    rdfs:label {_string(label)} ;\n    rdfs:comment {_string(comment)} .\n"
+            for name, (label, comment) in ERB_TERMS.items() if re.search(rf"erb:{name}\b(?! a owl:Annotation)", notes_used)))
 
     own = set(o.term_of_iri)
     declared = sorted((iri for iri in outside if iri not in own), key=lambda iri: (outside[iri], iri))
@@ -873,14 +948,18 @@ def notes_of_the_tool(graph) -> set:
     """The triples of a graph that are this tool's own notes about the ontology, not the ontology: the version
     (owl:versionIRI, owl:versionInfo), and the provenance (prov:wasDerivedFrom, the prov:Entity each names, and the
     declarations of the two). A reader of an ontology leaves them out, as it leaves out the erb: notes."""
-    from rdflib import RDF, URIRef
+    from rdflib import OWL, RDF, RDFS, URIRef
     derived, entity = URIRef(PROV_NS + "wasDerivedFrom"), URIRef(PROV_NS + "Entity")
     entities = set(graph.subjects(RDF.type, entity))
+    read = set(graph.subjects(URIRef(ERB_NS + "translation"), None))      # derived terms: their comment is the reading
     out = set()
     for t in graph:
         s, p, x = t
         if str(p) in VERSION_PREDICATES or p == derived or s in entities or s in (derived, entity):
             out.add(t)
+        elif p == RDFS.comment and (s in read or str(x).startswith(OUTSIDE_RL)
+                                    or ((s, OWL.equivalentClass, None) in graph and DEFINED_WORDS in str(x))):
+            out.add(t)      # the tool's words: how a formula is read, a definition, what is outside OWL 2 RL
     return out
 
 

@@ -3879,24 +3879,6 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_Name a sh:NodeShape ;
             }
         """ ;
     ] .
-south-park-ontology-in-sdlaf-shapes:Reasoning_BigSchoolMinStudents a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Reasoning_BigSchoolMinStudents" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:bigSchoolMinStudents ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:Reasoning .
-    OPTIONAL { $this south-park-ontology-in-sdlaf:bigSchoolMoreThan ?big_school_more_than . }
-                BIND(ROUND((COALESCE(?big_school_more_than, 0) + 1)) AS ?_result)
-            }
-        """ ;
-    ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfIndividuals a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
     sh:order 1 ;
@@ -4982,4 +4964,4 @@ south-park-ontology-in-sdlaf-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:VocabularyLinks ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 227 SHACL rules
+# Generated 226 SHACL rules

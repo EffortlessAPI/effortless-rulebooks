@@ -12,7 +12,9 @@
 //
 // After each click the test compares:
 //   - the fact list: each fact's words, whether its box is ticked, whether it has Remove,
-//   - the rule switches,
+//   - the rule switches (which are on, by name; their ORDER on tab 1 is the rulebook's Rules.SortOrder, which
+//     the owner set to inverse, chain, symmetric, domain, disjoint on 2026-12-03 to match the film, knowing her
+//     page lists symmetric second: so the order is not compared, and a click goes to the rule of the same name),
 //   - the conclusions panel: each conclusion and its provenance line, in order,
 //     or the empty-panel message,
 //   - the contradiction alerts,
@@ -62,8 +64,10 @@ async function runEngine(engine) {
             const i = Math.floor(random() * facts.length), on = !facts[i].is_in_effect;
             action = `${on ? 'tick' : 'untick'} fact ${i + 1}`; her.toggleFact(i, on); await ours.toggleFact(i, on);
           } else if (kind === 'rule') {
-            const i = Math.floor(random() * 5), on = !ours.state.page.rules[i].is_enabled;
-            action = `${on ? 'tick' : 'untick'} rule ${ours.state.page.rules[i].label}`; her.toggleRule(i, on); await ours.toggleRule(i, on);
+            const i = Math.floor(random() * 5), rule = ours.state.page.rules[i], on = !rule.is_enabled;
+            const hersAt = readHer(her).rules.findIndex((r) => r.slice(4) === rule.label);
+            if (hersAt < 0) throw new Error(`her page has no rule named ${rule.label}`);
+            action = `${on ? 'tick' : 'untick'} rule ${rule.label}`; her.toggleRule(hersAt, on); await ours.toggleRule(i, on);
           } else if (kind === 'button') {
             const id = pick(BUTTONS);
             if (id === 'next' && !ours.state.page.scenarios.find((s) => s.scenario_id === 'next').is_available) continue;
@@ -82,6 +86,7 @@ async function runEngine(engine) {
         }
         log.push(action);
         const a = readHer(her), b = readOurs(ours);
+        a.rules = [...a.rules].sort(); b.rules = [...b.rules].sort();      // the same switches, in either order (above)
         compared++;
         const diffs = Object.keys(a).filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
         if (diffs.length) {

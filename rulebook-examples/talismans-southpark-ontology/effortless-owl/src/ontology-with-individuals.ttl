@@ -13221,7 +13221,7 @@ talismans-south-park-ontology-explainer:Rules-symmetric a owl:NamedIndividual , 
     talismans-south-park-ontology-explainer:label "Symmetric" ;
     talismans-south-park-ontology-explainer:explanation "A friend link or a spouse link is true for both people." ;
     talismans-south-park-ontology-explainer:isEnabled false ;
-    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:sortOrder 3 ;
     talismans-south-park-ontology-explainer:isAddition false .
 
 talismans-south-park-ontology-explainer:Rules-chain a owl:NamedIndividual , talismans-south-park-ontology-explainer:Rules ;
@@ -13230,7 +13230,7 @@ talismans-south-park-ontology-explainer:Rules-chain a owl:NamedIndividual , tali
     talismans-south-park-ontology-explainer:label "Property chain" ;
     talismans-south-park-ontology-explainer:explanation "A parent of a parent is a grandparent." ;
     talismans-south-park-ontology-explainer:isEnabled false ;
-    talismans-south-park-ontology-explainer:sortOrder 3 ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
     talismans-south-park-ontology-explainer:isAddition false .
 
 talismans-south-park-ontology-explainer:Rules-domain a owl:NamedIndividual , talismans-south-park-ontology-explainer:Rules ;
