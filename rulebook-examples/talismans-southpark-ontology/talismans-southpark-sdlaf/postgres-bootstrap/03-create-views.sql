@@ -147,10 +147,8 @@ SELECT
   calc_individuals_is_school(t.individual_id) AS is_school,                     -- Known to be a School: asserted or concluded. Not known otherwise.
   calc_individuals_is_school_concluded(t.individual_id) AS is_school_concluded, -- Concluded to be a School, with nobody having stated it.
   calc_individuals_classes(t.individual_id) AS classes,                         -- What this individual is known to be.
-  calc_individuals_child_count(t.individual_id) AS child_count,                 -- Parenthoods in which this individual is the parent, whichever end stated them.
-  calc_individuals_parent_count(t.individual_id) AS parent_count,               -- Parenthoods in which this individual is the child, whichever end stated them.
-  calc_individuals_is_parent_of_fact_count(t.individual_id) AS is_parent_of_fact_count,-- Her isParentOf facts about this individual that hold: stated, or concluded by the Inverse rule.
-  calc_individuals_is_child_of_fact_count(t.individual_id) AS is_child_of_fact_count,-- Her isChildOf facts about this individual that hold: stated, or concluded by the Inverse rule.
+  calc_individuals_child_count(t.individual_id) AS child_count,                 -- The is parent of links this individual's card lists: parenthoods in which it is the parent, stated that way, or concluded by the Inverse rule from an is child of.
+  calc_individuals_parent_count(t.individual_id) AS parent_count,               -- The is child of links this individual's card lists: parenthoods in which it is the child, stated that way, or concluded by the Inverse rule from an is parent of. A parenthood stated only as is parent of is not counted here until the Inverse rule is on.
   calc_individuals_grandchild_count(t.individual_id) AS grandchild_count,       -- Grandchildren the Property chain rule concludes.
   calc_individuals_grandparent_count(t.individual_id) AS grandparent_count,     -- Grandparents the Property chain rule concludes.
   calc_individuals_descendant_count(t.individual_id) AS descendant_count,       -- Everybody this individual is an ancestor of, stated or concluded by the Subproperty and Transitive rules: with both off and nothing stated, nobody.
@@ -159,14 +157,10 @@ SELECT
   calc_individuals_recorded_ancestor_count(t.individual_id) AS recorded_ancestor_count,-- Everybody above this individual in the family tree as recorded, at any depth: the closure of the parenthood rows, whatever the rule switches say.
   calc_individuals_stated_spouse_count(t.individual_id) AS stated_spouse_count, -- Marriages this individual stated.
   calc_individuals_mirrored_spouse_count(t.individual_id) AS mirrored_spouse_count,-- Marriages stated by the other partner that the Symmetric rule mirrors to this one.
-  calc_individuals_is_spouse_of_fact_count(t.individual_id) AS is_spouse_of_fact_count,-- Her isSpouseOf facts about this individual that hold.
-  calc_individuals_spouse_stated_only_by_other_count(t.individual_id) AS spouse_stated_only_by_other_count,-- Marriages only the other partner stated.
-  calc_individuals_spouse_count(t.individual_id) AS spouse_count,               -- Spouses, whichever partner stated the marriage.
+  calc_individuals_spouse_count(t.individual_id) AS spouse_count,               -- The is spouse of links this individual's card lists: the marriages it stated, and those stated by the other partner that the Symmetric rule concludes for it.
   calc_individuals_stated_friend_count(t.individual_id) AS stated_friend_count, -- Friendships this individual stated.
   calc_individuals_mirrored_friend_count(t.individual_id) AS mirrored_friend_count,-- Friendships stated by the other friend that the Symmetric rule mirrors to this one.
-  calc_individuals_is_friend_of_fact_count(t.individual_id) AS is_friend_of_fact_count,-- Her isFriendOf facts about this individual that hold.
-  calc_individuals_friend_stated_only_by_other_count(t.individual_id) AS friend_stated_only_by_other_count,-- Friendships only the other friend stated.
-  calc_individuals_friend_count(t.individual_id) AS friend_count                -- Friends, whichever of the two stated the friendship.
+  calc_individuals_friend_count(t.individual_id) AS friend_count                -- The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.
 FROM individuals t;
 
 -- ----------------------------------------------------------------------------

@@ -91,9 +91,13 @@ five parents.
 
 Beyond her page, each individual carries what a model makes cheap: `ChildCount`,
 `ParentCount`, `GrandchildCount`, `GrandparentCount`, `DescendantCount`, `AncestorCount`,
-`SpouseCount`, `FriendCount`, `SchoolCount` and `StudentCount`. `ChildCount` and `ParentCount`
-count the parenthoods on record, whichever end stated them; the grandparent and ancestor
-counts are what the rules conclude.
+`SpouseCount`, `FriendCount`, `SchoolCount` and `StudentCount`. A card's count of a link is the
+number of those links its card lists (owner, 2026-12-03: "the count and the UI need to go
+together"): `ChildCount`, `ParentCount`, `SpouseCount` and `FriendCount` count the is parent of,
+is child of, is spouse of and is friend of facts that hold from this individual's side, stated,
+or concluded by the Inverse or the Symmetric rule while it is on. A friendship stated only by
+the other friend is not one of Stan's friends until the Symmetric rule concludes it. The
+grandparent and ancestor counts are what the rules conclude.
 
 `Reasoning.Summary` says the whole world in one line. Her page starts with every rule off,
 and so does this file: *10 stated facts, 0 conclusions, 0 contradictions*. With her five rules

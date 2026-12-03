@@ -1477,7 +1477,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('onto-from', 'From: {from}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('onto-edit-hint', 'To change what a table or field is in the ontology, edit its row of ERBTables or ERBFields under The whole model.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('onto-edit-hint', 'To change what a table or a field means in the ontology, edit its row under The whole model.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('world-open', 'Open world (OWL 2 RL)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

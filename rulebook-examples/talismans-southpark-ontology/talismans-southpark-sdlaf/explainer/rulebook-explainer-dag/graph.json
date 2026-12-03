@@ -976,31 +976,15 @@
         "datatype": "integer",
         "type": "aggregation",
         "nullable": false,
-        "Description": "Parenthoods in which this individual is the parent, whichever end stated them.",
-        "formula": "=COUNTIFS(Parenthoods!{{Parent}}, Individuals!{{IndividualId}})"
+        "Description": "The is parent of links this individual's card lists: parenthoods in which it is the parent, stated that way, or concluded by the Inverse rule from an is child of.",
+        "formula": "=COUNTIFS(Parenthoods!{{Parent}}, Individuals!{{IndividualId}}, Parenthoods!{{ParentOfHolds}}, TRUE())"
       },
       {
         "name": "ParentCount",
         "datatype": "integer",
         "type": "aggregation",
         "nullable": false,
-        "Description": "Parenthoods in which this individual is the child, whichever end stated them.",
-        "formula": "=COUNTIFS(Parenthoods!{{Child}}, Individuals!{{IndividualId}})"
-      },
-      {
-        "name": "IsParentOfFactCount",
-        "datatype": "integer",
-        "type": "aggregation",
-        "nullable": false,
-        "Description": "Her isParentOf facts about this individual that hold: stated, or concluded by the Inverse rule.",
-        "formula": "=COUNTIFS(Parenthoods!{{Parent}}, Individuals!{{IndividualId}}, Parenthoods!{{ParentOfHolds}}, TRUE())"
-      },
-      {
-        "name": "IsChildOfFactCount",
-        "datatype": "integer",
-        "type": "aggregation",
-        "nullable": false,
-        "Description": "Her isChildOf facts about this individual that hold: stated, or concluded by the Inverse rule.",
+        "Description": "The is child of links this individual's card lists: parenthoods in which it is the child, stated that way, or concluded by the Inverse rule from an is parent of. A parenthood stated only as is parent of is not counted here until the Inverse rule is on.",
         "formula": "=COUNTIFS(Parenthoods!{{Child}}, Individuals!{{IndividualId}}, Parenthoods!{{ChildOfHolds}}, TRUE())"
       },
       {
@@ -1068,28 +1052,12 @@
         "formula": "=COUNTIFS(Marriages!{{PartnerB}}, Individuals!{{IndividualId}}, Marriages!{{MirrorIsConcluded}}, TRUE())"
       },
       {
-        "name": "IsSpouseOfFactCount",
-        "datatype": "integer",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "Her isSpouseOf facts about this individual that hold.",
-        "formula": "={{StatedSpouseCount}} + {{MirroredSpouseCount}}"
-      },
-      {
-        "name": "SpouseStatedOnlyByOtherCount",
-        "datatype": "integer",
-        "type": "aggregation",
-        "nullable": false,
-        "Description": "Marriages only the other partner stated.",
-        "formula": "=COUNTIFS(Marriages!{{PartnerB}}, Individuals!{{IndividualId}}, Marriages!{{IsOnlyStatement}}, TRUE())"
-      },
-      {
         "name": "SpouseCount",
         "datatype": "integer",
         "type": "calculated",
         "nullable": true,
-        "Description": "Spouses, whichever partner stated the marriage.",
-        "formula": "={{StatedSpouseCount}} + {{SpouseStatedOnlyByOtherCount}}"
+        "Description": "The is spouse of links this individual's card lists: the marriages it stated, and those stated by the other partner that the Symmetric rule concludes for it.",
+        "formula": "={{StatedSpouseCount}} + {{MirroredSpouseCount}}"
       },
       {
         "name": "StatedFriendCount",
@@ -1108,28 +1076,12 @@
         "formula": "=COUNTIFS(Friendships!{{FriendB}}, Individuals!{{IndividualId}}, Friendships!{{MirrorIsConcluded}}, TRUE())"
       },
       {
-        "name": "IsFriendOfFactCount",
-        "datatype": "integer",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "Her isFriendOf facts about this individual that hold.",
-        "formula": "={{StatedFriendCount}} + {{MirroredFriendCount}}"
-      },
-      {
-        "name": "FriendStatedOnlyByOtherCount",
-        "datatype": "integer",
-        "type": "aggregation",
-        "nullable": false,
-        "Description": "Friendships only the other friend stated.",
-        "formula": "=COUNTIFS(Friendships!{{FriendB}}, Individuals!{{IndividualId}}, Friendships!{{IsOnlyStatement}}, TRUE())"
-      },
-      {
         "name": "FriendCount",
         "datatype": "integer",
         "type": "calculated",
         "nullable": true,
-        "Description": "Friends, whichever of the two stated the friendship.",
-        "formula": "={{StatedFriendCount}} + {{FriendStatedOnlyByOtherCount}}"
+        "Description": "The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.",
+        "formula": "={{StatedFriendCount}} + {{MirroredFriendCount}}"
       }
     ],
     "data": [
@@ -6551,7 +6503,7 @@
       },
       {
         "PageTextId": "onto-edit-hint",
-        "Text": "To change what a table or field is in the ontology, edit its row of ERBTables or ERBFields under The whole model."
+        "Text": "To change what a table or a field means in the ontology, edit its row under The whole model."
       },
       {
         "PageTextId": "world-open",

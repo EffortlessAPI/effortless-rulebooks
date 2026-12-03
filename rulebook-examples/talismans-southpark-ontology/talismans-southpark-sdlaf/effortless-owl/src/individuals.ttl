@@ -3907,7 +3907,7 @@ south-park-ontology-in-sdlaf:onto-from a south-park-ontology-in-sdlaf:PageTexts 
 south-park-ontology-in-sdlaf:onto-edit-hint a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "onto-edit-hint" ;
     south-park-ontology-in-sdlaf:pageTextId "onto-edit-hint" ;
-    south-park-ontology-in-sdlaf:text "To change what a table or field is in the ontology, edit its row of ERBTables or ERBFields under The whole model." .
+    south-park-ontology-in-sdlaf:text "To change what a table or a field means in the ontology, edit its row under The whole model." .
 
 south-park-ontology-in-sdlaf:world-open a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "world-open" ;
