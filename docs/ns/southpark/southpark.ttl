@@ -76,8 +76,7 @@ southpark:isGrandparentOf a owl:ObjectProperty ;
     owl:propertyChainAxiom ( southpark:isParentOf southpark:isParentOf ) .
 
 southpark:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;
-    rdfs:label "is ancestor of" ;
-    rdfs:subPropertyOf rel:ancestorOf .
+    rdfs:label "is ancestor of" .
 
 # Terms of other vocabularies that the links above name
 
@@ -85,7 +84,6 @@ foaf:Person a owl:Class .
 schema:Person a owl:Class .
 schema:School a owl:Class .
 foaf:age a owl:DatatypeProperty .
-rel:ancestorOf a owl:ObjectProperty .
 rel:friendOf a owl:ObjectProperty .
 rel:spouseOf a owl:ObjectProperty .
 foaf:knows a owl:ObjectProperty .

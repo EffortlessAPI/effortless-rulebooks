@@ -1515,7 +1515,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"VocabularyId": "explainer", "Label": "Jessica Talisman's explainer model", "Namespace": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#", "Homepage": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/", "SortOrder": 1, "Name": "Jessica Talisman's explainer model", "CountOfLinks": 7},
       {"VocabularyId": "schema", "Label": "Schema.org", "Namespace": "https://schema.org/", "Homepage": "https://schema.org/", "SortOrder": 2, "Name": "Schema.org", "CountOfLinks": 5},
       {"VocabularyId": "foaf", "Label": "FOAF (Friend of a Friend)", "Namespace": "http://xmlns.com/foaf/0.1/", "Homepage": "http://xmlns.com/foaf/spec/", "SortOrder": 3, "Name": "FOAF (Friend of a Friend)", "CountOfLinks": 3},
-      {"VocabularyId": "rel", "Label": "RELATIONSHIP", "Namespace": "http://purl.org/vocab/relationship/", "Homepage": "http://purl.org/vocab/relationship/", "SortOrder": 4, "Name": "RELATIONSHIP", "CountOfLinks": 3}
+      {"VocabularyId": "rel", "Label": "RELATIONSHIP", "Namespace": "http://purl.org/vocab/relationship/", "Homepage": "http://purl.org/vocab/relationship/", "SortOrder": 4, "Name": "RELATIONSHIP", "CountOfLinks": 2}
     ]
   },
   "VocabularyLinks": {
@@ -1553,7 +1553,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"VocabularyLinkId": "isSpouseOf~rel:spouseOf", "Thing": null, "Property": "isSpouseOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "rel", "LocalName": "spouseOf", "SortOrder": 14, "Namespace": "http://purl.org/vocab/relationship/", "ThingLabel": null, "PropertyLabel": "is spouse of", "Iri": "http://purl.org/vocab/relationship/spouseOf", "Curie": "rel:spouseOf", "TermLabel": "is spouse of", "Name": "is spouse of rdfs:subPropertyOf rel:spouseOf"},
       {"VocabularyLinkId": "isFriendOf~foaf:knows", "Thing": null, "Property": "isFriendOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "foaf", "LocalName": "knows", "SortOrder": 15, "Namespace": "http://xmlns.com/foaf/0.1/", "ThingLabel": null, "PropertyLabel": "is friend of", "Iri": "http://xmlns.com/foaf/0.1/knows", "Curie": "foaf:knows", "TermLabel": "is friend of", "Name": "is friend of rdfs:subPropertyOf foaf:knows"},
       {"VocabularyLinkId": "isFriendOf~rel:friendOf", "Thing": null, "Property": "isFriendOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "rel", "LocalName": "friendOf", "SortOrder": 16, "Namespace": "http://purl.org/vocab/relationship/", "ThingLabel": null, "PropertyLabel": "is friend of", "Iri": "http://purl.org/vocab/relationship/friendOf", "Curie": "rel:friendOf", "TermLabel": "is friend of", "Name": "is friend of rdfs:subPropertyOf rel:friendOf"},
-      {"VocabularyLinkId": "isAncestorOf~rel:ancestorOf", "Thing": null, "Property": "isAncestorOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "rel", "LocalName": "ancestorOf", "SortOrder": 17, "Namespace": "http://purl.org/vocab/relationship/", "ThingLabel": null, "PropertyLabel": "is ancestor of", "Iri": "http://purl.org/vocab/relationship/ancestorOf", "Curie": "rel:ancestorOf", "TermLabel": "is ancestor of", "Name": "is ancestor of rdfs:subPropertyOf rel:ancestorOf"},
       {"VocabularyLinkId": "hasAge~foaf:age", "Thing": null, "Property": "hasAge", "Relation": "rdfs:subPropertyOf", "Vocabulary": "foaf", "LocalName": "age", "SortOrder": 18, "Namespace": "http://xmlns.com/foaf/0.1/", "ThingLabel": null, "PropertyLabel": "has age", "Iri": "http://xmlns.com/foaf/0.1/age", "Curie": "foaf:age", "TermLabel": "has age", "Name": "has age rdfs:subPropertyOf foaf:age"}
     ]
   },
@@ -1996,7 +1995,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "hood-complete", "Text": "nothing left to conclude", "Name": "hood-complete"},
       {"PageTextId": "hood-incomplete", "Text": "{count} more to conclude", "Name": "hood-incomplete"},
       {"PageTextId": "incomplete-note", "Text": "The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished.", "Name": "incomplete-note"},
-      {"PageTextId": "rules-added-note", "Text": "Two more rules, added by this rebuild. Her page has the five above.", "Name": "rules-added-note"},
+      {"PageTextId": "rules-added-note", "Text": "Three more rules, added by this rebuild. Her page has the five above.", "Name": "rules-added-note"},
       {"PageTextId": "focus-descendants", "Text": "descendants", "Name": "focus-descendants"},
       {"PageTextId": "bar-reasoner", "Text": "Ask HermiT", "Name": "bar-reasoner"},
       {"PageTextId": "reasoner-button", "Text": "Write this ontology as OWL, hand it to the HermiT reasoner, and hold what it concludes against what this page concludes", "Name": "reasoner-button"},
@@ -91075,4 +91074,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "4f78e0fde75cba87" };
+}, stamp: "4c1327213098c2e3" };

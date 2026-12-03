@@ -163,8 +163,10 @@ each marked as ours wherever it shows:
   (Relation `is`); every other term is in this ontology's own namespace (`__meta__` `model_namespace`,
   served from `docs/ns/southpark/` by GitHub Pages) and may be linked to schema.org, FOAF or
   RELATIONSHIP by a row whose `Relation` is the predicate. Before adding a link, read the outside
-  term's own definition and check which way it points (RELATIONSHIP's `parentOf`, `childOf` and
-  `grandparentOf` are defined the other way round from how they read, so they are not linked).
+  term's own definition and check which way it points. RELATIONSHIP's family terms (`parentOf`, `childOf`,
+  `grandparentOf`, `ancestorOf`) are NOT linked: the vocabulary words them from opposite sides, so whichever
+  reading is taken one of them is reversed (an ontologist's review caught `ancestorOf`, linked until 2026-12-03).
+  Link only a term whose own definition settles its direction; a symmetric one (`spouseOf`, `friendOf`) is safe.
 
 ## The ontology as real OWL, and HermiT's reading of it (2026-12-01)
 

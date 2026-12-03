@@ -69105,7 +69105,7 @@
         "Homepage": "http://purl.org/vocab/relationship/",
         "SortOrder": 4,
         "Name": "RELATIONSHIP",
-        "CountOfLinks": 3
+        "CountOfLinks": 2
       }
     ]
   },
@@ -69477,22 +69477,6 @@
         "Curie": "rel:friendOf",
         "TermLabel": "is friend of",
         "Name": "is friend of rdfs:subPropertyOf rel:friendOf"
-      },
-      {
-        "VocabularyLinkId": "isAncestorOf~rel:ancestorOf",
-        "Thing": null,
-        "Property": "isAncestorOf",
-        "Relation": "rdfs:subPropertyOf",
-        "Vocabulary": "rel",
-        "LocalName": "ancestorOf",
-        "SortOrder": 17,
-        "Namespace": "http://purl.org/vocab/relationship/",
-        "ThingLabel": null,
-        "PropertyLabel": "is ancestor of",
-        "Iri": "http://purl.org/vocab/relationship/ancestorOf",
-        "Curie": "rel:ancestorOf",
-        "TermLabel": "is ancestor of",
-        "Name": "is ancestor of rdfs:subPropertyOf rel:ancestorOf"
       },
       {
         "VocabularyLinkId": "hasAge~foaf:age",
@@ -71886,7 +71870,7 @@
       },
       {
         "PageTextId": "rules-added-note",
-        "Text": "Two more rules, added by this rebuild. Her page has the five above.",
+        "Text": "Three more rules, added by this rebuild. Her page has the five above.",
         "Name": "rules-added-note"
       },
       {

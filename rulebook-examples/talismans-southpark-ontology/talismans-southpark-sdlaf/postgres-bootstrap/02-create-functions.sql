@@ -135,6 +135,16 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM reasoning WHERE reasoning_id = p_reasoning_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_reasoning_big_school_min_students
+-- Field: Reasoning.BigSchoolMinStudents
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_big_school_min_students(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT big_school_more_than FROM reasoning WHERE reasoning_id = p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_reasoning_count_of_individuals
 -- Field: Reasoning.CountOfIndividuals
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -385,6 +395,76 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM parenthoods erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_parenthoods_disjoint_is_on(erb_r1.parenthood_id), FALSE) AND COALESCE(calc_parenthoods_parent_of_holds(erb_r1.parenthood_id), FALSE) AND COALESCE(calc_parenthoods_parent_is_spouse_of_child(erb_r1.parenthood_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_reasoning_count_of_person_schools
+-- Field: Reasoning.CountOfPersonSchools
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_person_schools(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_is_person(erb_r1.individual_id), FALSE) AND COALESCE(calc_individuals_is_school(erb_r1.individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_count_of_axiom_violations
+-- Field: Reasoning.CountOfAxiomViolations
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_axiom_violations(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_self_parenthoods(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_reversed_parenthoods(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_self_marriages(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_self_friendships(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_person_schools(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_count_of_self_friendships
+-- Field: Reasoning.CountOfSelfFriendships
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_self_friendships(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM friendships erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN COALESCE(NULLIF(erb_r1.friend_a, ''), '') = COALESCE(NULLIF(erb_r1.friend_b, ''), '') THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_count_of_self_marriages
+-- Field: Reasoning.CountOfSelfMarriages
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_self_marriages(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM marriages erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN COALESCE(NULLIF(erb_r1.partner_a, ''), '') = COALESCE(NULLIF(erb_r1.partner_b, ''), '') THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_count_of_reversed_parenthoods
+-- Field: Reasoning.CountOfReversedParenthoods
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_reversed_parenthoods(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM parenthoods erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_parenthoods_parent_of_holds(erb_r1.parenthood_id), FALSE) AND COALESCE(COALESCE((calc_parenthoods_reverse_row_count(erb_r1.parenthood_id))::NUMERIC, 0) > 0, FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.parent, ''), '') <> COALESCE(NULLIF(erb_r1.child, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_count_of_self_parenthoods
+-- Field: Reasoning.CountOfSelfParenthoods
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_self_parenthoods(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM parenthoods erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_parenthoods_parent_of_holds(erb_r1.parenthood_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.parent, ''), '') = COALESCE(NULLIF(erb_r1.child, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_count_of_big_schools
+-- Field: Reasoning.CountOfBigSchools
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_big_schools(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(erb_r1.individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(erb_r1.individual_id), 0) > COALESCE(calc_individuals_big_school_more_than(erb_r1.individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_reasoning_is_consistent
 -- Field: Reasoning.IsConsistent
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -392,7 +472,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_is_consistent(p_reasoning_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (COALESCE((calc_reasoning_count_of_contradictions(p_reasoning_id))::NUMERIC, 0) = 0)::boolean;
+  SELECT ((COALESCE(COALESCE((calc_reasoning_count_of_contradictions(p_reasoning_id))::NUMERIC, 0) = 0, FALSE) AND COALESCE(COALESCE((calc_reasoning_count_of_axiom_violations(p_reasoning_id))::NUMERIC, 0) = 0, FALSE)));
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_count_of_pending_ancestries
@@ -567,6 +647,17 @@ RETURNS TEXT AS $$
   SELECT (SELECT role::text FROM role_records WHERE role_record_id = calc_individuals_current_role_record(p_individual_id));
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_big_school_more_than
+-- Field: Individuals.BigSchoolMoreThan
+-- Type: lookup | DataType: integer | Returns: INTEGER
+-- Lookup: BigSchoolMoreThan from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_big_school_more_than(p_individual_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT big_school_more_than::integer FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
+$$ LANGUAGE sql STABLE;
+
 -- get_reasoning_label
 -- Helper function: Get Label from Reasoning by ReasoningId
 -- Used for join-free cross-table references in aggregations
@@ -574,6 +665,15 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_reasoning_label(p_reasoning_id TEXT)
 RETURNS TEXT AS $$
   SELECT (SELECT label FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_big_school_more_than
+-- Helper function: Get BigSchoolMoreThan from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_big_school_more_than(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT big_school_more_than FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_reasoning_inverse_is_on
@@ -1106,6 +1206,56 @@ RETURNS INTEGER AS $$
   SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_stated_friend_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_mirrored_friend_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_is_big_school
+-- Field: Individuals.IsBigSchool
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_big_school(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(p_individual_id), 0) > COALESCE(calc_individuals_big_school_more_than(p_individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_individuals_big_school_enrollment_count
+-- Field: Individuals.BigSchoolEnrollmentCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_big_school_enrollment_count(p_individual_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM enrollments erb_r1 WHERE student = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (SELECT calc_individuals_is_big_school(individual_id) FROM individuals WHERE individual_id = erb_r1.school)))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_individuals_attends_big_school
+-- Field: Individuals.AttendsBigSchool
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_attends_big_school(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN COALESCE((calc_individuals_big_school_enrollment_count(p_individual_id))::NUMERIC, 0) > 0 THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_individuals_is_student
+-- Field: Individuals.IsStudent
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_student(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_individuals_is_person(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_role(p_individual_id), '') = 'Student', FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_individuals_is_person_and_school
+-- Field: Individuals.IsPersonAndSchool
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_person_and_school(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_individuals_is_person(p_individual_id), FALSE) AND COALESCE(calc_individuals_is_school(p_individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
 -- calc_parenthoods_parent_label
 -- Field: Parenthoods.ParentLabel
 -- Type: lookup | DataType: string | Returns: TEXT
@@ -1195,15 +1345,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_individuals_is_asserted_school(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (SELECT is_asserted_school FROM individuals WHERE individual_id = p_individual_id);
-$$ LANGUAGE sql STABLE;
-
--- get_individuals_is_asserted_student
--- Helper function: Get IsAssertedStudent from Individuals by IndividualId
--- Used for join-free cross-table references in aggregations
-
-CREATE OR REPLACE FUNCTION get_individuals_is_asserted_student(p_individual_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_asserted_student FROM individuals WHERE individual_id = p_individual_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_individuals_age
@@ -1335,6 +1476,36 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_parenthoods_disjoint_is_on(p_parenthood_id), FALSE) AND COALESCE(calc_parenthoods_parent_of_holds(p_parenthood_id), FALSE) AND COALESCE(calc_parenthoods_parent_is_spouse_of_child(p_parenthood_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
+-- calc_parenthoods_is_self_link
+-- Field: Parenthoods.IsSelfLink
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_parenthoods_is_self_link(p_parenthood_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_parenthoods_parent_of_holds(p_parenthood_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(parent, '') FROM parenthoods WHERE parenthood_id = p_parenthood_id), '') = COALESCE((SELECT NULLIF(child, '') FROM parenthoods WHERE parenthood_id = p_parenthood_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parenthoods_reverse_row_count
+-- Field: Parenthoods.ReverseRowCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_parenthoods_reverse_row_count(p_parenthood_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM parenthoods erb_r1 WHERE ((SELECT (CONCAT(NULLIF(erb_r1.parent, ''), '|', NULLIF(erb_r1.child, '')))::text))::text = (SELECT calc_parenthoods_child_parent_key(p_parenthood_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated_as_parent_of, FALSE), FALSE) OR COALESCE((COALESCE(calc_parenthoods_inverse_is_on(erb_r1.parenthood_id), FALSE) AND COALESCE(COALESCE(erb_r1.is_stated_as_child_of, FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parenthoods_is_reversed
+-- Field: Parenthoods.IsReversed
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_parenthoods_is_reversed(p_parenthood_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_parenthoods_parent_of_holds(p_parenthood_id), FALSE) AND COALESCE(COALESCE((calc_parenthoods_reverse_row_count(p_parenthood_id))::NUMERIC, 0) > 0, FALSE) AND COALESCE(COALESCE((SELECT NULLIF(parent, '') FROM parenthoods WHERE parenthood_id = p_parenthood_id), '') <> COALESCE((SELECT NULLIF(child, '') FROM parenthoods WHERE parenthood_id = p_parenthood_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
 -- calc_marriages_partner_a_label
 -- Field: Marriages.PartnerALabel
 -- Type: lookup | DataType: string | Returns: TEXT
@@ -1456,6 +1627,16 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_marriages_mirror_sentence(p_marriage_id TEXT)
 RETURNS TEXT AS $$
   SELECT (CONCAT(calc_marriages_partner_b_label(p_marriage_id), ' is spouse of ', calc_marriages_partner_a_label(p_marriage_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_marriages_is_self_link
+-- Field: Marriages.IsSelfLink
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_marriages_is_self_link(p_marriage_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN COALESCE((SELECT NULLIF(partner_a, '') FROM marriages WHERE marriage_id = p_marriage_id), '') = COALESCE((SELECT NULLIF(partner_b, '') FROM marriages WHERE marriage_id = p_marriage_id), '') THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_friendships_friend_a_label
@@ -1581,6 +1762,16 @@ RETURNS TEXT AS $$
   SELECT (CONCAT(calc_friendships_friend_b_label(p_friendship_id), ' is friend of ', calc_friendships_friend_a_label(p_friendship_id)))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_friendships_is_self_link
+-- Field: Friendships.IsSelfLink
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_friendships_is_self_link(p_friendship_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN COALESCE((SELECT NULLIF(friend_a, '') FROM friendships WHERE friendship_id = p_friendship_id), '') = COALESCE((SELECT NULLIF(friend_b, '') FROM friendships WHERE friendship_id = p_friendship_id), '') THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
 -- calc_enrollments_student_label
 -- Field: Enrollments.StudentLabel
 -- Type: lookup | DataType: string | Returns: TEXT
@@ -1601,6 +1792,17 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_enrollments_school_label(p_enrollment_id TEXT)
 RETURNS TEXT AS $$
   SELECT (SELECT label::text FROM individuals WHERE individual_id = (SELECT school FROM enrollments WHERE enrollment_id = p_enrollment_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_enrollments_school_is_big
+-- Field: Enrollments.SchoolIsBig
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: IsBigSchool from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_enrollments_school_is_big(p_enrollment_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT calc_individuals_is_big_school(individual_id) FROM individuals WHERE individual_id = (SELECT school FROM enrollments WHERE enrollment_id = p_enrollment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_enrollments_name

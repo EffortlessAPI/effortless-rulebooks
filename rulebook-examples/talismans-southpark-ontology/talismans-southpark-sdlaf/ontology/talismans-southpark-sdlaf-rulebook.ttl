@@ -31,9 +31,14 @@ explainer:School a owl:Class ;
     rdfs:label "School" ;
     rdfs:subClassOf schema:School .
 
+southpark:BigSchool a owl:Class ;
+    rdfs:label "BigSchool" .
+
+southpark:BigSchoolStudent a owl:Class ;
+    rdfs:label "BigSchoolStudent" .
+
 southpark:Student a owl:Class ;
-    rdfs:label "Student" ;
-    rdfs:subClassOf explainer:Person .
+    rdfs:label "Student" .
 
 # Properties
 
@@ -71,8 +76,7 @@ southpark:isGrandparentOf a owl:ObjectProperty ;
     owl:propertyChainAxiom ( southpark:isParentOf southpark:isParentOf ) .
 
 southpark:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;
-    rdfs:label "is ancestor of" ;
-    rdfs:subPropertyOf rel:ancestorOf .
+    rdfs:label "is ancestor of" .
 
 explainer:hasGradeLevel a owl:DatatypeProperty ;
     rdfs:label "has grade level" ;
@@ -98,8 +102,10 @@ explainer:SouthParkElementary rdfs:seeAlso <https://southpark.fandom.com/wiki/So
 
 explainer:Person erb:derivedFrom "ERBFields Individuals.IsAssertedPerson" .
 explainer:School erb:derivedFrom "ERBFields Individuals.IsAssertedSchool" .
-southpark:Student erb:derivedFrom "ERBFields Individuals.IsAssertedStudent" .
 southpark:hasAge erb:derivedFrom "ERBFields Individuals.Age" .
+southpark:BigSchool erb:derivedFrom "ERBFields Individuals.IsBigSchool" .
+southpark:BigSchoolStudent erb:derivedFrom "ERBFields Individuals.AttendsBigSchool" .
+southpark:Student erb:derivedFrom "ERBFields Individuals.IsStudent" .
 southpark:isParentOf erb:derivedFrom "ERBTables Parenthoods: a relationship table" .
 southpark:isChildOf erb:derivedFrom "ERBTables Parenthoods: a relationship table" .
 southpark:isSpouseOf erb:derivedFrom "ERBTables Marriages: a relationship table" .
@@ -123,7 +129,6 @@ foaf:Person a owl:Class .
 schema:Person a owl:Class .
 schema:School a owl:Class .
 foaf:age a owl:DatatypeProperty .
-rel:ancestorOf a owl:ObjectProperty .
 rel:friendOf a owl:ObjectProperty .
 rel:spouseOf a owl:ObjectProperty .
 foaf:knows a owl:ObjectProperty .

@@ -3583,9 +3583,6 @@ INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, voc
 VALUES ('isFriendOf~rel:friendOf', NULL, 'isFriendOf', 'rdfs:subPropertyOf', 'rel', 'friendOf', 16) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('isAncestorOf~rel:ancestorOf', NULL, 'isAncestorOf', 'rdfs:subPropertyOf', 'rel', 'ancestorOf', 17) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
-
-INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
 VALUES ('hasAge~foaf:age', NULL, 'hasAge', 'rdfs:subPropertyOf', 'foaf', 'age', 18) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
@@ -4678,7 +4675,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('incomplete-note', 'The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('rules-added-note', 'Two more rules, added by this rebuild. Her page has the five above.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('rules-added-note', 'Three more rules, added by this rebuild. Her page has the five above.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('focus-descendants', 'descendants') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
