@@ -615,7 +615,7 @@ domain and range), and wiring that fed an earlier stratum gave a wrong answer in
 - **A link to a class.** Her page lets a class name (Person) be typed as an ordinary name.
   Here that fact is stored and shown (and written to the OWL file, where a class used as an
   individual is a pun), but no rule concludes anything from it; her page and HermiT do.
-- **Two more rules, one more property, and links to other vocabularies**, each marked as an
+- **Three more rules, one more property, and links to other vocabularies**, each marked as an
   addition and switched off until a reader turns it on (see
   [What this rebuild added](#what-this-rebuild-added-to-her-ontology)).
 - **Her Turtle file.** Her page offers a small model of its classes, role and grade as Turtle.
