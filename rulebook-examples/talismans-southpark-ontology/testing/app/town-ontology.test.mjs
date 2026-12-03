@@ -72,6 +72,9 @@ test('the town as an ontology, in the page: the tab draws the properties and a c
     await page.run(`document.querySelector('#tabs [data-tab="ontology"]').click()`);
     await page.until(`document.querySelectorAll('#ontology-terms li').length >= 10`, 'a line per property');
     assert.match(await page.run(`document.querySelector('#ontology-terms').textContent`), /inverse of/);
+    // .fx is the explainer's class for a formula (monospace): a chip of ours named so was drawn as code (2026-12-02)
+    assert.equal(await page.run(`document.querySelectorAll('#tab-ontology .fx').length`), 0, 'no chip carries the explainer\'s .fx class');
+    assert.match(await page.run(`getComputedStyle(document.querySelector('#ontology-terms .chip.functional')).fontFamily`), /^(?!.*mono)/i, 'the functional chip is in the page\'s own type');
     assert.match(await page.run(`document.querySelector('#ontology-worlds').textContent`), /attends/);
     await page.run(`document.querySelector('[data-ask-case="disjoint-contradiction"]').click()`);
     await page.until(`/Inconsistent/.test(document.querySelector('[data-case-id="disjoint-contradiction"] .case-answer').textContent)`, 'the case says the town would be inconsistent');
