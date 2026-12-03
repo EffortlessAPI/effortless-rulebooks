@@ -239,3 +239,9 @@ ul.rules li.rules-added { grid-column: 1 / -1; margin-top: 4px; padding-top: 8px
 .two-worlds { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
 .lesson { font-style: italic; }
 li.bad { color: var(--alarm); }
+
+/* Tab 5, the end of the line: the town as OWL and SHACL. The same cards as the town's page, one column of reading. */
+body.owl .owl-page { margin: 0 0 14px; padding: 0 18px; }
+body.owl .owl-files { margin: 0 18px 14px; }
+body.owl .owl-files { padding: 16px; }
+body.owl pre.turtle { max-height: 60vh; overflow: auto; font-size: 0.8rem; background: var(--owl-soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }

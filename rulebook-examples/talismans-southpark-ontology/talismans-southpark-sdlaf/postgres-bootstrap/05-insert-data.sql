@@ -1030,10 +1030,10 @@ VALUES ('properties', 'properties', NULL, NULL, NULL, 'OtherProperties', NULL, '
 -- PageTexts: The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
 -- ----------------------------------------------------------------------------
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('title', 'South Park, as a model') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('title', 'South Park, from the other side of the coin') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('lede', 'The same facts as Talisman''s explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology''s tables change with it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('lede', 'The same town as Talisman''s explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('engine-label', 'Computed by') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -1408,9 +1408,6 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('grid-candidates', '{count} candidate rows') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('tab-ontology', 'The town as an ontology') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('ontology-hint', 'The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town''s own rows about them, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -1535,6 +1532,15 @@ VALUES ('link-remove', 'Remove this link') ON CONFLICT (page_text_id) DO UPDATE 
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('link-cancel', 'Cancel') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-title', 'The end of the line: the town as OWL and SHACL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-lede', 'The same town, written by the build from its rulebook: OWL 2 for what a reasoner may conclude in an open world, SHACL for what must be checked against the rows in hand. Nobody writes these files; change the town and they follow.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('owl-files-title', 'The files themselves') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- ERBTables: The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts).

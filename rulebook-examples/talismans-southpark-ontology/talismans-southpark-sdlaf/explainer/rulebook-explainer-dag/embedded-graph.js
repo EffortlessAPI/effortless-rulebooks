@@ -800,8 +800,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Text", "datatype": "string", "type": "raw", "nullable": false, "Description": "The words."}
     ],
     "data": [
-      {"PageTextId": "title", "Text": "South Park, as a model"},
-      {"PageTextId": "lede", "Text": "The same facts as Talisman's explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it."},
+      {"PageTextId": "title", "Text": "South Park, from the other side of the coin"},
+      {"PageTextId": "lede", "Text": "The same town as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it."},
       {"PageTextId": "engine-label", "Text": "Computed by"},
       {"PageTextId": "engine-ms", "Text": "{ms} ms"},
       {"PageTextId": "compare", "Text": "Compare the engines"},
@@ -926,7 +926,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "incomplete-note", "Text": "Not finished: {count} {what}. The rules are applied six times over and these need more. What is shown is right; the list is not complete."},
       {"PageTextId": "group-Ancestries", "Text": "Family"},
       {"PageTextId": "grid-candidates", "Text": "{count} candidate rows"},
-      {"PageTextId": "tab-ontology", "Text": "The town as an ontology"},
       {"PageTextId": "ontology-hint", "Text": "The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town's own rows about them, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once."},
       {"PageTextId": "ontology-download-owl", "Text": "Download the town as OWL (Turtle)"},
       {"PageTextId": "ontology-download-shacl", "Text": "Download its SHACL checks"},
@@ -968,7 +967,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "link-menu-title", "Text": "What is {s} to {o}?"},
       {"PageTextId": "link-change-title", "Text": "{sentence}: change it to"},
       {"PageTextId": "link-remove", "Text": "Remove this link"},
-      {"PageTextId": "link-cancel", "Text": "Cancel"}
+      {"PageTextId": "link-cancel", "Text": "Cancel"},
+      {"PageTextId": "owl-title", "Text": "The end of the line: the town as OWL and SHACL"},
+      {"PageTextId": "owl-lede", "Text": "The same town, written by the build from its rulebook: OWL 2 for what a reasoner may conclude in an open world, SHACL for what must be checked against the rows in hand. Nobody writes these files; change the town and they follow."},
+      {"PageTextId": "owl-files-title", "Text": "The files themselves"}
     ]
   },
   "ERBTables": {
@@ -7054,4 +7056,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "2ff6a51271d0741d" };
+}, stamp: "98225ce9adc74ffb" };

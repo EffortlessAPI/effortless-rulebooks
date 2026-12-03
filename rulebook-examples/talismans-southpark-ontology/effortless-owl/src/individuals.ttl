@@ -9419,17 +9419,17 @@ talismans-south-park-ontology-explainer:jsonfile-behind-folded a talismans-south
 talismans-south-park-ontology-explainer:step-label a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-label" ;
     talismans-south-park-ontology-explainer:pageTextId "step-label" ;
-    talismans-south-park-ontology-explainer:text "One town, four ways:" .
+    talismans-south-park-ontology-explainer:text "One town, two sides of one coin:" .
 
 talismans-south-park-ontology-explainer:step-1 a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-1" ;
     talismans-south-park-ontology-explainer:pageTextId "step-1" ;
-    talismans-south-park-ontology-explainer:text "1 · Talisman's explainer" .
+    talismans-south-park-ontology-explainer:text "Talisman's explainer" .
 
 talismans-south-park-ontology-explainer:step-1-hint a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-1-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "step-1-hint" ;
-    talismans-south-park-ontology-explainer:text "Talisman's page, rebuilt on the rulebook: hover a dotted value for the rule behind it." .
+    talismans-south-park-ontology-explainer:text "One side of the coin: Talisman's page, rebuilt on the rulebook. Hover a dotted value for the rule behind it." .
 
 talismans-south-park-ontology-explainer:step-2 a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-2" ;
@@ -9444,7 +9444,7 @@ talismans-south-park-ontology-explainer:step-2-hint a talismans-south-park-ontol
 talismans-south-park-ontology-explainer:step-3 a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-3" ;
     talismans-south-park-ontology-explainer:pageTextId "step-3" ;
-    talismans-south-park-ontology-explainer:text "3 · The concept form" .
+    talismans-south-park-ontology-explainer:text "1 · The concept form" .
 
 talismans-south-park-ontology-explainer:step-3-hint a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-3-hint" ;
@@ -9714,17 +9714,17 @@ talismans-south-park-ontology-explainer:jsonfile-heading-sdlaf a talismans-south
 talismans-south-park-ontology-explainer:step-4 a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-4" ;
     talismans-south-park-ontology-explainer:pageTextId "step-4" ;
-    talismans-south-park-ontology-explainer:text "4 · The town as a model" .
+    talismans-south-park-ontology-explainer:text "The town: a rulebook" .
 
 talismans-south-park-ontology-explainer:step-4-hint a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-4-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "step-4-hint" ;
-    talismans-south-park-ontology-explainer:text "The same facts as people, families and schools, with everything that follows about each." .
+    talismans-south-park-ontology-explainer:text "The other side of the coin: the same town, said only as what it is (people, families, schools), with everything that follows about each." .
 
 talismans-south-park-ontology-explainer:step-1-short a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-1-short" ;
     talismans-south-park-ontology-explainer:pageTextId "step-1-short" ;
-    talismans-south-park-ontology-explainer:text "1 · Explainer" .
+    talismans-south-park-ontology-explainer:text "Explainer" .
 
 talismans-south-park-ontology-explainer:step-2-short a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-2-short" ;
@@ -9734,12 +9734,42 @@ talismans-south-park-ontology-explainer:step-2-short a talismans-south-park-onto
 talismans-south-park-ontology-explainer:step-3-short a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-3-short" ;
     talismans-south-park-ontology-explainer:pageTextId "step-3-short" ;
-    talismans-south-park-ontology-explainer:text "3 · Concepts" .
+    talismans-south-park-ontology-explainer:text "1 · Concepts" .
 
 talismans-south-park-ontology-explainer:step-4-short a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-4-short" ;
     talismans-south-park-ontology-explainer:pageTextId "step-4-short" ;
-    talismans-south-park-ontology-explainer:text "4 · Model" .
+    talismans-south-park-ontology-explainer:text "The town" .
+
+talismans-south-park-ontology-explainer:step-5 a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-5" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-5" ;
+    talismans-south-park-ontology-explainer:text "3 · OWL and SHACL" .
+
+talismans-south-park-ontology-explainer:step-5-short a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-5-short" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-5-short" ;
+    talismans-south-park-ontology-explainer:text "3 · OWL" .
+
+talismans-south-park-ontology-explainer:step-5-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-5-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-5-hint" ;
+    talismans-south-park-ontology-explainer:text "The end of the line: the town written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes." .
+
+talismans-south-park-ontology-explainer:step-down-label a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-down-label" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-down-label" ;
+    talismans-south-park-ontology-explainer:text "Down the line:" .
+
+talismans-south-park-ontology-explainer:flip a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "flip" ;
+    talismans-south-park-ontology-explainer:pageTextId "flip" ;
+    talismans-south-park-ontology-explainer:text "Flip" .
+
+talismans-south-park-ontology-explainer:flip-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "flip-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "flip-hint" ;
+    talismans-south-park-ontology-explainer:text "Turn the coin over: the same town, from the other side." .
 
 talismans-south-park-ontology-explainer:step-changed a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-changed" ;
@@ -9784,7 +9814,7 @@ talismans-south-park-ontology-explainer:peek-redrawn a talismans-south-park-onto
 talismans-south-park-ontology-explainer:peek-open-tab a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "peek-open-tab" ;
     talismans-south-park-ontology-explainer:pageTextId "peek-open-tab" ;
-    talismans-south-park-ontology-explainer:text "Open it as tab 1" .
+    talismans-south-park-ontology-explainer:text "Open Talisman's explainer" .
 
 talismans-south-park-ontology-explainer:back-to a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "back-to" ;

@@ -3187,12 +3187,12 @@ south-park-ontology-in-sdlaf:Randy-isSpouseOf-Sharon a south-park-ontology-in-sd
 south-park-ontology-in-sdlaf:title a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "title" ;
     south-park-ontology-in-sdlaf:pageTextId "title" ;
-    south-park-ontology-in-sdlaf:text "South Park, as a model" .
+    south-park-ontology-in-sdlaf:text "South Park, from the other side of the coin" .
 
 south-park-ontology-in-sdlaf:lede a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "lede" ;
     south-park-ontology-in-sdlaf:pageTextId "lede" ;
-    south-park-ontology-in-sdlaf:text "The same facts as Talisman's explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it." .
+    south-park-ontology-in-sdlaf:text "The same town as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it." .
 
 south-park-ontology-in-sdlaf:engine-label a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "engine-label" ;
@@ -3814,11 +3814,6 @@ south-park-ontology-in-sdlaf:grid-candidates a south-park-ontology-in-sdlaf:Page
     south-park-ontology-in-sdlaf:pageTextId "grid-candidates" ;
     south-park-ontology-in-sdlaf:text "{count} candidate rows" .
 
-south-park-ontology-in-sdlaf:tab-ontology a south-park-ontology-in-sdlaf:PageTexts ;
-    erb:key "tab-ontology" ;
-    south-park-ontology-in-sdlaf:pageTextId "tab-ontology" ;
-    south-park-ontology-in-sdlaf:text "The town as an ontology" .
-
 south-park-ontology-in-sdlaf:ontology-hint a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-hint" ;
     south-park-ontology-in-sdlaf:pageTextId "ontology-hint" ;
@@ -4028,6 +4023,21 @@ south-park-ontology-in-sdlaf:link-cancel a south-park-ontology-in-sdlaf:PageText
     erb:key "link-cancel" ;
     south-park-ontology-in-sdlaf:pageTextId "link-cancel" ;
     south-park-ontology-in-sdlaf:text "Cancel" .
+
+south-park-ontology-in-sdlaf:owl-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "owl-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "owl-title" ;
+    south-park-ontology-in-sdlaf:text "The end of the line: the town as OWL and SHACL" .
+
+south-park-ontology-in-sdlaf:owl-lede a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "owl-lede" ;
+    south-park-ontology-in-sdlaf:pageTextId "owl-lede" ;
+    south-park-ontology-in-sdlaf:text "The same town, written by the build from its rulebook: OWL 2 for what a reasoner may conclude in an open world, SHACL for what must be checked against the rows in hand. Nobody writes these files; change the town and they follow." .
+
+south-park-ontology-in-sdlaf:owl-files-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "owl-files-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "owl-files-title" ;
+    south-park-ontology-in-sdlaf:text "The files themselves" .
 
 # === Individuals: Parenthoods ===
 
