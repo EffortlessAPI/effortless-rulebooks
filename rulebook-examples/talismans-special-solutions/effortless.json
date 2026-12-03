@@ -129,8 +129,8 @@
       "RelativePath": "/effortless-typescript",
       "CommandLine": "rulebook-to-typescript -i ../effortless-rulebook/talismans-special-solutions-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0616",
-      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-02-0616-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.03.1205",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-1205-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,
