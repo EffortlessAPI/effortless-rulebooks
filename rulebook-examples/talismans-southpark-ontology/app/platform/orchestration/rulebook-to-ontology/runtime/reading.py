@@ -6,6 +6,7 @@ Given the OWL and the SHACL shapes rulebook-to-ontology wrote:
 * ``concluded``: what OWL 2 RL entails about the individuals that is not stated (the W3C OWL 2 RL rules, run by
   the owlrl package): class memberships and links. Nothing is concluded from something being absent.
 * ``closed``: the SHACL violations over the data as stated (no inference): what a database would call an error.
+  Each names its focus node, path and value (when the check has one), and says in words what was expected.
 * ``closed_after_reasoning``: the SHACL violations once the OWL 2 RL conclusions are added: a check the open-world
   reading satisfies is no longer a violation.
 * ``consistent`` and ``contradictions``: whether the OWL 2 RL rules that end in "false" fired (owl:Nothing, a
@@ -63,6 +64,7 @@ def readings(turtle: str, shapes: str) -> dict:
         for result in report.subjects(RDF.type, URIRef(sh + "ValidationResult")):
             out.append({"focus": name(report.value(result, URIRef(sh + "focusNode"))),
                         "path": name(report.value(result, URIRef(sh + "resultPath"))),
+                        "value": name(report.value(result, URIRef(sh + "value"))) if report.value(result, URIRef(sh + "value")) is not None else "",
                         "message": str(report.value(result, URIRef(sh + "resultMessage")) or "")})
         return sorted(out, key=lambda v: (v["path"], v["focus"]))
 
