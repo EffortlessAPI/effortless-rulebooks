@@ -796,7 +796,7 @@
     }).join('')}</ul><p class="hint">${esc(T('onto-edit-hint'))}</p>`;
     const r = O.reading;
     const fact = (c) => `<li>${esc(c.subject)} <i>${esc(c.property)}</i> ${esc(c.object)}</li>`;
-    const violation = (v) => `<li class="bad">${esc(v.focus)} <i>${esc(v.path)}</i>: ${esc(v.message)}</li>`;
+    const violation = (v) => `<li class="bad">${esc(v.focus)} <i>${esc(v.path)}</i>${v.value ? ` ${esc(v.value)}` : ''}: ${esc(v.message)}</li>`;
     $('ontology-worlds').innerHTML =
       `<h3>${esc(T('world-open'))}</h3><p>${esc(T(r.consistent ? 'world-consistent' : 'world-inconsistent', { count: r.concluded_count }))}</p>` +
       (r.contradictions.length ? `<ul class="rows">${r.contradictions.map((c) => `<li class="bad">${esc(c)}</li>`).join('')}</ul>` : '') +
@@ -816,7 +816,7 @@
     const A = await api('POST', '/api/sdlaf/ontology/case', { case: id });
     const list = (items, show) => (items.length ? `<ul class="rows">${items.map((x) => `<li>${esc(show(x))}</li>`).join('')}</ul>` : `<p class="hint">${esc(T('case-nothing'))}</p>`);
     const fact = (c) => `${c.subject} ${c.property} ${c.object}`;
-    const violation = (v) => `${v.focus} ${v.path}: ${v.message}`;
+    const violation = (v) => `${v.focus} ${v.path}${v.value ? ` ${v.value}` : ''}: ${v.message}`;
     box.innerHTML =
       (A.edits.length ? `<p class="hint">${esc(T('case-edits', { count: A.edits.length }))}</p><pre>${esc(JSON.stringify(A.edits, null, 1))}</pre>` : `<p class="hint">${esc(T('case-as-is'))}</p>`) +
       `<div class="two-worlds"><section><h4>${esc(T('world-open'))}</h4><p>${esc(A.case.OpenWorldSays)}</p>` +

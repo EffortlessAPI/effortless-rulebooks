@@ -35,6 +35,7 @@ test('the town as an ontology: her property kinds come from the town, and the tw
     assert.ok(O.reading.consistent);
     assert.deepEqual(O.reading.closed.map((v) => v.path), ['explainer:attends'], 'closed world: South Park Elementary is not STATED to be a school');
     assert.deepEqual(O.reading.closed_after_reasoning, [], 'open world: the range of attends makes it one');
+    assert.match(`${O.reading.closed[0].value}: ${O.reading.closed[0].message}`, /SouthParkElementary: what attends links to must be a School$/, 'the check names the value and says what it expected, in words');
 
     const ask = (c) => app.api('POST', '/api/sdlaf/ontology/case', { case: c });
     const grades = await ask('two-grades');

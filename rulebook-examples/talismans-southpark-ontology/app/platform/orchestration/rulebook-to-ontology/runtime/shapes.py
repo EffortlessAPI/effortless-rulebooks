@@ -47,25 +47,30 @@ def to_shacl(rulebook: dict, namespace: str | None = None, stated: bool = False)
         pid, kind = p["PropertyId"], p["PropertyKind"]
         if pid == o.type_pid or kind not in ("object", "datatype"):
             continue
-        constraints = [f"sh:path {term(o.property_iri[pid])}"]
+        path = f"sh:path {term(o.property_iri[pid])}"
+        label = p.get("Label") or pid
+        # One property shape per constraint, each with its own message in words, so a violation says what was
+        # expected ("what attends links to must be a School"), not which constraint component fired.
+        checks = []
         if kind == "datatype":
             datatype = o.datatype(pid)
-            constraints.append(f"sh:datatype {oo.OWL_DATATYPE.get(datatype, datatype)}")
+            owl_datatype = oo.OWL_DATATYPE.get(datatype, datatype)
+            checks.append((f"sh:datatype {owl_datatype}", f"{label} must hold a value of type {owl_datatype}"))
         elif not of._blank(p.get("RangeClass")):
-            constraints.append(f"sh:class {term(o.thing_iri[p['RangeClass']])}")
+            checks.append((f"sh:class {term(o.thing_iri[p['RangeClass']])}", f"what {label} links to must be a {p['RangeClass']}"))
         if p.get("HasOneCurrentValue") is True:
-            constraints.append("sh:maxCount 1")
+            checks.append(("sh:maxCount 1", f"{label} may have one current value only"))
         if _required(p):
-            constraints.append("sh:minCount 1")
-        if len(constraints) == 1:
+            checks.append(("sh:minCount 1", f"{label} is required"))
+        if not checks:
             continue
         local = pid.replace(".", "_").replace("/", "_")
         target = (f"sh:targetClass {term(o.thing_iri[p['DomainClass']])}" if not of._blank(p.get("DomainClass"))
                   else f"sh:targetSubjectsOf {term(o.property_iri[pid])}")
-        message = f"{p.get('Label') or pid}: " + ", ".join(c.split(" ", 1)[0][3:] for c in constraints[1:])
         shapes.append(f"<{o.namespace}shape-{local}> a sh:NodeShape ;\n    {target} ;\n"
-                      f"    sh:property [\n        " + " ;\n        ".join(constraints)
-                      + f" ;\n        sh:message {oo._string(message)}\n    ] .\n")
+                      + " ;\n".join(f"    sh:property [\n        {path} ;\n        {constraint} ;\n        sh:message {oo._string(message)}\n    ]"
+                                     for constraint, message in checks)
+                      + " .\n")
     header = (f"# {o.meta.get('model_title') or o.meta.get('title') or rulebook.get('Name') or 'An ontology'}: the checks over the data it holds (SHACL)\n"
               f"# Generated from the rulebook by rulebook-to-ontology. Change the rulebook, not this file.\n")
     prefixes = "".join(f"@prefix {prefix}: <{ns}> .\n" for prefix, ns in o.prefixes) + f"@prefix sh: <{SH}> .\n"

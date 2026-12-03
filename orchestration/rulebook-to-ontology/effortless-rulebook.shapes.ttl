@@ -13,9 +13,17 @@
     sh:property [
         sh:path <urn:effortless:a1-effortless-init-sample#HelloWhos.HelloWhoId> ;
         sh:datatype xsd:string ;
+        sh:message "HelloWhoId must hold a value of type xsd:string"
+    ] ;
+    sh:property [
+        sh:path <urn:effortless:a1-effortless-init-sample#HelloWhos.HelloWhoId> ;
         sh:maxCount 1 ;
+        sh:message "HelloWhoId may have one current value only"
+    ] ;
+    sh:property [
+        sh:path <urn:effortless:a1-effortless-init-sample#HelloWhos.HelloWhoId> ;
         sh:minCount 1 ;
-        sh:message "HelloWhoId: datatype, maxCount, minCount"
+        sh:message "HelloWhoId is required"
     ] .
 
 <urn:effortless:a1-effortless-init-sample#shape-HelloWhos_Name> a sh:NodeShape ;
@@ -23,9 +31,17 @@
     sh:property [
         sh:path <urn:effortless:a1-effortless-init-sample#HelloWhos.Name> ;
         sh:datatype xsd:string ;
+        sh:message "Name must hold a value of type xsd:string"
+    ] ;
+    sh:property [
+        sh:path <urn:effortless:a1-effortless-init-sample#HelloWhos.Name> ;
         sh:maxCount 1 ;
+        sh:message "Name may have one current value only"
+    ] ;
+    sh:property [
+        sh:path <urn:effortless:a1-effortless-init-sample#HelloWhos.Name> ;
         sh:minCount 1 ;
-        sh:message "Name: datatype, maxCount, minCount"
+        sh:message "Name is required"
     ] .
 
 <urn:effortless:a1-effortless-init-sample#shape-HelloWhos_Introduction> a sh:NodeShape ;
@@ -33,7 +49,15 @@
     sh:property [
         sh:path <urn:effortless:a1-effortless-init-sample#HelloWhos.Introduction> ;
         sh:datatype xsd:string ;
+        sh:message "Introduction must hold a value of type xsd:string"
+    ] ;
+    sh:property [
+        sh:path <urn:effortless:a1-effortless-init-sample#HelloWhos.Introduction> ;
         sh:maxCount 1 ;
+        sh:message "Introduction may have one current value only"
+    ] ;
+    sh:property [
+        sh:path <urn:effortless:a1-effortless-init-sample#HelloWhos.Introduction> ;
         sh:minCount 1 ;
-        sh:message "Introduction: datatype, maxCount, minCount"
+        sh:message "Introduction is required"
     ] .

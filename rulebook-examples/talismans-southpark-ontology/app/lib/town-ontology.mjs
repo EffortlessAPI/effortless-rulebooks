@@ -67,7 +67,7 @@ export function createTownOntology({ runtimeDir, document }) {
     return copy;
   }
   const said = (c) => `${c.subject} ${c.property} ${c.object}`;
-  const shown = (v) => `${v.focus} ${v.path}: ${v.message}`;
+  const shown = (v) => `${v.focus} ${v.path}${v.value ? ` ${v.value}` : ''}: ${v.message}`;
   function difference(before, after, show) {
     const was = new Set(before.map(show)), now = new Set(after.map(show));
     return { added: after.filter((x) => !was.has(show(x))), gone: before.filter((x) => !now.has(show(x))) };
