@@ -1995,7 +1995,7 @@
       { "PageTextId": "hood-complete", "Text": "nothing left to conclude", "Name": "hood-complete" },
       { "PageTextId": "hood-incomplete", "Text": "{count} more to conclude", "Name": "hood-incomplete" },
       { "PageTextId": "incomplete-note", "Text": "The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished.", "Name": "incomplete-note" },
-      { "PageTextId": "rules-added-note", "Text": "Two more rules, added by this rebuild. Her page has the five above.", "Name": "rules-added-note" },
+      { "PageTextId": "rules-added-note", "Text": "Three more rules, added by this rebuild. Her page has the five above.", "Name": "rules-added-note" },
       { "PageTextId": "focus-descendants", "Text": "descendants", "Name": "focus-descendants" },
       { "PageTextId": "bar-reasoner", "Text": "Ask HermiT", "Name": "bar-reasoner" },
       { "PageTextId": "reasoner-button", "Text": "Write this ontology as OWL, hand it to the HermiT reasoner, and hold what it concludes against what this page concludes", "Name": "reasoner-button" },
