@@ -7615,9 +7615,9 @@
       {
         "WorldCaseId": "adding-never-retracts",
         "Title": "Adding a fact never takes one away",
-        "Question": "What if somebody new, Butters, is stated to be Kenny's friend?",
-        "Edits": "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\"}}, {\"op\": \"insert\", \"table\": \"Friendships\", \"values\": {\"FriendshipId\": \"Butters|isFriendOf|Kenny\", \"FriendA\": \"Butters\", \"FriendB\": \"Kenny\", \"Reasoning\": \"south-park\"}}]",
-        "OpenWorldSays": "Every earlier conclusion still holds, and a new one follows: Kenny is Butters's friend, because friendship is symmetric.",
+        "Question": "What if somebody new, Butters, is stated to be Stan's friend?",
+        "Edits": "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\"}}, {\"op\": \"insert\", \"table\": \"Friendships\", \"values\": {\"FriendshipId\": \"Butters|isFriendOf|Stan\", \"FriendA\": \"Butters\", \"FriendB\": \"Stan\", \"Reasoning\": \"south-park\"}}]",
+        "OpenWorldSays": "Every earlier conclusion still holds, and a new one follows: Stan is Butters's friend, because friendship is symmetric.",
         "ClosedWorldSays": "Every check that passed still passes.",
         "Lesson": "Open-world reasoning is monotonic: more facts give more conclusions, never fewer.",
         "SortOrder": 4
