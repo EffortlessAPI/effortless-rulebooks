@@ -18,7 +18,7 @@ or the file itself.
 
 A 25-minute walk through this project. It builds an ontology from an empty graph in Talisman's
 explainer, one fact and one rule at a time. Then it shows where those facts and rules are written
-down, changes the town from all four tabs, a general purpose rulebook editor and an Excel
+down, changes the town from every tab, a general purpose rulebook editor and an Excel
 workbook, and follows one change back through every tab. (It was filmed before the OWL file, the
 HermiT check and the ancestor rules below existed.) If you work with ontologies,
 [For ontologists](#for-ontologists) below says what this is in your terms, and what it is not.
@@ -34,21 +34,28 @@ python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db   #
 ./start.sh --editor                                                            # optional: the rulebook editor, http://localhost:43612 (the admin's link starts it too)
 ```
 
-## Four sides of one town
+## Two sides of one coin, and the forms down the line
 
-The app is four tabs over the same facts, from her page to the model. The header at the top of
-every page switches between them.
+Talisman's explainer and the town are two sides of one coin: the same town, seen from either side. **Flip**
+in the header turns one over to the other. After them, down the line, are the same facts in the forms an
+ontologist works in, ending at the OWL and SHACL the build writes.
 
-1. **Talisman's explainer.** Her page as she built it: the facts, the five rules, the conclusions,
-   computed from the ontology rulebook. Hover a dotted value for the rule behind it. Three rules this
-   rebuild added (Subproperty, Transitive, Subclass) are listed under hers, marked as ours and switched off.
-2. **The ontology form.** Every table of the ontology rulebook: things, properties, statements.
-3. **The concept form.** The same ontology as ordinary tables: a table per class, a table or a
+- **Talisman's explainer.** Her page as she built it: the facts, the five rules, the conclusions,
+  computed from the ontology rulebook. Hover a dotted value for the rule behind it. Three rules this
+  rebuild added (Subproperty, Transitive, Subclass) are listed under hers, marked as ours and switched off.
+- **The town: a rulebook.** The other side of the coin: the same facts said only as what the town is
+  ([talismans-southpark-sdlaf/](talismans-southpark-sdlaf/README.md)): people, parenthoods,
+  marriages, friendships and enrollments, with each rule a formula and a profile of
+  everything that follows about each person.
+
+Down the line:
+
+1. **The concept form.** The same ontology as ordinary tables: a table per class, a table or a
    column per property.
-4. **The town as a model.** The same facts held the way a business holds them
-   ([talismans-southpark-sdlaf/](talismans-southpark-sdlaf/README.md)): people, parenthoods,
-   marriages, friendships and enrollments, with each rule a formula and a profile of
-   everything that follows about each person.
+2. **The ontology form.** Every table of the ontology rulebook: things, properties, statements.
+3. **OWL and SHACL** (`/owl.html`). The town as `rulebook-to-ontology` writes it from the live rows: each
+   property with its axioms, what a reasoner concludes in the open world (OWL 2 RL), what the SHACL checks find
+   in the closed world, the town's world cases asked of both, and the two files themselves.
 
 Change a fact on any tab and the others show it; a tab that has not shown the change yet
 carries a dot. **Graph** in the header keeps her graph open beside the other tabs and draws it
@@ -573,7 +580,7 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Things` | 9 | The individuals and classes; a new name becomes a row here |
 | `Portraits`, `PortraitAliases` | 13, 32 | Her Fandom portraits and the names each answers to |
 | `Properties`, `PropertyAxioms` | 11, 5 | Her ten properties and `isAncestorOf`, and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
-| `Vocabularies`, `VocabularyLinks` | 4, 18 | The outside vocabularies, and which term IS or is linked to which of theirs |
+| `Vocabularies`, `VocabularyLinks` | 4, 17 | The outside vocabularies, and which term IS or is linked to which of theirs |
 | `Statements` | 312 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
 | `Firings` | 717 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
 | `DisjointChecks` | 42 | Every pair the disjoint rule watches |

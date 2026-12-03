@@ -4417,13 +4417,13 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-behind-folded', 'The {count} tables behind the page are one line each: pick one under Go to and it opens.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-label', 'One town, four ways:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-label', 'One town, two sides of one coin:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-1', '1 · Talisman''s explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-1', 'Talisman''s explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-1-hint', 'Talisman''s page, rebuilt on the rulebook: hover a dotted value for the rule behind it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-1-hint', 'One side of the coin: Talisman''s page, rebuilt on the rulebook. Hover a dotted value for the rule behind it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-2', '2 · The ontology form') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4432,7 +4432,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-2-hint', 'Things, properties and statements: one row per fact, as the graph draws them.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-3', '3 · The concept form') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-3', '1 · The concept form') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-3-hint', 'Ordinary tables: one per class, one per relationship, a column per value.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4594,22 +4594,40 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-heading-sdlaf', 'The model''s rulebook file') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-4', '4 · The town as a model') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-4', 'The town: a rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-4-hint', 'The same facts as people, families and schools, with everything that follows about each.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-4-hint', 'The other side of the coin: the same town, said only as what it is (people, families, schools), with everything that follows about each.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-1-short', '1 · Explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-1-short', 'Explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-2-short', '2 · Ontology') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-3-short', '3 · Concepts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-3-short', '1 · Concepts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-4-short', '4 · Model') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-4-short', 'The town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-5', '3 · OWL and SHACL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-5-short', '3 · OWL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-5-hint', 'The end of the line: the town written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-down-label', 'Down the line:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('flip', 'Flip') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('flip-hint', 'Turn the coin over: the same town, from the other side.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-changed', 'Changed since you last looked here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4636,7 +4654,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('peek-redrawn', 'Redrawn {time}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('peek-open-tab', 'Open it as tab 1') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('peek-open-tab', 'Open Talisman''s explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('back-to', 'Back to {tab}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

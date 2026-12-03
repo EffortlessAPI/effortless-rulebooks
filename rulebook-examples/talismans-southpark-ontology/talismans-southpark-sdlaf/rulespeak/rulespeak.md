@@ -557,8 +557,8 @@ _ƒ marks a computed column._
 
 | Name ƒ | Text |
 |---|---|
-| title | South Park, as a model |
-| lede | The same facts as Talisman's explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it. |
+| title | South Park, from the other side of the coin |
+| lede | The same town as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it. |
 | engine-label | Computed by |
 
 _ƒ marks a computed column._
