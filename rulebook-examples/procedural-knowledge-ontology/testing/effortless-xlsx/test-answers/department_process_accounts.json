@@ -30,7 +30,7 @@
     "resolved_at": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DepartmentProcessAccount",
     "name": "acme-engineering on production-deployment",
-    "conflicting_department": null,
+    "conflicting_department": "acme-customer-support",
     "is_awaiting_engagement": false,
     "is_conflicting_account": true,
     "is_unresolved_disagreement": true
@@ -48,7 +48,7 @@
     "resolved_at": null,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DepartmentProcessAccount",
     "name": "acme-customer-support on production-deployment",
-    "conflicting_department": null,
+    "conflicting_department": "acme-engineering",
     "is_awaiting_engagement": false,
     "is_conflicting_account": true,
     "is_unresolved_disagreement": true
@@ -66,7 +66,7 @@
     "resolved_at": "2026-04-10 20:00:00",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DepartmentProcessAccount",
     "name": "acme-plant on lockout-tagout",
-    "conflicting_department": null,
+    "conflicting_department": "acme-plant-production",
     "is_awaiting_engagement": false,
     "is_conflicting_account": true,
     "is_unresolved_disagreement": false
@@ -84,7 +84,7 @@
     "resolved_at": "2026-04-10 20:00:00",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DepartmentProcessAccount",
     "name": "acme-plant-production on lockout-tagout",
-    "conflicting_department": null,
+    "conflicting_department": "acme-plant",
     "is_awaiting_engagement": false,
     "is_conflicting_account": true,
     "is_unresolved_disagreement": false

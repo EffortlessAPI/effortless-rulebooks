@@ -24,7 +24,7 @@ import { createExplainer } from '../../app/lib/explainer.mjs';
 import { syncCandidates } from '../../app/lib/candidates.mjs';
 import { project, stated, state, outcome, createSdlaf, patterns } from '../../app/lib/sdlaf.mjs';
 import { spawnSync, execFileSync } from 'node:child_process';
-import { PROJECT, startApp, committed, committedHub } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committed, committedHub, tempDir } from '../her-app/lib.mjs';
 
 const REPO = path.resolve(PROJECT, '../..');
 const SDLAF_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
@@ -33,7 +33,7 @@ const SDLAF = process.env.SOUTHPARK_SDLAF ? path.resolve(process.env.SOUTHPARK_S
 // A folder with a copy of the ontology rulebook for an app to run on. The app copies the committed model beside it
 // by itself; a model named by SOUTHPARK_SDLAF is put there first, so the app runs on that one.
 function appFolder(name) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), name));
+  const dir = tempDir(name);
   const hubFile = path.join(dir, path.basename(HUB)), modelFile = path.join(dir, path.basename(SDLAF));
   fs.copyFileSync(HUB, hubFile);
   if (process.env.SOUTHPARK_SDLAF) fs.copyFileSync(SDLAF, modelFile);
@@ -42,7 +42,7 @@ function appFolder(name) {
 
 // Both rulebooks as temporary copies, each with its own generated TypeScript as the engine.
 function world() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-two-'));
+  const dir = tempDir('southpark-two-');
   const copy = (file) => { const to = path.join(dir, path.basename(file)); fs.copyFileSync(file, to); return to; };
   const hub = new Workspace(copy(HUB)), sdlaf = new Workspace(copy(SDLAF));
   const explainer = createExplainer({ ws: hub });
@@ -110,7 +110,9 @@ test('every rule, on its own and all together, concludes the same in both', asyn
   const rules = w.hub.rows('Rules').map((r) => r.RuleId);
   // Her five, and the two this rebuild added: a parent is an ancestor (three parents), and an ancestor of an ancestor
   // is an ancestor (alone it has nothing to start from).
-  const expected = { inverse: 3, symmetric: 2, chain: 2, domain: 1, disjoint: 0, subproperty: 3, transitive: 0 };
+  // Subclass (added 2026-12-02) concludes nothing here: her seed has no class with a broader class, and the town says
+  // its class hierarchy in ERBFields, which reaches the ontology as OWL, not as one of her rule switches.
+  const expected = { inverse: 3, symmetric: 2, chain: 2, domain: 1, disjoint: 0, subproperty: 3, transitive: 0, subclass: 0 };
   assert.deepEqual(rules.slice().sort(), Object.keys(expected).sort(), 'the rules her ontology has');
   for (const rule of rules) {
     for (const r of rules) w.explainer.switchRule(r, r === rule);
@@ -375,7 +377,7 @@ test('a change made in any view of the app shows in the others, Save keeps it as
     const added = await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { SubpropertyIsOn: true, TransitiveIsOn: true } }] });
     assert.ok(added.view.conclusions.includes('Marvin|isAncestorOf|Kenny'), 'Marvin > Randy > Shelly > Kenny: the town concludes the ancestor three parents away');
     const withAncestors = await app.api('GET', '/api/page');
-    assert.deepEqual(withAncestors.addedRules.map((r) => [r.rule_id, r.is_enabled]), [['subproperty', true], ['transitive', true]]);
+    assert.deepEqual(withAncestors.addedRules.map((r) => [r.rule_id, r.is_enabled]), [['subproperty', true], ['transitive', true], ['subclass', false]]);
     assert.ok(withAncestors.edges.some((e) => e.statement_id === 'Marvin|isAncestorOf|Kenny' && e.is_conclusion), 'and so does her graph');
     assert.equal(withAncestors.graph.count_of_conclusions, added.view.tables.Reasoning.rows[0].CountOfConclusions);
 

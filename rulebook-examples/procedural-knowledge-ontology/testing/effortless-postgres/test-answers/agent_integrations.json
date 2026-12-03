@@ -13,7 +13,7 @@
     "observed_answer_count": 1,
     "is_shadow_integration": false,
     "is_one_off_connection": true,
-    "snapshot_is_governed": false,
+    "snapshot_is_governed": null,
     "is_deployed_on_ungoverned_graph": false,
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AgentIntegration"
   },

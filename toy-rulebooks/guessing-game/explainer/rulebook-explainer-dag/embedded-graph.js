@@ -37,16 +37,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "name": "边标签",
         "datatype": "string",
-        "type": "lookup",
+        "type": "aggregation",
         "nullable": true,
-        "Description": "Multi-value display string of the child edges' values (seeded; one entry per edge, ordered by label)."
+        "Description": "The 标签 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.",
+        "formula": "=ARRAYJOIN(边!{{标签}}, 边!{{形状}}, 形状!{{形状Id}})"
       },
       {
         "name": "边长",
         "datatype": "string",
-        "type": "lookup",
+        "type": "aggregation",
         "nullable": true,
-        "Description": "Multi-value display string of the child edges' values (seeded; one entry per edge, ordered by label)."
+        "Description": "The 长度 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.",
+        "formula": "=ARRAYJOIN(边!{{长度}}, 边!{{形状}}, 形状!{{形状Id}})"
       },
       {
         "name": "边的数量",
@@ -58,9 +60,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {
         "name": "边角",
         "datatype": "string",
-        "type": "lookup",
+        "type": "aggregation",
         "nullable": true,
-        "Description": "Multi-value display string of the child edges' values (seeded; one entry per edge, ordered by label)."
+        "Description": "The 角度 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.",
+        "formula": "=ARRAYJOIN(边!{{角度}}, 边!{{形状}}, 形状!{{形状Id}})"
       },
       {
         "name": "角度总和",
@@ -501,8 +504,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "A 形状's 边标签 is an empty string.",
+        "kind": "rollup",
+        "rule": "A 形状's 边标签 is the 标签 of the matching 边, joined together.",
         "mechanical": false,
         "refs": [],
         "structure": null
@@ -510,8 +513,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "A 形状's 边长 is an empty string.",
+        "kind": "rollup",
+        "rule": "A 形状's 边长 is the 长度 of the matching 边, joined together.",
         "mechanical": false,
         "refs": [],
         "structure": null
@@ -528,8 +531,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "A 形状's 边角 is an empty string.",
+        "kind": "rollup",
+        "rule": "A 形状's 边角 is the 角度 of the matching 边, joined together.",
         "mechanical": false,
         "refs": [],
         "structure": null
@@ -671,20 +674,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "حقل «边标签» في سجل «形状» هو نص فارغ.",
+        "kind": "rollup",
+        "rule": "حقل «边标签» في سجل «形状» هو ناتج ضم قيم حقل «标签» في سجلات «边» المطابقة.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "حقل «边长» في سجل «形状» هو نص فارغ.",
+        "kind": "rollup",
+        "rule": "حقل «边长» في سجل «形状» هو ناتج ضم قيم حقل «长度» في سجلات «边» المطابقة.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -699,11 +704,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "حقل «边角» في سجل «形状» هو نص فارغ.",
+        "kind": "rollup",
+        "rule": "حقل «边角» في سجل «形状» هو ناتج ضم قيم حقل «角度» في سجلات «边» المطابقة.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -852,20 +858,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "Ein 形状: 边标签 ist eine leere Zeichenkette.",
+        "kind": "rollup",
+        "rule": "Ein 形状: 边标签 ist der 标签 der passenden 边, zusammengefügt.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状Id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "Ein 形状: 边长 ist eine leere Zeichenkette.",
+        "kind": "rollup",
+        "rule": "Ein 形状: 边长 ist der 长度 der passenden 边, zusammengefügt.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状Id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -880,11 +888,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "Ein 形状: 边角 ist eine leere Zeichenkette.",
+        "kind": "rollup",
+        "rule": "Ein 形状: 边角 ist der 角度 der passenden 边, zusammengefügt.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状Id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -1033,20 +1042,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "Un 形状: 边标签 es una cadena vacía.",
+        "kind": "rollup",
+        "rule": "Un 形状: 边标签 es el 标签 de los 边 coincidentes, unidos.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "Un 形状: 边长 es una cadena vacía.",
+        "kind": "rollup",
+        "rule": "Un 形状: 边长 es el 长度 de los 边 coincidentes, unidos.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -1061,11 +1072,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "Un 形状: 边角 es una cadena vacía.",
+        "kind": "rollup",
+        "rule": "Un 形状: 边角 es el 角度 de los 边 coincidentes, unidos.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -1214,20 +1226,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "Un 形状 : 边标签 est une chaîne vide.",
+        "kind": "rollup",
+        "rule": "Un 形状 : 边标签 est le 标签 des 边 correspondants, réunis.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "Un 形状 : 边长 est une chaîne vide.",
+        "kind": "rollup",
+        "rule": "Un 形状 : 边长 est le 长度 des 边 correspondants, réunis.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -1242,11 +1256,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "Un 形状 : 边角 est une chaîne vide.",
+        "kind": "rollup",
+        "rule": "Un 形状 : 边角 est le 角度 des 边 correspondants, réunis.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -1395,20 +1410,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "形状 का “边标签” एक खाली स्ट्रिंग है।",
+        "kind": "rollup",
+        "rule": "形状 का “边标签” मिलान करने वाले “边” के “标签” मान, आपस में जुड़े हुए है।",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "形状 का “边长” एक खाली स्ट्रिंग है।",
+        "kind": "rollup",
+        "rule": "形状 का “边长” मिलान करने वाले “边” के “长度” मान, आपस में जुड़े हुए है।",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -1423,11 +1440,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "形状 का “边角” एक खाली स्ट्रिंग है।",
+        "kind": "rollup",
+        "rule": "形状 का “边角” मिलान करने वाले “边” के “角度” मान, आपस में जुड़े हुए है।",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -1576,20 +1594,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "Untuk setiap 形状, 边标签 adalah teks kosong.",
+        "kind": "rollup",
+        "rule": "Untuk setiap 形状, 边标签 adalah nilai 标签 dari seluruh 边 yang cocok, digabungkan menjadi satu.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "Untuk setiap 形状, 边长 adalah teks kosong.",
+        "kind": "rollup",
+        "rule": "Untuk setiap 形状, 边长 adalah nilai 长度 dari seluruh 边 yang cocok, digabungkan menjadi satu.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -1604,11 +1624,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "Untuk setiap 形状, 边角 adalah teks kosong.",
+        "kind": "rollup",
+        "rule": "Untuk setiap 形状, 边角 adalah nilai 角度 dari seluruh 边 yang cocok, digabungkan menjadi satu.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -1757,20 +1778,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "Un 形状: 边标签 è una stringa vuota.",
+        "kind": "rollup",
+        "rule": "Un 形状: 边标签 è il 标签 dei 边 corrispondenti, uniti.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "Un 形状: 边长 è una stringa vuota.",
+        "kind": "rollup",
+        "rule": "Un 形状: 边长 è il 长度 dei 边 corrispondenti, uniti.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -1785,11 +1808,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "Un 形状: 边角 è una stringa vuota.",
+        "kind": "rollup",
+        "rule": "Un 形状: 边角 è il 角度 dei 边 corrispondenti, uniti.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -1938,20 +1962,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "形状の「边标签」は 空文字列 です。",
+        "kind": "rollup",
+        "rule": "形状の「边标签」は 一致する「边」の「标签」を連結したもの です。",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "形状の「边长」は 空文字列 です。",
+        "kind": "rollup",
+        "rule": "形状の「边长」は 一致する「边」の「长度」を連結したもの です。",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -1966,11 +1992,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "形状の「边角」は 空文字列 です。",
+        "kind": "rollup",
+        "rule": "形状の「边角」は 一致する「边」の「角度」を連結したもの です。",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -2119,20 +2146,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "‘形状’ 레코드의 ‘边标签’ 값은 빈 문자열입니다.",
+        "kind": "rollup",
+        "rule": "‘形状’ 레코드의 ‘边标签’ 값은 조건에 맞는 ‘边’ 레코드의 ‘标签’ 값을 모두 이어 붙인 결과입니다.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "‘形状’ 레코드의 ‘边长’ 값은 빈 문자열입니다.",
+        "kind": "rollup",
+        "rule": "‘形状’ 레코드의 ‘边长’ 값은 조건에 맞는 ‘边’ 레코드의 ‘长度’ 값을 모두 이어 붙인 결과입니다.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -2147,11 +2176,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "‘形状’ 레코드의 ‘边角’ 값은 빈 문자열입니다.",
+        "kind": "rollup",
+        "rule": "‘形状’ 레코드의 ‘边角’ 값은 조건에 맞는 ‘边’ 레코드의 ‘角度’ 값을 모두 이어 붙인 결과입니다.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -2300,20 +2330,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "Een 形状: 边标签 is een lege tekenreeks.",
+        "kind": "rollup",
+        "rule": "Een 形状: 边标签 is de 标签 van de overeenkomende 边, samengevoegd.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "Een 形状: 边长 is een lege tekenreeks.",
+        "kind": "rollup",
+        "rule": "Een 形状: 边长 is de 长度 van de overeenkomende 边, samengevoegd.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -2328,11 +2360,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "Een 形状: 边角 is een lege tekenreeks.",
+        "kind": "rollup",
+        "rule": "Een 形状: 边角 is de 角度 van de overeenkomende 边, samengevoegd.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -2481,20 +2514,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "Um 形状: 边标签 é uma cadeia vazia.",
+        "kind": "rollup",
+        "rule": "Um 形状: 边标签 é o 标签 dos 边 correspondentes, unidos.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "Um 形状: 边长 é uma cadeia vazia.",
+        "kind": "rollup",
+        "rule": "Um 形状: 边长 é o 长度 dos 边 correspondentes, unidos.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -2509,11 +2544,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "Um 形状: 边角 é uma cadeia vazia.",
+        "kind": "rollup",
+        "rule": "Um 形状: 边角 é o 角度 dos 边 correspondentes, unidos.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -2662,20 +2698,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "形状: «边标签» — это пустая строка.",
+        "kind": "rollup",
+        "rule": "形状: «边标签» — это значения «标签» подходящих записей «边», соединённые вместе.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "形状: «边长» — это пустая строка.",
+        "kind": "rollup",
+        "rule": "形状: «边长» — это значения «长度» подходящих записей «边», соединённые вместе.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -2690,11 +2728,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "形状: «边角» — это пустая строка.",
+        "kind": "rollup",
+        "rule": "形状: «边角» — это значения «角度» подходящих записей «边», соединённые вместе.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -2843,20 +2882,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "“形状” kaydının “边标签” alanı, boş metin olarak belirlenir.",
+        "kind": "rollup",
+        "rule": "“形状” kaydının “边标签” alanı, eşleşen “边” kayıtlarındaki “标签” alanı değerlerinin birleştirilmesiyle elde edilen metin olarak belirlenir.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "“形状” kaydının “边长” alanı, boş metin olarak belirlenir.",
+        "kind": "rollup",
+        "rule": "“形状” kaydının “边长” alanı, eşleşen “边” kayıtlarındaki “长度” alanı değerlerinin birleştirilmesiyle elde edilen metin olarak belirlenir.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -2871,11 +2912,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "“形状” kaydının “边角” alanı, boş metin olarak belirlenir.",
+        "kind": "rollup",
+        "rule": "“形状” kaydının “边角” alanı, eşleşen “边” kayıtlarındaki “角度” alanı değerlerinin birleştirilmesiyle elde edilen metin olarak belirlenir.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -3024,20 +3066,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "Trường “边标签” của mỗi 形状 là chuỗi rỗng.",
+        "kind": "rollup",
+        "rule": "Trường “边标签” của mỗi 形状 là các giá trị của trường “标签” trên những 边 tương ứng, được nối lại với nhau.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "Trường “边长” của mỗi 形状 là chuỗi rỗng.",
+        "kind": "rollup",
+        "rule": "Trường “边长” của mỗi 形状 là các giá trị của trường “长度” trên những 边 tương ứng, được nối lại với nhau.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -3052,11 +3096,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "Trường “边角” của mỗi 形状 là chuỗi rỗng.",
+        "kind": "rollup",
+        "rule": "Trường “边角” của mỗi 形状 là các giá trị của trường “角度” trên những 边 tương ứng, được nối lại với nhau.",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -3205,20 +3250,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边标签": {
         "table": "形状",
         "field": "边标签",
-        "kind": "lookup",
-        "rule": "形状的“边标签”为 空字符串。",
+        "kind": "rollup",
+        "rule": "形状的“边标签”为 匹配的“边”的“标签”连接后的结果。",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(标签, 形状, 形状id)"
       },
       "形状.边长": {
         "table": "形状",
         "field": "边长",
-        "kind": "lookup",
-        "rule": "形状的“边长”为 空字符串。",
+        "kind": "rollup",
+        "rule": "形状的“边长”为 匹配的“边”的“长度”连接后的结果。",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(长度, 形状, 形状id)"
       },
       "形状.边的数量": {
         "table": "形状",
@@ -3233,11 +3280,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "形状.边角": {
         "table": "形状",
         "field": "边角",
-        "kind": "lookup",
-        "rule": "形状的“边角”为 空字符串。",
+        "kind": "rollup",
+        "rule": "形状的“边角”为 匹配的“边”的“角度”连接后的结果。",
         "mechanical": false,
         "refs": [],
-        "structure": null
+        "structure": null,
+        "plain": "Arrayjoin(角度, 形状, 形状id)"
       },
       "形状.角度总和": {
         "table": "形状",
@@ -3371,4 +3419,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "边": "边"
     }
   }
-}, stamp: "c963f6871abd0e17" };
+}, stamp: "80a63438f9bf84d5" };

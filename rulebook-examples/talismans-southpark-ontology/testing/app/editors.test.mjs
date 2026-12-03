@@ -23,12 +23,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PROJECT, startApp, committed, committedHub } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committed, committedHub, tempDir } from '../her-app/lib.mjs';
 
 const SDLAF_FILE = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
 const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
 function copyOfHub() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-editors-'));
+  const dir = tempDir('southpark-editors-');
   const file = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(HUB, file);
   return file;
@@ -49,7 +49,7 @@ const asAnEditorSaves = (file, document) => {
 
 // ------------------------------------------------------------------ an editor is always a link
 test('a rulebook editor is started from the app, and one that does not start says why', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-launcher-'));
+  const dir = tempDir('southpark-launcher-');
   const ports = { ontology: 43290, concept: 43291 };
   // The stand-in for ./start.sh: it notes how it was called; --concept-editor answers on the
   // concept editor's port after a moment and then stays (the real one follows the container's
@@ -132,7 +132,7 @@ exec node -e "require('http').createServer((q, s) => s.end('the rulebook editor'
 // (1) ... Required command 'docker' was not found.", and saying the editor is not available there
 // is no answer: the editor is the point of the demo).
 test('on a machine with no docker, a rulebook editor runs here, under /editor/<form>/ of the app', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-no-docker-'));
+  const dir = tempDir('southpark-no-docker-');
   const ports = { '--editor': 43271, '--concept-editor': 43272, '--sdlaf-editor': 43273 };
   // The stand-in for ./start.sh: it notes how it was called and the path it was told, and serves
   // that path on the form's UI port as an editor does: its boot status, and anything else echoed.

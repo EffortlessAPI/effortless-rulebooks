@@ -44,14 +44,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? StewardAgent
         {
-            get => F.AsString(F.Memo(this, "StewardAgent", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.CurrentStewardAgent), () => F.Of(new GovernedModel().CurrentStewardAgent)))); set { }
+            get => F.AsString(F.Memo(this, "StewardAgent", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.CurrentStewardAgent)))); set { }
         }
 
         // Formula AuthorityAgent (rulebook: =INDEX(GovernedModels!{{CurrentAuthorityAgent}}, MATCH({{GovernedModel}}, GovernedModels!{{GovernedModelId}}, 0)))
         [NotMapped]
         public string? AuthorityAgent
         {
-            get => F.AsString(F.Memo(this, "AuthorityAgent", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.CurrentAuthorityAgent), () => F.Of(new GovernedModel().CurrentAuthorityAgent)))); set { }
+            get => F.AsString(F.Memo(this, "AuthorityAgent", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.CurrentAuthorityAgent)))); set { }
         }
 
         // Formula RuleKey (rulebook: ={{GovernedModel}} & "|" & {{ChangeLayer}})
@@ -65,7 +65,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? RequiredRoute
         {
-            get => F.AsString(F.Memo(this, "RequiredRoute", () => F.Lookup<ChangeAuthorityRule>(this, "ChangeAuthorityRules", "ChangeAuthorityRuleId", __c => __c.ChangeAuthorityRules, __r => F.Of(__r.ChangeAuthorityRuleId), F.Of(this.RuleKey), __r => F.Of(__r.RequiredRoute), () => F.Of(new ChangeAuthorityRule().RequiredRoute)))); set { }
+            get => F.AsString(F.Memo(this, "RequiredRoute", () => F.Lookup<ChangeAuthorityRule>(this, "ChangeAuthorityRules", "ChangeAuthorityRuleId", __c => __c.ChangeAuthorityRules, __r => F.Of(__r.ChangeAuthorityRuleId), F.Of(this.RuleKey), __r => F.Of(__r.RequiredRoute)))); set { }
         }
 
         // Formula IsAccepted (rulebook: =OR({{Status}} = "Approved", {{Status}} = "Deployed"))

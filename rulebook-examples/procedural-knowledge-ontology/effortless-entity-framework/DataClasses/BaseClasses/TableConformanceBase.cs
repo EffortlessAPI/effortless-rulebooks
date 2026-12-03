@@ -74,14 +74,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? SubstrateLabel
         {
-            get => F.AsString(F.Memo(this, "SubstrateLabel", () => F.Lookup<ConformanceSubstrate>(this, "ConformanceSubstrates", "ConformanceSubstrateId", __c => __c.ConformanceSubstrates, __r => F.Of(__r.ConformanceSubstrateId), F.Of(this.Substrate), __r => F.Of(__r.Label), () => F.Of(new ConformanceSubstrate().Label)))); set { }
+            get => F.AsString(F.Memo(this, "SubstrateLabel", () => F.Lookup<ConformanceSubstrate>(this, "ConformanceSubstrates", "ConformanceSubstrateId", __c => __c.ConformanceSubstrates, __r => F.Of(__r.ConformanceSubstrateId), F.Of(this.Substrate), __r => F.Of(__r.Label)))); set { }
         }
 
         // Formula SubjectArea (rulebook: =INDEX(RulebookTables!{{SubjectArea}}, MATCH({{RulebookTable}}, RulebookTables!{{RulebookTableId}}, 0)))
         [NotMapped]
         public string? SubjectArea
         {
-            get => F.AsString(F.Memo(this, "SubjectArea", () => F.Lookup<RulebookTable>(this, "RulebookTables", "RulebookTableId", __c => __c.RulebookTables, __r => F.Of(__r.RulebookTableId), F.Of(this.RulebookTable), __r => F.Of(__r.SubjectArea), () => F.Of(new RulebookTable().SubjectArea)))); set { }
+            get => F.AsString(F.Memo(this, "SubjectArea", () => F.Lookup<RulebookTable>(this, "RulebookTables", "RulebookTableId", __c => __c.RulebookTables, __r => F.Of(__r.RulebookTableId), F.Of(this.RulebookTable), __r => F.Of(__r.SubjectArea)))); set { }
         }
 
         public string? SemanticTypeIri { get; set; }

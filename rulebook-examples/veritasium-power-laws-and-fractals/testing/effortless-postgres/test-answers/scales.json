@@ -14,12 +14,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00514189813478422600",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "1.00000000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0E-20"
   },
   {
     "scale_id": "Earthquakes_1",
@@ -36,12 +36,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00514189813478422600",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "2.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.14285714285714285714"
   },
   {
     "scale_id": "Earthquakes_2",
@@ -58,12 +58,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00514189813478422600",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "4.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.28571428571428571429"
   },
   {
     "scale_id": "Earthquakes_3",
@@ -80,12 +80,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00514189813478422600",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "8.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.42857142857142857143"
   },
   {
     "scale_id": "Earthquakes_4",
@@ -102,12 +102,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00514189813478422600",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "16.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.57142857142857142857"
   },
   {
     "scale_id": "Earthquakes_5",
@@ -124,12 +124,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00514189813478422600",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "32.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.71428571428571428571"
   },
   {
     "scale_id": "Earthquakes_6",
@@ -146,12 +146,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00514189813478422600",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "64.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.85714285714285714286"
   },
   {
     "scale_id": "Earthquakes_7",
@@ -168,12 +168,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00514189813478422600",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "128.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "1.00000000000000000000"
   },
   {
     "scale_id": "ForestFires_0",
@@ -190,12 +190,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.3",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.30600498919340203504",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "1.00000000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0E-20"
   },
   {
     "scale_id": "ForestFires_1",
@@ -212,12 +212,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.3",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.30600498919340203504",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "2.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.14285714285714285714"
   },
   {
     "scale_id": "ForestFires_2",
@@ -234,12 +234,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.3",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.30600498919340203504",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "4.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.28571428571428571429"
   },
   {
     "scale_id": "ForestFires_3",
@@ -256,12 +256,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.3",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.30600498919340203504",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "8.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.42857142857142857143"
   },
   {
     "scale_id": "ForestFires_4",
@@ -278,12 +278,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.3",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.30600498919340203504",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "16.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.57142857142857142857"
   },
   {
     "scale_id": "ForestFires_5",
@@ -300,12 +300,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.3",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.30600498919340203504",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "32.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.71428571428571428571"
   },
   {
     "scale_id": "ForestFires_6",
@@ -322,12 +322,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.3",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.30600498919340203504",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "64.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.85714285714285714286"
   },
   {
     "scale_id": "ForestFires_7",
@@ -344,12 +344,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.3",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.30600498919340203504",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "128.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "1.00000000000000000000"
   },
   {
     "scale_id": "Koch_0",
@@ -366,12 +366,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-0.262",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.25990888154957688183",
+    "system_min_log_scale": "-3.3398487833416431810",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "3.3398487833416431810",
     "scale_ratio": "1.00000000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "1.00000000000000000000"
   },
   {
     "scale_id": "Koch_1",
@@ -388,12 +388,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-0.262",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.25990888154957688183",
+    "system_min_log_scale": "-3.3398487833416431810",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "3.3398487833416431810",
     "scale_ratio": "0.33333333330000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.85714285714285713777"
   },
   {
     "scale_id": "Koch_2",
@@ -410,12 +410,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-0.262",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.25990888154957688183",
+    "system_min_log_scale": "-3.3398487833416431810",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "3.3398487833416431810",
     "scale_ratio": "0.11111111108888890000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.71428571428571430548"
   },
   {
     "scale_id": "Koch_3",
@@ -432,12 +432,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-0.262",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.25990888154957688183",
+    "system_min_log_scale": "-3.3398487833416431810",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "3.3398487833416431810",
     "scale_ratio": "0.03703703702592593000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.57142857142857144025"
   },
   {
     "scale_id": "Koch_4",
@@ -454,12 +454,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-0.262",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.25990888154957688183",
+    "system_min_log_scale": "-3.3398487833416431810",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "3.3398487833416431810",
     "scale_ratio": "0.01234567900740741000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.42857142857142859598"
   },
   {
     "scale_id": "Koch_5",
@@ -476,12 +476,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-0.262",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.25990888154957688183",
+    "system_min_log_scale": "-3.3398487833416431810",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "3.3398487833416431810",
     "scale_ratio": "0.00411522633539094700",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.28571428571428572626"
   },
   {
     "scale_id": "Koch_6",
@@ -498,12 +498,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-0.262",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.25990888154957688183",
+    "system_min_log_scale": "-3.3398487833416431810",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "3.3398487833416431810",
     "scale_ratio": "0.00137174211165980800",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.14285714285714285684"
   },
   {
     "scale_id": "Koch_7",
@@ -520,12 +520,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-0.262",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.25990888154957688183",
+    "system_min_log_scale": "-3.3398487833416431810",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "3.3398487833416431810",
     "scale_ratio": "0.00045724737050754460",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0E-20"
   },
   {
     "scale_id": "Sandpile_0",
@@ -542,12 +542,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.99562793403063798973",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "1.00000000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0E-20"
   },
   {
     "scale_id": "Sandpile_1",
@@ -564,12 +564,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.99562793403063798973",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "2.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.14285714285714285714"
   },
   {
     "scale_id": "Sandpile_2",
@@ -586,12 +586,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.99562793403063798973",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "4.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.28571428571428571429"
   },
   {
     "scale_id": "Sandpile_3",
@@ -608,12 +608,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.99562793403063798973",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "8.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.42857142857142857143"
   },
   {
     "scale_id": "Sandpile_4",
@@ -630,12 +630,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.99562793403063798973",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "16.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.57142857142857142857"
   },
   {
     "scale_id": "Sandpile_5",
@@ -652,12 +652,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.99562793403063798973",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "32.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.71428571428571428571"
   },
   {
     "scale_id": "Sandpile_6",
@@ -674,12 +674,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.99562793403063798973",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "64.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.85714285714285714286"
   },
   {
     "scale_id": "Sandpile_7",
@@ -696,12 +696,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-0.99562793403063798973",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "128.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "1.00000000000000000000"
   },
   {
     "scale_id": "ScaleFreeNet_0",
@@ -718,12 +718,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-2.5",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-2.5071835995457703",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "1.00000000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0E-20"
   },
   {
     "scale_id": "ScaleFreeNet_1",
@@ -740,12 +740,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-2.5",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-2.5071835995457703",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "2.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.14285714285714285714"
   },
   {
     "scale_id": "ScaleFreeNet_2",
@@ -762,12 +762,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-2.5",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-2.5071835995457703",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "4.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.28571428571428571429"
   },
   {
     "scale_id": "ScaleFreeNet_3",
@@ -784,12 +784,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-2.5",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-2.5071835995457703",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "8.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.42857142857142857143"
   },
   {
     "scale_id": "ScaleFreeNet_4",
@@ -806,12 +806,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-2.5",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-2.5071835995457703",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "16.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.57142857142857142857"
   },
   {
     "scale_id": "ScaleFreeNet_5",
@@ -828,12 +828,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-2.5",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-2.5071835995457703",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "32.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.71428571428571428571"
   },
   {
     "scale_id": "ScaleFreeNet_6",
@@ -850,12 +850,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-2.5",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-2.5071835995457703",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "64.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.85714285714285714286"
   },
   {
     "scale_id": "ScaleFreeNet_7",
@@ -872,12 +872,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-2.5",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-2.5071835995457703",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "128.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "1.00000000000000000000"
   },
   {
     "scale_id": "Sierpinski_0",
@@ -894,12 +894,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.585",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.588512802963017496",
+    "system_min_log_scale": "-2.107209969647868366",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "2.107209969647868366",
     "scale_ratio": "1.00000000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "1.00000000000000000000"
   },
   {
     "scale_id": "Sierpinski_1",
@@ -916,12 +916,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.585",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.588512802963017496",
+    "system_min_log_scale": "-2.107209969647868366",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "2.107209969647868366",
     "scale_ratio": "0.50000000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.85714285714285714055"
   },
   {
     "scale_id": "Sierpinski_2",
@@ -938,12 +938,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.585",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.588512802963017496",
+    "system_min_log_scale": "-2.107209969647868366",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "2.107209969647868366",
     "scale_ratio": "0.25000000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.71428571428571428110"
   },
   {
     "scale_id": "Sierpinski_3",
@@ -960,12 +960,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.585",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.588512802963017496",
+    "system_min_log_scale": "-2.107209969647868366",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "2.107209969647868366",
     "scale_ratio": "0.12500000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.57142857142857142166"
   },
   {
     "scale_id": "Sierpinski_4",
@@ -982,12 +982,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.585",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.588512802963017496",
+    "system_min_log_scale": "-2.107209969647868366",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "2.107209969647868366",
     "scale_ratio": "0.06250000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.42857142857142857170"
   },
   {
     "scale_id": "Sierpinski_5",
@@ -1004,12 +1004,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.585",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.588512802963017496",
+    "system_min_log_scale": "-2.107209969647868366",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "2.107209969647868366",
     "scale_ratio": "0.03125000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.28571428571428571225"
   },
   {
     "scale_id": "Sierpinski_6",
@@ -1026,12 +1026,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.585",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.588512802963017496",
+    "system_min_log_scale": "-2.107209969647868366",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "2.107209969647868366",
     "scale_ratio": "0.01562500000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.14285714285714285755"
   },
   {
     "scale_id": "Sierpinski_7",
@@ -1048,12 +1048,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1.585",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.588512802963017496",
+    "system_min_log_scale": "-2.107209969647868366",
+    "system_max_log_scale": "0E-16",
+    "system_delta_log_scale": "2.107209969647868366",
     "scale_ratio": "0.00781250000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0E-20"
   },
   {
     "scale_id": "ZipfWords_0",
@@ -1070,12 +1070,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00568355230083766088",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "1.00000000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0E-20"
   },
   {
     "scale_id": "ZipfWords_1",
@@ -1092,12 +1092,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00568355230083766088",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "2.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.14285714285714285714"
   },
   {
     "scale_id": "ZipfWords_2",
@@ -1114,12 +1114,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00568355230083766088",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "4.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.28571428571428571429"
   },
   {
     "scale_id": "ZipfWords_3",
@@ -1136,12 +1136,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00568355230083766088",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "8.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.42857142857142857143"
   },
   {
     "scale_id": "ZipfWords_4",
@@ -1158,12 +1158,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00568355230083766088",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "16.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.57142857142857142857"
   },
   {
     "scale_id": "ZipfWords_5",
@@ -1180,12 +1180,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00568355230083766088",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "32.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.71428571428571428571"
   },
   {
     "scale_id": "ZipfWords_6",
@@ -1202,12 +1202,12 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00568355230083766088",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "64.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "0.85714285714285714286"
   },
   {
     "scale_id": "ZipfWords_7",
@@ -1224,11 +1224,11 @@
     "data_regime": "ideal",
     "measurement_model": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_log_log_slope": "0",
-    "system_min_log_scale": "0",
-    "system_max_log_scale": "0",
-    "system_delta_log_scale": "0",
+    "empirical_log_log_slope": "-1.00568355230083766088",
+    "system_min_log_scale": "0E-16",
+    "system_max_log_scale": "2.1072099696478684",
+    "system_delta_log_scale": "2.1072099696478684",
     "scale_ratio": "128.0000000000000000",
-    "log_scale_normalized": "0"
+    "log_scale_normalized": "1.00000000000000000000"
   }
 ]

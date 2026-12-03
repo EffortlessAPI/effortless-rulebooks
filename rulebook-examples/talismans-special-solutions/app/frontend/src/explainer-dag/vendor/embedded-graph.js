@@ -429,7 +429,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "CountApprovalConsistencyViolations": 0,
         "HasConsistencyViolation": false,
         "HasAIAgentStep": true,
-        "MonthsSinceModified": 5,
+        "MonthsSinceModified": 7,
         "IsStale": false,
         "IsStaleAndHasAIAgent": false,
         "CountDerivationLinks": 4,
@@ -5149,6 +5149,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValueType": "object",
         "StringValue": null,
         "JsonValue": "{\"table_count\": 14, \"tool_version\": \"2.0.0\", \"field_type_mapping\": \"checkbox→boolean, number→number/integer, relationship→relationship, lookup→lookup, aggregation→aggregation, formula→calculated\", \"source\": \"rulebook-first\", \"type_inference\": {\"enabled\": true, \"priority\": \"rulebook_schema (NO COERCION) → formula_analysis → reference_resolution → data_analysis (last-resort inference; build SHOULD FAIL rather than silently use this)\", \"nullable_support\": true, \"error_value_handling\": \"#NUM!, #ERROR!, #N/A, #REF!, #DIV/0!, #VALUE!, #NAME? are treated as NULL\"}}"
+      },
+      {
+        "MetaKey": "answer-key-as-of",
+        "Name": "answer-key-as-of",
+        "ValueType": "string",
+        "StringValue": "2026-12-02T09:01:28Z",
+        "JsonValue": null
       }
     ]
   }

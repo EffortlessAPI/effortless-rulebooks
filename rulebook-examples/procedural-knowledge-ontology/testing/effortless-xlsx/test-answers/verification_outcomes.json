@@ -60,7 +60,7 @@
     "step_execution": "se-close03",
     "step_verification": "verify-reconciliation",
     "observed_signal_value": "0",
-    "evidence_uri": "",
+    "evidence_uri": null,
     "observed_by_agent": "maria-chen",
     "observed_at": "2026-07-19 16:40:00",
     "semantic_type_iri": "https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#VerificationOutcome",

@@ -9,8 +9,8 @@
     "sort_order": 4,
     "is_key": false,
     "name": "access-control",
-    "feature_count": 6,
-    "shipped_feature_count": 55
+    "feature_count": 17,
+    "shipped_feature_count": 12
   },
   {
     "erb_package_id": "assistant",
@@ -22,8 +22,8 @@
     "sort_order": 6,
     "is_key": false,
     "name": "assistant",
-    "feature_count": 6,
-    "shipped_feature_count": 55
+    "feature_count": 4,
+    "shipped_feature_count": 3
   },
   {
     "erb_package_id": "citations",
@@ -35,8 +35,8 @@
     "sort_order": 1,
     "is_key": false,
     "name": "citations",
-    "feature_count": 6,
-    "shipped_feature_count": 55
+    "feature_count": 16,
+    "shipped_feature_count": 11
   },
   {
     "erb_package_id": "core",
@@ -48,8 +48,8 @@
     "sort_order": 2,
     "is_key": true,
     "name": "core",
-    "feature_count": 6,
-    "shipped_feature_count": 55
+    "feature_count": 16,
+    "shipped_feature_count": 12
   },
   {
     "erb_package_id": "platform-meta",
@@ -61,8 +61,8 @@
     "sort_order": 3,
     "is_key": true,
     "name": "platform-meta",
-    "feature_count": 6,
-    "shipped_feature_count": 55
+    "feature_count": 19,
+    "shipped_feature_count": 15
   },
   {
     "erb_package_id": "state-machines",
@@ -74,7 +74,7 @@
     "sort_order": 5,
     "is_key": false,
     "name": "state-machines",
-    "feature_count": 6,
-    "shipped_feature_count": 55
+    "feature_count": 3,
+    "shipped_feature_count": 2
   }
 ]

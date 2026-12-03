@@ -73,6 +73,9 @@ import {
   erbCoalesce,
   erbTry,
   erbIsError,
+  erbNotFound,
+  erbWhen,
+  erbDatevalue,
   erbLower,
   erbUpper,
   erbTrim,
@@ -160,6 +163,8 @@ export interface ThingsRow {
   sort_order: number;
   /** The portrait drawn for this thing; set when its name matches a portrait alias. */
   portrait: string | null;
+  /** For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here. */
+  sub_class_of: string | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -168,6 +173,7 @@ const thingsFieldTypes: Record<string, FieldType> = {
   label: "string",
   sort_order: "int",
   portrait: "*string",
+  sub_class_of: "*string",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -592,6 +598,8 @@ export interface ERBTablesRow {
   label: string | null;
   /** For a class: The portrait drawn for this thing; set when its name matches a portrait alias. */
   portrait: string | null;
+  /** For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here. */
+  sub_class_of: string | null;
   /** For a property: Offered in the page's Add fact form. */
   is_user_addable: boolean | null;
   /** For a property: The symmetric rule makes this link true in both directions. */
@@ -632,6 +640,7 @@ const eRBTablesFieldTypes: Record<string, FieldType> = {
   sort_order: "*int",
   label: "*string",
   portrait: "*string",
+  sub_class_of: "*string",
   is_user_addable: "*bool",
   is_symmetric: "*bool",
   is_transitive: "*bool",
@@ -758,8 +767,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Things", file: "things", rulebookRows: 7, fields: thingsFieldTypes,
-    columns: { thing_id: "ThingId", label: "Label", sort_order: "SortOrder", portrait: "Portrait" },
-    stored: ["thing_id", "label", "sort_order", "portrait"],
+    columns: { thing_id: "ThingId", label: "Label", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf" },
+    stored: ["thing_id", "label", "sort_order", "portrait", "sub_class_of"],
     compute: (row: any) => computeThings(row as ThingsRow),
     lookups: [],
     aggregations: [] },
@@ -830,12 +839,12 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "ERBTables", file: "erb_tables", rulebookRows: 14, fields: eRBTablesFieldTypes,
-    columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
-    stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "is_user_addable", "is_symmetric", "is_transitive", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
+    columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", sub_class_of: "SubClassOf", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
+    stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "sub_class_of", "is_user_addable", "is_symmetric", "is_transitive", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),
     lookups: [],
     aggregations: [] },
-  { name: "ERBFields", file: "erb_fields", rulebookRows: 90, fields: eRBFieldsFieldTypes,
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 92, fields: eRBFieldsFieldTypes,
     columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
     stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),

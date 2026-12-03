@@ -100,7 +100,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public decimal? TargetBlockingRequirementCount
         {
-            get => F.AsDecimal(F.Memo(this, "TargetBlockingRequirementCount", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.ToStep), __r => F.Of(__r.BlockingRequirementCount), () => F.Of(new Step().BlockingRequirementCount)))); set { }
+            get => F.AsDecimal(F.Memo(this, "TargetBlockingRequirementCount", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.ToStep), __r => F.Of(__r.BlockingRequirementCount)))); set { }
         }
 
         // Formula TargetCarriesBlockingControl (rulebook: ={{TargetBlockingRequirementCount}} > 0)
@@ -129,14 +129,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? FromStepIsHumanApprovalGate
         {
-            get => F.AsBool(F.Memo(this, "FromStepIsHumanApprovalGate", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.FromStep), __r => F.Of(__r.IsHumanApprovalGate), () => F.Of(new Step().IsHumanApprovalGate)))); set { }
+            get => F.AsBool(F.Memo(this, "FromStepIsHumanApprovalGate", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.FromStep), __r => F.Of(__r.IsHumanApprovalGate)))); set { }
         }
 
         // Formula ToStepIsHumanApprovalGate (rulebook: =INDEX(Steps!{{IsHumanApprovalGate}}, MATCH({{ToStep}}, Steps!{{StepId}}, 0)))
         [NotMapped]
         public bool? ToStepIsHumanApprovalGate
         {
-            get => F.AsBool(F.Memo(this, "ToStepIsHumanApprovalGate", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.ToStep), __r => F.Of(__r.IsHumanApprovalGate), () => F.Of(new Step().IsHumanApprovalGate)))); set { }
+            get => F.AsBool(F.Memo(this, "ToStepIsHumanApprovalGate", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.ToStep), __r => F.Of(__r.IsHumanApprovalGate)))); set { }
         }
 
         // Formula AvoidsHumanApprovalGate (rulebook: =AND(NOT({{FromStepIsHumanApprovalGate}}), NOT({{ToStepIsHumanApprovalGate}})))

@@ -4,7 +4,7 @@
     "field": "CustomerSinceDays",
     "formula": "=IF({{CreatedAt}}, DATETIME_DIFF(NOW(), {{CreatedAt}}, 'days'), BLANK())",
     "record_id": "bobby",
-    "error": "drift: stored=285 python-recompute=474",
+    "error": "drift: stored=475 python-recompute=474",
     "severity": "drift"
   },
   {
@@ -12,7 +12,7 @@
     "field": "CustomerSinceDays",
     "formula": "=IF({{CreatedAt}}, DATETIME_DIFF(NOW(), {{CreatedAt}}, 'days'), BLANK())",
     "record_id": "alice-johnson",
-    "error": "drift: stored=266 python-recompute=455",
+    "error": "drift: stored=456 python-recompute=455",
     "severity": "drift"
   },
   {
@@ -20,7 +20,7 @@
     "field": "CustomerSinceDays",
     "formula": "=IF({{CreatedAt}}, DATETIME_DIFF(NOW(), {{CreatedAt}}, 'days'), BLANK())",
     "record_id": "brian-lee",
-    "error": "drift: stored=227 python-recompute=416",
+    "error": "drift: stored=417 python-recompute=416",
     "severity": "drift"
   },
   {
@@ -28,15 +28,7 @@
     "field": "CustomerSinceDays",
     "formula": "=IF({{CreatedAt}}, DATETIME_DIFF(NOW(), {{CreatedAt}}, 'days'), BLANK())",
     "record_id": "carla-smith",
-    "error": "drift: stored=185 python-recompute=374",
-    "severity": "drift"
-  },
-  {
-    "entity": "Customers",
-    "field": "CustomerSinceDays",
-    "formula": "=IF({{CreatedAt}}, DATETIME_DIFF(NOW(), {{CreatedAt}}, 'days'), BLANK())",
-    "record_id": "caroline",
-    "error": "drift: stored=138 python-recompute=327",
+    "error": "drift: stored=375 python-recompute=374",
     "severity": "drift"
   },
   {
@@ -101,6 +93,78 @@
     "formula": "=LOWER(SUBSTITUTE({{SKU}}, \" \", \"-\"))",
     "record_id": "gadget-100",
     "error": "drift: stored='gadget-100' python-recompute=''",
+    "severity": "drift"
+  },
+  {
+    "entity": "Orders",
+    "field": "TaxAmount",
+    "formula": "={{SubTotal}} * {{TaxRate}}",
+    "record_id": "bobby-1042",
+    "error": "drift: stored=10.53915 python-recompute=10.539150000000001",
+    "severity": "drift"
+  },
+  {
+    "entity": "Orders",
+    "field": "TaxAmount",
+    "formula": "={{SubTotal}} * {{TaxRate}}",
+    "record_id": "bobby-1001",
+    "error": "drift: stored=12.2791 python-recompute=12.279100000000001",
+    "severity": "drift"
+  },
+  {
+    "entity": "Orders",
+    "field": "TaxAmount",
+    "formula": "={{SubTotal}} * {{TaxRate}}",
+    "record_id": "carla-smith-1024",
+    "error": "drift: stored=15.68 python-recompute=15.680000000000001",
+    "severity": "drift"
+  },
+  {
+    "entity": "Orders",
+    "field": "TaxAmount",
+    "formula": "={{SubTotal}} * {{TaxRate}}",
+    "record_id": "carla-smith-1037",
+    "error": "drift: stored=13.328 python-recompute=13.328000000000001",
+    "severity": "drift"
+  },
+  {
+    "entity": "Orders",
+    "field": "TaxAmount",
+    "formula": "={{SubTotal}} * {{TaxRate}}",
+    "record_id": "brian-lee-1018",
+    "error": "drift: stored=49.50099 python-recompute=49.500989999999994",
+    "severity": "drift"
+  },
+  {
+    "entity": "OrderLineItems",
+    "field": "DiscountAmount",
+    "formula": "={{PreDiscount}} * {{DiscountPercent}}",
+    "record_id": "alice-johnson-1010-line-2",
+    "error": "drift: stored=89.975 python-recompute=89.97500000000001",
+    "severity": "drift"
+  },
+  {
+    "entity": "OrderLineItems",
+    "field": "DiscountAmount",
+    "formula": "={{PreDiscount}} * {{DiscountPercent}}",
+    "record_id": "brian-lee-1018-line-2",
+    "error": "drift: stored=13.68 python-recompute=13.680000000000001",
+    "severity": "drift"
+  },
+  {
+    "entity": "OrderLineItems",
+    "field": "DiscountAmount",
+    "formula": "={{PreDiscount}} * {{DiscountPercent}}",
+    "record_id": "brian-lee-1018-line-1",
+    "error": "drift: stored=37.788 python-recompute=37.788000000000004",
+    "severity": "drift"
+  },
+  {
+    "entity": "OrderLineItems",
+    "field": "PreDiscount",
+    "formula": "={{Quantity}} * {{UnitPrice}}",
+    "record_id": "alice-johnson-1010-line-1",
+    "error": "drift: stored=899.5 python-recompute=899.4999999999999",
     "severity": "drift"
   }
 ]

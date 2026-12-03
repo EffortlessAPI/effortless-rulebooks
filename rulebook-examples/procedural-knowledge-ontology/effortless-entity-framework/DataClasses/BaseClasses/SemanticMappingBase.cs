@@ -31,7 +31,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? ProfileNamespaceDereferences
         {
-            get => F.AsBool(F.Memo(this, "ProfileNamespaceDereferences", () => F.Lookup<OntologyProfile>(this, "OntologyProfiles", "OntologyProfileId", __c => __c.OntologyProfiles, __r => F.Of(__r.OntologyProfileId), F.Of(this.OntologyProfile), __r => F.Of(__r.NamespaceDereferences), () => F.Of(new OntologyProfile().NamespaceDereferences)))); set { }
+            get => F.AsBool(F.Memo(this, "ProfileNamespaceDereferences", () => F.Lookup<OntologyProfile>(this, "OntologyProfiles", "OntologyProfileId", __c => __c.OntologyProfiles, __r => F.Of(__r.OntologyProfileId), F.Of(this.OntologyProfile), __r => F.Of(__r.NamespaceDereferences)))); set { }
         }
 
         public string? Notes { get; set; }

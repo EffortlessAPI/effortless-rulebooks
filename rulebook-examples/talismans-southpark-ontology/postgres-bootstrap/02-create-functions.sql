@@ -657,6 +657,15 @@ RETURNS INTEGER AS $$
   SELECT (SELECT sort_order FROM things WHERE thing_id = p_thing_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_things_sub_class_of
+-- Helper function: Get SubClassOf from Things by ThingId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_things_sub_class_of(p_thing_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT sub_class_of FROM things WHERE thing_id = p_thing_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_properties_name
 -- Field: Properties.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -941,7 +950,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_next_fact_sort_order(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_graphs_next_fact_sort_order((SELECT graph FROM statements WHERE statement_id = p_statement_id));
+  SELECT (SELECT calc_graphs_next_fact_sort_order(graph_id) FROM graphs WHERE graph_id = (SELECT graph FROM statements WHERE statement_id = p_statement_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_subject_node_kind
@@ -952,7 +961,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_subject_node_kind(p_statement_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_things_node_kind((SELECT subject FROM statements WHERE statement_id = p_statement_id));
+  SELECT (SELECT calc_things_node_kind(thing_id) FROM things WHERE thing_id = (SELECT subject FROM statements WHERE statement_id = p_statement_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_object_thing_node_kind
@@ -963,7 +972,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_object_thing_node_kind(p_statement_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_things_node_kind((SELECT object_thing FROM statements WHERE statement_id = p_statement_id));
+  SELECT (SELECT calc_things_node_kind(thing_id) FROM things WHERE thing_id = (SELECT object_thing FROM statements WHERE statement_id = p_statement_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_object_value_node_label
@@ -1531,7 +1540,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_target_name(p_firing_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_statements_name((SELECT target FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_name(statement_id) FROM statements WHERE statement_id = (SELECT target FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_target_subject_label
@@ -1542,7 +1551,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_target_subject_label(p_firing_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_statements_subject_label((SELECT target FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_subject_label(statement_id) FROM statements WHERE statement_id = (SELECT target FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_target_property_label
@@ -1553,7 +1562,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_target_property_label(p_firing_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_statements_property_label((SELECT target FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_property_label(statement_id) FROM statements WHERE statement_id = (SELECT target FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_target_object_text
@@ -1564,7 +1573,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_target_object_text(p_firing_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_statements_object_text((SELECT target FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_object_text(statement_id) FROM statements WHERE statement_id = (SELECT target FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_target_is_conclusion
@@ -1575,7 +1584,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_target_is_conclusion(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_is_conclusion((SELECT target FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_is_conclusion(statement_id) FROM statements WHERE statement_id = (SELECT target FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_target_subject_node_key
@@ -1586,7 +1595,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_target_subject_node_key(p_firing_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_statements_subject_node_key((SELECT target FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_subject_node_key(statement_id) FROM statements WHERE statement_id = (SELECT target FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_target_object_node_key
@@ -1597,7 +1606,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_target_object_node_key(p_firing_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_statements_object_node_key((SELECT target FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_object_node_key(statement_id) FROM statements WHERE statement_id = (SELECT target FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_target_first_fired_order_key
@@ -1608,7 +1617,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_target_first_fired_order_key(p_firing_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_statements_first_fired_order_key((SELECT target FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_first_fired_order_key(statement_id) FROM statements WHERE statement_id = (SELECT target FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_first_words
@@ -1619,7 +1628,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_first_words(p_firing_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_statements_words((SELECT first FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_words(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_second_words
@@ -1630,7 +1639,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_second_words(p_firing_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_statements_words((SELECT second FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_words(statement_id) FROM statements WHERE statement_id = (SELECT second FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_first_is_in_effect
@@ -1641,7 +1650,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_first_is_in_effect(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_is_in_effect((SELECT first FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_is_in_effect(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_first_property
@@ -1663,7 +1672,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_first_property_domain_class(p_firing_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_statements_property_domain_class((SELECT first FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_property_domain_class(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_first_property_range_class
@@ -1674,7 +1683,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_first_property_range_class(p_firing_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_statements_property_range_class((SELECT first FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_property_range_class(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_first_sort_order
@@ -1696,7 +1705,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_second_is_in_effect(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_is_in_effect((SELECT second FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_is_in_effect(statement_id) FROM statements WHERE statement_id = (SELECT second FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_first_holds_after_round1
@@ -1707,7 +1716,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_first_holds_after_round1(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds_after_round1((SELECT first FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_holds_after_round1(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_second_holds_after_round1
@@ -1718,7 +1727,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_second_holds_after_round1(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds_after_round1((SELECT second FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_holds_after_round1(statement_id) FROM statements WHERE statement_id = (SELECT second FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_first_holds_after_round2
@@ -1729,7 +1738,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_first_holds_after_round2(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds_after_round2((SELECT first FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_holds_after_round2(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_second_holds_after_round2
@@ -1740,7 +1749,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_second_holds_after_round2(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds_after_round2((SELECT second FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_holds_after_round2(statement_id) FROM statements WHERE statement_id = (SELECT second FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_first_holds_after_round3
@@ -1751,7 +1760,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_first_holds_after_round3(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds_after_round3((SELECT first FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_holds_after_round3(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_second_holds_after_round3
@@ -1762,7 +1771,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_second_holds_after_round3(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds_after_round3((SELECT second FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_holds_after_round3(statement_id) FROM statements WHERE statement_id = (SELECT second FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_first_holds_after_round4
@@ -1773,7 +1782,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_first_holds_after_round4(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds_after_round4((SELECT first FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_holds_after_round4(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_second_holds_after_round4
@@ -1784,7 +1793,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_second_holds_after_round4(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds_after_round4((SELECT second FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_holds_after_round4(statement_id) FROM statements WHERE statement_id = (SELECT second FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_first_holds_after_round5
@@ -1795,7 +1804,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_first_holds_after_round5(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds_after_round5((SELECT first FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_holds_after_round5(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_second_holds_after_round5
@@ -1806,7 +1815,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_second_holds_after_round5(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds_after_round5((SELECT second FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_holds_after_round5(statement_id) FROM statements WHERE statement_id = (SELECT second FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_first_holds
@@ -1817,7 +1826,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_first_holds(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds((SELECT first FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_holds(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_second_holds
@@ -1828,7 +1837,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_second_holds(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds((SELECT second FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_holds(statement_id) FROM statements WHERE statement_id = (SELECT second FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_target_holds
@@ -1839,7 +1848,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_target_holds(p_firing_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds((SELECT target FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_holds(statement_id) FROM statements WHERE statement_id = (SELECT target FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_target_property
@@ -1861,7 +1870,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_first_snap_position(p_firing_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_statements_snap_position((SELECT first FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_snap_position(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_second_snap_position
@@ -1872,7 +1881,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_second_snap_position(p_firing_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_statements_snap_position((SELECT second FROM firings WHERE firing_id = p_firing_id));
+  SELECT (SELECT calc_statements_snap_position(statement_id) FROM statements WHERE statement_id = (SELECT second FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_statements_object_value
@@ -2117,7 +2126,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_disjoint_checks_first_holds(p_disjoint_check_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds((SELECT first FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
+  SELECT (SELECT calc_statements_holds(statement_id) FROM statements WHERE statement_id = (SELECT first FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_disjoint_checks_second_holds
@@ -2128,7 +2137,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_disjoint_checks_second_holds(p_disjoint_check_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_statements_holds((SELECT second FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
+  SELECT (SELECT calc_statements_holds(statement_id) FROM statements WHERE statement_id = (SELECT second FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_disjoint_checks_subject_label
@@ -2139,7 +2148,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_disjoint_checks_subject_label(p_disjoint_check_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_statements_subject_label((SELECT first FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
+  SELECT (SELECT calc_statements_subject_label(statement_id) FROM statements WHERE statement_id = (SELECT first FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_disjoint_checks_object_label
@@ -2150,7 +2159,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_disjoint_checks_object_label(p_disjoint_check_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_statements_object_label((SELECT first FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
+  SELECT (SELECT calc_statements_object_label(statement_id) FROM statements WHERE statement_id = (SELECT first FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_disjoint_checks_violation_unit
@@ -2320,7 +2329,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_scenarios_graph_has_facts_to_add(p_scenario_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_graphs_has_facts_to_add((SELECT graph FROM scenarios WHERE scenario_id = p_scenario_id));
+  SELECT (SELECT calc_graphs_has_facts_to_add(graph_id) FROM graphs WHERE graph_id = (SELECT graph FROM scenarios WHERE scenario_id = p_scenario_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_scenarios_name

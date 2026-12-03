@@ -8,14 +8,14 @@
     "measure_name": "relative_frequency_of_quakes",
     "fractal_dimension": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_fit_quality": null,
+    "empirical_fit_quality": "0.988159",
     "empirical_slope_deviation": "0.012045",
-    "measurement_noise_level": null,
-    "data_quality_score": "0.000000",
+    "measurement_noise_level": "0.18",
+    "data_quality_score": "0.976256624845",
     "relative_slope_error": "-0.01204500000000000000",
     "is_high_quality_fit": false,
-    "scale_range_span": "0",
-    "measure_range_span": "0"
+    "scale_range_span": "2.1072099696478684",
+    "measure_range_span": "-2.1180450286603995"
   },
   {
     "system_id": "ForestFires",
@@ -26,14 +26,14 @@
     "measure_name": "relative_frequency_of_fires",
     "fractal_dimension": null,
     "theoretical_log_log_slope": "-1.3",
-    "empirical_fit_quality": null,
+    "empirical_fit_quality": "0.994038",
     "empirical_slope_deviation": "0.004367",
-    "measurement_noise_level": null,
-    "data_quality_score": "0.000000",
+    "measurement_noise_level": "0.18",
+    "data_quality_score": "0.989697036054",
     "relative_slope_error": "0.00335923076923076923",
-    "is_high_quality_fit": false,
-    "scale_range_span": "0",
-    "measure_range_span": "0"
+    "is_high_quality_fit": true,
+    "scale_range_span": "2.1072099696478684",
+    "measure_range_span": "-2.7520267336381934"
   },
   {
     "system_id": "Koch",
@@ -44,14 +44,14 @@
     "measure_name": "edge_length_total",
     "fractal_dimension": "1.262",
     "theoretical_log_log_slope": "-0.262",
-    "empirical_fit_quality": null,
+    "empirical_fit_quality": "0.991272",
     "empirical_slope_deviation": "0.008086",
-    "measurement_noise_level": null,
-    "data_quality_score": "0.000000",
+    "measurement_noise_level": "0.12",
+    "data_quality_score": "0.983256574608",
     "relative_slope_error": "0.03086259541984732824",
-    "is_high_quality_fit": false,
-    "scale_range_span": "0",
-    "measure_range_span": "0"
+    "is_high_quality_fit": true,
+    "scale_range_span": "3.3398487833416431810",
+    "measure_range_span": "-0.8680563618230416"
   },
   {
     "system_id": "Sandpile",
@@ -62,14 +62,14 @@
     "measure_name": "relative_frequency_of_avalanches",
     "fractal_dimension": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_fit_quality": null,
+    "empirical_fit_quality": "0.992746",
     "empirical_slope_deviation": "0.023624",
-    "measurement_noise_level": null,
-    "data_quality_score": "0.000000",
+    "measurement_noise_level": "0.18",
+    "data_quality_score": "0.969293368496",
     "relative_slope_error": "-0.02362400000000000000",
-    "is_high_quality_fit": false,
-    "scale_range_span": "0",
-    "measure_range_span": "0"
+    "is_high_quality_fit": true,
+    "scale_range_span": "2.1072099696478684",
+    "measure_range_span": "-2.0979971086492706"
   },
   {
     "system_id": "ScaleFreeNet",
@@ -80,14 +80,14 @@
     "measure_name": "node_count_at_degree",
     "fractal_dimension": null,
     "theoretical_log_log_slope": "-2.5",
-    "empirical_fit_quality": null,
+    "empirical_fit_quality": "0.998115",
     "empirical_slope_deviation": "0.002179",
-    "measurement_noise_level": null,
-    "data_quality_score": "0.000000",
+    "measurement_noise_level": "0.18",
+    "data_quality_score": "0.995940107415",
     "relative_slope_error": "0.00087160000000000000",
-    "is_high_quality_fit": false,
-    "scale_range_span": "0",
-    "measure_range_span": "0"
+    "is_high_quality_fit": true,
+    "scale_range_span": "2.1072099696478684",
+    "measure_range_span": "-5.2831622767004760"
   },
   {
     "system_id": "Sierpinski",
@@ -98,14 +98,14 @@
     "measure_name": "black_triangle_count",
     "fractal_dimension": "1.585",
     "theoretical_log_log_slope": "-1.585",
-    "empirical_fit_quality": null,
+    "empirical_fit_quality": "0.998968",
     "empirical_slope_deviation": "0.014205",
-    "measurement_noise_level": null,
-    "data_quality_score": "0.000000",
+    "measurement_noise_level": "0.12",
+    "data_quality_score": "0.984777659560",
     "relative_slope_error": "0.00896214511041009464",
-    "is_high_quality_fit": false,
-    "scale_range_span": "0",
-    "measure_range_span": "0"
+    "is_high_quality_fit": true,
+    "scale_range_span": "2.107209969647868366",
+    "measure_range_span": "-3.3473300153169504"
   },
   {
     "system_id": "ZipfWords",
@@ -116,13 +116,13 @@
     "measure_name": "relative_frequency",
     "fractal_dimension": null,
     "theoretical_log_log_slope": "-1",
-    "empirical_fit_quality": null,
+    "empirical_fit_quality": "0.995247",
     "empirical_slope_deviation": "0.034681",
-    "measurement_noise_level": null,
-    "data_quality_score": "0.000000",
+    "measurement_noise_level": "0.18",
+    "data_quality_score": "0.960730838793",
     "relative_slope_error": "-0.03468100000000000000",
-    "is_high_quality_fit": false,
-    "scale_range_span": "0",
-    "measure_range_span": "0"
+    "is_high_quality_fit": true,
+    "scale_range_span": "2.1072099696478684",
+    "measure_range_span": "-2.1191864077192086"
   }
 ]

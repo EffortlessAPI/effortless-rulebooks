@@ -2959,7 +2959,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_framing_invariants_axiom_is_active(p_invariant_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ontology_axioms_is_active((SELECT violated_axiom_id FROM framing_invariants WHERE invariant_id = p_invariant_id));
+  SELECT (SELECT calc_ontology_axioms_is_active(axiom_id) FROM ontology_axioms WHERE axiom_id = (SELECT violated_axiom_id FROM framing_invariants WHERE invariant_id = p_invariant_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_framing_invariants_axiom_is_load_bearing
@@ -2970,7 +2970,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_framing_invariants_axiom_is_load_bearing(p_invariant_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ontology_axioms_is_load_bearing((SELECT violated_axiom_id FROM framing_invariants WHERE invariant_id = p_invariant_id));
+  SELECT (SELECT calc_ontology_axioms_is_load_bearing(axiom_id) FROM ontology_axioms WHERE axiom_id = (SELECT violated_axiom_id FROM framing_invariants WHERE invariant_id = p_invariant_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_ontology_axioms_short_name
@@ -3096,7 +3096,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_platform_features_axiom_invariant_count(p_feature_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_ontology_axioms_invariant_count((SELECT related_axiom_id FROM platform_features WHERE feature_id = p_feature_id));
+  SELECT (SELECT calc_ontology_axioms_invariant_count(axiom_id) FROM ontology_axioms WHERE axiom_id = (SELECT related_axiom_id FROM platform_features WHERE feature_id = p_feature_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_platform_features_axiom_is_load_bearing
@@ -3107,7 +3107,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_platform_features_axiom_is_load_bearing(p_feature_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ontology_axioms_is_load_bearing((SELECT related_axiom_id FROM platform_features WHERE feature_id = p_feature_id));
+  SELECT (SELECT calc_ontology_axioms_is_load_bearing(axiom_id) FROM ontology_axioms WHERE axiom_id = (SELECT related_axiom_id FROM platform_features WHERE feature_id = p_feature_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_platform_features_is_readme_stub
@@ -4664,7 +4664,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_conformance_results_run_domain_name(p_conformance_result_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_conformance_runs_domain_name((SELECT run FROM conformance_results WHERE conformance_result_id = p_conformance_result_id));
+  SELECT (SELECT calc_conformance_runs_domain_name(conformance_run_id) FROM conformance_runs WHERE conformance_run_id = (SELECT run FROM conformance_results WHERE conformance_result_id = p_conformance_result_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_conformance_results_name
@@ -5195,7 +5195,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rulebook_flavors_domain_finding_count(p_flavor_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_rulebook_domains_finding_count((SELECT domain FROM rulebook_flavors WHERE flavor_id = p_flavor_id));
+  SELECT (SELECT calc_rulebook_domains_finding_count(domain_id) FROM rulebook_domains WHERE domain_id = (SELECT domain FROM rulebook_flavors WHERE flavor_id = p_flavor_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_rulebook_flavors_domain_open_finding_count
@@ -5206,7 +5206,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rulebook_flavors_domain_open_finding_count(p_flavor_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_rulebook_domains_open_finding_count((SELECT domain FROM rulebook_flavors WHERE flavor_id = p_flavor_id));
+  SELECT (SELECT calc_rulebook_domains_open_finding_count(domain_id) FROM rulebook_domains WHERE domain_id = (SELECT domain FROM rulebook_flavors WHERE flavor_id = p_flavor_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_rulebook_flavors_domain_is_consistent
@@ -5217,7 +5217,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rulebook_flavors_domain_is_consistent(p_flavor_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_rulebook_domains_is_fully_consistent((SELECT domain FROM rulebook_flavors WHERE flavor_id = p_flavor_id));
+  SELECT (SELECT calc_rulebook_domains_is_fully_consistent(domain_id) FROM rulebook_domains WHERE domain_id = (SELECT domain FROM rulebook_flavors WHERE flavor_id = p_flavor_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_rulebook_flavors_domain_is_standard_layout
@@ -5228,7 +5228,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rulebook_flavors_domain_is_standard_layout(p_flavor_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_rulebook_domains_is_standard_layout((SELECT domain FROM rulebook_flavors WHERE flavor_id = p_flavor_id));
+  SELECT (SELECT calc_rulebook_domains_is_standard_layout(domain_id) FROM rulebook_domains WHERE domain_id = (SELECT domain FROM rulebook_flavors WHERE flavor_id = p_flavor_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_rulebook_flavors_domain_conformance_score
@@ -5239,7 +5239,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rulebook_flavors_domain_conformance_score(p_flavor_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_rulebook_domains_conformance_score((SELECT domain FROM rulebook_flavors WHERE flavor_id = p_flavor_id));
+  SELECT (SELECT calc_rulebook_domains_conformance_score(domain_id) FROM rulebook_domains WHERE domain_id = (SELECT domain FROM rulebook_flavors WHERE flavor_id = p_flavor_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_rulebook_flavors_name
@@ -5511,7 +5511,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_demo_narratives_domain_is_toy(p_narrative_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_rulebook_domains_is_toy((SELECT related_domain_id FROM demo_narratives WHERE narrative_id = p_narrative_id));
+  SELECT (SELECT calc_rulebook_domains_is_toy(domain_id) FROM rulebook_domains WHERE domain_id = (SELECT related_domain_id FROM demo_narratives WHERE narrative_id = p_narrative_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_demo_narratives_name
@@ -5805,7 +5805,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_flavor_tags_flavor_tag_count(p_flavor_tag_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_rulebook_flavors_tag_count((SELECT flavor FROM flavor_tags WHERE flavor_tag_id = p_flavor_tag_id));
+  SELECT (SELECT calc_rulebook_flavors_tag_count(flavor_id) FROM rulebook_flavors WHERE flavor_id = (SELECT flavor FROM flavor_tags WHERE flavor_tag_id = p_flavor_tag_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_rulebook_tags_label
@@ -6459,7 +6459,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_erb_packages_phase_is_priced(p_erb_package_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_build_phases_is_priced((SELECT primary_phase FROM erb_packages WHERE erb_package_id = p_erb_package_id));
+  SELECT (SELECT calc_build_phases_is_priced(build_phase_id) FROM build_phases WHERE build_phase_id = (SELECT primary_phase FROM erb_packages WHERE erb_package_id = p_erb_package_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_erb_feature_categories_title
@@ -6635,7 +6635,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_erb_feature_categories_package_feature_count(p_erb_feature_category_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_erb_packages_feature_count((SELECT erb_package FROM erb_feature_categories WHERE erb_feature_category_id = p_erb_feature_category_id));
+  SELECT (SELECT calc_erb_packages_feature_count(erb_package_id) FROM erb_packages WHERE erb_package_id = (SELECT erb_package FROM erb_feature_categories WHERE erb_feature_category_id = p_erb_feature_category_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_erb_feature_categories_name
@@ -6758,7 +6758,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_erb_features_category_story_count(p_erb_feature_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_erb_feature_categories_story_count((SELECT category FROM erb_features WHERE erb_feature_id = p_erb_feature_id));
+  SELECT (SELECT calc_erb_feature_categories_story_count(erb_feature_category_id) FROM erb_feature_categories WHERE erb_feature_category_id = (SELECT category FROM erb_features WHERE erb_feature_id = p_erb_feature_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_erb_epics_title
@@ -7117,7 +7117,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_acceptance_criteria_story_is_done(p_acceptance_criterion_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_user_stories_is_done((SELECT user_story FROM acceptance_criteria WHERE acceptance_criterion_id = p_acceptance_criterion_id));
+  SELECT (SELECT calc_user_stories_is_done(user_story_id) FROM user_stories WHERE user_story_id = (SELECT user_story FROM acceptance_criteria WHERE acceptance_criterion_id = p_acceptance_criterion_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_acceptance_criteria_story_criterion_count
@@ -7128,7 +7128,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_acceptance_criteria_story_criterion_count(p_acceptance_criterion_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_user_stories_criterion_count((SELECT user_story FROM acceptance_criteria WHERE acceptance_criterion_id = p_acceptance_criterion_id));
+  SELECT (SELECT calc_user_stories_criterion_count(user_story_id) FROM user_stories WHERE user_story_id = (SELECT user_story FROM acceptance_criteria WHERE acceptance_criterion_id = p_acceptance_criterion_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_acceptance_criteria_story_derived_progress
@@ -7139,7 +7139,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_acceptance_criteria_story_derived_progress(p_acceptance_criterion_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_user_stories_derived_progress_percent((SELECT user_story FROM acceptance_criteria WHERE acceptance_criterion_id = p_acceptance_criterion_id));
+  SELECT (SELECT calc_user_stories_derived_progress_percent(user_story_id) FROM user_stories WHERE user_story_id = (SELECT user_story FROM acceptance_criteria WHERE acceptance_criterion_id = p_acceptance_criterion_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_acceptance_criteria_name
@@ -7404,7 +7404,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_consistency_findings_domain_finding_count(p_consistency_finding_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_rulebook_domains_finding_count((SELECT domain FROM consistency_findings WHERE consistency_finding_id = p_consistency_finding_id));
+  SELECT (SELECT calc_rulebook_domains_finding_count(domain_id) FROM rulebook_domains WHERE domain_id = (SELECT domain FROM consistency_findings WHERE consistency_finding_id = p_consistency_finding_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_consistency_findings_rule_finding_count
@@ -7415,7 +7415,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_consistency_findings_rule_finding_count(p_consistency_finding_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_consistency_rules_finding_count((SELECT rule FROM consistency_findings WHERE consistency_finding_id = p_consistency_finding_id));
+  SELECT (SELECT calc_consistency_rules_finding_count(consistency_rule_id) FROM consistency_rules WHERE consistency_rule_id = (SELECT rule FROM consistency_findings WHERE consistency_finding_id = p_consistency_finding_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_consistency_findings_domain_open_finding_count
@@ -7426,7 +7426,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_consistency_findings_domain_open_finding_count(p_consistency_finding_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_rulebook_domains_open_finding_count((SELECT domain FROM consistency_findings WHERE consistency_finding_id = p_consistency_finding_id));
+  SELECT (SELECT calc_rulebook_domains_open_finding_count(domain_id) FROM rulebook_domains WHERE domain_id = (SELECT domain FROM consistency_findings WHERE consistency_finding_id = p_consistency_finding_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_consistency_findings_rule_open_finding_count
@@ -7437,7 +7437,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_consistency_findings_rule_open_finding_count(p_consistency_finding_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_consistency_rules_open_finding_count((SELECT rule FROM consistency_findings WHERE consistency_finding_id = p_consistency_finding_id));
+  SELECT (SELECT calc_consistency_rules_open_finding_count(consistency_rule_id) FROM consistency_rules WHERE consistency_rule_id = (SELECT rule FROM consistency_findings WHERE consistency_finding_id = p_consistency_finding_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_consistency_findings_rule_is_satisfied
@@ -7448,7 +7448,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_consistency_findings_rule_is_satisfied(p_consistency_finding_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_consistency_rules_is_satisfied((SELECT rule FROM consistency_findings WHERE consistency_finding_id = p_consistency_finding_id));
+  SELECT (SELECT calc_consistency_rules_is_satisfied(consistency_rule_id) FROM consistency_rules WHERE consistency_rule_id = (SELECT rule FROM consistency_findings WHERE consistency_finding_id = p_consistency_finding_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_consistency_findings_domain_grade
@@ -7459,7 +7459,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_consistency_findings_domain_grade(p_consistency_finding_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_rulebook_domains_consistency_grade((SELECT domain FROM consistency_findings WHERE consistency_finding_id = p_consistency_finding_id));
+  SELECT (SELECT calc_rulebook_domains_consistency_grade(domain_id) FROM rulebook_domains WHERE domain_id = (SELECT domain FROM consistency_findings WHERE consistency_finding_id = p_consistency_finding_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_consistency_findings_name
@@ -7734,7 +7734,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_mobile_routes_parent_depth(p_mobile_route_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_mobile_routes_depth((SELECT parent_route FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id));
+  SELECT (SELECT calc_mobile_routes_depth(mobile_route_id) FROM mobile_routes WHERE mobile_route_id = (SELECT parent_route FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_mobile_routes_tab_route_count
@@ -7745,7 +7745,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_mobile_routes_tab_route_count(p_mobile_route_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_mobile_nav_tabs_route_count((SELECT tab FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id));
+  SELECT (SELECT calc_mobile_nav_tabs_route_count(mobile_nav_tab_id) FROM mobile_nav_tabs WHERE mobile_nav_tab_id = (SELECT tab FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_mobile_routes_tab_unbuilt_count
@@ -7756,7 +7756,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_mobile_routes_tab_unbuilt_count(p_mobile_route_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_mobile_nav_tabs_unbuilt_route_count((SELECT tab FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id));
+  SELECT (SELECT calc_mobile_nav_tabs_unbuilt_route_count(mobile_nav_tab_id) FROM mobile_nav_tabs WHERE mobile_nav_tab_id = (SELECT tab FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_mobile_routes_tab_coverage_percent
@@ -7767,7 +7767,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_mobile_routes_tab_coverage_percent(p_mobile_route_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_mobile_nav_tabs_build_coverage_percent((SELECT tab FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id));
+  SELECT (SELECT calc_mobile_nav_tabs_build_coverage_percent(mobile_nav_tab_id) FROM mobile_nav_tabs WHERE mobile_nav_tab_id = (SELECT tab FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_mobile_routes_name
@@ -7930,7 +7930,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_skill_routes_to_inbound_count(p_skill_route_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_claude_skills_inbound_route_count((SELECT to_skill FROM skill_routes WHERE skill_route_id = p_skill_route_id));
+  SELECT (SELECT calc_claude_skills_inbound_route_count(skill_id) FROM claude_skills WHERE skill_id = (SELECT to_skill FROM skill_routes WHERE skill_route_id = p_skill_route_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_skill_routes_from_outbound_count
@@ -7941,7 +7941,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_skill_routes_from_outbound_count(p_skill_route_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_claude_skills_outbound_route_count((SELECT from_skill FROM skill_routes WHERE skill_route_id = p_skill_route_id));
+  SELECT (SELECT calc_claude_skills_outbound_route_count(skill_id) FROM claude_skills WHERE skill_id = (SELECT from_skill FROM skill_routes WHERE skill_route_id = p_skill_route_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_skill_routes_name
@@ -8763,7 +8763,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_local_tool_routes_substrate_is_fully_expressive(p_route_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_execution_substrates_is_fully_expressive((SELECT substrate_id FROM local_tool_routes WHERE route_id = p_route_id));
+  SELECT (SELECT calc_execution_substrates_is_fully_expressive(substrate_id) FROM execution_substrates WHERE substrate_id = (SELECT substrate_id FROM local_tool_routes WHERE route_id = p_route_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_execution_substrates_name
@@ -9203,7 +9203,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_add_tool_catalog_substrate_is_fully_expressive(p_tool_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_execution_substrates_is_fully_expressive((SELECT substrate_id FROM add_tool_catalog WHERE tool_id = p_tool_id));
+  SELECT (SELECT calc_execution_substrates_is_fully_expressive(substrate_id) FROM execution_substrates WHERE substrate_id = (SELECT substrate_id FROM add_tool_catalog WHERE tool_id = p_tool_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_add_tool_catalog_substrate_is_peer_complete
@@ -9214,7 +9214,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_add_tool_catalog_substrate_is_peer_complete(p_tool_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_execution_substrates_is_peer_complete((SELECT substrate_id FROM add_tool_catalog WHERE tool_id = p_tool_id));
+  SELECT (SELECT calc_execution_substrates_is_peer_complete(substrate_id) FROM execution_substrates WHERE substrate_id = (SELECT substrate_id FROM add_tool_catalog WHERE tool_id = p_tool_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_add_tool_catalog_is_local_proxy
@@ -9493,7 +9493,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_evaluation_steps_phase_step_count(p_step_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_substrate_contract_phases_step_count((SELECT phase_id FROM evaluation_steps WHERE step_id = p_step_id));
+  SELECT (SELECT calc_substrate_contract_phases_step_count(phase_id) FROM substrate_contract_phases WHERE phase_id = (SELECT phase_id FROM evaluation_steps WHERE step_id = p_step_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_substrate_contract_phases_order
@@ -9662,7 +9662,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_evaluation_artifacts_producer_step_count(p_artifact_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_substrate_contract_phases_step_count((SELECT produced_by_phase_id FROM evaluation_artifacts WHERE artifact_id = p_artifact_id));
+  SELECT (SELECT calc_substrate_contract_phases_step_count(phase_id) FROM substrate_contract_phases WHERE phase_id = (SELECT produced_by_phase_id FROM evaluation_artifacts WHERE artifact_id = p_artifact_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_evaluation_artifacts_producer_is_productive
@@ -9673,7 +9673,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_evaluation_artifacts_producer_is_productive(p_artifact_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_substrate_contract_phases_is_productive((SELECT produced_by_phase_id FROM evaluation_artifacts WHERE artifact_id = p_artifact_id));
+  SELECT (SELECT calc_substrate_contract_phases_is_productive(phase_id) FROM substrate_contract_phases WHERE phase_id = (SELECT produced_by_phase_id FROM evaluation_artifacts WHERE artifact_id = p_artifact_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_evaluation_artifacts_is_source_artifact
@@ -9763,7 +9763,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_substrate_tradeoff_dimensions_fully_expressive_tradeoff_co(p_dimension_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT calc_execution_substrates_fully_expressive_flag(erb_r1.substrate_id)))::numeric)::numeric), 0) FROM substrate_tradeoffs erb_r1 WHERE dimension_id = p_dimension_id))::numeric;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (SELECT calc_execution_substrates_fully_expressive_flag(substrate_id) FROM execution_substrates WHERE substrate_id = erb_r1.substrate_id)))::numeric)::numeric), 0) FROM substrate_tradeoffs erb_r1 WHERE dimension_id = p_dimension_id))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_substrate_tradeoff_dimensions_full_coverage_percent
@@ -9827,7 +9827,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_substrate_tradeoffs_substrate_is_fully_expressive(p_tradeoff_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_execution_substrates_is_fully_expressive((SELECT substrate_id FROM substrate_tradeoffs WHERE tradeoff_id = p_tradeoff_id));
+  SELECT (SELECT calc_execution_substrates_is_fully_expressive(substrate_id) FROM execution_substrates WHERE substrate_id = (SELECT substrate_id FROM substrate_tradeoffs WHERE tradeoff_id = p_tradeoff_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_substrate_tradeoffs_substrate_full_flag
@@ -9838,7 +9838,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_substrate_tradeoffs_substrate_full_flag(p_tradeoff_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_execution_substrates_fully_expressive_flag((SELECT substrate_id FROM substrate_tradeoffs WHERE tradeoff_id = p_tradeoff_id));
+  SELECT (SELECT calc_execution_substrates_fully_expressive_flag(substrate_id) FROM execution_substrates WHERE substrate_id = (SELECT substrate_id FROM substrate_tradeoffs WHERE tradeoff_id = p_tradeoff_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_substrate_tradeoffs_dimension_tradeoff_count
@@ -9849,7 +9849,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_substrate_tradeoffs_dimension_tradeoff_count(p_tradeoff_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_substrate_tradeoff_dimensions_tradeoff_count((SELECT dimension_id FROM substrate_tradeoffs WHERE tradeoff_id = p_tradeoff_id));
+  SELECT (SELECT calc_substrate_tradeoff_dimensions_tradeoff_count(dimension_id) FROM substrate_tradeoff_dimensions WHERE dimension_id = (SELECT dimension_id FROM substrate_tradeoffs WHERE tradeoff_id = p_tradeoff_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_substrate_tradeoffs_dimension_full_count
@@ -9860,7 +9860,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_substrate_tradeoffs_dimension_full_count(p_tradeoff_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_substrate_tradeoff_dimensions_fully_expressive_tradeoff_co((SELECT dimension_id FROM substrate_tradeoffs WHERE tradeoff_id = p_tradeoff_id));
+  SELECT (SELECT calc_substrate_tradeoff_dimensions_fully_expressive_tradeoff_co(dimension_id) FROM substrate_tradeoff_dimensions WHERE dimension_id = (SELECT dimension_id FROM substrate_tradeoffs WHERE tradeoff_id = p_tradeoff_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_substrate_tradeoff_dimensions_name
@@ -12514,11 +12514,11 @@ WITH RECURSIVE acc AS (
       'depth', CASE WHEN COALESCE((SELECT NULLIF(t.path::text,'')), '') = '/' THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(t.path::text,'')))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(t.path::text,'')), '/', ''))) AS v OFFSET 0) __safe_numeric), 0)))::text END
     ))
     FROM mobile_routes t
-    WHERE NOT (a.settled ? t.mobile_route_id) AND NOT (NULLIF(t.parent_route,'') IS NULL) AND (NULLIF(t.parent_route,'') IS NULL OR a.settled ? t.parent_route)
+    WHERE NOT (a.settled ? t.mobile_route_id) AND NOT (NULLIF(t.parent_route,'') IS NULL) AND (NULLIF(t.parent_route,'') IS NULL OR a.settled ? t.parent_route OR NOT EXISTS (SELECT 1 FROM mobile_routes erb_drv WHERE erb_drv.mobile_route_id = t.parent_route))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM mobile_routes t
-    WHERE NOT (a.settled ? t.mobile_route_id) AND NOT (NULLIF(t.parent_route,'') IS NULL) AND (NULLIF(t.parent_route,'') IS NULL OR a.settled ? t.parent_route))
+    WHERE NOT (a.settled ? t.mobile_route_id) AND NOT (NULLIF(t.parent_route,'') IS NULL) AND (NULLIF(t.parent_route,'') IS NULL OR a.settled ? t.parent_route OR NOT EXISTS (SELECT 1 FROM mobile_routes erb_drv WHERE erb_drv.mobile_route_id = t.parent_route)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT

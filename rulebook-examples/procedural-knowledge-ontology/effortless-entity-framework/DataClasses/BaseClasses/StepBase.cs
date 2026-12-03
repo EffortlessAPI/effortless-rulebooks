@@ -30,14 +30,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? AssignedRoleLabel
         {
-            get => F.AsString(F.Memo(this, "AssignedRoleLabel", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.Label), () => F.Of(new Role().Label)))); set { }
+            get => F.AsString(F.Memo(this, "AssignedRoleLabel", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.Label)))); set { }
         }
 
         // Formula AssignedAgentKind (rulebook: =INDEX(Roles!{{CurrentAgentKind}}, MATCH({{AssignedRole}}, Roles!{{RoleId}}, 0)))
         [NotMapped]
         public string? AssignedAgentKind
         {
-            get => F.AsString(F.Memo(this, "AssignedAgentKind", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.CurrentAgentKind), () => F.Of(new Role().CurrentAgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "AssignedAgentKind", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.CurrentAgentKind)))); set { }
         }
 
         public string? Instruction { get; set; }
@@ -139,7 +139,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? AssignedRoleIsUngoverned
         {
-            get => F.AsBool(F.Memo(this, "AssignedRoleIsUngoverned", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.IsUngovernedNonHumanRole), () => F.Of(new Role().IsUngovernedNonHumanRole)))); set { }
+            get => F.AsBool(F.Memo(this, "AssignedRoleIsUngoverned", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.IsUngovernedNonHumanRole)))); set { }
         }
 
         // Formula UnusableBindingCount (rulebook: =COUNTIFS(OperationalBindings!{{StepWhenUnusable}}, {{StepId}}))
@@ -294,7 +294,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? VersionEntryStepId
         {
-            get => F.AsString(F.Memo(this, "VersionEntryStepId", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.EntryStepId), () => F.Of(new ProcedureVersion().EntryStepId)))); set { }
+            get => F.AsString(F.Memo(this, "VersionEntryStepId", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.EntryStepId)))); set { }
         }
 
         // Formula GateFreeReachFromEntryCount (rulebook: =COUNTIFS(vw_step_transitions_closure_where_avoids_human_approval_gate!{{FromId}}, {{VersionEntryStepId}}, vw_step_transitions_closure_where_avoids_human_approval_gate!{{ToId}}, Steps!{{StepId}}))
@@ -333,7 +333,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ParentStepKind
         {
-            get => F.AsString(F.Memo(this, "ParentStepKind", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.ParentStep), __r => F.Of(__r.StepKind), () => F.Of(new Step().StepKind)))); set { }
+            get => F.AsString(F.Memo(this, "ParentStepKind", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.ParentStep), __r => F.Of(__r.StepKind)))); set { }
         }
 
         // Formula IsCompositeWithoutChildren (rulebook: =AND({{StepKind}} = "MultiStep", {{ChildStepCount}} = 0))
@@ -501,7 +501,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? AccountableAgent
         {
-            get => F.AsString(F.Memo(this, "AccountableAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.CurrentAgent), () => F.Of(new Role().CurrentAgent)))); set { }
+            get => F.AsString(F.Memo(this, "AccountableAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.CurrentAgent)))); set { }
         }
 
         // Formula HasNoAccountableAgent (rulebook: ={{AccountableAgent}} = "")
@@ -593,14 +593,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? VersionProcedure
         {
-            get => F.AsString(F.Memo(this, "VersionProcedure", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.Procedure), () => F.Of(new ProcedureVersion().Procedure)))); set { }
+            get => F.AsString(F.Memo(this, "VersionProcedure", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.Procedure)))); set { }
         }
 
         // Formula AssignedRoleDoesComplianceReview (rulebook: =INDEX(Roles!{{HasComplianceReviewCapability}}, MATCH({{AssignedRole}}, Roles!{{RoleId}}, 0)))
         [NotMapped]
         public bool? AssignedRoleDoesComplianceReview
         {
-            get => F.AsBool(F.Memo(this, "AssignedRoleDoesComplianceReview", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.HasComplianceReviewCapability), () => F.Of(new Role().HasComplianceReviewCapability)))); set { }
+            get => F.AsBool(F.Memo(this, "AssignedRoleDoesComplianceReview", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.HasComplianceReviewCapability)))); set { }
         }
 
         // Formula ComplianceReviewProcedureKey (rulebook: =IF({{AssignedRoleDoesComplianceReview}}, {{VersionProcedure}}, ""))
@@ -614,7 +614,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? StepProcedureType
         {
-            get => F.AsString(F.Memo(this, "StepProcedureType", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.ProcedureTypeOfVersion), () => F.Of(new ProcedureVersion().ProcedureTypeOfVersion)))); set { }
+            get => F.AsString(F.Memo(this, "StepProcedureType", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.ProcedureTypeOfVersion)))); set { }
         }
 
         // Formula IsReleaseApprovalGate (rulebook: =AND({{ControlKind}} = "Approval", {{StepProcedureType}} = "software-release"))
@@ -740,7 +740,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? VersionModelTraceCount
         {
-            get => F.AsInt(F.Memo(this, "VersionModelTraceCount", () => F.Integer(F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.ProcessModelTraceCount), () => F.Of(new ProcedureVersion().ProcessModelTraceCount))))); set { }
+            get => F.AsInt(F.Memo(this, "VersionModelTraceCount", () => F.Integer(F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.ProcessModelTraceCount))))); set { }
         }
 
         // Formula IsUntracedActivityInTracedModel (rulebook: =AND({{VersionModelTraceCount}} > 0, {{ActivityOriginTraceCount}} = 0))
@@ -791,7 +791,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? OwnerOrganization
         {
-            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.OwnerOrganization), () => F.Of(new ProcedureVersion().OwnerOrganization)))); set { }
+            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.OwnerOrganization)))); set { }
         }
 
 

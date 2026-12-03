@@ -32,21 +32,21 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), () => F.Of(new EvaluationContext().AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
         }
 
         // Formula PolicyTriggerOwnerRole (rulebook: =INDEX(AssignmentUpdatePolicies!{{TriggerOwnerRole}}, MATCH({{GoverningPolicy}}, AssignmentUpdatePolicies!{{AssignmentUpdatePolicyId}}, 0)))
         [NotMapped]
         public string? PolicyTriggerOwnerRole
         {
-            get => F.AsString(F.Memo(this, "PolicyTriggerOwnerRole", () => F.Lookup<AssignmentUpdatePolicy>(this, "AssignmentUpdatePolicies", "AssignmentUpdatePolicyId", __c => __c.AssignmentUpdatePolicies, __r => F.Of(__r.AssignmentUpdatePolicyId), F.Of(this.GoverningPolicy), __r => F.Of(__r.TriggerOwnerRole), () => F.Of(new AssignmentUpdatePolicy().TriggerOwnerRole)))); set { }
+            get => F.AsString(F.Memo(this, "PolicyTriggerOwnerRole", () => F.Lookup<AssignmentUpdatePolicy>(this, "AssignmentUpdatePolicies", "AssignmentUpdatePolicyId", __c => __c.AssignmentUpdatePolicies, __r => F.Of(__r.AssignmentUpdatePolicyId), F.Of(this.GoverningPolicy), __r => F.Of(__r.TriggerOwnerRole)))); set { }
         }
 
         // Formula TriggerOwnerCoverCount (rulebook: =INDEX(Roles!{{CurrentlyCoveredAssignmentCount}}, MATCH({{PolicyTriggerOwnerRole}}, Roles!{{RoleId}}, 0)))
         [NotMapped]
         public int? TriggerOwnerCoverCount
         {
-            get => F.AsInt(F.Memo(this, "TriggerOwnerCoverCount", () => F.Integer(F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.PolicyTriggerOwnerRole), __r => F.Of(__r.CurrentlyCoveredAssignmentCount), () => F.Of(new Role().CurrentlyCoveredAssignmentCount))))); set { }
+            get => F.AsInt(F.Memo(this, "TriggerOwnerCoverCount", () => F.Integer(F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.PolicyTriggerOwnerRole), __r => F.Of(__r.CurrentlyCoveredAssignmentCount))))); set { }
         }
 
         // Formula LacksNamedTriggerOwner (rulebook: =OR({{PolicyTriggerOwnerRole}} = "", {{TriggerOwnerCoverCount}} = 0))
@@ -60,7 +60,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? PolicySlaHours
         {
-            get => F.AsInt(F.Memo(this, "PolicySlaHours", () => F.Integer(F.Lookup<AssignmentUpdatePolicy>(this, "AssignmentUpdatePolicies", "AssignmentUpdatePolicyId", __c => __c.AssignmentUpdatePolicies, __r => F.Of(__r.AssignmentUpdatePolicyId), F.Of(this.GoverningPolicy), __r => F.Of(__r.UpdateSlaHours), () => F.Of(new AssignmentUpdatePolicy().UpdateSlaHours))))); set { }
+            get => F.AsInt(F.Memo(this, "PolicySlaHours", () => F.Integer(F.Lookup<AssignmentUpdatePolicy>(this, "AssignmentUpdatePolicies", "AssignmentUpdatePolicyId", __c => __c.AssignmentUpdatePolicies, __r => F.Of(__r.AssignmentUpdatePolicyId), F.Of(this.GoverningPolicy), __r => F.Of(__r.UpdateSlaHours))))); set { }
         }
 
         // Formula ElapsedMinutes (rulebook: =IF({{CompletedAt}} = "", DATETIME_DIFF({{AsOfInstant}}, {{TriggerOccurredAt}}, "minutes"), DATETIME_DIFF({{CompletedAt}}, {{TriggerOccurredAt}}, "minutes")))
@@ -81,14 +81,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? EndingRole
         {
-            get => F.AsString(F.Memo(this, "EndingRole", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.EndingAssignment), __r => F.Of(__r.Role), () => F.Of(new RoleAssignment().Role)))); set { }
+            get => F.AsString(F.Memo(this, "EndingRole", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.EndingAssignment), __r => F.Of(__r.Role)))); set { }
         }
 
         // Formula ReplacementRole (rulebook: =INDEX(RoleAssignments!{{Role}}, MATCH({{ReplacementAssignment}}, RoleAssignments!{{RoleAssignmentId}}, 0)))
         [NotMapped]
         public string? ReplacementRole
         {
-            get => F.AsString(F.Memo(this, "ReplacementRole", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.ReplacementAssignment), __r => F.Of(__r.Role), () => F.Of(new RoleAssignment().Role)))); set { }
+            get => F.AsString(F.Memo(this, "ReplacementRole", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.ReplacementAssignment), __r => F.Of(__r.Role)))); set { }
         }
 
         // Formula ChangedRoleInsteadOfAssignment (rulebook: =AND({{ReplacementAssignment}} <> "", {{ReplacementRole}} <> {{EndingRole}}))
@@ -102,14 +102,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? DependentRunVersion
         {
-            get => F.AsString(F.Memo(this, "DependentRunVersion", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.DependentExecution), __r => F.Of(__r.ProcedureVersion), () => F.Of(new ProcedureExecution().ProcedureVersion)))); set { }
+            get => F.AsString(F.Memo(this, "DependentRunVersion", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.DependentExecution), __r => F.Of(__r.ProcedureVersion)))); set { }
         }
 
         // Formula DependentRunStartedAt (rulebook: =INDEX(ProcedureExecutions!{{StartedAt}}, MATCH({{DependentExecution}}, ProcedureExecutions!{{ProcedureExecutionId}}, 0)))
         [NotMapped]
         public DateTimeOffset? DependentRunStartedAt
         {
-            get => F.AsDateTime(F.Memo(this, "DependentRunStartedAt", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.DependentExecution), __r => F.Of(__r.StartedAt), () => F.Of(new ProcedureExecution().StartedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "DependentRunStartedAt", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.DependentExecution), __r => F.Of(__r.StartedAt)))); set { }
         }
 
         // Formula DependentRunRoleStepCount (rulebook: =COUNTIFS(Steps!{{ProcedureVersion}}, {{DependentRunVersion}}, Steps!{{AssignedRole}}, {{Role}}))

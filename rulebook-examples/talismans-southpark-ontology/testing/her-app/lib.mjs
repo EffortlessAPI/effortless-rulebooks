@@ -217,10 +217,21 @@ export function seeded(seed) {
 // project's own file, which holds whatever was last saved in the running app (2026-11-28: a Save
 // of the owner's test town, Kenny and Butters among them, failed nine tests that read it).
 const committedFiles = {};
+// A temporary folder for a test, removed when the test's process ends. Every test folder is made here: until
+// 2026-12-02 each file made its own with fs.mkdtempSync and none was ever removed, and 2,486 of them (1.8 GB)
+// filled the disk (testing/app/temp-folders.test.mjs).
+const tempDirs = [];
+process.on('exit', () => { for (const dir of tempDirs) fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3 }); });
+export function tempDir(prefix) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  tempDirs.push(dir);
+  return dir;
+}
+
 export function committed(relative) {
   if (!committedFiles[relative]) {
     const text = execFileSync('git', ['show', `HEAD:./${relative}`], { cwd: PROJECT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-committed-')), path.basename(relative));
+    const file = path.join(tempDir('southpark-committed-'), path.basename(relative));
     fs.writeFileSync(file, text);
     committedFiles[relative] = file;
   }
@@ -230,7 +241,7 @@ export const committedHub = () => committed('effortless-rulebook/effortless-rule
 const SDLAF_RULEBOOK = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
 // A copy of a file in a folder of its own, for an app to save into (and keep its versions beside).
 function copyOf(file) {
-  const copy = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-app-')), path.basename(file));
+  const copy = path.join(tempDir('southpark-app-'), path.basename(file));
   fs.copyFileSync(file, copy);
   return copy;
 }

@@ -19,6 +19,7 @@ BEGIN
   IF v_last IS NULL THEN
     RETURN NULL;
   END IF;
-  RETURN (CURRENT_DATE - v_last::date)::text;
+  -- The clock is the real one unless a run pins it (erb.now), as in every generated function.
+  RETURN (COALESCE(NULLIF(current_setting('erb.now', true), '')::timestamptz::date, CURRENT_DATE) - v_last::date)::text;
 END;
 $function$;

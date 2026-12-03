@@ -768,43 +768,64 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "RSVPId": "rsvp-1",
         "EventRef": "tech-talk-1",
         "AttendeeRef": "user1@attendees.local",
-        "Status": "confirmed"
+        "Status": "confirmed",
+        "Name": "rsvp-1",
+        "EventName": "tech-talk-1",
+        "AttendeeName": "user1@attendees.local"
       },
       {
         "RSVPId": "rsvp-2",
         "EventRef": "tech-talk-1",
         "AttendeeRef": "user2@attendees.local",
-        "Status": "confirmed"
+        "Status": "confirmed",
+        "Name": "rsvp-2",
+        "EventName": "tech-talk-1",
+        "AttendeeName": "user2@attendees.local"
       },
       {
         "RSVPId": "rsvp-3",
         "EventRef": "workshop-1",
         "AttendeeRef": "user1@attendees.local",
-        "Status": "confirmed"
+        "Status": "confirmed",
+        "Name": "rsvp-3",
+        "EventName": "workshop-1",
+        "AttendeeName": "user1@attendees.local"
       },
       {
         "RSVPId": "rsvp-4",
         "EventRef": "workshop-1",
         "AttendeeRef": "user3@attendees.local",
-        "Status": "waitlist"
+        "Status": "waitlist",
+        "Name": "rsvp-4",
+        "EventName": "workshop-1",
+        "AttendeeName": "user3@attendees.local"
       },
       {
         "RSVPId": "rsvp-5",
         "EventRef": "panel-1",
         "AttendeeRef": "user4@attendees.local",
-        "Status": "confirmed"
+        "Status": "confirmed",
+        "Name": "rsvp-5",
+        "EventName": "panel-1",
+        "AttendeeName": "user4@attendees.local"
       },
       {
         "RSVPId": "rsvp-6",
         "EventRef": "panel-1",
         "AttendeeRef": "user5@attendees.local",
-        "Status": "confirmed"
+        "Status": "confirmed",
+        "Name": "rsvp-6",
+        "EventName": "panel-1",
+        "AttendeeName": "user5@attendees.local"
       },
       {
         "RSVPId": "rsvp-7",
         "EventRef": "meetup-1",
         "AttendeeRef": "user2@attendees.local",
-        "Status": "declined"
+        "Status": "declined",
+        "Name": "rsvp-7",
+        "EventName": "meetup-1",
+        "AttendeeName": "user2@attendees.local"
       }
     ]
   },
@@ -919,6 +940,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "ValueType": "object",
         "StringValue": null,
         "JsonValue": "{\"tool_version\": \"effortless-demo-app-1.0.0\", \"table_count\": 6, \"field_type_mapping\": \"raw, calculated, lookup, relationship, aggregation\", \"export_mode\": \"manual_design\", \"type_inference\": {\"priority\": \"declared_datatype\", \"error_value_handling\": \"NULL\"}}"
+      },
+      {
+        "MetaKey": "answer-key-as-of",
+        "Name": "answer-key-as-of",
+        "ValueType": "string",
+        "StringValue": "2026-12-02T09:01:15Z",
+        "JsonValue": null
       }
     ]
   }

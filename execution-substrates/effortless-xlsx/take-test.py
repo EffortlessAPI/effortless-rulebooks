@@ -113,7 +113,13 @@ def recalculated(workbook_path: Path) -> Path:
     sys.path.insert(0, str(PROJECT_ROOT / "orchestration"))
     from shared import recalculated_workbook
     import tempfile
-    copy = recalculated_workbook(workbook_path, Path(tempfile.mkdtemp(prefix="effortless-xlsx-recalc-")))
+    # The recalculated copy is read by this process only: its folder goes when the process ends. (It used to be
+    # left behind, one 4 MB copy a grade; on 2026-12-02 such leftovers were part of a full disk.)
+    import atexit
+    import shutil
+    folder = tempfile.mkdtemp(prefix="effortless-xlsx-recalc-")
+    atexit.register(shutil.rmtree, folder, ignore_errors=True)
+    copy = recalculated_workbook(workbook_path, Path(folder))
     if copy is None:
         print("  (LibreOffice not installed — relying on cached formula values)")
         return workbook_path

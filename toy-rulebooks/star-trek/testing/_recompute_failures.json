@@ -4,7 +4,7 @@
     "field": "DisplayName",
     "formula": "=IF({{Series}} = BLANK(), \"Episode: \" & {{EpisodeName}}, \"Series: \" &{{SeriesName}})",
     "record_id": "episode-1-tos-season-1-episode-01-alexis-cruz",
-    "error": "drift: stored='Episode: 1-tos-season-1-Episode-01' python-recompute='Series: -'",
+    "error": "drift: stored='Episode: 1-tos-season-1-Episode-01' python-recompute='Series: '",
     "severity": "drift"
   },
   {
@@ -12,7 +12,7 @@
     "field": "DisplayName",
     "formula": "=IF({{Series}} = BLANK(), \"Episode: \" & {{EpisodeName}}, \"Series: \" &{{SeriesName}})",
     "record_id": "episode-1-tos-season-1-episode-02-morgan-lee",
-    "error": "drift: stored='Episode: 1-tos-season-1-Episode-02' python-recompute='Series: -'",
+    "error": "drift: stored='Episode: 1-tos-season-1-Episode-02' python-recompute='Series: '",
     "severity": "drift"
   },
   {
@@ -20,7 +20,7 @@
     "field": "DisplayName",
     "formula": "=IF({{Series}} = BLANK(), \"Episode: \" & {{EpisodeName}}, \"Series: \" &{{SeriesName}})",
     "record_id": "episode-1-tos-season-1-episode-03-jamie-fox",
-    "error": "drift: stored='Episode: 1-tos-season-1-Episode-03' python-recompute='Series: -'",
+    "error": "drift: stored='Episode: 1-tos-season-1-Episode-03' python-recompute='Series: '",
     "severity": "drift"
   },
   {
@@ -28,7 +28,7 @@
     "field": "DisplayName",
     "formula": "=IF({{Series}} = BLANK(), \"Episode: \" & {{EpisodeName}}, \"Series: \" &{{SeriesName}})",
     "record_id": "episode-1-tos-season-1-episode-07-taylor-brooks",
-    "error": "drift: stored='Episode: 1-tos-season-1-Episode-07' python-recompute='Series: -'",
+    "error": "drift: stored='Episode: 1-tos-season-1-Episode-07' python-recompute='Series: '",
     "severity": "drift"
   },
   {
@@ -36,7 +36,7 @@
     "field": "DisplayName",
     "formula": "=IF({{Series}} = BLANK(), \"Episode: \" & {{EpisodeName}}, \"Series: \" &{{SeriesName}})",
     "record_id": "episode-1-tos-season-1-episode-08-robin-singh",
-    "error": "drift: stored='Episode: 1-tos-season-1-Episode-08' python-recompute='Series: -'",
+    "error": "drift: stored='Episode: 1-tos-season-1-Episode-08' python-recompute='Series: '",
     "severity": "drift"
   },
   {
@@ -44,7 +44,7 @@
     "field": "DisplayName",
     "formula": "=IF({{Series}} = BLANK(), \"Episode: \" & {{EpisodeName}}, \"Series: \" &{{SeriesName}})",
     "record_id": "episode-1-tos-season-1-episode-09-jordan-kim",
-    "error": "drift: stored='Episode: 1-tos-season-1-Episode-09' python-recompute='Series: -'",
+    "error": "drift: stored='Episode: 1-tos-season-1-Episode-09' python-recompute='Series: '",
     "severity": "drift"
   },
   {
@@ -52,7 +52,7 @@
     "field": "DisplayName",
     "formula": "=IF({{Series}} = BLANK(), \"Episode: \" & {{EpisodeName}}, \"Series: \" &{{SeriesName}})",
     "record_id": "episode-1-tos-season-1-episode-10-dylan-reed",
-    "error": "drift: stored='Episode: 1-tos-season-1-Episode-10' python-recompute='Series: -'",
+    "error": "drift: stored='Episode: 1-tos-season-1-Episode-10' python-recompute='Series: '",
     "severity": "drift"
   },
   {
@@ -60,7 +60,7 @@
     "field": "DisplayName",
     "formula": "=IF({{Series}} = BLANK(), \"Episode: \" & {{EpisodeName}}, \"Series: \" &{{SeriesName}})",
     "record_id": "episode-1-tos-season-1-episode-11-casey-morgan",
-    "error": "drift: stored='Episode: 1-tos-season-1-Episode-11' python-recompute='Series: -'",
+    "error": "drift: stored='Episode: 1-tos-season-1-Episode-11' python-recompute='Series: '",
     "severity": "drift"
   },
   {
@@ -68,7 +68,7 @@
     "field": "DisplayName",
     "formula": "=IF({{Series}} = BLANK(), \"Episode: \" & {{EpisodeName}}, \"Series: \" &{{SeriesName}})",
     "record_id": "episode-1-tos-season-1-episode-12-sydney-park",
-    "error": "drift: stored='Episode: 1-tos-season-1-Episode-12' python-recompute='Series: -'",
+    "error": "drift: stored='Episode: 1-tos-season-1-Episode-12' python-recompute='Series: '",
     "severity": "drift"
   }
 ]

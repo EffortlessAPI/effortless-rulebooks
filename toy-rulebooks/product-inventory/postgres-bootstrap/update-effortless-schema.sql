@@ -372,7 +372,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_transactions_product_name(p_transaction_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_products_name((SELECT product FROM transactions WHERE transaction_id = p_transaction_id));
+  SELECT (SELECT calc_products_name(product_id) FROM products WHERE product_id = (SELECT product FROM transactions WHERE transaction_id = p_transaction_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_transactions_product_unit_price
@@ -394,7 +394,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_transactions_transaction_type_name(p_transaction_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_transaction_types_name((SELECT transaction_type FROM transactions WHERE transaction_id = p_transaction_id));
+  SELECT (SELECT calc_transaction_types_name(transaction_type_id) FROM transaction_types WHERE transaction_type_id = (SELECT transaction_type FROM transactions WHERE transaction_id = p_transaction_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_products_unit_price

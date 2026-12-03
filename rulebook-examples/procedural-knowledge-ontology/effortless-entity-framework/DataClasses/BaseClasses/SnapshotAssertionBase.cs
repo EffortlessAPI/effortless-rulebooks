@@ -35,21 +35,21 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? SourceVersionStatus
         {
-            get => F.AsString(F.Memo(this, "SourceVersionStatus", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.SourceProcedureVersion), __r => F.Of(__r.Status), () => F.Of(new ProcedureVersion().Status)))); set { }
+            get => F.AsString(F.Memo(this, "SourceVersionStatus", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.SourceProcedureVersion), __r => F.Of(__r.Status)))); set { }
         }
 
         // Formula SourceAssignmentIsCurrent (rulebook: =INDEX(RoleAssignments!{{IsCurrent}}, MATCH({{SourceRoleAssignment}}, RoleAssignments!{{RoleAssignmentId}}, 0)))
         [NotMapped]
         public bool? SourceAssignmentIsCurrent
         {
-            get => F.AsBool(F.Memo(this, "SourceAssignmentIsCurrent", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.SourceRoleAssignment), __r => F.Of(__r.IsCurrent), () => F.Of(new RoleAssignment().IsCurrent)))); set { }
+            get => F.AsBool(F.Memo(this, "SourceAssignmentIsCurrent", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.SourceRoleAssignment), __r => F.Of(__r.IsCurrent)))); set { }
         }
 
         // Formula SnapshotConsistentRunCount (rulebook: =INDEX(GroundingSnapshots!{{ConsistentReasonerRunCount}}, MATCH({{Snapshot}}, GroundingSnapshots!{{GroundingSnapshotId}}, 0)))
         [NotMapped]
         public int? SnapshotConsistentRunCount
         {
-            get => F.AsInt(F.Memo(this, "SnapshotConsistentRunCount", () => F.Integer(F.Lookup<GroundingSnapshot>(this, "GroundingSnapshots", "GroundingSnapshotId", __c => __c.GroundingSnapshots, __r => F.Of(__r.GroundingSnapshotId), F.Of(this.Snapshot), __r => F.Of(__r.ConsistentReasonerRunCount), () => F.Of(new GroundingSnapshot().ConsistentReasonerRunCount))))); set { }
+            get => F.AsInt(F.Memo(this, "SnapshotConsistentRunCount", () => F.Integer(F.Lookup<GroundingSnapshot>(this, "GroundingSnapshots", "GroundingSnapshotId", __c => __c.GroundingSnapshots, __r => F.Of(__r.GroundingSnapshotId), F.Of(this.Snapshot), __r => F.Of(__r.ConsistentReasonerRunCount))))); set { }
         }
 
         // Formula SnapshotIsReasoned (rulebook: ={{SnapshotConsistentRunCount}} > 0)

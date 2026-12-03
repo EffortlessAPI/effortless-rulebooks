@@ -222,3 +222,20 @@ ul.rules li.rules-added { grid-column: 1 / -1; margin-top: 4px; padding-top: 8px
 /* A conclusion the rounds did not reach: said like an alarm, in the page's own colour. */
 .alarm.pending { border-color: var(--fx); color: var(--fx); background: var(--fx-soft); }
 .candidates[data-grid] { margin: 4px 0 14px; }
+
+/* Drag one person onto another to link them; click a stated link to change or remove it. */
+.link-menu { position: absolute; z-index: 50; display: flex; flex-direction: column; gap: 4px; min-width: 220px; max-width: 280px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.link-menu[hidden] { display: none; }
+.link-menu .menu-title { margin: 0 0 4px; font-weight: 600; }
+.link-menu button { text-align: left; }
+.link-menu button.danger { color: var(--alarm); }
+#graph [data-edge][data-state="stated"] { cursor: pointer; }
+/* The town as an ontology */
+.ontology-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.terms .chip, .chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin: 2px 2px; font-size: 12px; }
+.chip.functional { border-color: var(--fx); color: var(--fx); }   /* never .fx: the explainer's dag.css owns it (a formula, monospace) */
+.chip.check { border-style: dashed; }
+.world-case { border-top: 1px solid var(--line); padding: 10px 0; }
+.two-worlds { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.lesson { font-style: italic; }
+li.bad { color: var(--alarm); }

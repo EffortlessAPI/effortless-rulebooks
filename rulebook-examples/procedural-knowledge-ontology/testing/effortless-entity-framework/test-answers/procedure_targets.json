@@ -7,7 +7,7 @@
     "machine": null,
     "semantic_type_iri": "https://w3id.org/pko#ProcedureTarget",
     "name": "Corporate general ledger",
-    "machine_is_non_standard": false,
+    "machine_is_non_standard": null,
     "handling_failure_mode_count": 0,
     "is_unhandled_non_standard_target": false
   },
@@ -19,7 +19,7 @@
     "machine": null,
     "semantic_type_iri": "https://w3id.org/pko#ProcedureTarget",
     "name": "Customer-facing platform",
-    "machine_is_non_standard": false,
+    "machine_is_non_standard": null,
     "handling_failure_mode_count": 0,
     "is_unhandled_non_standard_target": false
   },
@@ -67,7 +67,7 @@
     "machine": null,
     "semantic_type_iri": "https://w3id.org/pko#ProcedureTarget",
     "name": "Affected workforce",
-    "machine_is_non_standard": false,
+    "machine_is_non_standard": null,
     "handling_failure_mode_count": 0,
     "is_unhandled_non_standard_target": false
   }

@@ -46,7 +46,7 @@ _ƒ marks a computed column._
 | Status Display Name | Taken from the linked status. | _Human-readable display name of the customer's current Status. Lookup of Statuses.DisplayName._ |
 | Status Description | Taken from the linked status. | _Description of the customer's current Status. Lookup of Statuses.Description._ |
 | Invoices | A defined attribute. | _Reverse link to all Orders placed by this customer._ |
-| Count of Big Invoices | The number of invoices related to the client. | — |
+| Count of Big Invoices | The number of the client's invoices that are big orders. | — |
 | Email | A defined attribute. | _Primary email address for the customer._ |
 | Phone | A defined attribute. | _Primary phone number for the customer._ |
 | Company Name | A defined attribute. | _Company the customer represents, if applicable._ |
@@ -58,7 +58,7 @@ _ƒ marks a computed column._
 | Average Order Value | The average invoice total across the invoices related to the client. | — |
 | Is VIP | True when all of the following hold: the average order value is greater than 500 and the recent invoices flag is set. | — |
 | Has Recent Invoices | True when the last invoice is greater than the negative of 220 days after today's date. ⚠︎ mechanical <!-- rulespeak:reword --> | — |
-| Last Invoice | The total order date across the invoices related to the client. | — |
+| Last Invoice | The largest order date across the invoices related to the client. | — |
 | Customer Since Days | Determined by priority: the number of days from the created at to the current date and time if the created at flag is set; in all other cases, no value. ⚠︎ mechanical <!-- rulespeak:reword --> | — |
 | Client Approvals | A defined attribute. | — |
 
@@ -67,9 +67,9 @@ _ƒ marks a computed column._
 
 | Name | Notes | Category Name ƒ | Category Discount ƒ | Is Stopped ƒ | Status Display Name ƒ | Status Description ƒ | Count of Big Invoices ƒ | Email | Phone | Company Name | Billing Address State Tax Rate ƒ | Billing Address ƒ | Shipping Address ƒ | Created At | Average Order Value ƒ | Is VIP ƒ | Has Recent Invoices ƒ | Last Invoice ƒ | Customer Since Days ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bob | A customer currently in launch. | Active | 0.05 | true | On-Hold | This status indicates the customer or request is on hold and temporarily paused. | 1 | bob@launchpad.example | +1-415-555-0101 | Launchpad LLC | 0.0625 | 742 Evergreen Terrace, Springfield, il-illinois 97477 | 742 Evergreen Terrace, Springfield, il-illinois 97477 | 2025-08-14T09:30:00Z | 150.3565 | false | false | 0 | 475 |
-| Alice Johnson | Initial mock entry for Alice. | Active | 0.05 | true | Pending | This status shows the customer or request is pending further action or review. | 1 | alice.johnson@northwind.example | +1-206-555-0142 | Northwind Traders | 0.065 | 500 Pine St, Suite 200, Seattle, wa-washington 98101 | 500 Pine St, Suite 200, Seattle, wa-washington 98101 | 2025-09-02T14:15:00Z | 5412.1036875 | false | false | 0 | 456 |
-| Brian Lee | Initial mock entry for Brian. | Prospect | 0.0 | false | New | This status indicates a newly created customer or request that has not yet been processed. | 3 | brian.lee@contoso.example | +1-512-555-0177 | Contoso Manufacturing | 0.0625 | 88 Industrial Way, Austin, tx-texas 78701 | 88 Industrial Way, Austin, tx-texas 78701 | 2025-10-11T11:00:00Z | 657.6414583333334 | false | true | 0 | 417 |
+| Bob | A customer currently in launch. | Active | 0.05 | true | On-Hold | This status indicates the customer or request is on hold and temporarily paused. | 0 | bob@launchpad.example | +1-415-555-0101 | Launchpad LLC | 0.0625 | 742 Evergreen Terrace, Springfield, il-illinois 97477 | 742 Evergreen Terrace, Springfield, il-illinois 97477 | 2025-08-14T09:30:00Z | 150.3565 | false | false | 2025-09-15T10:30:00Z | 475 |
+| Alice Johnson | Initial mock entry for Alice. | Active | 0.05 | true | Pending | This status shows the customer or request is pending further action or review. | 1 | alice.johnson@northwind.example | +1-206-555-0142 | Northwind Traders | 0.065 | 500 Pine St, Suite 200, Seattle, wa-washington 98101 | 500 Pine St, Suite 200, Seattle, wa-washington 98101 | 2025-09-02T14:15:00Z | 5412.1036875 | false | false | 2025-10-05T09:00:00Z | 456 |
+| Brian Lee | Initial mock entry for Brian. | Prospect | 0.0 | false | New | This status indicates a newly created customer or request that has not yet been processed. | 2 | brian.lee@contoso.example | +1-512-555-0177 | Contoso Manufacturing | 0.0625 | 88 Industrial Way, Austin, tx-texas 78701 | 88 Industrial Way, Austin, tx-texas 78701 | 2025-10-11T11:00:00Z | 657.6414583333334 | false | false | 2026-02-20T13:15:00Z | 417 |
 
 _ƒ marks a computed column._
 
@@ -168,7 +168,7 @@ _ƒ marks a computed column._
 | Stock Quantity | The total quantity across the inventory adjustments related to the product. | _Number of units currently in stock._ |
 | COGS | Computed as the stock quantity times the cost. | — |
 | Inventory Adjustments | A defined attribute. | — |
-| Count of VIP Orders | The number of invoice line items related to the product. | — |
+| Count of VIP Orders | The number of the product's invoice line items that are client is VIP. | — |
 | Has Been Ordered by VIP Customers | True when all of the following hold: the count of VIP orders is greater than 0 and the stock quantity is greater than 250. | — |
 
 <details open>
@@ -176,9 +176,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | SKU | Display Name | Description | Unit Price | Cost | Profit ƒ | Margin ƒ | Is Active | Is High Margin ƒ | Stock Quantity ƒ | COGS ƒ | Count of VIP Orders ƒ | Has Been Ordered by VIP Customers ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| gadget-200 | GADGET-200 | Pro Gadget | Professional-grade gadget with extended battery life. | 89 | 32 | 57.0 | 0.6404494382022472 | true | false | 75 | 2400.0 | 3 | false |
-| hub-7port | HUB-7PORT | 7-Port USB Hub | Powered 7-port USB-A hub with individual switches. | 34.99 | 11.8 | 23.19 | 0.662760788796799 | true | true | 240 | 2832.0 | 2 | false |
-| cable-usb-c | CABLE-USB-C | USB-C Cable (2m) | Two-meter braided USB-C to USB-C cable, 100W power delivery. | 12 | 3.4 | 8.6 | 0.7166666666666667 | true | true | 1240 | 4216.0 | 4 | true |
+| gadget-200 | GADGET-200 | Pro Gadget | Professional-grade gadget with extended battery life. | 89 | 32 | 57.0 | 0.6404494382022472 | true | false | 75 | 2400.0 | 0 | false |
+| hub-7port | HUB-7PORT | 7-Port USB Hub | Powered 7-port USB-A hub with individual switches. | 34.99 | 11.8 | 23.19 | 0.662760788796799 | true | true | 240 | 2832.0 | 0 | false |
+| cable-usb-c | CABLE-USB-C | USB-C Cable (2m) | Two-meter braided USB-C to USB-C cable, 100W power delivery. | 12 | 3.4 | 8.6 | 0.7166666666666667 | true | true | 1240 | 4216.0 | 0 | false |
 
 _ƒ marks a computed column._
 
@@ -215,7 +215,7 @@ _ƒ marks a computed column._
 | Amount Due | Computed as the invoice total minus the total paid rounded to 2 decimal place(s). | — |
 | Is Paid in Full | True when the amount due is at most 0. | — |
 | Payment Count | The number of payments related to the invoice. | — |
-| Last Payment Date | The total payment date across the payments related to the invoice. | — |
+| Last Payment Date | The largest payment date across the payments related to the invoice. | — |
 | Payment Status Label | Determined by priority: “Paid” if the paid in full flag is set; “Unpaid” if the total paid is 0; in all other cases, “Partial”. | — |
 
 <details open>
@@ -223,9 +223,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | invoice Number | Client is VIP ƒ | Client Hast Recent Invoices ƒ | Client Email ƒ | Client Phone ƒ | Client Company Name ƒ | Client Category Name ƒ | Client Category Discount ƒ | Order Date | Order Status | Shipping Address | Billing Address | Notes | Item Count ƒ | Total Quantity ƒ | Sub Total ƒ | Is Big Order ƒ | Tax Rate ƒ | Tax Amount ƒ | Invoice Total ƒ | Total Paid ƒ | Amount Due ƒ | Is Paid in Full ƒ | Payment Count ƒ | Last Payment Date ƒ | Payment Status Label ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| brian-lee-1042 | 1042 | false | — | brian.lee@contoso.example | +1-512-555-0177 | Contoso Manufacturing | Prospect | 0.0 | 2026-02-20T13:15:00Z | Pending | 742 Evergreen Terrace<br>Springfield, OR 97477 | 742 Evergreen Terrace<br>Springfield, OR 97477 | Awaiting payment confirmation. Customer is on-hold. | 2 | 2 | 123.99000000000001 | false | 0.0625 | 7.749375000000001 | 131.739375 | 0.0 | 131.74 | false | 1 | 0 | Unpaid |
-| caroline-1045 | 1045 | false | — | caroline@solo.example | +1-718-555-0199 | Solo Studio | Gold | 0.15 | 2026-03-12T10:00:00Z | New | 23 Hudson Lane<br>Brooklyn, NY 11201 | 23 Hudson Lane<br>Brooklyn, NY 11201 | First-time customer. Marketing wants white-glove handling. | 3 | 4 | 99.00800000000001 | false | 0.04 | 3.9603200000000003 | 102.96832 | 126.82 | -23.85 | true | 2 | 0 | Paid |
-| alice-johnson-1010 | 1010 | false | — | alice.johnson@northwind.example | +1-206-555-0142 | Northwind Traders | Active | 0.05 | 2025-10-05T09:00:00Z | Shipped | 500 Pine St, Suite 200<br>Seattle, WA 98101 | 500 Pine St, Suite 200<br>Seattle, WA 98101 | Bulk order for Q4 inventory. | 4 | 250 | 5081.7875 | true | 0.065 | 330.3161875 | 5412.1036875 | 4770.4400000000005 | 641.66 | false | 2 | 0 | Partial |
+| brian-lee-1042 | 1042 | false | — | brian.lee@contoso.example | +1-512-555-0177 | Contoso Manufacturing | Prospect | 0.0 | 2026-02-20T13:15:00Z | Pending | 742 Evergreen Terrace<br>Springfield, OR 97477 | 742 Evergreen Terrace<br>Springfield, OR 97477 | Awaiting payment confirmation. Customer is on-hold. | 2 | 2 | 123.99000000000001 | false | 0.0625 | 7.749375000000001 | 131.739375 | 0.0 | 131.74 | false | 1 | 2026-02-20T13:20:00Z | Unpaid |
+| caroline-1045 | 1045 | false | — | caroline@solo.example | +1-718-555-0199 | Solo Studio | Gold | 0.15 | 2026-03-12T10:00:00Z | New | 23 Hudson Lane<br>Brooklyn, NY 11201 | 23 Hudson Lane<br>Brooklyn, NY 11201 | First-time customer. Marketing wants white-glove handling. | 3 | 4 | 99.00800000000001 | false | 0.04 | 3.9603200000000003 | 102.96832 | 126.82 | -23.85 | true | 2 | 2026-03-12T11:30:00Z | Paid |
+| alice-johnson-1010 | 1010 | false | — | alice.johnson@northwind.example | +1-206-555-0142 | Northwind Traders | Active | 0.05 | 2025-10-05T09:00:00Z | Shipped | 500 Pine St, Suite 200<br>Seattle, WA 98101 | 500 Pine St, Suite 200<br>Seattle, WA 98101 | Bulk order for Q4 inventory. | 4 | 250 | 5081.7875 | true | 0.065 | 330.3161875 | 5412.1036875 | 4770.4400000000005 | 641.66 | false | 2 | 2025-10-12T11:30:00Z | Partial |
 
 _ƒ marks a computed column._
 
@@ -474,14 +474,14 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-4 Is Stopped** | A client's is stopped is true when the client's status is blocking. |
 | **DR-5 Status Display Name** | A client's status display name — taken from the linked status. |
 | **DR-6 Status Description** | A client's status description — taken from the linked status. |
-| **DR-7 Count of Big Invoices** | A client's count of big invoices is the number of invoices related to the client. |
+| **DR-7 Count of Big Invoices** | A client's count of big invoices is the number of the client's invoices that are big orders. |
 | **DR-8 Billing Address State Tax Rate** | A client's billing address state tax rate — taken from the linked addresses. |
 | **DR-9 Billing Address** | A client's billing address is the name of the client's addresses. |
 | **DR-10 Shipping Address** | A client's shipping address is the name of the client's addresses. |
 | **DR-11 Average Order Value** | A client's average order value is the average invoice total across the invoices related to the client. |
 | **DR-12 Is VIP** | A client is considered a VIP if all of the following hold: the average order value is greater than 500 and the recent invoices flag is set. |
 | **DR-13 Has Recent Invoices** | A client is considered to have a recent invoices if the last invoice is greater than the negative of 220 days after today's date. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-14 Last Invoice** | A client's last invoice is the total order date across the invoices related to the client. |
+| **DR-14 Last Invoice** | A client's last invoice is the largest order date across the invoices related to the client. |
 | **DR-15 Customer Since Days** | The client's customer since days is determined by the following priority:<br>1. the number of days from the created at to the current date and time, if the created at flag is set;<br>2. in all other cases, no value. ⚠︎ mechanical <!-- rulespeak:reword --> |
 | **DR-16 Name** | A client approval's name is computed as the client, followed by a hyphen, followed by “APVD” if the approved flag is set, in all other cases “PEND”. |
 | **DR-17 Approved by Contact Name** | A client approval's approved by contact name — taken from the linked approved by. |
@@ -502,7 +502,7 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-32 Is High Margin** | A product is considered a high margin if the margin is greater than 0.65. |
 | **DR-33 Stock Quantity** | A product's stock quantity is the total quantity across the inventory adjustments related to the product. |
 | **DR-34 COGS** | A product's COGS is computed as the stock quantity times the cost. |
-| **DR-35 Count of VIP Orders** | A product's count of VIP orders is the number of invoice line items related to the product. |
+| **DR-35 Count of VIP Orders** | A product's count of VIP orders is the number of the product's invoice line items that are client is VIP. |
 | **DR-36 Has Been Ordered by VIP Customers** | A product is considered to have a been ordered by VIP customers if all of the following hold: the count of VIP orders is greater than 0 and the stock quantity is greater than 250. |
 | **DR-37 Name** | An invoice's name is computed as the lower-cased client, followed by a hyphen, followed by the invoice number with every a space replaced by a hyphen. ⚠︎ mechanical <!-- rulespeak:reword --> |
 | **DR-38 Client is VIP** | An invoice's client is VIP is true when the invoice's client is a VIP. |
@@ -523,7 +523,7 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-53 Amount Due** | An invoice's amount due is computed as the invoice total minus the total paid rounded to 2 decimal place(s). |
 | **DR-54 Is Paid in Full** | An invoice is considered a paid in full if the amount due is at most 0. |
 | **DR-55 Payment Count** | An invoice's payment count is the number of payments related to the invoice. |
-| **DR-56 Last Payment Date** | An invoice's last payment date is the total payment date across the payments related to the invoice. |
+| **DR-56 Last Payment Date** | An invoice's last payment date is the largest payment date across the payments related to the invoice. |
 | **DR-57 Payment Status Label** | The invoice's payment status label is determined by the following priority:<br>1. “Paid”, if the paid in full flag is set;<br>2. “Unpaid”, if the total paid is 0;<br>3. in all other cases, “Partial”. |
 | **DR-58 Name** | An invoice line item's name is computed as the lower-cased invoice, followed by “-line-”, followed by the line number with every a space replaced by a hyphen. ⚠︎ mechanical <!-- rulespeak:reword --> |
 | **DR-59 Client is VIP** | An invoice line item's client is VIP is true when the invoice line item's invoice is a VIP. |
@@ -575,7 +575,7 @@ the same logic the rulebook stores, written for a business reader._
 | **Clients.AverageOrderValue** | rollup | `Average(Invoices.InvoiceTotal via Client)` |
 | **Clients.IsVIP** | formula | `If(And(AverageOrderValue > 500, HasRecentInvoices), True(), False())` |
 | **Clients.HasRecentInvoices** | formula | `If(LastInvoice > DateAdd(Today(), -220, "days"), True(), False())` |
-| **Clients.LastInvoice** | rollup | `Sum(Invoices.OrderDate via Client)` |
+| **Clients.LastInvoice** | rollup | `Max(Invoices.OrderDate via Client)` |
 | **Clients.CustomerSinceDays** | formula | `If(CreatedAt, DaysBetween(Now(), CreatedAt), Blank())` |
 | **ClientApprovals.Name** | formula | `Client & "-" & If(IsApproved, "APVD", "PEND")` |
 | **ClientApprovals.ApprovedByContactName** | lookup | `Lookup(AppUsers.ContactName via ApprovedBy)` |
@@ -617,7 +617,7 @@ the same logic the rulebook stores, written for a business reader._
 | **Invoices.AmountDue** | formula | `Round(InvoiceTotal - TotalPaid, 2)` |
 | **Invoices.IsPaidInFull** | formula | `If(AmountDue <= 0, True(), False())` |
 | **Invoices.PaymentCount** | rollup | `Count(Payments via Invoice)` |
-| **Invoices.LastPaymentDate** | rollup | `Sum(Payments.PaymentDate via Invoice)` |
+| **Invoices.LastPaymentDate** | rollup | `Max(Payments.PaymentDate via Invoice)` |
 | **Invoices.PaymentStatusLabel** | formula | `If(IsPaidInFull, "Paid", If(TotalPaid = 0, "Unpaid", "Partial"))` |
 | **InvoiceLineItems.Name** | formula | `Lower(Replace(Invoice & "-line-" & LineNumber, " ", "-"))` |
 | **InvoiceLineItems.ClientIsVIP** | lookup | `Lookup(Invoices.ClientIsVIP via Invoice)` |

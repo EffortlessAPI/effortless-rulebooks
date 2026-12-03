@@ -445,7 +445,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_claims_incident_claimant_policy_active(p_claim_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_claimants_policy_is_active(calc_claims_incident_claimant(p_claim_id));
+  SELECT (SELECT calc_claimants_policy_is_active(claimant_id) FROM claimants WHERE claimant_id = calc_claims_incident_claimant(p_claim_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_claims_additional_claimant_policy_active
@@ -456,7 +456,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_claims_additional_claimant_policy_active(p_claim_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_claimants_policy_is_active((SELECT additional_claimant FROM claims WHERE claim_id = p_claim_id));
+  SELECT (SELECT calc_claimants_policy_is_active(claimant_id) FROM claimants WHERE claimant_id = (SELECT additional_claimant FROM claims WHERE claim_id = p_claim_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_claims_additional_claimant_favorite_color
@@ -478,7 +478,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_claims_claimant_of_record_incident_count(p_claim_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_claimants_count_of_incidents(calc_claims_claimant_of_record(p_claim_id));
+  SELECT (SELECT calc_claimants_count_of_incidents(claimant_id) FROM claimants WHERE claimant_id = calc_claims_claimant_of_record(p_claim_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_claims_claimant_of_record_is_high_risk
@@ -489,7 +489,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_claims_claimant_of_record_is_high_risk(p_claim_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_claimants_is_high_risk(calc_claims_claimant_of_record(p_claim_id));
+  SELECT (SELECT calc_claimants_is_high_risk(claimant_id) FROM claimants WHERE claimant_id = calc_claims_claimant_of_record(p_claim_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_incidents_incident_description

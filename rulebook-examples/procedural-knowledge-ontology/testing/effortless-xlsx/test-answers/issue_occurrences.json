@@ -28,7 +28,7 @@
     "encountered_by_agent": "aisha-bello",
     "occurred_at": "2026-07-14 14:00:00",
     "issue_cause": "Two personal padlocks missing.",
-    "issue_solution": "",
+    "issue_solution": null,
     "status": "Open",
     "semantic_type_iri": "https://w3id.org/pko#IssueOccurrence",
     "name": "err-lock-missing @ 2026-07-14T14:00:00+00:00",

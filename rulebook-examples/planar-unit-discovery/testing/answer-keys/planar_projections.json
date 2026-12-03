@@ -10,7 +10,11 @@
     "is_isometric": true,
     "preserves_unit_distance": true,
     "name": "first-two-coords-of-lat-q-sqrt-neg3",
-    "is_scaling_preserving": true
+    "is_scaling_preserving": true,
+    "projected_short_vector_count": 4,
+    "unit_distance_vector_count": 1,
+    "unit_distance_vector_yield": 0.25,
+    "source_lattice_is_load_bearing": true
   },
   {
     "planar_projection_id": "proj-q-sqrt-neg3-rotated-scaled",
@@ -24,7 +28,11 @@
     "preserves_unit_distance": false,
     "description": "Coverage row: scaling by 2 destroys unit-distance preservation.",
     "name": "rotated-scaled-of-lat-q-sqrt-neg3",
-    "is_scaling_preserving": false
+    "is_scaling_preserving": false,
+    "projected_short_vector_count": 1,
+    "unit_distance_vector_count": 0,
+    "unit_distance_vector_yield": 0.0,
+    "source_lattice_is_load_bearing": true
   },
   {
     "planar_projection_id": "proj-q-sqrt-neg3-unverified",
@@ -38,7 +46,11 @@
     "preserves_unit_distance": false,
     "description": "Coverage row: properties not yet evaluated.",
     "name": "unverified-affine-of-lat-q-sqrt-neg3",
-    "is_scaling_preserving": true
+    "is_scaling_preserving": true,
+    "projected_short_vector_count": 0,
+    "unit_distance_vector_count": 0,
+    "unit_distance_vector_yield": null,
+    "source_lattice_is_load_bearing": true
   },
   {
     "planar_projection_id": "proj-q-zeta-7-sigma1",
@@ -52,7 +64,11 @@
     "preserves_unit_distance": false,
     "description": "Pick out the first complex embedding \u03c3_1: \u03b6_7 \u21a6 e^(2\u03c0i/7) and read off (Re, Im) \u2208 R^2. NOT isometric (the R^2 image is a 2D shadow of a 6D lattice); whether it preserves unit distance depends on which lattice points get sampled \u2014 captured row-by-row in ProjectedShortVectors.",
     "name": "\u03c31-projection-of-lat-q-zeta-7",
-    "is_scaling_preserving": true
+    "is_scaling_preserving": true,
+    "projected_short_vector_count": 6,
+    "unit_distance_vector_count": 4,
+    "unit_distance_vector_yield": 0.6666666666666666,
+    "source_lattice_is_load_bearing": true
   },
   {
     "planar_projection_id": "proj-q-zeta-7-sigma1-scaled",
@@ -66,6 +82,10 @@
     "preserves_unit_distance": false,
     "description": "\u03c31 followed by scaling by 1/sqrt(3) so that the powers of \u03b6_7 (which have squared L2-norm 3 in R^6) land near the unit circle in R^2.",
     "name": "scaled-\u03c31-projection-of-lat-q-zeta-7",
-    "is_scaling_preserving": false
+    "is_scaling_preserving": false,
+    "projected_short_vector_count": 0,
+    "unit_distance_vector_count": 0,
+    "unit_distance_vector_yield": null,
+    "source_lattice_is_load_bearing": true
   }
 ]

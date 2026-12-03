@@ -385,7 +385,6 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <li><a href="#en-t-systemsummary">System Summary</a> <span class="toc-meta">13 rules · 0 links</span></li>
   </ul>
 </nav>
-<p class="sample-note elem elem-data">Example data is not shown: the formula simulator could not be generated: formula: '=LOOKUP({{SystemId}}, Systems[SystemId], Systems[Name])'. No value is displayed rather than a possibly-incorrect one.</p>
 <section class="entity" id="en-t-loops" data-entity="Loop" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Loop</h2>
@@ -503,6 +502,60 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">ISO date of the commit.</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>New Concept</th>
+        <th>Domain Question</th>
+        <th>Mock Data Note</th>
+        <th>Next Suggestion</th>
+        <th>Commit Hash</th>
+        <th>Commit Date</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">loop-01</td>
+          <td>Core domain: Charges + ChargeInteractions → ForceMagnitude falls out</td>
+          <td>complete</td>
+          <td>Charges, ChargeInteractions</td>
+          <td>For each pair of charges, what is the electrostatic force magnitude between them?</td>
+          <td>Hydrogen atom: proton at origin, electron 1 Bohr radius away. ForceMagnitude = k·|q₁|·|q₂|/r² ≈ 8.24×10⁻⁸ N.</td>
+          <td>Ask: what is the direction of the force — and decompose it into X/Y/Z components? That requires ForceComponents.</td>
+          <td>—</td>
+          <td>2026-06-30</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">loop-02</td>
+          <td>ForceComponents: decompose force vector into X, Y, Z projections</td>
+          <td>planned</td>
+          <td>ForceComponents</td>
+          <td>In what direction does each charge push/pull its partner? What are the X, Y, Z force components?</td>
+          <td>—</td>
+          <td>Ask: what is the electric field at an arbitrary observation point due to a source charge? That requires ElectricFieldPoints.</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">loop-03</td>
+          <td>ElectricFieldPoints: field strength and direction at observation points</td>
+          <td>planned</td>
+          <td>ElectricFieldPoints</td>
+          <td>At any point in space, what is the total electric field due to all charges in the system?</td>
+          <td>—</td>
+          <td>Ask: which charge dominates the field at each observation point? Add FieldDominantCharge as a derived fact.</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-physicsconstants" data-entity="Physics Constant" data-links="" data-rules="0">
   <header class="entity-head">
@@ -554,6 +607,43 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What this constant represents</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Name</th>
+        <th>Symbol</th>
+        <th>Value</th>
+        <th>Units</th>
+        <th>Description</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>Coulomb's Constant</td>
+          <td>k</td>
+          <td>8990000000</td>
+          <td>N·m²·C⁻²</td>
+          <td>Proportionality constant in Coulomb's Law (= 1/(4πε₀))</td>
+        </tr>
+        <tr>
+          <td>Elementary Charge</td>
+          <td>e</td>
+          <td>1.602e-19</td>
+          <td>C</td>
+          <td>Magnitude of charge on a proton or electron</td>
+        </tr>
+        <tr>
+          <td>Bohr Radius</td>
+          <td>a₀</td>
+          <td>5.292e-11</td>
+          <td>m</td>
+          <td>Most probable distance from proton to electron in ground-state hydrogen</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
 </section>
 <section class="entity" id="en-t-particles" data-entity="Particle" data-links="" data-rules="1">
   <header class="entity-head">
@@ -642,6 +732,44 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Physical description</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Name</th>
+        <th>Canonical Charge</th>
+        <th>Canonical Mass</th>
+        <th class="sample-derived">Charge Sign<span class="sample-fx">ƒ</span></th>
+        <th>Description</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>Proton</td>
+          <td>1.602e-19</td>
+          <td>1.67262192e-27</td>
+          <td class="sample-derived">positive</td>
+          <td>Positively charged baryon; nucleus constituent</td>
+        </tr>
+        <tr>
+          <td>Electron</td>
+          <td>-1.602e-19</td>
+          <td>9.1093837015e-31</td>
+          <td class="sample-derived">negative</td>
+          <td>Negatively charged lepton; orbital particle</td>
+        </tr>
+        <tr>
+          <td>Neutron</td>
+          <td>0.0</td>
+          <td>1.67492749e-27</td>
+          <td class="sample-derived">neutral</td>
+          <td>Neutral baryon; nucleus constituent</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-charges" data-entity="Charge" data-links="" data-rules="5">
   <header class="entity-head">
@@ -954,6 +1082,76 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Name</th>
+        <th>System ID</th>
+        <th>Particle ID</th>
+        <th>Charge Value</th>
+        <th>Position X</th>
+        <th>Position Y</th>
+        <th>Position Z</th>
+        <th>Mass</th>
+        <th class="sample-derived">Charge Sign<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Charge Magnitude<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">System Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Particle Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Interaction Count<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>Proton A</td>
+          <td>sys_hydrogen</td>
+          <td>particle_proton</td>
+          <td>1.602e-19</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>1.67262192e-27</td>
+          <td class="sample-derived">positive</td>
+          <td class="sample-derived">1.602e-19</td>
+          <td class="sample-derived">Hydrogen Atom</td>
+          <td class="sample-derived">Proton</td>
+          <td class="sample-derived">1</td>
+        </tr>
+        <tr>
+          <td>Electron B</td>
+          <td>sys_hydrogen</td>
+          <td>particle_electron</td>
+          <td>-1.602e-19</td>
+          <td>5.292e-11</td>
+          <td>0</td>
+          <td>0</td>
+          <td>9.1093837015e-31</td>
+          <td class="sample-derived">negative</td>
+          <td class="sample-derived">1.602e-19</td>
+          <td class="sample-derived">Hydrogen Atom</td>
+          <td class="sample-derived">Electron</td>
+          <td class="sample-derived">0</td>
+        </tr>
+        <tr>
+          <td>Sodium Na⁺</td>
+          <td>sys_nacl</td>
+          <td>particle_pos_ion</td>
+          <td>1.602e-19</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>3.8175e-26</td>
+          <td class="sample-derived">positive</td>
+          <td class="sample-derived">1.602e-19</td>
+          <td class="sample-derived">NaCl Ion Pair</td>
+          <td class="sample-derived">Cation</td>
+          <td class="sample-derived">1</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-systems" data-entity="System" data-links="" data-rules="7">
   <header class="entity-head">
@@ -1335,6 +1533,64 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Is Synthetic</th>
+        <th class="sample-derived">Charge Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Interaction Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Attractive Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Repulsive Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Total Charge<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Neutral<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Max Force Magnitude<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>Hydrogen Atom</td>
+          <td>Ground-state hydrogen: proton at origin, electron at 1 Bohr radius. The canonical Coulomb's Law demonstration.</td>
+          <td>false</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">8.238441158776435e-08</td>
+        </tr>
+        <tr>
+          <td>NaCl Ion Pair</td>
+          <td>Sodium chloride: Na⁺ and Cl⁻ separated by the equilibrium bond length (282 pm). Ionic bond model.</td>
+          <td>false</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">2.9012589859665005e-09</td>
+        </tr>
+        <tr>
+          <td>Charge Triangle</td>
+          <td>Two positive charges and one negative charge in an equilateral triangle. Tests superposition and mixed attractive/repulsive interactions.</td>
+          <td>true</td>
+          <td class="sample-derived">3</td>
+          <td class="sample-derived">3</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1.602e-19</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">2.3072987171435544e-08</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-chargeinteractions" data-entity="Charge Interaction" data-links="" data-rules="13">
   <header class="entity-head">
@@ -2322,6 +2578,132 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>System ID</th>
+        <th>Charge1 ID</th>
+        <th>Charge2 ID</th>
+        <th>Charge1 Label</th>
+        <th>Charge2 Label</th>
+        <th>Q1</th>
+        <th>Q2</th>
+        <th>X1</th>
+        <th>Y1</th>
+        <th>Z1</th>
+        <th>X2</th>
+        <th>Y2</th>
+        <th>Z2</th>
+        <th>Coulomb K</th>
+        <th class="sample-derived">Delta X<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Delta Y<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Delta Z<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Distance Squared<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Distance Meters<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Distance Picometers<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Charge Product<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Force Magnitude<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Attractive<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Repulsive<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Interaction Type<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Force in Atto Newtons<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">int_h_p_e</td>
+          <td>sys_hydrogen</td>
+          <td>charge_h_proton</td>
+          <td>charge_h_electron</td>
+          <td>Proton A</td>
+          <td>Electron B</td>
+          <td>1.602e-19</td>
+          <td>-1.602e-19</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>5.292e-11</td>
+          <td>0</td>
+          <td>0</td>
+          <td>8990000000</td>
+          <td class="sample-derived">5.292e-11</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">2.8005264000000003e-21</td>
+          <td class="sample-derived">5.292e-11</td>
+          <td class="sample-derived">52.92</td>
+          <td class="sample-derived">-2.566404e-38</td>
+          <td class="sample-derived">8.238441158776435e-08</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">attractive</td>
+          <td class="sample-derived">82384411587.76436</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">int_nacl</td>
+          <td>sys_nacl</td>
+          <td>charge_nacl_na</td>
+          <td>charge_nacl_cl</td>
+          <td>Sodium Na⁺</td>
+          <td>Chloride Cl⁻</td>
+          <td>1.602e-19</td>
+          <td>-1.602e-19</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>2.82e-10</td>
+          <td>0</td>
+          <td>0</td>
+          <td>8990000000</td>
+          <td class="sample-derived">2.82e-10</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">7.952400000000001e-20</td>
+          <td class="sample-derived">2.82e-10</td>
+          <td class="sample-derived">282.0</td>
+          <td class="sample-derived">-2.566404e-38</td>
+          <td class="sample-derived">2.9012589859665005e-09</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">attractive</td>
+          <td class="sample-derived">2901258985.9665003</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">int_tri_ab</td>
+          <td>sys_triangle</td>
+          <td>charge_tri_a</td>
+          <td>charge_tri_b</td>
+          <td>Charge A (+)</td>
+          <td>Charge B (+)</td>
+          <td>1.602e-19</td>
+          <td>1.602e-19</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>1e-10</td>
+          <td>0</td>
+          <td>0</td>
+          <td>8990000000</td>
+          <td class="sample-derived">1e-10</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">1.0000000000000001e-20</td>
+          <td class="sample-derived">1e-10</td>
+          <td class="sample-derived">100.0</td>
+          <td class="sample-derived">2.566404e-38</td>
+          <td class="sample-derived">2.3071971959999998e-08</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">repulsive</td>
+          <td class="sample-derived">23071971959.999996</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-forcevectors" data-entity="Force Vector" data-links="" data-rules="9">
   <header class="entity-head">
@@ -2875,6 +3257,88 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Interaction ID</th>
+        <th>Force Magnitude Raw</th>
+        <th>DX</th>
+        <th>DY</th>
+        <th>DZ</th>
+        <th>Dist Raw</th>
+        <th>Is Attractive Raw</th>
+        <th class="sample-derived">Unit X<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Unit Y<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Unit Z<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Sign Factor<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">FX<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">FY<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">FZ<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Force Dir Description<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">fv_h_p_e</td>
+          <td>int_h_p_e</td>
+          <td>8.24e-08</td>
+          <td>5.292e-11</td>
+          <td>0</td>
+          <td>0</td>
+          <td>5.292e-11</td>
+          <td>true</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">-1.0</td>
+          <td class="sample-derived">-8.24e-08</td>
+          <td class="sample-derived">-0.0</td>
+          <td class="sample-derived">-0.0</td>
+          <td class="sample-derived">towards</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">fv_nacl</td>
+          <td>int_nacl</td>
+          <td>2.89e-09</td>
+          <td>2.82e-10</td>
+          <td>0</td>
+          <td>0</td>
+          <td>2.82e-10</td>
+          <td>true</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">-1.0</td>
+          <td class="sample-derived">-2.89e-09</td>
+          <td class="sample-derived">-0.0</td>
+          <td class="sample-derived">-0.0</td>
+          <td class="sample-derived">towards</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">fv_tri_ab</td>
+          <td>int_tri_ab</td>
+          <td>2.31e-08</td>
+          <td>1e-10</td>
+          <td>0</td>
+          <td>0</td>
+          <td>1e-10</td>
+          <td>false</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">2.31e-08</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">away-from</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-electricfieldpoints" data-entity="Electric Field Point" data-links="" data-rules="11">
   <header class="entity-head">
@@ -3692,6 +4156,116 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>System ID</th>
+        <th>Source Charge ID</th>
+        <th>Source Charge Name</th>
+        <th>Observation Label</th>
+        <th>Obs X</th>
+        <th>Obs Y</th>
+        <th>Obs Z</th>
+        <th>Coulomb K</th>
+        <th>Source Q</th>
+        <th>Src X</th>
+        <th>Src Y</th>
+        <th>Src Z</th>
+        <th class="sample-derived">d X<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">d Y<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">d Z<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Distance Squared<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Distance<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">E Field Magnitude<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Q Sign<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">EX<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">EY<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">EZ<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">efp_h_mid_proton</td>
+          <td>sys_hydrogen</td>
+          <td>charge_h_proton</td>
+          <td>Proton A</td>
+          <td>midpoint of H atom</td>
+          <td>2.646e-11</td>
+          <td>0</td>
+          <td>0</td>
+          <td>8990000000</td>
+          <td>1.602e-19</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td class="sample-derived">2.646e-11</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">7.001316000000001e-22</td>
+          <td class="sample-derived">2.646e-11</td>
+          <td class="sample-derived">2057038990955.4146</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">2057038990955.4146</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">efp_h_mid_electron</td>
+          <td>sys_hydrogen</td>
+          <td>charge_h_electron</td>
+          <td>Electron B</td>
+          <td>midpoint of H atom</td>
+          <td>2.646e-11</td>
+          <td>0</td>
+          <td>0</td>
+          <td>8990000000</td>
+          <td>-1.602e-19</td>
+          <td>5.292e-11</td>
+          <td>0</td>
+          <td>0</td>
+          <td class="sample-derived">-2.646e-11</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">7.001316000000001e-22</td>
+          <td class="sample-derived">2.646e-11</td>
+          <td class="sample-derived">2057038990955.4146</td>
+          <td class="sample-derived">-1.0</td>
+          <td class="sample-derived">2057038990955.4146</td>
+          <td class="sample-derived">-0.0</td>
+          <td class="sample-derived">-0.0</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">efp_nacl_mid_na</td>
+          <td>sys_nacl</td>
+          <td>charge_nacl_na</td>
+          <td>Sodium Na⁺</td>
+          <td>midpoint of NaCl bond</td>
+          <td>1.41e-10</td>
+          <td>0</td>
+          <td>0</td>
+          <td>8990000000</td>
+          <td>1.602e-19</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td class="sample-derived">1.41e-10</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">1.9881000000000003e-20</td>
+          <td class="sample-derived">1.41e-10</td>
+          <td class="sample-derived">72440923494.79402</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">72440923494.79402</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-invariantchecks" data-entity="Invariant Check" data-links="" data-rules="1">
   <header class="entity-head">
@@ -3774,6 +4348,44 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">critical | warning | informational</p>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Algebraic Statement</th>
+        <th>Natural Language</th>
+        <th>Physics Law</th>
+        <th>Severity</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">inv-force-symmetry</td>
+          <td>F(q1→q2) = F(q2→q1)</td>
+          <td>Newton's 3rd law: the magnitude of the force each charge exerts on the other must be equal.</td>
+          <td>Newton's Third Law</td>
+          <td>critical</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">inv-distance-positive</td>
+          <td>DistanceMeters &gt; 0 for all interactions</td>
+          <td>No two distinct charges can occupy the same position (would produce infinite force).</td>
+          <td>Coulomb's Law regularity</td>
+          <td>critical</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">inv-attractive-negative</td>
+          <td>IsAttractive ↔ ChargeProduct &lt; 0</td>
+          <td>A pair is attractive if and only if their charges have opposite signs.</td>
+          <td>Coulomb's Law sign convention</td>
+          <td>critical</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-systemsummary" data-entity="System Summary" data-links="" data-rules="13">
   <header class="entity-head">
@@ -4451,6 +5063,80 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>System ID</th>
+        <th class="sample-derived">System Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Charge Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Interaction Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Attractive Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Repulsive Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Total Charge<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Neutral<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Max Force Magnitude<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Min Distance Meters<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">All Attractive<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">All Repulsive<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Has Mixed Interactions<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">ss_hydrogen</td>
+          <td>sys_hydrogen</td>
+          <td class="sample-derived">Hydrogen Atom</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">8.238441158776435e-08</td>
+          <td class="sample-derived">5.292e-11</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">false</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">ss_nacl</td>
+          <td>sys_nacl</td>
+          <td class="sample-derived">NaCl Ion Pair</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">2.9012589859665005e-09</td>
+          <td class="sample-derived">2.82e-10</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">false</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">ss_triangle</td>
+          <td>sys_triangle</td>
+          <td class="sample-derived">Charge Triangle</td>
+          <td class="sample-derived">3</td>
+          <td class="sample-derived">3</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1.602e-19</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">2.3072987171435544e-08</td>
+          <td class="sample-derived">9.999779997579947e-11</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <footer class="doc-footer">
   <p class="doc-footer-soon"><b>RuleSpeak&#174;</b> — the declarative business-rule notation created by <b>Ronald G. Ross</b>, following the conventions of <b>SBVR</b> — is coming soon. Until then this page shows the regular documentation. <a href="https://www.RonRoss.info" target="_blank" rel="noopener">www.RonRoss.info</a></p>

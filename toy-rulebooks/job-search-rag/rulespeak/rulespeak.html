@@ -517,7 +517,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>3</td>
           <td>true</td>
           <td>—</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">5</td>
         </tr>
         <tr>
           <td>Indeed</td>
@@ -984,8 +984,8 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>Emphasizes distributed systems, platform architecture, and AI/ML infrastructure. Targets staff+ IC and architect roles.</td>
           <td>data/resume.md</td>
           <td>2026-04-01T07:45:00Z</td>
-          <td class="sample-derived">4</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">8</td>
+          <td class="sample-derived">1</td>
         </tr>
       </tbody>
     </table>
@@ -1421,6 +1421,56 @@ Built real-time data pipelines processing 2M events/sec. Migrated monolith to ev
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Name</th>
+        <th>Run Date</th>
+        <th>Archetype Weight</th>
+        <th>Fit Weight</th>
+        <th>History Weight</th>
+        <th>Comp Weight</th>
+        <th>Negative Weight</th>
+        <th>Culture Weight</th>
+        <th>Base Salary</th>
+        <th>Min Score Threshold</th>
+        <th>Disqualify on Llm Flag</th>
+        <th>Total Found</th>
+        <th>Total Scored</th>
+        <th>Total Excluded</th>
+        <th>Total Deduplicated</th>
+        <th>Failed Listings</th>
+        <th class="sample-derived">Resume Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Score Results<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>2026-04-01 Morning Run</td>
+          <td>2026-04-01T08:00:00Z</td>
+          <td>0.25</td>
+          <td>0.25</td>
+          <td>0.15</td>
+          <td>0.15</td>
+          <td>0.1</td>
+          <td>0.1</td>
+          <td>220000</td>
+          <td>0.45</td>
+          <td>true</td>
+          <td>6</td>
+          <td>6</td>
+          <td>1</td>
+          <td>1</td>
+          <td>0</td>
+          <td class="sample-derived">Platform Engineer - 2026 Q1</td>
+          <td class="sample-derived">6</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-joblistings" data-entity="Job Listing" data-links="en-t-jobboards" data-rules="3">
   <header class="entity-head">
@@ -1702,6 +1752,80 @@ Built real-time data pipelines processing 2M events/sec. Migrated monolith to ev
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Name</th>
+        <th>External ID</th>
+        <th>Company</th>
+        <th>Location</th>
+        <th>URL</th>
+        <th>Full Text</th>
+        <th>Posted At</th>
+        <th>Comp Min</th>
+        <th>Comp Max</th>
+        <th>Comp Source</th>
+        <th>Comp Text</th>
+        <th class="sample-derived">Job Board Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Score Results<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Decisions<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>Staff Platform Engineer</td>
+          <td>a1</td>
+          <td>Acme Cloud</td>
+          <td>Remote</td>
+          <td>https://ziprecruiter.com/jobs/a1</td>
+          <td>Staff Platform Engineer at Acme Cloud. Build distributed systems, design platform architecture, mentor teams. Kubernetes, Go, gRPC. Direct hire, full-time with equity.</td>
+          <td>2026-03-28</td>
+          <td>200000</td>
+          <td>240000</td>
+          <td>employer</td>
+          <td>$200,000 - $240,000/year</td>
+          <td class="sample-derived">ZipRecruiter</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1</td>
+        </tr>
+        <tr>
+          <td>Principal ML Engineer</td>
+          <td>b2</td>
+          <td>TechVentures Staffing</td>
+          <td>New York, NY</td>
+          <td>https://ziprecruiter.com/jobs/b2</td>
+          <td>Principal ML Engineer. Build training pipelines, model serving infrastructure. W2 through TechVentures Staffing on behalf of unnamed Fortune 500 client. 6-month contract-to-hire.</td>
+          <td>2026-03-29</td>
+          <td>190000</td>
+          <td>230000</td>
+          <td>employer</td>
+          <td>$190,000 - $230,000/year</td>
+          <td class="sample-derived">ZipRecruiter</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1</td>
+        </tr>
+        <tr>
+          <td>Junior Frontend Developer</td>
+          <td>c3</td>
+          <td>SmallShop Inc</td>
+          <td>Austin, TX</td>
+          <td>https://ziprecruiter.com/jobs/c3</td>
+          <td>Junior Frontend Developer. Build landing pages with WordPress and React. Entry-level, 0-2 years experience. Basic CRUD applications.</td>
+          <td>2026-03-30</td>
+          <td>55000</td>
+          <td>75000</td>
+          <td>employer</td>
+          <td>$55,000 - $75,000/year</td>
+          <td class="sample-derived">ZipRecruiter</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">0</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-scoreresults" data-entity="Score Result" data-links="en-t-joblistings en-t-searchruns" data-rules="5">
   <header class="entity-head">
@@ -2153,6 +2277,80 @@ Built real-time data pipelines processing 2M events/sec. Migrated monolith to ev
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Fit Score</th>
+        <th>Archetype Score</th>
+        <th>History Score</th>
+        <th>Comp Score</th>
+        <th>Negative Score</th>
+        <th>Culture Score</th>
+        <th>Is Disqualified</th>
+        <th>Disqualifier Reason</th>
+        <th class="sample-derived">Final Score<span class="sample-fx">ƒ</span></th>
+        <th>Duplicate Boards</th>
+        <th class="sample-derived">Job Listing Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Search Run Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Company<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">Staff Platform Engineer - 2026-04-01 Morning Run</td>
+          <td>0.88</td>
+          <td>0.92</td>
+          <td>0.75</td>
+          <td>0.95</td>
+          <td>0.05</td>
+          <td>0.85</td>
+          <td>false</td>
+          <td>—</td>
+          <td class="sample-derived">4.3</td>
+          <td>—</td>
+          <td class="sample-derived">Staff Platform Engineer</td>
+          <td class="sample-derived">2026-04-01 Morning Run</td>
+          <td class="sample-derived">Acme Cloud</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">Principal ML Engineer - 2026-04-01 Morning Run</td>
+          <td>0.82</td>
+          <td>0.78</td>
+          <td>0.65</td>
+          <td>0.85</td>
+          <td>0.15</td>
+          <td>0.6</td>
+          <td>true</td>
+          <td>Staffing agency (W2 through third party). Contract-to-hire, not direct employment.</td>
+          <td class="sample-derived">0.0</td>
+          <td>—</td>
+          <td class="sample-derived">Principal ML Engineer</td>
+          <td class="sample-derived">2026-04-01 Morning Run</td>
+          <td class="sample-derived">TechVentures Staffing</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">Junior Frontend Developer - 2026-04-01 Morning Run</td>
+          <td>0.15</td>
+          <td>0.1</td>
+          <td>0.05</td>
+          <td>0.0</td>
+          <td>0.8</td>
+          <td>0.1</td>
+          <td>false</td>
+          <td>—</td>
+          <td class="sample-derived">0.0</td>
+          <td>—</td>
+          <td class="sample-derived">Junior Frontend Developer</td>
+          <td class="sample-derived">2026-04-01 Morning Run</td>
+          <td class="sample-derived">SmallShop Inc</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-decisions" data-entity="Decision" data-links="en-t-joblistings" data-rules="5">
   <header class="entity-head">
@@ -2458,6 +2656,56 @@ Built real-time data pipelines processing 2M events/sec. Migrated monolith to ev
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Verdict</th>
+        <th>Reason</th>
+        <th>Recorded At</th>
+        <th class="sample-derived">Is Scoring Signal<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Job Listing Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Company<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Board<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">YES: Staff Platform Engineer</td>
+          <td>yes</td>
+          <td>Perfect archetype match. Direct hire, strong comp, platform scope.</td>
+          <td>2026-04-01T09:15:00Z</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">Staff Platform Engineer</td>
+          <td class="sample-derived">Acme Cloud</td>
+          <td class="sample-derived">ziprecruiter</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">NO: Principal ML Engineer</td>
+          <td>no</td>
+          <td>Staffing agency. Contract-to-hire is a dealbreaker.</td>
+          <td>2026-04-01T09:20:00Z</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">Principal ML Engineer</td>
+          <td class="sample-derived">TechVentures Staffing</td>
+          <td class="sample-derived">ziprecruiter</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">MAYBE: AI Infrastructure Lead</td>
+          <td>maybe</td>
+          <td>Great role but hybrid in SF. Need to check if fully remote is negotiable.</td>
+          <td>2026-04-01T09:25:00Z</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">AI Infrastructure Lead</td>
+          <td class="sample-derived">DeepTech AI</td>
+          <td class="sample-derived">ziprecruiter</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <footer class="doc-footer">
   <p class="doc-footer-soon"><b>RuleSpeak&#174;</b> — the declarative business-rule notation created by <b>Ronald G. Ross</b>, following the conventions of <b>SBVR</b> — is coming soon. Until then this page shows the regular documentation. <a href="https://www.RonRoss.info" target="_blank" rel="noopener">www.RonRoss.info</a></p>

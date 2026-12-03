@@ -103,7 +103,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "StatusDisplayName": "On-Hold",
         "Name": "bob-",
         "Notes": "A customer currently in launch.",
-        "StatusIsBlocking": "True",
+        "StatusIsBlocking": true,
         "OwnerEmail": "eejai42@gmail.com",
         "Status": "on-hold",
         "StatusDescription": "This status indicates the customer or request is on hold and temporarily paused.",
@@ -117,7 +117,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "StatusDisplayName": "Pending",
         "Name": "alice-johnson",
         "Notes": "Initial mock entry for Alice.",
-        "StatusIsBlocking": "True",
+        "StatusIsBlocking": true,
         "OwnerEmail": "eejai42@gmail.com",
         "Status": "pending",
         "StatusDescription": "This status shows the customer or request is pending further action or review.",
@@ -131,7 +131,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "StatusDisplayName": "New",
         "Name": "brian-lee",
         "Notes": "Initial mock entry for Brian.",
-        "StatusIsBlocking": "",
+        "StatusIsBlocking": false,
         "OwnerEmail": "eejai42@gmail.com",
         "Status": "new",
         "StatusDescription": "This status indicates a newly created customer or request that has not yet been processed.",
@@ -145,7 +145,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "StatusDisplayName": "Delayed",
         "Name": "carla-smith",
         "Notes": "Initial mock entry for Carla.",
-        "StatusIsBlocking": "",
+        "StatusIsBlocking": false,
         "OwnerEmail": "alice@example.com",
         "Status": "delayed",
         "StatusDescription": "This status is used when the customer or request has been delayed and is not progressing as scheduled.",
@@ -157,7 +157,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "CustomerId": "caroline",
         "StatusDisplayName": "Processing",
         "Name": "caroline-",
-        "StatusIsBlocking": "",
+        "StatusIsBlocking": false,
         "OwnerEmail": "alice@example.com",
         "Status": "processing",
         "StatusDescription": "This status means the customer or request is currently being processed.",
@@ -3871,4 +3871,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "AppUsers": "app user"
     }
   }
-}, stamp: "167e1bcd2eca5cd7" };
+}, stamp: "e323e4bc7bf07f82" };

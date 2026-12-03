@@ -1,0 +1,60 @@
+# Talisman's South Park ontology explainer, with a rulebook underneath: the checks over the data it holds (SHACL)
+# Generated from the rulebook by rulebook-to-ontology. Change the rulebook, not this file.
+@prefix southpark: <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#> .
+@prefix explainer: <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#> .
+@prefix schema: <https://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rel: <http://purl.org/vocab/relationship/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-hasAge> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:hasAge ;
+    sh:property [
+        sh:path southpark:hasAge ;
+        sh:datatype xsd:integer ;
+        sh:message "has age must hold a value of type xsd:integer"
+    ] ;
+    sh:property [
+        sh:path southpark:hasAge ;
+        sh:maxCount 1 ;
+        sh:message "has age may have one current value only"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-attends> a sh:NodeShape ;
+    sh:targetClass explainer:Person ;
+    sh:property [
+        sh:path explainer:attends ;
+        sh:class explainer:School ;
+        sh:message "what attends links to must be a School"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-hasGradeLevel> a sh:NodeShape ;
+    sh:targetClass explainer:Person ;
+    sh:property [
+        sh:path explainer:hasGradeLevel ;
+        sh:datatype xsd:integer ;
+        sh:message "has grade level must hold a value of type xsd:integer"
+    ] ;
+    sh:property [
+        sh:path explainer:hasGradeLevel ;
+        sh:maxCount 1 ;
+        sh:message "has grade level may have one current value only"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-hasRole> a sh:NodeShape ;
+    sh:targetClass explainer:Person ;
+    sh:property [
+        sh:path explainer:hasRole ;
+        sh:datatype xsd:string ;
+        sh:message "has role must hold a value of type xsd:string"
+    ] ;
+    sh:property [
+        sh:path explainer:hasRole ;
+        sh:maxCount 1 ;
+        sh:message "has role may have one current value only"
+    ] .

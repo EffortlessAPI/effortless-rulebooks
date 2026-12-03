@@ -382,7 +382,6 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <li><a href="#en-t-scale-regimes">scale regime</a> <span class="toc-meta">5 rules · 1 links</span></li>
   </ul>
 </nav>
-<p class="sample-note elem elem-data">Example data is not shown: the formula simulator could not be generated: ERROR: systems.Class becomes 'class', which cannot be a Python parameter name in the generated SDK. No value is displayed rather than a possibly-incorrect one.</p>
 <section class="entity" id="en-t-systems" data-entity="system" data-links="" data-rules="8">
   <header class="entity-head">
     <h2 class="entity-title">system</h2>
@@ -972,6 +971,84 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Display Name</th>
+        <th>Class</th>
+        <th>Base Scale</th>
+        <th>Scale Factor</th>
+        <th>Measure Name</th>
+        <th>Fractal Dimension</th>
+        <th>Theoretical Log Log Slope</th>
+        <th class="sample-derived">Empirical Fit Quality<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Empirical Slope Deviation<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Measurement Noise Level<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Data Quality Score<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Relative Slope Error<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is High Quality Fit<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Scale Range Span<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Measure Range Span<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>Sierpinski Triangle</td>
+          <td>fractal</td>
+          <td>1</td>
+          <td>0.5</td>
+          <td>black_triangle_count</td>
+          <td>1.585</td>
+          <td>-1.585</td>
+          <td class="sample-derived">0.998968</td>
+          <td class="sample-derived">0.014205</td>
+          <td class="sample-derived">0.12</td>
+          <td class="sample-derived">0.98477765956</td>
+          <td class="sample-derived">0.008962145110410095</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">2.1072099696478683</td>
+          <td class="sample-derived">-3.3473300153169503</td>
+        </tr>
+        <tr>
+          <td>Koch Snowflake (edge)</td>
+          <td>fractal</td>
+          <td>1</td>
+          <td>0.3333333333</td>
+          <td>edge_length_total</td>
+          <td>1.262</td>
+          <td>-0.262</td>
+          <td class="sample-derived">0.991272</td>
+          <td class="sample-derived">0.008086</td>
+          <td class="sample-derived">0.12</td>
+          <td class="sample-derived">0.983256574608</td>
+          <td class="sample-derived">0.030862595419847327</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">3.339848783341643</td>
+          <td class="sample-derived">-0.8680563618230416</td>
+        </tr>
+        <tr>
+          <td>Zipf word frequencies</td>
+          <td>power_law</td>
+          <td>1</td>
+          <td>2</td>
+          <td>relative_frequency</td>
+          <td>—</td>
+          <td>-1</td>
+          <td class="sample-derived">0.995247</td>
+          <td class="sample-derived">0.034681</td>
+          <td class="sample-derived">0.18</td>
+          <td class="sample-derived">0.960730838793</td>
+          <td class="sample-derived">-0.034681</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">2.1072099696478683</td>
+          <td class="sample-derived">-2.1191864077192086</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-scales" data-entity="scale" data-links="en-t-systems en-t-measurement-models" data-rules="13">
   <header class="entity-head">
@@ -1913,6 +1990,92 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Iteration</th>
+        <th>Measure</th>
+        <th class="sample-derived">Base Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Scale Factor<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Scale Factor Power<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Log Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Log Measure<span class="sample-fx">ƒ</span></th>
+        <th>Is Projected</th>
+        <th>Data Regime</th>
+        <th class="sample-derived">Theoretical Log Log Slope<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Empirical Log Log Slope<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">System Min Log Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">System Max Log Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">System Delta Log Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Scale Ratio<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Log Scale Normalized<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>0</td>
+          <td>1</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td>false</td>
+          <td>ideal</td>
+          <td class="sample-derived">-1.585</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>3</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">-0.3010299956639812</td>
+          <td class="sample-derived">0.4771212547196624</td>
+          <td>false</td>
+          <td>ideal</td>
+          <td class="sample-derived">-1.585</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>9</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">-0.6020599913279624</td>
+          <td class="sample-derived">0.9542425094393249</td>
+          <td>false</td>
+          <td>ideal</td>
+          <td class="sample-derived">-1.585</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-system-stats" data-entity="system stat" data-links="en-t-systems" data-rules="23">
   <header class="entity-head">
@@ -3285,6 +3448,124 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Analysis Name</th>
+        <th>Status</th>
+        <th class="sample-derived">System Display Name<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Theoretical Log Log Slope<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Point Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Min Log Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Max Log Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Min Log Measure<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Max Log Measure<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Delta Log Measure<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Delta Log Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Empirical Log Log Slope<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Slope Error<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Fitted Slope<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Fitted Vs Empirical Delta<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">R2<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Quality Weighted Slope<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Residual RMS<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Noise Sigma<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Slope to Noise Ratio<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Deviation Score<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Abs Delta Log Measure<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Log Log Area<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Data Density<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Relative Slope Error<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>Sierpinski Triangle Analysis</td>
+          <td>validated</td>
+          <td class="sample-derived">Sierpinski Triangle</td>
+          <td class="sample-derived">-1.585</td>
+          <td class="sample-derived">8</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">-1.599205</td>
+          <td class="sample-derived">-1.599205</td>
+          <td class="sample-derived">0.998968</td>
+          <td class="sample-derived">-1.59755462044</td>
+          <td class="sample-derived">0.035459</td>
+          <td class="sample-derived">0.12</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.038198</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+        <tr>
+          <td>Koch Snowflake Analysis</td>
+          <td>validated</td>
+          <td class="sample-derived">Koch Snowflake (edge)</td>
+          <td class="sample-derived">-0.262</td>
+          <td class="sample-derived">8</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">-0.270086</td>
+          <td class="sample-derived">-0.270086</td>
+          <td class="sample-derived">0.991272</td>
+          <td class="sample-derived">-0.267728689392</td>
+          <td class="sample-derived">0.027705</td>
+          <td class="sample-derived">0.12</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.028861</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+        <tr>
+          <td>Zipf Word Frequency Analysis</td>
+          <td>validated</td>
+          <td class="sample-derived">Zipf word frequencies</td>
+          <td class="sample-derived">-1</td>
+          <td class="sample-derived">8</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">-0.965319</td>
+          <td class="sample-derived">-0.965319</td>
+          <td class="sample-derived">0.995247</td>
+          <td class="sample-derived">-0.960730838793</td>
+          <td class="sample-derived">0.046013</td>
+          <td class="sample-derived">0.18</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.057619</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-measurement-models" data-entity="measurement model" data-links="en-t-systems" data-rules="9">
   <header class="entity-head">
@@ -3879,6 +4160,92 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Data Regime</th>
+        <th>Scale Regime</th>
+        <th>Noise Type</th>
+        <th>Noise Sigma</th>
+        <th>Cutoff Min Scale</th>
+        <th>Cutoff Max Scale</th>
+        <th>Discretization Type</th>
+        <th>Discretization Param</th>
+        <th class="sample-derived">Mean Absolute Residual<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Outlier Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Total Point Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Outlier Rate<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Effective Point Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Residual RMS From Inference<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Cutoff Log Min Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Cutoff Log Max Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Cutoff Range Span<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>measured</td>
+          <td>—</td>
+          <td>lognormal</td>
+          <td>0.12</td>
+          <td>1.0</td>
+          <td>0.0078125</td>
+          <td>rounding</td>
+          <td>decimals=4</td>
+          <td class="sample-derived">0.019658</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">8</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">8</td>
+          <td class="sample-derived">0.035459</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">-2.1072099696478683</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+        <tr>
+          <td>measured</td>
+          <td>—</td>
+          <td>lognormal</td>
+          <td>0.12</td>
+          <td>1.0</td>
+          <td>0.0004572473705075444</td>
+          <td>rounding</td>
+          <td>decimals=4</td>
+          <td class="sample-derived">0.016264</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">8</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">8</td>
+          <td class="sample-derived">0.027705</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">-3.3398487833416435</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+        <tr>
+          <td>measured</td>
+          <td>all</td>
+          <td>lognormal</td>
+          <td>0.18</td>
+          <td>1</td>
+          <td>128</td>
+          <td>rounding</td>
+          <td>decimals=4</td>
+          <td class="sample-derived">0.11543800000000001</td>
+          <td class="sample-derived">8</td>
+          <td class="sample-derived">8</td>
+          <td class="sample-derived">1.0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0.046013</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">2.1072099696478683</td>
+          <td class="sample-derived">0.0</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-observed-scales" data-entity="observed scale" data-links="en-t-systems en-t-measurement-models" data-rules="16">
   <header class="entity-head">
@@ -5003,6 +5370,100 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Iteration</th>
+        <th>Measure</th>
+        <th class="sample-derived">Base Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Scale Factor<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Scale Factor Power<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Log Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Log Measure<span class="sample-fx">ƒ</span></th>
+        <th>Data Regime</th>
+        <th class="sample-derived">Fitted Slope<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Fitted Intercept<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Residual RMS<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Predicted Log Measure<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Residual<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Residual Squared<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Standardized Residual<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Outlier<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Scale Ratio<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Abs Residual<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>0</td>
+          <td>1.0001</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">4.342727686266964e-05</td>
+          <td>measured</td>
+          <td class="sample-derived">-1.599205</td>
+          <td class="sample-derived">-0.019658</td>
+          <td class="sample-derived">0.035459</td>
+          <td class="sample-derived">-0.019658</td>
+          <td class="sample-derived">0.019658</td>
+          <td class="sample-derived">0.00038643696399999993</td>
+          <td class="sample-derived">0.5543867565357173</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.019658</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>3.1095</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">-0.3010299956639812</td>
+          <td class="sample-derived">0.4926905611495421</td>
+          <td>measured</td>
+          <td class="sample-derived">-1.599205</td>
+          <td class="sample-derived">-0.019658</td>
+          <td class="sample-derived">0.035459</td>
+          <td class="sample-derived">-0.019658</td>
+          <td class="sample-derived">0.019658</td>
+          <td class="sample-derived">0.00038643696399999993</td>
+          <td class="sample-derived">0.5543867565357173</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.019658</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>8.7087</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">0.5</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">-0.6020599913279624</td>
+          <td class="sample-derived">0.9399533300979372</td>
+          <td>measured</td>
+          <td class="sample-derived">-1.599205</td>
+          <td class="sample-derived">-0.019658</td>
+          <td class="sample-derived">0.035459</td>
+          <td class="sample-derived">-0.019658</td>
+          <td class="sample-derived">0.019658</td>
+          <td class="sample-derived">0.00038643696399999993</td>
+          <td class="sample-derived">0.5543867565357173</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.019658</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-inference-runs" data-entity="inference run" data-links="en-t-systems en-t-measurement-models" data-rules="20">
   <header class="entity-head">
@@ -6255,6 +6716,152 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Data Regime</th>
+        <th>Fit Method</th>
+        <th>Point Count</th>
+        <th>Theoretical Log Log Slope</th>
+        <th>Fitted Slope</th>
+        <th>Fitted Intercept</th>
+        <th>Slope Delta</th>
+        <th>R2</th>
+        <th>Residual RMS</th>
+        <th>Residual Max Abs</th>
+        <th>Orthogonal RMS</th>
+        <th>Deviation Score</th>
+        <th class="sample-derived">Slope Confidence Interval<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Min Log Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Max Log Scale<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Min Log Measure<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Max Log Measure<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Log Measure Range<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Abs Slope Delta<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Slope is Significant<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">One Plus Residual RMS<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Fit Efficiency<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Normalized RMSE<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Slope to Theoretical Ratio<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">One Minus R2<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Point Count Minus One<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Point Count Minus Two<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Adjusted R2<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Residual RMS Squared<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Log Residual RMS Squared<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Log Point Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">BIC<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>measured</td>
+          <td>OLS_loglog</td>
+          <td>8</td>
+          <td>-1.585</td>
+          <td>-1.599205</td>
+          <td>-0.019658</td>
+          <td>-0.014205</td>
+          <td>0.998968</td>
+          <td>0.035459</td>
+          <td>0.066978</td>
+          <td>0.0188</td>
+          <td>0.038198</td>
+          <td class="sample-derived">0.024571833367011908</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.014205</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">1.035459</td>
+          <td class="sample-derived">0.9647586239532421</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">1.00896214511041</td>
+          <td class="sample-derived">0.0010320000000000329</td>
+          <td class="sample-derived">7.0</td>
+          <td class="sample-derived">6.0</td>
+          <td class="sample-derived">0.998796</td>
+          <td class="sample-derived">0.001257340681</td>
+          <td class="sample-derived">-2.9005470327102327</td>
+          <td class="sample-derived">0.9030899869919435</td>
+          <td class="sample-derived">-21.398196287697974</td>
+        </tr>
+        <tr>
+          <td>measured</td>
+          <td>OLS_loglog</td>
+          <td>8</td>
+          <td>-0.262</td>
+          <td>-0.270086</td>
+          <td>-0.016264</td>
+          <td>-0.008086</td>
+          <td>0.991272</td>
+          <td>0.027705</td>
+          <td>0.058497</td>
+          <td>0.026747</td>
+          <td>0.028861</td>
+          <td class="sample-derived">0.01919858550531783</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.008086</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">1.027705</td>
+          <td class="sample-derived">0.9645491653733318</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">1.0308625954198471</td>
+          <td class="sample-derived">0.008727999999999958</td>
+          <td class="sample-derived">7.0</td>
+          <td class="sample-derived">6.0</td>
+          <td class="sample-derived">0.9898173333333333</td>
+          <td class="sample-derived">0.000767567025</td>
+          <td class="sample-derived">-3.1148836910081545</td>
+          <td class="sample-derived">0.9030899869919435</td>
+          <td class="sample-derived">-23.11288955408135</td>
+        </tr>
+        <tr>
+          <td>measured</td>
+          <td>OLS_loglog</td>
+          <td>8</td>
+          <td>-1</td>
+          <td>-0.965319</td>
+          <td>-0.115438</td>
+          <td>0.034681</td>
+          <td>0.995247</td>
+          <td>0.046013</td>
+          <td>0.069258</td>
+          <td>0.033105</td>
+          <td>0.057619</td>
+          <td class="sample-derived">0.03188538223628187</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.034681</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">1.046013</td>
+          <td class="sample-derived">0.9514671423777715</td>
+          <td class="sample-derived">0.0</td>
+          <td class="sample-derived">0.965319</td>
+          <td class="sample-derived">0.004753000000000007</td>
+          <td class="sample-derived">7.0</td>
+          <td class="sample-derived">6.0</td>
+          <td class="sample-derived">0.9944548333333333</td>
+          <td class="sample-derived">0.0021171961689999998</td>
+          <td class="sample-derived">-2.6742389005222895</td>
+          <td class="sample-derived">0.9030899869919435</td>
+          <td class="sample-derived">-19.58773123019443</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-scale-regimes" data-entity="scale regime" data-links="en-t-systems" data-rules="5">
   <header class="entity-head">
@@ -6595,6 +7202,60 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Min Log Scale</th>
+        <th>Max Log Scale</th>
+        <th>Expected Slope</th>
+        <th>Regime Type</th>
+        <th class="sample-derived">Regime Span<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Regime Center<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Theoretical Log Log Slope<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Slope Deviation From Global<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Points in Regime<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>-0.3</td>
+          <td>-0.1</td>
+          <td>-1.585</td>
+          <td>early_scaling</td>
+          <td class="sample-derived">0.19999999999999998</td>
+          <td class="sample-derived">-0.2</td>
+          <td class="sample-derived">-1.585</td>
+          <td class="sample-derived">-1.585</td>
+          <td class="sample-derived">0</td>
+        </tr>
+        <tr>
+          <td>-0.1</td>
+          <td>-0.85</td>
+          <td>-1.585</td>
+          <td>mature_scaling</td>
+          <td class="sample-derived">-0.75</td>
+          <td class="sample-derived">-0.475</td>
+          <td class="sample-derived">-1.585</td>
+          <td class="sample-derived">-1.585</td>
+          <td class="sample-derived">0</td>
+        </tr>
+        <tr>
+          <td>0</td>
+          <td>2.4</td>
+          <td>-1.0</td>
+          <td>full_range</td>
+          <td class="sample-derived">2.4</td>
+          <td class="sample-derived">1.2</td>
+          <td class="sample-derived">-1</td>
+          <td class="sample-derived">-1.0</td>
+          <td class="sample-derived">8</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <footer class="doc-footer">
   <p class="doc-footer-soon"><b>RuleSpeak&#174;</b> — the declarative business-rule notation created by <b>Ronald G. Ross</b>, following the conventions of <b>SBVR</b> — is coming soon. Until then this page shows the regular documentation. <a href="https://www.RonRoss.info" target="_blank" rel="noopener">www.RonRoss.info</a></p>

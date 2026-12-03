@@ -8,12 +8,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PROJECT, startApp, committedHub } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
 function copyOfHub() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-admin-page-'));
+  const dir = tempDir('southpark-admin-page-');
   const file = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(HUB, file);
   return file;

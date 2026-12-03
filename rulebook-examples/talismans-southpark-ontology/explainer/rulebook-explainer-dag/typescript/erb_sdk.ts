@@ -73,6 +73,9 @@ import {
   erbCoalesce,
   erbTry,
   erbIsError,
+  erbNotFound,
+  erbWhen,
+  erbDatevalue,
   erbLower,
   erbUpper,
   erbTrim,
@@ -431,6 +434,8 @@ export interface ThingsRow {
   sort_order: number;
   /** The portrait drawn for this thing; set when its name matches a portrait alias. */
   portrait: string | null;
+  /** For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here. */
+  sub_class_of: string | null;
   /** Order 1. The name on the portrait's Fandom page. */
   portrait_name: string | null;
   /** Order 1. The Fandom page credited for the portrait. */
@@ -472,6 +477,7 @@ const thingsFieldTypes: Record<string, FieldType> = {
   kind: "string",
   sort_order: "int",
   portrait: "*string",
+  sub_class_of: "*string",
   portrait_name: "*string",
   portrait_page: "*string",
   portrait_image: "*string",
@@ -3277,14 +3283,14 @@ export const erbTables: TableSpec[] = [
       { field: "max_activation_seq", op: "MAX", table: "statements", target: "activation_seq", criteria: [{ range: "graph", kind: "field", field: "graph_id" }] },
       { field: "max_listed_sort_order", op: "MAX", table: "statements", target: "sort_order", criteria: [{ range: "graph", kind: "field", field: "graph_id" }, { range: "listed_unit", kind: "literal", literal: vI(1) }] },
       { field: "max_sort_order", op: "MAX", table: "statements", target: "sort_order", criteria: [{ range: "graph", kind: "field", field: "graph_id" }] },] },
-  { name: "Rules", file: "rules", rulebookRows: 7, fields: rulesFieldTypes,
+  { name: "Rules", file: "rules", rulebookRows: 8, fields: rulesFieldTypes,
     columns: { rule_id: "RuleId", label: "Label", explanation: "Explanation", is_enabled: "IsEnabled", sort_order: "SortOrder", is_addition: "IsAddition", name: "Name", count_of_firings: "CountOfFirings" },
     stored: ["rule_id", "label", "explanation", "is_enabled", "sort_order", "is_addition"],
     compute: (row: any) => computeRules(row as RulesRow),
     lookups: [],
     aggregations: [
       { field: "count_of_firings", op: "SUM", table: "firings", target: "fired_unit", criteria: [{ range: "rule", kind: "field", field: "rule_id" }] },] },
-  { name: "FiringKinds", file: "firing_kinds", rulebookRows: 8, fields: firingKindsFieldTypes,
+  { name: "FiringKinds", file: "firing_kinds", rulebookRows: 9, fields: firingKindsFieldTypes,
     columns: { firing_kind_id: "FiringKindId", rule: "Rule", wording: "Wording", sort_order: "SortOrder", name: "Name", rule_enabled: "RuleEnabled" },
     stored: ["firing_kind_id", "rule", "wording", "sort_order"],
     compute: (row: any) => computeFiringKinds(row as FiringKindsRow),
@@ -3292,8 +3298,8 @@ export const erbTables: TableSpec[] = [
       { field: "rule_enabled", target: "rules", ret: "is_enabled", key: "rule", match: "rule_id" },],
     aggregations: [] },
   { name: "Things", file: "things", rulebookRows: 9, fields: thingsFieldTypes,
-    columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", portrait_crop: "PortraitCrop", portrait_width: "PortraitWidth", portrait_height: "PortraitHeight", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
-    stored: ["thing_id", "label", "kind", "sort_order", "portrait"],
+    columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", portrait_crop: "PortraitCrop", portrait_width: "PortraitWidth", portrait_height: "PortraitHeight", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
+    stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of"],
     compute: (row: any) => computeThings(row as ThingsRow),
     lookups: [
       { field: "portrait_name", target: "portraits", ret: "display_name", key: "portrait", match: "portrait_id" },
@@ -3448,7 +3454,7 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeScenarioFactChanges(row as ScenarioFactChangesRow),
     lookups: [],
     aggregations: [] },
-  { name: "ScenarioRuleSettings", file: "scenario_rule_settings", rulebookRows: 14, fields: scenarioRuleSettingsFieldTypes,
+  { name: "ScenarioRuleSettings", file: "scenario_rule_settings", rulebookRows: 16, fields: scenarioRuleSettingsFieldTypes,
     columns: { scenario_rule_setting_id: "ScenarioRuleSettingId", scenario: "Scenario", rule: "Rule", is_enabled: "IsEnabled", name: "Name" },
     stored: ["scenario_rule_setting_id", "scenario", "rule", "is_enabled"],
     compute: (row: any) => computeScenarioRuleSettings(row as ScenarioRuleSettingsRow),

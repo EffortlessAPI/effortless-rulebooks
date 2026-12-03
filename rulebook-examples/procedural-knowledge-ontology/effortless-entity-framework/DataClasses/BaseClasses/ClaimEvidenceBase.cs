@@ -29,84 +29,84 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ClaimKind
         {
-            get => F.AsString(F.Memo(this, "ClaimKind", () => F.Lookup<ArticleClaim>(this, "ArticleClaims", "ArticleClaimId", __c => __c.ArticleClaims, __r => F.Of(__r.ArticleClaimId), F.Of(this.ArticleClaim), __r => F.Of(__r.ClaimKind), () => F.Of(new ArticleClaim().ClaimKind)))); set { }
+            get => F.AsString(F.Memo(this, "ClaimKind", () => F.Lookup<ArticleClaim>(this, "ArticleClaims", "ArticleClaimId", __c => __c.ArticleClaims, __r => F.Of(__r.ArticleClaimId), F.Of(this.ArticleClaim), __r => F.Of(__r.ClaimKind)))); set { }
         }
 
         // Formula FieldCatalogName (rulebook: =INDEX(RulebookFields!{{FieldName}}, MATCH({{RulebookField}}, RulebookFields!{{RulebookFieldId}}, 0)))
         [NotMapped]
         public string? FieldCatalogName
         {
-            get => F.AsString(F.Memo(this, "FieldCatalogName", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.RulebookField), __r => F.Of(__r.FieldName), () => F.Of(new RulebookField().FieldName)))); set { }
+            get => F.AsString(F.Memo(this, "FieldCatalogName", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.RulebookField), __r => F.Of(__r.FieldName)))); set { }
         }
 
         // Formula FieldIsWitness (rulebook: =INDEX(RulebookFields!{{IsWitness}}, MATCH({{RulebookField}}, RulebookFields!{{RulebookFieldId}}, 0)))
         [NotMapped]
         public bool? FieldIsWitness
         {
-            get => F.AsBool(F.Memo(this, "FieldIsWitness", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.RulebookField), __r => F.Of(__r.IsWitness), () => F.Of(new RulebookField().IsWitness)))); set { }
+            get => F.AsBool(F.Memo(this, "FieldIsWitness", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.RulebookField), __r => F.Of(__r.IsWitness)))); set { }
         }
 
         // Formula FieldHasData (rulebook: =INDEX(RulebookFields!{{HasMeasuredData}}, MATCH({{RulebookField}}, RulebookFields!{{RulebookFieldId}}, 0)))
         [NotMapped]
         public bool? FieldHasData
         {
-            get => F.AsBool(F.Memo(this, "FieldHasData", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.RulebookField), __r => F.Of(__r.HasMeasuredData), () => F.Of(new RulebookField().HasMeasuredData)))); set { }
+            get => F.AsBool(F.Memo(this, "FieldHasData", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.RulebookField), __r => F.Of(__r.HasMeasuredData)))); set { }
         }
 
         // Formula FieldIsDiscriminating (rulebook: =INDEX(RulebookFields!{{IsDiscriminating}}, MATCH({{RulebookField}}, RulebookFields!{{RulebookFieldId}}, 0)))
         [NotMapped]
         public bool? FieldIsDiscriminating
         {
-            get => F.AsBool(F.Memo(this, "FieldIsDiscriminating", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.RulebookField), __r => F.Of(__r.IsDiscriminating), () => F.Of(new RulebookField().IsDiscriminating)))); set { }
+            get => F.AsBool(F.Memo(this, "FieldIsDiscriminating", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.RulebookField), __r => F.Of(__r.IsDiscriminating)))); set { }
         }
 
         // Formula FieldIsContested (rulebook: =INDEX(RulebookFields!{{IsSubstrateContested}}, MATCH({{RulebookField}}, RulebookFields!{{RulebookFieldId}}, 0)))
         [NotMapped]
         public bool? FieldIsContested
         {
-            get => F.AsBool(F.Memo(this, "FieldIsContested", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.RulebookField), __r => F.Of(__r.IsSubstrateContested), () => F.Of(new RulebookField().IsSubstrateContested)))); set { }
+            get => F.AsBool(F.Memo(this, "FieldIsContested", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.RulebookField), __r => F.Of(__r.IsSubstrateContested)))); set { }
         }
 
         // Formula TableHasRows (rulebook: =INDEX(RulebookTables!{{HasMeasuredRows}}, MATCH({{RulebookTable}}, RulebookTables!{{RulebookTableId}}, 0)))
         [NotMapped]
         public bool? TableHasRows
         {
-            get => F.AsBool(F.Memo(this, "TableHasRows", () => F.Lookup<RulebookTable>(this, "RulebookTables", "RulebookTableId", __c => __c.RulebookTables, __r => F.Of(__r.RulebookTableId), F.Of(this.RulebookTable), __r => F.Of(__r.HasMeasuredRows), () => F.Of(new RulebookTable().HasMeasuredRows)))); set { }
+            get => F.AsBool(F.Memo(this, "TableHasRows", () => F.Lookup<RulebookTable>(this, "RulebookTables", "RulebookTableId", __c => __c.RulebookTables, __r => F.Of(__r.RulebookTableId), F.Of(this.RulebookTable), __r => F.Of(__r.HasMeasuredRows)))); set { }
         }
 
         // Formula QuestionIsAnswered (rulebook: =INDEX(RoleQuestions!{{IsAnswered}}, MATCH({{RoleQuestion}}, RoleQuestions!{{RoleQuestionId}}, 0)))
         [NotMapped]
         public bool? QuestionIsAnswered
         {
-            get => F.AsBool(F.Memo(this, "QuestionIsAnswered", () => F.Lookup<RoleQuestion>(this, "RoleQuestions", "RoleQuestionId", __c => __c.RoleQuestions, __r => F.Of(__r.RoleQuestionId), F.Of(this.RoleQuestion), __r => F.Of(__r.IsAnswered), () => F.Of(new RoleQuestion().IsAnswered)))); set { }
+            get => F.AsBool(F.Memo(this, "QuestionIsAnswered", () => F.Lookup<RoleQuestion>(this, "RoleQuestions", "RoleQuestionId", __c => __c.RoleQuestions, __r => F.Of(__r.RoleQuestionId), F.Of(this.RoleQuestion), __r => F.Of(__r.IsAnswered)))); set { }
         }
 
         // Formula QuestionWitnessedAnswer (rulebook: =INDEX(RoleQuestions!{{WitnessedAnswer}}, MATCH({{RoleQuestion}}, RoleQuestions!{{RoleQuestionId}}, 0)))
         [NotMapped]
         public string? QuestionWitnessedAnswer
         {
-            get => F.AsString(F.Memo(this, "QuestionWitnessedAnswer", () => F.Lookup<RoleQuestion>(this, "RoleQuestions", "RoleQuestionId", __c => __c.RoleQuestions, __r => F.Of(__r.RoleQuestionId), F.Of(this.RoleQuestion), __r => F.Of(__r.WitnessedAnswer), () => F.Of(new RoleQuestion().WitnessedAnswer)))); set { }
+            get => F.AsString(F.Memo(this, "QuestionWitnessedAnswer", () => F.Lookup<RoleQuestion>(this, "RoleQuestions", "RoleQuestionId", __c => __c.RoleQuestions, __r => F.Of(__r.RoleQuestionId), F.Of(this.RoleQuestion), __r => F.Of(__r.WitnessedAnswer)))); set { }
         }
 
         // Formula ProfileMappingCount (rulebook: =INDEX(OntologyProfiles!{{MappingCount}}, MATCH({{OntologyProfile}}, OntologyProfiles!{{OntologyProfileId}}, 0)))
         [NotMapped]
         public int? ProfileMappingCount
         {
-            get => F.AsInt(F.Memo(this, "ProfileMappingCount", () => F.Integer(F.Lookup<OntologyProfile>(this, "OntologyProfiles", "OntologyProfileId", __c => __c.OntologyProfiles, __r => F.Of(__r.OntologyProfileId), F.Of(this.OntologyProfile), __r => F.Of(__r.MappingCount), () => F.Of(new OntologyProfile().MappingCount))))); set { }
+            get => F.AsInt(F.Memo(this, "ProfileMappingCount", () => F.Integer(F.Lookup<OntologyProfile>(this, "OntologyProfiles", "OntologyProfileId", __c => __c.OntologyProfiles, __r => F.Of(__r.OntologyProfileId), F.Of(this.OntologyProfile), __r => F.Of(__r.MappingCount))))); set { }
         }
 
         // Formula MethodIsApplied (rulebook: =INDEX(KnowledgeMethods!{{IsApplied}}, MATCH({{KnowledgeMethod}}, KnowledgeMethods!{{KnowledgeMethodId}}, 0)))
         [NotMapped]
         public bool? MethodIsApplied
         {
-            get => F.AsBool(F.Memo(this, "MethodIsApplied", () => F.Lookup<KnowledgeMethod>(this, "KnowledgeMethods", "KnowledgeMethodId", __c => __c.KnowledgeMethods, __r => F.Of(__r.KnowledgeMethodId), F.Of(this.KnowledgeMethod), __r => F.Of(__r.IsApplied), () => F.Of(new KnowledgeMethod().IsApplied)))); set { }
+            get => F.AsBool(F.Memo(this, "MethodIsApplied", () => F.Lookup<KnowledgeMethod>(this, "KnowledgeMethods", "KnowledgeMethodId", __c => __c.KnowledgeMethods, __r => F.Of(__r.KnowledgeMethodId), F.Of(this.KnowledgeMethod), __r => F.Of(__r.IsApplied)))); set { }
         }
 
         // Formula ProcedureExecutionCount (rulebook: =INDEX(Procedures!{{ExecutionCount}}, MATCH({{Procedure}}, Procedures!{{ProcedureId}}, 0)))
         [NotMapped]
         public int? ProcedureExecutionCount
         {
-            get => F.AsInt(F.Memo(this, "ProcedureExecutionCount", () => F.Integer(F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.ExecutionCount), () => F.Of(new Procedure().ExecutionCount))))); set { }
+            get => F.AsInt(F.Memo(this, "ProcedureExecutionCount", () => F.Integer(F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.ExecutionCount))))); set { }
         }
 
         // Formula HasJustification (rulebook: ={{Justification}} <> "")

@@ -473,7 +473,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_assignments_volunteer_name(p_assignment_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_volunteers_name((SELECT volunteer FROM assignments WHERE assignment_id = p_assignment_id));
+  SELECT (SELECT calc_volunteers_name(volunteer_id) FROM volunteers WHERE volunteer_id = (SELECT volunteer FROM assignments WHERE assignment_id = p_assignment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_assignments_shift_name

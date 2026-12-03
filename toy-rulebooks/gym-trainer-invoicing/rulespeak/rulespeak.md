@@ -111,9 +111,9 @@ _ƒ marks a computed column._
 
 | Name | Client Name ƒ | Client Email ƒ | Trainer ƒ | Trainer Name ƒ | Issue Date | Due Date | Tax Rate | Discount Amount | Paid Amount | Subtotal ƒ | Tax Amount ƒ | Grace Days ƒ | Days Since Due Date ƒ | Days Past Due ƒ | Late Fee ƒ | Total ƒ | Balance ƒ | Is Paid ƒ | Is Overdue ƒ | Status ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| INV-001 | Sam Patel | sam@example.com | t-alex | Alex Reyes | 2026-04-01 | 2026-04-15 | 0.08 | 0 | 0 | 280.0 | 22.400000000000002 | 45 | 227 | 182 | 15.0 | 317.4 | 317.4 | false | true | Overdue |
-| INV-002 | Sam Patel | sam@example.com | t-alex | Alex Reyes | 2026-05-01 | 2026-05-15 | 0.08 | 20 | 0 | 280.0 | 22.400000000000002 | 45 | 197 | 152 | 15.0 | 297.4 | 297.4 | false | true | Overdue |
-| INV-003 | Robin Cole | robin@example.com | t-alex | Alex Reyes | 2026-05-05 | 2026-05-25 | 0.08 | 0 | 500 | 400.0 | 32.0 | 45 | 187 | 142 | 15.0 | 447.0 | -53.0 | true | false | Paid |
+| INV-001 | Sam Patel | sam@example.com | t-alex | Alex Reyes | 2026-04-01 | 2026-04-15 | 0.08 | 0 | 0 | 280.0 | 22.400000000000002 | 45 | 231 | 186 | 15.0 | 317.4 | 317.4 | false | true | Overdue |
+| INV-002 | Sam Patel | sam@example.com | t-alex | Alex Reyes | 2026-05-01 | 2026-05-15 | 0.08 | 20 | 0 | 280.0 | 22.400000000000002 | 45 | 201 | 156 | 15.0 | 297.4 | 297.4 | false | true | Overdue |
+| INV-003 | Robin Cole | robin@example.com | t-alex | Alex Reyes | 2026-05-05 | 2026-05-25 | 0.08 | 0 | 500 | 400.0 | 32.0 | 45 | 191 | 146 | 15.0 | 447.0 | -53.0 | true | false | Paid |
 
 _ƒ marks a computed column._
 

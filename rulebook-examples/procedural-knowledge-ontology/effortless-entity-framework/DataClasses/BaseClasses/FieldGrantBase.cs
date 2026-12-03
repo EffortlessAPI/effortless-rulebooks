@@ -30,21 +30,21 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? FieldTable
         {
-            get => F.AsString(F.Memo(this, "FieldTable", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.TargetField), __r => F.Of(__r.TargetTable), () => F.Of(new RulebookField().TargetTable)))); set { }
+            get => F.AsString(F.Memo(this, "FieldTable", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.TargetField), __r => F.Of(__r.TargetTable)))); set { }
         }
 
         // Formula FieldName (rulebook: =INDEX(RulebookFields!{{FieldName}}, MATCH({{TargetField}}, RulebookFields!{{RulebookFieldId}}, 0)))
         [NotMapped]
         public string? FieldName
         {
-            get => F.AsString(F.Memo(this, "FieldName", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.TargetField), __r => F.Of(__r.FieldName), () => F.Of(new RulebookField().FieldName)))); set { }
+            get => F.AsString(F.Memo(this, "FieldName", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.TargetField), __r => F.Of(__r.FieldName)))); set { }
         }
 
         // Formula FieldIsDerived (rulebook: =INDEX(RulebookFields!{{IsDerived}}, MATCH({{TargetField}}, RulebookFields!{{RulebookFieldId}}, 0)))
         [NotMapped]
         public bool? FieldIsDerived
         {
-            get => F.AsBool(F.Memo(this, "FieldIsDerived", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.TargetField), __r => F.Of(__r.IsDerived), () => F.Of(new RulebookField().IsDerived)))); set { }
+            get => F.AsBool(F.Memo(this, "FieldIsDerived", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.TargetField), __r => F.Of(__r.IsDerived)))); set { }
         }
 
         // Formula IsWritableDerivedField (rulebook: =AND({{CanWrite}}, {{FieldIsDerived}}))

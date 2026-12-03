@@ -1,0 +1,10 @@
+[
+  {
+    "entity": "ScoreResults",
+    "field": "FinalScore",
+    "formula": "=IF({{IsDisqualified}}, 0, MAX(0, {{FitScore}} + {{ArchetypeScore}} + {{HistoryScore}} + {{CompScore}} + {{CultureScore}} - {{NegativeScore}}))",
+    "record_id": "sr-f6",
+    "error": "drift: stored=1.85 python-recompute=1.8500000000000005",
+    "severity": "drift"
+  }
+]

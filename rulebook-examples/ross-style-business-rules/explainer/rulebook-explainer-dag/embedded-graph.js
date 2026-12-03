@@ -458,8 +458,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "IncidentClaimant": "clm-1",
         "ClaimantOfRecord": "clm-1",
         "IncidentClaimantPolicyActive": true,
-        "AdditionalClaimantPolicyActive": false,
-        "AdditionalClaimantFavoriteColor": "",
+        "AdditionalClaimantPolicyActive": null,
+        "AdditionalClaimantFavoriteColor": null,
         "ClaimantOfRecordIncidentCount": 1,
         "ClaimantOfRecordIsHighRisk": false,
         "IsValid": true,
@@ -478,8 +478,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "IncidentClaimant": "clm-3",
         "ClaimantOfRecord": "clm-3",
         "IncidentClaimantPolicyActive": true,
-        "AdditionalClaimantPolicyActive": false,
-        "AdditionalClaimantFavoriteColor": "",
+        "AdditionalClaimantPolicyActive": null,
+        "AdditionalClaimantFavoriteColor": null,
         "ClaimantOfRecordIncidentCount": 3,
         "ClaimantOfRecordIsHighRisk": true,
         "IsValid": false,
@@ -518,8 +518,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "IncidentClaimant": "clm-2",
         "ClaimantOfRecord": "clm-2",
         "IncidentClaimantPolicyActive": true,
-        "AdditionalClaimantPolicyActive": false,
-        "AdditionalClaimantFavoriteColor": "",
+        "AdditionalClaimantPolicyActive": null,
+        "AdditionalClaimantFavoriteColor": null,
         "ClaimantOfRecordIncidentCount": 1,
         "ClaimantOfRecordIsHighRisk": false,
         "IsValid": true,
@@ -12144,4 +12144,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Claims": "claim"
     }
   }
-}, stamp: "8994bf8fafd80a01" };
+}, stamp: "e38d7e72653a5e66" };

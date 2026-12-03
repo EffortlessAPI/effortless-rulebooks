@@ -177,9 +177,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Timestamp | Action Type | From Value | To Value | Reason | Is Override Action ƒ | Entry Age Hours ƒ | Source | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| audit-c-0002-2026-05-25t14-30-00-status_change | 2026-05-25T14:30:00Z | STATUS_CHANGE | NotContested | HearingRequested | Driver elected to contest the red-light citation. | false | 4575 | PORTAL | 2026-05-25T14:30:00Z | representative-example | 2026-05-25T14:30:00Z | representative-example | — |
-| audit-c-0002-2026-05-26t09-10-00-status_change | 2026-05-26T09:10:00Z | STATUS_CHANGE | HearingRequested | Scheduled | Hearing scheduled for 2026-06-20. | false | 4557 | UI | 2026-05-26T09:10:00Z | manager-example | 2026-05-26T09:10:00Z | manager-example | — |
-| audit-c-0003-2026-04-15t15-00-00-review-decision | 2026-04-15T15:00:00Z | review-decision | Scheduled | Heard | Hearing outcome recorded: Dismissed (no radar calibration records). | false | 5535 | UI | 2026-04-15T15:00:00Z | manager-example | 2026-04-15T15:00:00Z | manager-example | — |
+| audit-c-0002-2026-05-25t14-30-00-status_change | 2026-05-25T14:30:00Z | STATUS_CHANGE | NotContested | HearingRequested | Driver elected to contest the red-light citation. | false | 4590 | PORTAL | 2026-05-25T14:30:00Z | representative-example | 2026-05-25T14:30:00Z | representative-example | — |
+| audit-c-0002-2026-05-26t09-10-00-status_change | 2026-05-26T09:10:00Z | STATUS_CHANGE | HearingRequested | Scheduled | Hearing scheduled for 2026-06-20. | false | 4572 | UI | 2026-05-26T09:10:00Z | manager-example | 2026-05-26T09:10:00Z | manager-example | — |
+| audit-c-0003-2026-04-15t15-00-00-review-decision | 2026-04-15T15:00:00Z | review-decision | Scheduled | Heard | Hearing outcome recorded: Dismissed (no radar calibration records). | false | 5550 | UI | 2026-04-15T15:00:00Z | manager-example | 2026-04-15T15:00:00Z | manager-example | — |
 
 _ƒ marks a computed column._
 
@@ -244,9 +244,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Display Name | Route | Description | Sort Order | Parent Route Key | Route Key | Nav Level | Role Visibility | Primary Table | Package is Active ƒ | Package is Licensed ƒ | Primary View | Business Rule Refs | Build Phase | Status | Is Licensed | Requires Claim Context | Pin to Top | Is Dynamic | Icon Hint | Admin CRUD | Manager CRUD | Representative CRUD | External Llm CRUD | Admin Can Create ƒ | Admin Can Read ƒ | Admin Can Update ƒ | Admin Can Delete ƒ | Manager Can Create ƒ | Manager Can Read ƒ | Manager Can Update ƒ | Manager Can Delete ƒ | Representative Can Create ƒ | Representative Can Read ƒ | Representative Can Update ƒ | Representative Can Delete ƒ | External Llm Can Create ƒ | External Llm Can Read ƒ | External Llm Can Update ƒ | External Llm Can Delete ƒ | Depth ƒ | Full Path ƒ | Handler Base Name ƒ | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| dashboard | Dashboard | /dashboard | Portfolio overview: open citations, due payments, upcoming hearings. | 1 | — | dashboard | top | admin,manager,representative,external-llm | Citations | true | true | vw_citations | R50 | 1 | shipped | true | false | true | false | layout-dashboard | CRUD | CRUD | R | — | true | true | true | true | true | true | true | true | true | true | true | true | — | — | — | — | 0 | /dashboard | dashboard | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
-| citations | Citations | /citations | All citations across drivers and jurisdictions — the case hub. | 2 | — | citations | top | admin,manager,representative,external-llm | Citations | true | true | vw_citations | R1,R10 | 2 | shipped | true | false | false | false | file-text | CRUD | CRUD | CRU | — | true | true | true | true | true | true | true | true | true | true | true | true | — | — | — | — | 0 | /citations | citations | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
-| citation-detail | Citation Detail | /citations/:citationId | A single citation with its four computed status tracks, events, hearings and payments. | 1 | citations | citations.detail | sub | admin,manager,representative,external-llm | Citations | true | true | vw_citations | R10,R12,R20 | 2 | shipped | true | true | false | true | file-search | CRUD | CRUD | RU | — | true | true | true | true | true | true | true | true | true | true | true | true | — | — | — | — | 1 | /citations/:citationId | citations detail | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
+| dashboard | Dashboard | /dashboard | Portfolio overview: open citations, due payments, upcoming hearings. | 1 | — | dashboard | top | admin,manager,representative,external-llm | Citations | true | true | vw_citations | R50 | 1 | shipped | true | false | true | false | layout-dashboard | CRUD | CRUD | R | — | true | true | true | true | true | true | true | true | false | true | false | false | — | — | — | — | 0 | /dashboard | dashboard | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
+| citations | Citations | /citations | All citations across drivers and jurisdictions — the case hub. | 2 | — | citations | top | admin,manager,representative,external-llm | Citations | true | true | vw_citations | R1,R10 | 2 | shipped | true | false | false | false | file-text | CRUD | CRUD | CRU | — | true | true | true | true | true | true | true | true | true | true | true | false | — | — | — | — | 0 | /citations | citations | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
+| citation-detail | Citation Detail | /citations/:citationId | A single citation with its four computed status tracks, events, hearings and payments. | 1 | citations | citations.detail | sub | admin,manager,representative,external-llm | Citations | true | true | vw_citations | R10,R12,R20 | 2 | shipped | true | true | false | true | file-search | CRUD | CRUD | RU | — | true | true | true | true | true | true | true | true | false | true | true | false | — | — | — | — | 1 | /citations/:citationId | citations detail | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
 
 _ƒ marks a computed column._
 
@@ -289,9 +289,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | State | Notes | Jurisdiction Type | Code | Display Name | Days to Respond | Days to Pay After Ruling | Late Penalty Pct | Days Late to Collections | Point Suspension Threshold | Point Warning Threshold | Traffic School Point Cap | Parent Jurisdiction Name ƒ | Is Root Jurisdiction ƒ | Child Jurisdiction Count ƒ | Relative Path ƒ | Rule Count ƒ | Source Document Count ƒ | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ca-us | CA | — | county | CA-LA | Los Angeles County, California | 21 | 30 | 0.25 | 60 | 4 | 3 | 1 | -us | true | 0 | /library/jurisdictions/j-ca-la | 2 | 2 | — | — | — | — | — |
-| ny-us | NY | — | city | NY-NYC | New York City, New York | 30 | 30 | 0.1 | 90 | 11 | 6 | 0 | -us | true | 0 | /library/jurisdictions/j-ny-nyc | 1 | 1 | — | — | — | — | — |
-| tx-us | TX | — | county | TX-AUS | Travis County, Texas | 14 | 21 | 0.3 | 45 | 6 | 4 | 2 | -us | true | 0 | /library/jurisdictions/j-tx-aus | 2 | 2 | — | — | — | — | — |
+| ca-us | CA | — | county | CA-LA | Los Angeles County, California | 21 | 30 | 0.25 | 60 | 4 | 3 | 1 | — | 1 | 0 | /library/jurisdictions/j-ca-la | 2 | 2 | — | — | — | — | — |
+| ny-us | NY | — | city | NY-NYC | New York City, New York | 30 | 30 | 0.1 | 90 | 11 | 6 | 0 | — | 1 | 0 | /library/jurisdictions/j-ny-nyc | 1 | 1 | — | — | — | — | — |
+| tx-us | TX | — | county | TX-AUS | Travis County, Texas | 14 | 21 | 0.3 | 45 | 6 | 4 | 2 | — | 1 | 0 | /library/jurisdictions/j-tx-aus | 2 | 2 | — | — | — | — | — |
 
 _ƒ marks a computed column._
 
@@ -416,9 +416,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Route Path ƒ | Relative Path ƒ | Rule Number | Title | Description | Category | Effective Date | Citation URL | Ai Version | Ai Version Updated At | Ai Version Model | Jurisdiction Name ƒ | Jurisdiction Type ƒ | Is Federal ƒ | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ca-vc-§40519 | — | /library/jurisdiction-rules/jr-ca-respond-21 | CA-VC-§40519 | 21-Day Response Window | An infraction defendant must appear or post bail within 21 days of the notice to appear; otherwise a civil assessment and collections referral may follow. | deadline | 2026-01-01 | https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=VEH | In LA County you have 21 days from your ticket date to pay or ask for a hearing. Miss it and the court can decide against you and add a collection fee. | 2026-06-06T12:00:00Z | gpt-4o | ca-us | county | false | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | gpt-4o |
-| ca-la-ts-1 | — | /library/jurisdiction-rules/jr-ca-school-1pt | CA-LA-TS-1 | Traffic School Masks One Point | An eligible driver may attend traffic school once per 18 months to mask one point from a qualifying moving violation. | license | 2026-01-01 | https://www.courts.ca.gov/traffic.htm | In LA County you can take traffic school once every 18 months to hide one point from your record. | 2026-06-06T12:00:00Z | gpt-4o-mini | ca-us | county | false | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | gpt-4o-mini |
-| ny-vtl-§510 | — | /library/jurisdiction-rules/jr-ny-suspend-11 | NY-VTL-§510 | 11-Point Suspension Threshold | Accumulating 11 points within 18 months may result in license suspension; a warning is appropriate well before that. | license | 2026-01-01 | https://dmv.ny.gov/tickets/about-nys-driver-point-system | In NYC, 11 points in 18 months can get your license suspended — we flag a warning at 6. | 2026-06-06T12:00:00Z | gpt-4o | ny-us | city | false | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | gpt-4o |
+| ca-vc-§40519 | — | /library/jurisdiction-rules/jr-ca-respond-21 | CA-VC-§40519 | 21-Day Response Window | An infraction defendant must appear or post bail within 21 days of the notice to appear; otherwise a civil assessment and collections referral may follow. | deadline | 2026-01-01 | https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=VEH | In LA County you have 21 days from your ticket date to pay or ask for a hearing. Miss it and the court can decide against you and add a collection fee. | 2026-06-06T12:00:00Z | gpt-4o | ca-us | county | 0 | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | gpt-4o |
+| ca-la-ts-1 | — | /library/jurisdiction-rules/jr-ca-school-1pt | CA-LA-TS-1 | Traffic School Masks One Point | An eligible driver may attend traffic school once per 18 months to mask one point from a qualifying moving violation. | license | 2026-01-01 | https://www.courts.ca.gov/traffic.htm | In LA County you can take traffic school once every 18 months to hide one point from your record. | 2026-06-06T12:00:00Z | gpt-4o-mini | ca-us | county | 0 | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | gpt-4o-mini |
+| ny-vtl-§510 | — | /library/jurisdiction-rules/jr-ny-suspend-11 | NY-VTL-§510 | 11-Point Suspension Threshold | Accumulating 11 points within 18 months may result in license suspension; a warning is appropriate well before that. | license | 2026-01-01 | https://dmv.ny.gov/tickets/about-nys-driver-point-system | In NYC, 11 points in 18 months can get your license suspended — we flag a warning at 6. | 2026-06-06T12:00:00Z | gpt-4o | ny-us | city | 0 | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | gpt-4o |
 
 _ƒ marks a computed column._
 
@@ -884,7 +884,7 @@ _ƒ marks a computed column._
 | ERB Tables | A defined attribute. | _Reverse link to ERBTables — tables belonging to this package (1->many)._ |
 | Platform Naviation | A defined attribute. | _Reverse link to PlatformNaviation — routes belonging to this package (1->many)._ |
 | State Machines | A defined attribute. | _Reverse link to StateMachines — state machines belonging to this package (1->many)._ |
-| Feature Count | Computed as the count of the ERB features. | _Count of child ERBFeatures rows._ |
+| Feature Count | The number of ERB features related to the ERB package. | _Count of child ERBFeatures rows._ |
 | Shipped Feature Count | The number of the ERB package's ERB features that have a status of “shipped”. | _Count of child features with Status = SHIPPED._ |
 | Created At | A defined attribute. | _Audit: when this row was first inserted. Auto-stamped by the audit trigger (now() on INSERT); immutable thereafter._ |
 | Created by | A defined attribute. | _Audit: the OWNER — the JWT user (auth.email()) who created this row. Auto-stamped on INSERT; immutable thereafter. NULL for build-time seed rows (no signed-in user)._ |
@@ -897,9 +897,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Title | Description | Status | Is Active | Is Licensed | Sort Order | Is Key | Source Text | Source Files | Feature Count ƒ | Shipped Feature Count ƒ | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| citations | Citations & Contests | Core package: citations, hearings, payments, license points. | active | true | true | 1 | false | — | — | 6 | 55 | — | — | — | — | — |
-| core | Core Platform | Cross-cutting platform machinery shared by all packages: the rulebook-driven permission model, role-specific schemas, the enforced CRUD API, row-level security, the generic state-machine backbone, the work queue, and dev-ops/build tooling. | shipped | true | true | 2 | true | — | — | 6 | 55 | — | — | — | — | — |
-| platform-meta | Platform Meta & Knowledge Base | The self-describing meta layer you usually keep hidden: the feature catalog and statuses, the table/field schema catalog, the custom API-endpoint registry, ERB versions, customizations, the glossary, and the business-rule library. Turn this off and the entire "how the platform describes itself" surface disappears, leaving just the working app. | shipped | true | true | 3 | true | — | — | 6 | 55 | — | — | — | — | — |
+| citations | Citations & Contests | Core package: citations, hearings, payments, license points. | active | true | true | 1 | false | — | — | 16.0 | 11.0 | — | — | — | — | — |
+| core | Core Platform | Cross-cutting platform machinery shared by all packages: the rulebook-driven permission model, role-specific schemas, the enforced CRUD API, row-level security, the generic state-machine backbone, the work queue, and dev-ops/build tooling. | shipped | true | true | 2 | true | — | — | 16.0 | 12.0 | — | — | — | — | — |
+| platform-meta | Platform Meta & Knowledge Base | The self-describing meta layer you usually keep hidden: the feature catalog and statuses, the table/field schema catalog, the custom API-endpoint registry, ERB versions, customizations, the glossary, and the business-rule library. Turn this off and the entire "how the platform describes itself" surface disappears, leaving just the working app. | shipped | true | true | 3 | true | — | — | 19.0 | 15.0 | — | — | — | — | — |
 
 _ƒ marks a computed column._
 
@@ -1060,9 +1060,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Table Name | Description | Package is Active ƒ | Is Licensed | Package is Licensed ƒ | Field Count | Is Catalog | Admin CRUD | Admin WHERE | Manager CRUD | Manager WHERE | Representative CRUD | Representative WHERE | External Llm CRUD | External Llm WHERE | Admin Can Create ƒ | Admin Can Read ƒ | Admin Can Update ƒ | Admin Can Delete ƒ | Manager Can Create ƒ | Manager Can Read ƒ | Manager Can Update ƒ | Manager Can Delete ƒ | Representative Can Create ƒ | Representative Can Read ƒ | Representative Can Update ƒ | Representative Can Delete ƒ | External Llm Can Create ƒ | External Llm Can Read ƒ | External Llm Can Update ƒ | External Llm Can Delete ƒ | Admin is Redacted | Manager is Redacted | Representative is Redacted | External Llm is Redacted | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Jurisdictions | Jurisdictions | Rules source: deadlines, fines, penalties, point thresholds. | true | true | true | 13 | false | CRUD | — | CRUD | — | R | — | R | — | true | true | true | true | true | true | true | true | true | true | true | true | true | true | true | true | — | — | — | — | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
-| ViolationTypes | ViolationTypes | Catalog of violations: base fine, points, school eligibility. | true | true | true | 6 | false | CRUD | — | CRUD | — | R | — | R | — | true | true | true | true | true | true | true | true | true | true | true | true | true | true | true | true | — | — | — | — | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
-| Drivers | Drivers | The cited party; rolls up ActivePoints into LicenseStatus. | true | true | true | 6 | false | CRUD | — | CRUD | — | CRUD | — | R | — | true | true | true | true | true | true | true | true | true | true | true | true | true | true | true | true | — | — | — | — | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
+| Jurisdictions | Jurisdictions | Rules source: deadlines, fines, penalties, point thresholds. | true | true | true | 13 | false | CRUD | — | CRUD | — | R | — | R | — | true | true | true | true | true | true | true | true | false | true | false | false | false | true | false | false | — | — | — | — | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
+| ViolationTypes | ViolationTypes | Catalog of violations: base fine, points, school eligibility. | true | true | true | 6 | false | CRUD | — | CRUD | — | R | — | R | — | true | true | true | true | true | true | true | true | false | true | false | false | false | true | false | false | — | — | — | — | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
+| Drivers | Drivers | The cited party; rolls up ActivePoints into LicenseStatus. | true | true | true | 6 | false | CRUD | — | CRUD | — | CRUD | — | R | — | true | true | true | true | true | true | true | true | true | true | true | true | false | true | false | false | — | — | — | — | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
 
 _ƒ marks a computed column._
 
@@ -1309,9 +1309,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Is Mock Data | Citation Number | Driver Label ƒ | Violation Label ƒ | Jurisdiction Label ƒ | Base Fine USD ƒ | Violation Points ƒ | Issued on | As of Date | Responded on | Contest Requested | Paid on | Amount Paid USD | Days to Respond ƒ | Days to Pay After Ruling ƒ | Late Penalty Pct ƒ | Days Late to Collections ƒ | Response Due Date ƒ | Days Until Response Due ƒ | Is Response Overdue ƒ | Count of Hearings ƒ | Latest Hearing Outcome ƒ | Contest Status ƒ | Is Dismissed ƒ | Is Guilty ƒ | Amount Due USD ƒ | Payment Due Date ƒ | Is Payment Late ƒ | Collections Deadline ƒ | Is in Collections ƒ | Payment Status ƒ | Effective Points ƒ | Citation Status ƒ | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| tc-2026-0001 | true | TC-2026-0001 | Doe, Jane | Unsafe speed for conditions (basic speed law) | Los Angeles County, California | 238.0 | 1 | 2026-05-01 | 2026-06-06 | — | false | — | — | 21 | 30 | 0.25 | 60 | 2026-05-22T00:00:00+00:00 | -15 | false | 0 | — | NotContested | false | false | 238.0 | 30 | false | 2026-08-20 | false | Pending | 0 | Issued | — | — | — | — | — |
-| tc-2026-0002 | true | TC-2026-0002 | Doe, Jane | Failure to stop at a red signal | Los Angeles County, California | 490.0 | 1 | 2026-05-20 | 2026-06-06 | 2026-05-25 | true | — | — | 21 | 30 | 0.25 | 60 | 2026-06-10T00:00:00+00:00 | 4 | false | 0 | — | HearingRequested | false | false | 490.0 | 30 | false | 2026-09-08 | false | Pending | 0 | Responded | — | — | — | — | — |
-| tc-2026-0003 | true | TC-2026-0003 | Mendez, Carlos | Exceeding the posted speed limit | Travis County, Texas | 205.0 | 2 | 2026-03-01 | 2026-06-06 | 2026-03-10 | true | — | — | 14 | 21 | 0.3 | 45 | 2026-03-15T00:00:00+00:00 | -83 | false | 0 | — | HearingRequested | false | false | 205.0 | 21 | false | 2026-05-20 | false | Pending | 0 | Responded | — | — | — | — | — |
+| tc-2026-0001 | true | TC-2026-0001 | Doe, Jane | Unsafe speed for conditions (basic speed law) | Los Angeles County, California | 238.0 | 1 | 2026-05-01 | 2026-06-06 | — | false | — | — | 21 | 30 | 0.25 | 60 | 2026-05-22T00:00:00+00:00 | -15 | true | 0 | — | NotContested | false | true | 238.0 | 2026-06-21T00:00:00+00:00 | false | 2026-08-20T00:00:00+00:00 | false | Due | 1 | Adjudicated | — | — | — | — | — |
+| tc-2026-0002 | true | TC-2026-0002 | Doe, Jane | Failure to stop at a red signal | Los Angeles County, California | 490.0 | 1 | 2026-05-20 | 2026-06-06 | 2026-05-25 | true | — | — | 21 | 30 | 0.25 | 60 | 2026-06-10T00:00:00+00:00 | 4 | false | 0 | — | HearingRequested | false | false | 490.0 | 2026-07-10T00:00:00+00:00 | false | 2026-09-08T00:00:00+00:00 | false | Pending | 0 | Responded | — | — | — | — | — |
+| tc-2026-0003 | true | TC-2026-0003 | Mendez, Carlos | Exceeding the posted speed limit | Travis County, Texas | 205.0 | 2 | 2026-03-01 | 2026-06-06 | 2026-03-10 | true | — | — | 14 | 21 | 0.3 | 45 | 2026-03-15T00:00:00+00:00 | -83 | false | 0 | — | HearingRequested | false | false | 205.0 | 2026-04-05T00:00:00+00:00 | false | 2026-05-20T00:00:00+00:00 | false | Pending | 0 | Responded | — | — | — | — | — |
 
 _ƒ marks a computed column._
 
@@ -1504,7 +1504,7 @@ _ƒ marks a computed column._
 | Severity | A defined attribute. | _critical \| high \| medium \| low._ |
 | Is Enabled | True when an empty string. | _Whether the case is active._ |
 | Order Index | A defined attribute. | _Display order._ |
-| Expectation Count | The number of the test case's expectations. | _Count of child TestExpectations._ |
+| Expectation Count | The number of test expectation related to the test case. | _Count of child TestExpectations._ |
 | Created At | A defined attribute. | _Audit: created timestamp._ |
 | Created by | A defined attribute. | _Audit: created by._ |
 | Modified At | A defined attribute. | _Audit: modified timestamp._ |
@@ -1515,9 +1515,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Title | Description | Target Feature | Target Endpoint | Target Table | Target Transition | Business Rule Refs | Severity | Is Enabled | Order Index | Expectation Count ƒ | Created At | Created by | Modified At | Modified by |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| tc-feature-citation-intake | Feature renders: Citation Intake | The Citation Intake feature is reachable at its route and renders without error. | citation-intake | — | — | — | TT-INTAKE-01,TT-INTAKE-02,TT-DEADLINE-01 | high | true | 1 | 351 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
-| tc-feature-driver-response | Feature renders: Driver Response | The Driver Response feature is reachable at its route and renders without error. | driver-response | — | — | — | TT-INTAKE-03,TT-CONTEST-01 | high | true | 2 | 351 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
-| tc-feature-citation-statemachine | Feature renders: Citation Lifecycle Tracker | The Citation Lifecycle Tracker feature is reachable at its route and renders without error. | citation-statemachine | — | — | — | TT-CITATION-01,TT-CITATION-02 | high | true | 3 | 351 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
+| tc-feature-citation-intake | Feature renders: Citation Intake | The Citation Intake feature is reachable at its route and renders without error. | citation-intake | — | — | — | TT-INTAKE-01,TT-INTAKE-02,TT-DEADLINE-01 | high | true | 1 | 2.0 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
+| tc-feature-driver-response | Feature renders: Driver Response | The Driver Response feature is reachable at its route and renders without error. | driver-response | — | — | — | TT-INTAKE-03,TT-CONTEST-01 | high | true | 2 | 2.0 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
+| tc-feature-citation-statemachine | Feature renders: Citation Lifecycle Tracker | The Citation Lifecycle Tracker feature is reachable at its route and renders without error. | citation-statemachine | — | — | — | TT-CITATION-01,TT-CITATION-02 | high | true | 3 | 2.0 | 2026-06-07T19:30:00Z | admin-example | 2026-06-07T19:30:00Z | admin-example |
 
 _ƒ marks a computed column._
 
@@ -2030,7 +2030,7 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-90 Total Cost** | An assistant turn's total cost is computed as the input cost plus the output cost. |
 | **DR-91 Name** | A platform's name is the same as its platform ID. |
 | **DR-92 Name** | An ERB package's name is the same as its ERB package ID. |
-| **DR-93 Feature Count** | An ERB package's feature count is computed as the count of the ERB features. |
+| **DR-93 Feature Count** | An ERB package's feature count is the number of ERB features related to the ERB package. |
 | **DR-94 Shipped Feature Count** | An ERB package's shipped feature count is the number of the ERB package's ERB features that have a status of “shipped”. |
 | **DR-95 Name** | An ERB feature status's name is the same as its ERB feature status ID. |
 | **DR-96 Feature Count** | An ERB feature status's feature count is the number of the ERB feature status's features. |
@@ -2135,7 +2135,7 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-195 Name** | A test surface's name is the same as its test surface ID. |
 | **DR-196 Name** | A test technology's name is the same as its test technology ID. |
 | **DR-197 Name** | A test case's name is the same as its test case ID. |
-| **DR-198 Expectation Count** | A test case's expectation count is the number of the test case's expectations. |
+| **DR-198 Expectation Count** | A test case's expectation count is the number of test expectation related to the test case. |
 | **DR-199 Name** | A test expectation's name is the same as its test expectation ID. |
 | **DR-200 Name** | A test run's name is the same as its test run ID. |
 | **DR-201 Name** | A test result's name is the same as its test result ID. |
@@ -2248,8 +2248,8 @@ the same logic the rulebook stores, written for a business reader._
 | **AssistantTurns.TotalCost** | formula | `InputCost + OutputCost` |
 | **Platforms.Name** | formula | `PlatformId` |
 | **ERBPackages.Name** | formula | `ERBPackageId` |
-| **ERBPackages.FeatureCount** | formula | `Count(ERBFeatures)` |
-| **ERBPackages.ShippedFeatureCount** | formula | `Count(ERBFeatures via Status)` |
+| **ERBPackages.FeatureCount** | rollup | `Count(ERBFeatures via ERBPackage)` |
+| **ERBPackages.ShippedFeatureCount** | rollup | `Count(ERBFeatures via ERBPackage)` |
 | **ERBFeatureStatuses.Name** | formula | `ERBFeatureStatusId` |
 | **ERBFeatureStatuses.FeatureCount** | rollup | — |
 | **ERBFeatureCategories.Name** | formula | `ERBFeatureCategoryId` |
@@ -2353,7 +2353,7 @@ the same logic the rulebook stores, written for a business reader._
 | **TestSurface.Name** | formula | `TestSurfaceId` |
 | **TestTechnology.Name** | formula | `TestTechnologyId` |
 | **TestCase.Name** | formula | `TestCaseId` |
-| **TestCase.ExpectationCount** | rollup | `Count(TestExpectation.TestCase = TestCaseId)` |
+| **TestCase.ExpectationCount** | rollup | `Count(TestExpectation via TestCase)` |
 | **TestExpectation.Name** | formula | `TestExpectationId` |
 | **TestRun.Name** | formula | `TestRunId` |
 | **TestResult.Name** | formula | `TestResultId` |

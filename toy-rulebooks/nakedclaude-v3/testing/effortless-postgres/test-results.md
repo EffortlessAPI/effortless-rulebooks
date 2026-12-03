@@ -5,46 +5,25 @@
 | Metric | Value |
 |--------|-------|
 | Total Fields Tested | 309 |
-| Passed | 275 |
-| Failed | 34 |
-| Score | 89.0% |
+| Passed | 309 |
+| Failed | 0 |
+| Score | 100.0% |
 | Duration | 5s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
-| Scalar (calculated) | 178 | 193 | 92.2% |
-| Lookup (INDEX/MATCH) | 60 | 69 | 87.0% |
-| Aggregation (COUNTIFS/SUMIFS) | 37 | 47 | 78.7% |
+| Scalar (calculated) | 193 | 193 | 100.0% |
+| Lookup (INDEX/MATCH) | 69 | 69 | 100.0% |
+| Aggregation (COUNTIFS/SUMIFS) | 47 | 47 | 100.0% |
 
 ## Results by Entity
 
 ### customers
 
-- Fields: 32/50 (64.0%)
+- Fields: 50/50 (100.0%)
 - Computed columns: is_stopped, status_is_blocking, status_display_name, status_description, average_order_value, lifetime_margin_percent, customer_since_days, days_since_last_order, count_of_multiple_payment_orders, has_multi_payment_orders
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| alice-johnson | average_order_value | Unable to generate formula | 4770.44 |
-| alice-johnson | customer_since_days | 266 | 456 |
-| alice-johnson | days_since_last_order | Unable to generate formula | 422 |
-| bobby | average_order_value | Unable to generate formula | 145.63 |
-| bobby | customer_since_days | 285 | 475 |
-| bobby | days_since_last_order | Unable to generate formula | 284 |
-| bobby | count_of_multiple_payment_orders | 0 | 2 |
-| brian-lee | average_order_value | Unable to generate formula | 649.51 |
-| brian-lee | customer_since_days | 227 | 417 |
-| brian-lee | days_since_last_order | Unable to generate formula | 384 |
-| brian-lee | count_of_multiple_payment_orders | 0 | 1 |
-| carla-smith | average_order_value | Unable to generate formula | 221.70 |
-| carla-smith | customer_since_days | 185 | 375 |
-| carla-smith | days_since_last_order | Unable to generate formula | 307 |
-| carla-smith | count_of_multiple_payment_orders | 0 | 2 |
-| caroline | average_order_value | Unable to generate formula | 126.82 |
-| caroline | customer_since_days | 138 | 328 |
-| caroline | days_since_last_order | Unable to generate formula | 264 |
 
 ### statuses
 
@@ -58,18 +37,8 @@
 
 ### orders
 
-- Fields: 84/91 (92.3%)
+- Fields: 91/91 (100.0%)
 - Computed columns: name, item_count, total_quantity, sub_total, tax_amount, order_total, total_paid, amount_due, is_paid_in_full, payment_count, is_multi_payment_order, last_payment_date, payment_status_label
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| alice-johnson-1010 | last_payment_date | 2025-10-12 | 2025-10-12 06:30:00-05:00 |
-| bobby-1001 | last_payment_date | 2025-09-15 | 2025-09-15 05:35:00-05:00 |
-| bobby-1042 | last_payment_date | 2026-02-20 | 2026-02-20 07:20:00-06:00 |
-| brian-lee-1018 | last_payment_date | 2025-11-15 | 2025-11-15 03:00:00-06:00 |
-| carla-smith-1024 | last_payment_date | 2025-12-01 | 2025-12-01 05:25:00-06:00 |
-| carla-smith-1037 | last_payment_date | 2026-01-28 | 2026-01-28 08:05:00-06:00 |
-| caroline-1045 | last_payment_date | 2026-03-12 | 2026-03-12 06:30:00-05:00 |
 
 ### order_line_items
 
@@ -78,17 +47,5 @@
 
 ### payments
 
-- Fields: 72/81 (88.9%)
+- Fields: 81/81 (100.0%)
 - Computed columns: name, order_date, order_number, order_status, order_total, is_completed, completed_amount, order_amount_due, order_is_paid_in_full
-
-| PK | Field | Expected | Actual |
-|-----|-------|----------|--------|
-| alice-johnson-1010-pmt-1 | order_date | 2025-10-05 | 2025-10-05 04:00:00-05:00 |
-| alice-johnson-1010-pmt-2 | order_date | 2025-10-05 | 2025-10-05 04:00:00-05:00 |
-| bobby-1001-pmt-1 | order_date | 2025-09-15 | 2025-09-15 05:30:00-05:00 |
-| bobby-1042-pmt-1 | order_date | 2026-02-20 | 2026-02-20 07:15:00-06:00 |
-| brian-lee-1018-pmt-1 | order_date | 2025-11-12 | 2025-11-12 09:45:00-06:00 |
-| carla-smith-1024-pmt-1 | order_date | 2025-12-01 | 2025-12-01 05:20:00-06:00 |
-| carla-smith-1037-pmt-1 | order_date | 2026-01-28 | 2026-01-28 08:00:00-06:00 |
-| caroline-1045-pmt-1 | order_date | 2026-03-12 | 2026-03-12 05:00:00-05:00 |
-| caroline-1045-pmt-2 | order_date | 2026-03-12 | 2026-03-12 05:00:00-05:00 |

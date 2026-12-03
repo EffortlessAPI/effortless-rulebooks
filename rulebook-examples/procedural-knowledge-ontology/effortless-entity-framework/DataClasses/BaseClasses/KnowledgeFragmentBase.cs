@@ -33,7 +33,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), () => F.Of(new EvaluationContext().AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
         }
 
         // Formula IsCurrentlyValid (rulebook: =AND({{ValidFrom}} <= {{AsOfInstant}}, OR({{ValidTo}} = "", {{ValidTo}} > {{AsOfInstant}}), {{Status}} = "Approved"))
@@ -47,14 +47,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? SourceAgentIsStillEngaged
         {
-            get => F.AsBool(F.Memo(this, "SourceAgentIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.SourceAgent), __r => F.Of(__r.IsStillEngaged), () => F.Of(new Agent().IsStillEngaged)))); set { }
+            get => F.AsBool(F.Memo(this, "SourceAgentIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.SourceAgent), __r => F.Of(__r.IsStillEngaged)))); set { }
         }
 
         // Formula SourceAgentKind (rulebook: =INDEX(Agents!{{AgentKind}}, MATCH({{SourceAgent}}, Agents!{{AgentId}}, 0)))
         [NotMapped]
         public string? SourceAgentKind
         {
-            get => F.AsString(F.Memo(this, "SourceAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.SourceAgent), __r => F.Of(__r.AgentKind), () => F.Of(new Agent().AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "SourceAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.SourceAgent), __r => F.Of(__r.AgentKind)))); set { }
         }
 
         // Formula HasHumanSource (rulebook: ={{SourceAgentKind}} = "Human")
@@ -103,14 +103,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? StepProcedureVersionStatus
         {
-            get => F.AsString(F.Memo(this, "StepProcedureVersionStatus", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.ProcedureVersion), () => F.Of(new Step().ProcedureVersion)))); set { }
+            get => F.AsString(F.Memo(this, "StepProcedureVersionStatus", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.ProcedureVersion)))); set { }
         }
 
         // Formula IsAttachedToLiveVersion (rulebook: =INDEX(ProcedureVersions!{{IsLive}}, MATCH({{ProcedureVersion}}, ProcedureVersions!{{ProcedureVersionId}}, 0)))
         [NotMapped]
         public bool? IsAttachedToLiveVersion
         {
-            get => F.AsBool(F.Memo(this, "IsAttachedToLiveVersion", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.IsLive), () => F.Of(new ProcedureVersion().IsLive)))); set { }
+            get => F.AsBool(F.Memo(this, "IsAttachedToLiveVersion", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.IsLive)))); set { }
         }
 
         // Formula IsUnapprovedButReliedOn (rulebook: =AND({{IsReliedUpon}}, {{IsAttachedToLiveVersion}}, NOT({{IsApproved}})))
@@ -124,7 +124,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? EvidenceAgeDays
         {
-            get => F.AsInt(F.Memo(this, "EvidenceAgeDays", () => F.Integer(F.Lookup<ElicitationSession>(this, "ElicitationSessions", "ElicitationSessionId", __c => __c.ElicitationSessions, __r => F.Of(__r.ElicitationSessionId), F.Of(this.ElicitationSession), __r => F.Of(__r.DaysSinceElicited), () => F.Of(new ElicitationSession().DaysSinceElicited))))); set { }
+            get => F.AsInt(F.Memo(this, "EvidenceAgeDays", () => F.Integer(F.Lookup<ElicitationSession>(this, "ElicitationSessions", "ElicitationSessionId", __c => __c.ElicitationSessions, __r => F.Of(__r.ElicitationSessionId), F.Of(this.ElicitationSession), __r => F.Of(__r.DaysSinceElicited))))); set { }
         }
 
         // Formula HasRecordedElicitation (rulebook: ={{ElicitationSession}} <> "")
@@ -138,7 +138,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? IsFromSingleWitness
         {
-            get => F.AsBool(F.Memo(this, "IsFromSingleWitness", () => F.Lookup<ElicitationSession>(this, "ElicitationSessions", "ElicitationSessionId", __c => __c.ElicitationSessions, __r => F.Of(__r.ElicitationSessionId), F.Of(this.ElicitationSession), __r => F.Of(__r.IsSingleWitnessMethod), () => F.Of(new ElicitationSession().IsSingleWitnessMethod)))); set { }
+            get => F.AsBool(F.Memo(this, "IsFromSingleWitness", () => F.Lookup<ElicitationSession>(this, "ElicitationSessions", "ElicitationSessionId", __c => __c.ElicitationSessions, __r => F.Of(__r.ElicitationSessionId), F.Of(this.ElicitationSession), __r => F.Of(__r.IsSingleWitnessMethod)))); set { }
         }
 
         // Formula EvidenceExpiryDays (rulebook: =IF({{IsFromSingleWitness}}, 180, 365))
@@ -159,7 +159,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? OwnerAgent
         {
-            get => F.AsString(F.Memo(this, "OwnerAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.CurrentAgent), () => F.Of(new Role().CurrentAgent)))); set { }
+            get => F.AsString(F.Memo(this, "OwnerAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.CurrentAgent)))); set { }
         }
 
         // Formula IsAwaitingApproval (rulebook: ={{Status}} = "Reviewed")
@@ -222,7 +222,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? OwningVersionCadenceDays
         {
-            get => F.AsInt(F.Memo(this, "OwningVersionCadenceDays", () => F.Integer(F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.StewardReviewCadenceDays), () => F.Of(new ProcedureVersion().StewardReviewCadenceDays))))); set { }
+            get => F.AsInt(F.Memo(this, "OwningVersionCadenceDays", () => F.Integer(F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.StewardReviewCadenceDays))))); set { }
         }
 
         // Formula ExceedsOwningCadence (rulebook: ={{AgeDays}} > {{OwningVersionCadenceDays}})
@@ -243,7 +243,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? OwnerRoleAgentKind
         {
-            get => F.AsString(F.Memo(this, "OwnerRoleAgentKind", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.CurrentAgentKind), () => F.Of(new Role().CurrentAgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "OwnerRoleAgentKind", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.CurrentAgentKind)))); set { }
         }
 
         // Formula IsHumanOwned (rulebook: ={{OwnerRoleAgentKind}} = "Human")
@@ -264,7 +264,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? ReviewCadenceDays
         {
-            get => F.AsInt(F.Memo(this, "ReviewCadenceDays", () => F.Integer(F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.StewardReviewCadenceDays), () => F.Of(new ProcedureVersion().StewardReviewCadenceDays))))); set { }
+            get => F.AsInt(F.Memo(this, "ReviewCadenceDays", () => F.Integer(F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.StewardReviewCadenceDays))))); set { }
         }
 
         // Formula IsOverdueForReview (rulebook: =AND({{IsCurrentlyValid}}, {{AgeDays}} > {{ReviewCadenceDays}}))
@@ -285,7 +285,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? OwnerRoleAssignmentValidFrom
         {
-            get => F.AsDateTime(F.Memo(this, "OwnerRoleAssignmentValidFrom", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.CurrentAssignmentValidFrom), () => F.Of(new Role().CurrentAssignmentValidFrom)))); set { }
+            get => F.AsDateTime(F.Memo(this, "OwnerRoleAssignmentValidFrom", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.CurrentAssignmentValidFrom)))); set { }
         }
 
         public DateTimeOffset? LastReviewedAt { get; set; }
@@ -335,14 +335,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? ConsumingStepIsSoftwareAssigned
         {
-            get => F.AsBool(F.Memo(this, "ConsumingStepIsSoftwareAssigned", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.IsSoftwareAssigned), () => F.Of(new Step().IsSoftwareAssigned)))); set { }
+            get => F.AsBool(F.Memo(this, "ConsumingStepIsSoftwareAssigned", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.IsSoftwareAssigned)))); set { }
         }
 
         // Formula ConsumingStepAgentKind (rulebook: =INDEX(Steps!{{AssignedAgentKind}}, MATCH({{Step}}, Steps!{{StepId}}, 0)))
         [NotMapped]
         public string? ConsumingStepAgentKind
         {
-            get => F.AsString(F.Memo(this, "ConsumingStepAgentKind", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.AssignedAgentKind), () => F.Of(new Step().AssignedAgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "ConsumingStepAgentKind", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.AssignedAgentKind)))); set { }
         }
 
         // Formula IsUnapprovedAndMachineConsumed (rulebook: =AND({{IsUnapprovedButReliedOn}}, {{ConsumingStepIsSoftwareAssigned}}))
@@ -461,7 +461,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? OwnerRoleIsVacated
         {
-            get => F.AsBool(F.Memo(this, "OwnerRoleIsVacated", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.IsVacatedRole), () => F.Of(new Role().IsVacatedRole)))); set { }
+            get => F.AsBool(F.Memo(this, "OwnerRoleIsVacated", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.IsVacatedRole)))); set { }
         }
 
         // Formula IsOrphanedByRole (rulebook: =AND({{IsCurrentlyValid}}, {{OwnerRoleIsVacated}}))
@@ -509,7 +509,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? OwnerOrganization
         {
-            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.OwnerOrganization), () => F.Of(new ProcedureVersion().OwnerOrganization)))); set { }
+            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.OwnerOrganization)))); set { }
         }
 
 

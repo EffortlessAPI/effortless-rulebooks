@@ -24,6 +24,30 @@
     "job_board_name": null
   },
   {
+    "search_url_id": "su-wwr-senior",
+    "name": "Senior Engineer - Remote",
+    "job_board": "weworkremotely",
+    "url": "https://weworkremotely.com/remote-jobs/search?term=senior+engineer",
+    "is_enabled": true,
+    "job_board_name": null
+  },
+  {
+    "search_url_id": "su-zr-platform",
+    "name": "Platform Architect",
+    "job_board": "ziprecruiter",
+    "url": "https://www.ziprecruiter.com/jobs/platform+architect",
+    "is_enabled": true,
+    "job_board_name": null
+  },
+  {
+    "search_url_id": "su-zr-staff",
+    "name": "Staff Engineer - Remote",
+    "job_board": "ziprecruiter",
+    "url": "https://www.ziprecruiter.com/jobs/staff+engineer+remote",
+    "is_enabled": true,
+    "job_board_name": null
+  },
+  {
     "search_url_id": "wwr-principal-architect",
     "name": "Principal Architect",
     "job_board": "weworkremotely",

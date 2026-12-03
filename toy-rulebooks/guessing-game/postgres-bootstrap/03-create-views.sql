@@ -24,7 +24,10 @@ SELECT
   t.名称,
   calc_形状_edges(t.形状id) AS edges,
   calc_形状_边的类型(t.形状id) AS 边的类型,
+  calc_形状_边标签(t.形状id) AS 边标签,                                                   -- The 标签 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.
+  calc_形状_边长(t.形状id) AS 边长,                                                     -- The 长度 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.
   calc_形状_边的数量(t.形状id) AS 边的数量,
+  calc_形状_边角(t.形状id) AS 边角,                                                     -- The 角度 of each of the shape's edges, joined with a comma and a space, in the order of the edges' ids.
   calc_形状_角度总和(t.形状id) AS 角度总和,
   calc_形状_最大边长(t.形状id) AS 最大边长,
   calc_形状_非斜边角度总和(t.形状id) AS 非斜边角度总和,

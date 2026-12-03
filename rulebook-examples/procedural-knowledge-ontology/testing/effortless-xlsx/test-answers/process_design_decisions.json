@@ -19,7 +19,7 @@
     "procedure_version": "loto-v2.0.0",
     "step": "loto-06",
     "decision": "Escalate night-shift residual energy to the night safety deputy.",
-    "rationale": "",
+    "rationale": null,
     "decided_by_agent": "lin-zhao",
     "decided_at": "2026-05-18 14:00:00",
     "recorded_at": "2026-07-10 14:00:00",

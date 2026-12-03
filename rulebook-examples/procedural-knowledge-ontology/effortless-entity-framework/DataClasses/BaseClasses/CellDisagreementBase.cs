@@ -31,14 +31,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? Substrate
         {
-            get => F.AsString(F.Memo(this, "Substrate", () => F.Lookup<FieldDisagreement>(this, "FieldDisagreements", "FieldDisagreementId", __c => __c.FieldDisagreements, __r => F.Of(__r.FieldDisagreementId), F.Of(this.FieldDisagreement), __r => F.Of(__r.Substrate), () => F.Of(new FieldDisagreement().Substrate)))); set { }
+            get => F.AsString(F.Memo(this, "Substrate", () => F.Lookup<FieldDisagreement>(this, "FieldDisagreements", "FieldDisagreementId", __c => __c.FieldDisagreements, __r => F.Of(__r.FieldDisagreementId), F.Of(this.FieldDisagreement), __r => F.Of(__r.Substrate)))); set { }
         }
 
         // Formula RulebookField (rulebook: =INDEX(FieldDisagreements!{{RulebookField}}, MATCH({{FieldDisagreement}}, FieldDisagreements!{{FieldDisagreementId}}, 0)))
         [NotMapped]
         public string? RulebookField
         {
-            get => F.AsString(F.Memo(this, "RulebookField", () => F.Lookup<FieldDisagreement>(this, "FieldDisagreements", "FieldDisagreementId", __c => __c.FieldDisagreements, __r => F.Of(__r.FieldDisagreementId), F.Of(this.FieldDisagreement), __r => F.Of(__r.RulebookField), () => F.Of(new FieldDisagreement().RulebookField)))); set { }
+            get => F.AsString(F.Memo(this, "RulebookField", () => F.Lookup<FieldDisagreement>(this, "FieldDisagreements", "FieldDisagreementId", __c => __c.FieldDisagreements, __r => F.Of(__r.FieldDisagreementId), F.Of(this.FieldDisagreement), __r => F.Of(__r.RulebookField)))); set { }
         }
 
         public string? SemanticTypeIri { get; set; }

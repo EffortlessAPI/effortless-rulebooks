@@ -152,7 +152,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_users_completed_cook_count(p_user_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM cooks erb_r1 WHERE prepared_by = (SELECT (SELECT NULLIF(user_id, '') FROM users WHERE user_id = p_user_id)) AND ((SELECT calc_timers_has_rung(erb_r1.on_timer)))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM cooks erb_r1 WHERE prepared_by = (SELECT (SELECT NULLIF(user_id, '') FROM users WHERE user_id = p_user_id)) AND ((SELECT (SELECT calc_timers_has_rung(timer_id) FROM timers WHERE timer_id = erb_r1.on_timer)))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_users_activity_level
@@ -599,7 +599,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_output_shafts_current_rpm(p_output_shaft_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_gear_trains_output_shaft_rpm((SELECT in_gear_train FROM output_shafts WHERE output_shaft_id = p_output_shaft_id));
+  SELECT (SELECT calc_gear_trains_output_shaft_rpm(gear_train_id) FROM gear_trains WHERE gear_train_id = (SELECT in_gear_train FROM output_shafts WHERE output_shaft_id = p_output_shaft_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_escapements_tick_count
@@ -648,7 +648,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_bell_hammers_timer_has_rung(p_bell_hammer_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_timers_has_rung((SELECT in_timer FROM bell_hammers WHERE bell_hammer_id = p_bell_hammer_id));
+  SELECT (SELECT calc_timers_has_rung(timer_id) FROM timers WHERE timer_id = (SELECT in_timer FROM bell_hammers WHERE bell_hammer_id = p_bell_hammer_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_bell_hammers_release_state
@@ -687,7 +687,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_hammer_catches_hammer_release_state(p_hammer_catch_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_bell_hammers_release_state((SELECT of_bell_hammer FROM hammer_catches WHERE hammer_catch_id = p_hammer_catch_id));
+  SELECT (SELECT calc_bell_hammers_release_state(bell_hammer_id) FROM bell_hammers WHERE bell_hammer_id = (SELECT of_bell_hammer FROM hammer_catches WHERE hammer_catch_id = p_hammer_catch_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_cams_notch_angle_deg
@@ -728,7 +728,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_wind_actions_resulted_in_ring(p_wind_action_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_timers_has_rung(calc_wind_actions_applied_to_timer(p_wind_action_id));
+  SELECT (SELECT calc_timers_has_rung(timer_id) FROM timers WHERE timer_id = calc_wind_actions_applied_to_timer(p_wind_action_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_users_display_name
@@ -804,7 +804,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_tick_events_on_timer_that_has_rung(p_tick_event_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_timers_has_rung((SELECT happened_on_timer FROM tick_events WHERE tick_event_id = p_tick_event_id));
+  SELECT (SELECT calc_timers_has_rung(timer_id) FROM timers WHERE timer_id = (SELECT happened_on_timer FROM tick_events WHERE tick_event_id = p_tick_event_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_tick_events_on_timer_in_phase
@@ -815,7 +815,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_tick_events_on_timer_in_phase(p_tick_event_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_timers_mechanical_phase((SELECT happened_on_timer FROM tick_events WHERE tick_event_id = p_tick_event_id));
+  SELECT (SELECT calc_timers_mechanical_phase(timer_id) FROM timers WHERE timer_id = (SELECT happened_on_timer FROM tick_events WHERE tick_event_id = p_tick_event_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_bells_diameter_mm
@@ -844,7 +844,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_cooks_timer_has_rung(p_cook_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_timers_has_rung((SELECT on_timer FROM cooks WHERE cook_id = p_cook_id));
+  SELECT (SELECT calc_timers_has_rung(timer_id) FROM timers WHERE timer_id = (SELECT on_timer FROM cooks WHERE cook_id = p_cook_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_cooks_timer_is_armed
@@ -855,7 +855,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_cooks_timer_is_armed(p_cook_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_timers_is_armed((SELECT on_timer FROM cooks WHERE cook_id = p_cook_id));
+  SELECT (SELECT calc_timers_is_armed(timer_id) FROM timers WHERE timer_id = (SELECT on_timer FROM cooks WHERE cook_id = p_cook_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_cooks_timer_remaining_min
@@ -866,7 +866,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_cooks_timer_remaining_min(p_cook_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_timers_remaining_minutes((SELECT on_timer FROM cooks WHERE cook_id = p_cook_id));
+  SELECT (SELECT calc_timers_remaining_minutes(timer_id) FROM timers WHERE timer_id = (SELECT on_timer FROM cooks WHERE cook_id = p_cook_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_cooks_recommended_minutes
@@ -888,7 +888,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_cooks_timer_wind_duration(p_cook_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_timers_wind_duration_minutes((SELECT on_timer FROM cooks WHERE cook_id = p_cook_id));
+  SELECT (SELECT calc_timers_wind_duration_minutes(timer_id) FROM timers WHERE timer_id = (SELECT on_timer FROM cooks WHERE cook_id = p_cook_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_cooks_prepared_by_name
@@ -910,7 +910,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_cooks_prepared_by_activity_level(p_cook_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_users_activity_level((SELECT prepared_by FROM cooks WHERE cook_id = p_cook_id));
+  SELECT (SELECT calc_users_activity_level(user_id) FROM users WHERE user_id = (SELECT prepared_by FROM cooks WHERE cook_id = p_cook_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_cooks_recipe_duration_category
@@ -921,7 +921,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_cooks_recipe_duration_category(p_cook_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_recipes_duration_category((SELECT follows_recipe FROM cooks WHERE cook_id = p_cook_id));
+  SELECT (SELECT calc_recipes_duration_category(recipe_id) FROM recipes WHERE recipe_id = (SELECT follows_recipe FROM cooks WHERE cook_id = p_cook_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_cooks_recipe_temp_profile
@@ -932,7 +932,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_cooks_recipe_temp_profile(p_cook_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_recipes_cooking_temp_profile((SELECT follows_recipe FROM cooks WHERE cook_id = p_cook_id));
+  SELECT (SELECT calc_recipes_cooking_temp_profile(recipe_id) FROM recipes WHERE recipe_id = (SELECT follows_recipe FROM cooks WHERE cook_id = p_cook_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_cooks_timer_mechanical_phase
@@ -943,7 +943,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_cooks_timer_mechanical_phase(p_cook_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_timers_mechanical_phase((SELECT on_timer FROM cooks WHERE cook_id = p_cook_id));
+  SELECT (SELECT calc_timers_mechanical_phase(timer_id) FROM timers WHERE timer_id = (SELECT on_timer FROM cooks WHERE cook_id = p_cook_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_recipes_dish_name
@@ -1040,7 +1040,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_recipes_avg_timer_capacity(p_recipe_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COALESCE(AVG((((SELECT calc_timers_wind_duration_minutes(erb_r1.on_timer)))::numeric)::numeric), 0) FROM cooks erb_r1 WHERE follows_recipe = p_recipe_id))::numeric;
+  SELECT ((SELECT COALESCE(AVG((((SELECT (SELECT calc_timers_wind_duration_minutes(timer_id) FROM timers WHERE timer_id = erb_r1.on_timer)))::numeric)::numeric), 0) FROM cooks erb_r1 WHERE follows_recipe = p_recipe_id))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_recipes_total_timer_capacity
@@ -1050,7 +1050,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_recipes_total_timer_capacity(p_recipe_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT calc_timers_wind_duration_minutes(erb_r1.on_timer)))::numeric)::numeric), 0) FROM cooks erb_r1 WHERE follows_recipe = p_recipe_id))::numeric;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (SELECT calc_timers_wind_duration_minutes(timer_id) FROM timers WHERE timer_id = erb_r1.on_timer)))::numeric)::numeric), 0) FROM cooks erb_r1 WHERE follows_recipe = p_recipe_id))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_recipes_assignment_verdict

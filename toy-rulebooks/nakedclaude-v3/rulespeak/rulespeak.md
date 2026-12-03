@@ -26,11 +26,11 @@ _Rulebook generated from Airtable base 'v3: NakedClaude Demo'._
 | Billing Address | A defined attribute. | _Default billing address for the customer._ |
 | Shipping Address | A defined attribute. | _Default shipping address for the customer._ |
 | Created At | A defined attribute. | _Timestamp when the customer record was created._ |
-| Average Order Value | Computed as “Unable to generate formula”. | — |
+| Average Order Value | The average order total across the orders related to the customer. | — |
 | Lifetime Margin Percent | Computed as “Unable to generate formula”. | — |
 | Customer Since Days | Determined by priority: the number of days from the created at to the current date and time if the created at flag is set; in all other cases, no value. ⚠︎ mechanical <!-- rulespeak:reword --> | — |
-| Days Since Last Order | Computed as “Unable to generate formula”. | — |
-| Count of Multiple Payment Orders | The number of orders related to the customer. | — |
+| Days Since Last Order | Computed as the number of days from the largest order date across the orders related to the customer to today's date. ⚠︎ mechanical <!-- rulespeak:reword --> | — |
+| Count of Multiple Payment Orders | The number of the customer's orders that are multi payment orders. | — |
 | Has Multi Payment Orders | True when the count of multiple payment orders is greater than 0. | — |
 
 <details open>
@@ -38,9 +38,9 @@ _Rulebook generated from Airtable base 'v3: NakedClaude Demo'._
 
 | Name | Notes | Is Stopped ƒ | Status is Blocking ƒ | Status Display Name ƒ | Status Description ƒ | Email | Phone | Company Name | Billing Address | Shipping Address | Created At | Average Order Value ƒ | Lifetime Margin Percent ƒ | Customer Since Days ƒ | Days Since Last Order ƒ | Count of Multiple Payment Orders ƒ | Has Multi Payment Orders ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bobby | A customer currently in launch. | true | true | Pending | This status shows the customer or request is pending further action or review. | bob@launchpad.example | +1-415-555-0101 | Launchpad LLC | 742 Evergreen Terrace<br>Springfield, OR 97477 | 742 Evergreen Terrace<br>Springfield, OR 97477 | 2025-08-14T09:30:00Z | Unable to generate formula | Unable to generate formula | 475 | Unable to generate formula | 2 | true |
-| Alice Johnson | Initial mock entry for Alice. | true | false | New | This status indicates a newly created customer or request that has not yet been processed. | alice.johnson@northwind.example | +1-206-555-0142 | Northwind Traders | 500 Pine St, Suite 200<br>Seattle, WA 98101 | 500 Pine St, Suite 200<br>Seattle, WA 98101 | 2025-09-02T14:15:00Z | Unable to generate formula | Unable to generate formula | 456 | Unable to generate formula | 1 | true |
-| Brian Lee | Initial mock entry for Brian. | true | false | New | This status indicates a newly created customer or request that has not yet been processed. | brian.lee@contoso.example | +1-512-555-0177 | Contoso Manufacturing | 88 Industrial Way<br>Austin, TX 78701 | 90 Industrial Way (Loading Dock B)<br>Austin, TX 78701 | 2025-10-11T11:00:00Z | Unable to generate formula | Unable to generate formula | 417 | Unable to generate formula | 1 | true |
+| Bobby | A customer currently in launch. | true | true | Pending | This status shows the customer or request is pending further action or review. | bob@launchpad.example | +1-415-555-0101 | Launchpad LLC | 742 Evergreen Terrace<br>Springfield, OR 97477 | 742 Evergreen Terrace<br>Springfield, OR 97477 | 2025-08-14T09:30:00Z | 145.63 | Unable to generate formula | 475 | 285 | 0 | false |
+| Alice Johnson | Initial mock entry for Alice. | true | false | New | This status indicates a newly created customer or request that has not yet been processed. | alice.johnson@northwind.example | +1-206-555-0142 | Northwind Traders | 500 Pine St, Suite 200<br>Seattle, WA 98101 | 500 Pine St, Suite 200<br>Seattle, WA 98101 | 2025-09-02T14:15:00Z | 4770.44 | Unable to generate formula | 456 | 423 | 1 | true |
+| Brian Lee | Initial mock entry for Brian. | false | false | New | This status indicates a newly created customer or request that has not yet been processed. | brian.lee@contoso.example | +1-512-555-0177 | Contoso Manufacturing | 88 Industrial Way<br>Austin, TX 78701 | 90 Industrial Way (Loading Dock B)<br>Austin, TX 78701 | 2025-10-11T11:00:00Z | 649.51 | Unable to generate formula | 417 | 385 | 0 | false |
 
 _ƒ marks a computed column._
 
@@ -119,7 +119,7 @@ _ƒ marks a computed column._
 | Is Paid in Full | True when the amount due is at most 0. | — |
 | Payment Count | The number of payments related to the order. | — |
 | Is Multi Payment Order | True when the payment count is greater than 1. | — |
-| Last Payment Date | The total payment date across the payments related to the order. | — |
+| Last Payment Date | The largest payment date across the payments related to the order. | — |
 | Payment Status Label | Determined by priority: “Paid” if the paid in full flag is set; “Unpaid” if the total paid is 0; in all other cases, “Partial”. | — |
 
 <details open>
@@ -127,9 +127,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Order Number | Order Date | Order Status | Shipping Address | Billing Address | Notes | Item Count ƒ | Total Quantity ƒ | Sub Total ƒ | Tax Rate | Tax Amount ƒ | Order Total ƒ | Total Paid ƒ | Amount Due ƒ | Is Paid in Full ƒ | Payment Count ƒ | Is Multi Payment Order ƒ | Last Payment Date ƒ | Payment Status Label ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bobby-1042 | 1042 | 2026-02-20T13:15:00Z | Pending | 742 Evergreen Terrace<br>Springfield, OR 97477 | 742 Evergreen Terrace<br>Springfield, OR 97477 | Awaiting payment confirmation. Customer is on-hold. | 2 | 2 | 123.99000000000001 | 0.085 | 10.539150000000001 | 134.52915000000002 | 0.0 | 134.53 | false | 1 | false | 0 | Unpaid |
-| caroline-1045 | 1045 | 2026-03-12T10:00:00Z | New | 23 Hudson Lane<br>Brooklyn, NY 11201 | 23 Hudson Lane<br>Brooklyn, NY 11201 | First-time customer. Marketing wants white-glove handling. | 3 | 4 | 116.48 | 0.08875 | 10.3376 | 126.8176 | 126.82 | -0.0 | true | 2 | true | 0 | Paid |
-| alice-johnson-1010 | 1010 | 2025-10-05T09:00:00Z | Shipped | 500 Pine St, Suite 200<br>Seattle, WA 98101 | 500 Pine St, Suite 200<br>Seattle, WA 98101 | Bulk order for Q4 inventory. | 4 | 250 | 4332.825 | 0.101 | 437.615325 | 4770.440325 | 4770.4400000000005 | 0.0 | true | 2 | true | 0 | Paid |
+| bobby-1042 | 1042 | 2026-02-20T13:15:00Z | Pending | 742 Evergreen Terrace<br>Springfield, OR 97477 | 742 Evergreen Terrace<br>Springfield, OR 97477 | Awaiting payment confirmation. Customer is on-hold. | 2 | 2 | 123.99000000000001 | 0.085 | 10.539150000000001 | 134.52915000000002 | 0.0 | 134.53 | false | 1 | false | 2026-02-20T13:20:00Z | Unpaid |
+| caroline-1045 | 1045 | 2026-03-12T10:00:00Z | New | 23 Hudson Lane<br>Brooklyn, NY 11201 | 23 Hudson Lane<br>Brooklyn, NY 11201 | First-time customer. Marketing wants white-glove handling. | 3 | 4 | 116.48 | 0.08875 | 10.3376 | 126.8176 | 126.82 | -0.0 | true | 2 | true | 2026-03-12T11:30:00Z | Paid |
+| alice-johnson-1010 | 1010 | 2025-10-05T09:00:00Z | Shipped | 500 Pine St, Suite 200<br>Seattle, WA 98101 | 500 Pine St, Suite 200<br>Seattle, WA 98101 | Bulk order for Q4 inventory. | 4 | 250 | 4332.825 | 0.101 | 437.615325 | 4770.440325 | 4770.4400000000005 | 0.0 | true | 2 | true | 2025-10-12T11:30:00Z | Paid |
 
 _ƒ marks a computed column._
 
@@ -236,7 +236,7 @@ _ƒ marks a computed column._
 |---|---|---|---|---|
 | calc_customers_average_order_value | — | -- FunctionOverride: calc_customers_average_order_value<br>-- Errors in this file are non-fatal (runs without ON_ERROR_STOP).<br><br>CREATE OR REPLACE FUNCTION public.calc_customers_average_order_value(p_customer_id text)<br> RETURNS TEXT<br> LANGUAGE plpgsql<br> STABLE SECURITY DEFINER<br>AS $function$<br>DECLARE<br>  v_avg numeric;<br>BEGIN<br>  SELECT AVG(calc_orders_order_total(order_id))<br>    INTO v_avg<br>    FROM orders<br>   WHERE customer = p_customer_id;<br>  RETURN COALESCE(ROUND(v_avg, 2)::text, '0.00');<br>END;<br>$function$;<br> | Postgres | FunctionOverride |
 | calc_customers_has_multi_payment_orders | Fix: only true when customer has an order with >1 payment | -- FunctionOverride: calc_customers_has_multi_payment_orders<br>-- Errors in this file are non-fatal (runs without ON_ERROR_STOP).<br><br>CREATE OR REPLACE FUNCTION public.calc_customers_has_multi_payment_orders(p_customer_id text)<br> RETURNS BOOLEAN<br> LANGUAGE plpgsql<br> STABLE SECURITY DEFINER<br>AS $function$<br>BEGIN<br>  RETURN EXISTS (<br>    SELECT 1<br>      FROM orders o<br>     WHERE o.customer = p_customer_id<br>       AND (SELECT COUNT(*) FROM payments p WHERE p."order" = o.order_id) > 1<br>  );<br>END;<br>$function$;<br> | Postgres | FunctionOverride |
-| calc_customers_days_since_last_order | — | -- FunctionOverride: calc_customers_days_since_last_order<br>-- Errors in this file are non-fatal (runs without ON_ERROR_STOP).<br><br>CREATE OR REPLACE FUNCTION public.calc_customers_days_since_last_order(p_customer_id text)<br> RETURNS TEXT<br> LANGUAGE plpgsql<br> STABLE SECURITY DEFINER<br>AS $function$<br>DECLARE<br>  v_last timestamptz;<br>BEGIN<br>  SELECT MAX(order_date::timestamptz)<br>    INTO v_last<br>    FROM orders<br>   WHERE customer = p_customer_id;<br>  IF v_last IS NULL THEN<br>    RETURN NULL;<br>  END IF;<br>  RETURN (CURRENT_DATE - v_last::date)::text;<br>END;<br>$function$;<br> | Postgres | FunctionOverride |
+| calc_customers_days_since_last_order | — | -- FunctionOverride: calc_customers_days_since_last_order<br>-- Errors in this file are non-fatal (runs without ON_ERROR_STOP).<br><br>CREATE OR REPLACE FUNCTION public.calc_customers_days_since_last_order(p_customer_id text)<br> RETURNS TEXT<br> LANGUAGE plpgsql<br> STABLE SECURITY DEFINER<br>AS $function$<br>DECLARE<br>  v_last timestamptz;<br>BEGIN<br>  SELECT MAX(order_date::timestamptz)<br>    INTO v_last<br>    FROM orders<br>   WHERE customer = p_customer_id;<br>  IF v_last IS NULL THEN<br>    RETURN NULL;<br>  END IF;<br>  -- The clock is the real one unless a run pins it (erb.now), as in every generated function.<br>  RETURN (COALESCE(NULLIF(current_setting('erb.now', true), '')::timestamptz::date, CURRENT_DATE) - v_last::date)::text;<br>END;<br>$function$;<br> | Postgres | FunctionOverride |
 
 </details>
 
@@ -268,11 +268,11 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-2 Status is Blocking** | A customer's status is blocking when the linked status is blocking. |
 | **DR-3 Status Display Name** | A customer's status display name — taken from the linked status. |
 | **DR-4 Status Description** | A customer's status description — taken from the linked status. |
-| **DR-5 Average Order Value** | A customer's average order value is computed as “Unable to generate formula”. |
+| **DR-5 Average Order Value** | A customer's average order value is the average order total across the orders related to the customer. |
 | **DR-6 Lifetime Margin Percent** | A customer's lifetime margin percent is computed as “Unable to generate formula”. |
 | **DR-7 Customer Since Days** | The customer's customer since days is determined by the following priority:<br>1. the number of days from the created at to the current date and time, if the created at flag is set;<br>2. in all other cases, no value. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-8 Days Since Last Order** | A customer's days since last order is computed as “Unable to generate formula”. |
-| **DR-9 Count of Multiple Payment Orders** | A customer's count of multiple payment orders is the number of orders related to the customer. |
+| **DR-8 Days Since Last Order** | A customer's days since last order is computed as the number of days from the largest order date across the orders related to the customer to today's date. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-9 Count of Multiple Payment Orders** | A customer's count of multiple payment orders is the number of the customer's orders that are multi payment orders. |
 | **DR-10 Has Multi Payment Orders** | A customer is considered to have a multi payment orders if the count of multiple payment orders is greater than 0. |
 | **DR-11 Name** | A status's name is computed as the lower-cased display name. |
 | **DR-12 Name** | A product's name is computed as the lower-cased SKU with every a space replaced by a hyphen. ⚠︎ mechanical <!-- rulespeak:reword --> |
@@ -287,7 +287,7 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-21 Is Paid in Full** | An order is considered a paid in full if the amount due is at most 0. |
 | **DR-22 Payment Count** | An order's payment count is the number of payments related to the order. |
 | **DR-23 Is Multi Payment Order** | An order is considered a multi payment order if the payment count is greater than 1. |
-| **DR-24 Last Payment Date** | An order's last payment date is the total payment date across the payments related to the order. |
+| **DR-24 Last Payment Date** | An order's last payment date is the largest payment date across the payments related to the order. |
 | **DR-25 Payment Status Label** | The order's payment status label is determined by the following priority:<br>1. “Paid”, if the paid in full flag is set;<br>2. “Unpaid”, if the total paid is 0;<br>3. in all other cases, “Partial”. |
 | **DR-26 Name** | An order line item's name is computed as the lower-cased order, followed by “-line-”, followed by the line number with every a space replaced by a hyphen. ⚠︎ mechanical <!-- rulespeak:reword --> |
 | **DR-27 Pre Discount** | An order line item's pre discount is computed as the quantity times the unit price. |
@@ -314,10 +314,10 @@ the same logic the rulebook stores, written for a business reader._
 | **Customers.StatusIsBlocking** | lookup | `Lookup(Statuses.IsBlocking via Status)` |
 | **Customers.StatusDisplayName** | lookup | `Lookup(Statuses.DisplayName via Status)` |
 | **Customers.StatusDescription** | lookup | `Lookup(Statuses.Description via Status)` |
-| **Customers.AverageOrderValue** | formula | `"Unable to generate formula"` |
+| **Customers.AverageOrderValue** | formula | `Average(Orders.OrderTotal via Customer)` |
 | **Customers.LifetimeMarginPercent** | formula | `"Unable to generate formula"` |
 | **Customers.CustomerSinceDays** | formula | `If(CreatedAt, DaysBetween(Now(), CreatedAt), Blank())` |
-| **Customers.DaysSinceLastOrder** | formula | `"Unable to generate formula"` |
+| **Customers.DaysSinceLastOrder** | formula | `DaysBetween(Today(), Max(Orders.OrderDate via Customer))` |
 | **Customers.CountOfMultiplePaymentOrders** | rollup | `Count(Orders via Customer)` |
 | **Customers.HasMultiPaymentOrders** | formula | `CountOfMultiplePaymentOrders > 0` |
 | **Statuses.Name** | formula | `Lower(DisplayName)` |
@@ -333,7 +333,7 @@ the same logic the rulebook stores, written for a business reader._
 | **Orders.IsPaidInFull** | formula | `If(AmountDue <= 0, True(), False())` |
 | **Orders.PaymentCount** | rollup | `Count(Payments via Order)` |
 | **Orders.IsMultiPaymentOrder** | formula | `PaymentCount > 1` |
-| **Orders.LastPaymentDate** | rollup | `Sum(Payments.PaymentDate via Order)` |
+| **Orders.LastPaymentDate** | rollup | `Max(Payments.PaymentDate via Order)` |
 | **Orders.PaymentStatusLabel** | formula | `If(IsPaidInFull, "Paid", If(TotalPaid = 0, "Unpaid", "Partial"))` |
 | **OrderLineItems.Name** | formula | `Lower(Replace(Order & "-line-" & LineNumber, " ", "-"))` |
 | **OrderLineItems.PreDiscount** | formula | `Quantity * UnitPrice` |

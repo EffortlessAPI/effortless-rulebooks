@@ -9,8 +9,6 @@ _Unifies several classic fractal / power-law phenomena into a single CMCC patter
 
 ## 1 Business Vocabulary
 
-_Example data is not shown: the formula simulator could not be generated: ERROR: systems.Class becomes 'class', which cannot be a Python parameter name in the generated SDK. No value is displayed rather than a possibly-incorrect one._
-
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **system** | Each row is a fractal or power-law system described in a common schema. | — |
@@ -29,6 +27,19 @@ _Example data is not shown: the formula simulator could not be generated: ERROR:
 | Is High Quality Fit | True when all of the following hold: the empirical fit quality is greater than 0.99 and the empirical slope deviation is less than 0.05. | _Boolean flag indicating excellent fit (R² > 0.99 and slope error < 0.05)._ |
 | Scale Range Span | The delta log scale of the system's system ID. | _Total span in log-scale space covered by data (decades of scale)._ |
 | Measure Range Span | The delta log measure of the system's system ID. | _Total span in log-measure space covered by data (decades of measure)._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Display Name | Class | Base Scale | Scale Factor | Measure Name | Fractal Dimension | Theoretical Log Log Slope | Empirical Fit Quality ƒ | Empirical Slope Deviation ƒ | Measurement Noise Level ƒ | Data Quality Score ƒ | Relative Slope Error ƒ | Is High Quality Fit ƒ | Scale Range Span ƒ | Measure Range Span ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sierpinski Triangle | fractal | 1 | 0.5 | black_triangle_count | 1.585 | -1.585 | 0.998968 | 0.014205 | 0.12 | 0.98477765956 | 0.008962145110410095 | true | 2.1072099696478683 | -3.3473300153169503 |
+| Koch Snowflake (edge) | fractal | 1 | 0.3333333333 | edge_length_total | 1.262 | -0.262 | 0.991272 | 0.008086 | 0.12 | 0.983256574608 | 0.030862595419847327 | true | 3.339848783341643 | -0.8680563618230416 |
+| Zipf word frequencies | power_law | 1 | 2 | relative_frequency | — | -1 | 0.995247 | 0.034681 | 0.18 | 0.960730838793 | -0.034681 | true | 2.1072099696478683 | -2.1191864077192086 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -52,6 +63,19 @@ _Example data is not shown: the formula simulator could not be generated: ERROR:
 | System Delta Log Scale | Taken from the linked system. | _Total log scale range for the system._ |
 | Scale Ratio | Determined by priority: 0 if the base scale is 0; in all other cases, the scale divided by the base scale. | _How many times larger than base scale (multiplicative factor). Reads 0 when the denominator is 0 (the transpiler has no NULLIF)._ |
 | Log Scale Normalized | Determined by priority: 0 if the system delta log scale is 0; in all other cases, the log scale minus the system min log scale divided by the system delta log scale. | _Position within system's log-scale range as 0-1 value. Reads 0 when the denominator is 0 (the transpiler has no NULLIF)._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Iteration | Measure | Base Scale ƒ | Scale Factor ƒ | Scale Factor Power ƒ | Scale ƒ | Log Scale ƒ | Log Measure ƒ | Is Projected | Data Regime | Theoretical Log Log Slope ƒ | Empirical Log Log Slope ƒ | System Min Log Scale ƒ | System Max Log Scale ƒ | System Delta Log Scale ƒ | Scale Ratio ƒ | Log Scale Normalized ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 1 | 1 | 0.5 | — | 0.0 | 0 | 0 | false | ideal | -1.585 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 1 | 3 | 1 | 0.5 | — | 0.0 | -0.3010299956639812 | 0.4771212547196624 | false | ideal | -1.585 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 2 | 9 | 1 | 0.5 | — | 0.0 | -0.6020599913279624 | 0.9542425094393249 | false | ideal | -1.585 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -83,6 +107,19 @@ _Example data is not shown: the formula simulator could not be generated: ERROR:
 | Data Density | Determined by priority: 0 if the log log area is 0; in all other cases, the point count divided by the log log area. | _Number of data points per unit area in log-log space. Reads 0 when the denominator is 0 (the transpiler has no NULLIF)._ |
 | Relative Slope Error | Determined by priority: 0 if the theoretical log log slope is 0; in all other cases, the slope error divided by the theoretical log log slope. | _Slope error as fraction of theoretical slope (percentage). Reads 0 when the denominator is 0 (the transpiler has no NULLIF)._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Analysis Name | Status | System Display Name ƒ | Theoretical Log Log Slope ƒ | Point Count ƒ | Min Log Scale ƒ | Max Log Scale ƒ | Min Log Measure ƒ | Max Log Measure ƒ | Delta Log Measure ƒ | Delta Log Scale ƒ | Empirical Log Log Slope ƒ | Slope Error ƒ | Fitted Slope ƒ | Fitted Vs Empirical Delta ƒ | R2 ƒ | Quality Weighted Slope ƒ | Residual RMS ƒ | Noise Sigma ƒ | Slope to Noise Ratio ƒ | Deviation Score ƒ | Abs Delta Log Measure ƒ | Log Log Area ƒ | Data Density ƒ | Relative Slope Error ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sierpinski Triangle Analysis | validated | Sierpinski Triangle | -1.585 | 8 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.599205 | -1.599205 | 0.998968 | -1.59755462044 | 0.035459 | 0.12 | 0.0 | 0.038198 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Koch Snowflake Analysis | validated | Koch Snowflake (edge) | -0.262 | 8 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.270086 | -0.270086 | 0.991272 | -0.267728689392 | 0.027705 | 0.12 | 0.0 | 0.028861 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Zipf Word Frequency Analysis | validated | Zipf word frequencies | -1 | 8 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.965319 | -0.965319 | 0.995247 | -0.960730838793 | 0.046013 | 0.18 | 0.0 | 0.057619 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **measurement model** | Measurement/de-idealization specs used to produce or interpret real-world (noisy, finite-size, discretized) scale records. | — |
@@ -104,6 +141,19 @@ _Example data is not shown: the formula simulator could not be generated: ERROR:
 | Cutoff Log Min Scale | Computed as the LOG10 of the cutoff min scale. | _Log10 of minimum cutoff scale._ |
 | Cutoff Log Max Scale | Computed as the LOG10 of the cutoff max scale. | _Log10 of maximum cutoff scale._ |
 | Cutoff Range Span | Computed as the cutoff log max scale minus the cutoff log min scale. | _Range of observable scales in log units (decades)._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Data Regime | Scale Regime | Noise Type | Noise Sigma | Cutoff Min Scale | Cutoff Max Scale | Discretization Type | Discretization Param | Mean Absolute Residual ƒ | Outlier Count ƒ | Total Point Count ƒ | Outlier Rate ƒ | Effective Point Count ƒ | Residual RMS From Inference ƒ | Cutoff Log Min Scale ƒ | Cutoff Log Max Scale ƒ | Cutoff Range Span ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| measured | — | lognormal | 0.12 | 1.0 | 0.0078125 | rounding | decimals=4 | 0.019658 | 0 | 8 | 0.0 | 8 | 0.035459 | 0.0 | -2.1072099696478683 | 0.0 |
+| measured | — | lognormal | 0.12 | 1.0 | 0.0004572473705075444 | rounding | decimals=4 | 0.016264 | 0 | 8 | 0.0 | 8 | 0.027705 | 0.0 | -3.3398487833416435 | 0.0 |
+| measured | all | lognormal | 0.18 | 1 | 128 | rounding | decimals=4 | 0.11543800000000001 | 8 | 8 | 1.0 | 0 | 0.046013 | 0.0 | 2.1072099696478683 | 0.0 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -129,6 +179,19 @@ _Example data is not shown: the formula simulator could not be generated: ERROR:
 | Is Outlier | True when the absolute value of the standardized residual is greater than 2.5. | _Outlier detection flag (>2.5 RMS units from fit)._ |
 | Scale Ratio | Determined by priority: 0 if the base scale is 0; in all other cases, the scale divided by the base scale. | _Scale relative to base scale (multiplicative factor). Reads 0 when the denominator is 0 (the transpiler has no NULLIF)._ |
 | Abs Residual | Computed as the absolute value of the residual. | _Absolute value of residual for aggregation._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Iteration | Measure | Base Scale ƒ | Scale Factor ƒ | Scale Factor Power ƒ | Scale ƒ | Log Scale ƒ | Log Measure ƒ | Data Regime | Fitted Slope ƒ | Fitted Intercept ƒ | Residual RMS ƒ | Predicted Log Measure ƒ | Residual ƒ | Residual Squared ƒ | Standardized Residual ƒ | Is Outlier ƒ | Scale Ratio ƒ | Abs Residual ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 1.0001 | 1 | 0.5 | — | 0.0 | 0 | 4.342727686266964e-05 | measured | -1.599205 | -0.019658 | 0.035459 | -0.019658 | 0.019658 | 0.00038643696399999993 | 0.5543867565357173 | false | 0.0 | 0.019658 |
+| 1 | 3.1095 | 1 | 0.5 | — | 0.0 | -0.3010299956639812 | 0.4926905611495421 | measured | -1.599205 | -0.019658 | 0.035459 | -0.019658 | 0.019658 | 0.00038643696399999993 | 0.5543867565357173 | false | 0.0 | 0.019658 |
+| 2 | 8.7087 | 1 | 0.5 | — | 0.0 | -0.6020599913279624 | 0.9399533300979372 | measured | -1.599205 | -0.019658 | 0.035459 | -0.019658 | 0.019658 | 0.00038643696399999993 | 0.5543867565357173 | false | 0.0 | 0.019658 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -168,6 +231,19 @@ _Example data is not shown: the formula simulator could not be generated: ERROR:
 | Log Point Count | Computed as the logarithm of the point count. | _Natural log of point count._ |
 | BIC | Computed as the point count times the log residual RMS squared plus 2 times the log point count. | _Bayesian Information Criterion (lower is better fit)._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Data Regime | Fit Method | Point Count | Theoretical Log Log Slope | Fitted Slope | Fitted Intercept | Slope Delta | R2 | Residual RMS | Residual Max Abs | Orthogonal RMS | Deviation Score | Slope Confidence Interval ƒ | Min Log Scale ƒ | Max Log Scale ƒ | Min Log Measure ƒ | Max Log Measure ƒ | Log Measure Range ƒ | Abs Slope Delta ƒ | Slope is Significant ƒ | One Plus Residual RMS ƒ | Fit Efficiency ƒ | Normalized RMSE ƒ | Slope to Theoretical Ratio ƒ | One Minus R2 ƒ | Point Count Minus One ƒ | Point Count Minus Two ƒ | Adjusted R2 ƒ | Residual RMS Squared ƒ | Log Residual RMS Squared ƒ | Log Point Count ƒ | BIC ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| measured | OLS_loglog | 8 | -1.585 | -1.599205 | -0.019658 | -0.014205 | 0.998968 | 0.035459 | 0.066978 | 0.0188 | 0.038198 | 0.024571833367011908 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.014205 | false | 1.035459 | 0.9647586239532421 | 0.0 | 1.00896214511041 | 0.0010320000000000329 | 7.0 | 6.0 | 0.998796 | 0.001257340681 | -2.9005470327102327 | 0.9030899869919435 | -21.398196287697974 |
+| measured | OLS_loglog | 8 | -0.262 | -0.270086 | -0.016264 | -0.008086 | 0.991272 | 0.027705 | 0.058497 | 0.026747 | 0.028861 | 0.01919858550531783 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.008086 | false | 1.027705 | 0.9645491653733318 | 0.0 | 1.0308625954198471 | 0.008727999999999958 | 7.0 | 6.0 | 0.9898173333333333 | 0.000767567025 | -3.1148836910081545 | 0.9030899869919435 | -23.11288955408135 |
+| measured | OLS_loglog | 8 | -1 | -0.965319 | -0.115438 | 0.034681 | 0.995247 | 0.046013 | 0.069258 | 0.033105 | 0.057619 | 0.03188538223628187 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.034681 | true | 1.046013 | 0.9514671423777715 | 0.0 | 0.965319 | 0.004753000000000007 | 7.0 | 6.0 | 0.9944548333333333 | 0.0021171961689999998 | -2.6742389005222895 | 0.9030899869919435 | -19.58773123019443 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **scale regime** | Multi-regime analysis defining different scale ranges within systems where different slope behaviors may occur. | — |
@@ -181,6 +257,19 @@ _Example data is not shown: the formula simulator could not be generated: ERROR:
 | Theoretical Log Log Slope | Taken from the linked system. | _Global theoretical slope from parent system._ |
 | Slope Deviation From Global | Computed as the expected slope minus the theoretical log log slope. | _Local expected slope deviation from global theoretical slope._ |
 | Points in Regime | The number of scales related to the scale regime. | _Count of data points from scales table within this regime's range._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Min Log Scale | Max Log Scale | Expected Slope | Regime Type | Regime Span ƒ | Regime Center ƒ | Theoretical Log Log Slope ƒ | Slope Deviation From Global ƒ | Points in Regime ƒ |
+|---|---|---|---|---|---|---|---|---|
+| -0.3 | -0.1 | -1.585 | early_scaling | 0.19999999999999998 | -0.2 | -1.585 | -1.585 | 0 |
+| -0.1 | -0.85 | -1.585 | mature_scaling | -0.75 | -0.475 | -1.585 | -1.585 | 0 |
+| 0 | 2.4 | -1.0 | full_range | 2.4 | 1.2 | -1 | -1.0 | 8 |
+
+_ƒ marks a computed column._
+
+</details>
 
 ## 2 Fact Types
 

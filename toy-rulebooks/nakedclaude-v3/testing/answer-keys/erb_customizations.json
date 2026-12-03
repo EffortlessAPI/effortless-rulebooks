@@ -9,7 +9,7 @@
   },
   {
     "erb_customization_id": "calc-customers-days-since-last-order",
-    "sql_code": "-- FunctionOverride: calc_customers_days_since_last_order\n-- Errors in this file are non-fatal (runs without ON_ERROR_STOP).\n\nCREATE OR REPLACE FUNCTION public.calc_customers_days_since_last_order(p_customer_id text)\n RETURNS TEXT\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\nAS $function$\nDECLARE\n  v_last timestamptz;\nBEGIN\n  SELECT MAX(order_date::timestamptz)\n    INTO v_last\n    FROM orders\n   WHERE customer = p_customer_id;\n  IF v_last IS NULL THEN\n    RETURN NULL;\n  END IF;\n  RETURN (CURRENT_DATE - v_last::date)::text;\nEND;\n$function$;\n",
+    "sql_code": "-- FunctionOverride: calc_customers_days_since_last_order\n-- Errors in this file are non-fatal (runs without ON_ERROR_STOP).\n\nCREATE OR REPLACE FUNCTION public.calc_customers_days_since_last_order(p_customer_id text)\n RETURNS TEXT\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\nAS $function$\nDECLARE\n  v_last timestamptz;\nBEGIN\n  SELECT MAX(order_date::timestamptz)\n    INTO v_last\n    FROM orders\n   WHERE customer = p_customer_id;\n  IF v_last IS NULL THEN\n    RETURN NULL;\n  END IF;\n  -- The clock is the real one unless a run pins it (erb.now), as in every generated function.\n  RETURN (COALESCE(NULLIF(current_setting('erb.now', true), '')::timestamptz::date, CURRENT_DATE) - v_last::date)::text;\nEND;\n$function$;\n",
     "name": "calc_customers_days_since_last_order",
     "sql_target": "Postgres",
     "customization_type": "FunctionOverride",

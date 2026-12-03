@@ -17,7 +17,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-assistant-ask",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-case-timeline-report",
@@ -37,7 +37,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-case-timeline-report",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-citation-advance-state",
@@ -57,7 +57,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-citation-advance-state",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-citation-contest",
@@ -77,7 +77,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-citation-contest",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-citation-dismiss",
@@ -97,7 +97,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-citation-dismiss",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-citation-import",
@@ -117,7 +117,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-citation-import",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-citation-ocr",
@@ -137,7 +137,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-citation-ocr",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-citation-request-hearing",
@@ -157,7 +157,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-citation-request-hearing",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-citation-respond",
@@ -177,7 +177,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-citation-respond",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-citation-withdraw-contest",
@@ -197,7 +197,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-citation-withdraw-contest",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-collections-sweep",
@@ -217,7 +217,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-collections-sweep",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-config-drift-check",
@@ -237,7 +237,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-config-drift-check",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-config-save",
@@ -257,7 +257,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-config-save",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-cost-rollup",
@@ -277,7 +277,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-cost-rollup",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-deadline-report",
@@ -297,7 +297,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-deadline-report",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-determination-issue",
@@ -317,7 +317,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-determination-issue",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-determination-letter-generate",
@@ -337,7 +337,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-determination-letter-generate",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-driver-lookup",
@@ -357,7 +357,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-driver-lookup",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-feature-toggle-license",
@@ -377,7 +377,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-feature-toggle-license",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-hearing-prep",
@@ -397,7 +397,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-hearing-prep",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-hearing-record-outcome",
@@ -417,7 +417,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-hearing-record-outcome",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-hearing-reschedule",
@@ -437,7 +437,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-hearing-reschedule",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-hearing-schedule",
@@ -457,7 +457,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-hearing-schedule",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-impersonate-role",
@@ -477,7 +477,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-impersonate-role",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-jurisdiction-recompute",
@@ -497,7 +497,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-jurisdiction-recompute",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-late-penalty-accrue",
@@ -517,7 +517,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-late-penalty-accrue",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-license-suspension-check",
@@ -537,7 +537,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-license-suspension-check",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-ocr-cost-estimate",
@@ -557,7 +557,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-ocr-cost-estimate",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-package-toggle",
@@ -577,7 +577,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-package-toggle",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-endpoint-payment-checkout",
@@ -597,7 +597,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-payment-checkout",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-payment-plan-enroll",
@@ -617,7 +617,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-payment-plan-enroll",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-payment-plan-installment",
@@ -637,7 +637,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-payment-plan-installment",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-payment-refund",
@@ -657,7 +657,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-payment-refund",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-points-assess",
@@ -677,7 +677,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-points-assess",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-points-recompute",
@@ -697,7 +697,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-points-recompute",
-    "expectation_count": 351
+    "expectation_count": 3
   },
   {
     "test_case_id": "tc-endpoint-work-queue-report",
@@ -717,7 +717,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-endpoint-work-queue-report",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-ai-assistant",
@@ -737,7 +737,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-ai-assistant",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-as-cost-dashboard",
@@ -757,7 +757,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-as-cost-dashboard",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-as-cost-telemetry",
@@ -777,7 +777,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-as-cost-telemetry",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-as-ocr-cost-estimator",
@@ -797,7 +797,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-as-ocr-cost-estimator",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-as-portal-assistant",
@@ -817,7 +817,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-as-portal-assistant",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-audit-trail",
@@ -837,7 +837,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-audit-trail",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-business-rules-browser",
@@ -857,7 +857,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-business-rules-browser",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-citation-intake",
@@ -877,7 +877,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-citation-intake",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-citation-statemachine",
@@ -897,7 +897,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-citation-statemachine",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-contest-track",
@@ -917,7 +917,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-contest-track",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-admin-equivalent-access",
@@ -937,7 +937,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-admin-equivalent-access",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-api-endpoints",
@@ -957,7 +957,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-api-endpoints",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-app-users-directory",
@@ -977,7 +977,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-app-users-directory",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-build-pipeline",
@@ -997,7 +997,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-build-pipeline",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-business-rule-admin",
@@ -1017,7 +1017,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-business-rule-admin",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-claim-lifecycle-sim",
@@ -1037,7 +1037,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-claim-lifecycle-sim",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-config-export-scope",
@@ -1057,7 +1057,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-config-export-scope",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-default-crud-editor",
@@ -1077,7 +1077,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-default-crud-editor",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-derived-rls",
@@ -1097,7 +1097,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-derived-rls",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-dev-quick-connect",
@@ -1117,7 +1117,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-dev-quick-connect",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-drift-guard",
@@ -1137,7 +1137,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-drift-guard",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-endpoint-access-editor",
@@ -1157,7 +1157,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-endpoint-access-editor",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-enforced-crud-api",
@@ -1177,7 +1177,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-enforced-crud-api",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-explainer-dag",
@@ -1197,7 +1197,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-explainer-dag",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-feature-catalog-grid",
@@ -1217,7 +1217,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-feature-catalog-grid",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-feature-detail-editor",
@@ -1237,7 +1237,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-feature-detail-editor",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-feature-licensing",
@@ -1257,7 +1257,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-feature-licensing",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-feature-logo-system",
@@ -1277,7 +1277,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-feature-logo-system",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-feature-status-tracking",
@@ -1297,7 +1297,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-feature-status-tracking",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-feature-vocab-editors",
@@ -1317,7 +1317,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-feature-vocab-editors",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-field-crud-grid",
@@ -1337,7 +1337,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-field-crud-grid",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-fields-catalog",
@@ -1357,7 +1357,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-fields-catalog",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-global-ui-settings",
@@ -1377,7 +1377,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-global-ui-settings",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-glossary-admin",
@@ -1397,7 +1397,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-glossary-admin",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-live-identity",
@@ -1417,7 +1417,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-live-identity",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-live-sidebar",
@@ -1437,7 +1437,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-live-sidebar",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-magic-link-auth",
@@ -1457,7 +1457,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-magic-link-auth",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-nav-backed-pages",
@@ -1477,7 +1477,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-nav-backed-pages",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-package-licensing",
@@ -1497,7 +1497,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-package-licensing",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-package-toggle",
@@ -1517,7 +1517,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-package-toggle",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-permission-sync",
@@ -1537,7 +1537,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-permission-sync",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-pin-to-top",
@@ -1557,7 +1557,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-pin-to-top",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-redacted-projection",
@@ -1577,7 +1577,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-redacted-projection",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-redaction-sweep",
@@ -1597,7 +1597,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-redaction-sweep",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-rls-plan",
@@ -1617,7 +1617,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-rls-plan",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-role-impersonation",
@@ -1637,7 +1637,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-role-impersonation",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-role-permission-model",
@@ -1657,7 +1657,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-role-permission-model",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-role-specific-schemas",
@@ -1677,7 +1677,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-role-specific-schemas",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-role-url-worlds",
@@ -1697,7 +1697,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-role-url-worlds",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-roles-catalog-admin",
@@ -1717,7 +1717,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-roles-catalog-admin",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-roles-vocabulary",
@@ -1737,7 +1737,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-roles-vocabulary",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-route-access-gating",
@@ -1757,7 +1757,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-route-access-gating",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-route-designer",
@@ -1777,7 +1777,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-route-designer",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-route-galleries",
@@ -1797,7 +1797,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-route-galleries",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-save-to-rulebook",
@@ -1817,7 +1817,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-save-to-rulebook",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-schema-catalog",
@@ -1837,7 +1837,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-schema-catalog",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-site-branding",
@@ -1857,7 +1857,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-site-branding",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-state-machine-admin",
@@ -1877,7 +1877,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-state-machine-admin",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-state-machine-backbone",
@@ -1897,7 +1897,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-state-machine-backbone",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-table-catalog",
@@ -1917,7 +1917,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-table-catalog",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-table-route-licensing",
@@ -1937,7 +1937,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-table-route-licensing",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-table-where-policies",
@@ -1957,7 +1957,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-table-where-policies",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-table-where-policy-editor",
@@ -1977,7 +1977,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-table-where-policy-editor",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-unlicensed-reveal",
@@ -1997,7 +1997,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-unlicensed-reveal",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-core-work-queue",
@@ -2017,7 +2017,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-core-work-queue",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-driver-response",
@@ -2037,7 +2037,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-driver-response",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-glossary",
@@ -2057,7 +2057,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-glossary",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-hearing-scheduling",
@@ -2077,7 +2077,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-hearing-scheduling",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-jurisdiction-library",
@@ -2097,7 +2097,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-jurisdiction-library",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-jurisdiction-rules",
@@ -2117,7 +2117,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-jurisdiction-rules",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-license-points",
@@ -2137,7 +2137,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-license-points",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-multi-jurisdiction-dashboard",
@@ -2157,7 +2157,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-multi-jurisdiction-dashboard",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-payment-checkout",
@@ -2177,7 +2177,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-payment-checkout",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-payment-track",
@@ -2197,7 +2197,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-payment-track",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-feature-work-queue",
@@ -2217,7 +2217,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-feature-work-queue",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-rule-R1",
@@ -2236,7 +2236,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R1",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R10",
@@ -2255,7 +2255,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R10",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R11",
@@ -2274,7 +2274,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R11",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R12",
@@ -2293,7 +2293,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R12",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R13",
@@ -2312,7 +2312,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R13",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R2",
@@ -2331,7 +2331,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R2",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R20",
@@ -2350,7 +2350,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R20",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R21",
@@ -2369,7 +2369,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R21",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R22",
@@ -2388,7 +2388,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R22",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R23",
@@ -2407,7 +2407,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R23",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R3",
@@ -2426,7 +2426,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R3",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R30",
@@ -2445,7 +2445,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R30",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R31",
@@ -2464,7 +2464,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R31",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R40",
@@ -2483,7 +2483,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R40",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R50",
@@ -2502,7 +2502,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R50",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R51",
@@ -2521,7 +2521,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R51",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R60",
@@ -2540,7 +2540,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R60",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-R70",
@@ -2559,7 +2559,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-R70",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-ASSISTANT-01",
@@ -2578,7 +2578,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-ASSISTANT-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-ASSISTANT-02",
@@ -2597,7 +2597,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-ASSISTANT-02",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-AUDIT-01",
@@ -2616,7 +2616,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-AUDIT-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-AUDIT-02",
@@ -2635,7 +2635,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-AUDIT-02",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-AUTH-01",
@@ -2654,7 +2654,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-AUTH-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-CITATION-01",
@@ -2673,7 +2673,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-CITATION-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-CITATION-02",
@@ -2692,7 +2692,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-CITATION-02",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-CONTEST-01",
@@ -2711,7 +2711,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-CONTEST-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-CONTEST-02",
@@ -2730,7 +2730,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-CONTEST-02",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-CONTEST-03",
@@ -2749,7 +2749,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-CONTEST-03",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-DEADLINE-01",
@@ -2768,7 +2768,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-DEADLINE-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-DETERMINATION-01",
@@ -2787,7 +2787,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-DETERMINATION-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-DETERMINATION-02",
@@ -2806,7 +2806,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-DETERMINATION-02",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-FEE-01",
@@ -2825,7 +2825,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-FEE-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-GLOSSARY-01",
@@ -2844,7 +2844,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-GLOSSARY-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-HEARING-01",
@@ -2863,7 +2863,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-HEARING-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-HEARING-02",
@@ -2882,7 +2882,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-HEARING-02",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-INTAKE-01",
@@ -2901,7 +2901,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-INTAKE-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-INTAKE-02",
@@ -2920,7 +2920,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-INTAKE-02",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-INTAKE-03",
@@ -2939,7 +2939,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-INTAKE-03",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-LICENSE-01",
@@ -2958,7 +2958,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-LICENSE-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-LICENSE-02",
@@ -2977,7 +2977,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-LICENSE-02",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-LICENSE-PKG-01",
@@ -2996,7 +2996,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-LICENSE-PKG-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-NAV-01",
@@ -3015,7 +3015,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-NAV-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-NAV-02",
@@ -3034,7 +3034,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-NAV-02",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-PAYMENT-01",
@@ -3053,7 +3053,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-PAYMENT-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-PAYMENT-02",
@@ -3072,7 +3072,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-PAYMENT-02",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-PAYMENT-03",
@@ -3091,7 +3091,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-PAYMENT-03",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-PLATFORM-01",
@@ -3110,7 +3110,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-PLATFORM-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-PLATFORM-02",
@@ -3129,7 +3129,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-PLATFORM-02",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-PLATFORM-03",
@@ -3148,7 +3148,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-PLATFORM-03",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-QUEUE-01",
@@ -3167,7 +3167,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-QUEUE-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-RBAC-01",
@@ -3186,7 +3186,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-RBAC-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-RBAC-02",
@@ -3205,7 +3205,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-RBAC-02",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-RBAC-03",
@@ -3224,7 +3224,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-RBAC-03",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-RBAC-04",
@@ -3243,7 +3243,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-RBAC-04",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-RULES-01",
@@ -3262,7 +3262,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-RULES-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-RULES-02",
@@ -3281,7 +3281,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-RULES-02",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-rule-TT-STATE-01",
@@ -3300,7 +3300,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-rule-TT-STATE-01",
-    "expectation_count": 351
+    "expectation_count": 1
   },
   {
     "test_case_id": "tc-transition-citation-lifecycle--adjudicated->closed",
@@ -3320,7 +3320,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-citation-lifecycle--adjudicated->closed",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-citation-lifecycle--incontest->adjudicated",
@@ -3340,7 +3340,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-citation-lifecycle--incontest->adjudicated",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-citation-lifecycle--incontest->dismissed",
@@ -3361,7 +3361,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-citation-lifecycle--incontest->dismissed",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-citation-lifecycle--issued->adjudicated",
@@ -3381,7 +3381,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-citation-lifecycle--issued->adjudicated",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-citation-lifecycle--issued->responded",
@@ -3401,7 +3401,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-citation-lifecycle--issued->responded",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-citation-lifecycle--responded->incontest",
@@ -3421,7 +3421,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-citation-lifecycle--responded->incontest",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-contest-track--heard->dismissed",
@@ -3442,7 +3442,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-contest-track--heard->dismissed",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-contest-track--heard->reduced",
@@ -3463,7 +3463,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-contest-track--heard->reduced",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-contest-track--heard->upheld",
@@ -3484,7 +3484,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-contest-track--heard->upheld",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-contest-track--hearingrequested->scheduled",
@@ -3504,7 +3504,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-contest-track--hearingrequested->scheduled",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-contest-track--hearingrequested->withdrawn",
@@ -3525,7 +3525,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-contest-track--hearingrequested->withdrawn",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-contest-track--notcontested->hearingrequested",
@@ -3545,7 +3545,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-contest-track--notcontested->hearingrequested",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-contest-track--scheduled->heard",
@@ -3565,7 +3565,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-contest-track--scheduled->heard",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-contest-track--scheduled->withdrawn",
@@ -3586,7 +3586,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-contest-track--scheduled->withdrawn",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-license-track--pointsassessed->warning",
@@ -3607,7 +3607,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-license-track--pointsassessed->warning",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-license-track--suspended->reinstated",
@@ -3628,7 +3628,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-license-track--suspended->reinstated",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-license-track--valid->pointsassessed",
@@ -3649,7 +3649,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-license-track--valid->pointsassessed",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-license-track--valid->warning",
@@ -3669,7 +3669,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-license-track--valid->warning",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-license-track--warning->suspended",
@@ -3689,7 +3689,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-license-track--warning->suspended",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-payment-track--collections->paid",
@@ -3710,7 +3710,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-payment-track--collections->paid",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-payment-track--due->late",
@@ -3730,7 +3730,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-payment-track--due->late",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-payment-track--due->paid",
@@ -3750,7 +3750,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-payment-track--due->paid",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-payment-track--late->collections",
@@ -3770,7 +3770,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-payment-track--late->collections",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-payment-track--paid->notowed",
@@ -3791,7 +3791,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-payment-track--paid->notowed",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-payment-track--pending->due",
@@ -3811,7 +3811,7 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-payment-track--pending->due",
-    "expectation_count": 351
+    "expectation_count": 2
   },
   {
     "test_case_id": "tc-transition-payment-track--pending->notowed",
@@ -3831,6 +3831,6 @@
     "modified_at": "2026-06-07T19:30:00Z",
     "modified_by": "admin-example",
     "name": "tc-transition-payment-track--pending->notowed",
-    "expectation_count": 351
+    "expectation_count": 2
   }
 ]

@@ -617,6 +617,11 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.Formulas
             return i < 0 ? I(0) : I(CodePoints(h.Substring(0, i)).Length + 1);
         }
 
+        /// <summary>ISERROR(FIND(...)) / ISERROR(SEARCH(...)): the text is not there. FIND gives 0
+        /// for that and raises nothing, so the oracle reads this ISERROR as `position = 0`: TRUE
+        /// when absent, FALSE when found, NULL when the position is NULL (a blank text).</summary>
+        public static V NotFound(V position) => position.K == VK.Null ? Null : B(position.K == VK.Num && position.N == 0);
+
         public static V Cast(V v) => Truthy(v) ? S(PyStr(v)) : S("");
 
         // ───────────── TEXT(value, format) — docs/ERB-TEXT-FUNCTION.md ─────────────
@@ -748,6 +753,21 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.Formulas
             if (!DatePrefix.IsMatch(s)) return false;
             if (ParseIso(s, out var parsed, out _)) { t = WallClock(parsed); return true; }
             return DateTime.TryParseExact(s.Substring(0, 10), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out t);
+        }
+
+        static readonly Regex DateValuePrefix = new Regex(@"^\s*(\d{4}-\d{2}-\d{2})", RegexOptions.Compiled);
+
+        /// <summary>DATEVALUE(text): (text)::date — the date as written; any time or offset after
+        /// it is ignored, as the date cast ignores them. Of a date or a timestamp a formula
+        /// computed it is the calendar date in erbTimezone.</summary>
+        public static V DateValue(V v)
+        {
+            if (Blank(v)) return Null;
+            if (v.K == VK.Time) return Wall(InZone(v).Date);
+            var found = DateValuePrefix.Match(PyStr(v));
+            if (!found.Success || !DateTime.TryParseExact(found.Groups[1].Value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
+                throw new InvalidOperationException($"DATEVALUE: invalid input syntax for type date: {PyRepr(v)}");
+            return Wall(date);
         }
 
         /// <summary>The wall-clock reading of v in erbTimezone (date arithmetic's operand).</summary>
@@ -943,15 +963,15 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.Formulas
         };
 
         /// <summary>
-        /// INDEX(Target!Return, MATCH(key, Target!Match, 0)). No match — or no context to look
-        /// in — renders <paramref name="blank"/>: the target field evaluated on an all-NULL row,
-        /// as a LEFT JOIN evaluates a calculated column (literal text in its formula survives).
+        /// INDEX(Target!Return, MATCH(key, Target!Match, 0)). A key that is blank, or that no row has (or no
+        /// context to look in), is BLANK: docs/ERB-BUILD-PARAMETERS.md, fixed rules (2026-12-02). It is never
+        /// the target field evaluated on an empty row, and never the CLR default of the field's type.
         /// </summary>
         public static V Lookup<T>(SoAEntityBase entity, string table, string matchColumn, Func<SoAEFContext, DbSet<T>> set,
-                                  Func<T, V> match, V key, Func<T, V> ret, Func<V> blank) where T : class
+                                  Func<T, V> match, V key, Func<T, V> ret) where T : class
         {
             var context = entity.SoAContext;
-            if (context == null || key.K == VK.Null) return blank();
+            if (context == null || key.K == VK.Null) return Null;
             var indexName = table + "." + matchColumn;
             Dictionary<string, T> index = null;
             var snapshot = context.ComputedSnapshot;
@@ -966,7 +986,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.Formulas
                 }
                 if (snapshot != null) snapshot.Indexes[indexName] = index;
             }
-            return index.TryGetValue(LookupKey(key), out var found) ? ret(found) : blank();
+            return index.TryGetValue(LookupKey(key), out var found) ? ret(found) : Null;
         }
 
         // ───────────────────────────── aggregations ─────────────────────────────

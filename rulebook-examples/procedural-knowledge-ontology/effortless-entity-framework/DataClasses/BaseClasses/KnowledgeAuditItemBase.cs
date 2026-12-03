@@ -33,7 +33,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ClientOrganization
         {
-            get => F.AsString(F.Memo(this, "ClientOrganization", () => F.Lookup<KnowledgeAudit>(this, "KnowledgeAudits", "KnowledgeAuditId", __c => __c.KnowledgeAudits, __r => F.Of(__r.KnowledgeAuditId), F.Of(this.KnowledgeAudit), __r => F.Of(__r.Organization), () => F.Of(new KnowledgeAudit().Organization)))); set { }
+            get => F.AsString(F.Memo(this, "ClientOrganization", () => F.Lookup<KnowledgeAudit>(this, "KnowledgeAudits", "KnowledgeAuditId", __c => __c.KnowledgeAudits, __r => F.Of(__r.KnowledgeAuditId), F.Of(this.KnowledgeAudit), __r => F.Of(__r.Organization)))); set { }
         }
 
         // Formula HasInternalShortfall (rulebook: ={{HeldInternalLevel}} < {{NeededLevel}})

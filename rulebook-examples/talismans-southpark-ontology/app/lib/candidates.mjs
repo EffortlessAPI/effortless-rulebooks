@@ -7,7 +7,7 @@
 // app calls it whenever a thing, a property, its wiring or a literal value is
 // added or removed.
 //
-// It reads only stored rows (Things, Properties, PropertyAxioms, FiringKinds,
+// It reads only stored rows (Things and their SubClassOf, Properties, PropertyAxioms, FiringKinds,
 // Graphs, Statements) and decides nothing about which facts hold: a rule
 // application is a row whether or not its premises hold, and the rulebook's
 // formulas say in which round it fires.
@@ -62,6 +62,8 @@ export function expectedCandidates(ws) {
     return map;
   };
   const inverseOf = others('inverse'), broaderOf = others('subproperty');
+  // A class's broader class (Things.SubClassOf): the subclass rule reads "x is a C" and concludes "x is a D".
+  const broaderClass = new Map(things.filter((t) => t.Kind === 'class' && t.SubClassOf && thingIds.has(t.SubClassOf)).map((t) => [t.ThingId, t.SubClassOf]));
   for (const r of statements.values()) {
     const p = prop.get(r.Property);
     const s = r.Subject, o = r.ObjectThing;
@@ -70,6 +72,7 @@ export function expectedCandidates(ws) {
     if (o) for (const broader of broaderOf.get(p.PropertyId) || []) fire('subproperty', statementId(s, broader, o), r.StatementId);
     if (p.DomainClass) fire('domain', statementId(s, isA, p.DomainClass), r.StatementId);
     if (p.RangeClass && o) fire('range', statementId(o, isA, p.RangeClass), r.StatementId);
+    if (p.PropertyId === isA && o && broaderClass.has(o)) fire('subclass', statementId(s, isA, broaderClass.get(o)), r.StatementId);
   }
   // A rule that reads two facts that meet in the middle: a chain of two properties, and a transitive property,
   // which is the chain of itself with itself. No rule concludes that a thing is linked to itself (her page's

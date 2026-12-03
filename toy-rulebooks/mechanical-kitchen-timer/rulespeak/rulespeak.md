@@ -28,7 +28,7 @@ _Five-part mechanical timer modeled with every README noun as a table — a hard
 |---|---|---|---|---|---|---|---|
 | Chef | 4 | 7 | 2 | busy | 160.0 | 22.857142857142858 | short-order |
 | Baker | 1 | 4 | 0 | casual | 399.0 | 99.75 | slow-cooking |
-| Apprentice | 0 | 0 | 0 | idle | 0.0 | — | not cooking |
+| Apprentice | 0 | 0 | 0 | idle | 0.0 | 0.0 | not cooking |
 
 _ƒ marks a computed column._
 

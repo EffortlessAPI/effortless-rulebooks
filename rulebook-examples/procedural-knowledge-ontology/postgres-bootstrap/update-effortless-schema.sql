@@ -8150,7 +8150,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rulebook_releases_prev_cq_coverage_percent(p_rulebook_release_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_rulebook_releases_cq_coverage_percent((SELECT previous_release FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id));
+  SELECT (SELECT calc_rulebook_releases_cq_coverage_percent(rulebook_release_id) FROM rulebook_releases WHERE rulebook_release_id = (SELECT previous_release FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_rulebook_releases_prev_cq_run_count
@@ -8161,7 +8161,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rulebook_releases_prev_cq_run_count(p_rulebook_release_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_rulebook_releases_cq_run_count((SELECT previous_release FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id));
+  SELECT (SELECT calc_rulebook_releases_cq_run_count(rulebook_release_id) FROM rulebook_releases WHERE rulebook_release_id = (SELECT previous_release FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_governed_models_label
@@ -10960,7 +10960,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_role_assignments_predecessor_agent_kind(p_role_assignment_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_role_assignments_agent_kind((SELECT supersedes_assignment FROM role_assignments WHERE role_assignment_id = p_role_assignment_id));
+  SELECT (SELECT calc_role_assignments_agent_kind(role_assignment_id) FROM role_assignments WHERE role_assignment_id = (SELECT supersedes_assignment FROM role_assignments WHERE role_assignment_id = p_role_assignment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_role_assignments_predecessor_override_rate_percent
@@ -10971,7 +10971,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_role_assignments_predecessor_override_rate_percent(p_role_assignment_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_role_assignments_override_rate_percent((SELECT supersedes_assignment FROM role_assignments WHERE role_assignment_id = p_role_assignment_id));
+  SELECT (SELECT calc_role_assignments_override_rate_percent(role_assignment_id) FROM role_assignments WHERE role_assignment_id = (SELECT supersedes_assignment FROM role_assignments WHERE role_assignment_id = p_role_assignment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_role_assignments_predecessor_decision_count
@@ -10982,7 +10982,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_role_assignments_predecessor_decision_count(p_role_assignment_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_role_assignments_decision_count((SELECT supersedes_assignment FROM role_assignments WHERE role_assignment_id = p_role_assignment_id));
+  SELECT (SELECT calc_role_assignments_decision_count(role_assignment_id) FROM role_assignments WHERE role_assignment_id = (SELECT supersedes_assignment FROM role_assignments WHERE role_assignment_id = p_role_assignment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_role_assignments_has_ungrounded_governing_boundary
@@ -10993,7 +10993,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_role_assignments_has_ungrounded_governing_boundary(p_role_assignment_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_roles_is_governed_by_lapsed_authority((SELECT role FROM role_assignments WHERE role_assignment_id = p_role_assignment_id));
+  SELECT (SELECT calc_roles_is_governed_by_lapsed_authority(role_id) FROM roles WHERE role_id = (SELECT role FROM role_assignments WHERE role_assignment_id = p_role_assignment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_role_assignments_scoped_version_status
@@ -11037,7 +11037,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_role_assignments_role_approval_step_count(p_role_assignment_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_roles_approval_step_count((SELECT role FROM role_assignments WHERE role_assignment_id = p_role_assignment_id));
+  SELECT (SELECT calc_roles_approval_step_count(role_id) FROM roles WHERE role_id = (SELECT role FROM role_assignments WHERE role_assignment_id = p_role_assignment_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_change_requests_title
@@ -12073,7 +12073,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_procedure_types_broader_is_detached(p_procedure_type_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_procedure_types_is_detached_from_taxonomy((SELECT broader_procedure_type FROM procedure_types WHERE procedure_type_id = p_procedure_type_id));
+  SELECT (SELECT calc_procedure_types_is_detached_from_taxonomy(procedure_type_id) FROM procedure_types WHERE procedure_type_id = (SELECT broader_procedure_type FROM procedure_types WHERE procedure_type_id = p_procedure_type_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_procedure_types_label
@@ -14982,7 +14982,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_steps_assigned_agent_kind(p_step_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_roles_current_agent_kind((SELECT assigned_role FROM steps WHERE step_id = p_step_id));
+  SELECT (SELECT calc_roles_current_agent_kind(role_id) FROM roles WHERE role_id = (SELECT assigned_role FROM steps WHERE step_id = p_step_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_steps_assigned_role_is_ungoverned
@@ -14993,7 +14993,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_steps_assigned_role_is_ungoverned(p_step_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_roles_is_ungoverned_non_human_role((SELECT assigned_role FROM steps WHERE step_id = p_step_id));
+  SELECT (SELECT calc_roles_is_ungoverned_non_human_role(role_id) FROM roles WHERE role_id = (SELECT assigned_role FROM steps WHERE step_id = p_step_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_steps_version_entry_step_id
@@ -15004,7 +15004,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_steps_version_entry_step_id(p_step_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_procedure_versions_entry_step_id((SELECT procedure_version FROM steps WHERE step_id = p_step_id));
+  SELECT (SELECT calc_procedure_versions_entry_step_id(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM steps WHERE step_id = p_step_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_steps_parent_step_kind
@@ -15048,7 +15048,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_steps_assigned_role_does_compliance_review(p_step_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_roles_has_compliance_review_capability((SELECT assigned_role FROM steps WHERE step_id = p_step_id));
+  SELECT (SELECT calc_roles_has_compliance_review_capability(role_id) FROM roles WHERE role_id = (SELECT assigned_role FROM steps WHERE step_id = p_step_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_steps_step_procedure_type
@@ -15059,7 +15059,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_steps_step_procedure_type(p_step_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_procedure_versions_procedure_type_of_version((SELECT procedure_version FROM steps WHERE step_id = p_step_id));
+  SELECT (SELECT calc_procedure_versions_procedure_type_of_version(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM steps WHERE step_id = p_step_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_steps_version_model_trace_count
@@ -15070,7 +15070,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_steps_version_model_trace_count(p_step_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_procedure_versions_process_model_trace_count((SELECT procedure_version FROM steps WHERE step_id = p_step_id));
+  SELECT (SELECT calc_procedure_versions_process_model_trace_count(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM steps WHERE step_id = p_step_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_steps_owner_organization
@@ -15081,7 +15081,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_steps_owner_organization(p_step_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_procedure_versions_owner_organization((SELECT procedure_version FROM steps WHERE step_id = p_step_id));
+  SELECT (SELECT calc_procedure_versions_owner_organization(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM steps WHERE step_id = p_step_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_steps_step_number
@@ -16085,7 +16085,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_steps_regulatory_requirement_count(p_step_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM step_requirements erb_r1 WHERE step = (SELECT (SELECT NULLIF(step_id, '') FROM steps WHERE step_id = p_step_id)) AND ((SELECT calc_requirements_is_regulatory_requirement(erb_r1.requirement)))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM step_requirements erb_r1 WHERE step = (SELECT (SELECT NULLIF(step_id, '') FROM steps WHERE step_id = p_step_id)) AND ((SELECT (SELECT calc_requirements_is_regulatory_requirement(requirement_id) FROM requirements WHERE requirement_id = erb_r1.requirement)))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_steps_tool_function_count
@@ -16255,7 +16255,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_steps_elicited_validation_count(p_step_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM knowledge_traces erb_r1 WHERE step = (SELECT (SELECT NULLIF(step_id, '') FROM steps WHERE step_id = p_step_id)) AND trace_role = 'Validates' AND ((SELECT calc_collected_source_materials_is_people_capture(erb_r1.source_material)))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM knowledge_traces erb_r1 WHERE step = (SELECT (SELECT NULLIF(step_id, '') FROM steps WHERE step_id = p_step_id)) AND trace_role = 'Validates' AND ((SELECT (SELECT calc_collected_source_materials_is_people_capture(collected_source_material_id) FROM collected_source_materials WHERE collected_source_material_id = erb_r1.source_material)))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_steps_elicited_extension_count
@@ -16265,7 +16265,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_steps_elicited_extension_count(p_step_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM knowledge_traces erb_r1 WHERE step = (SELECT (SELECT NULLIF(step_id, '') FROM steps WHERE step_id = p_step_id)) AND trace_role = 'Extends' AND ((SELECT calc_collected_source_materials_is_people_capture(erb_r1.source_material)))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM knowledge_traces erb_r1 WHERE step = (SELECT (SELECT NULLIF(step_id, '') FROM steps WHERE step_id = p_step_id)) AND trace_role = 'Extends' AND ((SELECT (SELECT calc_collected_source_materials_is_people_capture(collected_source_material_id) FROM collected_source_materials WHERE collected_source_material_id = erb_r1.source_material)))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_steps_downstream_artifact_step_count
@@ -16306,7 +16306,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_transitions_target_blocking_requirement_count(p_step_transition_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_steps_blocking_requirement_count((SELECT to_step FROM step_transitions WHERE step_transition_id = p_step_transition_id));
+  SELECT (SELECT calc_steps_blocking_requirement_count(step_id) FROM steps WHERE step_id = (SELECT to_step FROM step_transitions WHERE step_transition_id = p_step_transition_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_transitions_from_step_is_human_approval_gate
@@ -16317,7 +16317,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_transitions_from_step_is_human_approval_gate(p_step_transition_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_steps_is_human_approval_gate((SELECT from_step FROM step_transitions WHERE step_transition_id = p_step_transition_id));
+  SELECT (SELECT calc_steps_is_human_approval_gate(step_id) FROM steps WHERE step_id = (SELECT from_step FROM step_transitions WHERE step_transition_id = p_step_transition_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_transitions_to_step_is_human_approval_gate
@@ -16328,7 +16328,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_transitions_to_step_is_human_approval_gate(p_step_transition_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_steps_is_human_approval_gate((SELECT to_step FROM step_transitions WHERE step_transition_id = p_step_transition_id));
+  SELECT (SELECT calc_steps_is_human_approval_gate(step_id) FROM steps WHERE step_id = (SELECT to_step FROM step_transitions WHERE step_transition_id = p_step_transition_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_transitions_name
@@ -16659,7 +16659,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_requirements_named_witness_field_exists(p_requirement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_rulebook_fields_is_derived((SELECT witness_field_name FROM requirements WHERE requirement_id = p_requirement_id));
+  SELECT (SELECT calc_rulebook_fields_is_derived(rulebook_field_id) FROM rulebook_fields WHERE rulebook_field_id = (SELECT witness_field_name FROM requirements WHERE requirement_id = p_requirement_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_requirements_accountable_agent
@@ -17214,7 +17214,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_requirements_requirement_lacks_witness(p_step_requirement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_requirements_is_unwitnessed_blocking_control((SELECT requirement FROM step_requirements WHERE step_requirement_id = p_step_requirement_id));
+  SELECT (SELECT calc_requirements_is_unwitnessed_blocking_control(requirement_id) FROM requirements WHERE requirement_id = (SELECT requirement FROM step_requirements WHERE step_requirement_id = p_step_requirement_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_requirements_requirement_is_regulatory
@@ -17225,7 +17225,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_requirements_requirement_is_regulatory(p_step_requirement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_requirements_is_regulatory_requirement((SELECT requirement FROM step_requirements WHERE step_requirement_id = p_step_requirement_id));
+  SELECT (SELECT calc_requirements_is_regulatory_requirement(requirement_id) FROM requirements WHERE requirement_id = (SELECT requirement FROM step_requirements WHERE step_requirement_id = p_step_requirement_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_requirements_label
@@ -17689,7 +17689,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_elicitation_sessions_practitioner_is_still_engaged(p_elicitation_session_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_agents_is_still_engaged((SELECT practitioner_agent FROM elicitation_sessions WHERE elicitation_session_id = p_elicitation_session_id));
+  SELECT (SELECT calc_agents_is_still_engaged(agent_id) FROM agents WHERE agent_id = (SELECT practitioner_agent FROM elicitation_sessions WHERE elicitation_session_id = p_elicitation_session_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_elicitation_sessions_method_family
@@ -18036,7 +18036,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_source_agent_is_still_engaged(p_knowledge_fragment_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_agents_is_still_engaged((SELECT source_agent FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
+  SELECT (SELECT calc_agents_is_still_engaged(agent_id) FROM agents WHERE agent_id = (SELECT source_agent FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_source_agent_kind
@@ -18069,7 +18069,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_is_attached_to_live_version(p_knowledge_fragment_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_procedure_versions_is_live((SELECT procedure_version FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
+  SELECT (SELECT calc_procedure_versions_is_live(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_evidence_age_days
@@ -18080,7 +18080,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_evidence_age_days(p_knowledge_fragment_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_elicitation_sessions_days_since_elicited((SELECT elicitation_session FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
+  SELECT (SELECT calc_elicitation_sessions_days_since_elicited(elicitation_session_id) FROM elicitation_sessions WHERE elicitation_session_id = (SELECT elicitation_session FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_is_from_single_witness
@@ -18091,7 +18091,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_is_from_single_witness(p_knowledge_fragment_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_elicitation_sessions_is_single_witness_method((SELECT elicitation_session FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
+  SELECT (SELECT calc_elicitation_sessions_is_single_witness_method(elicitation_session_id) FROM elicitation_sessions WHERE elicitation_session_id = (SELECT elicitation_session FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_owner_agent
@@ -18113,7 +18113,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_owning_version_cadence_days(p_knowledge_fragment_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_procedure_versions_steward_review_cadence_days((SELECT procedure_version FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
+  SELECT (SELECT calc_procedure_versions_steward_review_cadence_days(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_owner_role_agent_kind
@@ -18124,7 +18124,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_owner_role_agent_kind(p_knowledge_fragment_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_roles_current_agent_kind((SELECT owner_role FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
+  SELECT (SELECT calc_roles_current_agent_kind(role_id) FROM roles WHERE role_id = (SELECT owner_role FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_review_cadence_days
@@ -18135,7 +18135,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_review_cadence_days(p_knowledge_fragment_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_procedure_versions_steward_review_cadence_days((SELECT procedure_version FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
+  SELECT (SELECT calc_procedure_versions_steward_review_cadence_days(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_owner_role_assignment_valid_from
@@ -18146,7 +18146,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_owner_role_assignment_valid_from(p_knowledge_fragment_id TEXT)
 RETURNS TIMESTAMPTZ AS $$
-  SELECT calc_roles_current_assignment_valid_from((SELECT owner_role FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
+  SELECT (SELECT calc_roles_current_assignment_valid_from(role_id) FROM roles WHERE role_id = (SELECT owner_role FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_consuming_step_is_software_assigned
@@ -18157,7 +18157,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_consuming_step_is_software_assigned(p_knowledge_fragment_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_steps_is_software_assigned((SELECT step FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
+  SELECT (SELECT calc_steps_is_software_assigned(step_id) FROM steps WHERE step_id = (SELECT step FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_consuming_step_agent_kind
@@ -18168,7 +18168,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_consuming_step_agent_kind(p_knowledge_fragment_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_steps_assigned_agent_kind((SELECT step FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
+  SELECT (SELECT calc_steps_assigned_agent_kind(step_id) FROM steps WHERE step_id = (SELECT step FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_owner_role_is_vacated
@@ -18179,7 +18179,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_owner_role_is_vacated(p_knowledge_fragment_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_roles_is_vacated_role((SELECT owner_role FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
+  SELECT (SELECT calc_roles_is_vacated_role(role_id) FROM roles WHERE role_id = (SELECT owner_role FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_owner_organization
@@ -18190,7 +18190,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_owner_organization(p_knowledge_fragment_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_procedure_versions_owner_organization((SELECT procedure_version FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
+  SELECT (SELECT calc_procedure_versions_owner_organization(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_elicitation_sessions_started_at
@@ -18834,7 +18834,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_gaps_owner_is_still_engaged(p_knowledge_gap_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_agents_is_still_engaged(calc_knowledge_gaps_owner_agent(p_knowledge_gap_id));
+  SELECT (SELECT calc_agents_is_still_engaged(agent_id) FROM agents WHERE agent_id = calc_knowledge_gaps_owner_agent(p_knowledge_gap_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_gaps_owner_role_is_vacated
@@ -18845,7 +18845,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_gaps_owner_role_is_vacated(p_knowledge_gap_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_roles_is_vacated_role((SELECT owner_role FROM knowledge_gaps WHERE knowledge_gap_id = p_knowledge_gap_id));
+  SELECT (SELECT calc_roles_is_vacated_role(role_id) FROM roles WHERE role_id = (SELECT owner_role FROM knowledge_gaps WHERE knowledge_gap_id = p_knowledge_gap_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_gaps_owner_organization
@@ -18856,7 +18856,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_gaps_owner_organization(p_knowledge_gap_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_procedure_versions_owner_organization((SELECT procedure_version FROM knowledge_gaps WHERE knowledge_gap_id = p_knowledge_gap_id));
+  SELECT (SELECT calc_procedure_versions_owner_organization(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM knowledge_gaps WHERE knowledge_gap_id = p_knowledge_gap_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_gaps_answering_change_title
@@ -19404,7 +19404,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_procedure_executions_expected_step_count(p_procedure_execution_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_procedure_versions_specified_step_count((SELECT procedure_version FROM procedure_executions WHERE procedure_execution_id = p_procedure_execution_id));
+  SELECT (SELECT calc_procedure_versions_specified_step_count(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM procedure_executions WHERE procedure_execution_id = p_procedure_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_procedure_executions_executed_version_is_fit
@@ -19415,7 +19415,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_procedure_executions_executed_version_is_fit(p_procedure_execution_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_procedure_versions_is_fit_to_execute((SELECT procedure_version FROM procedure_executions WHERE procedure_execution_id = p_procedure_execution_id));
+  SELECT (SELECT calc_procedure_versions_is_fit_to_execute(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM procedure_executions WHERE procedure_execution_id = p_procedure_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_procedure_executions_owner_organization
@@ -19426,7 +19426,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_procedure_executions_owner_organization(p_procedure_execution_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_procedure_versions_owner_organization((SELECT procedure_version FROM procedure_executions WHERE procedure_execution_id = p_procedure_execution_id));
+  SELECT (SELECT calc_procedure_versions_owner_organization(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM procedure_executions WHERE procedure_execution_id = p_procedure_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_procedure_executions_stopped_at_gap_statement
@@ -19459,7 +19459,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_procedure_executions_stopped_at_gap_change_title(p_procedure_execution_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_knowledge_gaps_answering_change_title((SELECT stopped_at_knowledge_gap FROM procedure_executions WHERE procedure_execution_id = p_procedure_execution_id));
+  SELECT (SELECT calc_knowledge_gaps_answering_change_title(knowledge_gap_id) FROM knowledge_gaps WHERE knowledge_gap_id = (SELECT stopped_at_knowledge_gap FROM procedure_executions WHERE procedure_execution_id = p_procedure_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_procedure_executions_stopped_at_gap_change_status
@@ -19470,7 +19470,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_procedure_executions_stopped_at_gap_change_status(p_procedure_execution_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_knowledge_gaps_answering_change_status((SELECT stopped_at_knowledge_gap FROM procedure_executions WHERE procedure_execution_id = p_procedure_execution_id));
+  SELECT (SELECT calc_knowledge_gaps_answering_change_status(knowledge_gap_id) FROM knowledge_gaps WHERE knowledge_gap_id = (SELECT stopped_at_knowledge_gap FROM procedure_executions WHERE procedure_execution_id = p_procedure_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_facilities_label
@@ -20436,7 +20436,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_expected_blocking_count(p_step_execution_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_steps_blocking_requirement_count((SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
+  SELECT (SELECT calc_steps_blocking_requirement_count(step_id) FROM steps WHERE step_id = (SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_stale_authoritative_source_count
@@ -20447,7 +20447,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_stale_authoritative_source_count(p_step_execution_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_steps_authoritative_stale_count((SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
+  SELECT (SELECT calc_steps_authoritative_stale_count(step_id) FROM steps WHERE step_id = (SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_available_exception_count_for_step
@@ -20458,7 +20458,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_available_exception_count_for_step(p_step_execution_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_steps_available_exception_count((SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
+  SELECT (SELECT calc_steps_available_exception_count(step_id) FROM steps WHERE step_id = (SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_expected_verification_count
@@ -20469,7 +20469,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_expected_verification_count(p_step_execution_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_steps_declared_verification_count((SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
+  SELECT (SELECT calc_steps_declared_verification_count(step_id) FROM steps WHERE step_id = (SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_step_is_preparation
@@ -20480,7 +20480,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_step_is_preparation(p_step_execution_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_steps_is_preparation_step((SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
+  SELECT (SELECT calc_steps_is_preparation_step(step_id) FROM steps WHERE step_id = (SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_step_is_approval
@@ -20491,7 +20491,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_step_is_approval(p_step_execution_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_steps_is_approval_step((SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
+  SELECT (SELECT calc_steps_is_approval_step(step_id) FROM steps WHERE step_id = (SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_required_role_for_step
@@ -20557,7 +20557,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_inputs_were_fresh_at_run(p_step_execution_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_steps_inputs_are_fresh((SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
+  SELECT (SELECT calc_steps_inputs_are_fresh(step_id) FROM steps WHERE step_id = (SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_required_blocking_count
@@ -20568,7 +20568,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_required_blocking_count(p_step_execution_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_steps_blocking_requirement_count((SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
+  SELECT (SELECT calc_steps_blocking_requirement_count(step_id) FROM steps WHERE step_id = (SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_executing_agent_kind
@@ -20590,7 +20590,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_step_is_software_assigned(p_step_execution_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_steps_is_software_assigned((SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
+  SELECT (SELECT calc_steps_is_software_assigned(step_id) FROM steps WHERE step_id = (SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_is_approval_execution
@@ -20601,7 +20601,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_is_approval_execution(p_step_execution_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_steps_is_human_approval_gate((SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
+  SELECT (SELECT calc_steps_is_human_approval_gate(step_id) FROM steps WHERE step_id = (SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_requires_human_confirmation
@@ -20623,7 +20623,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_inputs_were_usable(p_step_execution_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_steps_all_sources_usable((SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
+  SELECT (SELECT calc_steps_all_sources_usable(step_id) FROM steps WHERE step_id = (SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_step_control_kind
@@ -20645,7 +20645,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_has_approved_change_coverage(p_step_execution_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_procedure_versions_has_approved_change_request(calc_step_executions_version_of_step(p_step_execution_id));
+  SELECT (SELECT calc_procedure_versions_has_approved_change_request(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = calc_step_executions_version_of_step(p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_version_of_step
@@ -20700,7 +20700,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_step_input_variable_count(p_step_execution_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_steps_input_variable_count((SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
+  SELECT (SELECT calc_steps_input_variable_count(step_id) FROM steps WHERE step_id = (SELECT step FROM step_executions WHERE step_execution_id = p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_step_prerequisite
@@ -20722,7 +20722,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_owner_organization(p_step_execution_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_procedure_executions_owner_organization((SELECT procedure_execution FROM step_executions WHERE step_execution_id = p_step_execution_id));
+  SELECT (SELECT calc_procedure_executions_owner_organization(procedure_execution_id) FROM procedure_executions WHERE procedure_execution_id = (SELECT procedure_execution FROM step_executions WHERE step_execution_id = p_step_execution_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_step_executions_execution_status
@@ -21852,7 +21852,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_requirement_satisfactions_requirement_is_unfalsified(p_requirement_satisfaction_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_requirements_is_unfalsified_control((SELECT requirement FROM requirement_satisfactions WHERE requirement_satisfaction_id = p_requirement_satisfaction_id));
+  SELECT (SELECT calc_requirements_is_unfalsified_control(requirement_id) FROM requirements WHERE requirement_id = (SELECT requirement FROM requirement_satisfactions WHERE requirement_satisfaction_id = p_requirement_satisfaction_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_requirement_satisfactions_spec_step_of_execution
@@ -21918,7 +21918,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_requirement_satisfactions_attestation_instant_for_run(p_requirement_satisfaction_id TEXT)
 RETURNS TIMESTAMPTZ AS $$
-  SELECT calc_procedure_executions_latest_attestation_instant(calc_requirement_satisfactions_parent_procedure_execution(p_requirement_satisfaction_id));
+  SELECT (SELECT calc_procedure_executions_latest_attestation_instant(procedure_execution_id) FROM procedure_executions WHERE procedure_execution_id = calc_requirement_satisfactions_parent_procedure_execution(p_requirement_satisfaction_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_requirement_satisfactions_name
@@ -22492,7 +22492,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_change_requests_touches_live_version(p_change_request_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_procedure_versions_is_live((SELECT procedure_version FROM change_requests WHERE change_request_id = p_change_request_id));
+  SELECT (SELECT calc_procedure_versions_is_live(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM change_requests WHERE change_request_id = p_change_request_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_change_requests_owner_organization
@@ -22503,7 +22503,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_change_requests_owner_organization(p_change_request_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_procedure_versions_owner_organization((SELECT procedure_version FROM change_requests WHERE change_request_id = p_change_request_id));
+  SELECT (SELECT calc_procedure_versions_owner_organization(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM change_requests WHERE change_request_id = p_change_request_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_change_requests_name
@@ -22805,7 +22805,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_review_events_promised_cadence_days(p_review_event_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_procedure_versions_steward_review_cadence_days((SELECT procedure_version FROM review_events WHERE review_event_id = p_review_event_id));
+  SELECT (SELECT calc_procedure_versions_steward_review_cadence_days(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM review_events WHERE review_event_id = p_review_event_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_review_events_version_modified_at
@@ -22938,7 +22938,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_operational_bindings_resource_is_approved(p_operational_binding_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_resources_is_approved_source((SELECT resource FROM operational_bindings WHERE operational_binding_id = p_operational_binding_id));
+  SELECT (SELECT calc_resources_is_approved_source(resource_id) FROM resources WHERE resource_id = (SELECT resource FROM operational_bindings WHERE operational_binding_id = p_operational_binding_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_operational_bindings_name
@@ -23423,7 +23423,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_semantic_mappings_profile_namespace_dereferences(p_semantic_mapping_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_ontology_profiles_namespace_dereferences((SELECT ontology_profile FROM semantic_mappings WHERE semantic_mapping_id = p_semantic_mapping_id));
+  SELECT (SELECT calc_ontology_profiles_namespace_dereferences(ontology_profile_id) FROM ontology_profiles WHERE ontology_profile_id = (SELECT ontology_profile FROM semantic_mappings WHERE semantic_mapping_id = p_semantic_mapping_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_semantic_mappings_name
@@ -24062,7 +24062,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_verification_outcomes_observer_is_non_human(p_verification_outcome_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_agents_is_non_human((SELECT observed_by_agent FROM verification_outcomes WHERE verification_outcome_id = p_verification_outcome_id));
+  SELECT (SELECT calc_agents_is_non_human(agent_id) FROM agents WHERE agent_id = (SELECT observed_by_agent FROM verification_outcomes WHERE verification_outcome_id = p_verification_outcome_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_verification_outcomes_parent_procedure_execution_of_outcom
@@ -24452,7 +24452,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_message_deliveries_recipient_has_sms_consent(p_message_delivery_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_recipients_has_sms_consent((SELECT recipient FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id));
+  SELECT (SELECT calc_recipients_has_sms_consent(recipient_id) FROM recipients WHERE recipient_id = (SELECT recipient FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_message_deliveries_policy_quiet_hours_start_hour
@@ -24485,7 +24485,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_message_deliveries_recipient_is_unreachable(p_message_delivery_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_recipients_is_unreachable((SELECT recipient FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id));
+  SELECT (SELECT calc_recipients_is_unreachable(recipient_id) FROM recipients WHERE recipient_id = (SELECT recipient FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_message_deliveries_invoked_exception_condition
@@ -24540,7 +24540,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_message_deliveries_execution_has_cleared_legal_review(p_message_delivery_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_procedure_executions_has_cleared_legal_review((SELECT procedure_execution FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id));
+  SELECT (SELECT calc_procedure_executions_has_cleared_legal_review(procedure_execution_id) FROM procedure_executions WHERE procedure_execution_id = (SELECT procedure_execution FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_message_deliveries_policy_max_message_length_at_send
@@ -24573,7 +24573,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_message_deliveries_template_has_valid_approval(p_message_delivery_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_message_templates_has_valid_approval((SELECT message_template FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id));
+  SELECT (SELECT calc_message_templates_has_valid_approval(message_template_id) FROM message_templates WHERE message_template_id = (SELECT message_template FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_message_deliveries_policy_required_opt_out_phrase
@@ -24595,7 +24595,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_message_deliveries_template_was_sendable(p_message_delivery_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_message_templates_is_sendable_under_approval((SELECT message_template FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id));
+  SELECT (SELECT calc_message_templates_is_sendable_under_approval(message_template_id) FROM message_templates WHERE message_template_id = (SELECT message_template FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_message_deliveries_current_last_approval_at
@@ -24606,7 +24606,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_message_deliveries_current_last_approval_at(p_message_delivery_id TEXT)
 RETURNS TIMESTAMPTZ AS $$
-  SELECT calc_message_templates_last_approval_at((SELECT message_template FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id));
+  SELECT (SELECT calc_message_templates_last_approval_at(message_template_id) FROM message_templates WHERE message_template_id = (SELECT message_template FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_recipients_display_name
@@ -25378,7 +25378,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_send_intents_policy_is_active(p_send_intent_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_communication_policies_is_active_policy(calc_send_intents_intent_policy(p_send_intent_id));
+  SELECT (SELECT calc_communication_policies_is_active_policy(communication_policy_id) FROM communication_policies WHERE communication_policy_id = calc_send_intents_intent_policy(p_send_intent_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_send_intents_intent_requires_consent
@@ -25400,7 +25400,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_send_intents_recipient_has_channel_consent(p_send_intent_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_recipients_has_sms_consent((SELECT recipient FROM send_intents WHERE send_intent_id = p_send_intent_id));
+  SELECT (SELECT calc_recipients_has_sms_consent(recipient_id) FROM recipients WHERE recipient_id = (SELECT recipient FROM send_intents WHERE send_intent_id = p_send_intent_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_send_intents_recipient_is_sms_reachable
@@ -25411,7 +25411,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_send_intents_recipient_is_sms_reachable(p_send_intent_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_recipients_is_sms_reachable((SELECT recipient FROM send_intents WHERE send_intent_id = p_send_intent_id));
+  SELECT (SELECT calc_recipients_is_sms_reachable(recipient_id) FROM recipients WHERE recipient_id = (SELECT recipient FROM send_intents WHERE send_intent_id = p_send_intent_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_send_intents_recipient_is_email_reachable
@@ -25422,7 +25422,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_send_intents_recipient_is_email_reachable(p_send_intent_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_recipients_is_email_reachable((SELECT recipient FROM send_intents WHERE send_intent_id = p_send_intent_id));
+  SELECT (SELECT calc_recipients_is_email_reachable(recipient_id) FROM recipients WHERE recipient_id = (SELECT recipient FROM send_intents WHERE send_intent_id = p_send_intent_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_send_intents_intent_quiet_start_hour
@@ -25488,7 +25488,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_send_intents_template_is_sendable(p_send_intent_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_message_templates_is_sendable_under_approval((SELECT message_template FROM send_intents WHERE send_intent_id = p_send_intent_id));
+  SELECT (SELECT calc_message_templates_is_sendable_under_approval(message_template_id) FROM message_templates WHERE message_template_id = (SELECT message_template FROM send_intents WHERE send_intent_id = p_send_intent_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_send_intents_execution_has_legal_clearance
@@ -25499,7 +25499,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_send_intents_execution_has_legal_clearance(p_send_intent_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_procedure_executions_has_cleared_legal_review((SELECT procedure_execution FROM send_intents WHERE send_intent_id = p_send_intent_id));
+  SELECT (SELECT calc_procedure_executions_has_cleared_legal_review(procedure_execution_id) FROM procedure_executions WHERE procedure_execution_id = (SELECT procedure_execution FROM send_intents WHERE send_intent_id = p_send_intent_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_send_intents_intent_approval_role
@@ -25521,7 +25521,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_send_intents_approval_role_agent_kind(p_send_intent_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_roles_current_agent_kind(calc_send_intents_intent_approval_role(p_send_intent_id));
+  SELECT (SELECT calc_roles_current_agent_kind(role_id) FROM roles WHERE role_id = calc_send_intents_intent_approval_role(p_send_intent_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_send_intents_resulting_delivery_was_transmitted
@@ -25532,7 +25532,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_send_intents_resulting_delivery_was_transmitted(p_send_intent_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_message_deliveries_was_actually_transmitted((SELECT resulting_delivery FROM send_intents WHERE send_intent_id = p_send_intent_id));
+  SELECT (SELECT calc_message_deliveries_was_actually_transmitted(message_delivery_id) FROM message_deliveries WHERE message_delivery_id = (SELECT resulting_delivery FROM send_intents WHERE send_intent_id = p_send_intent_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_send_intents_resulting_delivery_exception
@@ -25554,7 +25554,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_send_intents_alternate_attempt_was_cleared(p_send_intent_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_send_intents_is_cleared_to_send((SELECT alternate_channel_intent FROM send_intents WHERE send_intent_id = p_send_intent_id));
+  SELECT (SELECT calc_send_intents_is_cleared_to_send(send_intent_id) FROM send_intents WHERE send_intent_id = (SELECT alternate_channel_intent FROM send_intents WHERE send_intent_id = p_send_intent_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_send_intents_as_of_instant
@@ -25576,7 +25576,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_send_intents_retry_was_cleared(p_send_intent_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_send_intents_is_cleared_to_send((SELECT retry_intent FROM send_intents WHERE send_intent_id = p_send_intent_id));
+  SELECT (SELECT calc_send_intents_is_cleared_to_send(send_intent_id) FROM send_intents WHERE send_intent_id = (SELECT retry_intent FROM send_intents WHERE send_intent_id = p_send_intent_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_send_intents_enforced_by_unauthorized_agent
@@ -25587,7 +25587,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_send_intents_enforced_by_unauthorized_agent(p_send_intent_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_role_assignments_is_unauthorized_enforcement_agent((SELECT evaluating_role_assignment FROM send_intents WHERE send_intent_id = p_send_intent_id));
+  SELECT (SELECT calc_role_assignments_is_unauthorized_enforcement_agent(role_assignment_id) FROM role_assignments WHERE role_assignment_id = (SELECT evaluating_role_assignment FROM send_intents WHERE send_intent_id = p_send_intent_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_send_intents_recipient_consent_status_raw
@@ -26739,7 +26739,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_authority_boundaries_ratifying_fragment_is_valid(p_authority_boundary_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_knowledge_fragments_is_currently_valid((SELECT ratified_by_knowledge_fragment FROM authority_boundaries WHERE authority_boundary_id = p_authority_boundary_id));
+  SELECT (SELECT calc_knowledge_fragments_is_currently_valid(knowledge_fragment_id) FROM knowledge_fragments WHERE knowledge_fragment_id = (SELECT ratified_by_knowledge_fragment FROM authority_boundaries WHERE authority_boundary_id = p_authority_boundary_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_authority_boundaries_ratifying_fragment_is_overdue
@@ -26750,7 +26750,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_authority_boundaries_ratifying_fragment_is_overdue(p_authority_boundary_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_knowledge_fragments_is_overdue_for_review((SELECT ratified_by_knowledge_fragment FROM authority_boundaries WHERE authority_boundary_id = p_authority_boundary_id));
+  SELECT (SELECT calc_knowledge_fragments_is_overdue_for_review(knowledge_fragment_id) FROM knowledge_fragments WHERE knowledge_fragment_id = (SELECT ratified_by_knowledge_fragment FROM authority_boundaries WHERE authority_boundary_id = p_authority_boundary_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_authority_boundaries_ratifying_fragment_is_single_witness
@@ -26761,7 +26761,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_authority_boundaries_ratifying_fragment_is_single_witness(p_authority_boundary_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_knowledge_fragments_is_from_single_witness((SELECT ratified_by_knowledge_fragment FROM authority_boundaries WHERE authority_boundary_id = p_authority_boundary_id));
+  SELECT (SELECT calc_knowledge_fragments_is_from_single_witness(knowledge_fragment_id) FROM knowledge_fragments WHERE knowledge_fragment_id = (SELECT ratified_by_knowledge_fragment FROM authority_boundaries WHERE authority_boundary_id = p_authority_boundary_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_authority_boundaries_ratifying_fragment_status
@@ -27005,7 +27005,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_attestations_version_is_fit_now(p_attestation_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_procedure_executions_executed_version_is_fit((SELECT procedure_execution FROM attestations WHERE attestation_id = p_attestation_id));
+  SELECT (SELECT calc_procedure_executions_executed_version_is_fit(procedure_execution_id) FROM procedure_executions WHERE procedure_execution_id = (SELECT procedure_execution FROM attestations WHERE attestation_id = p_attestation_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_attestations_assurance_grade_now
@@ -27016,7 +27016,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_attestations_assurance_grade_now(p_attestation_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_procedure_executions_assurance_grade((SELECT procedure_execution FROM attestations WHERE attestation_id = p_attestation_id));
+  SELECT (SELECT calc_procedure_executions_assurance_grade(procedure_execution_id) FROM procedure_executions WHERE procedure_execution_id = (SELECT procedure_execution FROM attestations WHERE attestation_id = p_attestation_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_attestations_name
@@ -27759,7 +27759,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_field_grants_field_is_derived(p_field_grant_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_rulebook_fields_is_derived((SELECT target_field FROM field_grants WHERE field_grant_id = p_field_grant_id));
+  SELECT (SELECT calc_rulebook_fields_is_derived(rulebook_field_id) FROM rulebook_fields WHERE rulebook_field_id = (SELECT target_field FROM field_grants WHERE field_grant_id = p_field_grant_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_field_grants_name
@@ -27872,7 +27872,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_role_schema_views_table_field_count(p_role_schema_view_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_rulebook_tables_field_count((SELECT target_table FROM role_schema_views WHERE role_schema_view_id = p_role_schema_view_id));
+  SELECT (SELECT calc_rulebook_tables_field_count(rulebook_table_id) FROM rulebook_tables WHERE rulebook_table_id = (SELECT target_table FROM role_schema_views WHERE role_schema_view_id = p_role_schema_view_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_role_schemas_schema_name
@@ -28177,7 +28177,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_principal_assignments_user_organization(p_principal_assignment_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_app_users_organization((SELECT app_user FROM principal_assignments WHERE principal_assignment_id = p_principal_assignment_id));
+  SELECT (SELECT calc_app_users_organization(app_user_id) FROM app_users WHERE app_user_id = (SELECT app_user FROM principal_assignments WHERE principal_assignment_id = p_principal_assignment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_principal_assignments_principal_organization
@@ -28188,7 +28188,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_principal_assignments_principal_organization(p_principal_assignment_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_access_principals_organization_scope((SELECT principal FROM principal_assignments WHERE principal_assignment_id = p_principal_assignment_id));
+  SELECT (SELECT calc_access_principals_organization_scope(access_principal_id) FROM access_principals WHERE access_principal_id = (SELECT principal FROM principal_assignments WHERE principal_assignment_id = p_principal_assignment_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_app_users_email_address
@@ -28286,7 +28286,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_process_mining_runs_procedure_version_is_live(p_process_mining_run_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_procedure_versions_is_live((SELECT procedure_version FROM process_mining_runs WHERE process_mining_run_id = p_process_mining_run_id));
+  SELECT (SELECT calc_procedure_versions_is_live(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT procedure_version FROM process_mining_runs WHERE process_mining_run_id = p_process_mining_run_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_process_mining_runs_name
@@ -28801,7 +28801,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_broker_links_broker_is_still_engaged(p_knowledge_broker_link_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_agents_is_still_engaged((SELECT broker FROM knowledge_broker_links WHERE knowledge_broker_link_id = p_knowledge_broker_link_id));
+  SELECT (SELECT calc_agents_is_still_engaged(agent_id) FROM agents WHERE agent_id = (SELECT broker FROM knowledge_broker_links WHERE knowledge_broker_link_id = p_knowledge_broker_link_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_broker_links_pointed_holder
@@ -30003,7 +30003,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_claim_evidence_field_is_witness(p_claim_evidence_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_rulebook_fields_is_witness((SELECT rulebook_field FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
+  SELECT (SELECT calc_rulebook_fields_is_witness(rulebook_field_id) FROM rulebook_fields WHERE rulebook_field_id = (SELECT rulebook_field FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_claim_evidence_field_has_data
@@ -30014,7 +30014,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_claim_evidence_field_has_data(p_claim_evidence_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_rulebook_fields_has_measured_data((SELECT rulebook_field FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
+  SELECT (SELECT calc_rulebook_fields_has_measured_data(rulebook_field_id) FROM rulebook_fields WHERE rulebook_field_id = (SELECT rulebook_field FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_claim_evidence_field_is_discriminating
@@ -30025,7 +30025,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_claim_evidence_field_is_discriminating(p_claim_evidence_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_rulebook_fields_is_discriminating((SELECT rulebook_field FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
+  SELECT (SELECT calc_rulebook_fields_is_discriminating(rulebook_field_id) FROM rulebook_fields WHERE rulebook_field_id = (SELECT rulebook_field FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_claim_evidence_field_is_contested
@@ -30036,7 +30036,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_claim_evidence_field_is_contested(p_claim_evidence_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_rulebook_fields_is_substrate_contested((SELECT rulebook_field FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
+  SELECT (SELECT calc_rulebook_fields_is_substrate_contested(rulebook_field_id) FROM rulebook_fields WHERE rulebook_field_id = (SELECT rulebook_field FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_claim_evidence_table_has_rows
@@ -30047,7 +30047,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_claim_evidence_table_has_rows(p_claim_evidence_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_rulebook_tables_has_measured_rows((SELECT rulebook_table FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
+  SELECT (SELECT calc_rulebook_tables_has_measured_rows(rulebook_table_id) FROM rulebook_tables WHERE rulebook_table_id = (SELECT rulebook_table FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_claim_evidence_question_is_answered
@@ -30058,7 +30058,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_claim_evidence_question_is_answered(p_claim_evidence_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_role_questions_is_answered((SELECT role_question FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
+  SELECT (SELECT calc_role_questions_is_answered(role_question_id) FROM role_questions WHERE role_question_id = (SELECT role_question FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_claim_evidence_question_witnessed_answer
@@ -30080,7 +30080,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_claim_evidence_profile_mapping_count(p_claim_evidence_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_ontology_profiles_mapping_count((SELECT ontology_profile FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
+  SELECT (SELECT calc_ontology_profiles_mapping_count(ontology_profile_id) FROM ontology_profiles WHERE ontology_profile_id = (SELECT ontology_profile FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_claim_evidence_method_is_applied
@@ -30091,7 +30091,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_claim_evidence_method_is_applied(p_claim_evidence_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_knowledge_methods_is_applied((SELECT knowledge_method FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
+  SELECT (SELECT calc_knowledge_methods_is_applied(knowledge_method_id) FROM knowledge_methods WHERE knowledge_method_id = (SELECT knowledge_method FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_claim_evidence_procedure_execution_count
@@ -30102,7 +30102,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_claim_evidence_procedure_execution_count(p_claim_evidence_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_procedures_execution_count((SELECT procedure FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
+  SELECT (SELECT calc_procedures_execution_count(procedure_id) FROM procedures WHERE procedure_id = (SELECT procedure FROM claim_evidence WHERE claim_evidence_id = p_claim_evidence_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_article_claims_claim_kind
@@ -30638,7 +30638,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_procedure_targets_machine_is_non_standard(p_procedure_target_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_machines_is_non_standard_configuration((SELECT machine FROM procedure_targets WHERE procedure_target_id = p_procedure_target_id));
+  SELECT (SELECT calc_machines_is_non_standard_configuration(machine_id) FROM machines WHERE machine_id = (SELECT machine FROM procedure_targets WHERE procedure_target_id = p_procedure_target_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_procedure_targets_name
@@ -30887,7 +30887,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_variables_step_accountable_agent(p_step_variable_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_steps_accountable_agent((SELECT step FROM step_variables WHERE step_variable_id = p_step_variable_id));
+  SELECT (SELECT calc_steps_accountable_agent(step_id) FROM steps WHERE step_id = (SELECT step FROM step_variables WHERE step_variable_id = p_step_variable_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_variables_step_agent_kind
@@ -30898,7 +30898,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_variables_step_agent_kind(p_step_variable_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_steps_assigned_agent_kind((SELECT step FROM step_variables WHERE step_variable_id = p_step_variable_id));
+  SELECT (SELECT calc_steps_assigned_agent_kind(step_id) FROM steps WHERE step_id = (SELECT step FROM step_variables WHERE step_variable_id = p_step_variable_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_variables_consumer_role
@@ -30931,7 +30931,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_variables_source_step_agent(p_step_variable_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_steps_accountable_agent(calc_step_variables_source_step(p_step_variable_id));
+  SELECT (SELECT calc_steps_accountable_agent(step_id) FROM steps WHERE step_id = calc_step_variables_source_step(p_step_variable_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_variables_source_step_agent_kind
@@ -30942,7 +30942,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_variables_source_step_agent_kind(p_step_variable_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_steps_assigned_agent_kind(calc_step_variables_source_step(p_step_variable_id));
+  SELECT (SELECT calc_steps_assigned_agent_kind(step_id) FROM steps WHERE step_id = calc_step_variables_source_step(p_step_variable_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_step_variables_direction
@@ -31233,7 +31233,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_conditions_enforced_requirement_is_computed(p_step_condition_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_requirements_derived_has_computed_witness((SELECT enforces_requirement FROM step_conditions WHERE step_condition_id = p_step_condition_id));
+  SELECT (SELECT calc_requirements_derived_has_computed_witness(requirement_id) FROM requirements WHERE requirement_id = (SELECT enforces_requirement FROM step_conditions WHERE step_condition_id = p_step_condition_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_conditions_enforced_requirement_statement
@@ -31357,7 +31357,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_condition_checks_enforced_requirement_is_computed(p_condition_check_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_step_conditions_enforced_requirement_is_computed((SELECT step_condition FROM condition_checks WHERE condition_check_id = p_condition_check_id));
+  SELECT (SELECT calc_step_conditions_enforced_requirement_is_computed(step_condition_id) FROM step_conditions WHERE step_condition_id = (SELECT step_condition FROM condition_checks WHERE condition_check_id = p_condition_check_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_condition_checks_enforced_requirement_statement
@@ -31368,7 +31368,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_condition_checks_enforced_requirement_statement(p_condition_check_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_step_conditions_enforced_requirement_statement((SELECT step_condition FROM condition_checks WHERE condition_check_id = p_condition_check_id));
+  SELECT (SELECT calc_step_conditions_enforced_requirement_statement(step_condition_id) FROM step_conditions WHERE step_condition_id = (SELECT step_condition FROM condition_checks WHERE condition_check_id = p_condition_check_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_step_conditions_condition_kind
@@ -31494,7 +31494,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_failure_modes_escalation_role_has_no_holder(p_failure_mode_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_roles_has_no_current_holder((SELECT escalate_to_role FROM failure_modes WHERE failure_mode_id = p_failure_mode_id));
+  SELECT (SELECT calc_roles_has_no_current_holder(role_id) FROM roles WHERE role_id = (SELECT escalate_to_role FROM failure_modes WHERE failure_mode_id = p_failure_mode_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_procedure_targets_label
@@ -31680,7 +31680,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_cue_observations_owner_organization(p_cue_observation_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_step_executions_owner_organization((SELECT step_execution FROM cue_observations WHERE cue_observation_id = p_cue_observation_id));
+  SELECT (SELECT calc_step_executions_owner_organization(step_execution_id) FROM step_executions WHERE step_execution_id = (SELECT step_execution FROM cue_observations WHERE cue_observation_id = p_cue_observation_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_cue_observations_cue_signals_incomplete_step
@@ -32180,7 +32180,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_process_stages_owner_has_no_holder(p_process_stage_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_roles_has_no_current_holder((SELECT owner_role FROM process_stages WHERE process_stage_id = p_process_stage_id));
+  SELECT (SELECT calc_roles_has_no_current_holder(role_id) FROM roles WHERE role_id = (SELECT owner_role FROM process_stages WHERE process_stage_id = p_process_stage_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_process_stages_name
@@ -32282,7 +32282,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_procedure_lens_views_lens_granularity_rank(p_procedure_lens_view_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_stakeholder_lenses_granularity_rank((SELECT stakeholder_lens FROM procedure_lens_views WHERE procedure_lens_view_id = p_procedure_lens_view_id));
+  SELECT (SELECT calc_stakeholder_lenses_granularity_rank(stakeholder_lens_id) FROM stakeholder_lenses WHERE stakeholder_lens_id = (SELECT stakeholder_lens FROM procedure_lens_views WHERE procedure_lens_view_id = p_procedure_lens_view_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_stakeholder_lenses_label
@@ -32547,7 +32547,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_situational_variants_scope_dimension_count(p_situational_variant_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_applicability_scopes_dimension_count((SELECT applicability_scope FROM situational_variants WHERE situational_variant_id = p_situational_variant_id));
+  SELECT (SELECT calc_applicability_scopes_dimension_count(applicability_scope_id) FROM applicability_scopes WHERE applicability_scope_id = (SELECT applicability_scope FROM situational_variants WHERE situational_variant_id = p_situational_variant_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_situational_variants_scope_states_conditions
@@ -32558,7 +32558,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_situational_variants_scope_states_conditions(p_situational_variant_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_applicability_scopes_states_conditions((SELECT applicability_scope FROM situational_variants WHERE situational_variant_id = p_situational_variant_id));
+  SELECT (SELECT calc_applicability_scopes_states_conditions(applicability_scope_id) FROM applicability_scopes WHERE applicability_scope_id = (SELECT applicability_scope FROM situational_variants WHERE situational_variant_id = p_situational_variant_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_situational_variants_name
@@ -33102,7 +33102,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ai_labeling_runs_grounding_scheme_is_machine_accessible(p_ai_labeling_run_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_vocabularies_is_machine_accessible((SELECT grounding_scheme FROM ai_labeling_runs WHERE ai_labeling_run_id = p_ai_labeling_run_id));
+  SELECT (SELECT calc_vocabularies_is_machine_accessible(vocabulary_id) FROM vocabularies WHERE vocabulary_id = (SELECT grounding_scheme FROM ai_labeling_runs WHERE ai_labeling_run_id = p_ai_labeling_run_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ai_labeling_runs_name
@@ -33281,7 +33281,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_term_relations_from_term_grandparent(p_term_relation_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_vocabulary_terms_broader_term_parent((SELECT from_term FROM term_relations WHERE term_relation_id = p_term_relation_id));
+  SELECT (SELECT calc_vocabulary_terms_broader_term_parent(vocabulary_term_id) FROM vocabulary_terms WHERE vocabulary_term_id = (SELECT from_term FROM term_relations WHERE term_relation_id = p_term_relation_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_term_relations_name
@@ -33365,7 +33365,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_external_standard_terms_rehomed_term_release_issued_at(p_external_standard_term_id TEXT)
 RETURNS TIMESTAMPTZ AS $$
-  SELECT calc_vocabulary_terms_introduced_release_issued_at((SELECT rehomed_as_term FROM external_standard_terms WHERE external_standard_term_id = p_external_standard_term_id));
+  SELECT (SELECT calc_vocabulary_terms_introduced_release_issued_at(vocabulary_term_id) FROM vocabulary_terms WHERE vocabulary_term_id = (SELECT rehomed_as_term FROM external_standard_terms WHERE external_standard_term_id = p_external_standard_term_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_external_standard_terms_profile_namespace_iri
@@ -33507,7 +33507,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_role_capability_tags_capability_scheme_dimension(p_role_capability_tag_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_vocabulary_terms_scheme_governed_dimension((SELECT capability_term FROM role_capability_tags WHERE role_capability_tag_id = p_role_capability_tag_id));
+  SELECT (SELECT calc_vocabulary_terms_scheme_governed_dimension(vocabulary_term_id) FROM vocabulary_terms WHERE vocabulary_term_id = (SELECT capability_term FROM role_capability_tags WHERE role_capability_tag_id = p_role_capability_tag_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_role_capability_tags_name
@@ -33996,7 +33996,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_agent_integrations_pathway_integration_count(p_agent_integration_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_integration_pathways_integration_count_on_pathway((SELECT pathway FROM agent_integrations WHERE agent_integration_id = p_agent_integration_id));
+  SELECT (SELECT calc_integration_pathways_integration_count_on_pathway(integration_pathway_id) FROM integration_pathways WHERE integration_pathway_id = (SELECT pathway FROM agent_integrations WHERE agent_integration_id = p_agent_integration_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_agent_integrations_snapshot_is_governed
@@ -34007,7 +34007,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_agent_integrations_snapshot_is_governed(p_agent_integration_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_grounding_snapshots_is_governed((SELECT serves_snapshot FROM agent_integrations WHERE agent_integration_id = p_agent_integration_id));
+  SELECT (SELECT calc_grounding_snapshots_is_governed(grounding_snapshot_id) FROM grounding_snapshots WHERE grounding_snapshot_id = (SELECT serves_snapshot FROM agent_integrations WHERE agent_integration_id = p_agent_integration_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_integration_pathways_label
@@ -34256,7 +34256,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_snapshot_assertions_source_assignment_is_current(p_snapshot_assertion_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_role_assignments_is_current((SELECT source_role_assignment FROM snapshot_assertions WHERE snapshot_assertion_id = p_snapshot_assertion_id));
+  SELECT (SELECT calc_role_assignments_is_current(role_assignment_id) FROM role_assignments WHERE role_assignment_id = (SELECT source_role_assignment FROM snapshot_assertions WHERE snapshot_assertion_id = p_snapshot_assertion_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_snapshot_assertions_snapshot_consistent_run_count
@@ -34267,7 +34267,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_snapshot_assertions_snapshot_consistent_run_count(p_snapshot_assertion_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_grounding_snapshots_consistent_reasoner_run_count((SELECT snapshot FROM snapshot_assertions WHERE snapshot_assertion_id = p_snapshot_assertion_id));
+  SELECT (SELECT calc_grounding_snapshots_consistent_reasoner_run_count(grounding_snapshot_id) FROM grounding_snapshots WHERE grounding_snapshot_id = (SELECT snapshot FROM snapshot_assertions WHERE snapshot_assertion_id = p_snapshot_assertion_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_snapshot_assertions_name
@@ -34659,7 +34659,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_assistant_answers_context_unescalated_danger_cue_count(p_assistant_answer_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_step_executions_unescalated_danger_cue_count((SELECT step_execution FROM assistant_answers WHERE assistant_answer_id = p_assistant_answer_id));
+  SELECT (SELECT calc_step_executions_unescalated_danger_cue_count(step_execution_id) FROM step_executions WHERE step_execution_id = (SELECT step_execution FROM assistant_answers WHERE assistant_answer_id = p_assistant_answer_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_assistant_answers_context_step_ended_at
@@ -34703,7 +34703,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_assistant_answers_recommended_step_regulatory_count(p_assistant_answer_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_steps_regulatory_requirement_count((SELECT recommended_step FROM assistant_answers WHERE assistant_answer_id = p_assistant_answer_id));
+  SELECT (SELECT calc_steps_regulatory_requirement_count(step_id) FROM steps WHERE step_id = (SELECT recommended_step FROM assistant_answers WHERE assistant_answer_id = p_assistant_answer_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_assistant_answers_recommended_step_needs_human
@@ -34725,7 +34725,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_assistant_answers_owner_organization(p_assistant_answer_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_step_executions_owner_organization((SELECT step_execution FROM assistant_answers WHERE assistant_answer_id = p_assistant_answer_id));
+  SELECT (SELECT calc_step_executions_owner_organization(step_execution_id) FROM step_executions WHERE step_execution_id = (SELECT step_execution FROM assistant_answers WHERE assistant_answer_id = p_assistant_answer_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_agent_integrations_delivery_mode
@@ -35158,7 +35158,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_answer_groundings_assertion_is_stale(p_answer_grounding_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_snapshot_assertions_is_stale_role_assertion((SELECT snapshot_assertion FROM answer_groundings WHERE answer_grounding_id = p_answer_grounding_id));
+  SELECT (SELECT calc_snapshot_assertions_is_stale_role_assertion(snapshot_assertion_id) FROM snapshot_assertions WHERE snapshot_assertion_id = (SELECT snapshot_assertion FROM answer_groundings WHERE answer_grounding_id = p_answer_grounding_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_answer_groundings_assertion_presents_deprecated
@@ -35169,7 +35169,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_answer_groundings_assertion_presents_deprecated(p_answer_grounding_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_snapshot_assertions_presents_deprecated_as_current((SELECT snapshot_assertion FROM answer_groundings WHERE answer_grounding_id = p_answer_grounding_id));
+  SELECT (SELECT calc_snapshot_assertions_presents_deprecated_as_current(snapshot_assertion_id) FROM snapshot_assertions WHERE snapshot_assertion_id = (SELECT snapshot_assertion FROM answer_groundings WHERE answer_grounding_id = p_answer_grounding_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_assistant_answers_asked_at
@@ -35456,7 +35456,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ai_tool_invocations_declared_input_count(p_ai_tool_invocation_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_step_executions_step_input_variable_count((SELECT step_execution FROM ai_tool_invocations WHERE ai_tool_invocation_id = p_ai_tool_invocation_id));
+  SELECT (SELECT calc_step_executions_step_input_variable_count(step_execution_id) FROM step_executions WHERE step_execution_id = (SELECT step_execution FROM ai_tool_invocations WHERE ai_tool_invocation_id = p_ai_tool_invocation_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ai_tool_invocations_name
@@ -35978,7 +35978,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ai_adoption_initiatives_target_has_no_explicit_steps(p_ai_adoption_initiative_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_procedures_has_no_explicit_steps((SELECT target_procedure FROM ai_adoption_initiatives WHERE ai_adoption_initiative_id = p_ai_adoption_initiative_id));
+  SELECT (SELECT calc_procedures_has_no_explicit_steps(procedure_id) FROM procedures WHERE procedure_id = (SELECT target_procedure FROM ai_adoption_initiatives WHERE ai_adoption_initiative_id = p_ai_adoption_initiative_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ai_adoption_initiatives_target_version_issued_at
@@ -36000,7 +36000,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ai_adoption_initiatives_target_version_under_specified(p_ai_adoption_initiative_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_procedure_versions_is_under_specified_for_execution((SELECT target_version FROM ai_adoption_initiatives WHERE ai_adoption_initiative_id = p_ai_adoption_initiative_id));
+  SELECT (SELECT calc_procedure_versions_is_under_specified_for_execution(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT target_version FROM ai_adoption_initiatives WHERE ai_adoption_initiative_id = p_ai_adoption_initiative_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ai_adoption_initiatives_target_version_notation_only
@@ -36011,7 +36011,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ai_adoption_initiatives_target_version_notation_only(p_ai_adoption_initiative_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_procedure_versions_rests_on_notation_only((SELECT target_version FROM ai_adoption_initiatives WHERE ai_adoption_initiative_id = p_ai_adoption_initiative_id));
+  SELECT (SELECT calc_procedure_versions_rests_on_notation_only(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT target_version FROM ai_adoption_initiatives WHERE ai_adoption_initiative_id = p_ai_adoption_initiative_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ai_adoption_initiatives_target_elicitation_evidence_count
@@ -36022,7 +36022,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ai_adoption_initiatives_target_elicitation_evidence_count(p_ai_adoption_initiative_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_procedure_versions_elicitation_evidence_count((SELECT target_version FROM ai_adoption_initiatives WHERE ai_adoption_initiative_id = p_ai_adoption_initiative_id));
+  SELECT (SELECT calc_procedure_versions_elicitation_evidence_count(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT target_version FROM ai_adoption_initiatives WHERE ai_adoption_initiative_id = p_ai_adoption_initiative_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ai_adoption_initiatives_preceding_reviewed_output_count
@@ -36033,7 +36033,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ai_adoption_initiatives_preceding_reviewed_output_count(p_ai_adoption_initiative_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_ai_adoption_initiatives_reviewed_output_count((SELECT preceding_initiative FROM ai_adoption_initiatives WHERE ai_adoption_initiative_id = p_ai_adoption_initiative_id));
+  SELECT (SELECT calc_ai_adoption_initiatives_reviewed_output_count(ai_adoption_initiative_id) FROM ai_adoption_initiatives WHERE ai_adoption_initiative_id = (SELECT preceding_initiative FROM ai_adoption_initiatives WHERE ai_adoption_initiative_id = p_ai_adoption_initiative_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ai_adoption_initiatives_name
@@ -36436,7 +36436,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ai_insight_proposals_target_creator_kind(p_ai_insight_proposal_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_procedure_versions_created_by_agent_kind((SELECT target_procedure_version FROM ai_insight_proposals WHERE ai_insight_proposal_id = p_ai_insight_proposal_id));
+  SELECT (SELECT calc_procedure_versions_created_by_agent_kind(procedure_version_id) FROM procedure_versions WHERE procedure_version_id = (SELECT target_procedure_version FROM ai_insight_proposals WHERE ai_insight_proposal_id = p_ai_insight_proposal_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ai_insight_proposals_name
@@ -36539,7 +36539,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_governed_models_current_steward_agent(p_governed_model_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_model_charters_steward_agent((SELECT current_charter FROM governed_models WHERE governed_model_id = p_governed_model_id));
+  SELECT (SELECT calc_model_charters_steward_agent(model_charter_id) FROM model_charters WHERE model_charter_id = (SELECT current_charter FROM governed_models WHERE governed_model_id = p_governed_model_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_governed_models_current_authority_role
@@ -36561,7 +36561,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_governed_models_current_authority_agent(p_governed_model_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_model_charters_authority_agent((SELECT current_charter FROM governed_models WHERE governed_model_id = p_governed_model_id));
+  SELECT (SELECT calc_model_charters_authority_agent(model_charter_id) FROM model_charters WHERE model_charter_id = (SELECT current_charter FROM governed_models WHERE governed_model_id = p_governed_model_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_governed_models_procedure_has_no_explicit_steps
@@ -36572,7 +36572,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_governed_models_procedure_has_no_explicit_steps(p_governed_model_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_procedures_has_no_explicit_steps((SELECT procedure FROM governed_models WHERE governed_model_id = p_governed_model_id));
+  SELECT (SELECT calc_procedures_has_no_explicit_steps(procedure_id) FROM procedures WHERE procedure_id = (SELECT procedure FROM governed_models WHERE governed_model_id = p_governed_model_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_model_charters_steward_responsibilities
@@ -37376,7 +37376,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_change_requests_steward_agent(p_model_change_request_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_governed_models_current_steward_agent((SELECT governed_model FROM model_change_requests WHERE model_change_request_id = p_model_change_request_id));
+  SELECT (SELECT calc_governed_models_current_steward_agent(governed_model_id) FROM governed_models WHERE governed_model_id = (SELECT governed_model FROM model_change_requests WHERE model_change_request_id = p_model_change_request_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_change_requests_authority_agent
@@ -37387,7 +37387,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_change_requests_authority_agent(p_model_change_request_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_governed_models_current_authority_agent((SELECT governed_model FROM model_change_requests WHERE model_change_request_id = p_model_change_request_id));
+  SELECT (SELECT calc_governed_models_current_authority_agent(governed_model_id) FROM governed_models WHERE governed_model_id = (SELECT governed_model FROM model_change_requests WHERE model_change_request_id = p_model_change_request_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_change_requests_required_route
@@ -38406,7 +38406,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_external_dependency_revisions_affected_mapping_count(p_external_dependency_revision_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_ontology_profiles_mapping_count((SELECT ontology_profile FROM external_dependency_revisions WHERE external_dependency_revision_id = p_external_dependency_revision_id));
+  SELECT (SELECT calc_ontology_profiles_mapping_count(ontology_profile_id) FROM ontology_profiles WHERE ontology_profile_id = (SELECT ontology_profile FROM external_dependency_revisions WHERE external_dependency_revision_id = p_external_dependency_revision_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_external_dependency_revisions_as_of_instant
@@ -39087,7 +39087,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_proposals_model_steward_agent(p_model_proposal_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_governed_models_current_steward_agent((SELECT governed_model FROM model_proposals WHERE model_proposal_id = p_model_proposal_id));
+  SELECT (SELECT calc_governed_models_current_steward_agent(governed_model_id) FROM governed_models WHERE governed_model_id = (SELECT governed_model FROM model_proposals WHERE model_proposal_id = p_model_proposal_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_instance_data_versions_data_version_label
@@ -39340,7 +39340,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_assignment_instant_checks_assignment_agent_version(p_assignment_instant_check_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_role_assignments_agent_version_key((SELECT role_assignment FROM assignment_instant_checks WHERE assignment_instant_check_id = p_assignment_instant_check_id));
+  SELECT (SELECT calc_role_assignments_agent_version_key(role_assignment_id) FROM role_assignments WHERE role_assignment_id = (SELECT role_assignment FROM assignment_instant_checks WHERE assignment_instant_check_id = p_assignment_instant_check_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_assignment_instant_checks_name
@@ -39493,7 +39493,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_change_log_entries_release_decision_undocumented(p_model_change_log_entry_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_rulebook_releases_is_undocumented_version_decision((SELECT release FROM model_change_log_entries WHERE model_change_log_entry_id = p_model_change_log_entry_id));
+  SELECT (SELECT calc_rulebook_releases_is_undocumented_version_decision(rulebook_release_id) FROM rulebook_releases WHERE rulebook_release_id = (SELECT release FROM model_change_log_entries WHERE model_change_log_entry_id = p_model_change_log_entry_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_model_change_log_entries_change_layer
@@ -39735,7 +39735,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_drift_observations_release_passed_validation(p_drift_observation_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_rulebook_releases_passed_validation_at_release((SELECT since_release FROM drift_observations WHERE drift_observation_id = p_drift_observation_id));
+  SELECT (SELECT calc_rulebook_releases_passed_validation_at_release(rulebook_release_id) FROM rulebook_releases WHERE rulebook_release_id = (SELECT since_release FROM drift_observations WHERE drift_observation_id = p_drift_observation_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_drift_observations_release_issued_at
@@ -40875,7 +40875,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_agent_upgrade_assessments_attributed_artifact_count(p_agent_upgrade_assessment_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_agents_attributed_artifact_count((SELECT current_agent FROM agent_upgrade_assessments WHERE agent_upgrade_assessment_id = p_agent_upgrade_assessment_id));
+  SELECT (SELECT calc_agents_attributed_artifact_count(agent_id) FROM agents WHERE agent_id = (SELECT current_agent FROM agent_upgrade_assessments WHERE agent_upgrade_assessment_id = p_agent_upgrade_assessment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_agent_upgrade_assessments_traversed_downstream_step_count
@@ -40886,7 +40886,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_agent_upgrade_assessments_traversed_downstream_step_count(p_agent_upgrade_assessment_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_agents_artifact_blast_radius_step_count((SELECT current_agent FROM agent_upgrade_assessments WHERE agent_upgrade_assessment_id = p_agent_upgrade_assessment_id));
+  SELECT (SELECT calc_agents_artifact_blast_radius_step_count(agent_id) FROM agents WHERE agent_id = (SELECT current_agent FROM agent_upgrade_assessments WHERE agent_upgrade_assessment_id = p_agent_upgrade_assessment_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_agent_upgrade_assessments_name
@@ -40949,7 +40949,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_role_assignment_update_tasks_trigger_owner_cover_count(p_role_assignment_update_task_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_roles_currently_covered_assignment_count(calc_role_assignment_update_tasks_policy_trigger_owner_role(p_role_assignment_update_task_id));
+  SELECT (SELECT calc_roles_currently_covered_assignment_count(role_id) FROM roles WHERE role_id = calc_role_assignment_update_tasks_policy_trigger_owner_role(p_role_assignment_update_task_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_role_assignment_update_tasks_policy_sla_hours
@@ -41773,7 +41773,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_know_how_carriers_holder_is_still_engaged(p_know_how_carrier_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_agents_is_still_engaged((SELECT holder_agent FROM know_how_carriers WHERE know_how_carrier_id = p_know_how_carrier_id));
+  SELECT (SELECT calc_agents_is_still_engaged(agent_id) FROM agents WHERE agent_id = (SELECT holder_agent FROM know_how_carriers WHERE know_how_carrier_id = p_know_how_carrier_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_know_how_carriers_holder_service_started_at
@@ -42058,7 +42058,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_transfers_recipient_role_count(p_knowledge_transfer_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_agents_count_of_current_role_assignments((SELECT recipient_agent FROM knowledge_transfers WHERE knowledge_transfer_id = p_knowledge_transfer_id));
+  SELECT (SELECT calc_agents_count_of_current_role_assignments(agent_id) FROM agents WHERE agent_id = (SELECT recipient_agent FROM knowledge_transfers WHERE knowledge_transfer_id = p_knowledge_transfer_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_transfers_know_how_topic
@@ -42131,7 +42131,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_repository_entries_author_is_still_engaged(p_knowledge_repository_entry_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_agents_is_still_engaged((SELECT author_agent FROM knowledge_repository_entries WHERE knowledge_repository_entry_id = p_knowledge_repository_entry_id));
+  SELECT (SELECT calc_agents_is_still_engaged(agent_id) FROM agents WHERE agent_id = (SELECT author_agent FROM knowledge_repository_entries WHERE knowledge_repository_entry_id = p_knowledge_repository_entry_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_repository_entries_author_agent_kind
@@ -42411,7 +42411,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_problem_occurrences_solver_is_still_engaged(p_problem_occurrence_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_agents_is_still_engaged((SELECT solved_by_agent FROM problem_occurrences WHERE problem_occurrence_id = p_problem_occurrence_id));
+  SELECT (SELECT calc_agents_is_still_engaged(agent_id) FROM agents WHERE agent_id = (SELECT solved_by_agent FROM problem_occurrences WHERE problem_occurrence_id = p_problem_occurrence_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_problem_occurrences_prior_was_solved
@@ -42422,7 +42422,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_problem_occurrences_prior_was_solved(p_problem_occurrence_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_problem_occurrences_is_solved((SELECT prior_occurrence FROM problem_occurrences WHERE problem_occurrence_id = p_problem_occurrence_id));
+  SELECT (SELECT calc_problem_occurrences_is_solved(problem_occurrence_id) FROM problem_occurrences WHERE problem_occurrence_id = (SELECT prior_occurrence FROM problem_occurrences WHERE problem_occurrence_id = p_problem_occurrence_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_problem_occurrences_prior_solution_entry
@@ -42455,7 +42455,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_problem_occurrences_prior_solver_is_still_engaged(p_problem_occurrence_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_problem_occurrences_solver_is_still_engaged((SELECT prior_occurrence FROM problem_occurrences WHERE problem_occurrence_id = p_problem_occurrence_id));
+  SELECT (SELECT calc_problem_occurrences_solver_is_still_engaged(problem_occurrence_id) FROM problem_occurrences WHERE problem_occurrence_id = (SELECT prior_occurrence FROM problem_occurrences WHERE problem_occurrence_id = p_problem_occurrence_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_knowledge_repository_entries_title
@@ -42655,7 +42655,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_onboarding_records_procedure_repository_entry_count(p_onboarding_record_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_procedures_repository_entry_count((SELECT procedure FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id));
+  SELECT (SELECT calc_procedures_repository_entry_count(procedure_id) FROM procedures WHERE procedure_id = (SELECT procedure FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_onboarding_records_procedure_departed_only_count
@@ -42666,7 +42666,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_onboarding_records_procedure_departed_only_count(p_onboarding_record_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_procedures_departed_only_know_how_count((SELECT procedure FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id));
+  SELECT (SELECT calc_procedures_departed_only_know_how_count(procedure_id) FROM procedures WHERE procedure_id = (SELECT procedure FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_onboarding_records_name
@@ -42847,7 +42847,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_traces_source_revised_at(p_knowledge_trace_id TEXT)
 RETURNS TIMESTAMPTZ AS $$
-  SELECT calc_collected_source_materials_source_document_revised_at((SELECT source_material FROM knowledge_traces WHERE knowledge_trace_id = p_knowledge_trace_id));
+  SELECT (SELECT calc_collected_source_materials_source_document_revised_at(collected_source_material_id) FROM collected_source_materials WHERE collected_source_material_id = (SELECT source_material FROM knowledge_traces WHERE knowledge_trace_id = p_knowledge_trace_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_traces_source_is_document
@@ -42858,7 +42858,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_traces_source_is_document(p_knowledge_trace_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_collected_source_materials_is_document_source((SELECT source_material FROM knowledge_traces WHERE knowledge_trace_id = p_knowledge_trace_id));
+  SELECT (SELECT calc_collected_source_materials_is_document_source(collected_source_material_id) FROM collected_source_materials WHERE collected_source_material_id = (SELECT source_material FROM knowledge_traces WHERE knowledge_trace_id = p_knowledge_trace_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_traces_source_is_people_capture
@@ -42869,7 +42869,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_traces_source_is_people_capture(p_knowledge_trace_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_collected_source_materials_is_people_capture((SELECT source_material FROM knowledge_traces WHERE knowledge_trace_id = p_knowledge_trace_id));
+  SELECT (SELECT calc_collected_source_materials_is_people_capture(collected_source_material_id) FROM collected_source_materials WHERE collected_source_material_id = (SELECT source_material FROM knowledge_traces WHERE knowledge_trace_id = p_knowledge_trace_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_traces_source_is_practice_evidence
@@ -42880,7 +42880,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_traces_source_is_practice_evidence(p_knowledge_trace_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_collected_source_materials_is_practice_evidence((SELECT source_material FROM knowledge_traces WHERE knowledge_trace_id = p_knowledge_trace_id));
+  SELECT (SELECT calc_collected_source_materials_is_practice_evidence(collected_source_material_id) FROM collected_source_materials WHERE collected_source_material_id = (SELECT source_material FROM knowledge_traces WHERE knowledge_trace_id = p_knowledge_trace_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_traces_modeled_duration_minutes
@@ -42913,7 +42913,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_traces_step_elicited_validation_count(p_knowledge_trace_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_steps_elicited_validation_count((SELECT step FROM knowledge_traces WHERE knowledge_trace_id = p_knowledge_trace_id));
+  SELECT (SELECT calc_steps_elicited_validation_count(step_id) FROM steps WHERE step_id = (SELECT step FROM knowledge_traces WHERE knowledge_trace_id = p_knowledge_trace_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_traces_step_elicited_extension_count
@@ -42924,7 +42924,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_traces_step_elicited_extension_count(p_knowledge_trace_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT calc_steps_elicited_extension_count((SELECT step FROM knowledge_traces WHERE knowledge_trace_id = p_knowledge_trace_id));
+  SELECT (SELECT calc_steps_elicited_extension_count(step_id) FROM steps WHERE step_id = (SELECT step FROM knowledge_traces WHERE knowledge_trace_id = p_knowledge_trace_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_traces_contradicted_document_revised_at
@@ -43306,7 +43306,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_artifact_handoffs_declared_source_step(p_artifact_handoff_id TEXT)
 RETURNS TEXT AS $$
-  SELECT calc_step_variables_source_step((SELECT step_variable FROM artifact_handoffs WHERE artifact_handoff_id = p_artifact_handoff_id));
+  SELECT (SELECT calc_step_variables_source_step(step_variable_id) FROM step_variables WHERE step_variable_id = (SELECT step_variable FROM artifact_handoffs WHERE artifact_handoff_id = p_artifact_handoff_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_artifact_handoffs_declared_consumer_step
@@ -43359,7 +43359,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_app_actions_policy_denial_test_count(p_app_action_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT calc_access_policies_denial_test_count((SELECT policy FROM app_actions WHERE app_action_id = p_app_action_id));
+  SELECT (SELECT calc_access_policies_denial_test_count(access_policy_id) FROM access_policies WHERE access_policy_id = (SELECT policy FROM app_actions WHERE app_action_id = p_app_action_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_app_actions_watched_field_is_witness
@@ -43370,7 +43370,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_app_actions_watched_field_is_witness(p_app_action_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT calc_rulebook_fields_is_witness((SELECT watched_field FROM app_actions WHERE app_action_id = p_app_action_id));
+  SELECT (SELECT calc_rulebook_fields_is_witness(rulebook_field_id) FROM rulebook_fields WHERE rulebook_field_id = (SELECT watched_field FROM app_actions WHERE app_action_id = p_app_action_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_app_actions_name
@@ -43918,11 +43918,11 @@ WITH RECURSIVE acc AS (
       'cq_run_count', (SELECT COUNT(*) FROM competency_question_runs WHERE rulebook_release = (SELECT NULLIF(t.rulebook_release_id::text,'')))
     ))
     FROM rulebook_releases t
-    WHERE NOT (a.settled ? t.rulebook_release_id) AND NOT (NULLIF(t.previous_release,'') IS NULL) AND (NULLIF(t.previous_release,'') IS NULL OR a.settled ? t.previous_release)
+    WHERE NOT (a.settled ? t.rulebook_release_id) AND NOT (NULLIF(t.previous_release,'') IS NULL) AND (NULLIF(t.previous_release,'') IS NULL OR a.settled ? t.previous_release OR NOT EXISTS (SELECT 1 FROM rulebook_releases erb_drv WHERE erb_drv.rulebook_release_id = t.previous_release))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM rulebook_releases t
-    WHERE NOT (a.settled ? t.rulebook_release_id) AND NOT (NULLIF(t.previous_release,'') IS NULL) AND (NULLIF(t.previous_release,'') IS NULL OR a.settled ? t.previous_release))
+    WHERE NOT (a.settled ? t.rulebook_release_id) AND NOT (NULLIF(t.previous_release,'') IS NULL) AND (NULLIF(t.previous_release,'') IS NULL OR a.settled ? t.previous_release OR NOT EXISTS (SELECT 1 FROM rulebook_releases erb_drv WHERE erb_drv.rulebook_release_id = t.previous_release)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT
@@ -44280,11 +44280,11 @@ WITH RECURSIVE acc AS (
       'decision_count', (SELECT COUNT(*) FROM agent_decision_records WHERE calc_agent_decision_records_role_assignment_when_scored(agent_decision_record_id) = (SELECT NULLIF(t.role_assignment_id::text,'')))
     ))
     FROM role_assignments t
-    WHERE NOT (a.settled ? t.role_assignment_id) AND NOT (NULLIF(t.supersedes_assignment,'') IS NULL) AND (NULLIF(t.supersedes_assignment,'') IS NULL OR a.settled ? t.supersedes_assignment)
+    WHERE NOT (a.settled ? t.role_assignment_id) AND NOT (NULLIF(t.supersedes_assignment,'') IS NULL) AND (NULLIF(t.supersedes_assignment,'') IS NULL OR a.settled ? t.supersedes_assignment OR NOT EXISTS (SELECT 1 FROM role_assignments erb_drv WHERE erb_drv.role_assignment_id = t.supersedes_assignment))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM role_assignments t
-    WHERE NOT (a.settled ? t.role_assignment_id) AND NOT (NULLIF(t.supersedes_assignment,'') IS NULL) AND (NULLIF(t.supersedes_assignment,'') IS NULL OR a.settled ? t.supersedes_assignment))
+    WHERE NOT (a.settled ? t.role_assignment_id) AND NOT (NULLIF(t.supersedes_assignment,'') IS NULL) AND (NULLIF(t.supersedes_assignment,'') IS NULL OR a.settled ? t.supersedes_assignment OR NOT EXISTS (SELECT 1 FROM role_assignments erb_drv WHERE erb_drv.role_assignment_id = t.supersedes_assignment)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT
@@ -44457,11 +44457,11 @@ WITH RECURSIVE acc AS (
       'is_detached_from_taxonomy', (COALESCE(COALESCE((SELECT NULLIF(t.taxonomy_rank::text,'')), '') <> 'FunctionalDomain', FALSE) AND COALESCE((((SELECT NULLIF(t.broader_procedure_type::text,''))) IS NULL OR ((SELECT NULLIF(t.broader_procedure_type::text,'')))::text = ''), FALSE))
     ))
     FROM procedure_types t
-    WHERE NOT (a.settled ? t.procedure_type_id) AND NOT (NULLIF(t.broader_procedure_type,'') IS NULL) AND (NULLIF(t.broader_procedure_type,'') IS NULL OR a.settled ? t.broader_procedure_type)
+    WHERE NOT (a.settled ? t.procedure_type_id) AND NOT (NULLIF(t.broader_procedure_type,'') IS NULL) AND (NULLIF(t.broader_procedure_type,'') IS NULL OR a.settled ? t.broader_procedure_type OR NOT EXISTS (SELECT 1 FROM procedure_types erb_drv WHERE erb_drv.procedure_type_id = t.broader_procedure_type))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM procedure_types t
-    WHERE NOT (a.settled ? t.procedure_type_id) AND NOT (NULLIF(t.broader_procedure_type,'') IS NULL) AND (NULLIF(t.broader_procedure_type,'') IS NULL OR a.settled ? t.broader_procedure_type))
+    WHERE NOT (a.settled ? t.procedure_type_id) AND NOT (NULLIF(t.broader_procedure_type,'') IS NULL) AND (NULLIF(t.broader_procedure_type,'') IS NULL OR a.settled ? t.broader_procedure_type OR NOT EXISTS (SELECT 1 FROM procedure_types erb_drv WHERE erb_drv.procedure_type_id = t.broader_procedure_type)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT
@@ -46537,11 +46537,11 @@ WITH RECURSIVE acc AS (
       'is_cleared_to_send', (COALESCE((((COALESCE((SELECT calc_communication_policies_is_active_policy(communication_policy_id)::boolean FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))) IS NOT NULL, FALSE) AND COALESCE((COALESCE((((COALESCE(NOT (COALESCE((SELECT consent_required::boolean FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))) IS NOT NULL, FALSE)), FALSE) OR COALESCE((SELECT calc_recipients_has_sms_consent(recipient_id)::boolean FROM recipients WHERE recipient_id = (SELECT NULLIF(t.recipient::text,''))) IS NOT NULL, FALSE))))::boolean, FALSE) AND COALESCE(((CASE WHEN COALESCE((SELECT channel::text FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), '') = 'SMS' THEN ((SELECT calc_recipients_is_sms_reachable(recipient_id)::boolean FROM recipients WHERE recipient_id = (SELECT NULLIF(t.recipient::text,''))))::text ELSE ((SELECT calc_recipients_is_email_reachable(recipient_id)::boolean FROM recipients WHERE recipient_id = (SELECT NULLIF(t.recipient::text,''))))::text END))::boolean, FALSE)), FALSE))))::boolean, FALSE) AND COALESCE((COALESCE((((COALESCE(NOT (COALESCE(((COALESCE((SELECT quiet_hours_start_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0) <> COALESCE((SELECT quiet_hours_end_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0)))::boolean, FALSE)), FALSE) OR COALESCE(NOT (COALESCE(((CASE WHEN ((COALESCE((SELECT quiet_hours_start_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0) > COALESCE((SELECT quiet_hours_end_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0)))::boolean THEN ((COALESCE(COALESCE((SELECT (NULLIF(t.proposed_send_at_local_hour::text,''))::integer), 0) >= COALESCE((SELECT quiet_hours_start_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0), FALSE) OR COALESCE(COALESCE((SELECT (NULLIF(t.proposed_send_at_local_hour::text,''))::integer), 0) < COALESCE((SELECT quiet_hours_end_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0), FALSE)))::text ELSE ((COALESCE(COALESCE((SELECT (NULLIF(t.proposed_send_at_local_hour::text,''))::integer), 0) >= COALESCE((SELECT quiet_hours_start_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0), FALSE) AND COALESCE(COALESCE((SELECT (NULLIF(t.proposed_send_at_local_hour::text,''))::integer), 0) < COALESCE((SELECT quiet_hours_end_hour::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0), FALSE)))::text END))::boolean, FALSE)), FALSE))))::boolean, FALSE) AND COALESCE((COALESCE((((COALESCE((((COALESCE(COALESCE(((SELECT (NULLIF(t.proposed_body_length::text,''))::integer))::NUMERIC, 0) > 0, FALSE) AND COALESCE(COALESCE((SELECT (NULLIF(t.proposed_segment_count::text,''))::integer), 0) <= COALESCE((SELECT max_segments::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0), FALSE))))::boolean, FALSE) AND COALESCE((((COALESCE((((SELECT required_opt_out_phrase::text FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,''))))) IS NULL OR ((SELECT required_opt_out_phrase::text FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))))::text = ''), FALSE) OR COALESCE((COALESCE(COALESCE(((SELECT (NULLIF(t.proposed_opt_out_position::text,''))::integer))::NUMERIC, 0) > 0, FALSE) AND COALESCE(COALESCE((SELECT (NULLIF(t.proposed_opt_out_position::text,''))::integer), 0) <= COALESCE((SELECT max_message_length::integer FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,'')))), 0), FALSE)), FALSE))))::boolean, FALSE))))::boolean, FALSE) AND COALESCE((((COALESCE((SELECT calc_message_templates_is_sendable_under_approval(message_template_id)::boolean FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,''))) IS NOT NULL, FALSE) AND COALESCE((COALESCE((SELECT calc_procedure_executions_has_cleared_legal_review(procedure_execution_id)::boolean FROM procedure_executions WHERE procedure_execution_id = (SELECT NULLIF(t.procedure_execution::text,''))) IS NOT NULL, FALSE) AND COALESCE(((COALESCE((SELECT calc_roles_current_agent_kind(role_id)::text FROM roles WHERE role_id = (SELECT approval_role::text FROM communication_policies WHERE communication_policy_id = (SELECT communication_policy::text FROM message_templates WHERE message_template_id = (SELECT NULLIF(t.message_template::text,''))))), '') = 'Human'))::boolean, FALSE)), FALSE))))::boolean, FALSE)), FALSE)), FALSE))
     ))
     FROM send_intents t
-    WHERE NOT (a.settled ? t.send_intent_id) AND NOT (NULLIF(t.alternate_channel_intent,'') IS NULL AND NULLIF(t.retry_intent,'') IS NULL) AND (NULLIF(t.alternate_channel_intent,'') IS NULL OR a.settled ? t.alternate_channel_intent) AND (NULLIF(t.retry_intent,'') IS NULL OR a.settled ? t.retry_intent)
+    WHERE NOT (a.settled ? t.send_intent_id) AND NOT (NULLIF(t.alternate_channel_intent,'') IS NULL AND NULLIF(t.retry_intent,'') IS NULL) AND (NULLIF(t.alternate_channel_intent,'') IS NULL OR a.settled ? t.alternate_channel_intent OR NOT EXISTS (SELECT 1 FROM send_intents erb_drv WHERE erb_drv.send_intent_id = t.alternate_channel_intent)) AND (NULLIF(t.retry_intent,'') IS NULL OR a.settled ? t.retry_intent OR NOT EXISTS (SELECT 1 FROM send_intents erb_drv WHERE erb_drv.send_intent_id = t.retry_intent))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM send_intents t
-    WHERE NOT (a.settled ? t.send_intent_id) AND NOT (NULLIF(t.alternate_channel_intent,'') IS NULL AND NULLIF(t.retry_intent,'') IS NULL) AND (NULLIF(t.alternate_channel_intent,'') IS NULL OR a.settled ? t.alternate_channel_intent) AND (NULLIF(t.retry_intent,'') IS NULL OR a.settled ? t.retry_intent))
+    WHERE NOT (a.settled ? t.send_intent_id) AND NOT (NULLIF(t.alternate_channel_intent,'') IS NULL AND NULLIF(t.retry_intent,'') IS NULL) AND (NULLIF(t.alternate_channel_intent,'') IS NULL OR a.settled ? t.alternate_channel_intent OR NOT EXISTS (SELECT 1 FROM send_intents erb_drv WHERE erb_drv.send_intent_id = t.alternate_channel_intent)) AND (NULLIF(t.retry_intent,'') IS NULL OR a.settled ? t.retry_intent OR NOT EXISTS (SELECT 1 FROM send_intents erb_drv WHERE erb_drv.send_intent_id = t.retry_intent)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT
@@ -49261,11 +49261,11 @@ WITH RECURSIVE acc AS (
       'reviewed_output_count', (SELECT COUNT(*) FROM assistant_answers WHERE reviewed_for_initiative = (SELECT NULLIF(t.ai_adoption_initiative_id::text,'')))
     ))
     FROM ai_adoption_initiatives t
-    WHERE NOT (a.settled ? t.ai_adoption_initiative_id) AND NOT (NULLIF(t.preceding_initiative,'') IS NULL) AND (NULLIF(t.preceding_initiative,'') IS NULL OR a.settled ? t.preceding_initiative)
+    WHERE NOT (a.settled ? t.ai_adoption_initiative_id) AND NOT (NULLIF(t.preceding_initiative,'') IS NULL) AND (NULLIF(t.preceding_initiative,'') IS NULL OR a.settled ? t.preceding_initiative OR NOT EXISTS (SELECT 1 FROM ai_adoption_initiatives erb_drv WHERE erb_drv.ai_adoption_initiative_id = t.preceding_initiative))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM ai_adoption_initiatives t
-    WHERE NOT (a.settled ? t.ai_adoption_initiative_id) AND NOT (NULLIF(t.preceding_initiative,'') IS NULL) AND (NULLIF(t.preceding_initiative,'') IS NULL OR a.settled ? t.preceding_initiative))
+    WHERE NOT (a.settled ? t.ai_adoption_initiative_id) AND NOT (NULLIF(t.preceding_initiative,'') IS NULL) AND (NULLIF(t.preceding_initiative,'') IS NULL OR a.settled ? t.preceding_initiative OR NOT EXISTS (SELECT 1 FROM ai_adoption_initiatives erb_drv WHERE erb_drv.ai_adoption_initiative_id = t.preceding_initiative)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT
@@ -51212,11 +51212,11 @@ WITH RECURSIVE acc AS (
       'solver_is_still_engaged', ((SELECT calc_agents_is_still_engaged(agent_id) FROM agents WHERE agent_id = ((SELECT NULLIF(t.solved_by_agent::text,'')))::text))
     ))
     FROM problem_occurrences t
-    WHERE NOT (a.settled ? t.problem_occurrence_id) AND NOT (NULLIF(t.prior_occurrence,'') IS NULL) AND (NULLIF(t.prior_occurrence,'') IS NULL OR a.settled ? t.prior_occurrence)
+    WHERE NOT (a.settled ? t.problem_occurrence_id) AND NOT (NULLIF(t.prior_occurrence,'') IS NULL) AND (NULLIF(t.prior_occurrence,'') IS NULL OR a.settled ? t.prior_occurrence OR NOT EXISTS (SELECT 1 FROM problem_occurrences erb_drv WHERE erb_drv.problem_occurrence_id = t.prior_occurrence))
   ), '{}'::jsonb)
   FROM acc a
   WHERE EXISTS (SELECT 1 FROM problem_occurrences t
-    WHERE NOT (a.settled ? t.problem_occurrence_id) AND NOT (NULLIF(t.prior_occurrence,'') IS NULL) AND (NULLIF(t.prior_occurrence,'') IS NULL OR a.settled ? t.prior_occurrence))
+    WHERE NOT (a.settled ? t.problem_occurrence_id) AND NOT (NULLIF(t.prior_occurrence,'') IS NULL) AND (NULLIF(t.prior_occurrence,'') IS NULL OR a.settled ? t.prior_occurrence OR NOT EXISTS (SELECT 1 FROM problem_occurrences erb_drv WHERE erb_drv.problem_occurrence_id = t.prior_occurrence)))
 ),
 settled AS (SELECT s.settled FROM acc s ORDER BY s.step DESC LIMIT 1)
 SELECT

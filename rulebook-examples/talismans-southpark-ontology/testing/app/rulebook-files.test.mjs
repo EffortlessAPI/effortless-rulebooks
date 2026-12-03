@@ -13,7 +13,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readHub, storedRows, writeHub, layOut, layOutInNode } from '../../app/lib/hub.mjs';
-import { committedHub } from '../her-app/lib.mjs';
+import { committedHub, tempDir } from '../her-app/lib.mjs';
 
 const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const LAYOUT = path.resolve(PROJECT, '../../scripts/rulebook_layout.py');
@@ -23,7 +23,7 @@ const CONCEPTS = path.join(PROJECT, 'concept-rulebook', 'talismans-southpark-ont
 const inLayout = (text) => execFileSync('python3', [LAYOUT, '-'], { input: text, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }) === text;
 
 test('Make v1 writes the hub with one field or one row per line', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-layout-'));
+  const dir = tempDir('southpark-layout-');
   const file = path.join(dir, path.basename(HUB));
   // Start from the hub as an older writer left it (one-space indent, every value on its own line).
   fs.writeFileSync(file, JSON.stringify(JSON.parse(fs.readFileSync(HUB, 'utf8')), null, 1) + '\n');
@@ -64,7 +64,7 @@ test('layOut fails loudly on what is not a rulebook', () => {
 // the script sat waiting for the end of it while the app answered nothing, for hours. The
 // document now goes over as a file, and a layout that does not end fails the Save in words.
 test('a layout that never finishes fails in words; it does not hold the app for ever', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-layout-never-'));
+  const dir = tempDir('southpark-layout-never-');
   const never = path.join(dir, 'never.py');
   fs.writeFileSync(never, 'import time\ntime.sleep(600)\n');
   const hub = pathToFileURL(path.join(PROJECT, 'app', 'lib', 'hub.mjs')).href;

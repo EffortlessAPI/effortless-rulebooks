@@ -1426,7 +1426,7 @@ func (tc *RoleAssignment) CalcIsCurrent() *bool {
 // NTWF's signature temporal query: 'which agent was executing this step on March 1, 2026?'. TRUE iff this binding's validity period contains 2026-03-01 (ValidFrom <= the date AND (ValidTo blank OR ValidTo > the date)). ISO dates compare lexically. The single row that is TRUE for a given role names the agent active on the audit date — answerable only because history is retained.
 // Formula: =AND({{ValidFrom}} <= "2026-03-01", OR(ISBLANK({{ValidTo}}), {{ValidTo}} > "2026-03-01"))
 func (tc *RoleAssignment) CalcWasActiveAsOfAuditDate() *bool {
-	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbNullif(vStrPlain(tc.ValidFrom)), "<=", vS("2026-03-01"))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbNullif(vStr(tc.ValidTo)), ">", vS("2026-03-01")))))))
+	return toBoolPtr(erbAnd(erbBool3(erbCmp(erbWhen(erbNullif(vStrPlain(tc.ValidFrom))), "<=", vS("2026-03-01"))), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.ValidTo))), erbBool3(erbCmp(erbWhen(erbNullif(vStr(tc.ValidTo))), ">", vS("2026-03-01")))))))
 }
 
 // CalcIsAgentTypeChange computes the IsAgentTypeChange calculated field
@@ -4141,7 +4141,7 @@ const calculatedFieldCount = 102
 
 // erbTables is every table, in rulebook order.
 var erbTables = []TableSpec{
-	{Name: "Workflows", File: "workflows", RulebookRows: 1, New: func() Record { return &Workflow{} },
+	{Name: "Workflows", File: "workflows", RulebookRows: 1, Key: "workflow_id", New: func() Record { return &Workflow{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{
 			{Field: "count_of_non_proposed_steps", Op: "COUNTIFS", Table: "workflow_steps", Criteria: []Criterion{{Range: "workflow", Kind: "raw_field", Field: "workflow_id"}}},
@@ -4162,7 +4162,7 @@ var erbTables = []TableSpec{
 			{Field: "count_workflow_artifacts", Op: "COUNTIFS", Table: "workflow_artifacts", Criteria: []Criterion{{Range: "produced_by_workflow", Kind: "raw_field", Field: "workflow_id"}}},
 			{Field: "count_roles_with_escalation_violation", Op: "COUNTIFS", Table: "roles", Criteria: []Criterion{{Range: "escalation_violation", Kind: "literal", Literal: vB(true)}}},
 			{Field: "count_unconsumed_datasets", Op: "COUNTIFS", Table: "datasets", Criteria: []Criterion{{Range: "is_consumed", Kind: "literal", Literal: vB(false)}}},}},
-	{Name: "WorkflowSteps", File: "workflow_steps", RulebookRows: 5, New: func() Record { return &WorkflowStep{} },
+	{Name: "WorkflowSteps", File: "workflow_steps", RulebookRows: 5, Key: "workflow_step_id", New: func() Record { return &WorkflowStep{} },
 		Lookups: []LookupSpec{
 			{Field: "parent_path", Target: "workflows", Return: "relative_path", Key: "workflow", Match: "workflow_id"},
 			{Field: "executing_human_agent", Target: "roles", Return: "filled_by_human_agent", Key: "assigned_role", Match: "role_id"},
@@ -4171,77 +4171,77 @@ var erbTables = []TableSpec{
 			{Field: "owning_department", Target: "roles", Return: "owned_by", Key: "assigned_role", Match: "role_id"},},
 		Aggregations: []AggregateSpec{
 			{Field: "preceding_step_count", Op: "COUNTIFS", Table: "vw_step_precedence_closure", Criteria: []Criterion{{Range: "to_id", Kind: "raw_field", Field: "workflow_step_id"}}},}},
-	{Name: "ApprovalGates", File: "approval_gates", RulebookRows: 1, New: func() Record { return &ApprovalGate{} },
+	{Name: "ApprovalGates", File: "approval_gates", RulebookRows: 1, Key: "approval_gate_id", New: func() Record { return &ApprovalGate{} },
 		Lookups: []LookupSpec{
 			{Field: "parent_path", Target: "workflow_steps", Return: "relative_path", Key: "workflow_step", Match: "workflow_step_id"},
 			{Field: "gate_role", Target: "workflow_steps", Return: "assigned_role", Key: "workflow_step", Match: "workflow_step_id"},
 			{Field: "gate_approver_human", Target: "roles", Return: "filled_by_human_agent", Key: "gate_role", Match: "role_id"},},
 		Aggregations: []AggregateSpec{}},
-	{Name: "StepPrecedence", File: "step_precedence", RulebookRows: 4, New: func() Record { return &StepPrecedence{} },
+	{Name: "StepPrecedence", File: "step_precedence", RulebookRows: 4, Key: "step_precedence_id", New: func() Record { return &StepPrecedence{} },
 		Lookups: []LookupSpec{
 			{Field: "parent_path", Target: "workflow_steps", Return: "relative_path", Key: "from_step", Match: "workflow_step_id"},},
 		Aggregations: []AggregateSpec{}},
-	{Name: "Roles", File: "roles", RulebookRows: 7, New: func() Record { return &Role{} },
+	{Name: "Roles", File: "roles", RulebookRows: 7, Key: "role_id", New: func() Record { return &Role{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{
 			{Field: "fills_approval_gate", Op: "COUNTIFS", Table: "workflow_steps", Criteria: []Criterion{{Range: "assigned_role", Kind: "raw_field", Field: "role_id"}, {Range: "is_approval_gate", Kind: "literal", Literal: vB(true)}}},}},
-	{Name: "RoleAssignments", File: "role_assignments", RulebookRows: 6, New: func() Record { return &RoleAssignment{} },
+	{Name: "RoleAssignments", File: "role_assignments", RulebookRows: 6, Key: "role_assignment_id", New: func() Record { return &RoleAssignment{} },
 		Lookups: []LookupSpec{
 			{Field: "parent_path", Target: "roles", Return: "relative_path", Key: "role", Match: "role_id"},},
 		Aggregations: []AggregateSpec{}},
-	{Name: "Departments", File: "departments", RulebookRows: 2, New: func() Record { return &Department{} },
+	{Name: "Departments", File: "departments", RulebookRows: 2, Key: "department_id", New: func() Record { return &Department{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "HumanAgents", File: "human_agents", RulebookRows: 5, New: func() Record { return &HumanAgent{} },
+	{Name: "HumanAgents", File: "human_agents", RulebookRows: 5, Key: "human_agent_id", New: func() Record { return &HumanAgent{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "AIAgents", File: "ai_agents", RulebookRows: 2, New: func() Record { return &AIAgent{} },
+	{Name: "AIAgents", File: "ai_agents", RulebookRows: 2, Key: "ai_agent_id", New: func() Record { return &AIAgent{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{
 			{Field: "count_attributed_artifacts", Op: "COUNTIFS", Table: "workflow_artifacts", Criteria: []Criterion{{Range: "attributed_to_ai_agent", Kind: "raw_field", Field: "ai_agent_id"}}},
 			{Field: "count_impacted_workflows", Op: "COUNTIFS", Table: "workflow_artifacts", Criteria: []Criterion{{Range: "attributed_to_ai_agent", Kind: "raw_field", Field: "ai_agent_id"}, {Range: "has_producing_workflow", Kind: "literal", Literal: vB(true)}}},}},
-	{Name: "AutomatedPipelines", File: "automated_pipelines", RulebookRows: 1, New: func() Record { return &AutomatedPipeline{} },
+	{Name: "AutomatedPipelines", File: "automated_pipelines", RulebookRows: 1, Key: "automated_pipeline_id", New: func() Record { return &AutomatedPipeline{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "WorkflowStatusConcepts", File: "workflow_status_concepts", RulebookRows: 4, New: func() Record { return &WorkflowStatusConcept{} },
+	{Name: "WorkflowStatusConcepts", File: "workflow_status_concepts", RulebookRows: 4, Key: "concept_id", New: func() Record { return &WorkflowStatusConcept{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "AgentCapabilityConcepts", File: "agent_capability_concepts", RulebookRows: 6, New: func() Record { return &AgentCapabilityConcept{} },
+	{Name: "AgentCapabilityConcepts", File: "agent_capability_concepts", RulebookRows: 6, Key: "concept_id", New: func() Record { return &AgentCapabilityConcept{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "ArtifactTypeConcepts", File: "artifact_type_concepts", RulebookRows: 3, New: func() Record { return &ArtifactTypeConcept{} },
+	{Name: "ArtifactTypeConcepts", File: "artifact_type_concepts", RulebookRows: 3, Key: "concept_id", New: func() Record { return &ArtifactTypeConcept{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "Datasets", File: "datasets", RulebookRows: 1, New: func() Record { return &Dataset{} },
+	{Name: "Datasets", File: "datasets", RulebookRows: 1, Key: "dataset_id", New: func() Record { return &Dataset{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "WorkflowArtifacts", File: "workflow_artifacts", RulebookRows: 5, New: func() Record { return &WorkflowArtifact{} },
+	{Name: "WorkflowArtifacts", File: "workflow_artifacts", RulebookRows: 5, Key: "artifact_id", New: func() Record { return &WorkflowArtifact{} },
 		Lookups: []LookupSpec{
 			{Field: "parent_path", Target: "workflow_steps", Return: "relative_path", Key: "produced_by_step", Match: "workflow_step_id"},
 			{Field: "produced_by_workflow", Target: "workflow_steps", Return: "workflow", Key: "produced_by_step", Match: "workflow_step_id"},},
 		Aggregations: []AggregateSpec{}},
-	{Name: "GovernanceRoles", File: "governance_roles", RulebookRows: 2, New: func() Record { return &GovernanceRole{} },
+	{Name: "GovernanceRoles", File: "governance_roles", RulebookRows: 2, Key: "governance_role_id", New: func() Record { return &GovernanceRole{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "ChangeLog", File: "change_log", RulebookRows: 2, New: func() Record { return &ChangeLog{} },
+	{Name: "ChangeLog", File: "change_log", RulebookRows: 2, Key: "change_log_id", New: func() Record { return &ChangeLog{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "VocabularyReconciliations", File: "vocabulary_reconciliations", RulebookRows: 2, New: func() Record { return &VocabularyReconciliation{} },
+	{Name: "VocabularyReconciliations", File: "vocabulary_reconciliations", RulebookRows: 2, Key: "reconciliation_id", New: func() Record { return &VocabularyReconciliation{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "Scenarios", File: "scenarios", RulebookRows: 12, New: func() Record { return &Scenario{} },
+	{Name: "Scenarios", File: "scenarios", RulebookRows: 12, Key: "scenario_id", New: func() Record { return &Scenario{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "CompetencyQuestions", File: "competency_questions", RulebookRows: 8, New: func() Record { return &CompetencyQuestion{} },
+	{Name: "CompetencyQuestions", File: "competency_questions", RulebookRows: 8, Key: "competency_question_id", New: func() Record { return &CompetencyQuestion{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "ScenarioCQEffects", File: "scenario_cq_effects", RulebookRows: 12, New: func() Record { return &ScenarioCQEffect{} },
+	{Name: "ScenarioCQEffects", File: "scenario_cq_effects", RulebookRows: 12, Key: "scenario_cq_effect_id", New: func() Record { return &ScenarioCQEffect{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "ConformanceTests", File: "conformance_tests", RulebookRows: 72, New: func() Record { return &ConformanceTest{} },
+	{Name: "ConformanceTests", File: "conformance_tests", RulebookRows: 72, Key: "conformance_test_id", New: func() Record { return &ConformanceTest{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
-	{Name: "__meta__", File: "__meta__", RulebookRows: 14, New: func() Record { return &__meta__{} },
+	{Name: "__meta__", File: "__meta__", RulebookRows: 15, Key: "meta_key", New: func() Record { return &__meta__{} },
 		Lookups: []LookupSpec{},
 		Aggregations: []AggregateSpec{}},
 }

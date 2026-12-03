@@ -29,14 +29,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? MemberOrganization
         {
-            get => F.AsString(F.Memo(this, "MemberOrganization", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.Agent), __r => F.Of(__r.Organization), () => F.Of(new Agent().Organization)))); set { }
+            get => F.AsString(F.Memo(this, "MemberOrganization", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.Agent), __r => F.Of(__r.Organization)))); set { }
         }
 
         // Formula CommunityOrganization (rulebook: =INDEX(CommunitiesOfPractice!{{Organization}}, MATCH({{CommunityOfPractice}}, CommunitiesOfPractice!{{CommunityOfPracticeId}}, 0)))
         [NotMapped]
         public string? CommunityOrganization
         {
-            get => F.AsString(F.Memo(this, "CommunityOrganization", () => F.Lookup<CommunitiesOfPractice>(this, "CommunitiesOfPractice", "CommunityOfPracticeId", __c => __c.CommunitiesOfPractice, __r => F.Of(__r.CommunityOfPracticeId), F.Of(this.CommunityOfPractice), __r => F.Of(__r.Organization), () => F.Of(new CommunitiesOfPractice().Organization)))); set { }
+            get => F.AsString(F.Memo(this, "CommunityOrganization", () => F.Lookup<CommunitiesOfPractice>(this, "CommunitiesOfPractice", "CommunityOfPracticeId", __c => __c.CommunitiesOfPractice, __r => F.Of(__r.CommunityOfPracticeId), F.Of(this.CommunityOfPractice), __r => F.Of(__r.Organization)))); set { }
         }
 
         // Formula IsExternalMember (rulebook: =AND({{MemberOrganization}} <> "", {{MemberOrganization}} <> {{CommunityOrganization}}))
