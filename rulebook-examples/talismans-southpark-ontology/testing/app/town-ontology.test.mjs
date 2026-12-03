@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43281;
@@ -76,7 +76,7 @@ test('the town is the model: a fact only the town file states is on her page', a
   const hub = path.join(dir, path.basename(HUB));
   fs.copyFileSync(HUB, hub);
   const source = process.env.SOUTHPARK_SDLAF ? path.resolve(process.env.SOUTHPARK_SDLAF)
-    : path.join(path.dirname(HUB), '..', 'talismans-southpark-sdlaf', 'effortless-rulebook', 'talismans-southpark-sdlaf-rulebook.json');
+    : path.join(PROJECT, 'talismans-southpark-sdlaf', 'effortless-rulebook', 'talismans-southpark-sdlaf-rulebook.json');
   const town = JSON.parse(fs.readFileSync(source, 'utf8'));
   town.Friendships.data.push({ FriendshipId: 'Kyle|isFriendOf|Shelly', Reasoning: 'south-park', FriendA: 'Kyle', FriendB: 'Shelly' });
   fs.writeFileSync(path.join(dir, path.basename(source)), JSON.stringify(town, null, 1));

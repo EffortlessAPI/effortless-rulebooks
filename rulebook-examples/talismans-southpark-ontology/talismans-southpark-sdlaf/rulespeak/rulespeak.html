@@ -392,7 +392,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <li><a href="#en-t-erbtables">ERB Table</a> <span class="toc-meta">0 rules · 0 links</span></li>
     <li><a href="#en-t-erbfields">ERB Field</a> <span class="toc-meta">0 rules · 0 links</span></li>
     <li><a href="#en-t-vocabularies">Vocabulary</a> <span class="toc-meta">0 rules · 0 links</span></li>
-    <li><a href="#en-t-vocabularylinks">Vocabulary Link</a> <span class="toc-meta">0 rules · 3 links</span></li>
+    <li><a href="#en-t-vocabularylinks">Vocabulary Link</a> <span class="toc-meta">0 rules · 1 links</span></li>
     <li><a href="#en-t-worldcases">World Case</a> <span class="toc-meta">0 rules · 0 links</span></li>
   </ul>
 </nav>
@@ -18936,29 +18936,23 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <h2 class="entity-title">Vocabulary Link</h2>
     <p class="entity-synopsis">How this ontology's terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation 'is'); every other term is written in this ontology's own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary's term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL.</p>
   </header>
-  <article class="field tone-rel" id="en-f-vocabularylinks-thing" data-entity="Vocabulary Link" data-field="Thing">
+  <article class="field tone-raw" id="en-f-vocabularylinks-thing" data-entity="Vocabulary Link" data-field="Thing">
     <div class="field-head">
-      <span class="field-glyph" title="Relationship">⇢</span>
+      <span class="field-glyph" title="Ground truth">●</span>
       <span class="field-name">Thing</span>
-      <span class="pill pill-type">Relationship</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">string</span>
     </div>
-    <p class="field-note elem elem-desc">The class or individual of this ontology the link is about; blank when it is about a property.</p>
-    <div class="gt">
-      <p class="gt-body">A pointer to Thing. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
-    </div>
+    <p class="field-note elem elem-desc">The class or individual of the ontology this links, by its name in the ontology (a class is a type field's TypeOf; an individual an Individuals row).</p>
     </article>
-  <article class="field tone-rel" id="en-f-vocabularylinks-property" data-entity="Vocabulary Link" data-field="Property">
+  <article class="field tone-raw" id="en-f-vocabularylinks-property" data-entity="Vocabulary Link" data-field="Property">
     <div class="field-head">
-      <span class="field-glyph" title="Relationship">⇢</span>
+      <span class="field-glyph" title="Ground truth">●</span>
       <span class="field-name">Property</span>
-      <span class="pill pill-type">Relationship</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">string</span>
     </div>
-    <p class="field-note elem elem-desc">The property of this ontology the link is about; blank when it is about a thing.</p>
-    <div class="gt">
-      <p class="gt-body">A pointer to Property. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
-    </div>
+    <p class="field-note elem elem-desc">The property of the ontology this links, by its name in the ontology (a relationship table's or a field's OntologyLabel).</p>
     </article>
   <article class="field tone-raw" id="en-f-vocabularylinks-relation" data-entity="Vocabulary Link" data-field="Relation">
     <div class="field-head">
@@ -19004,22 +18998,30 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
+        <th>Thing</th>
+        <th>Property</th>
         <th>Relation</th>
         <th>Local Name</th>
         <th>Sort Order</th>
       </tr></thead>
       <tbody>
         <tr>
+          <td>Person</td>
+          <td>—</td>
           <td>is</td>
           <td>Person</td>
           <td>1</td>
         </tr>
         <tr>
+          <td>School</td>
+          <td>—</td>
           <td>is</td>
           <td>School</td>
           <td>2</td>
         </tr>
         <tr>
+          <td>Stan</td>
+          <td>—</td>
           <td>is</td>
           <td>Stan</td>
           <td>3</td>

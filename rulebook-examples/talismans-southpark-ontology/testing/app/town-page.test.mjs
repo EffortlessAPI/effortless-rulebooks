@@ -89,7 +89,9 @@ test('the town: the two added rules stand apart from her five, and the ancestors
     const tiles = await page.run(`Object.fromEntries([...document.querySelectorAll('.person[data-id="Marvin"] .tiles > div')].map((d) => [d.querySelector('dt').textContent, parseInt(d.querySelector('dd').textContent, 10)]))`);   // the explainer adds its own mark beside the number
     assert.equal(tiles.Descendants, 3);
     const herPage = await app.api('GET', '/api/page');
-    assert.deepEqual(herPage.addedRules.map((r) => [r.rule_id, r.is_enabled]), [['subproperty', true], ['transitive', true]]);
+    // The town switches the two it has a switch for; Subclass (added 2026-12-02) stays off: the town says a class
+    // hierarchy in ERBFields, not as one of her rule switches.
+    assert.deepEqual(herPage.addedRules.map((r) => [r.rule_id, r.is_enabled]), [['subproperty', true], ['transitive', true], ['subclass', false]]);
     assert.ok(herPage.edges.some((e) => e.statement_id === 'Marvin|isAncestorOf|Stan' && e.is_conclusion), 'her graph draws the ancestor');
 
     // An ancestor stated outright from Kyle's card: it is her fact, and the Transitive rule carries it down the line.

@@ -3284,7 +3284,7 @@ south-park-ontology-in-sdlaf-shapes:OtherFacts_Name a sh:NodeShape ;
             WHERE {
     $this a south-park-ontology-in-sdlaf:OtherFacts .
     OPTIONAL { $this south-park-ontology-in-sdlaf:objectText ?object_text . OPTIONAL { ?object_text erb:key ?object_text__key . } }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:property_OtherFacts ?property . OPTIONAL { ?property erb:key ?property__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:property ?property . OPTIONAL { ?property erb:key ?property__key . } }
     OPTIONAL { $this south-park-ontology-in-sdlaf:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
                 BIND(CONCAT(COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), ""), " ", COALESCE(COALESCE(?property__key, IF(isIRI(?property), REPLACE(STR(?property), "^.*[#/]", ""), STR(?property))), ""), " ", COALESCE(COALESCE(?object_text__key, IF(isIRI(?object_text), REPLACE(STR(?object_text), "^.*[#/]", ""), STR(?object_text))), "")) AS ?_result)
             }
@@ -3347,7 +3347,7 @@ south-park-ontology-in-sdlaf-shapes:OtherProperties_CountOfStatedFacts a sh:Node
                     SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
                         $this a south-park-ontology-in-sdlaf:OtherProperties .
                     ?child a south-park-ontology-in-sdlaf:OtherFacts .
-                    ?child south-park-ontology-in-sdlaf:property_OtherFacts ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    ?child south-park-ontology-in-sdlaf:property ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
                     $this south-park-ontology-in-sdlaf:otherPropertyId ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
                     FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
                     } GROUP BY $this
@@ -4663,8 +4663,6 @@ south-park-ontology-in-sdlaf-shapes:RoleRecordsCardinality a sh:NodeShape ;
 
 south-park-ontology-in-sdlaf-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:VocabularyLinks ;
-    sh:property [ sh:path south-park-ontology-in-sdlaf:property ; sh:maxCount 1 ] ;
-    sh:property [ sh:path south-park-ontology-in-sdlaf:thing ; sh:maxCount 1 ] ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:vocabulary ; sh:maxCount 1 ] .
 
 # Generated 213 SHACL rules

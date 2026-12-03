@@ -7306,18 +7306,16 @@
       {
         "name": "Thing",
         "datatype": "string",
-        "type": "relationship",
+        "type": "raw",
         "nullable": true,
-        "Description": "The class or individual of this ontology the link is about; blank when it is about a property.",
-        "RelatedTo": "Things"
+        "Description": "The class or individual of the ontology this links, by its name in the ontology (a class is a type field's TypeOf; an individual an Individuals row)."
       },
       {
         "name": "Property",
         "datatype": "string",
-        "type": "relationship",
+        "type": "raw",
         "nullable": true,
-        "Description": "The property of this ontology the link is about; blank when it is about a thing.",
-        "RelatedTo": "Properties"
+        "Description": "The property of the ontology this links, by its name in the ontology (a relationship table's or a field's OntologyLabel)."
       },
       {
         "name": "Relation",

@@ -1636,58 +1636,58 @@ VALUES ('rel', 'RELATIONSHIP', 'http://purl.org/vocab/relationship/', 'http://pu
 -- VocabularyLinks: How this ontology's terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation 'is'); every other term is written in this ontology's own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary's term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL.
 -- ----------------------------------------------------------------------------
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('Person~explainer:Person', 'person', NULL, 'is', 'explainer', 'Person', 1) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('Person~explainer:Person', 'Person', NULL, 'is', 'explainer', 'Person', 1) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('School~explainer:School', 'school', NULL, 'is', 'explainer', 'School', 2) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('School~explainer:School', 'School', NULL, 'is', 'explainer', 'School', 2) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('Stan~explainer:Stan', 'stan', NULL, 'is', 'explainer', 'Stan', 3) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('Stan~explainer:Stan', 'Stan', NULL, 'is', 'explainer', 'Stan', 3) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('SouthParkElementary~explainer:SouthParkElementary', 'southparkelementary', NULL, 'is', 'explainer', 'SouthParkElementary', 4) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('SouthParkElementary~explainer:SouthParkElementary', 'SouthParkElementary', NULL, 'is', 'explainer', 'SouthParkElementary', 4) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('hasRole~explainer:hasRole', NULL, 'hasrole', 'is', 'explainer', 'hasRole', 5) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('hasRole~explainer:hasRole', NULL, 'hasRole', 'is', 'explainer', 'hasRole', 5) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('hasGradeLevel~explainer:hasGradeLevel', NULL, 'hasgradelevel', 'is', 'explainer', 'hasGradeLevel', 6) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('hasGradeLevel~explainer:hasGradeLevel', NULL, 'hasGradeLevel', 'is', 'explainer', 'hasGradeLevel', 6) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
 VALUES ('attends~explainer:attends', NULL, 'attends', 'is', 'explainer', 'attends', 7) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('Person~schema:Person', 'person', NULL, 'rdfs:subClassOf', 'schema', 'Person', 8) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('Person~schema:Person', 'Person', NULL, 'rdfs:subClassOf', 'schema', 'Person', 8) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('Person~foaf:Person', 'person', NULL, 'rdfs:subClassOf', 'foaf', 'Person', 9) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('Person~foaf:Person', 'Person', NULL, 'rdfs:subClassOf', 'foaf', 'Person', 9) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('School~schema:School', 'school', NULL, 'rdfs:subClassOf', 'schema', 'School', 10) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('School~schema:School', 'School', NULL, 'rdfs:subClassOf', 'schema', 'School', 10) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('isParentOf~schema:children', NULL, 'isparentof', 'rdfs:subPropertyOf', 'schema', 'children', 11) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('isParentOf~schema:children', NULL, 'isParentOf', 'rdfs:subPropertyOf', 'schema', 'children', 11) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('isChildOf~schema:parent', NULL, 'ischildof', 'rdfs:subPropertyOf', 'schema', 'parent', 12) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('isChildOf~schema:parent', NULL, 'isChildOf', 'rdfs:subPropertyOf', 'schema', 'parent', 12) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('isSpouseOf~schema:spouse', NULL, 'isspouseof', 'rdfs:subPropertyOf', 'schema', 'spouse', 13) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('isSpouseOf~schema:spouse', NULL, 'isSpouseOf', 'rdfs:subPropertyOf', 'schema', 'spouse', 13) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('isSpouseOf~rel:spouseOf', NULL, 'isspouseof', 'rdfs:subPropertyOf', 'rel', 'spouseOf', 14) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('isSpouseOf~rel:spouseOf', NULL, 'isSpouseOf', 'rdfs:subPropertyOf', 'rel', 'spouseOf', 14) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('isFriendOf~foaf:knows', NULL, 'isfriendof', 'rdfs:subPropertyOf', 'foaf', 'knows', 15) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('isFriendOf~foaf:knows', NULL, 'isFriendOf', 'rdfs:subPropertyOf', 'foaf', 'knows', 15) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('isFriendOf~rel:friendOf', NULL, 'isfriendof', 'rdfs:subPropertyOf', 'rel', 'friendOf', 16) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('isFriendOf~rel:friendOf', NULL, 'isFriendOf', 'rdfs:subPropertyOf', 'rel', 'friendOf', 16) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('isAncestorOf~rel:ancestorOf', NULL, 'isancestorof', 'rdfs:subPropertyOf', 'rel', 'ancestorOf', 17) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('isAncestorOf~rel:ancestorOf', NULL, 'isAncestorOf', 'rdfs:subPropertyOf', 'rel', 'ancestorOf', 17) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('hasAge~foaf:age', NULL, 'hasage', 'rdfs:subPropertyOf', 'foaf', 'age', 18) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+VALUES ('hasAge~foaf:age', NULL, 'hasAge', 'rdfs:subPropertyOf', 'foaf', 'age', 18) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- WorldCases: Cases that show the town read in the open world (OWL 2 RL) and in the closed world (SHACL over the rows in hand), each on a copy of the town with its Edits made.

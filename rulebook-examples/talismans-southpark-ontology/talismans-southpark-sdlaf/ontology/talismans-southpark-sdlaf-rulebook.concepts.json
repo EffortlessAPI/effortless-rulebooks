@@ -1040,8 +1040,8 @@
     "Description": "How this ontology's terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation 'is'); every other term is written in this ontology's own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary's term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL.",
     "schema": [
       {"name": "VocabularyLinkId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key: term~prefix:name."},
-      {"name": "Thing", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The class or individual of this ontology the link is about; blank when it is about a property.", "RelatedTo": "Things"},
-      {"name": "Property", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The property of this ontology the link is about; blank when it is about a thing.", "RelatedTo": "Properties"},
+      {"name": "Thing", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class or individual of the ontology this links, by its name in the ontology (a class is a type field's TypeOf; an individual an Individuals row)."},
+      {"name": "Property", "datatype": "string", "type": "raw", "nullable": true, "Description": "The property of the ontology this links, by its name in the ontology (a relationship table's or a field's OntologyLabel)."},
       {"name": "Relation", "datatype": "string", "type": "raw", "nullable": false, "Description": "'is' when the term IS the outside term: it is written with that IRI and no other. Otherwise the predicate that links it to the outside term: rdfs:subClassOf, owl:equivalentClass, rdfs:subPropertyOf or owl:equivalentProperty."},
       {"name": "Vocabulary", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The outside vocabulary.", "RelatedTo": "Vocabularies"},
       {"name": "LocalName", "datatype": "string", "type": "raw", "nullable": false, "Description": "The outside term's name within its vocabulary."},

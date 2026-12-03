@@ -1368,11 +1368,9 @@ south-park-ontology-in-sdlaf:portraitWidth a owl:DatatypeProperty ;
     rdfs:label "PortraitWidth" ;
     rdfs:comment "The picture's width." .
 
-south-park-ontology-in-sdlaf:property a owl:ObjectProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:VocabularyLinks ;
-    rdfs:range south-park-ontology-in-sdlaf:Properties ;
-    rdfs:label "Property" ;
-    rdfs:comment "The property of this ontology the link is about; blank when it is about a thing." .
+south-park-ontology-in-sdlaf:property a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "Property" .
 
 south-park-ontology-in-sdlaf:propertyField a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
@@ -1385,18 +1383,6 @@ south-park-ontology-in-sdlaf:propertyKind a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "PropertyKind" ;
     rdfs:comment "datatype (its value is a value, such as a colour) or object (its value is another individual)." .
-
-south-park-ontology-in-sdlaf:property_FactPatterns a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
-    rdfs:range xsd:string ;
-    rdfs:label "Property" ;
-    rdfs:comment "Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)." .
-
-south-park-ontology-in-sdlaf:property_OtherFacts a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:OtherFacts ;
-    rdfs:range xsd:string ;
-    rdfs:label "Property" ;
-    rdfs:comment "The property's key in her ontology." .
 
 south-park-ontology-in-sdlaf:question a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:WorldCases ;
@@ -1620,11 +1606,11 @@ south-park-ontology-in-sdlaf:text a owl:DatatypeProperty ;
     rdfs:label "Text" ;
     rdfs:comment "The words." .
 
-south-park-ontology-in-sdlaf:thing a owl:ObjectProperty ;
+south-park-ontology-in-sdlaf:thing a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:VocabularyLinks ;
-    rdfs:range south-park-ontology-in-sdlaf:Things ;
+    rdfs:range xsd:string ;
     rdfs:label "Thing" ;
-    rdfs:comment "The class or individual of this ontology the link is about; blank when it is about a property." .
+    rdfs:comment "The class or individual of the ontology this links, by its name in the ontology (a class is a type field's TypeOf; an individual an Individuals row)." .
 
 south-park-ontology-in-sdlaf:title a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:WorldCases ;
@@ -1892,8 +1878,6 @@ south-park-ontology-in-sdlaf:Vocabularies
 [] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:explainer south-park-ontology-in-sdlaf:schema south-park-ontology-in-sdlaf:foaf south-park-ontology-in-sdlaf:rel ) .
 
 south-park-ontology-in-sdlaf:VocabularyLinks
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:thing ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:property ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:vocabulary ; owl:someValuesFrom south-park-ontology-in-sdlaf:Vocabularies ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:vocabulary ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .

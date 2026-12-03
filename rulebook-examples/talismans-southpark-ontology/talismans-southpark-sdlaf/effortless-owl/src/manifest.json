@@ -383,7 +383,7 @@
         "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
         "Reasoning": "https://example.org/south-park-ontology-in-sdlaf#reasoning",
         "Subject": "https://example.org/south-park-ontology-in-sdlaf#subject",
-        "Property": "https://example.org/south-park-ontology-in-sdlaf#property_OtherFacts",
+        "Property": "https://example.org/south-park-ontology-in-sdlaf#property",
         "ObjectText": "https://example.org/south-park-ontology-in-sdlaf#objectText",
         "StatedSeq": "https://example.org/south-park-ontology-in-sdlaf#statedSeq"
       }
@@ -413,7 +413,7 @@
         "FactPatternId": "https://example.org/south-park-ontology-in-sdlaf#factPatternId",
         "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
         "Kind": "https://example.org/south-park-ontology-in-sdlaf#kind",
-        "Property": "https://example.org/south-park-ontology-in-sdlaf#property_FactPatterns",
+        "Property": "https://example.org/south-park-ontology-in-sdlaf#property",
         "ObjectClass": "https://example.org/south-park-ontology-in-sdlaf#objectClass",
         "Wording": "https://example.org/south-park-ontology-in-sdlaf#wording",
         "TableName": "https://example.org/south-park-ontology-in-sdlaf#tableName",

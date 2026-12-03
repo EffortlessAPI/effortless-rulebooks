@@ -626,8 +626,8 @@ _ƒ marks a computed column._
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Vocabulary Link** | How this ontology's terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation 'is'); every other term is written in this ontology's own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary's term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL. | — |
-| Thing | A defined attribute. | _The class or individual of this ontology the link is about; blank when it is about a property._ |
-| Property | A defined attribute. | _The property of this ontology the link is about; blank when it is about a thing._ |
+| Thing | A defined attribute. | _The class or individual of the ontology this links, by its name in the ontology (a class is a type field's TypeOf; an individual an Individuals row)._ |
+| Property | A defined attribute. | _The property of the ontology this links, by its name in the ontology (a relationship table's or a field's OntologyLabel)._ |
 | Relation | A defined attribute. | _'is' when the term IS the outside term: it is written with that IRI and no other. Otherwise the predicate that links it to the outside term: rdfs:subClassOf, owl:equivalentClass, rdfs:subPropertyOf or owl:equivalentProperty._ |
 | Vocabulary | A defined attribute. | _The outside vocabulary._ |
 | Local Name | A defined attribute. | _The outside term's name within its vocabulary._ |
@@ -636,11 +636,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Relation | Local Name | Sort Order |
-|---|---|---|
-| is | Person | 1 |
-| is | School | 2 |
-| is | Stan | 3 |
+| Thing | Property | Relation | Local Name | Sort Order |
+|---|---|---|---|---|
+| Person | — | is | Person | 1 |
+| School | — | is | School | 2 |
+| Stan | — | is | Stan | 3 |
 
 </details>
 
@@ -678,8 +678,6 @@ _ƒ marks a computed column._
 - an **ancestry path** references exactly one **ancestry**
 - a **grade level record** references exactly one **individual**
 - a **role record** references exactly one **individual**
-- a **vocabulary link** may reference one **thing**
-- a **vocabulary link** may reference one **property**
 - a **vocabulary link** references exactly one **vocabulary**
 
 ## 2b Reachability Rules

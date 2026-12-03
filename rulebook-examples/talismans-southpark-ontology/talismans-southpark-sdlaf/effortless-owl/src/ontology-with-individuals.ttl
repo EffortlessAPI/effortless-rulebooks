@@ -1369,11 +1369,9 @@ south-park-ontology-in-sdlaf:portraitWidth a owl:DatatypeProperty ;
     rdfs:label "PortraitWidth" ;
     rdfs:comment "The picture's width." .
 
-south-park-ontology-in-sdlaf:property a owl:ObjectProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:VocabularyLinks ;
-    rdfs:range south-park-ontology-in-sdlaf:Properties ;
-    rdfs:label "Property" ;
-    rdfs:comment "The property of this ontology the link is about; blank when it is about a thing." .
+south-park-ontology-in-sdlaf:property a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "Property" .
 
 south-park-ontology-in-sdlaf:propertyField a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
@@ -1386,18 +1384,6 @@ south-park-ontology-in-sdlaf:propertyKind a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "PropertyKind" ;
     rdfs:comment "datatype (its value is a value, such as a colour) or object (its value is another individual)." .
-
-south-park-ontology-in-sdlaf:property_FactPatterns a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
-    rdfs:range xsd:string ;
-    rdfs:label "Property" ;
-    rdfs:comment "Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)." .
-
-south-park-ontology-in-sdlaf:property_OtherFacts a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:OtherFacts ;
-    rdfs:range xsd:string ;
-    rdfs:label "Property" ;
-    rdfs:comment "The property's key in her ontology." .
 
 south-park-ontology-in-sdlaf:question a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:WorldCases ;
@@ -1621,11 +1607,11 @@ south-park-ontology-in-sdlaf:text a owl:DatatypeProperty ;
     rdfs:label "Text" ;
     rdfs:comment "The words." .
 
-south-park-ontology-in-sdlaf:thing a owl:ObjectProperty ;
+south-park-ontology-in-sdlaf:thing a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:VocabularyLinks ;
-    rdfs:range south-park-ontology-in-sdlaf:Things ;
+    rdfs:range xsd:string ;
     rdfs:label "Thing" ;
-    rdfs:comment "The class or individual of this ontology the link is about; blank when it is about a property." .
+    rdfs:comment "The class or individual of the ontology this links, by its name in the ontology (a class is a type field's TypeOf; an individual an Individuals row)." .
 
 south-park-ontology-in-sdlaf:title a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:WorldCases ;
@@ -1893,8 +1879,6 @@ south-park-ontology-in-sdlaf:Vocabularies
 [] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:explainer south-park-ontology-in-sdlaf:schema south-park-ontology-in-sdlaf:foaf south-park-ontology-in-sdlaf:rel ) .
 
 south-park-ontology-in-sdlaf:VocabularyLinks
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:thing ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:property ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:vocabulary ; owl:someValuesFrom south-park-ontology-in-sdlaf:Vocabularies ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:vocabulary ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
@@ -4419,7 +4403,7 @@ south-park-ontology-in-sdlaf:isA-Person a owl:NamedIndividual , south-park-ontol
     erb:key "isA:Person" ;
     south-park-ontology-in-sdlaf:factPatternId "isA:Person" ;
     south-park-ontology-in-sdlaf:kind "class" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isA" ;
+    south-park-ontology-in-sdlaf:property "isA" ;
     south-park-ontology-in-sdlaf:objectClass "Person" ;
     south-park-ontology-in-sdlaf:wording "is a" ;
     south-park-ontology-in-sdlaf:tableName "Individuals" ;
@@ -4431,7 +4415,7 @@ south-park-ontology-in-sdlaf:isA-School a owl:NamedIndividual , south-park-ontol
     erb:key "isA:School" ;
     south-park-ontology-in-sdlaf:factPatternId "isA:School" ;
     south-park-ontology-in-sdlaf:kind "class" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isA" ;
+    south-park-ontology-in-sdlaf:property "isA" ;
     south-park-ontology-in-sdlaf:objectClass "School" ;
     south-park-ontology-in-sdlaf:wording "is a" ;
     south-park-ontology-in-sdlaf:tableName "Individuals" ;
@@ -4443,7 +4427,7 @@ south-park-ontology-in-sdlaf:hasAge a owl:NamedIndividual , south-park-ontology-
     erb:key "hasAge" ;
     south-park-ontology-in-sdlaf:factPatternId "hasAge" ;
     south-park-ontology-in-sdlaf:kind "attribute" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "hasAge" ;
+    south-park-ontology-in-sdlaf:property "hasAge" ;
     south-park-ontology-in-sdlaf:wording "has age" ;
     south-park-ontology-in-sdlaf:tableName "Individuals" ;
     south-park-ontology-in-sdlaf:objectField "Age" ;
@@ -4454,7 +4438,7 @@ south-park-ontology-in-sdlaf:hasGradeLevel a owl:NamedIndividual , south-park-on
     erb:key "hasGradeLevel" ;
     south-park-ontology-in-sdlaf:factPatternId "hasGradeLevel" ;
     south-park-ontology-in-sdlaf:kind "record" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "hasGradeLevel" ;
+    south-park-ontology-in-sdlaf:property "hasGradeLevel" ;
     south-park-ontology-in-sdlaf:wording "has grade level" ;
     south-park-ontology-in-sdlaf:tableName "GradeLevelRecords" ;
     south-park-ontology-in-sdlaf:subjectField "Individual" ;
@@ -4469,7 +4453,7 @@ south-park-ontology-in-sdlaf:hasRole a owl:NamedIndividual , south-park-ontology
     erb:key "hasRole" ;
     south-park-ontology-in-sdlaf:factPatternId "hasRole" ;
     south-park-ontology-in-sdlaf:kind "record" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "hasRole" ;
+    south-park-ontology-in-sdlaf:property "hasRole" ;
     south-park-ontology-in-sdlaf:wording "has role" ;
     south-park-ontology-in-sdlaf:tableName "RoleRecords" ;
     south-park-ontology-in-sdlaf:subjectField "Individual" ;
@@ -4484,7 +4468,7 @@ south-park-ontology-in-sdlaf:isParentOf a owl:NamedIndividual , south-park-ontol
     erb:key "isParentOf" ;
     south-park-ontology-in-sdlaf:factPatternId "isParentOf" ;
     south-park-ontology-in-sdlaf:kind "link" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isParentOf" ;
+    south-park-ontology-in-sdlaf:property "isParentOf" ;
     south-park-ontology-in-sdlaf:wording "is parent of" ;
     south-park-ontology-in-sdlaf:tableName "Parenthoods" ;
     south-park-ontology-in-sdlaf:subjectField "Parent" ;
@@ -4497,7 +4481,7 @@ south-park-ontology-in-sdlaf:isChildOf a owl:NamedIndividual , south-park-ontolo
     erb:key "isChildOf" ;
     south-park-ontology-in-sdlaf:factPatternId "isChildOf" ;
     south-park-ontology-in-sdlaf:kind "link" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isChildOf" ;
+    south-park-ontology-in-sdlaf:property "isChildOf" ;
     south-park-ontology-in-sdlaf:wording "is child of" ;
     south-park-ontology-in-sdlaf:tableName "Parenthoods" ;
     south-park-ontology-in-sdlaf:subjectField "Child" ;
@@ -4510,7 +4494,7 @@ south-park-ontology-in-sdlaf:isAncestorOf a owl:NamedIndividual , south-park-ont
     erb:key "isAncestorOf" ;
     south-park-ontology-in-sdlaf:factPatternId "isAncestorOf" ;
     south-park-ontology-in-sdlaf:kind "link" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isAncestorOf" ;
+    south-park-ontology-in-sdlaf:property "isAncestorOf" ;
     south-park-ontology-in-sdlaf:wording "is ancestor of" ;
     south-park-ontology-in-sdlaf:tableName "Ancestries" ;
     south-park-ontology-in-sdlaf:subjectField "Ancestor" ;
@@ -4523,7 +4507,7 @@ south-park-ontology-in-sdlaf:isSpouseOf a owl:NamedIndividual , south-park-ontol
     erb:key "isSpouseOf" ;
     south-park-ontology-in-sdlaf:factPatternId "isSpouseOf" ;
     south-park-ontology-in-sdlaf:kind "link" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isSpouseOf" ;
+    south-park-ontology-in-sdlaf:property "isSpouseOf" ;
     south-park-ontology-in-sdlaf:wording "is spouse of" ;
     south-park-ontology-in-sdlaf:tableName "Marriages" ;
     south-park-ontology-in-sdlaf:subjectField "PartnerA" ;
@@ -4535,7 +4519,7 @@ south-park-ontology-in-sdlaf:isFriendOf a owl:NamedIndividual , south-park-ontol
     erb:key "isFriendOf" ;
     south-park-ontology-in-sdlaf:factPatternId "isFriendOf" ;
     south-park-ontology-in-sdlaf:kind "link" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isFriendOf" ;
+    south-park-ontology-in-sdlaf:property "isFriendOf" ;
     south-park-ontology-in-sdlaf:wording "is friend of" ;
     south-park-ontology-in-sdlaf:tableName "Friendships" ;
     south-park-ontology-in-sdlaf:subjectField "FriendA" ;
@@ -4547,7 +4531,7 @@ south-park-ontology-in-sdlaf:attends a owl:NamedIndividual , south-park-ontology
     erb:key "attends" ;
     south-park-ontology-in-sdlaf:factPatternId "attends" ;
     south-park-ontology-in-sdlaf:kind "link" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "attends" ;
+    south-park-ontology-in-sdlaf:property "attends" ;
     south-park-ontology-in-sdlaf:wording "attends" ;
     south-park-ontology-in-sdlaf:tableName "Enrollments" ;
     south-park-ontology-in-sdlaf:subjectField "Student" ;
@@ -4571,7 +4555,7 @@ south-park-ontology-in-sdlaf:paths-isGrandparentOf a owl:NamedIndividual , south
     erb:key "paths:isGrandparentOf" ;
     south-park-ontology-in-sdlaf:factPatternId "paths:isGrandparentOf" ;
     south-park-ontology-in-sdlaf:kind "pairs" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isGrandparentOf" ;
+    south-park-ontology-in-sdlaf:property "isGrandparentOf" ;
     south-park-ontology-in-sdlaf:tableName "Grandparenthoods" ;
     south-park-ontology-in-sdlaf:subjectField "UpperLink" ;
     south-park-ontology-in-sdlaf:objectField "LowerLink" ;
@@ -4584,7 +4568,7 @@ south-park-ontology-in-sdlaf:pairs-isAncestorOf a owl:NamedIndividual , south-pa
     erb:key "pairs:isAncestorOf" ;
     south-park-ontology-in-sdlaf:factPatternId "pairs:isAncestorOf" ;
     south-park-ontology-in-sdlaf:kind "pairs" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isAncestorOf" ;
+    south-park-ontology-in-sdlaf:property "isAncestorOf" ;
     south-park-ontology-in-sdlaf:tableName "Ancestries" ;
     south-park-ontology-in-sdlaf:subjectField "Ancestor" ;
     south-park-ontology-in-sdlaf:objectField "Descendant" ;
@@ -4597,7 +4581,7 @@ south-park-ontology-in-sdlaf:paths-isAncestorOf a owl:NamedIndividual , south-pa
     erb:key "paths:isAncestorOf" ;
     south-park-ontology-in-sdlaf:factPatternId "paths:isAncestorOf" ;
     south-park-ontology-in-sdlaf:kind "pairs" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isAncestorOf" ;
+    south-park-ontology-in-sdlaf:property "isAncestorOf" ;
     south-park-ontology-in-sdlaf:tableName "AncestryPaths" ;
     south-park-ontology-in-sdlaf:subjectField "Upper" ;
     south-park-ontology-in-sdlaf:objectField "Lower" ;
@@ -4613,7 +4597,7 @@ south-park-ontology-in-sdlaf:lineage-isParentOf a owl:NamedIndividual , south-pa
     erb:key "lineage:isParentOf" ;
     south-park-ontology-in-sdlaf:factPatternId "lineage:isParentOf" ;
     south-park-ontology-in-sdlaf:kind "lineage" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isParentOf" ;
+    south-park-ontology-in-sdlaf:property "isParentOf" ;
     south-park-ontology-in-sdlaf:wording "stands a generation above" ;
     south-park-ontology-in-sdlaf:tableName "Parenthoods" ;
     south-park-ontology-in-sdlaf:subjectField "Parent" ;
@@ -4625,7 +4609,7 @@ south-park-ontology-in-sdlaf:concluded-isChildOf a owl:NamedIndividual , south-p
     erb:key "concluded:isChildOf" ;
     south-park-ontology-in-sdlaf:factPatternId "concluded:isChildOf" ;
     south-park-ontology-in-sdlaf:kind "conclusion" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isChildOf" ;
+    south-park-ontology-in-sdlaf:property "isChildOf" ;
     south-park-ontology-in-sdlaf:wording "is child of" ;
     south-park-ontology-in-sdlaf:tableName "Parenthoods" ;
     south-park-ontology-in-sdlaf:subjectField "Child" ;
@@ -4640,7 +4624,7 @@ south-park-ontology-in-sdlaf:concluded-isParentOf a owl:NamedIndividual , south-
     erb:key "concluded:isParentOf" ;
     south-park-ontology-in-sdlaf:factPatternId "concluded:isParentOf" ;
     south-park-ontology-in-sdlaf:kind "conclusion" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isParentOf" ;
+    south-park-ontology-in-sdlaf:property "isParentOf" ;
     south-park-ontology-in-sdlaf:wording "is parent of" ;
     south-park-ontology-in-sdlaf:tableName "Parenthoods" ;
     south-park-ontology-in-sdlaf:subjectField "Parent" ;
@@ -4655,7 +4639,7 @@ south-park-ontology-in-sdlaf:concluded-isSpouseOf a owl:NamedIndividual , south-
     erb:key "concluded:isSpouseOf" ;
     south-park-ontology-in-sdlaf:factPatternId "concluded:isSpouseOf" ;
     south-park-ontology-in-sdlaf:kind "conclusion" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isSpouseOf" ;
+    south-park-ontology-in-sdlaf:property "isSpouseOf" ;
     south-park-ontology-in-sdlaf:wording "is spouse of" ;
     south-park-ontology-in-sdlaf:tableName "Marriages" ;
     south-park-ontology-in-sdlaf:subjectField "PartnerB" ;
@@ -4670,7 +4654,7 @@ south-park-ontology-in-sdlaf:concluded-isFriendOf a owl:NamedIndividual , south-
     erb:key "concluded:isFriendOf" ;
     south-park-ontology-in-sdlaf:factPatternId "concluded:isFriendOf" ;
     south-park-ontology-in-sdlaf:kind "conclusion" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isFriendOf" ;
+    south-park-ontology-in-sdlaf:property "isFriendOf" ;
     south-park-ontology-in-sdlaf:wording "is friend of" ;
     south-park-ontology-in-sdlaf:tableName "Friendships" ;
     south-park-ontology-in-sdlaf:subjectField "FriendB" ;
@@ -4685,7 +4669,7 @@ south-park-ontology-in-sdlaf:concluded-isGrandparentOf a owl:NamedIndividual , s
     erb:key "concluded:isGrandparentOf" ;
     south-park-ontology-in-sdlaf:factPatternId "concluded:isGrandparentOf" ;
     south-park-ontology-in-sdlaf:kind "conclusion" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isGrandparentOf" ;
+    south-park-ontology-in-sdlaf:property "isGrandparentOf" ;
     south-park-ontology-in-sdlaf:wording "is grandparent of" ;
     south-park-ontology-in-sdlaf:tableName "Grandparenthoods" ;
     south-park-ontology-in-sdlaf:subjectField "Grandparent" ;
@@ -4700,7 +4684,7 @@ south-park-ontology-in-sdlaf:concluded-isAncestorOf-subproperty a owl:NamedIndiv
     erb:key "concluded:isAncestorOf:subproperty" ;
     south-park-ontology-in-sdlaf:factPatternId "concluded:isAncestorOf:subproperty" ;
     south-park-ontology-in-sdlaf:kind "conclusion" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isAncestorOf" ;
+    south-park-ontology-in-sdlaf:property "isAncestorOf" ;
     south-park-ontology-in-sdlaf:wording "is ancestor of" ;
     south-park-ontology-in-sdlaf:tableName "Ancestries" ;
     south-park-ontology-in-sdlaf:subjectField "Ancestor" ;
@@ -4715,7 +4699,7 @@ south-park-ontology-in-sdlaf:concluded-isAncestorOf-transitive a owl:NamedIndivi
     erb:key "concluded:isAncestorOf:transitive" ;
     south-park-ontology-in-sdlaf:factPatternId "concluded:isAncestorOf:transitive" ;
     south-park-ontology-in-sdlaf:kind "conclusion" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isAncestorOf" ;
+    south-park-ontology-in-sdlaf:property "isAncestorOf" ;
     south-park-ontology-in-sdlaf:wording "is ancestor of" ;
     south-park-ontology-in-sdlaf:tableName "Ancestries" ;
     south-park-ontology-in-sdlaf:subjectField "Ancestor" ;
@@ -4730,7 +4714,7 @@ south-park-ontology-in-sdlaf:concluded-isA-Person a owl:NamedIndividual , south-
     erb:key "concluded:isA:Person" ;
     south-park-ontology-in-sdlaf:factPatternId "concluded:isA:Person" ;
     south-park-ontology-in-sdlaf:kind "conclusion" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isA" ;
+    south-park-ontology-in-sdlaf:property "isA" ;
     south-park-ontology-in-sdlaf:objectClass "Person" ;
     south-park-ontology-in-sdlaf:wording "is a" ;
     south-park-ontology-in-sdlaf:tableName "Individuals" ;
@@ -4745,7 +4729,7 @@ south-park-ontology-in-sdlaf:concluded-isA-School a owl:NamedIndividual , south-
     erb:key "concluded:isA:School" ;
     south-park-ontology-in-sdlaf:factPatternId "concluded:isA:School" ;
     south-park-ontology-in-sdlaf:kind "conclusion" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isA" ;
+    south-park-ontology-in-sdlaf:property "isA" ;
     south-park-ontology-in-sdlaf:objectClass "School" ;
     south-park-ontology-in-sdlaf:wording "is a" ;
     south-park-ontology-in-sdlaf:tableName "Individuals" ;
@@ -4760,7 +4744,7 @@ south-park-ontology-in-sdlaf:contradiction-isParentOf-isSpouseOf a owl:NamedIndi
     erb:key "contradiction:isParentOf~isSpouseOf" ;
     south-park-ontology-in-sdlaf:factPatternId "contradiction:isParentOf~isSpouseOf" ;
     south-park-ontology-in-sdlaf:kind "contradiction" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isParentOf~isSpouseOf" ;
+    south-park-ontology-in-sdlaf:property "isParentOf~isSpouseOf" ;
     south-park-ontology-in-sdlaf:wording "is both parent and spouse of" ;
     south-park-ontology-in-sdlaf:tableName "Parenthoods" ;
     south-park-ontology-in-sdlaf:subjectField "Parent" ;
@@ -4775,7 +4759,7 @@ south-park-ontology-in-sdlaf:pending-isAncestorOf a owl:NamedIndividual , south-
     erb:key "pending:isAncestorOf" ;
     south-park-ontology-in-sdlaf:factPatternId "pending:isAncestorOf" ;
     south-park-ontology-in-sdlaf:kind "pending" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "isAncestorOf" ;
+    south-park-ontology-in-sdlaf:property "isAncestorOf" ;
     south-park-ontology-in-sdlaf:wording "more ancestors to conclude" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "CountOfPendingAncestries" ;
@@ -4787,7 +4771,7 @@ south-park-ontology-in-sdlaf:rule-inverse a owl:NamedIndividual , south-park-ont
     erb:key "rule:inverse" ;
     south-park-ontology-in-sdlaf:factPatternId "rule:inverse" ;
     south-park-ontology-in-sdlaf:kind "switch" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "inverse" ;
+    south-park-ontology-in-sdlaf:property "inverse" ;
     south-park-ontology-in-sdlaf:wording "Inverse" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "InverseIsOn" ;
@@ -4798,7 +4782,7 @@ south-park-ontology-in-sdlaf:rule-symmetric a owl:NamedIndividual , south-park-o
     erb:key "rule:symmetric" ;
     south-park-ontology-in-sdlaf:factPatternId "rule:symmetric" ;
     south-park-ontology-in-sdlaf:kind "switch" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "symmetric" ;
+    south-park-ontology-in-sdlaf:property "symmetric" ;
     south-park-ontology-in-sdlaf:wording "Symmetric" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "SymmetricIsOn" ;
@@ -4809,7 +4793,7 @@ south-park-ontology-in-sdlaf:rule-chain a owl:NamedIndividual , south-park-ontol
     erb:key "rule:chain" ;
     south-park-ontology-in-sdlaf:factPatternId "rule:chain" ;
     south-park-ontology-in-sdlaf:kind "switch" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "chain" ;
+    south-park-ontology-in-sdlaf:property "chain" ;
     south-park-ontology-in-sdlaf:wording "Property chain" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "ChainIsOn" ;
@@ -4820,7 +4804,7 @@ south-park-ontology-in-sdlaf:rule-domain a owl:NamedIndividual , south-park-onto
     erb:key "rule:domain" ;
     south-park-ontology-in-sdlaf:factPatternId "rule:domain" ;
     south-park-ontology-in-sdlaf:kind "switch" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "domain" ;
+    south-park-ontology-in-sdlaf:property "domain" ;
     south-park-ontology-in-sdlaf:wording "Domain and range" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "DomainRangeIsOn" ;
@@ -4831,7 +4815,7 @@ south-park-ontology-in-sdlaf:rule-disjoint a owl:NamedIndividual , south-park-on
     erb:key "rule:disjoint" ;
     south-park-ontology-in-sdlaf:factPatternId "rule:disjoint" ;
     south-park-ontology-in-sdlaf:kind "switch" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "disjoint" ;
+    south-park-ontology-in-sdlaf:property "disjoint" ;
     south-park-ontology-in-sdlaf:wording "Disjoint" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "DisjointIsOn" ;
@@ -4842,7 +4826,7 @@ south-park-ontology-in-sdlaf:rule-subproperty a owl:NamedIndividual , south-park
     erb:key "rule:subproperty" ;
     south-park-ontology-in-sdlaf:factPatternId "rule:subproperty" ;
     south-park-ontology-in-sdlaf:kind "switch" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "subproperty" ;
+    south-park-ontology-in-sdlaf:property "subproperty" ;
     south-park-ontology-in-sdlaf:wording "Subproperty" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "SubpropertyIsOn" ;
@@ -4853,7 +4837,7 @@ south-park-ontology-in-sdlaf:rule-transitive a owl:NamedIndividual , south-park-
     erb:key "rule:transitive" ;
     south-park-ontology-in-sdlaf:factPatternId "rule:transitive" ;
     south-park-ontology-in-sdlaf:kind "switch" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "transitive" ;
+    south-park-ontology-in-sdlaf:property "transitive" ;
     south-park-ontology-in-sdlaf:wording "Transitive" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "TransitiveIsOn" ;
@@ -4864,7 +4848,7 @@ south-park-ontology-in-sdlaf:total-stated a owl:NamedIndividual , south-park-ont
     erb:key "total:stated" ;
     south-park-ontology-in-sdlaf:factPatternId "total:stated" ;
     south-park-ontology-in-sdlaf:kind "total" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "stated" ;
+    south-park-ontology-in-sdlaf:property "stated" ;
     south-park-ontology-in-sdlaf:wording "Stated facts" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "CountOfStatedFacts" ;
@@ -4875,7 +4859,7 @@ south-park-ontology-in-sdlaf:total-concluded a owl:NamedIndividual , south-park-
     erb:key "total:concluded" ;
     south-park-ontology-in-sdlaf:factPatternId "total:concluded" ;
     south-park-ontology-in-sdlaf:kind "total" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "concluded" ;
+    south-park-ontology-in-sdlaf:property "concluded" ;
     south-park-ontology-in-sdlaf:wording "Conclusions" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "CountOfConclusions" ;
@@ -4886,7 +4870,7 @@ south-park-ontology-in-sdlaf:total-contradiction a owl:NamedIndividual , south-p
     erb:key "total:contradiction" ;
     south-park-ontology-in-sdlaf:factPatternId "total:contradiction" ;
     south-park-ontology-in-sdlaf:kind "total" ;
-    south-park-ontology-in-sdlaf:property_FactPatterns "contradiction" ;
+    south-park-ontology-in-sdlaf:property "contradiction" ;
     south-park-ontology-in-sdlaf:wording "Contradictions" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "CountOfContradictions" ;
@@ -6147,7 +6131,7 @@ south-park-ontology-in-sdlaf:rel a owl:NamedIndividual , south-park-ontology-in-
 south-park-ontology-in-sdlaf:Person-explainer-Person a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "Person~explainer:Person" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "Person~explainer:Person" ;
-    south-park-ontology-in-sdlaf:thing south-park-ontology-in-sdlaf:Person ;
+    south-park-ontology-in-sdlaf:thing "Person" ;
     south-park-ontology-in-sdlaf:relation "is" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:explainer ;
     south-park-ontology-in-sdlaf:localName "Person" ;
@@ -6156,7 +6140,7 @@ south-park-ontology-in-sdlaf:Person-explainer-Person a owl:NamedIndividual , sou
 south-park-ontology-in-sdlaf:School-explainer-School a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "School~explainer:School" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "School~explainer:School" ;
-    south-park-ontology-in-sdlaf:thing south-park-ontology-in-sdlaf:School ;
+    south-park-ontology-in-sdlaf:thing "School" ;
     south-park-ontology-in-sdlaf:relation "is" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:explainer ;
     south-park-ontology-in-sdlaf:localName "School" ;
@@ -6165,7 +6149,7 @@ south-park-ontology-in-sdlaf:School-explainer-School a owl:NamedIndividual , sou
 south-park-ontology-in-sdlaf:Stan-explainer-Stan a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "Stan~explainer:Stan" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "Stan~explainer:Stan" ;
-    south-park-ontology-in-sdlaf:thing south-park-ontology-in-sdlaf:Stan ;
+    south-park-ontology-in-sdlaf:thing "Stan" ;
     south-park-ontology-in-sdlaf:relation "is" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:explainer ;
     south-park-ontology-in-sdlaf:localName "Stan" ;
@@ -6174,7 +6158,7 @@ south-park-ontology-in-sdlaf:Stan-explainer-Stan a owl:NamedIndividual , south-p
 south-park-ontology-in-sdlaf:SouthParkElementary-explainer-SouthParkElementary a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "SouthParkElementary~explainer:SouthParkElementary" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "SouthParkElementary~explainer:SouthParkElementary" ;
-    south-park-ontology-in-sdlaf:thing south-park-ontology-in-sdlaf:SouthParkElementary ;
+    south-park-ontology-in-sdlaf:thing "SouthParkElementary" ;
     south-park-ontology-in-sdlaf:relation "is" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:explainer ;
     south-park-ontology-in-sdlaf:localName "SouthParkElementary" ;
@@ -6183,7 +6167,7 @@ south-park-ontology-in-sdlaf:SouthParkElementary-explainer-SouthParkElementary a
 south-park-ontology-in-sdlaf:hasRole-explainer-hasRole a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "hasRole~explainer:hasRole" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "hasRole~explainer:hasRole" ;
-    south-park-ontology-in-sdlaf:property south-park-ontology-in-sdlaf:hasRole ;
+    south-park-ontology-in-sdlaf:property "hasRole" ;
     south-park-ontology-in-sdlaf:relation "is" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:explainer ;
     south-park-ontology-in-sdlaf:localName "hasRole" ;
@@ -6192,7 +6176,7 @@ south-park-ontology-in-sdlaf:hasRole-explainer-hasRole a owl:NamedIndividual , s
 south-park-ontology-in-sdlaf:hasGradeLevel-explainer-hasGradeLevel a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "hasGradeLevel~explainer:hasGradeLevel" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "hasGradeLevel~explainer:hasGradeLevel" ;
-    south-park-ontology-in-sdlaf:property south-park-ontology-in-sdlaf:hasGradeLevel ;
+    south-park-ontology-in-sdlaf:property "hasGradeLevel" ;
     south-park-ontology-in-sdlaf:relation "is" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:explainer ;
     south-park-ontology-in-sdlaf:localName "hasGradeLevel" ;
@@ -6201,7 +6185,7 @@ south-park-ontology-in-sdlaf:hasGradeLevel-explainer-hasGradeLevel a owl:NamedIn
 south-park-ontology-in-sdlaf:attends-explainer-attends a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "attends~explainer:attends" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "attends~explainer:attends" ;
-    south-park-ontology-in-sdlaf:property south-park-ontology-in-sdlaf:attends ;
+    south-park-ontology-in-sdlaf:property "attends" ;
     south-park-ontology-in-sdlaf:relation "is" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:explainer ;
     south-park-ontology-in-sdlaf:localName "attends" ;
@@ -6210,7 +6194,7 @@ south-park-ontology-in-sdlaf:attends-explainer-attends a owl:NamedIndividual , s
 south-park-ontology-in-sdlaf:Person-schema-Person a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "Person~schema:Person" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "Person~schema:Person" ;
-    south-park-ontology-in-sdlaf:thing south-park-ontology-in-sdlaf:Person ;
+    south-park-ontology-in-sdlaf:thing "Person" ;
     south-park-ontology-in-sdlaf:relation "rdfs:subClassOf" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:schema ;
     south-park-ontology-in-sdlaf:localName "Person" ;
@@ -6219,7 +6203,7 @@ south-park-ontology-in-sdlaf:Person-schema-Person a owl:NamedIndividual , south-
 south-park-ontology-in-sdlaf:Person-foaf-Person a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "Person~foaf:Person" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "Person~foaf:Person" ;
-    south-park-ontology-in-sdlaf:thing south-park-ontology-in-sdlaf:Person ;
+    south-park-ontology-in-sdlaf:thing "Person" ;
     south-park-ontology-in-sdlaf:relation "rdfs:subClassOf" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:foaf ;
     south-park-ontology-in-sdlaf:localName "Person" ;
@@ -6228,7 +6212,7 @@ south-park-ontology-in-sdlaf:Person-foaf-Person a owl:NamedIndividual , south-pa
 south-park-ontology-in-sdlaf:School-schema-School a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "School~schema:School" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "School~schema:School" ;
-    south-park-ontology-in-sdlaf:thing south-park-ontology-in-sdlaf:School ;
+    south-park-ontology-in-sdlaf:thing "School" ;
     south-park-ontology-in-sdlaf:relation "rdfs:subClassOf" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:schema ;
     south-park-ontology-in-sdlaf:localName "School" ;
@@ -6237,7 +6221,7 @@ south-park-ontology-in-sdlaf:School-schema-School a owl:NamedIndividual , south-
 south-park-ontology-in-sdlaf:isParentOf-schema-children a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "isParentOf~schema:children" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "isParentOf~schema:children" ;
-    south-park-ontology-in-sdlaf:property south-park-ontology-in-sdlaf:isParentOf ;
+    south-park-ontology-in-sdlaf:property "isParentOf" ;
     south-park-ontology-in-sdlaf:relation "rdfs:subPropertyOf" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:schema ;
     south-park-ontology-in-sdlaf:localName "children" ;
@@ -6246,7 +6230,7 @@ south-park-ontology-in-sdlaf:isParentOf-schema-children a owl:NamedIndividual , 
 south-park-ontology-in-sdlaf:isChildOf-schema-parent a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "isChildOf~schema:parent" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "isChildOf~schema:parent" ;
-    south-park-ontology-in-sdlaf:property south-park-ontology-in-sdlaf:isChildOf ;
+    south-park-ontology-in-sdlaf:property "isChildOf" ;
     south-park-ontology-in-sdlaf:relation "rdfs:subPropertyOf" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:schema ;
     south-park-ontology-in-sdlaf:localName "parent" ;
@@ -6255,7 +6239,7 @@ south-park-ontology-in-sdlaf:isChildOf-schema-parent a owl:NamedIndividual , sou
 south-park-ontology-in-sdlaf:isSpouseOf-schema-spouse a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "isSpouseOf~schema:spouse" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "isSpouseOf~schema:spouse" ;
-    south-park-ontology-in-sdlaf:property south-park-ontology-in-sdlaf:isSpouseOf ;
+    south-park-ontology-in-sdlaf:property "isSpouseOf" ;
     south-park-ontology-in-sdlaf:relation "rdfs:subPropertyOf" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:schema ;
     south-park-ontology-in-sdlaf:localName "spouse" ;
@@ -6264,7 +6248,7 @@ south-park-ontology-in-sdlaf:isSpouseOf-schema-spouse a owl:NamedIndividual , so
 south-park-ontology-in-sdlaf:isSpouseOf-rel-spouseOf a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "isSpouseOf~rel:spouseOf" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "isSpouseOf~rel:spouseOf" ;
-    south-park-ontology-in-sdlaf:property south-park-ontology-in-sdlaf:isSpouseOf ;
+    south-park-ontology-in-sdlaf:property "isSpouseOf" ;
     south-park-ontology-in-sdlaf:relation "rdfs:subPropertyOf" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:rel ;
     south-park-ontology-in-sdlaf:localName "spouseOf" ;
@@ -6273,7 +6257,7 @@ south-park-ontology-in-sdlaf:isSpouseOf-rel-spouseOf a owl:NamedIndividual , sou
 south-park-ontology-in-sdlaf:isFriendOf-foaf-knows a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "isFriendOf~foaf:knows" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "isFriendOf~foaf:knows" ;
-    south-park-ontology-in-sdlaf:property south-park-ontology-in-sdlaf:isFriendOf ;
+    south-park-ontology-in-sdlaf:property "isFriendOf" ;
     south-park-ontology-in-sdlaf:relation "rdfs:subPropertyOf" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:foaf ;
     south-park-ontology-in-sdlaf:localName "knows" ;
@@ -6282,7 +6266,7 @@ south-park-ontology-in-sdlaf:isFriendOf-foaf-knows a owl:NamedIndividual , south
 south-park-ontology-in-sdlaf:isFriendOf-rel-friendOf a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "isFriendOf~rel:friendOf" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "isFriendOf~rel:friendOf" ;
-    south-park-ontology-in-sdlaf:property south-park-ontology-in-sdlaf:isFriendOf ;
+    south-park-ontology-in-sdlaf:property "isFriendOf" ;
     south-park-ontology-in-sdlaf:relation "rdfs:subPropertyOf" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:rel ;
     south-park-ontology-in-sdlaf:localName "friendOf" ;
@@ -6291,7 +6275,7 @@ south-park-ontology-in-sdlaf:isFriendOf-rel-friendOf a owl:NamedIndividual , sou
 south-park-ontology-in-sdlaf:isAncestorOf-rel-ancestorOf a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "isAncestorOf~rel:ancestorOf" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "isAncestorOf~rel:ancestorOf" ;
-    south-park-ontology-in-sdlaf:property south-park-ontology-in-sdlaf:isAncestorOf ;
+    south-park-ontology-in-sdlaf:property "isAncestorOf" ;
     south-park-ontology-in-sdlaf:relation "rdfs:subPropertyOf" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:rel ;
     south-park-ontology-in-sdlaf:localName "ancestorOf" ;
@@ -6300,7 +6284,7 @@ south-park-ontology-in-sdlaf:isAncestorOf-rel-ancestorOf a owl:NamedIndividual ,
 south-park-ontology-in-sdlaf:hasAge-foaf-age a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "hasAge~foaf:age" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "hasAge~foaf:age" ;
-    south-park-ontology-in-sdlaf:property south-park-ontology-in-sdlaf:hasAge ;
+    south-park-ontology-in-sdlaf:property "hasAge" ;
     south-park-ontology-in-sdlaf:relation "rdfs:subPropertyOf" ;
     south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:foaf ;
     south-park-ontology-in-sdlaf:localName "age" ;

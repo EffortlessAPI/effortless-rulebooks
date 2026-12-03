@@ -2435,9 +2435,9 @@ export function loadVocabulariesRows(file: string): VocabulariesRow[] {
 export interface VocabularyLinksRow {
   /** Key: term~prefix:name. */
   vocabulary_link_id: string;
-  /** The class or individual of this ontology the link is about; blank when it is about a property. */
+  /** The class or individual of the ontology this links, by its name in the ontology (a class is a type field's TypeOf; an individual an Individuals row). */
   thing: string | null;
-  /** The property of this ontology the link is about; blank when it is about a thing. */
+  /** The property of the ontology this links, by its name in the ontology (a relationship table's or a field's OntologyLabel). */
   property: string | null;
   /** 'is' when the term IS the outside term: it is written with that IRI and no other. Otherwise the predicate that links it to the outside term: rdfs:subClassOf, owl:equivalentClass, rdfs:subPropertyOf or owl:equivalentProperty. */
   relation: string;
