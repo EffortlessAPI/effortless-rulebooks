@@ -33,11 +33,6 @@ ADDED = {
     (SP.isSpouseOf, RDF.type, OWL.IrreflexiveProperty),
     (SP.isFriendOf, RDF.type, OWL.IrreflexiveProperty),
     (EX.Person, OWL.disjointWith, EX.School),            # loop 2: nothing is both a person and a school
-    # The tool's own header and provenance (2026-12-03): which version this is, and which rulebook row each term came from.
-    (DCTERMS.title, RDF.type, OWL.AnnotationProperty),
-    (DCTERMS.description, RDF.type, OWL.AnnotationProperty),
-    (PROV.Entity, RDF.type, OWL.Class),
-    (PROV.wasDerivedFrom, RDF.type, OWL.AnnotationProperty),
     # Classes the town defines (2026-12-03): membership is concluded by a formula, never stated.
     (SP.Student, RDF.type, OWL.Class),               # Individuals.IsStudent: a person whose role is Student
     (SP.Student, RDFS.label, Literal("Student")),
@@ -83,8 +78,11 @@ def test_the_town_holds_her_whole_ontology():
     town = described(without_notes(town_graph()))
     comment, header = RDFS.comment, {OWL.versionIRI, OWL.versionInfo, DCTERMS.title, DCTERMS.description}
     # The file header says which tool wrote it and which version it is; those are the only lines allowed to differ.
-    only_hers = {t for t in hers - town if t[1] != comment and t[1] not in header}
-    only_town = {t for t in town - hers if t[1] != comment and t[1] not in header}
+    # So are the declarations of the header's and provenance's own vocabulary (dcterms, prov), which each writer
+    # declares as it uses them.
+    tooling = lambda t: t[1] == comment or t[1] in header or str(t[0]).startswith((str(DCTERMS), str(PROV)))
+    only_hers = {t for t in hers - town if not tooling(t)}
+    only_town = {t for t in town - hers if not tooling(t)}
     assert not only_hers, "her ontology says what the town model does not:\n  " + "\n  ".join(map(str, sorted(only_hers, key=str)))
     assert {t for t in only_town if not isinstance(t[0], tuple)} == ADDED, "the town says beyond her ontology:\n  " + "\n  ".join(map(str, sorted(only_town, key=str)))
     # Ontology loop 2 (2026-12-03): the cast are different people, one owl:AllDifferent; no other structure is added.

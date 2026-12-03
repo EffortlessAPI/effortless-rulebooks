@@ -505,7 +505,9 @@ class WhatTheModelCannotHoldIsSaid(unittest.TestCase):
                                    'rdfs:seeAlso <http://example.org/pages/fido> ; a owl:Thing .\n'
                                    '<http://example.org/zoo-town> owl:versionInfo "2" .\n', self.book)
         self.assertEqual(report["refused"], [])
-        self.assertEqual(len(report["ignored"]), 5, report["ignored"])
+        # Four: the ontology's own owl:versionInfo is the writer's header since rulebook-to-ontology v2026.12.03.1445
+        # (the version is the hash of the graph, written again on every export), so reading it back is not a loss.
+        self.assertEqual(len(report["ignored"]), 4, report["ignored"])
         self.assertEqual(report["changes"], {})
         self.assertEqual(of.canonical(back), of.canonical(self.book))
 
