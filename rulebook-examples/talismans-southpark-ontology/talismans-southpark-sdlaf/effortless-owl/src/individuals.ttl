@@ -3797,7 +3797,7 @@ south-park-ontology-in-sdlaf:tab-ontology a south-park-ontology-in-sdlaf:PageTex
 south-park-ontology-in-sdlaf:ontology-hint a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-hint" ;
     south-park-ontology-in-sdlaf:pageTextId "ontology-hint" ;
-    south-park-ontology-in-sdlaf:text "The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town's own ERBTables and ERBFields rows, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once." .
+    south-park-ontology-in-sdlaf:text "The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town's own rows about them, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once." .
 
 south-park-ontology-in-sdlaf:ontology-download-owl a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-download-owl" ;
@@ -3817,7 +3817,7 @@ south-park-ontology-in-sdlaf:ontology-terms-title a south-park-ontology-in-sdlaf
 south-park-ontology-in-sdlaf:ontology-terms-hint a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-terms-hint" ;
     south-park-ontology-in-sdlaf:pageTextId "ontology-terms-hint" ;
-    south-park-ontology-in-sdlaf:text "Each property and its axioms, as the tool wrote them from the town. One cell per individual makes a property functional; a relationship table makes a property, with what its ERBTables row says." .
+    south-park-ontology-in-sdlaf:text "Each property and its axioms, as the tool wrote them from the town. One cell per individual makes a property functional; a table of links, such as the parenthoods, makes a property, with what the model says it means." .
 
 south-park-ontology-in-sdlaf:ontology-worlds-title a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-worlds-title" ;
@@ -3907,7 +3907,7 @@ south-park-ontology-in-sdlaf:onto-from a south-park-ontology-in-sdlaf:PageTexts 
 south-park-ontology-in-sdlaf:onto-edit-hint a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "onto-edit-hint" ;
     south-park-ontology-in-sdlaf:pageTextId "onto-edit-hint" ;
-    south-park-ontology-in-sdlaf:text "To change what a table or field is in the ontology, edit its row of ERBTables or ERBFields under The whole model." .
+    south-park-ontology-in-sdlaf:text "To change what a table or a field means in the ontology, edit its row under The whole model." .
 
 south-park-ontology-in-sdlaf:world-open a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "world-open" ;
@@ -4431,7 +4431,7 @@ south-park-ontology-in-sdlaf:two-grades a south-park-ontology-in-sdlaf:WorldCase
     south-park-ontology-in-sdlaf:title "A new grade replaces the old one" ;
     south-park-ontology-in-sdlaf:question "What if Stan is put in grade 6?" ;
     south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"GradeLevelRecords\", \"values\": {\"GradeLevelRecordId\": \"Stan|hasGradeLevel|case-6\", \"Individual\": \"Stan\", \"GradeLevel\": 6, \"StatedSeq\": 999, \"IsOn\": true, \"Reasoning\": \"south-park\"}}]" ;
-    south-park-ontology-in-sdlaf:openWorldSays "Stan has grade 6, and his earlier grade is no longer stated: the town writes a person's latest grade only (CurrentBy, a row of ERBTables). That choice is made when the town is written out; the reasoner itself only adds." ;
+    south-park-ontology-in-sdlaf:openWorldSays "Stan has grade 6, and his earlier grade is no longer stated: the town writes a person's latest grade only (the model says so). That choice is made when the town is written out; the reasoner itself only adds." ;
     south-park-ontology-in-sdlaf:closedWorldSays "One current grade per person, so the check passes." ;
     south-park-ontology-in-sdlaf:lesson "Which value is current is a policy of the data you keep, applied before anything is reasoned over. Inside the ontology nothing is ever taken back, and one current value stays a check (sh:maxCount 1), never an OWL axiom." ;
     south-park-ontology-in-sdlaf:sortOrder 3 .
@@ -4440,7 +4440,7 @@ south-park-ontology-in-sdlaf:adding-never-retracts a south-park-ontology-in-sdla
     erb:key "adding-never-retracts" ;
     south-park-ontology-in-sdlaf:worldCaseId "adding-never-retracts" ;
     south-park-ontology-in-sdlaf:title "Adding a fact never takes one away" ;
-    south-park-ontology-in-sdlaf:question "What if somebody new, Butters, is stated to be Stan's friend?" ;
+    south-park-ontology-in-sdlaf:question "What if a new boy, Butters, moves to town, and is stated to be Stan's friend?" ;
     south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\"}}, {\"op\": \"insert\", \"table\": \"Friendships\", \"values\": {\"FriendshipId\": \"Butters|isFriendOf|Stan\", \"FriendA\": \"Butters\", \"FriendB\": \"Stan\", \"Reasoning\": \"south-park\"}}]" ;
     south-park-ontology-in-sdlaf:openWorldSays "Every earlier conclusion still holds, and a new one follows: Stan is Butters's friend, because friendship is symmetric." ;
     south-park-ontology-in-sdlaf:closedWorldSays "Every check that passed still passes." ;
@@ -4454,7 +4454,7 @@ south-park-ontology-in-sdlaf:disjoint-contradiction a south-park-ontology-in-sdl
     south-park-ontology-in-sdlaf:question "What if Randy is also stated as Stan's spouse?" ;
     south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Marriages\", \"values\": {\"MarriageId\": \"Randy|isSpouseOf|Stan\", \"PartnerA\": \"Randy\", \"PartnerB\": \"Stan\"}}]" ;
     south-park-ontology-in-sdlaf:openWorldSays "Inconsistent: isParentOf and isSpouseOf are disjoint, and Randy is now both to Stan." ;
-    south-park-ontology-in-sdlaf:closedWorldSays "No shape forbids it: a database would store the row." ;
+    south-park-ontology-in-sdlaf:closedWorldSays "No shape forbids it, so the checks pass. A traditional database might just store the row, but the rulebook itself does not make that choice." ;
     south-park-ontology-in-sdlaf:lesson "A contradiction is the one thing the open world can prove wrong; the closed-world checks only test the shape of each row." ;
     south-park-ontology-in-sdlaf:sortOrder 5 .
 
@@ -4462,7 +4462,7 @@ south-park-ontology-in-sdlaf:a-student-is-a-person a south-park-ontology-in-sdla
     erb:key "a-student-is-a-person" ;
     south-park-ontology-in-sdlaf:worldCaseId "a-student-is-a-person" ;
     south-park-ontology-in-sdlaf:title "A kind of a kind" ;
-    south-park-ontology-in-sdlaf:question "What if somebody new, Butters, is stated to be a Student?" ;
+    south-park-ontology-in-sdlaf:question "What if a new boy, Butters, moves to town, and all that is stated about him is that he is a Student?" ;
     south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\", \"IsAssertedStudent\": true}}]" ;
     south-park-ontology-in-sdlaf:openWorldSays "Butters is a Person too: a Student is a kind of Person (rdfs:subClassOf), and OWL 2 RL's subclass rule (cax-sco) concludes it." ;
     south-park-ontology-in-sdlaf:closedWorldSays "Nothing new to check: the rows hold only that Butters is a Student." ;

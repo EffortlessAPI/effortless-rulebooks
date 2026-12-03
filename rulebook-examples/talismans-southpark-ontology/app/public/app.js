@@ -296,10 +296,18 @@
     if (H) H.timing(P.pageMs);
   }
 
+  // Someone picked in the graph: the list of facts dims what the graph dims, the facts that do not touch them
+  // (owner, 2026-12-03: "ALL of the facts are still highlighted in the list of facts on the right").
+  function dimFacts() {
+    const touching = new Set(P.edges.filter((e) => e.subject_node_key === selected || e.object_node_key === selected).map((e) => e.statement_id));
+    for (const box of $('facts').querySelectorAll('input[data-fact]')) box.closest('li').classList.toggle('dim', !!selected && !touching.has(box.dataset.fact));
+  }
+
   function render(listsToo = true) {
     const info = drawGraph();
-    if (!listsToo) return;
+    if (!listsToo) return dimFacts();
     renderPanels(info);
+    dimFacts();
     renderTools();
     // The explainer: hover a value for its rule and witness (not in the picture beside another tab).
     if (!embed && window.EffortlessExplainer) {

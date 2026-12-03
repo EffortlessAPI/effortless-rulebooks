@@ -82,7 +82,8 @@ SUMMARY = "select summary, is_consistent from vw_reasoning"
 class AsHerPageStates(unittest.TestCase):
     def test_every_view_answers(self):
         views = [r[0] for r in sql("select table_name from information_schema.views where table_schema = 'public' and table_name like 'vw_%'")]
-        self.assertEqual(len(views), 17, views)   # one for each table, and the closure of the parenthood rows (the family tree as recorded)
+        tables = [k for k, v in json.loads(RULEBOOK.read_text()).items() if isinstance(v, dict) and "schema" in v and k != "__meta__"]
+        self.assertEqual(len(views), len(tables) + 1, views)   # one for each table, and the closure of the parenthood rows (the family tree as recorded)
         for v in views:
             sql(f"select * from {v}")
 
@@ -139,10 +140,13 @@ class TheRuleSwitches(unittest.TestCase):
         self.assertEqual(self.switched(chain_is_on=False), "10 stated facts, 6 conclusions, 0 contradictions")
         self.assertEqual(self.switched(domain_range_is_on=False), "10 stated facts, 7 conclusions, 0 contradictions")
 
-    def test_the_inverse_link_is_there_whatever_the_rule_says(self):
-        self.assertEqual(sql(f"{HER_FIVE_ON}; update reasoning set inverse_is_on = false; "
-                             f"select parent_count, is_child_of_fact_count from vw_individuals where individual_id = 'Stan'"),
-                         [["1", "0"]])
+    def test_the_parenthood_is_there_whatever_the_rule_says_and_the_parent_count_follows_the_rule(self):
+        # Owner, 2026-12-03: a card's count is what its card lists. Stan's parenthood row is there either way,
+        # but "Stan is child of Randy" holds only once the Inverse rule concludes it, and so does his parent count.
+        stan = ("select (select count(*) from vw_parenthoods where child = 'Stan'), parent_count "
+                "from vw_individuals where individual_id = 'Stan'")
+        self.assertEqual(sql(f"{HER_FIVE_ON}; update reasoning set inverse_is_on = false; {stan}"), [["1", "0"]])
+        self.assertEqual(sql(f"{HER_FIVE_ON}; {stan}"), [["1", "1"]])
 
     def test_a_parenthood_stated_from_the_childs_end(self):
         # Stan says he is Randy's child; nobody says Randy is Stan's parent. The Inverse rule concludes it,

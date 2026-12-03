@@ -182,3 +182,51 @@ test('the town: a property added in her ontology, and a value stated with it, sh
     await page.close();
   }
 });
+
+// Owner, 2026-12-03: "Stan shows 2 friends, but only lists 1 of them ... the count and the UI need to go together.
+// Stan doesn't have 2 friends if symmetry is not turned on - he only has 1." A card's count of a link is the number
+// of those links its card lists: the facts that hold from this individual's side, stated or concluded by a rule that
+// is on. (A friendship stated by the other person, or a parenthood read from the child's end, is not one of them
+// until the Symmetric or the Inverse rule concludes it.) Held on every card, with each rule off and then on.
+test('the town: a card counts exactly the links it lists, with each rule off and on', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
+  // Each count on a card, and the line of the card it counts.
+  const LINES = { FriendCount: 'is friend of', SpouseCount: 'is spouse of', ChildCount: 'is parent of', ParentCount: 'is child of',
+    SchoolCount: 'attends', GrandchildCount: 'is grandparent of', DescendantCount: 'is ancestor of' };
+  const mismatches = () => page.run(`(() => {
+    const LINES = ${JSON.stringify(LINES)}, out = [];
+    for (const card of document.querySelectorAll('#cards .person')) {
+      const tiles = {};
+      for (const dd of card.querySelectorAll('dl.tiles dd')) {
+        const cell = dd.querySelector('[data-er-dag]');   // the number, then the explainer's badge
+        tiles[cell.dataset.erDag.split('.')[1]] = parseInt(cell.firstChild.textContent, 10);
+      }
+      for (const [field, wording] of Object.entries(LINES)) {
+        const li = [...card.querySelectorAll('.facts li')].find((x) => x.querySelector('.wording')?.textContent === wording);
+        const listed = li ? li.querySelectorAll('.chip').length : 0;
+        const counted = tiles[field] ?? 0;
+        if (listed !== counted) out.push(card.dataset.id + ': ' + field + ' says ' + counted + ', the card lists ' + listed + ' under "' + wording + '"');
+      }
+    }
+    return out;
+  })()`);
+  const concluded = `document.querySelectorAll('#inferences li[data-light]').length`;
+  const tick = async (rule) => {
+    const before = await page.run(concluded);
+    await page.run(`document.querySelector('#rules input[data-rule="${rule}"]').click()`);
+    await page.until(`${concluded} !== ${before}`, `${rule} concludes something`);
+    await noError(page);
+  };
+  try {
+    await page.until(`document.querySelectorAll('#cards .person').length === 7`);
+    assert.deepEqual(await mismatches(), [], 'every rule off');
+    for (const rule of ['SymmetricIsOn', 'InverseIsOn', 'ChainIsOn', 'SubpropertyIsOn', 'TransitiveIsOn']) {
+      await tick(rule);
+      assert.deepEqual(await mismatches(), [], `after ${rule}`);
+    }
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
