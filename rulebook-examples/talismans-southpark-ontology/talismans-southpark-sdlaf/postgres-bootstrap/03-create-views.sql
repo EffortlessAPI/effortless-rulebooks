@@ -564,8 +564,8 @@ DROP VIEW IF EXISTS vw_vocabulary_links CASCADE;
 CREATE VIEW vw_vocabulary_links WITH (security_invoker = ON) AS
 SELECT
   t.vocabulary_link_id,                                                         -- Key: term~prefix:name.
-  t.thing,                                                                      -- The class or individual of this ontology the link is about; blank when it is about a property.
-  t.property,                                                                   -- The property of this ontology the link is about; blank when it is about a thing.
+  t.thing,                                                                      -- The class or individual of the ontology this links, by its name in the ontology (a class is a type field's TypeOf; an individual an Individuals row).
+  t.property,                                                                   -- The property of the ontology this links, by its name in the ontology (a relationship table's or a field's OntologyLabel).
   t.relation,                                                                   -- 'is' when the term IS the outside term: it is written with that IRI and no other. Otherwise the predicate that links it to the outside term: rdfs:subClassOf, owl:equivalentClass, rdfs:subPropertyOf or owl:equivalentProperty.
   t.vocabulary,                                                                 -- The outside vocabulary.
   t.local_name,                                                                 -- The outside term's name within its vocabulary.
