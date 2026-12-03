@@ -564,7 +564,8 @@ SELECT
   t.has_value,                                                                  -- rulebook-to-ontology column HasValue.
   t.some_values_from,                                                           -- rulebook-to-ontology column SomeValuesFrom.
   t.min_count_from,                                                             -- rulebook-to-ontology column MinCountFrom.
-  t.on_class                                                                    -- rulebook-to-ontology column OnClass.
+  t.on_class,                                                                   -- rulebook-to-ontology column OnClass.
+  t.disjoint_classes                                                            -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
 FROM erb_fields t;
 
 -- ----------------------------------------------------------------------------
