@@ -233,7 +233,7 @@ ul.rules li.rules-added { grid-column: 1 / -1; margin-top: 4px; padding-top: 8px
 /* The town as an ontology */
 .ontology-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 14px; }
 .terms .chip, .chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin: 2px 2px; font-size: 12px; }
-.chip.fx { border-color: var(--fx); color: var(--fx); }
+.chip.functional { border-color: var(--fx); color: var(--fx); }   /* never .fx: the explainer's dag.css owns it (a formula, monospace) */
 .chip.check { border-style: dashed; }
 .world-case { border-top: 1px solid var(--line); padding: 10px 0; }
 .two-worlds { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }

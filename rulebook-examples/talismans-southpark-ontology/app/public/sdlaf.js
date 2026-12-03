@@ -784,7 +784,7 @@
     const props = O.properties.filter((p) => p.PropertyKind !== 'type');
     $('ontology-terms').innerHTML = `<ul class="rows terms">${props.map((p) => {
       const chips = [chip(T(p.PropertyKind === 'object' ? 'onto-links' : 'onto-holds'))];
-      if (p.HasOneCurrentValue && !p.RecordKind) chips.push(chip(T('onto-functional'), 'fx'));
+      if (p.HasOneCurrentValue && !p.RecordKind) chips.push(chip(T('onto-functional'), 'functional'));
       if (p.HasOneCurrentValue && p.RecordKind) chips.push(chip(T('onto-one-current'), 'check'));
       if (p.IsSymmetric) chips.push(chip(T('onto-symmetric')));
       if (p.IsTransitive) chips.push(chip(T('onto-transitive')));
