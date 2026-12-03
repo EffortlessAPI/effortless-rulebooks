@@ -76,8 +76,21 @@ test('the town as an ontology, in the page: the tab draws the properties and a c
     assert.equal(await page.run(`document.querySelectorAll('#tab-ontology .fx').length`), 0, 'no chip carries the explainer\'s .fx class');
     assert.match(await page.run(`getComputedStyle(document.querySelector('#ontology-terms .chip.functional')).fontFamily`), /^(?!.*mono)/i, 'the functional chip is in the page\'s own type');
     assert.match(await page.run(`document.querySelector('#ontology-worlds').textContent`), /attends/);
+    // Owner, 2026-12-03: "remove the ERBTables from the owl presentation - and instead, frame it as just
+    // 'Parenthoods' - because for a person that's what it is." Where a property lives in the model, in its own words.
+    const fromOf = (property) => page.run(`[...document.querySelectorAll('#ontology-terms li')].find((li) => li.querySelector('b').textContent === '${property}')?.querySelector('.hint')?.textContent`);
+    assert.equal(await fromOf('isParentOf'), 'From: Parenthoods');
+    assert.equal(await fromOf('attends'), 'From: Enrollments');
+    assert.doesNotMatch(await page.run(`document.querySelector('#ontology-terms').textContent`), /ERBTables|ERBFields|relationship table/, 'no word about how the rulebook stores it');
     await page.run(`document.querySelector('[data-ask-case="disjoint-contradiction"]').click()`);
     await page.until(`/Inconsistent/.test(document.querySelector('[data-case-id="disjoint-contradiction"] .case-answer').textContent)`, 'the case says the town would be inconsistent');
+    // Owner, 2026-12-03: the closed world is a choice of the engine that reads the facts, never of the rulebook ("Not 'So a
+    // database would simply store the row' ... the rulebook itself doesn't make that choice"), and the tab frames the town
+    // in its own words, not in the names of the tables that store it.
+    const tab = await page.run(`document.querySelector('#tab-ontology').textContent`);
+    assert.doesNotMatch(tab, /ERBTables|ERBFields/, 'the tab never names the tables that store the model');
+    assert.doesNotMatch(tab, /a database would store/, 'the closed world is not said to be what a database is');
+    assert.match(await page.run(`document.querySelector('[data-case-id="disjoint-contradiction"] .case-answer').textContent`), /the rulebook itself does not make that choice/);
     assert.equal(await page.run(`document.getElementById('message').classList.contains('bad') ? document.getElementById('message').textContent : ''`), '', 'no error is shown');
   } finally {
     app.stop();

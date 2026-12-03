@@ -181,7 +181,7 @@ south-park-ontology-in-sdlaf:childCount a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:integer ;
     rdfs:label "ChildCount" ;
-    rdfs:comment "Parenthoods in which this individual is the parent, whichever end stated them." .
+    rdfs:comment "The is parent of links this individual's card lists: parenthoods in which it is the parent, stated that way, or concluded by the Inverse rule from an is child of." .
 
 south-park-ontology-in-sdlaf:childLabel a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Parenthoods ;
@@ -639,13 +639,7 @@ south-park-ontology-in-sdlaf:friendCount a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:integer ;
     rdfs:label "FriendCount" ;
-    rdfs:comment "Friends, whichever of the two stated the friendship." .
-
-south-park-ontology-in-sdlaf:friendStatedOnlyByOtherCount a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "FriendStatedOnlyByOtherCount" ;
-    rdfs:comment "Friendships only the other friend stated." .
+    rdfs:comment "The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it." .
 
 south-park-ontology-in-sdlaf:friendshipId a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Friendships ;
@@ -875,12 +869,6 @@ south-park-ontology-in-sdlaf:isAssertedStudent a owl:DatatypeProperty ;
     rdfs:label "IsAssertedStudent" ;
     rdfs:comment "Stated to be a Student: a class her ontology does not have, which the town says is a kind of Person (ERBFields). Read as an ontology, the subclass rule makes every Student a Person." .
 
-south-park-ontology-in-sdlaf:isChildOfFactCount a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "IsChildOfFactCount" ;
-    rdfs:comment "Her isChildOf facts about this individual that hold: stated, or concluded by the Inverse rule." .
-
 south-park-ontology-in-sdlaf:isComplete a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
     rdfs:range xsd:boolean ;
@@ -919,12 +907,6 @@ south-park-ontology-in-sdlaf:isCurrent a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsCurrent" .
 
-south-park-ontology-in-sdlaf:isFriendOfFactCount a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "IsFriendOfFactCount" ;
-    rdfs:comment "Her isFriendOf facts about this individual that hold." .
-
 south-park-ontology-in-sdlaf:isOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsOn" .
@@ -932,12 +914,6 @@ south-park-ontology-in-sdlaf:isOn a owl:DatatypeProperty ;
 south-park-ontology-in-sdlaf:isOnlyStatement a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsOnlyStatement" .
-
-south-park-ontology-in-sdlaf:isParentOfFactCount a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "IsParentOfFactCount" ;
-    rdfs:comment "Her isParentOf facts about this individual that hold: stated, or concluded by the Inverse rule." .
 
 south-park-ontology-in-sdlaf:isPending a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
@@ -980,12 +956,6 @@ south-park-ontology-in-sdlaf:isSchoolConcluded a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsSchoolConcluded" ;
     rdfs:comment "Concluded to be a School, with nobody having stated it." .
-
-south-park-ontology-in-sdlaf:isSpouseOfFactCount a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "IsSpouseOfFactCount" ;
-    rdfs:comment "Her isSpouseOf facts about this individual that hold." .
 
 south-park-ontology-in-sdlaf:isStated a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
@@ -1261,7 +1231,7 @@ south-park-ontology-in-sdlaf:parentCount a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:integer ;
     rdfs:label "ParentCount" ;
-    rdfs:comment "Parenthoods in which this individual is the child, whichever end stated them." .
+    rdfs:comment "The is child of links this individual's card lists: parenthoods in which it is the child, stated that way, or concluded by the Inverse rule from an is parent of. A parenthood stated only as is parent of is not counted here until the Inverse rule is on." .
 
 south-park-ontology-in-sdlaf:parentIsSpouseOfChild a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Parenthoods ;
@@ -1507,13 +1477,7 @@ south-park-ontology-in-sdlaf:spouseCount a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:integer ;
     rdfs:label "SpouseCount" ;
-    rdfs:comment "Spouses, whichever partner stated the marriage." .
-
-south-park-ontology-in-sdlaf:spouseStatedOnlyByOtherCount a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "SpouseStatedOnlyByOtherCount" ;
-    rdfs:comment "Marriages only the other partner stated." .
+    rdfs:comment "The is spouse of links this individual's card lists: the marriages it stated, and those stated by the other partner that the Symmetric rule concludes for it." .
 
 south-park-ontology-in-sdlaf:startField a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
@@ -5694,7 +5658,7 @@ south-park-ontology-in-sdlaf:tab-ontology a owl:NamedIndividual , south-park-ont
 south-park-ontology-in-sdlaf:ontology-hint a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-hint" ;
     south-park-ontology-in-sdlaf:pageTextId "ontology-hint" ;
-    south-park-ontology-in-sdlaf:text "The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town's own ERBTables and ERBFields rows, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once." .
+    south-park-ontology-in-sdlaf:text "The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town's own rows about them, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once." .
 
 south-park-ontology-in-sdlaf:ontology-download-owl a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-download-owl" ;
@@ -5714,7 +5678,7 @@ south-park-ontology-in-sdlaf:ontology-terms-title a owl:NamedIndividual , south-
 south-park-ontology-in-sdlaf:ontology-terms-hint a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-terms-hint" ;
     south-park-ontology-in-sdlaf:pageTextId "ontology-terms-hint" ;
-    south-park-ontology-in-sdlaf:text "Each property and its axioms, as the tool wrote them from the town. One cell per individual makes a property functional; a relationship table makes a property, with what its ERBTables row says." .
+    south-park-ontology-in-sdlaf:text "Each property and its axioms, as the tool wrote them from the town. One cell per individual makes a property functional; a table of links, such as the parenthoods, makes a property, with what the model says it means." .
 
 south-park-ontology-in-sdlaf:ontology-worlds-title a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-worlds-title" ;
@@ -5804,7 +5768,7 @@ south-park-ontology-in-sdlaf:onto-from a owl:NamedIndividual , south-park-ontolo
 south-park-ontology-in-sdlaf:onto-edit-hint a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "onto-edit-hint" ;
     south-park-ontology-in-sdlaf:pageTextId "onto-edit-hint" ;
-    south-park-ontology-in-sdlaf:text "To change what a table or field is in the ontology, edit its row of ERBTables or ERBFields under The whole model." .
+    south-park-ontology-in-sdlaf:text "To change what a table or a field means in the ontology, edit its row under The whole model." .
 
 south-park-ontology-in-sdlaf:world-open a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "world-open" ;
@@ -6326,7 +6290,7 @@ south-park-ontology-in-sdlaf:two-grades a owl:NamedIndividual , south-park-ontol
     south-park-ontology-in-sdlaf:title "A new grade replaces the old one" ;
     south-park-ontology-in-sdlaf:question "What if Stan is put in grade 6?" ;
     south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"GradeLevelRecords\", \"values\": {\"GradeLevelRecordId\": \"Stan|hasGradeLevel|case-6\", \"Individual\": \"Stan\", \"GradeLevel\": 6, \"StatedSeq\": 999, \"IsOn\": true, \"Reasoning\": \"south-park\"}}]" ;
-    south-park-ontology-in-sdlaf:openWorldSays "Stan has grade 6, and his earlier grade is no longer stated: the town writes a person's latest grade only (CurrentBy, a row of ERBTables). That choice is made when the town is written out; the reasoner itself only adds." ;
+    south-park-ontology-in-sdlaf:openWorldSays "Stan has grade 6, and his earlier grade is no longer stated: the town writes a person's latest grade only (the model says so). That choice is made when the town is written out; the reasoner itself only adds." ;
     south-park-ontology-in-sdlaf:closedWorldSays "One current grade per person, so the check passes." ;
     south-park-ontology-in-sdlaf:lesson "Which value is current is a policy of the data you keep, applied before anything is reasoned over. Inside the ontology nothing is ever taken back, and one current value stays a check (sh:maxCount 1), never an OWL axiom." ;
     south-park-ontology-in-sdlaf:sortOrder 3 .
@@ -6335,7 +6299,7 @@ south-park-ontology-in-sdlaf:adding-never-retracts a owl:NamedIndividual , south
     erb:key "adding-never-retracts" ;
     south-park-ontology-in-sdlaf:worldCaseId "adding-never-retracts" ;
     south-park-ontology-in-sdlaf:title "Adding a fact never takes one away" ;
-    south-park-ontology-in-sdlaf:question "What if somebody new, Butters, is stated to be Stan's friend?" ;
+    south-park-ontology-in-sdlaf:question "What if a new boy, Butters, moves to town, and is stated to be Stan's friend?" ;
     south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\"}}, {\"op\": \"insert\", \"table\": \"Friendships\", \"values\": {\"FriendshipId\": \"Butters|isFriendOf|Stan\", \"FriendA\": \"Butters\", \"FriendB\": \"Stan\", \"Reasoning\": \"south-park\"}}]" ;
     south-park-ontology-in-sdlaf:openWorldSays "Every earlier conclusion still holds, and a new one follows: Stan is Butters's friend, because friendship is symmetric." ;
     south-park-ontology-in-sdlaf:closedWorldSays "Every check that passed still passes." ;
@@ -6349,7 +6313,7 @@ south-park-ontology-in-sdlaf:disjoint-contradiction a owl:NamedIndividual , sout
     south-park-ontology-in-sdlaf:question "What if Randy is also stated as Stan's spouse?" ;
     south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Marriages\", \"values\": {\"MarriageId\": \"Randy|isSpouseOf|Stan\", \"PartnerA\": \"Randy\", \"PartnerB\": \"Stan\"}}]" ;
     south-park-ontology-in-sdlaf:openWorldSays "Inconsistent: isParentOf and isSpouseOf are disjoint, and Randy is now both to Stan." ;
-    south-park-ontology-in-sdlaf:closedWorldSays "No shape forbids it: a database would store the row." ;
+    south-park-ontology-in-sdlaf:closedWorldSays "No shape forbids it, so the checks pass. A traditional database might just store the row, but the rulebook itself does not make that choice." ;
     south-park-ontology-in-sdlaf:lesson "A contradiction is the one thing the open world can prove wrong; the closed-world checks only test the shape of each row." ;
     south-park-ontology-in-sdlaf:sortOrder 5 .
 
@@ -6357,7 +6321,7 @@ south-park-ontology-in-sdlaf:a-student-is-a-person a owl:NamedIndividual , south
     erb:key "a-student-is-a-person" ;
     south-park-ontology-in-sdlaf:worldCaseId "a-student-is-a-person" ;
     south-park-ontology-in-sdlaf:title "A kind of a kind" ;
-    south-park-ontology-in-sdlaf:question "What if somebody new, Butters, is stated to be a Student?" ;
+    south-park-ontology-in-sdlaf:question "What if a new boy, Butters, moves to town, and all that is stated about him is that he is a Student?" ;
     south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\", \"IsAssertedStudent\": true}}]" ;
     south-park-ontology-in-sdlaf:openWorldSays "Butters is a Person too: a Student is a kind of Person (rdfs:subClassOf), and OWL 2 RL's subclass rule (cax-sco) concludes it." ;
     south-park-ontology-in-sdlaf:closedWorldSays "Nothing new to check: the rows hold only that Butters is a Student." ;

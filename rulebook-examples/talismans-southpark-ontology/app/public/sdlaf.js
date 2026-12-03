@@ -791,7 +791,10 @@
       for (const a of axiomsOf(p.PropertyId)) chips.push(chip(T(`onto-${a.Kind}`, { first: label(a.First), second: label(a.Second) })));
       if (p.DomainClass) chips.push(chip(T('onto-domain', { class: p.DomainClass })));
       if (p.RangeClass) chips.push(chip(T('onto-range', { class: p.RangeClass })));
-      const from = Object.entries(O.from).filter(([term]) => term.endsWith(`:${p.PropertyId}`)).flatMap(([, f]) => f);
+      // Where the model holds it, in the model's own words (Parenthoods), from the patterns: the tool's own note says
+      // which ERBTables row it read, which is how the rulebook stores it, not what it is (owner, 2026-12-03).
+      const from = [...new Set(V.patterns.filter((f) => f.Property === p.PropertyId && ['link', 'record', 'attribute', 'conclusion'].includes(f.Kind))
+        .map((f) => (f.Kind === 'attribute' ? `${words(f.TableName)}: ${words(f.ObjectField).toLowerCase()}` : words(f.TableName))))];
       return `<li><b>${esc(p.PropertyId)}</b> ${chips.join(' ')}${from.length ? `<div class="hint">${esc(T('onto-from', { from: from.join('; ') }))}</div>` : ''}</li>`;
     }).join('')}</ul><p class="hint">${esc(T('onto-edit-hint'))}</p>`;
     const r = O.reading;
