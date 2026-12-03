@@ -26,9 +26,13 @@ EX = Namespace("https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.s
 # What the town says beyond her ontology, and why.
 ADDED = {
     (SP.hasAge, RDF.type, OWL.FunctionalProperty),   # one cell per individual: one age
-    (SP.Student, RDF.type, OWL.Class),               # a class the town adds (Individuals.IsAssertedStudent)
+    # Classes the town defines (2026-12-03): membership is concluded by a formula, never stated.
+    (SP.Student, RDF.type, OWL.Class),               # Individuals.IsStudent: a person whose role is Student
     (SP.Student, RDFS.label, Literal("Student")),
-    (SP.Student, RDFS.subClassOf, EX.Person),        # ...which it says is a kind of her Person
+    (SP.BigSchool, RDF.type, OWL.Class),             # Individuals.IsBigSchool: more students than the town's setting
+    (SP.BigSchool, RDFS.label, Literal("BigSchool")),
+    (SP.BigSchoolStudent, RDF.type, OWL.Class),      # Individuals.AttendsBigSchool
+    (SP.BigSchoolStudent, RDFS.label, Literal("BigSchoolStudent")),
 }
 
 

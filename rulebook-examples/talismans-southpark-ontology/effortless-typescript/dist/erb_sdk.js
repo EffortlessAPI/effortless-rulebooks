@@ -1835,7 +1835,7 @@ export const erbTables = [
         aggregations: [
             { field: "count_of_links", op: "COUNTIFS", table: "vocabulary_links", criteria: [{ range: "vocabulary", kind: "field", field: "vocabulary_id" }] },
         ] },
-    { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 18, fields: vocabularyLinksFieldTypes,
+    { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 17, fields: vocabularyLinksFieldTypes,
         columns: { vocabulary_link_id: "VocabularyLinkId", thing: "Thing", property: "Property", relation: "Relation", vocabulary: "Vocabulary", local_name: "LocalName", sort_order: "SortOrder", namespace: "Namespace", thing_label: "ThingLabel", property_label: "PropertyLabel", iri: "Iri", curie: "Curie", term_label: "TermLabel", name: "Name" },
         stored: ["vocabulary_link_id", "thing", "property", "relation", "vocabulary", "local_name", "sort_order"],
         compute: (row) => computeVocabularyLinks(row),

@@ -2503,7 +2503,7 @@ talismans-south-park-ontology-explainer:VocabularyLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:vocabulary ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:Person-explainer-Person talismans-south-park-ontology-explainer:School-explainer-School talismans-south-park-ontology-explainer:Stan-explainer-Stan talismans-south-park-ontology-explainer:SouthParkElementary-explainer-SouthParkElementary talismans-south-park-ontology-explainer:hasRole-explainer-hasRole talismans-south-park-ontology-explainer:hasGradeLevel-explainer-hasGradeLevel talismans-south-park-ontology-explainer:attends-explainer-attends talismans-south-park-ontology-explainer:Person-schema-Person talismans-south-park-ontology-explainer:Person-foaf-Person talismans-south-park-ontology-explainer:School-schema-School talismans-south-park-ontology-explainer:isParentOf-schema-children talismans-south-park-ontology-explainer:isChildOf-schema-parent talismans-south-park-ontology-explainer:isSpouseOf-schema-spouse talismans-south-park-ontology-explainer:isSpouseOf-rel-spouseOf talismans-south-park-ontology-explainer:isFriendOf-foaf-knows talismans-south-park-ontology-explainer:isFriendOf-rel-friendOf talismans-south-park-ontology-explainer:isAncestorOf-rel-ancestorOf talismans-south-park-ontology-explainer:hasAge-foaf-age ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:Person-explainer-Person talismans-south-park-ontology-explainer:School-explainer-School talismans-south-park-ontology-explainer:Stan-explainer-Stan talismans-south-park-ontology-explainer:SouthParkElementary-explainer-SouthParkElementary talismans-south-park-ontology-explainer:hasRole-explainer-hasRole talismans-south-park-ontology-explainer:hasGradeLevel-explainer-hasGradeLevel talismans-south-park-ontology-explainer:attends-explainer-attends talismans-south-park-ontology-explainer:Person-schema-Person talismans-south-park-ontology-explainer:Person-foaf-Person talismans-south-park-ontology-explainer:School-schema-School talismans-south-park-ontology-explainer:isParentOf-schema-children talismans-south-park-ontology-explainer:isChildOf-schema-parent talismans-south-park-ontology-explainer:isSpouseOf-schema-spouse talismans-south-park-ontology-explainer:isSpouseOf-rel-spouseOf talismans-south-park-ontology-explainer:isFriendOf-foaf-knows talismans-south-park-ontology-explainer:isFriendOf-rel-friendOf talismans-south-park-ontology-explainer:hasAge-foaf-age ) .
 
 # ============================================================================
 # The rows
@@ -12355,7 +12355,7 @@ talismans-south-park-ontology-explainer:incomplete-note a owl:NamedIndividual , 
 talismans-south-park-ontology-explainer:rules-added-note a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "rules-added-note" ;
     talismans-south-park-ontology-explainer:pageTextId "rules-added-note" ;
-    talismans-south-park-ontology-explainer:text "Two more rules, added by this rebuild. Her page has the five above." .
+    talismans-south-park-ontology-explainer:text "Three more rules, added by this rebuild. Her page has the five above." .
 
 talismans-south-park-ontology-explainer:focus-descendants a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "focus-descendants" ;
@@ -18138,15 +18138,6 @@ talismans-south-park-ontology-explainer:isFriendOf-rel-friendOf a owl:NamedIndiv
     talismans-south-park-ontology-explainer:vocabulary talismans-south-park-ontology-explainer:rel ;
     talismans-south-park-ontology-explainer:localName "friendOf" ;
     talismans-south-park-ontology-explainer:sortOrder 16 .
-
-talismans-south-park-ontology-explainer:isAncestorOf-rel-ancestorOf a owl:NamedIndividual , talismans-south-park-ontology-explainer:VocabularyLinks ;
-    erb:key "isAncestorOf~rel:ancestorOf" ;
-    talismans-south-park-ontology-explainer:vocabularyLinkId "isAncestorOf~rel:ancestorOf" ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
-    talismans-south-park-ontology-explainer:relation "rdfs:subPropertyOf" ;
-    talismans-south-park-ontology-explainer:vocabulary talismans-south-park-ontology-explainer:rel ;
-    talismans-south-park-ontology-explainer:localName "ancestorOf" ;
-    talismans-south-park-ontology-explainer:sortOrder 17 .
 
 talismans-south-park-ontology-explainer:hasAge-foaf-age a owl:NamedIndividual , talismans-south-park-ontology-explainer:VocabularyLinks ;
     erb:key "hasAge~foaf:age" ;

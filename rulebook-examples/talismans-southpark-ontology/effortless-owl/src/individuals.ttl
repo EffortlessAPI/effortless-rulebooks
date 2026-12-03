@@ -9849,7 +9849,7 @@ talismans-south-park-ontology-explainer:incomplete-note a talismans-south-park-o
 talismans-south-park-ontology-explainer:rules-added-note a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "rules-added-note" ;
     talismans-south-park-ontology-explainer:pageTextId "rules-added-note" ;
-    talismans-south-park-ontology-explainer:text "Two more rules, added by this rebuild. Her page has the five above." .
+    talismans-south-park-ontology-explainer:text "Three more rules, added by this rebuild. Her page has the five above." .
 
 talismans-south-park-ontology-explainer:focus-descendants a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "focus-descendants" ;
@@ -15640,15 +15640,6 @@ talismans-south-park-ontology-explainer:isFriendOf-rel-friendOf a talismans-sout
     talismans-south-park-ontology-explainer:vocabulary talismans-south-park-ontology-explainer:rel ;
     talismans-south-park-ontology-explainer:localName "friendOf" ;
     talismans-south-park-ontology-explainer:sortOrder 16 .
-
-talismans-south-park-ontology-explainer:isAncestorOf-rel-ancestorOf a talismans-south-park-ontology-explainer:VocabularyLinks ;
-    erb:key "isAncestorOf~rel:ancestorOf" ;
-    talismans-south-park-ontology-explainer:vocabularyLinkId "isAncestorOf~rel:ancestorOf" ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
-    talismans-south-park-ontology-explainer:relation "rdfs:subPropertyOf" ;
-    talismans-south-park-ontology-explainer:vocabulary talismans-south-park-ontology-explainer:rel ;
-    talismans-south-park-ontology-explainer:localName "ancestorOf" ;
-    talismans-south-park-ontology-explainer:sortOrder 17 .
 
 talismans-south-park-ontology-explainer:hasAge-foaf-age a talismans-south-park-ontology-explainer:VocabularyLinks ;
     erb:key "hasAge~foaf:age" ;

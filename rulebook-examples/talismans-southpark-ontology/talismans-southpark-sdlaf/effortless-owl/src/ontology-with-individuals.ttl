@@ -161,6 +161,28 @@ south-park-ontology-in-sdlaf:ancestryPathId a owl:DatatypeProperty ;
     rdfs:label "AncestryPathId" ;
     rdfs:comment "Key of the candidate: the upper ancestry then the lower one." .
 
+south-park-ontology-in-sdlaf:attendsBigSchool a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "AttendsBigSchool" ;
+    rdfs:comment "Attends at least one big school." .
+
+south-park-ontology-in-sdlaf:bigSchoolEnrollmentCount a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
+    rdfs:range xsd:integer ;
+    rdfs:label "BigSchoolEnrollmentCount" ;
+    rdfs:comment "How many big schools this individual attends." .
+
+south-park-ontology-in-sdlaf:bigSchoolMinStudents a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "BigSchoolMinStudents" ;
+    rdfs:comment "The fewest students a big school has: one more than the setting. The ontology's definition of BigSchool reads it (at least this many attend)." .
+
+south-park-ontology-in-sdlaf:bigSchoolMoreThan a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "BigSchoolMoreThan" .
+
 south-park-ontology-in-sdlaf:chainIsOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "ChainIsOn" .
@@ -242,6 +264,18 @@ south-park-ontology-in-sdlaf:countOfAncestorsThroughOthers a owl:DatatypePropert
     rdfs:range xsd:integer ;
     rdfs:label "CountOfAncestorsThroughOthers" ;
     rdfs:comment "Ancestors the Transitive rule concludes: an ancestor of an ancestor." .
+
+south-park-ontology-in-sdlaf:countOfAxiomViolations a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "CountOfAxiomViolations" ;
+    rdfs:comment "What the ontology's own axioms forbid and the rows state anyway: self links, parenthoods both ways, a person that is a school. Her explainer refuses a self link without a word; here it is counted." .
+
+south-park-ontology-in-sdlaf:countOfBigSchools a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "CountOfBigSchools" ;
+    rdfs:comment "How many big schools the town has." .
 
 south-park-ontology-in-sdlaf:countOfChildOfConclusions a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
@@ -375,6 +409,18 @@ south-park-ontology-in-sdlaf:countOfPersonConclusions a owl:DatatypeProperty ;
     rdfs:label "CountOfPersonConclusions" ;
     rdfs:comment "Individuals concluded (not asserted) to be a Person." .
 
+south-park-ontology-in-sdlaf:countOfPersonSchools a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "CountOfPersonSchools" ;
+    rdfs:comment "Individuals that are both a person and a school." .
+
+south-park-ontology-in-sdlaf:countOfReversedParenthoods a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "CountOfReversedParenthoods" ;
+    rdfs:comment "Parenthoods that run both ways between two people." .
+
 south-park-ontology-in-sdlaf:countOfRoleRecords a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:integer ;
@@ -392,6 +438,24 @@ south-park-ontology-in-sdlaf:countOfSchools a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfSchools" ;
     rdfs:comment "Individuals known to be a School, asserted or concluded." .
+
+south-park-ontology-in-sdlaf:countOfSelfFriendships a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "CountOfSelfFriendships" ;
+    rdfs:comment "Friendships of someone with themselves." .
+
+south-park-ontology-in-sdlaf:countOfSelfMarriages a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "CountOfSelfMarriages" ;
+    rdfs:comment "Marriages of someone with themselves." .
+
+south-park-ontology-in-sdlaf:countOfSelfParenthoods a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "CountOfSelfParenthoods" ;
+    rdfs:comment "Parenthoods of someone with themselves." .
 
 south-park-ontology-in-sdlaf:countOfStatedAncestries a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
@@ -729,6 +793,12 @@ south-park-ontology-in-sdlaf:hasRole a owl:DatatypeProperty ;
     rdfs:label "HasRole" ;
     rdfs:comment "A hasRole value is in effect: the latest record is switched on. Switching the latest one off does not bring an earlier one back." .
 
+south-park-ontology-in-sdlaf:hasValue a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:string ;
+    rdfs:label "HasValue" ;
+    rdfs:comment "rulebook-to-ontology column HasValue." .
+
 south-park-ontology-in-sdlaf:height a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Portraits ;
     rdfs:range xsd:integer ;
@@ -829,6 +899,12 @@ south-park-ontology-in-sdlaf:individualLatestSeq a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "IndividualLatestSeq" .
 
+south-park-ontology-in-sdlaf:intersectionOf a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:string ;
+    rdfs:label "IntersectionOf" ;
+    rdfs:comment "rulebook-to-ontology column IntersectionOf." .
+
 south-park-ontology-in-sdlaf:inverseIsOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "InverseIsOn" .
@@ -863,11 +939,17 @@ south-park-ontology-in-sdlaf:isAssertedSchool a owl:DatatypeProperty ;
     rdfs:label "IsAssertedSchool" ;
     rdfs:comment "Stated: this individual is a School (her isA School)." .
 
-south-park-ontology-in-sdlaf:isAssertedStudent a owl:DatatypeProperty ;
+south-park-ontology-in-sdlaf:isAsymmetric a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsAsymmetric" ;
+    rdfs:comment "rulebook-to-ontology column IsAsymmetric." .
+
+south-park-ontology-in-sdlaf:isBigSchool a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:boolean ;
-    rdfs:label "IsAssertedStudent" ;
-    rdfs:comment "Stated to be a Student: a class her ontology does not have, which the town says is a kind of Person (ERBFields). Read as an ontology, the subclass rule makes every Student a Person." .
+    rdfs:label "IsBigSchool" ;
+    rdfs:comment "A big school: a school with more students than the town's setting. Open world: TRUE, or not known." .
 
 south-park-ontology-in-sdlaf:isComplete a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
@@ -895,7 +977,7 @@ south-park-ontology-in-sdlaf:isConsistent a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsConsistent" ;
-    rdfs:comment "No contradiction is found." .
+    rdfs:comment "No contradiction of her disjoint rule, and nothing the ontology's axioms forbid." .
 
 south-park-ontology-in-sdlaf:isContradiction a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Parenthoods ;
@@ -906,6 +988,12 @@ south-park-ontology-in-sdlaf:isContradiction a owl:DatatypeProperty ;
 south-park-ontology-in-sdlaf:isCurrent a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsCurrent" .
+
+south-park-ontology-in-sdlaf:isIrreflexive a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsIrreflexive" ;
+    rdfs:comment "rulebook-to-ontology column IsIrreflexive." .
 
 south-park-ontology-in-sdlaf:isOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
@@ -927,6 +1015,12 @@ south-park-ontology-in-sdlaf:isPerson a owl:DatatypeProperty ;
     rdfs:label "IsPerson" ;
     rdfs:comment "Known to be a Person: asserted or concluded. Not known otherwise (never false)." .
 
+south-park-ontology-in-sdlaf:isPersonAndSchool a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsPersonAndSchool" ;
+    rdfs:comment "A contradiction: nothing is both a person and a school (the classes are disjoint)." .
+
 south-park-ontology-in-sdlaf:isPersonByDomain a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:boolean ;
@@ -938,6 +1032,12 @@ south-park-ontology-in-sdlaf:isPersonConcluded a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsPersonConcluded" ;
     rdfs:comment "Concluded to be a Person, with nobody having stated it." .
+
+south-park-ontology-in-sdlaf:isReversed a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Parenthoods ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsReversed" ;
+    rdfs:comment "A contradiction: two people cannot each be the other's parent (isParentOf is asymmetric)." .
 
 south-park-ontology-in-sdlaf:isSchool a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
@@ -957,6 +1057,10 @@ south-park-ontology-in-sdlaf:isSchoolConcluded a owl:DatatypeProperty ;
     rdfs:label "IsSchoolConcluded" ;
     rdfs:comment "Concluded to be a School, with nobody having stated it." .
 
+south-park-ontology-in-sdlaf:isSelfLink a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsSelfLink" .
+
 south-park-ontology-in-sdlaf:isStated a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
     rdfs:range xsd:boolean ;
@@ -974,6 +1078,12 @@ south-park-ontology-in-sdlaf:isStatedAsParentOf a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsStatedAsParentOf" ;
     rdfs:comment "Stated from the parent's end (her isParentOf)." .
+
+south-park-ontology-in-sdlaf:isStudent a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsStudent" ;
+    rdfs:comment "A student: a person whose role in effect is Student. In the ontology, Student is defined as exactly that (Person and hasRole value \"Student\")." .
 
 south-park-ontology-in-sdlaf:isSymmetric a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
@@ -1117,6 +1227,12 @@ south-park-ontology-in-sdlaf:middleLabel a owl:DatatypeProperty ;
     rdfs:label "MiddleLabel" ;
     rdfs:comment "The name of the one in the middle." .
 
+south-park-ontology-in-sdlaf:minCountFrom a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:string ;
+    rdfs:label "MinCountFrom" ;
+    rdfs:comment "rulebook-to-ontology column MinCountFrom." .
+
 south-park-ontology-in-sdlaf:mirrorHolds a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "MirrorHolds" .
@@ -1166,6 +1282,24 @@ south-park-ontology-in-sdlaf:objectText a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "ObjectText" ;
     rdfs:comment "The object's key, or the value." .
+
+south-park-ontology-in-sdlaf:onClass a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:string ;
+    rdfs:label "OnClass" ;
+    rdfs:comment "rulebook-to-ontology column OnClass." .
+
+south-park-ontology-in-sdlaf:onInverse a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "OnInverse" ;
+    rdfs:comment "rulebook-to-ontology column OnInverse." .
+
+south-park-ontology-in-sdlaf:onProperty a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:string ;
+    rdfs:label "OnProperty" ;
+    rdfs:comment "rulebook-to-ontology column OnProperty." .
 
 south-park-ontology-in-sdlaf:ontologyLabel a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
@@ -1407,6 +1541,12 @@ south-park-ontology-in-sdlaf:reverseKey a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "ReverseKey" .
 
+south-park-ontology-in-sdlaf:reverseRowCount a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Parenthoods ;
+    rdfs:range xsd:integer ;
+    rdfs:label "ReverseRowCount" ;
+    rdfs:comment "How many parenthoods run the other way between the same two people and hold as parent of." .
+
 south-park-ontology-in-sdlaf:reverseStatedCount a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "ReverseStatedCount" .
@@ -1420,6 +1560,12 @@ south-park-ontology-in-sdlaf:roleRecordId a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "RoleRecordId" ;
     rdfs:comment "Key of the record: individual|hasRole|when it was stated." .
+
+south-park-ontology-in-sdlaf:rowsAreDistinct a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "RowsAreDistinct" ;
+    rdfs:comment "rulebook-to-ontology column RowsAreDistinct." .
 
 south-park-ontology-in-sdlaf:rule a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
@@ -1439,6 +1585,12 @@ south-park-ontology-in-sdlaf:schoolCount a owl:DatatypeProperty ;
     rdfs:label "SchoolCount" ;
     rdfs:comment "Places this individual attends." .
 
+south-park-ontology-in-sdlaf:schoolIsBig a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Enrollments ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "SchoolIsBig" ;
+    rdfs:comment "Whether the school attended is a big school." .
+
 south-park-ontology-in-sdlaf:schoolLabel a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Enrollments ;
     rdfs:range xsd:string ;
@@ -1450,6 +1602,12 @@ south-park-ontology-in-sdlaf:seqField a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "SeqField" ;
     rdfs:comment "The field holding when it was stated (record, other), or the candidate's number (pairs)." .
+
+south-park-ontology-in-sdlaf:someValuesFrom a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:string ;
+    rdfs:label "SomeValuesFrom" ;
+    rdfs:comment "rulebook-to-ontology column SomeValuesFrom." .
 
 south-park-ontology-in-sdlaf:sortOrder a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
@@ -1747,7 +1905,7 @@ south-park-ontology-in-sdlaf:AncestryPaths
 south-park-ontology-in-sdlaf:ERBFields
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Individuals.Label south-park-ontology-in-sdlaf:Individuals.IsAssertedPerson south-park-ontology-in-sdlaf:Individuals.IsAssertedSchool south-park-ontology-in-sdlaf:Individuals.Age south-park-ontology-in-sdlaf:Individuals.Portrait south-park-ontology-in-sdlaf:Individuals.SortOrder south-park-ontology-in-sdlaf:Individuals.Reasoning south-park-ontology-in-sdlaf:Individuals.IsAssertedStudent ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Individuals.Label south-park-ontology-in-sdlaf:Individuals.IsAssertedPerson south-park-ontology-in-sdlaf:Individuals.IsAssertedSchool south-park-ontology-in-sdlaf:Individuals.Age south-park-ontology-in-sdlaf:Individuals.Portrait south-park-ontology-in-sdlaf:Individuals.SortOrder south-park-ontology-in-sdlaf:Individuals.Reasoning south-park-ontology-in-sdlaf:Individuals.IsStudent south-park-ontology-in-sdlaf:Individuals.IsBigSchool south-park-ontology-in-sdlaf:Individuals.AttendsBigSchool ) .
 
 south-park-ontology-in-sdlaf:ERBTables
     owl:hasKey ( erb:key ) .
@@ -1853,7 +2011,7 @@ south-park-ontology-in-sdlaf:VocabularyLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:vocabulary ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Person-explainer-Person south-park-ontology-in-sdlaf:School-explainer-School south-park-ontology-in-sdlaf:Stan-explainer-Stan south-park-ontology-in-sdlaf:SouthParkElementary-explainer-SouthParkElementary south-park-ontology-in-sdlaf:hasRole-explainer-hasRole south-park-ontology-in-sdlaf:hasGradeLevel-explainer-hasGradeLevel south-park-ontology-in-sdlaf:attends-explainer-attends south-park-ontology-in-sdlaf:Person-schema-Person south-park-ontology-in-sdlaf:Person-foaf-Person south-park-ontology-in-sdlaf:School-schema-School south-park-ontology-in-sdlaf:isParentOf-schema-children south-park-ontology-in-sdlaf:isChildOf-schema-parent south-park-ontology-in-sdlaf:isSpouseOf-schema-spouse south-park-ontology-in-sdlaf:isSpouseOf-rel-spouseOf south-park-ontology-in-sdlaf:isFriendOf-foaf-knows south-park-ontology-in-sdlaf:isFriendOf-rel-friendOf south-park-ontology-in-sdlaf:isAncestorOf-rel-ancestorOf south-park-ontology-in-sdlaf:hasAge-foaf-age ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Person-explainer-Person south-park-ontology-in-sdlaf:School-explainer-School south-park-ontology-in-sdlaf:Stan-explainer-Stan south-park-ontology-in-sdlaf:SouthParkElementary-explainer-SouthParkElementary south-park-ontology-in-sdlaf:hasRole-explainer-hasRole south-park-ontology-in-sdlaf:hasGradeLevel-explainer-hasGradeLevel south-park-ontology-in-sdlaf:attends-explainer-attends south-park-ontology-in-sdlaf:Person-schema-Person south-park-ontology-in-sdlaf:Person-foaf-Person south-park-ontology-in-sdlaf:School-schema-School south-park-ontology-in-sdlaf:isParentOf-schema-children south-park-ontology-in-sdlaf:isChildOf-schema-parent south-park-ontology-in-sdlaf:isSpouseOf-schema-spouse south-park-ontology-in-sdlaf:isSpouseOf-rel-spouseOf south-park-ontology-in-sdlaf:isFriendOf-foaf-knows south-park-ontology-in-sdlaf:isFriendOf-rel-friendOf south-park-ontology-in-sdlaf:hasAge-foaf-age ) .
 
 south-park-ontology-in-sdlaf:WorldCases
     owl:hasKey ( erb:key ) .
@@ -4191,14 +4349,39 @@ south-park-ontology-in-sdlaf:Individuals.Reasoning a owl:NamedIndividual , south
     south-park-ontology-in-sdlaf:fieldName "Reasoning" ;
     south-park-ontology-in-sdlaf:ontologyRole "none" .
 
-south-park-ontology-in-sdlaf:Individuals.IsAssertedStudent a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;
-    erb:key "Individuals.IsAssertedStudent" ;
-    south-park-ontology-in-sdlaf:eRBFieldId "Individuals.IsAssertedStudent" ;
+south-park-ontology-in-sdlaf:Individuals.IsStudent a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Individuals.IsStudent" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Individuals.IsStudent" ;
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
-    south-park-ontology-in-sdlaf:fieldName "IsAssertedStudent" ;
+    south-park-ontology-in-sdlaf:fieldName "IsStudent" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
     south-park-ontology-in-sdlaf:typeOf "Student" ;
-    south-park-ontology-in-sdlaf:subClassOf "Person" .
+    south-park-ontology-in-sdlaf:intersectionOf "Person" ;
+    south-park-ontology-in-sdlaf:onProperty "hasRole" ;
+    south-park-ontology-in-sdlaf:hasValue "Student" .
+
+south-park-ontology-in-sdlaf:Individuals.IsBigSchool a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Individuals.IsBigSchool" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Individuals.IsBigSchool" ;
+    south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
+    south-park-ontology-in-sdlaf:fieldName "IsBigSchool" ;
+    south-park-ontology-in-sdlaf:ontologyRole "type" ;
+    south-park-ontology-in-sdlaf:typeOf "BigSchool" ;
+    south-park-ontology-in-sdlaf:intersectionOf "School" ;
+    south-park-ontology-in-sdlaf:onProperty "attends" ;
+    south-park-ontology-in-sdlaf:onInverse true ;
+    south-park-ontology-in-sdlaf:minCountFrom "Reasoning.BigSchoolMinStudents" ;
+    south-park-ontology-in-sdlaf:onClass "Person" .
+
+south-park-ontology-in-sdlaf:Individuals.AttendsBigSchool a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Individuals.AttendsBigSchool" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Individuals.AttendsBigSchool" ;
+    south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
+    south-park-ontology-in-sdlaf:fieldName "AttendsBigSchool" ;
+    south-park-ontology-in-sdlaf:ontologyRole "type" ;
+    south-park-ontology-in-sdlaf:typeOf "BigSchoolStudent" ;
+    south-park-ontology-in-sdlaf:onProperty "attends" ;
+    south-park-ontology-in-sdlaf:someValuesFrom "BigSchool" .
 
 # === Individuals: ERBTables ===
 
@@ -4206,7 +4389,8 @@ south-park-ontology-in-sdlaf:Individuals a owl:NamedIndividual , south-park-onto
     erb:key "Individuals" ;
     south-park-ontology-in-sdlaf:eRBTableId "Individuals" ;
     south-park-ontology-in-sdlaf:tableName "Individuals" ;
-    south-park-ontology-in-sdlaf:ontologyRole "individuals" .
+    south-park-ontology-in-sdlaf:ontologyRole "individuals" ;
+    south-park-ontology-in-sdlaf:rowsAreDistinct true .
 
 south-park-ontology-in-sdlaf:Parenthoods a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBTables ;
     erb:key "Parenthoods" ;
@@ -4220,7 +4404,9 @@ south-park-ontology-in-sdlaf:Parenthoods a owl:NamedIndividual , south-park-onto
     south-park-ontology-in-sdlaf:inverseLabel "isChildOf" ;
     south-park-ontology-in-sdlaf:inverseStatedField "IsStatedAsChildOf" ;
     south-park-ontology-in-sdlaf:subPropertyOf "isAncestorOf" ;
-    south-park-ontology-in-sdlaf:disjointWith "isSpouseOf" .
+    south-park-ontology-in-sdlaf:disjointWith "isSpouseOf" ;
+    south-park-ontology-in-sdlaf:isIrreflexive true ;
+    south-park-ontology-in-sdlaf:isAsymmetric true .
 
 south-park-ontology-in-sdlaf:Marriages a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBTables ;
     erb:key "Marriages" ;
@@ -4230,7 +4416,8 @@ south-park-ontology-in-sdlaf:Marriages a owl:NamedIndividual , south-park-ontolo
     south-park-ontology-in-sdlaf:ontologyLabel "isSpouseOf" ;
     south-park-ontology-in-sdlaf:subjectField "PartnerA" ;
     south-park-ontology-in-sdlaf:objectField "PartnerB" ;
-    south-park-ontology-in-sdlaf:isSymmetric true .
+    south-park-ontology-in-sdlaf:isSymmetric true ;
+    south-park-ontology-in-sdlaf:isIrreflexive true .
 
 south-park-ontology-in-sdlaf:Friendships a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBTables ;
     erb:key "Friendships" ;
@@ -4240,7 +4427,8 @@ south-park-ontology-in-sdlaf:Friendships a owl:NamedIndividual , south-park-onto
     south-park-ontology-in-sdlaf:ontologyLabel "isFriendOf" ;
     south-park-ontology-in-sdlaf:subjectField "FriendA" ;
     south-park-ontology-in-sdlaf:objectField "FriendB" ;
-    south-park-ontology-in-sdlaf:isSymmetric true .
+    south-park-ontology-in-sdlaf:isSymmetric true ;
+    south-park-ontology-in-sdlaf:isIrreflexive true .
 
 south-park-ontology-in-sdlaf:Enrollments a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBTables ;
     erb:key "Enrollments" ;
@@ -4270,7 +4458,8 @@ south-park-ontology-in-sdlaf:Ancestries a owl:NamedIndividual , south-park-ontol
     south-park-ontology-in-sdlaf:subjectField "Ancestor" ;
     south-park-ontology-in-sdlaf:objectField "Descendant" ;
     south-park-ontology-in-sdlaf:statedField "IsStated" ;
-    south-park-ontology-in-sdlaf:isTransitive true .
+    south-park-ontology-in-sdlaf:isTransitive true ;
+    south-park-ontology-in-sdlaf:isIrreflexive true .
 
 south-park-ontology-in-sdlaf:GradeLevelRecords a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBTables ;
     erb:key "GradeLevelRecords" ;
@@ -4939,8 +5128,7 @@ south-park-ontology-in-sdlaf:Individuals-Marvin a owl:NamedIndividual , south-pa
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-Marvin ;
     south-park-ontology-in-sdlaf:isAssertedPerson false ;
-    south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false .
+    south-park-ontology-in-sdlaf:isAssertedSchool false .
 
 south-park-ontology-in-sdlaf:Individuals-Randy a owl:NamedIndividual , south-park-ontology-in-sdlaf:Individuals ;
     erb:key "Randy" ;
@@ -4950,8 +5138,7 @@ south-park-ontology-in-sdlaf:Individuals-Randy a owl:NamedIndividual , south-par
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-Randy ;
     south-park-ontology-in-sdlaf:isAssertedPerson false ;
-    south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false .
+    south-park-ontology-in-sdlaf:isAssertedSchool false .
 
 south-park-ontology-in-sdlaf:Individuals-Sharon a owl:NamedIndividual , south-park-ontology-in-sdlaf:Individuals ;
     erb:key "Sharon" ;
@@ -4961,8 +5148,7 @@ south-park-ontology-in-sdlaf:Individuals-Sharon a owl:NamedIndividual , south-pa
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-Sharon ;
     south-park-ontology-in-sdlaf:isAssertedPerson false ;
-    south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false .
+    south-park-ontology-in-sdlaf:isAssertedSchool false .
 
 south-park-ontology-in-sdlaf:Individuals-Stan a owl:NamedIndividual , south-park-ontology-in-sdlaf:Individuals ;
     erb:key "Stan" ;
@@ -4973,7 +5159,6 @@ south-park-ontology-in-sdlaf:Individuals-Stan a owl:NamedIndividual , south-park
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-Stan ;
     south-park-ontology-in-sdlaf:isAssertedPerson true ;
     south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false ;
     south-park-ontology-in-sdlaf:age 10 .
 
 south-park-ontology-in-sdlaf:Individuals-Shelly a owl:NamedIndividual , south-park-ontology-in-sdlaf:Individuals ;
@@ -4984,8 +5169,7 @@ south-park-ontology-in-sdlaf:Individuals-Shelly a owl:NamedIndividual , south-pa
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-Shelly ;
     south-park-ontology-in-sdlaf:isAssertedPerson false ;
-    south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false .
+    south-park-ontology-in-sdlaf:isAssertedSchool false .
 
 south-park-ontology-in-sdlaf:Individuals-Kyle a owl:NamedIndividual , south-park-ontology-in-sdlaf:Individuals ;
     erb:key "Kyle" ;
@@ -4995,8 +5179,7 @@ south-park-ontology-in-sdlaf:Individuals-Kyle a owl:NamedIndividual , south-park
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-Kyle ;
     south-park-ontology-in-sdlaf:isAssertedPerson false ;
-    south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false .
+    south-park-ontology-in-sdlaf:isAssertedSchool false .
 
 south-park-ontology-in-sdlaf:Individuals-SouthParkElementary a owl:NamedIndividual , south-park-ontology-in-sdlaf:Individuals ;
     erb:key "SouthParkElementary" ;
@@ -5006,8 +5189,7 @@ south-park-ontology-in-sdlaf:Individuals-SouthParkElementary a owl:NamedIndividu
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-SouthParkElementary ;
     south-park-ontology-in-sdlaf:isAssertedPerson false ;
-    south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false .
+    south-park-ontology-in-sdlaf:isAssertedSchool false .
 
 # === Individuals: Marriages ===
 
@@ -6045,6 +6227,7 @@ south-park-ontology-in-sdlaf:south-park a owl:NamedIndividual , south-park-ontol
     erb:key "south-park" ;
     south-park-ontology-in-sdlaf:reasoningId "south-park" ;
     south-park-ontology-in-sdlaf:label "South Park" ;
+    south-park-ontology-in-sdlaf:bigSchoolMoreThan 3 ;
     south-park-ontology-in-sdlaf:inverseIsOn false ;
     south-park-ontology-in-sdlaf:symmetricIsOn false ;
     south-park-ontology-in-sdlaf:chainIsOn false ;
@@ -6244,15 +6427,6 @@ south-park-ontology-in-sdlaf:isFriendOf-rel-friendOf a owl:NamedIndividual , sou
     south-park-ontology-in-sdlaf:localName "friendOf" ;
     south-park-ontology-in-sdlaf:sortOrder 16 .
 
-south-park-ontology-in-sdlaf:isAncestorOf-rel-ancestorOf a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
-    erb:key "isAncestorOf~rel:ancestorOf" ;
-    south-park-ontology-in-sdlaf:vocabularyLinkId "isAncestorOf~rel:ancestorOf" ;
-    south-park-ontology-in-sdlaf:property "isAncestorOf" ;
-    south-park-ontology-in-sdlaf:relation "rdfs:subPropertyOf" ;
-    south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:rel ;
-    south-park-ontology-in-sdlaf:localName "ancestorOf" ;
-    south-park-ontology-in-sdlaf:sortOrder 17 .
-
 south-park-ontology-in-sdlaf:hasAge-foaf-age a owl:NamedIndividual , south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "hasAge~foaf:age" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "hasAge~foaf:age" ;
@@ -6321,11 +6495,11 @@ south-park-ontology-in-sdlaf:a-student-is-a-person a owl:NamedIndividual , south
     erb:key "a-student-is-a-person" ;
     south-park-ontology-in-sdlaf:worldCaseId "a-student-is-a-person" ;
     south-park-ontology-in-sdlaf:title "A kind of a kind" ;
-    south-park-ontology-in-sdlaf:question "What if a new boy, Butters, moves to town, and all that is stated about him is that he is a Student?" ;
-    south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\", \"IsAssertedStudent\": true}}]" ;
-    south-park-ontology-in-sdlaf:openWorldSays "Butters is a Person too: a Student is a kind of Person (rdfs:subClassOf), and OWL 2 RL's subclass rule (cax-sco) concludes it." ;
-    south-park-ontology-in-sdlaf:closedWorldSays "Nothing new to check: the rows hold only that Butters is a Student." ;
-    south-park-ontology-in-sdlaf:lesson "A class hierarchy is the core of most ontologies: membership flows up it in the open world, and a check over the rows sees only what was stated." ;
+    south-park-ontology-in-sdlaf:question "What if a new boy, Butters, moves to town, and all that is stated about him is that his role is Student?" ;
+    south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\"}}, {\"op\": \"insert\", \"table\": \"RoleRecords\", \"values\": {\"RoleRecordId\": \"Butters|hasRole|case-1\", \"Individual\": \"Butters\", \"Role\": \"Student\", \"StatedSeq\": 1, \"IsOn\": true, \"Reasoning\": \"south-park\"}}]" ;
+    south-park-ontology-in-sdlaf:openWorldSays "Butters is a Person (whoever has a role is a Person: the domain of hasRole), and so a Student: a Student is defined as a Person whose role is Student (owl:equivalentClass with owl:hasValue), and a reasoner concludes both." ;
+    south-park-ontology-in-sdlaf:closedWorldSays "Nothing new to check: the rows hold one role for Butters, the one in effect." ;
+    south-park-ontology-in-sdlaf:lesson "A defined class is concluded, never stated: say what someone is in the words of the town (a role), and the class follows." ;
     south-park-ontology-in-sdlaf:sortOrder 6 .
 
 # === Junction-projected base edges (transitive closure seeds) ===
