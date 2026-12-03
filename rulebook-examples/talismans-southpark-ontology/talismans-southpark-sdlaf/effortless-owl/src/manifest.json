@@ -501,7 +501,8 @@
         "HasValue": "https://example.org/south-park-ontology-in-sdlaf#hasValue",
         "SomeValuesFrom": "https://example.org/south-park-ontology-in-sdlaf#someValuesFrom",
         "MinCountFrom": "https://example.org/south-park-ontology-in-sdlaf#minCountFrom",
-        "OnClass": "https://example.org/south-park-ontology-in-sdlaf#onClass"
+        "OnClass": "https://example.org/south-park-ontology-in-sdlaf#onClass",
+        "DisjointClasses": "https://example.org/south-park-ontology-in-sdlaf#disjointClasses"
       }
     },
     "Vocabularies": {

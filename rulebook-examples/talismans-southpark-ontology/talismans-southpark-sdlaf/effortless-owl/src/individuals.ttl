@@ -2291,7 +2291,8 @@ south-park-ontology-in-sdlaf:Individuals.IsAssertedPerson a south-park-ontology-
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "IsAssertedPerson" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
-    south-park-ontology-in-sdlaf:typeOf "Person" .
+    south-park-ontology-in-sdlaf:typeOf "Person" ;
+    south-park-ontology-in-sdlaf:disjointClasses "School" .
 
 south-park-ontology-in-sdlaf:Individuals.IsAssertedSchool a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsAssertedSchool" ;
@@ -4038,6 +4039,16 @@ south-park-ontology-in-sdlaf:owl-files-title a south-park-ontology-in-sdlaf:Page
     erb:key "owl-files-title" ;
     south-park-ontology-in-sdlaf:pageTextId "owl-files-title" ;
     south-park-ontology-in-sdlaf:text "The files themselves" .
+
+south-park-ontology-in-sdlaf:onto-irreflexive a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "onto-irreflexive" ;
+    south-park-ontology-in-sdlaf:pageTextId "onto-irreflexive" ;
+    south-park-ontology-in-sdlaf:text "irreflexive: nobody to themselves" .
+
+south-park-ontology-in-sdlaf:onto-asymmetric a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "onto-asymmetric" ;
+    south-park-ontology-in-sdlaf:pageTextId "onto-asymmetric" ;
+    south-park-ontology-in-sdlaf:text "asymmetric: never both ways" .
 
 # === Individuals: Parenthoods ===
 

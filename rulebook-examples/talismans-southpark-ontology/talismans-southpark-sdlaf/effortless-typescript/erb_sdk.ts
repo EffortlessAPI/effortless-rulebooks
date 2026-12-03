@@ -2496,6 +2496,8 @@ export interface ERBFieldsRow {
   min_count_from: string | null;
   /** rulebook-to-ontology column OnClass. */
   on_class: string | null;
+  /** rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with. */
+  disjoint_classes: string | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -2515,6 +2517,7 @@ const eRBFieldsFieldTypes: Record<string, FieldType> = {
   some_values_from: "*string",
   min_count_from: "*string",
   on_class: "*string",
+  disjoint_classes: "*string",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -3000,7 +3003,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["fact_pattern_id"], run: (tc: any) => calcGuard(tc, factPatternsFieldTypes, "name", () => { tc.name = calcFactPatternsName(tc as FactPatternsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 171, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 173, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", name: "Name", text: "Text" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -3016,8 +3019,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "ERBFields", file: "erb_fields", rulebookRows: 10, fields: eRBFieldsFieldTypes,
-    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", value_field: "ValueField", sub_class_of: "SubClassOf", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count_from: "MinCountFrom", on_class: "OnClass" },
-    stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "value_field", "sub_class_of", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count_from", "on_class"],
+    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", value_field: "ValueField", sub_class_of: "SubClassOf", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count_from: "MinCountFrom", on_class: "OnClass", disjoint_classes: "DisjointClasses" },
+    stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "value_field", "sub_class_of", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count_from", "on_class", "disjoint_classes"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),
     calcs: [],
     lookups: [],

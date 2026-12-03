@@ -58,3 +58,12 @@
         sh:maxCount 1 ;
         sh:message "has role may have one current value only"
     ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-irreflexive-isAncestorOf> a sh:NodeShape ;
+    rdfs:comment "isAncestorOf is irreflexive: nothing has it to itself. OWL 2 DL does not allow owl:IrreflexiveProperty on isAncestorOf, which is not simple (transitive, the head of a property chain, or with such a sub-property), so the rulebook's declaration is checked here, over the data in hand." ;
+    sh:targetSubjectsOf southpark:isAncestorOf ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "nothing may be is ancestor of itself" ;
+        sh:select "SELECT $this ?value WHERE { $this <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#isAncestorOf> $this . BIND ($this AS ?value) }"
+    ] .

@@ -6742,6 +6742,14 @@
       {
         "PageTextId": "owl-files-title",
         "Text": "The files themselves"
+      },
+      {
+        "PageTextId": "onto-irreflexive",
+        "Text": "irreflexive: nobody to themselves"
+      },
+      {
+        "PageTextId": "onto-asymmetric",
+        "Text": "asymmetric: never both ways"
       }
     ]
   },
@@ -7337,6 +7345,13 @@
         "type": "raw",
         "nullable": true,
         "Description": "rulebook-to-ontology column OnClass."
+      },
+      {
+        "name": "DisjointClasses",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with."
       }
     ],
     "data": [
@@ -7358,7 +7373,8 @@
         "OntologyLabel": null,
         "TypeOf": "Person",
         "ValueField": null,
-        "SubClassOf": null
+        "SubClassOf": null,
+        "DisjointClasses": "School"
       },
       {
         "ERBFieldId": "Individuals.IsAssertedSchool",

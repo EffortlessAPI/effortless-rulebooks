@@ -31,6 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ontology_form as of  # noqa: E402
+import ontology_owl as oo  # noqa: E402
 import rulebook_layout  # noqa: E402
 
 OntologyFormError = of.OntologyFormError
@@ -53,7 +54,9 @@ def from_turtle(turtle: str) -> dict:
     from rdflib.collection import Collection
 
     g = Graph().parse(data=turtle, format="turtle")
-    consumed = set()
+    # The version and the provenance rulebook-to-ontology writes are its notes about the ontology: a new rulebook
+    # gets its own when it is written again.
+    consumed = set(oo.notes_of_the_tool(g))
 
     def take(*triples):
         consumed.update(triples)
@@ -73,12 +76,18 @@ def from_turtle(turtle: str) -> dict:
             meta.append(("model_comment", str(comment)))
         for n, source in enumerate(sorted(g.objects(onto_iri, URIRef("http://purl.org/dc/terms/source")), key=str), 1):
             meta.append((f"model_source_{n}", str(source)))
-        take((URIRef("http://purl.org/dc/terms/source"), RDF.type, OWL.AnnotationProperty))
+        meta.append(("model_dcterms", ", ".join(name for name in ("title", "description")
+                                                 if (onto_iri, URIRef("http://purl.org/dc/terms/" + name), None) in g)))
+        license_ = g.value(onto_iri, URIRef("http://purl.org/dc/terms/license"))
+        if license_ is not None:
+            meta.append(("model_license", str(license_)))
+        for name in ("source", "title", "description", "license"):
+            take((URIRef("http://purl.org/dc/terms/" + name), RDF.type, OWL.AnnotationProperty))
 
     # The ontology's own namespace: the one most of its declared terms are in.
     declared = set(g.subjects(RDF.type, OWL.Class)) | set(g.subjects(RDF.type, OWL.ObjectProperty)) \
         | set(g.subjects(RDF.type, OWL.DatatypeProperty)) | set(g.subjects(RDF.type, OWL.NamedIndividual))
-    declared = {t for t in declared if isinstance(t, URIRef) and not str(t).startswith(ERB_NS)}
+    declared = {t for t in declared if isinstance(t, URIRef) and not str(t).startswith((ERB_NS, oo.PROV_NS))}
 
     def split(iri: str):
         at = max(iri.rfind("#"), iri.rfind("/"))
@@ -118,21 +127,23 @@ def from_turtle(turtle: str) -> dict:
 
     # An outside term the file only links to (schema:Person, as what Person is a kind of) is not one of the
     # ontology's own: it is declared only so the link is OWL 2 DL, and nothing is said of it.
-    link_predicates = {RDFS.subClassOf, OWL.equivalentClass, RDFS.subPropertyOf, OWL.equivalentProperty}
+    link_predicates = {RDFS.subClassOf, OWL.equivalentClass, RDFS.subPropertyOf, OWL.equivalentProperty, OWL.sameAs}
 
     def outside(node) -> bool:
         if split(str(node))[0] == namespace:
             return False
-        said = [p for p in g.predicates(node, None) if p != RDF.type]
+        said = [p for p in g.predicates(node, None) if p not in (RDF.type, RDFS.label)]   # its label is the link's
         used = any(True for _ in g.triples((None, node, None))) or any(True for _ in g.subjects(RDF.type, node))
         linked = any(p in link_predicates for _, p in g.subject_predicates(node))
         return linked and not said and not used and not any(True for _ in g.subjects(RDFS.domain, node)) \
             and not any(True for _ in g.subjects(RDFS.range, node))
 
-    classes = sorted({c for c in g.subjects(RDF.type, OWL.Class) if isinstance(c, URIRef) and not outside(c)}, key=str)
+    classes = sorted({c for c in g.subjects(RDF.type, OWL.Class) if isinstance(c, URIRef) and not outside(c)
+                      and (c, RDF.type, OWL.Class) not in consumed}, key=str)
     obj_props = sorted({p for p in g.subjects(RDF.type, OWL.ObjectProperty) if isinstance(p, URIRef) and not outside(p)}, key=str)
     data_props = sorted({p for p in g.subjects(RDF.type, OWL.DatatypeProperty) if isinstance(p, URIRef) and not outside(p)}, key=str)
-    individuals = sorted({i for i in g.subjects(RDF.type, OWL.NamedIndividual) if isinstance(i, URIRef)}, key=str)
+    individuals = sorted({i for i in g.subjects(RDF.type, OWL.NamedIndividual) if isinstance(i, URIRef) and not outside(i)},
+                         key=str)
     for c in classes:
         term_id(c, "class")
         take((c, RDF.type, OWL.Class))
@@ -141,6 +152,30 @@ def from_turtle(turtle: str) -> dict:
         take((i, RDF.type, OWL.NamedIndividual))
     for p in obj_props + data_props:
         term_id(p, "property")
+
+    # ---- owl:AllDifferent: of every individual, __meta__ unique_names; of exactly the stated members of one class,
+    # that class's type field's RowsAreDistinct. Any other is kept as it is.
+    distinct_classes = set()
+    for node in sorted(g.subjects(RDF.type, OWL.AllDifferent), key=str):
+        members = g.value(node, OWL.distinctMembers)
+        if not isinstance(node, BNode) or members is None or set(g.predicates(node, None)) != {RDF.type, OWL.distinctMembers}:
+            continue
+        cells, walk = [], members
+        while walk is not None and walk != RDF.nil:
+            cells.extend(g.triples((walk, None, None)))
+            walk = g.value(walk, RDF.rest)
+        listed = list(Collection(g, members)) if walk is not None else []
+        if not listed or len(listed) != len(set(listed)):
+            continue
+        if set(listed) == set(individuals) and ("unique_names", "true") not in meta:
+            meta.append(("unique_names", "true"))
+        else:
+            of_class = [c for c in classes if c not in distinct_classes
+                        and {i for i in individuals if (i, RDF.type, c) in g} == set(listed)]
+            if not of_class:
+                continue
+            distinct_classes.add(of_class[0])
+        take((node, RDF.type, OWL.AllDifferent), (node, OWL.distinctMembers, members), *cells)
 
     # ---- Individuals: the one table of every individual, its classes as yes/no columns.
     schema = [_field("IndividualId", "string", description="The individual."),
@@ -163,7 +198,12 @@ def from_turtle(turtle: str) -> dict:
     for c in classes:
         column = f"Is{ids[c][:1].upper()}{ids[c][1:]}"
         schema.append(_field(column, "boolean", description=f"Stated to be a {ids[c]} (rdf:type)."))
-        erb_fields.append(("Individuals", column, "type", None, ids[c], {"RdfsLabel": label_of(c)}))
+        disjoint = sorted((o for o in g.objects(c, OWL.disjointWith) if o in classes), key=str)
+        for o in disjoint:
+            take((c, OWL.disjointWith, o))
+        erb_fields.append(("Individuals", column, "type", None, ids[c], {
+            "RdfsLabel": label_of(c), "DisjointClasses": ", ".join(ids[o] for o in disjoint) or None,
+            "RowsAreDistinct": True if c in distinct_classes else None}))
         for i in individuals:
             if (i, RDF.type, c) in g:
                 rows[i][column] = True
@@ -179,14 +219,23 @@ def from_turtle(turtle: str) -> dict:
 
     tables, erb_tables = {}, []
 
+
     def axioms_row(p) -> dict:
         row = {}
         kinds = set(g.objects(p, RDF.type))
         for flag, owl in (("IsSymmetric", OWL.SymmetricProperty), ("IsTransitive", OWL.TransitiveProperty),
-                          ("IsFunctional", OWL.FunctionalProperty)):
+                          ("IsFunctional", OWL.FunctionalProperty), ("IsIrreflexive", OWL.IrreflexiveProperty),
+                          ("IsAsymmetric", OWL.AsymmetricProperty)):
             if owl in kinds:
                 row[flag] = True
                 take((p, RDF.type, owl))
+        # Irreflexive or asymmetric of a property that is not simple: no OWL axiom (OWL 2 DL forbids it) but the
+        # rulebook's declaration, checked by a SHACL shape, and noted on the property.
+        for said in g.objects(p, URIRef(ERB_NS + "closedWorldCharacteristic")):
+            flag = {"irreflexive": "IsIrreflexive", "asymmetric": "IsAsymmetric"}.get(str(said))
+            if flag is None:
+                raise OntologyFormError(f"<{p}> erb:closedWorldCharacteristic {said!r}: irreflexive or asymmetric")
+            row[flag] = True
         for key, pred in (("SubPropertyOf", RDFS.subPropertyOf), ("DisjointWith", OWL.propertyDisjointWith)):
             named = [o for o in g.objects(p, pred) if o in ids and (o in obj_props or o in data_props)]
             if named:
@@ -294,13 +343,15 @@ def from_turtle(turtle: str) -> dict:
     for s, pred, o in g:
         if (s, pred, o) in consumed or s not in ids or not isinstance(o, URIRef) or o in ids:
             continue
-        if pred in (RDFS.subClassOf, OWL.equivalentClass, RDFS.subPropertyOf, OWL.equivalentProperty):
+        if pred in link_predicates and outside(o):
             ns, local = split(str(o))
             vid = vocabularies.setdefault(ns, prefixes.get(ns) or f"ns{len(vocabularies) + 1}")
+            outside_label = g.value(o, RDFS.label)
             links.append({"Thing" if s not in obj_props + data_props else "Property": ids[s],
-                          "Relation": g.namespace_manager.normalizeUri(pred), "Vocabulary": vid, "LocalName": local})
+                          "Relation": g.namespace_manager.normalizeUri(pred), "Vocabulary": vid, "LocalName": local,
+                          "OutsideLabel": str(outside_label) if outside_label is not None else None})
             take((s, pred, o))
-            for t in list(g.triples((o, RDF.type, None))):
+            for t in [*g.triples((o, RDF.type, None)), *g.triples((o, RDFS.label, None))]:
                 take(t)
 
     # ---- Everything else, kept as it is.
@@ -341,19 +392,22 @@ def from_turtle(turtle: str) -> dict:
     rulebook.update(tables)
     tcols = ["TableName", "OntologyRole", "OntologyLabel", "RdfsLabel", "SubjectField", "ObjectField", "ValueField",
              "StatedField", "InverseLabel", "InverseRdfsLabel", "InverseStatedField", "IsSymmetric", "IsTransitive",
-             "IsFunctional", "SubPropertyOf", "DisjointWith", "ChainOf", "DomainClass", "RangeClass"]
-    rulebook["ERBTables"] = {"schema": [_field(c, "boolean" if c.startswith("Is") else "string") for c in tcols],
+             "IsFunctional", "IsIrreflexive", "IsAsymmetric", "SubPropertyOf", "DisjointWith", "ChainOf", "DomainClass",
+             "RangeClass"]
+    rulebook["ERBTables"] = {"schema": [_field(c, _column_datatype(c)) for c in tcols],
                              "data": [{"TableName": "Individuals", "OntologyRole": "individuals"}]
                              + [{c: spec.get(c) for c in tcols} for spec in erb_tables]}
-    fcols = ["ERBFieldId", "ERBTable", "FieldName", "OntologyRole", "OntologyLabel", "TypeOf", "RdfsLabel", "IsFunctional",
-             "IsSymmetric", "IsTransitive", "SubPropertyOf", "DisjointWith", "DomainClass", "RangeClass"]
+    fcols = ["ERBFieldId", "ERBTable", "FieldName", "OntologyRole", "OntologyLabel", "TypeOf", "RdfsLabel", "DisjointClasses",
+             "RowsAreDistinct", "IsFunctional",
+             "IsSymmetric", "IsTransitive", "IsIrreflexive", "IsAsymmetric", "SubPropertyOf", "DisjointWith", "DomainClass",
+             "RangeClass"]
     frows = []
     for entry in erb_fields:
         table, column, role, label, type_of = entry[:5]
         extra = entry[5] if len(entry) > 5 else {}
         frows.append({"ERBFieldId": f"{table}.{column}", "ERBTable": table, "FieldName": column, "OntologyRole": role,
                       "OntologyLabel": label, "TypeOf": type_of, **{k: extra.get(k) for k in fcols[6:]}})
-    rulebook["ERBFields"] = {"schema": [_field(c, "boolean" if c.startswith("Is") else "string") for c in fcols],
+    rulebook["ERBFields"] = {"schema": [_field(c, _column_datatype(c)) for c in fcols],
                              "data": [{c: r.get(c) for c in fcols} for r in frows]}
     if axioms:
         acols = ["ERBOntologyAxiomId", "Subject", "Predicate", "Object", "ObjectIsLiteral", "Datatype", "Turtle"]
@@ -363,11 +417,18 @@ def from_turtle(turtle: str) -> dict:
     if vocabularies:
         rulebook["Vocabularies"] = {"schema": [_field("VocabularyId", "string"), _field("Label", "string"), _field("Namespace", "string")],
                                     "data": [{"VocabularyId": vid, "Label": vid, "Namespace": ns} for ns, vid in sorted(vocabularies.items(), key=lambda x: x[1])]}
-        lcols = ["VocabularyLinkId", "Thing", "Property", "Relation", "Vocabulary", "LocalName"]
+        lcols = ["VocabularyLinkId", "Thing", "Property", "Relation", "Vocabulary", "LocalName", "OutsideLabel"]
         rulebook["VocabularyLinks"] = {"schema": [_field(c, "string") for c in lcols],
                                        "data": [{"VocabularyLinkId": f"{l.get('Thing') or l.get('Property')}~{l['Vocabulary']}:{l['LocalName']}~{l['Relation']}",
                                                  **{c: l.get(c) for c in lcols[1:]}} for l in links]}
     return rulebook
+
+
+def _column_datatype(column: str) -> str:
+    """The datatype of an ERBTables or ERBFields column this writes."""
+    if column.startswith("Is") or column in ("RowsAreDistinct", "OnInverse"):
+        return "boolean"
+    return "integer" if column == "MinCount" else "string"
 
 
 def _value(literal, datatype):

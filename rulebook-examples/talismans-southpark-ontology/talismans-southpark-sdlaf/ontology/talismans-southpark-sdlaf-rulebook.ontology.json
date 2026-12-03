@@ -223,11 +223,16 @@
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The axiom's key.", "formula": "={{PropertyAxiomId}}"}
     ],
     "data": [
+      {"PropertyAxiomId": "irreflexive:isParentOf", "Kind": "irreflexive", "Property": "isParentOf", "First": null, "Second": null},
+      {"PropertyAxiomId": "asymmetric:isParentOf", "Kind": "asymmetric", "Property": "isParentOf", "First": null, "Second": null},
       {"PropertyAxiomId": "subproperty:isParentOf~isAncestorOf", "Kind": "subproperty", "Property": "isParentOf", "First": "isAncestorOf", "Second": null},
       {"PropertyAxiomId": "disjoint:isParentOf~isSpouseOf", "Kind": "disjoint", "Property": "isParentOf", "First": "isSpouseOf", "Second": null},
       {"PropertyAxiomId": "inverse:isParentOf", "Kind": "inverse", "Property": "isParentOf", "First": "isChildOf", "Second": null},
       {"PropertyAxiomId": "inverse:isChildOf", "Kind": "inverse", "Property": "isChildOf", "First": "isParentOf", "Second": null},
-      {"PropertyAxiomId": "chain:isGrandparentOf", "Kind": "chain", "Property": "isGrandparentOf", "First": "isParentOf", "Second": "isParentOf"}
+      {"PropertyAxiomId": "irreflexive:isSpouseOf", "Kind": "irreflexive", "Property": "isSpouseOf", "First": null, "Second": null},
+      {"PropertyAxiomId": "irreflexive:isFriendOf", "Kind": "irreflexive", "Property": "isFriendOf", "First": null, "Second": null},
+      {"PropertyAxiomId": "chain:isGrandparentOf", "Kind": "chain", "Property": "isGrandparentOf", "First": "isParentOf", "Second": "isParentOf"},
+      {"PropertyAxiomId": "irreflexive:isAncestorOf", "Kind": "irreflexive", "Property": "isAncestorOf", "First": null, "Second": null}
     ]
   },
   "Statements": {

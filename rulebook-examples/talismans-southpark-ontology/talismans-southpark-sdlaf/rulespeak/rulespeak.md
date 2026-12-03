@@ -617,15 +617,16 @@ _ƒ marks a computed column._
 | Some Values From | A defined attribute. | _rulebook-to-ontology column SomeValuesFrom._ |
 | Min Count From | A defined attribute. | _rulebook-to-ontology column MinCountFrom._ |
 | On Class | A defined attribute. | _rulebook-to-ontology column OnClass._ |
+| Disjoint Classes | A defined attribute. | _rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with._ |
 
 <details open>
 <summary>Example data</summary>
 
-| ERB Table | Field Name | Ontology Role | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count From | On Class |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — |
-| Individuals | IsAssertedPerson | type | — | Person | — | — | — | — | — | — | — | — | — |
-| Individuals | IsAssertedSchool | type | — | School | — | — | — | — | — | — | — | — | — |
+| ERB Table | Field Name | Ontology Role | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count From | On Class | Disjoint Classes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — | — |
+| Individuals | IsAssertedPerson | type | — | Person | — | — | — | — | — | — | — | — | — | School |
+| Individuals | IsAssertedSchool | type | — | School | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 

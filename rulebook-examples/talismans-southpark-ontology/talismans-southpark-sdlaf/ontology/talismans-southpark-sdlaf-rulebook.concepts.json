@@ -969,7 +969,9 @@
       {"PageTextId": "link-cancel", "Text": "Cancel"},
       {"PageTextId": "owl-title", "Text": "The end of the line: the town as OWL and SHACL"},
       {"PageTextId": "owl-lede", "Text": "The same town, written by the build from its rulebook: OWL 2 for what a reasoner may conclude in an open world, SHACL for what must be checked against the rows in hand. Nobody writes these files; change the town and they follow."},
-      {"PageTextId": "owl-files-title", "Text": "The files themselves"}
+      {"PageTextId": "owl-files-title", "Text": "The files themselves"},
+      {"PageTextId": "onto-irreflexive", "Text": "irreflexive: nobody to themselves"},
+      {"PageTextId": "onto-asymmetric", "Text": "asymmetric: never both ways"}
     ]
   },
   "ERBTables": {
@@ -1034,11 +1036,12 @@
       {"name": "HasValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column HasValue."},
       {"name": "SomeValuesFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column SomeValuesFrom."},
       {"name": "MinCountFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column MinCountFrom."},
-      {"name": "OnClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column OnClass."}
+      {"name": "OnClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column OnClass."},
+      {"name": "DisjointClasses", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with."}
     ],
     "data": [
       {"ERBFieldId": "Individuals.Label", "ERBTable": "Individuals", "FieldName": "Label", "OntologyRole": "label", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null},
-      {"ERBFieldId": "Individuals.IsAssertedPerson", "ERBTable": "Individuals", "FieldName": "IsAssertedPerson", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Person", "ValueField": null, "SubClassOf": null},
+      {"ERBFieldId": "Individuals.IsAssertedPerson", "ERBTable": "Individuals", "FieldName": "IsAssertedPerson", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Person", "ValueField": null, "SubClassOf": null, "DisjointClasses": "School"},
       {"ERBFieldId": "Individuals.IsAssertedSchool", "ERBTable": "Individuals", "FieldName": "IsAssertedSchool", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "School", "ValueField": null, "SubClassOf": null},
       {"ERBFieldId": "Individuals.Age", "ERBTable": "Individuals", "FieldName": "Age", "OntologyRole": "property", "OntologyLabel": "hasAge", "TypeOf": null, "ValueField": null, "SubClassOf": null},
       {"ERBFieldId": "Individuals.Portrait", "ERBTable": "Individuals", "FieldName": "Portrait", "OntologyRole": "seeAlso", "OntologyLabel": null, "TypeOf": null, "ValueField": "Page", "SubClassOf": null},
