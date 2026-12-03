@@ -148,10 +148,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Known to be a School: asserted or concluded. Not known otherwise.", "formula": "=IF(OR({{IsAssertedSchool}}, {{IsSchoolByRange}}), TRUE())"},
       {"name": "IsSchoolConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Concluded to be a School, with nobody having stated it.", "formula": "=IF(AND({{IsSchoolByRange}}, NOT({{IsAssertedSchool}})), TRUE())"},
       {"name": "Classes", "datatype": "string", "type": "calculated", "nullable": true, "Description": "What this individual is known to be.", "formula": "=IF(AND({{IsPerson}}, {{IsSchool}}), \"Person, School\", IF({{IsPerson}}, \"Person\", IF({{IsSchool}}, \"School\", \"\")))"},
-      {"name": "ChildCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Parenthoods in which this individual is the parent, whichever end stated them.", "formula": "=COUNTIFS(Parenthoods!{{Parent}}, Individuals!{{IndividualId}})"},
-      {"name": "ParentCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Parenthoods in which this individual is the child, whichever end stated them.", "formula": "=COUNTIFS(Parenthoods!{{Child}}, Individuals!{{IndividualId}})"},
-      {"name": "IsParentOfFactCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Her isParentOf facts about this individual that hold: stated, or concluded by the Inverse rule.", "formula": "=COUNTIFS(Parenthoods!{{Parent}}, Individuals!{{IndividualId}}, Parenthoods!{{ParentOfHolds}}, TRUE())"},
-      {"name": "IsChildOfFactCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Her isChildOf facts about this individual that hold: stated, or concluded by the Inverse rule.", "formula": "=COUNTIFS(Parenthoods!{{Child}}, Individuals!{{IndividualId}}, Parenthoods!{{ChildOfHolds}}, TRUE())"},
+      {"name": "ChildCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "The is parent of links this individual's card lists: parenthoods in which it is the parent, stated that way, or concluded by the Inverse rule from an is child of.", "formula": "=COUNTIFS(Parenthoods!{{Parent}}, Individuals!{{IndividualId}}, Parenthoods!{{ParentOfHolds}}, TRUE())"},
+      {"name": "ParentCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "The is child of links this individual's card lists: parenthoods in which it is the child, stated that way, or concluded by the Inverse rule from an is parent of. A parenthood stated only as is parent of is not counted here until the Inverse rule is on.", "formula": "=COUNTIFS(Parenthoods!{{Child}}, Individuals!{{IndividualId}}, Parenthoods!{{ChildOfHolds}}, TRUE())"},
       {"name": "GrandchildCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Grandchildren the Property chain rule concludes.", "formula": "=COUNTIFS(Grandparenthoods!{{Grandparent}}, Individuals!{{IndividualId}}, Grandparenthoods!{{IsConcluded}}, TRUE())"},
       {"name": "GrandparentCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Grandparents the Property chain rule concludes.", "formula": "=COUNTIFS(Grandparenthoods!{{Grandchild}}, Individuals!{{IndividualId}}, Grandparenthoods!{{IsConcluded}}, TRUE())"},
       {"name": "DescendantCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody this individual is an ancestor of, stated or concluded by the Subproperty and Transitive rules: with both off and nothing stated, nobody.", "formula": "=COUNTIFS(Ancestries!{{Ancestor}}, Individuals!{{IndividualId}}, Ancestries!{{Holds}}, TRUE())"},
@@ -160,14 +158,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "RecordedAncestorCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody above this individual in the family tree as recorded, at any depth: the closure of the parenthood rows, whatever the rule switches say.", "formula": "=COUNTIFS(vw_parenthoods_closure!{{ToId}}, Individuals!{{IndividualId}})"},
       {"name": "StatedSpouseCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages this individual stated.", "formula": "=COUNTIFS(Marriages!{{PartnerA}}, Individuals!{{IndividualId}})"},
       {"name": "MirroredSpouseCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages stated by the other partner that the Symmetric rule mirrors to this one.", "formula": "=COUNTIFS(Marriages!{{PartnerB}}, Individuals!{{IndividualId}}, Marriages!{{MirrorIsConcluded}}, TRUE())"},
-      {"name": "IsSpouseOfFactCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Her isSpouseOf facts about this individual that hold.", "formula": "={{StatedSpouseCount}} + {{MirroredSpouseCount}}"},
-      {"name": "SpouseStatedOnlyByOtherCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages only the other partner stated.", "formula": "=COUNTIFS(Marriages!{{PartnerB}}, Individuals!{{IndividualId}}, Marriages!{{IsOnlyStatement}}, TRUE())"},
-      {"name": "SpouseCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Spouses, whichever partner stated the marriage.", "formula": "={{StatedSpouseCount}} + {{SpouseStatedOnlyByOtherCount}}"},
+      {"name": "SpouseCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "The is spouse of links this individual's card lists: the marriages it stated, and those stated by the other partner that the Symmetric rule concludes for it.", "formula": "={{StatedSpouseCount}} + {{MirroredSpouseCount}}"},
       {"name": "StatedFriendCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Friendships this individual stated.", "formula": "=COUNTIFS(Friendships!{{FriendA}}, Individuals!{{IndividualId}})"},
       {"name": "MirroredFriendCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Friendships stated by the other friend that the Symmetric rule mirrors to this one.", "formula": "=COUNTIFS(Friendships!{{FriendB}}, Individuals!{{IndividualId}}, Friendships!{{MirrorIsConcluded}}, TRUE())"},
-      {"name": "IsFriendOfFactCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Her isFriendOf facts about this individual that hold.", "formula": "={{StatedFriendCount}} + {{MirroredFriendCount}}"},
-      {"name": "FriendStatedOnlyByOtherCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Friendships only the other friend stated.", "formula": "=COUNTIFS(Friendships!{{FriendB}}, Individuals!{{IndividualId}}, Friendships!{{IsOnlyStatement}}, TRUE())"},
-      {"name": "FriendCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Friends, whichever of the two stated the friendship.", "formula": "={{StatedFriendCount}} + {{FriendStatedOnlyByOtherCount}}"}
+      {"name": "FriendCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.", "formula": "={{StatedFriendCount}} + {{MirroredFriendCount}}"}
     ],
     "data": [
       {"IndividualId": "Marvin", "Label": "Marvin", "SortOrder": 1, "Reasoning": "south-park", "Portrait": "Marvin", "IsAssertedPerson": false, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": null},
@@ -935,7 +929,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "onto-domain", "Text": "said of a {class}"},
       {"PageTextId": "onto-range", "Text": "links to a {class}"},
       {"PageTextId": "onto-from", "Text": "From: {from}"},
-      {"PageTextId": "onto-edit-hint", "Text": "To change what a table or field is in the ontology, edit its row of ERBTables or ERBFields under The whole model."},
+      {"PageTextId": "onto-edit-hint", "Text": "To change what a table or a field means in the ontology, edit its row under The whole model."},
       {"PageTextId": "world-open", "Text": "Open world (OWL 2 RL)"},
       {"PageTextId": "world-closed", "Text": "Closed world (SHACL, as stated)"},
       {"PageTextId": "world-closed-after", "Text": "Closed world, after the open-world conclusions are added"},
@@ -2784,47 +2778,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "ChildCount",
         "kind": "rollup",
-        "rule": "An individual's child count is the number of parenthoods related to the individual.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Parenthoods",
-            "field": "Parent",
-            "label": "parent"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null
-      },
-      "Individuals.ParentCount": {
-        "table": "Individuals",
-        "field": "ParentCount",
-        "kind": "rollup",
-        "rule": "An individual's parent count is the number of parenthoods related to the individual.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Parenthoods",
-            "field": "Child",
-            "label": "child"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null
-      },
-      "Individuals.IsParentOfFactCount": {
-        "table": "Individuals",
-        "field": "IsParentOfFactCount",
-        "kind": "rollup",
-        "rule": "An individual's is parent of fact count is the number of the individual's parenthoods that are parent of holds.",
+        "rule": "An individual's child count is the number of the individual's parenthoods that are parent of holds.",
         "mechanical": false,
         "refs": [
           {
@@ -2845,11 +2799,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
-      "Individuals.IsChildOfFactCount": {
+      "Individuals.ParentCount": {
         "table": "Individuals",
-        "field": "IsChildOfFactCount",
+        "field": "ParentCount",
         "kind": "rollup",
-        "rule": "An individual's is child of fact count is the number of the individual's parenthoods that are child of holds.",
+        "rule": "An individual's parent count is the number of the individual's parenthoods that are child of holds.",
         "mechanical": false,
         "refs": [
           {
@@ -3055,11 +3009,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
-      "Individuals.IsSpouseOfFactCount": {
+      "Individuals.SpouseCount": {
         "table": "Individuals",
-        "field": "IsSpouseOfFactCount",
+        "field": "SpouseCount",
         "kind": "formula",
-        "rule": "An individual is considered a spouse of fact count if the stated spouse count plus the mirrored spouse count.",
+        "rule": "An individual's spouse count is computed as the stated spouse count plus the mirrored spouse count.",
         "mechanical": false,
         "refs": [
           {
@@ -3071,51 +3025,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "MirroredSpouseCount",
             "label": "mirrored spouse count"
-          }
-        ],
-        "structure": null
-      },
-      "Individuals.SpouseStatedOnlyByOtherCount": {
-        "table": "Individuals",
-        "field": "SpouseStatedOnlyByOtherCount",
-        "kind": "rollup",
-        "rule": "An individual's spouse stated only by other count is the number of the individual's marriages that are only-statement.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Marriages",
-            "field": "PartnerB",
-            "label": "partner b"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          },
-          {
-            "table": "Marriages",
-            "field": "IsOnlyStatement",
-            "label": "is only statement"
-          }
-        ],
-        "structure": null
-      },
-      "Individuals.SpouseCount": {
-        "table": "Individuals",
-        "field": "SpouseCount",
-        "kind": "formula",
-        "rule": "An individual's spouse count is computed as the stated spouse count plus the spouse stated only by other count.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "StatedSpouseCount",
-            "label": "stated spouse count"
-          },
-          {
-            "table": "Individuals",
-            "field": "SpouseStatedOnlyByOtherCount",
-            "label": "spouse stated only by other count"
           }
         ],
         "structure": null
@@ -3165,11 +3074,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
-      "Individuals.IsFriendOfFactCount": {
+      "Individuals.FriendCount": {
         "table": "Individuals",
-        "field": "IsFriendOfFactCount",
+        "field": "FriendCount",
         "kind": "formula",
-        "rule": "An individual is considered a friend of fact count if the stated friend count plus the mirrored friend count.",
+        "rule": "An individual's friend count is computed as the stated friend count plus the mirrored friend count.",
         "mechanical": false,
         "refs": [
           {
@@ -3181,51 +3090,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "MirroredFriendCount",
             "label": "mirrored friend count"
-          }
-        ],
-        "structure": null
-      },
-      "Individuals.FriendStatedOnlyByOtherCount": {
-        "table": "Individuals",
-        "field": "FriendStatedOnlyByOtherCount",
-        "kind": "rollup",
-        "rule": "An individual's friend stated only by other count is the number of the individual's friendships that are only-statement.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Friendships",
-            "field": "FriendB",
-            "label": "friend b"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          },
-          {
-            "table": "Friendships",
-            "field": "IsOnlyStatement",
-            "label": "is only statement"
-          }
-        ],
-        "structure": null
-      },
-      "Individuals.FriendCount": {
-        "table": "Individuals",
-        "field": "FriendCount",
-        "kind": "formula",
-        "rule": "An individual's friend count is computed as the stated friend count plus the friend stated only by other count.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "StatedFriendCount",
-            "label": "stated friend count"
-          },
-          {
-            "table": "Individuals",
-            "field": "FriendStatedOnlyByOtherCount",
-            "label": "friend stated only by other count"
           }
         ],
         "structure": null
@@ -6660,4 +6524,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "ebab5c2157551b09" };
+}, stamp: "7cc15f321ae35c8a" };

@@ -973,7 +973,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_child_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM parenthoods WHERE parent = (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)))::integer;
+  SELECT ((SELECT COUNT(*) FROM parenthoods erb_r1 WHERE parent = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated_as_parent_of, FALSE), FALSE) OR COALESCE((COALESCE(calc_parenthoods_inverse_is_on(erb_r1.parenthood_id), FALSE) AND COALESCE(COALESCE(erb_r1.is_stated_as_child_of, FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_parent_count
@@ -982,26 +982,6 @@ $$ LANGUAGE sql STABLE;
 
 
 CREATE OR REPLACE FUNCTION calc_individuals_parent_count(p_individual_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM parenthoods WHERE child = (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_individuals_is_parent_of_fact_count
--- Field: Individuals.IsParentOfFactCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_individuals_is_parent_of_fact_count(p_individual_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM parenthoods erb_r1 WHERE parent = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated_as_parent_of, FALSE), FALSE) OR COALESCE((COALESCE(calc_parenthoods_inverse_is_on(erb_r1.parenthood_id), FALSE) AND COALESCE(COALESCE(erb_r1.is_stated_as_child_of, FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_individuals_is_child_of_fact_count
--- Field: Individuals.IsChildOfFactCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_individuals_is_child_of_fact_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM parenthoods erb_r1 WHERE child = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated_as_child_of, FALSE), FALSE) OR COALESCE((COALESCE(calc_parenthoods_inverse_is_on(erb_r1.parenthood_id), FALSE) AND COALESCE(COALESCE(erb_r1.is_stated_as_parent_of, FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
@@ -1086,26 +1066,6 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM marriages erb_r1 WHERE partner_b = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_marriages_symmetric_is_on(erb_r1.marriage_id), FALSE) AND COALESCE(NOT (COALESCE(calc_marriages_reverse_is_stated(erb_r1.marriage_id), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_individuals_is_spouse_of_fact_count
--- Field: Individuals.IsSpouseOfFactCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_individuals_is_spouse_of_fact_count(p_individual_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_stated_spouse_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_mirrored_spouse_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0)))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_individuals_spouse_stated_only_by_other_count
--- Field: Individuals.SpouseStatedOnlyByOtherCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_individuals_spouse_stated_only_by_other_count(p_individual_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM marriages erb_r1 WHERE partner_b = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (NOT (COALESCE(calc_marriages_reverse_is_stated(erb_r1.marriage_id), FALSE)))::boolean))::boolean = TRUE))::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_individuals_spouse_count
 -- Field: Individuals.SpouseCount
 -- Type: calculated | DataType: integer | Returns: INTEGER
@@ -1113,7 +1073,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_spouse_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_stated_spouse_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_spouse_stated_only_by_other_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0)))::integer;
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_stated_spouse_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_mirrored_spouse_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_stated_friend_count
@@ -1136,26 +1096,6 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM friendships erb_r1 WHERE friend_b = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_friendships_symmetric_is_on(erb_r1.friendship_id), FALSE) AND COALESCE(NOT (COALESCE(calc_friendships_reverse_is_stated(erb_r1.friendship_id), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_individuals_is_friend_of_fact_count
--- Field: Individuals.IsFriendOfFactCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_individuals_is_friend_of_fact_count(p_individual_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_stated_friend_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_mirrored_friend_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0)))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_individuals_friend_stated_only_by_other_count
--- Field: Individuals.FriendStatedOnlyByOtherCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_individuals_friend_stated_only_by_other_count(p_individual_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM friendships erb_r1 WHERE friend_b = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (NOT (COALESCE(calc_friendships_reverse_is_stated(erb_r1.friendship_id), FALSE)))::boolean))::boolean = TRUE))::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_individuals_friend_count
 -- Field: Individuals.FriendCount
 -- Type: calculated | DataType: integer | Returns: INTEGER
@@ -1163,7 +1103,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_friend_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_stated_friend_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_friend_stated_only_by_other_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0)))::integer;
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_stated_friend_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_individuals_mirrored_friend_count(p_individual_id)) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_parenthoods_parent_label

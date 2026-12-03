@@ -130,8 +130,6 @@
         "Classes": "https://example.org/south-park-ontology-in-sdlaf#classes",
         "ChildCount": "https://example.org/south-park-ontology-in-sdlaf#childCount",
         "ParentCount": "https://example.org/south-park-ontology-in-sdlaf#parentCount",
-        "IsParentOfFactCount": "https://example.org/south-park-ontology-in-sdlaf#isParentOfFactCount",
-        "IsChildOfFactCount": "https://example.org/south-park-ontology-in-sdlaf#isChildOfFactCount",
         "GrandchildCount": "https://example.org/south-park-ontology-in-sdlaf#grandchildCount",
         "GrandparentCount": "https://example.org/south-park-ontology-in-sdlaf#grandparentCount",
         "DescendantCount": "https://example.org/south-park-ontology-in-sdlaf#descendantCount",
@@ -140,13 +138,9 @@
         "RecordedAncestorCount": "https://example.org/south-park-ontology-in-sdlaf#recordedAncestorCount",
         "StatedSpouseCount": "https://example.org/south-park-ontology-in-sdlaf#statedSpouseCount",
         "MirroredSpouseCount": "https://example.org/south-park-ontology-in-sdlaf#mirroredSpouseCount",
-        "IsSpouseOfFactCount": "https://example.org/south-park-ontology-in-sdlaf#isSpouseOfFactCount",
-        "SpouseStatedOnlyByOtherCount": "https://example.org/south-park-ontology-in-sdlaf#spouseStatedOnlyByOtherCount",
         "SpouseCount": "https://example.org/south-park-ontology-in-sdlaf#spouseCount",
         "StatedFriendCount": "https://example.org/south-park-ontology-in-sdlaf#statedFriendCount",
         "MirroredFriendCount": "https://example.org/south-park-ontology-in-sdlaf#mirroredFriendCount",
-        "IsFriendOfFactCount": "https://example.org/south-park-ontology-in-sdlaf#isFriendOfFactCount",
-        "FriendStatedOnlyByOtherCount": "https://example.org/south-park-ontology-in-sdlaf#friendStatedOnlyByOtherCount",
         "FriendCount": "https://example.org/south-park-ontology-in-sdlaf#friendCount"
       }
     },
@@ -521,8 +515,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 213,
-    "fromAbsence": 137,
+    "derivedFields": 207,
+    "fromAbsence": 131,
     "neverFromAbsence": 76,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
@@ -1122,22 +1116,8 @@
         "field": "FriendCount",
         "restsOn": [],
         "inherits": [
-          "Individuals.FriendStatedOnlyByOtherCount",
+          "Individuals.MirroredFriendCount",
           "Individuals.StatedFriendCount"
-        ]
-      },
-      {
-        "table": "Individuals",
-        "field": "FriendStatedOnlyByOtherCount",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "Friendships",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": [
-          "Friendships.IsOnlyStatement"
         ]
       },
       {
@@ -1215,39 +1195,6 @@
       },
       {
         "table": "Individuals",
-        "field": "IsChildOfFactCount",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "Parenthoods",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": []
-      },
-      {
-        "table": "Individuals",
-        "field": "IsFriendOfFactCount",
-        "restsOn": [],
-        "inherits": [
-          "Individuals.MirroredFriendCount",
-          "Individuals.StatedFriendCount"
-        ]
-      },
-      {
-        "table": "Individuals",
-        "field": "IsParentOfFactCount",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "Parenthoods",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": []
-      },
-      {
-        "table": "Individuals",
         "field": "IsPerson",
         "restsOn": [],
         "inherits": [
@@ -1292,15 +1239,6 @@
         "restsOn": [],
         "inherits": [
           "Individuals.IsSchoolByRange"
-        ]
-      },
-      {
-        "table": "Individuals",
-        "field": "IsSpouseOfFactCount",
-        "restsOn": [],
-        "inherits": [
-          "Individuals.MirroredSpouseCount",
-          "Individuals.StatedSpouseCount"
         ]
       },
       {
@@ -1434,22 +1372,8 @@
         "field": "SpouseCount",
         "restsOn": [],
         "inherits": [
-          "Individuals.SpouseStatedOnlyByOtherCount",
+          "Individuals.MirroredSpouseCount",
           "Individuals.StatedSpouseCount"
-        ]
-      },
-      {
-        "table": "Individuals",
-        "field": "SpouseStatedOnlyByOtherCount",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "Marriages",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": [
-          "Marriages.IsOnlyStatement"
         ]
       },
       {

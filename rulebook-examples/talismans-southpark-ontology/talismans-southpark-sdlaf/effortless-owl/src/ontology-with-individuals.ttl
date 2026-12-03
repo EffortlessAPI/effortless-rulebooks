@@ -181,7 +181,7 @@ south-park-ontology-in-sdlaf:childCount a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:integer ;
     rdfs:label "ChildCount" ;
-    rdfs:comment "Parenthoods in which this individual is the parent, whichever end stated them." .
+    rdfs:comment "The is parent of links this individual's card lists: parenthoods in which it is the parent, stated that way, or concluded by the Inverse rule from an is child of." .
 
 south-park-ontology-in-sdlaf:childLabel a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Parenthoods ;
@@ -639,13 +639,7 @@ south-park-ontology-in-sdlaf:friendCount a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:integer ;
     rdfs:label "FriendCount" ;
-    rdfs:comment "Friends, whichever of the two stated the friendship." .
-
-south-park-ontology-in-sdlaf:friendStatedOnlyByOtherCount a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "FriendStatedOnlyByOtherCount" ;
-    rdfs:comment "Friendships only the other friend stated." .
+    rdfs:comment "The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it." .
 
 south-park-ontology-in-sdlaf:friendshipId a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Friendships ;
@@ -875,12 +869,6 @@ south-park-ontology-in-sdlaf:isAssertedStudent a owl:DatatypeProperty ;
     rdfs:label "IsAssertedStudent" ;
     rdfs:comment "Stated to be a Student: a class her ontology does not have, which the town says is a kind of Person (ERBFields). Read as an ontology, the subclass rule makes every Student a Person." .
 
-south-park-ontology-in-sdlaf:isChildOfFactCount a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "IsChildOfFactCount" ;
-    rdfs:comment "Her isChildOf facts about this individual that hold: stated, or concluded by the Inverse rule." .
-
 south-park-ontology-in-sdlaf:isComplete a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
     rdfs:range xsd:boolean ;
@@ -919,12 +907,6 @@ south-park-ontology-in-sdlaf:isCurrent a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsCurrent" .
 
-south-park-ontology-in-sdlaf:isFriendOfFactCount a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "IsFriendOfFactCount" ;
-    rdfs:comment "Her isFriendOf facts about this individual that hold." .
-
 south-park-ontology-in-sdlaf:isOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsOn" .
@@ -932,12 +914,6 @@ south-park-ontology-in-sdlaf:isOn a owl:DatatypeProperty ;
 south-park-ontology-in-sdlaf:isOnlyStatement a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsOnlyStatement" .
-
-south-park-ontology-in-sdlaf:isParentOfFactCount a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "IsParentOfFactCount" ;
-    rdfs:comment "Her isParentOf facts about this individual that hold: stated, or concluded by the Inverse rule." .
 
 south-park-ontology-in-sdlaf:isPending a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
@@ -980,12 +956,6 @@ south-park-ontology-in-sdlaf:isSchoolConcluded a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsSchoolConcluded" ;
     rdfs:comment "Concluded to be a School, with nobody having stated it." .
-
-south-park-ontology-in-sdlaf:isSpouseOfFactCount a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "IsSpouseOfFactCount" ;
-    rdfs:comment "Her isSpouseOf facts about this individual that hold." .
 
 south-park-ontology-in-sdlaf:isStated a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
@@ -1261,7 +1231,7 @@ south-park-ontology-in-sdlaf:parentCount a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:integer ;
     rdfs:label "ParentCount" ;
-    rdfs:comment "Parenthoods in which this individual is the child, whichever end stated them." .
+    rdfs:comment "The is child of links this individual's card lists: parenthoods in which it is the child, stated that way, or concluded by the Inverse rule from an is parent of. A parenthood stated only as is parent of is not counted here until the Inverse rule is on." .
 
 south-park-ontology-in-sdlaf:parentIsSpouseOfChild a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Parenthoods ;
@@ -1507,13 +1477,7 @@ south-park-ontology-in-sdlaf:spouseCount a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:integer ;
     rdfs:label "SpouseCount" ;
-    rdfs:comment "Spouses, whichever partner stated the marriage." .
-
-south-park-ontology-in-sdlaf:spouseStatedOnlyByOtherCount a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "SpouseStatedOnlyByOtherCount" ;
-    rdfs:comment "Marriages only the other partner stated." .
+    rdfs:comment "The is spouse of links this individual's card lists: the marriages it stated, and those stated by the other partner that the Symmetric rule concludes for it." .
 
 south-park-ontology-in-sdlaf:startField a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
@@ -5804,7 +5768,7 @@ south-park-ontology-in-sdlaf:onto-from a owl:NamedIndividual , south-park-ontolo
 south-park-ontology-in-sdlaf:onto-edit-hint a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "onto-edit-hint" ;
     south-park-ontology-in-sdlaf:pageTextId "onto-edit-hint" ;
-    south-park-ontology-in-sdlaf:text "To change what a table or field is in the ontology, edit its row of ERBTables or ERBFields under The whole model." .
+    south-park-ontology-in-sdlaf:text "To change what a table or a field means in the ontology, edit its row under The whole model." .
 
 south-park-ontology-in-sdlaf:world-open a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "world-open" ;
