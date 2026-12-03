@@ -176,22 +176,6 @@
     "name": "has role is explainer:hasRole"
   },
   {
-    "vocabulary_link_id": "isAncestorOf~rel:ancestorOf",
-    "thing": null,
-    "property": "isAncestorOf",
-    "relation": "rdfs:subPropertyOf",
-    "vocabulary": "rel",
-    "local_name": "ancestorOf",
-    "sort_order": 17,
-    "namespace": "http://purl.org/vocab/relationship/",
-    "thing_label": null,
-    "property_label": "is ancestor of",
-    "iri": "http://purl.org/vocab/relationship/ancestorOf",
-    "curie": "rel:ancestorOf",
-    "term_label": "is ancestor of",
-    "name": "is ancestor of rdfs:subPropertyOf rel:ancestorOf"
-  },
-  {
     "vocabulary_link_id": "isChildOf~schema:parent",
     "thing": null,
     "property": "isChildOf",

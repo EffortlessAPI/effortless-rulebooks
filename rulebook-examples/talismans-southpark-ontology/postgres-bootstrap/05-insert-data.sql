@@ -19,10 +19,10 @@ INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addit
 VALUES ('inverse', 'Inverse', 'A parent link also gives a child link between the same two people.', FALSE, 1, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
 INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
-VALUES ('symmetric', 'Symmetric', 'A friend link or a spouse link is true for both people.', FALSE, 2, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
+VALUES ('symmetric', 'Symmetric', 'A friend link or a spouse link is true for both people.', FALSE, 3, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
 INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
-VALUES ('chain', 'Property chain', 'A parent of a parent is a grandparent.', FALSE, 3, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
+VALUES ('chain', 'Property chain', 'A parent of a parent is a grandparent.', FALSE, 2, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
 INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
 VALUES ('domain', 'Domain and range', 'An attends, has grade level or has role statement implies that its subject is a Person. The place attended is a School. This rule adds no role or grade value.', FALSE, 4, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;

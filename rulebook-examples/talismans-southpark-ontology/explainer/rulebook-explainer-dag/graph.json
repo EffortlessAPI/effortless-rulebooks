@@ -426,7 +426,7 @@
         "Label": "Symmetric",
         "Explanation": "A friend link or a spouse link is true for both people.",
         "IsEnabled": false,
-        "SortOrder": 2,
+        "SortOrder": 3,
         "IsAddition": false,
         "Name": "Symmetric",
         "CountOfFirings": 0
@@ -436,7 +436,7 @@
         "Label": "Property chain",
         "Explanation": "A parent of a parent is a grandparent.",
         "IsEnabled": false,
-        "SortOrder": 3,
+        "SortOrder": 2,
         "IsAddition": false,
         "Name": "Property chain",
         "CountOfFirings": 0

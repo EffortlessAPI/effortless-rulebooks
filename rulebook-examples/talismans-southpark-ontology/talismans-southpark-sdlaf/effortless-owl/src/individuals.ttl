@@ -2353,7 +2353,7 @@ south-park-ontology-in-sdlaf:Individuals.IsBigSchool a south-park-ontology-in-sd
     south-park-ontology-in-sdlaf:intersectionOf "School" ;
     south-park-ontology-in-sdlaf:onProperty "attends" ;
     south-park-ontology-in-sdlaf:onInverse true ;
-    south-park-ontology-in-sdlaf:minCountFrom "Reasoning.BigSchoolMinStudents" ;
+    south-park-ontology-in-sdlaf:moreThanFrom "Reasoning.BigSchoolMoreThan" ;
     south-park-ontology-in-sdlaf:onClass "Person" .
 
 south-park-ontology-in-sdlaf:Individuals.AttendsBigSchool a south-park-ontology-in-sdlaf:ERBFields ;

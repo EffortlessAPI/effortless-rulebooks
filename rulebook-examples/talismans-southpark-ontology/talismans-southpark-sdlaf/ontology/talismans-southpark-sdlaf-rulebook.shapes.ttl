@@ -59,6 +59,430 @@
         sh:message "has role may have one current value only"
     ] .
 
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_Name> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_Name ;
+    sh:property [
+        sh:path southpark:Individuals_Name ;
+        sh:datatype xsd:string ;
+        sh:message "Individuals name must hold a value of type xsd:string"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_PortraitImage> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_PortraitImage ;
+    sh:property [
+        sh:path southpark:Individuals_PortraitImage ;
+        sh:datatype xsd:string ;
+        sh:message "Individuals portrait image must hold a value of type xsd:string"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_PortraitName> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_PortraitName ;
+    sh:property [
+        sh:path southpark:Individuals_PortraitName ;
+        sh:datatype xsd:string ;
+        sh:message "Individuals portrait name must hold a value of type xsd:string"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_PortraitPage> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_PortraitPage ;
+    sh:property [
+        sh:path southpark:Individuals_PortraitPage ;
+        sh:datatype xsd:string ;
+        sh:message "Individuals portrait page must hold a value of type xsd:string"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_PortraitCrop> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_PortraitCrop ;
+    sh:property [
+        sh:path southpark:Individuals_PortraitCrop ;
+        sh:datatype xsd:string ;
+        sh:message "Individuals portrait crop must hold a value of type xsd:string"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_PortraitWidth> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_PortraitWidth ;
+    sh:property [
+        sh:path southpark:Individuals_PortraitWidth ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals portrait width must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_PortraitHeight> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_PortraitHeight ;
+    sh:property [
+        sh:path southpark:Individuals_PortraitHeight ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals portrait height must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_SymmetricIsOn> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_SymmetricIsOn ;
+    sh:property [
+        sh:path southpark:Individuals_SymmetricIsOn ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals symmetric is on must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_DomainRangeIsOn> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_DomainRangeIsOn ;
+    sh:property [
+        sh:path southpark:Individuals_DomainRangeIsOn ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals domain range is on must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_HasAge> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_HasAge ;
+    sh:property [
+        sh:path southpark:Individuals_HasAge ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals has age must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_StatedFactCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_StatedFactCount ;
+    sh:property [
+        sh:path southpark:Individuals_StatedFactCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals stated fact count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_CountOfGradeLevelRecords> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_CountOfGradeLevelRecords ;
+    sh:property [
+        sh:path southpark:Individuals_CountOfGradeLevelRecords ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals count of grade level records must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_LatestGradeLevelSeq> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_LatestGradeLevelSeq ;
+    sh:property [
+        sh:path southpark:Individuals_LatestGradeLevelSeq ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals latest grade level seq must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_LatestGradeLevelRecord> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_LatestGradeLevelRecord ;
+    sh:property [
+        sh:path southpark:Individuals_LatestGradeLevelRecord ;
+        sh:datatype xsd:string ;
+        sh:message "Individuals latest grade level record must hold a value of type xsd:string"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_HasGradeLevel> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_HasGradeLevel ;
+    sh:property [
+        sh:path southpark:Individuals_HasGradeLevel ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals has grade level must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_CurrentGradeLevelRecord> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_CurrentGradeLevelRecord ;
+    sh:property [
+        sh:path southpark:Individuals_CurrentGradeLevelRecord ;
+        sh:datatype xsd:string ;
+        sh:message "Individuals current grade level record must hold a value of type xsd:string"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_GradeLevel> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_GradeLevel ;
+    sh:property [
+        sh:path southpark:Individuals_GradeLevel ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals grade level must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_CountOfRoleRecords> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_CountOfRoleRecords ;
+    sh:property [
+        sh:path southpark:Individuals_CountOfRoleRecords ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals count of role records must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_LatestRoleSeq> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_LatestRoleSeq ;
+    sh:property [
+        sh:path southpark:Individuals_LatestRoleSeq ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals latest role seq must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_LatestRoleRecord> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_LatestRoleRecord ;
+    sh:property [
+        sh:path southpark:Individuals_LatestRoleRecord ;
+        sh:datatype xsd:string ;
+        sh:message "Individuals latest role record must hold a value of type xsd:string"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_HasRole> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_HasRole ;
+    sh:property [
+        sh:path southpark:Individuals_HasRole ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals has role must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_CurrentRoleRecord> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_CurrentRoleRecord ;
+    sh:property [
+        sh:path southpark:Individuals_CurrentRoleRecord ;
+        sh:datatype xsd:string ;
+        sh:message "Individuals current role record must hold a value of type xsd:string"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_Role> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_Role ;
+    sh:property [
+        sh:path southpark:Individuals_Role ;
+        sh:datatype xsd:string ;
+        sh:message "Individuals role must hold a value of type xsd:string"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_SchoolCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_SchoolCount ;
+    sh:property [
+        sh:path southpark:Individuals_SchoolCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals school count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_StudentCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_StudentCount ;
+    sh:property [
+        sh:path southpark:Individuals_StudentCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals student count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_HasPersonEvidence> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_HasPersonEvidence ;
+    sh:property [
+        sh:path southpark:Individuals_HasPersonEvidence ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals has person evidence must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsPersonByDomain> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_IsPersonByDomain ;
+    sh:property [
+        sh:path southpark:Individuals_IsPersonByDomain ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals is person by domain must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsPerson> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_IsPerson ;
+    sh:property [
+        sh:path southpark:Individuals_IsPerson ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals is person must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsPersonConcluded> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_IsPersonConcluded ;
+    sh:property [
+        sh:path southpark:Individuals_IsPersonConcluded ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals is person concluded must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsSchoolByRange> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_IsSchoolByRange ;
+    sh:property [
+        sh:path southpark:Individuals_IsSchoolByRange ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals is school by range must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsSchool> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_IsSchool ;
+    sh:property [
+        sh:path southpark:Individuals_IsSchool ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals is school must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsSchoolConcluded> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_IsSchoolConcluded ;
+    sh:property [
+        sh:path southpark:Individuals_IsSchoolConcluded ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals is school concluded must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_Classes> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_Classes ;
+    sh:property [
+        sh:path southpark:Individuals_Classes ;
+        sh:datatype xsd:string ;
+        sh:message "Individuals classes must hold a value of type xsd:string"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_ChildCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_ChildCount ;
+    sh:property [
+        sh:path southpark:Individuals_ChildCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals child count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_ParentCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_ParentCount ;
+    sh:property [
+        sh:path southpark:Individuals_ParentCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals parent count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_GrandchildCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_GrandchildCount ;
+    sh:property [
+        sh:path southpark:Individuals_GrandchildCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals grandchild count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_GrandparentCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_GrandparentCount ;
+    sh:property [
+        sh:path southpark:Individuals_GrandparentCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals grandparent count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_DescendantCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_DescendantCount ;
+    sh:property [
+        sh:path southpark:Individuals_DescendantCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals descendant count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_AncestorCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_AncestorCount ;
+    sh:property [
+        sh:path southpark:Individuals_AncestorCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals ancestor count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_RecordedDescendantCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_RecordedDescendantCount ;
+    sh:property [
+        sh:path southpark:Individuals_RecordedDescendantCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals recorded descendant count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_RecordedAncestorCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_RecordedAncestorCount ;
+    sh:property [
+        sh:path southpark:Individuals_RecordedAncestorCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals recorded ancestor count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_StatedSpouseCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_StatedSpouseCount ;
+    sh:property [
+        sh:path southpark:Individuals_StatedSpouseCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals stated spouse count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_MirroredSpouseCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_MirroredSpouseCount ;
+    sh:property [
+        sh:path southpark:Individuals_MirroredSpouseCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals mirrored spouse count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_SpouseCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_SpouseCount ;
+    sh:property [
+        sh:path southpark:Individuals_SpouseCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals spouse count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_StatedFriendCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_StatedFriendCount ;
+    sh:property [
+        sh:path southpark:Individuals_StatedFriendCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals stated friend count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_MirroredFriendCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_MirroredFriendCount ;
+    sh:property [
+        sh:path southpark:Individuals_MirroredFriendCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals mirrored friend count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_FriendCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_FriendCount ;
+    sh:property [
+        sh:path southpark:Individuals_FriendCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals friend count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_BigSchoolMoreThan> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_BigSchoolMoreThan ;
+    sh:property [
+        sh:path southpark:Individuals_BigSchoolMoreThan ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals big school more than must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsBigSchool> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_IsBigSchool ;
+    sh:property [
+        sh:path southpark:Individuals_IsBigSchool ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals is big school must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_BigSchoolEnrollmentCount> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_BigSchoolEnrollmentCount ;
+    sh:property [
+        sh:path southpark:Individuals_BigSchoolEnrollmentCount ;
+        sh:datatype xsd:integer ;
+        sh:message "Individuals big school enrollment count must hold a value of type xsd:integer"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_AttendsBigSchool> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_AttendsBigSchool ;
+    sh:property [
+        sh:path southpark:Individuals_AttendsBigSchool ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals attends big school must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsStudent> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_IsStudent ;
+    sh:property [
+        sh:path southpark:Individuals_IsStudent ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals is student must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsPersonAndSchool> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_IsPersonAndSchool ;
+    sh:property [
+        sh:path southpark:Individuals_IsPersonAndSchool ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals is person and school must hold a value of type xsd:boolean"
+    ] .
+
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-irreflexive-isAncestorOf> a sh:NodeShape ;
     rdfs:comment "isAncestorOf is irreflexive: nothing has it to itself. OWL 2 DL does not allow owl:IrreflexiveProperty on isAncestorOf, which is not simple (transitive, the head of a property chain, or with such a sub-property), so the rulebook's declaration is checked here, over the data in hand." ;
     sh:targetSubjectsOf southpark:isAncestorOf ;
@@ -66,4 +490,71 @@
         a sh:SPARQLConstraint ;
         sh:message "nothing may be is ancestor of itself" ;
         sh:select "SELECT $this ?value WHERE { $this <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#isAncestorOf> $this . BIND ($this AS ?value) }"
+    ] .
+
+# Each derived field's closed-world reading (formulas.py): rulebook-to-owl's rule for its formula, or a
+# SHACL Core check; each says which in the .ttl (erb:translation).
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-row-keys> a <http://www.w3.org/ns/shacl#NodeShape> ;
+    rdfs:comment "The key of each row, as the rulebook holds it: rulebook-to-owl’s rules find a row by its key (erb:key). The ontology states no such thing; the closed world names the rows here." ;
+    <http://www.w3.org/ns/shacl#targetNode> <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark> ;
+    <http://www.w3.org/ns/shacl#order> -2 ;
+    <http://www.w3.org/ns/shacl#rule> [ a <http://www.w3.org/ns/shacl#SPARQLRule> ; <http://www.w3.org/ns/shacl#order> -2 ;
+        <http://www.w3.org/ns/shacl#construct> "CONSTRUCT { ?row <https://effortlessapi.com/ns/erb#key> ?key . } WHERE { VALUES (?row ?key) { (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Marvin> \"Marvin\") (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Randy> \"Randy\") (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Sharon> \"Sharon\") (<https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan> \"Stan\") (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Shelly> \"Shelly\") (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Kyle> \"Kyle\") (<https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#SouthParkElementary> \"SouthParkElementary\") } }" ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-rows-Individuals> a <http://www.w3.org/ns/shacl#NodeShape> ;
+    rdfs:comment "The rows of Individuals, a table of individuals with no class of its own, named so the formula rules of its fields find them (closed world: these rows, and no others)." ;
+    <http://www.w3.org/ns/shacl#targetNode> <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Marvin>, <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Randy>, <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Sharon>, <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan>, <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Shelly>, <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Kyle>, <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#SouthParkElementary> ;
+    <http://www.w3.org/ns/shacl#order> -1 ;
+    <http://www.w3.org/ns/shacl#rule> [ a <http://www.w3.org/ns/shacl#SPARQLRule> ; <http://www.w3.org/ns/shacl#order> -1 ;
+        <http://www.w3.org/ns/shacl#construct> "CONSTRUCT { $this a <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/rows/Individuals> . } WHERE { }" ] .
+
+@prefix southpark: <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#> .
+@prefix southpark-shapes: <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/shapes#> .
+@prefix erb: <https://effortlessapi.com/ns/erb#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+southpark-shapes:Individuals_HasAge a sh:NodeShape ;
+    sh:targetClass <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/rows/Individuals> ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_HasAge" ;
+        sh:construct """
+            PREFIX southpark: <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this southpark:Individuals_HasAge ?_result .
+            }
+            WHERE {
+    $this a <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/rows/Individuals> .
+    OPTIONAL { $this southpark:hasAge ?age . OPTIONAL { ?age erb:key ?age__key . } }
+                BIND((COALESCE(COALESCE(?age__key, COALESCE(IF(isIRI(?age), REPLACE(STR(?age), "^.*[#/]", ""), STR(?age)), "")), 0) != "") AS ?_result)
+            }
+        """ ;
+    ] .
+@prefix southpark: <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#> .
+@prefix southpark-shapes: <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/shapes#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+southpark-shapes:Individuals_Name a sh:NodeShape ;
+    sh:targetClass <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/rows/Individuals> ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_Name" ;
+        sh:construct """
+            PREFIX southpark: <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            CONSTRUCT {
+                $this southpark:Individuals_Name ?_result .
+            }
+            WHERE {
+    $this a <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/rows/Individuals> .
+    OPTIONAL { $this rdfs:label ?label . }
+                BIND(?label AS ?_result)
+            }
+        """ ;
     ] .

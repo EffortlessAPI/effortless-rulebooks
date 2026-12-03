@@ -455,7 +455,7 @@ CREATE TABLE erb_fields (
   on_inverse                          BOOLEAN             ,                     -- rulebook-to-ontology column OnInverse.
   has_value                           TEXT                ,                     -- rulebook-to-ontology column HasValue.
   some_values_from                    TEXT                ,                     -- rulebook-to-ontology column SomeValuesFrom.
-  min_count_from                      TEXT                ,                     -- rulebook-to-ontology column MinCountFrom.
+  more_than_from                      TEXT                ,                     -- rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).
   on_class                            TEXT                ,                     -- rulebook-to-ontology column OnClass.
   disjoint_classes                    TEXT                                      -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
 );
@@ -473,7 +473,7 @@ COMMENT ON COLUMN erb_fields.on_property IS 'rulebook-to-ontology column OnPrope
 COMMENT ON COLUMN erb_fields.on_inverse IS 'rulebook-to-ontology column OnInverse.';
 COMMENT ON COLUMN erb_fields.has_value IS 'rulebook-to-ontology column HasValue.';
 COMMENT ON COLUMN erb_fields.some_values_from IS 'rulebook-to-ontology column SomeValuesFrom.';
-COMMENT ON COLUMN erb_fields.min_count_from IS 'rulebook-to-ontology column MinCountFrom.';
+COMMENT ON COLUMN erb_fields.more_than_from IS 'rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).';
 COMMENT ON COLUMN erb_fields.on_class IS 'rulebook-to-ontology column OnClass.';
 COMMENT ON COLUMN erb_fields.disjoint_classes IS 'rulebook-to-ontology column DisjointClasses: classes this field''s class shares no member with.';
 

@@ -8,14 +8,16 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix erb: <https://effortlessapi.com/ns/erb#> .
 
 <urn:effortless:a1-effortless-init-sample> a owl:Ontology ;
     rdfs:label "a1-effortless-init-sample" ;
     rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:title "a1-effortless-init-sample" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
-    owl:versionIRI <urn:effortless:a1-effortless-init-sample/version/1ce6d21530ab381f> ;
-    owl:versionInfo "1ce6d21530ab381f" .
+    erb:translationSummary "0 dl, 0 shacl, 1 sparql-only, 0 untranslated" ;
+    owl:versionIRI <urn:effortless:a1-effortless-init-sample/version/630948ecfb090607> ;
+    owl:versionInfo "630948ecfb090607" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -41,6 +43,28 @@ dcterms:description a owl:AnnotationProperty .
     rdfs:label "Introduction" ;
     rdfs:domain :HelloWhos ;
     rdfs:range xsd:string .
+
+# Said by the rulebook beyond the ontology form (class axioms, ERBOntologyAxioms)
+
+<urn:effortless:a1-effortless-init-sample#HelloWhos.Introduction> erb:translation "sparql-only" .
+<urn:effortless:a1-effortless-init-sample#HelloWhos.Introduction> erb:formula "=\"Hello \" & {{Name}} & \"!!!\"" .
+<urn:effortless:a1-effortless-init-sample#HelloWhos.Introduction> erb:fieldType "calculated" .
+<urn:effortless:a1-effortless-init-sample#HelloWhos.Introduction> rdfs:comment "HelloWhos.Introduction is derived (=\"Hello \" & {{Name}} & \"!!!\"): a value the closed world computes from the data in hand, by rulebook-to-owl's rule for it in the .shapes.ttl. OWL does not entail it." .
+
+# What the rulebook says that OWL has no word for
+
+erb:translation a owl:AnnotationProperty ;
+    rdfs:label "how the formula is read" ;
+    rdfs:comment "How a derived field's formula is read: dl (a defined class, an OWL axiom), shacl (a SHACL Core check), sparql-only (a SHACL-SPARQL rule) or untranslated (its rdfs:comment says why)." .
+erb:formula a owl:AnnotationProperty ;
+    rdfs:label "rulebook formula" ;
+    rdfs:comment "The rulebook's formula of a derived field." .
+erb:fieldType a owl:AnnotationProperty ;
+    rdfs:label "rulebook field type" ;
+    rdfs:comment "The rulebook's type of a derived field: calculated, lookup or aggregation." .
+erb:translationSummary a owl:AnnotationProperty ;
+    rdfs:label "formulas, by how they are read" ;
+    rdfs:comment "How many derived fields are read each way." .
 
 # Individuals, and the facts stated about each
 

@@ -37,7 +37,8 @@ def _required(p: dict) -> bool:
     return carried.get("required") is True or (carried.get("extra") or {}).get("nullable") is False
 
 
-def to_shacl(rulebook: dict, namespace: str | None = None, stated: bool = False) -> str:
+def to_shacl(rulebook: dict, namespace: str | None = None, stated: bool = False, additions=()) -> str:
+    """``additions``: Turtle documents appended as they are (formulas.read: each derived field's rule or check)."""
     o = oo._Ontology(rulebook, "The rulebook", namespace=namespace, stated=stated)
     by_length = sorted(o.prefixes, key=lambda p: -len(p[1]))
 
@@ -102,4 +103,8 @@ def to_shacl(rulebook: dict, namespace: str | None = None, stated: bool = False)
     header = (f"# {o.meta.get('model_title') or o.meta.get('title') or rulebook.get('Name') or 'An ontology'}: the checks over the data it holds (SHACL)\n"
               f"# Generated from the rulebook by rulebook-to-ontology. Change the rulebook, not this file.\n")
     prefixes = "".join(f"@prefix {prefix}: <{ns}> .\n" for prefix, ns in o.prefixes) + f"@prefix sh: <{SH}> .\n"
-    return header + prefixes + "\n" + ("\n".join(shapes) if shapes else "# Nothing to check.\n")
+    body = header + prefixes + "\n" + ("\n".join(shapes) if shapes else "# Nothing to check.\n")
+    if additions:
+        body += ("\n# Each derived field's closed-world reading (formulas.py): rulebook-to-owl's rule for its formula, or a\n"
+                 "# SHACL Core check; each says which in the .ttl (erb:translation).\n\n" + "\n".join(additions))
+    return body

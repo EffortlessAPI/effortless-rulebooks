@@ -71,7 +71,8 @@ def from_turtle(turtle: str) -> dict:
         meta.append(("model_iri", str(onto_iri)))
         if title is not None:
             meta.append(("model_title", str(title)))
-        comment = g.value(onto_iri, RDFS.comment)
+        comment = next((c for c in sorted(g.objects(onto_iri, RDFS.comment), key=str)
+                        if not str(c).startswith(oo.OUTSIDE_RL)), None)      # the RL note is the tool's, written again
         if comment is not None:
             meta.append(("model_comment", str(comment)))
         for n, source in enumerate(sorted(g.objects(onto_iri, URIRef("http://purl.org/dc/terms/source")), key=str), 1):
@@ -195,8 +196,36 @@ def from_turtle(turtle: str) -> dict:
         take((term, RDFS.label, label))
         return str(label)
 
+    erb = lambda name: URIRef(ERB_NS + name)  # noqa: E731
+    value_of = {c: v for v, c in g.subject_objects(erb("defines")) if v in data_props}
+
+    def derived_column(p) -> dict:
+        """The formula and field type of a derived property (erb:formula, erb:fieldType)."""
+        return {"type": str(g.value(p, erb("fieldType")) or "calculated"), "formula": str(g.value(p, erb("formula")))}
+
     for c in classes:
         column = f"Is{ids[c][:1].upper()}{ids[c][1:]}"
+        definition = _definition(g, c, ids, classes, obj_props + data_props) if c in value_of else None
+        if definition is not None:
+            # A defined class: a computed type field, its definition in the ERBFields columns, its formula the value
+            # property's (erb:defines), which is no column of its own.
+            v, (said, cells) = value_of[c], definition
+            take(*cells)
+            schema.append(_field(column, "boolean", description=f"Concluded to be a {ids[c]}: a defined class.",
+                                 **derived_column(v)))
+            take(*g.triples((v, RDF.type, OWL.DatatypeProperty)), *g.triples((v, RDFS.range, None)))
+            domain = g.value(v, RDFS.domain)
+            if domain is not None and domain in classes:
+                take((v, RDFS.domain, domain))
+            disjoint = sorted((o for o in g.objects(c, OWL.disjointWith) if o in classes), key=str)
+            for o in disjoint:
+                take((c, OWL.disjointWith, o))
+            erb_fields.append(("Individuals", column, "type", ids[v], ids[c], {
+                "RdfsLabel": label_of(c), "DisjointClasses": ", ".join(ids[o] for o in disjoint) or None,
+                "DomainClass": ids[domain] if domain is not None and domain in classes else None,
+                **said}))
+            label_of(v)
+            continue
         schema.append(_field(column, "boolean", description=f"Stated to be a {ids[c]} (rdf:type)."))
         disjoint = sorted((o for o in g.objects(c, OWL.disjointWith) if o in classes), key=str)
         for o in disjoint:
@@ -262,6 +291,9 @@ def from_turtle(turtle: str) -> dict:
     # ---- Datatype properties: a column, or a records table when an individual has several values.
     for p in data_props:
         pid = ids[p]
+        if p in value_of.values() and _definition(g, next(c for c, v in value_of.items() if v == p), ids, classes,
+                                                    obj_props + data_props) is not None:
+            continue        # a defined class's value: its type field, above
         take((p, RDF.type, OWL.DatatypeProperty))
         rng = g.value(p, RDFS.range)
         own = g.value(p, URIRef(ERB_NS + "datatype"))
@@ -279,7 +311,10 @@ def from_turtle(turtle: str) -> dict:
         axioms.setdefault("IsFunctional", False)   # one cell would make it functional; the file did not say so
         if not several:
             column = f"{pid[:1].upper()}{pid[1:]}" if pid != "Label" else "LabelValue"
-            schema.append(_field(column, datatype, description=f"{pid}."))
+            if (p, erb("formula"), None) in g:
+                schema.append(_field(column, datatype, description=f"{pid}: derived.", **derived_column(p)))
+            else:
+                schema.append(_field(column, datatype, description=f"{pid}."))
             erb_fields.append(("Individuals", column, "property", pid, None, axioms))
             for s, o in facts:
                 rows[s][column] = _value(o, datatype)
@@ -400,7 +435,7 @@ def from_turtle(turtle: str) -> dict:
     fcols = ["ERBFieldId", "ERBTable", "FieldName", "OntologyRole", "OntologyLabel", "TypeOf", "RdfsLabel", "DisjointClasses",
              "RowsAreDistinct", "IsFunctional",
              "IsSymmetric", "IsTransitive", "IsIrreflexive", "IsAsymmetric", "SubPropertyOf", "DisjointWith", "DomainClass",
-             "RangeClass"]
+             "RangeClass", "IntersectionOf", "OnProperty", "OnInverse", "HasValue", "SomeValuesFrom", "MinCount", "OnClass"]
     frows = []
     for entry in erb_fields:
         table, column, role, label, type_of = entry[:5]
@@ -422,6 +457,73 @@ def from_turtle(turtle: str) -> dict:
                                        "data": [{"VocabularyLinkId": f"{l.get('Thing') or l.get('Property')}~{l['Vocabulary']}:{l['LocalName']}~{l['Relation']}",
                                                  **{c: l.get(c) for c in lcols[1:]}} for l in links]}
     return rulebook
+
+
+def _definition(g, c, ids, classes, properties):
+    """A defined class's owl:equivalentClass, as the ERBFields definition columns ({columns}, [its triples]), when it
+    has the shape a rulebook declares (domain_ontology: classes, and at most one restriction of one property with
+    one of hasValue, someValuesFrom, a minimum count); None for any other, which is kept as it is."""
+    from rdflib import BNode, Literal, OWL, RDF, URIRef
+    from rdflib.collection import Collection
+    found = list(g.objects(c, OWL.equivalentClass))
+    if len(found) != 1 or not isinstance(found[0], BNode):
+        return None
+    node, cells, said = found[0], [(c, OWL.equivalentClass, found[0])], {}
+
+    def own(n):
+        return list(g.triples((n, None, None)))
+
+    def list_cells(head):
+        out, walk = [], head
+        while walk is not None and walk != RDF.nil:
+            out.extend(own(walk))
+            walk = g.value(walk, RDF.rest)
+        return out if walk is not None else None
+
+    if (node, RDF.type, OWL.Restriction) in g:
+        named, restriction = [], node
+    elif {p for _, p, _ in own(node)} == {RDF.type, OWL.intersectionOf} and (node, RDF.type, OWL.Class) in g:
+        head = g.value(node, OWL.intersectionOf)
+        listed, more = list(Collection(g, head)), list_cells(head)
+        if more is None:
+            return None
+        named = [m for m in listed if isinstance(m, URIRef)]
+        nameless = [m for m in listed if isinstance(m, BNode)]
+        if any(m not in classes for m in named) or len(nameless) > 1 or (not nameless and len(named) < 2):
+            return None
+        cells += own(node) + more
+        restriction = nameless[0] if nameless else None
+    else:
+        return None
+    said["IntersectionOf"] = ", ".join(ids[m] for m in named) or None
+    if restriction is not None:
+        triples = own(restriction)
+        on = g.value(restriction, OWL.onProperty)
+        inverse = None
+        if isinstance(on, BNode):
+            inner = own(on)
+            if len(inner) != 1 or inner[0][1] != OWL.inverseOf:
+                return None
+            inverse, on = inner, inner[0][2]
+        if on not in properties:
+            return None
+        rest = {p: x for _, p, x in triples if p not in (RDF.type, OWL.onProperty)}
+        said.update({"OnProperty": ids[on], "OnInverse": True if inverse else None})
+        if set(rest) == {OWL.hasValue}:
+            value = rest[OWL.hasValue]
+            said["HasValue"] = str(value) if isinstance(value, Literal) else ids.get(value)
+        elif set(rest) == {OWL.someValuesFrom} and rest[OWL.someValuesFrom] in classes:
+            said["SomeValuesFrom"] = ids[rest[OWL.someValuesFrom]]
+        elif set(rest) == {OWL.minQualifiedCardinality, OWL.onClass} and rest[OWL.onClass] in classes:
+            said.update({"MinCount": int(rest[OWL.minQualifiedCardinality]), "OnClass": ids[rest[OWL.onClass]]})
+        elif set(rest) == {OWL.minCardinality}:
+            said["MinCount"] = int(rest[OWL.minCardinality])
+        else:
+            return None
+        if said.get("HasValue") is None and OWL.hasValue in rest:
+            return None
+        cells += triples + (inverse or [])
+    return said, cells
 
 
 def _column_datatype(column: str) -> str:

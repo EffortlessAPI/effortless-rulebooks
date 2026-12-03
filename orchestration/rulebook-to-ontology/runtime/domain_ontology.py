@@ -57,6 +57,22 @@ as further triples.
   says are members are distinct individuals, owl:AllDifferent), ValueField, RdfsLabel (of the property, or of a type field's class; empty: none), InverseOf, IsSymmetric, IsTransitive, IsFunctional,
   IsIrreflexive, IsAsymmetric (as on ERBTables), SubPropertyOf, DisjointWith, DomainClass, RangeClass
 
+  A calculated, lookup or aggregation field is derived: its property (OntologyLabel, else <Table>_<Field>) holds no
+  stated value, and formulas.py gives it its reading (rulebook-to-owl's rule for its formula). DomainClass on its row
+  says the property's domain (default: the table's class). OntologyRole none leaves it out. A derived TYPE field is a
+  DEFINED class TypeOf (owl:equivalentClass; membership is concluded, never stated), defined by:
+  IntersectionOf     classes it is the intersection of (comma-separated), with the restriction below if any
+  OnProperty         the property of the restriction; OnInverse (yes/no): read it backwards (owl:inverseOf)
+  HasValue           the value (a literal of the property's datatype, or an individual), or
+  SomeValuesFrom     a class, or
+  MinCount           a whole number (at least that many), or
+  MinCountFrom       "Table.Field": that number, read from the one row of a settings table when the ontology is built
+                     (a stored field: a rulebook file holds no computed value, so a calculated one is refused), or
+  MoreThanFrom       "Table.Field": more than that number (as a person says it: more than 3), read the same way;
+                     OWL counts "at least", so it is written as that number + 1
+  OnClass            with a minimum count: of that class (owl:minQualifiedCardinality)
+  OntologyLabel      the property holding the field's computed value (default <Table>_<Field>)
+
 ``ERBOntologyAxioms`` (optional): Subject, Predicate, Object (CURIEs with the ontology's prefixes or full IRIs),
 ObjectIsLiteral, Datatype: axioms that belong to the ontology alone, written as they are; or Turtle: an axiom with
 blank nodes (a restriction, a class expression, a SHACL shape), written as that Turtle.
@@ -66,7 +82,7 @@ Inferred from the structure:
 * a stated field with one cell per row is functional (owl:FunctionalProperty, sh:maxCount 1): the row can hold one
   value; a records table's property likewise (one value in effect);
 * a link's range is the class of the table it names;
-* calculated, lookup and aggregation fields are derived, so they state nothing.
+* calculated, lookup and aggregation fields are derived, so they state nothing; each is read by formulas.py.
 """
 from __future__ import annotations
 
@@ -116,6 +132,93 @@ def _unique_names(rulebook: dict) -> bool:
                 raise OntologyFormError(f"__meta__ unique_names is {value!r}: true or false")
             return value == "true"
     return False
+
+
+DEFINITION_FILLERS = ("HasValue", "SomeValuesFrom", "MinCount", "MinCountFrom", "MoreThanFrom")
+
+
+def _definition(rulebook, said, table, fname, cls, source, properties, thing_ids, target) -> dict:
+    """A defined class's definition, from the type field's ERBFields columns, checked: each class and property it names
+    exists, and it says one thing of its property. MinCountFrom and MoreThanFrom read the number from a stored field of
+    the one row of a settings table, at build time (the definition is pinned to that value)."""
+    where = _said_where(source)
+    get = lambda k: said.field(table, fname, k)  # noqa: E731
+    spec = {"class": cls, "where": where, "intersection": _list(get("IntersectionOf")), "on": get("OnProperty"),
+            "inverse": get("OnInverse") is True}
+    fillers = [k for k in DEFINITION_FILLERS if get(k) is not None]
+    if spec["on"] is None:
+        if fillers or get("OnClass") is not None or spec["inverse"]:
+            raise OntologyFormError(f"{where}: {', '.join(fillers or ['OnClass'])} needs OnProperty")
+        if len(spec["intersection"]) < 2:
+            raise OntologyFormError(
+                f"{where} is a computed type field, so {cls} is a defined class, and the row gives no definition: "
+                f"IntersectionOf (two classes or more), or OnProperty with one of {', '.join(DEFINITION_FILLERS)}")
+    else:
+        pid = spec["on"]
+        if pid not in properties or properties[pid]["PropertyKind"] not in ("object", "datatype"):
+            raise OntologyFormError(f"{where}: OnProperty {pid!r} is no property of the ontology")
+        if len(fillers) != 1:
+            raise OntologyFormError(f"{where}: a definition says exactly one of {', '.join(DEFINITION_FILLERS)} of "
+                                    f"{pid}; it says {', '.join(fillers) or 'none'}")
+        kind = properties[pid]["PropertyKind"]
+        if spec["inverse"] and kind != "object":
+            raise OntologyFormError(f"{where}: OnInverse reads {pid} backwards, and {pid} holds values")
+        filler = fillers[0]
+        if filler == "HasValue":
+            value = get("HasValue")
+            if kind == "object":
+                spec["individual"] = target(value, f"{where}: HasValue")
+            else:
+                spec["value"] = ("literal", str(value), properties[pid]["Datatype"])
+        elif filler == "SomeValuesFrom":
+            if kind != "object":
+                raise OntologyFormError(f"{where}: SomeValuesFrom names a class, and {pid} holds values")
+            spec["some"] = get("SomeValuesFrom")
+        else:
+            if kind != "object":
+                raise OntologyFormError(f"{where}: a minimum count is of links, and {pid} holds values")
+            spec["more_than"] = None
+            if filler == "MinCount":
+                number, spec["pinned"] = get("MinCount"), None
+            else:
+                number, spec["pinned"] = _setting(rulebook, get(filler), where, filler), get(filler)
+                if filler == "MoreThanFrom":
+                    if type(number) is not int or number < 0:
+                        raise OntologyFormError(f"{where}: MoreThanFrom {get(filler)!r} is a whole number of 0 or "
+                                                f"more; it is {number!r}")
+                    spec["more_than"], number = number, number + 1
+            if type(number) is not int or number < 1:
+                raise OntologyFormError(f"{where}: a minimum count is a whole number of 1 or more; it is {number!r}")
+            spec["min"] = number
+            spec["on_class"] = get("OnClass")
+        if get("OnClass") is not None and "min" not in spec:
+            raise OntologyFormError(f"{where}: OnClass qualifies a minimum count (MinCount, MinCountFrom or MoreThanFrom)")
+    for c in [*spec["intersection"], spec.get("some"), spec.get("on_class")]:
+        if c is not None and thing_ids.get(c) != "class":
+            raise OntologyFormError(f"{where} names the class {c!r}, which is no class of the ontology")
+    return spec
+
+
+def _setting(rulebook: dict, path, where: str, column: str):
+    """The value of Table.Field, a stored field, in the one row of a settings table. A rulebook file holds no computed
+    value (a build computes them), and one an editor's Save baked in may be stale: a calculated setting is refused."""
+    table, _, field = str(path).partition(".")
+    if not of.is_table(rulebook.get(table)):
+        raise OntologyFormError(f"{where}: {column} {path!r} names no table {table!r}")
+    schema = {f["name"]: f for f in rulebook[table]["schema"]}
+    if field not in schema:
+        raise OntologyFormError(f"{where}: {column} {path!r}: {table} has no field {field!r}")
+    if (schema[field].get("type") or "raw") != "raw":
+        raise OntologyFormError(f"{where}: {column} {path!r} is {schema[field]['type']}; a setting is a stored field, "
+                                f"since a rulebook file holds no computed value (name the stored field it is computed "
+                                f"from, with MoreThanFrom when the rule says \"more than\")")
+    rows = rulebook[table]["data"]
+    if len(rows) != 1:
+        raise OntologyFormError(f"{where}: {column} {path!r} reads a setting, and {table} has {len(rows)} rows; "
+                                f"a settings table has one row")
+    if rows[0].get(field) is None:
+        raise OntologyFormError(f"{where}: {column} {path!r}: the row holds no value of {field}")
+    return rows[0][field]
 
 
 def _yes(value) -> bool:
@@ -188,6 +291,10 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         roles[name] = role
 
     things, properties, axioms, statements, extra = [], {}, [], [], []
+    definitions, derived_fields = [], []     # (table, field, class, source); (table, field, property, source, class)
+    # How this ontology holds each table and field, for the formulas' rules (formulas.read), and its derived fields.
+    holds = {"classes": {}, "rows": {}, "fields": {}, "keys": {}, "junctions": {}, "unreadable": {}}
+    formula_fields = []
     thing_ids, sort = {}, [0]
 
     def next_sort() -> int:
@@ -324,25 +431,36 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         fields = {f["name"]: f for f in schema}
         label = said.table(name, "OntologyLabel")
         get_t = lambda k, n=name: said.table(n, k)  # noqa: E731
+        if role == "none":
+            holds["unreadable"][name] = "the table is left out of the ontology"
         if role in ("class", "individuals"):
             key = key_of(name, table)
             class_id = (label or name) if role == "class" else None
+            holds["keys"][name] = key
+            if role == "class":
+                holds["classes"][name] = class_id
+            else:
+                holds["rows"][name] = [row[key] for row in table["data"]]
             for field in schema[1:]:
                 fname, ftype = field["name"], field.get("type")
                 frole = said.field(name, fname, "OntologyRole")
+                derived = ftype not in of.STATED_TYPES
                 if frole is None:
-                    frole = "property" if ftype in of.STATED_TYPES else "none"
+                    frole = "property"      # a stated field is a property; a derived one too, read by its formula
                 if frole not in ROLES_OF_FIELDS:
                     raise OntologyFormError(f"ERBFields {name}.{fname}: OntologyRole {frole!r} is not one of {', '.join(ROLES_OF_FIELDS)}")
                 if frole == "none":
+                    holds["unreadable"][f"{name}.{fname}"] = "the field is left out of the ontology"
                     continue
                 source = _from("ERBFields", f"{name}.{fname}") if (name, fname) in said.fields else _from("field", f"{name}.{fname}")
                 if frole == "label":
+                    holds["fields"][f"{name}.{fname}"] = "label"
                     # The label is this field's text; where it is blank, the individual has no label.
                     for row in table["data"]:
                         by_id[row[key]]["Label"] = row[fname] if isinstance(row.get(fname), str) and row[fname] else None
                     continue
                 if frole == "seeAlso":
+                    holds["unreadable"][f"{name}.{fname}"] = "it is a page about the row (rdfs:seeAlso), not a value"
                     # A page about the individual (rdfs:seeAlso): the field's own text, or, for a link, the
                     # ValueField of the row it names.
                     value_field = said.field(name, fname, "ValueField")
@@ -358,7 +476,31 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                         if isinstance(page, str) and page:
                             extra.append((f"{{{row[key]}}}", "rdfs:seeAlso", f"<{page}>"))
                     continue
+                if derived and frole in ("label", "seeAlso"):
+                    raise OntologyFormError(f"{_said_where(source)}: a {ftype} field is computed, so it cannot be the "
+                                            f"individual's {frole}; the rulebook states those")
+                if derived and frole == "type":
+                    # A computed yes/no field: its class is DEFINED (owl:equivalentClass), membership is concluded and
+                    # never stated, and the formula is its closed-world reading.
+                    cls = said.field(name, fname, "TypeOf")
+                    if not cls:
+                        raise OntologyFormError(f"{_said_where(source)} is a type field and names no class (TypeOf)")
+                    add_class(cls, source)
+                    for sup in _list(said.field(name, fname, "SubClassOf")):
+                        add_class(sup, source)
+                        broader(cls, sup)
+                    definitions.append((name, fname, cls, source))
+                    pid = said.field(name, fname, "OntologyLabel") or f"{name}_{fname}"
+                    derived_fields.append((name, field, pid, source, cls))
+                    holds["fields"][f"{name}.{fname}"] = pid
+                    continue
+                if derived:
+                    pid = said.field(name, fname, "OntologyLabel") or f"{name}_{fname}"
+                    derived_fields.append((name, field, pid, source, None))
+                    holds["fields"][f"{name}.{fname}"] = pid
+                    continue
                 if frole == "type":
+                    holds["unreadable"][f"{name}.{fname}"] = f"it is held as class membership (rdf:type), not a value"
                     cls = said.field(name, fname, "TypeOf")
                     if not cls:
                         raise OntologyFormError(f"ERBFields {name}.{fname} is a type field and names no class (TypeOf)")
@@ -378,6 +520,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                             state(row[key], TYPE_PROPERTY, cls, None)
                     continue
                 pid = said.field(name, fname, "OntologyLabel") or f"{name}.{fname}"
+                holds["fields"][f"{name}.{fname}"] = pid
                 related = field.get("RelatedTo") or (field.get("formula") if ftype == "relationship" else None)
                 if ftype == "relationship" and related in roles and roles[related] in ("class", "individuals"):
                     rng = (said.table(related, "OntologyLabel") or related) if roles[related] == "class" else None
@@ -388,6 +531,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                         if obj is not None:
                             state(row[key], pid, obj, None)
                 elif ftype == "relationship":
+                    holds["unreadable"][f"{name}.{fname}"] = "it links to a table left out of the ontology"
                     continue        # a link to machinery says nothing about the domain
                 else:
                     add_property(pid, "datatype", source, Datatype=of.to_xsd(field.get("datatype")),
@@ -430,7 +574,19 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                     if inverse and inverse_stated and row.get(inverse_stated) is True:
                         state(obj, inverse, subject, None)
                 del rng_table
+                # A formula reads the rows of this table as the property's edges when every row is one: the table
+                # is rulebook-to-owl's "table that IS a property" (its first two links its two ends).
+                ends = [f["name"] for f in schema if f.get("type") == "relationship"]
+                if stated_field is not None or inverse_stated is not None:
+                    holds["unreadable"][name] = (f"only the rows its {stated_field or inverse_stated} marks are facts of "
+                                                 f"{label}, so a count of its rows is not a count of edges")
+                elif ends[:2] != [subject_field, object_field]:
+                    holds["unreadable"][name] = (f"its subject and object ({subject_field}, {object_field}) are not its "
+                                                 f"first two links, which is how a table that is a property is read")
+                else:
+                    holds["junctions"][name] = (label, subject_field, object_field)
             elif role == "records":
+                holds["unreadable"][name] = f"its rows are records of {label} over time, not individuals"
                 subject_field, value_field = get_t("SubjectField"), get_t("ValueField")
                 in_effect = get_t("InEffectField")
                 if subject_field not in fields or value_field not in fields:
@@ -470,7 +626,34 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                     state(subject, label, None, text)
             else:
                 add_property(label, "object", source, IsUserAddable=False)
+                holds["unreadable"][name] = "its rows are derived, never stated"
             axioms_of(label, get_t, source)
+            for field in schema:
+                if field.get("type") not in of.STATED_TYPES and said.field(name, field["name"], "OntologyRole") != "none":
+                    # The rows are facts of the property, not individuals: nothing holds a value per row.
+                    formula_fields.append({"table": name, "field": field["name"], "formula": field.get("formula"),
+                                           "type": field.get("type"), "of_facts": label})
+
+    # Derived fields: each is a property the closed world computes (formulas.py reads it), or, for a computed type
+    # field, the value its defined class is concluded from.
+    for table, field, pid, source, defines in derived_fields:
+        datatype = of.to_xsd(field.get("datatype")) if field.get("type") != "relationship" else None
+        if pid in properties:
+            raise OntologyFormError(f"{_said_where(source)}: the property {pid} is already said by another field")
+        related = field.get("RelatedTo")
+        kind = "object" if field.get("type") == "relationship" or (related and roles.get(related) in ("class", "individuals")) else "datatype"
+        domain = said.field(table, field["name"], "DomainClass") or \
+            ((said.table(table, "OntologyLabel") or table) if roles[table] == "class" else None)
+        if domain is not None:
+            add_class(domain, source)
+        add_property(pid, kind, source, Datatype=None if kind == "object" else datatype, DomainClass=domain,
+                     HasOneCurrentValue=False)
+        formula_fields.append({"table": table, "field": field["name"], "property": pid, "formula": field.get("formula"),
+                               "type": field.get("type"), "datatype": field.get("datatype"), "defines": defines})
+    for table, fname, cls, source in definitions:
+        extra.append(("#defined", _definition(rulebook, said, table, fname, cls, source, properties, thing_ids, target), None))
+    if formula_fields:
+        extra.append(("#formulas", {"names": holds, "derived": formula_fields}, None))
 
     # Ontology-only axioms.
     if of.is_table(rulebook.get("ERBOntologyAxioms")):

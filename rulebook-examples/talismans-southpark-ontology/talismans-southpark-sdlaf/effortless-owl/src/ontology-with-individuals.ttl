@@ -173,12 +173,6 @@ south-park-ontology-in-sdlaf:bigSchoolEnrollmentCount a owl:DatatypeProperty ;
     rdfs:label "BigSchoolEnrollmentCount" ;
     rdfs:comment "How many big schools this individual attends." .
 
-south-park-ontology-in-sdlaf:bigSchoolMinStudents a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
-    rdfs:range xsd:integer ;
-    rdfs:label "BigSchoolMinStudents" ;
-    rdfs:comment "The fewest students a big school has: one more than the setting. The ontology's definition of BigSchool reads it (at least this many attend)." .
-
 south-park-ontology-in-sdlaf:bigSchoolMoreThan a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "BigSchoolMoreThan" .
@@ -1239,12 +1233,6 @@ south-park-ontology-in-sdlaf:middleLabel a owl:DatatypeProperty ;
     rdfs:label "MiddleLabel" ;
     rdfs:comment "The name of the one in the middle." .
 
-south-park-ontology-in-sdlaf:minCountFrom a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
-    rdfs:range xsd:string ;
-    rdfs:label "MinCountFrom" ;
-    rdfs:comment "rulebook-to-ontology column MinCountFrom." .
-
 south-park-ontology-in-sdlaf:mirrorHolds a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "MirrorHolds" .
@@ -1268,6 +1256,12 @@ south-park-ontology-in-sdlaf:mirroredSpouseCount a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "MirroredSpouseCount" ;
     rdfs:comment "Marriages stated by the other partner that the Symmetric rule mirrors to this one." .
+
+south-park-ontology-in-sdlaf:moreThanFrom a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:string ;
+    rdfs:label "MoreThanFrom" ;
+    rdfs:comment "rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1)." .
 
 south-park-ontology-in-sdlaf:name a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
@@ -4383,7 +4377,7 @@ south-park-ontology-in-sdlaf:Individuals.IsBigSchool a owl:NamedIndividual , sou
     south-park-ontology-in-sdlaf:intersectionOf "School" ;
     south-park-ontology-in-sdlaf:onProperty "attends" ;
     south-park-ontology-in-sdlaf:onInverse true ;
-    south-park-ontology-in-sdlaf:minCountFrom "Reasoning.BigSchoolMinStudents" ;
+    south-park-ontology-in-sdlaf:moreThanFrom "Reasoning.BigSchoolMoreThan" ;
     south-park-ontology-in-sdlaf:onClass "Person" .
 
 south-park-ontology-in-sdlaf:Individuals.AttendsBigSchool a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;

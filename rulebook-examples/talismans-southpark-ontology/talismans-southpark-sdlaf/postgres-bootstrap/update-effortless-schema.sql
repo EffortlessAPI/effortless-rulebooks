@@ -479,7 +479,7 @@ CREATE TABLE erb_fields (
   on_inverse                          BOOLEAN             ,                     -- rulebook-to-ontology column OnInverse.
   has_value                           TEXT                ,                     -- rulebook-to-ontology column HasValue.
   some_values_from                    TEXT                ,                     -- rulebook-to-ontology column SomeValuesFrom.
-  min_count_from                      TEXT                ,                     -- rulebook-to-ontology column MinCountFrom.
+  more_than_from                      TEXT                ,                     -- rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).
   on_class                            TEXT                ,                     -- rulebook-to-ontology column OnClass.
   disjoint_classes                    TEXT                                      -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
 );
@@ -497,7 +497,7 @@ COMMENT ON COLUMN erb_fields.on_property IS 'rulebook-to-ontology column OnPrope
 COMMENT ON COLUMN erb_fields.on_inverse IS 'rulebook-to-ontology column OnInverse.';
 COMMENT ON COLUMN erb_fields.has_value IS 'rulebook-to-ontology column HasValue.';
 COMMENT ON COLUMN erb_fields.some_values_from IS 'rulebook-to-ontology column SomeValuesFrom.';
-COMMENT ON COLUMN erb_fields.min_count_from IS 'rulebook-to-ontology column MinCountFrom.';
+COMMENT ON COLUMN erb_fields.more_than_from IS 'rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).';
 COMMENT ON COLUMN erb_fields.on_class IS 'rulebook-to-ontology column OnClass.';
 COMMENT ON COLUMN erb_fields.disjoint_classes IS 'rulebook-to-ontology column DisjointClasses: classes this field''s class shares no member with.';
 
@@ -815,16 +815,6 @@ $$ LANGUAGE sql IMMUTABLE;
 CREATE OR REPLACE FUNCTION calc_reasoning_name(p_reasoning_id TEXT)
 RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM reasoning WHERE reasoning_id = p_reasoning_id))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_reasoning_big_school_min_students
--- Field: Reasoning.BigSchoolMinStudents
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_reasoning_big_school_min_students(p_reasoning_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT big_school_more_than FROM reasoning WHERE reasoning_id = p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_count_of_individuals
@@ -3515,7 +3505,6 @@ SELECT
   calc_reasoning_name(t.reasoning_id) AS name,                                  -- The world's name.
   t.label,                                                                      -- The name the page shows.
   t.big_school_more_than,                                                       -- A setting of the town: a school with more than this many students is a big school.
-  calc_reasoning_big_school_min_students(t.reasoning_id) AS big_school_min_students,-- The fewest students a big school has: one more than the setting. The ontology's definition of BigSchool reads it (at least this many attend).
   t.inverse_is_on,                                                              -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   t.symmetric_is_on,                                                            -- Her Symmetric rule: a marriage or a friendship is true for both people.
   t.chain_is_on,                                                                -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -4036,7 +4025,7 @@ SELECT
   t.on_inverse,                                                                 -- rulebook-to-ontology column OnInverse.
   t.has_value,                                                                  -- rulebook-to-ontology column HasValue.
   t.some_values_from,                                                           -- rulebook-to-ontology column SomeValuesFrom.
-  t.min_count_from,                                                             -- rulebook-to-ontology column MinCountFrom.
+  t.more_than_from,                                                             -- rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).
   t.on_class,                                                                   -- rulebook-to-ontology column OnClass.
   t.disjoint_classes                                                            -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
 FROM erb_fields t;
