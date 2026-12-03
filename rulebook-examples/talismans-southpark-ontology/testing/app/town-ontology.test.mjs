@@ -39,14 +39,26 @@ test('the town as an ontology: her property kinds come from the town, and the tw
 
     const ask = (c) => app.api('POST', '/api/sdlaf/ontology/case', { case: c });
     const grades = await ask('two-grades');
-    assert.ok(grades.closed.added.some((v) => v.path === 'explainer:hasGradeLevel'), 'two grades on: the one-current-value check fails');
+    assert.deepEqual(grades.closed.added, [], 'a new grade replaces the old one (CurrentBy): one current grade, so the check passes');
     assert.ok(grades.reading.consistent, 'and OWL is not told it is functional, so nothing is inconsistent');
+    const kind = await ask('a-student-is-a-person');
+    assert.ok(kind.concluded.added.some((c) => /Butters$/.test(c.subject) && c.property === 'rdf:type' && /:Person$/.test(c.object)), 'a Student is a kind of Person: somebody new who is a Student is concluded to be a Person');
     const more = await ask('adding-never-retracts');
     assert.ok(more.concluded.added.length > 0 && more.concluded.gone.length === 0, 'adding a fact only adds conclusions');
     const contradiction = await ask('disjoint-contradiction');
     assert.equal(contradiction.reading.consistent, false, 'a parent who is also a spouse: the disjoint pair is a contradiction');
     const after = await app.api('GET', '/api/sdlaf/ontology');
     assert.equal(after.reading.concluded_count, O.reading.concluded_count, 'a case is asked of a copy: the town itself is unchanged');
+
+    // A grade that was replaced is not a fact (2026-12-02): after Move Stan to grade five, the town keeps both grade
+    // records, the four switched on but no longer current. Read through StatedField alone, the town stated both, and the
+    // closed world reported that Stan has two current grades, which the town itself does not say.
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/scenarios/stan-grade-five/run', {});
+    const moved = await app.api('GET', '/api/sdlaf/ontology');
+    assert.deepEqual(moved.reading.closed.filter((v) => v.path === 'explainer:hasGradeLevel'), [], 'one current grade: no violation');
+    const ttl = await (await fetch(`http://127.0.0.1:${PORT}/api/sdlaf/ontology.ttl`)).text();
+    assert.ok(/hasGradeLevel 5\b|hasGradeLevel "5"/.test(ttl) && !/hasGradeLevel 4\b|hasGradeLevel "4"/.test(ttl), 'the town states grade five, not the four it replaced');
   } finally {
     app.stop();
   }

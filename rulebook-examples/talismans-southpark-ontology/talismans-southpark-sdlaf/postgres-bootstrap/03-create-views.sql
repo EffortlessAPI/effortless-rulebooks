@@ -514,6 +514,7 @@ SELECT
   t.object_field,                                                               -- For a relationship table: the field naming the other individual.
   t.value_field,                                                                -- For a records table: the field holding the value.
   t.stated_field,                                                               -- A yes/no field: a row is a stated fact only when it is TRUE.
+  t.current_by,                                                                 -- A records table's stored field that orders a subject's records: of the rows switched on, only each subject's greatest is in effect, so a value that was replaced is not stated in the ontology.
   t.inverse_label,                                                              -- The property read from the other end (owl:inverseOf).
   t.inverse_stated_field,                                                       -- A yes/no field: the row is stated as the inverse property when it is TRUE.
   t.is_symmetric,                                                               -- The relationship holds both ways (owl:SymmetricProperty).

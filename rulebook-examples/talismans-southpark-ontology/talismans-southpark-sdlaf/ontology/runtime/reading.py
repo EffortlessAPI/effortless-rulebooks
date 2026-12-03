@@ -17,6 +17,7 @@ Usage: python3 reading.py <ontology.ttl> <shapes.ttl>      prints the readings a
 from __future__ import annotations
 
 import json
+import re
 import sys
 
 
@@ -52,7 +53,10 @@ def readings(turtle: str, shapes: str) -> dict:
     # The OWL 2 RL rules that end in "false" (a disjoint pair, two values of a functional data property, owl:Nothing):
     # owlrl writes each as an error message in the graph.
     error = URIRef("http://www.daml.org/2002/03/agents/agent-ont#error")
-    nothing = sorted({str(m) for m in closure.objects(None, error)}
+    # owlrl names each term by its full IRI; the message is shown with the ontology's own prefixes, as every other term is.
+    iri = re.compile(r"(?:https?|urn):[^\s<>\"]+")
+    shorten = lambda message: iri.sub(lambda m: name(URIRef(m.group(0))), message)
+    nothing = sorted({shorten(str(m)) for m in closure.objects(None, error)}
                      | {f"{name(s)} is a member of owl:Nothing" for s in closure.subjects(RDF.type, OWL.Nothing)})
 
     def violations(data) -> list:

@@ -2420,6 +2420,7 @@ south-park-ontology-in-sdlaf:GradeLevelRecords a south-park-ontology-in-sdlaf:ER
     south-park-ontology-in-sdlaf:subjectField "Individual" ;
     south-park-ontology-in-sdlaf:valueField "GradeLevel" ;
     south-park-ontology-in-sdlaf:statedField "IsOn" ;
+    south-park-ontology-in-sdlaf:currentBy "StatedSeq" ;
     south-park-ontology-in-sdlaf:domainClass "Person" .
 
 south-park-ontology-in-sdlaf:RoleRecords a south-park-ontology-in-sdlaf:ERBTables ;
@@ -2431,6 +2432,7 @@ south-park-ontology-in-sdlaf:RoleRecords a south-park-ontology-in-sdlaf:ERBTable
     south-park-ontology-in-sdlaf:subjectField "Individual" ;
     south-park-ontology-in-sdlaf:valueField "Role" ;
     south-park-ontology-in-sdlaf:statedField "IsOn" ;
+    south-park-ontology-in-sdlaf:currentBy "StatedSeq" ;
     south-park-ontology-in-sdlaf:domainClass "Person" .
 
 south-park-ontology-in-sdlaf:Reasoning a south-park-ontology-in-sdlaf:ERBTables ;
@@ -4426,21 +4428,21 @@ south-park-ontology-in-sdlaf:only-child a south-park-ontology-in-sdlaf:WorldCase
 south-park-ontology-in-sdlaf:two-grades a south-park-ontology-in-sdlaf:WorldCases ;
     erb:key "two-grades" ;
     south-park-ontology-in-sdlaf:worldCaseId "two-grades" ;
-    south-park-ontology-in-sdlaf:title "Two current grades" ;
-    south-park-ontology-in-sdlaf:question "What if Stan is put in grade 5 while grade 4 stays switched on?" ;
-    south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"GradeLevelRecords\", \"values\": {\"GradeLevelRecordId\": \"Stan|hasGradeLevel|case-5\", \"Individual\": \"Stan\", \"GradeLevel\": 5, \"StatedSeq\": 99, \"IsOn\": true}}]" ;
-    south-park-ontology-in-sdlaf:openWorldSays "Stan has grade 4 and grade 5: both are stated, and \"one current grade\" is the page's policy, not an axiom." ;
-    south-park-ontology-in-sdlaf:closedWorldSays "A violation: the shapes allow one grade level per person (sh:maxCount 1)." ;
-    south-park-ontology-in-sdlaf:lesson "One value in effect is a rule about the data you keep, so it is a check, never an OWL axiom." ;
+    south-park-ontology-in-sdlaf:title "A new grade replaces the old one" ;
+    south-park-ontology-in-sdlaf:question "What if Stan is put in grade 6?" ;
+    south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"GradeLevelRecords\", \"values\": {\"GradeLevelRecordId\": \"Stan|hasGradeLevel|case-6\", \"Individual\": \"Stan\", \"GradeLevel\": 6, \"StatedSeq\": 999, \"IsOn\": true, \"Reasoning\": \"south-park\"}}]" ;
+    south-park-ontology-in-sdlaf:openWorldSays "Stan has grade 6, and his earlier grade is no longer stated: the town writes a person's latest grade only (CurrentBy, a row of ERBTables). That choice is made when the town is written out; the reasoner itself only adds." ;
+    south-park-ontology-in-sdlaf:closedWorldSays "One current grade per person, so the check passes." ;
+    south-park-ontology-in-sdlaf:lesson "Which value is current is a policy of the data you keep, applied before anything is reasoned over. Inside the ontology nothing is ever taken back, and one current value stays a check (sh:maxCount 1), never an OWL axiom." ;
     south-park-ontology-in-sdlaf:sortOrder 3 .
 
 south-park-ontology-in-sdlaf:adding-never-retracts a south-park-ontology-in-sdlaf:WorldCases ;
     erb:key "adding-never-retracts" ;
     south-park-ontology-in-sdlaf:worldCaseId "adding-never-retracts" ;
     south-park-ontology-in-sdlaf:title "Adding a fact never takes one away" ;
-    south-park-ontology-in-sdlaf:question "What if Sharon is also stated as Stan's parent?" ;
-    south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Parenthoods\", \"values\": {\"ParenthoodId\": \"Sharon|isParentOf|Stan\", \"Parent\": \"Sharon\", \"Child\": \"Stan\", \"IsStatedAsParentOf\": true, \"IsStatedAsChildOf\": false}}]" ;
-    south-park-ontology-in-sdlaf:openWorldSays "Every earlier conclusion still holds, and new ones follow (Stan is Sharon's child; Sharon is his ancestor)." ;
+    south-park-ontology-in-sdlaf:question "What if somebody new, Butters, is stated to be Kenny's friend?" ;
+    south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\"}}, {\"op\": \"insert\", \"table\": \"Friendships\", \"values\": {\"FriendshipId\": \"Butters|isFriendOf|Kenny\", \"FriendA\": \"Butters\", \"FriendB\": \"Kenny\", \"Reasoning\": \"south-park\"}}]" ;
+    south-park-ontology-in-sdlaf:openWorldSays "Every earlier conclusion still holds, and a new one follows: Kenny is Butters's friend, because friendship is symmetric." ;
     south-park-ontology-in-sdlaf:closedWorldSays "Every check that passed still passes." ;
     south-park-ontology-in-sdlaf:lesson "Open-world reasoning is monotonic: more facts give more conclusions, never fewer." ;
     south-park-ontology-in-sdlaf:sortOrder 4 .
@@ -4460,10 +4462,10 @@ south-park-ontology-in-sdlaf:a-student-is-a-person a south-park-ontology-in-sdla
     erb:key "a-student-is-a-person" ;
     south-park-ontology-in-sdlaf:worldCaseId "a-student-is-a-person" ;
     south-park-ontology-in-sdlaf:title "A kind of a kind" ;
-    south-park-ontology-in-sdlaf:question "What if Kyle is stated to be a Student?" ;
-    south-park-ontology-in-sdlaf:edits "[{\"op\": \"patch\", \"table\": \"Individuals\", \"key\": \"Kyle\", \"values\": {\"IsAssertedStudent\": true}}]" ;
-    south-park-ontology-in-sdlaf:openWorldSays "Kyle is a Person too: a Student is a kind of Person (rdfs:subClassOf), and OWL 2 RL's subclass rule (cax-sco) concludes it." ;
-    south-park-ontology-in-sdlaf:closedWorldSays "Nothing new to check: the rows hold only that Kyle is a Student." ;
+    south-park-ontology-in-sdlaf:question "What if somebody new, Butters, is stated to be a Student?" ;
+    south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\", \"IsAssertedStudent\": true}}]" ;
+    south-park-ontology-in-sdlaf:openWorldSays "Butters is a Person too: a Student is a kind of Person (rdfs:subClassOf), and OWL 2 RL's subclass rule (cax-sco) concludes it." ;
+    south-park-ontology-in-sdlaf:closedWorldSays "Nothing new to check: the rows hold only that Butters is a Student." ;
     south-park-ontology-in-sdlaf:lesson "A class hierarchy is the core of most ontologies: membership flows up it in the open world, and a check over the rows sees only what was stated." ;
     south-park-ontology-in-sdlaf:sortOrder 6 .
 

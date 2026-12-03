@@ -6691,6 +6691,13 @@
         "Description": "A yes/no field: a row is a stated fact only when it is TRUE."
       },
       {
+        "name": "CurrentBy",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "A records table's stored field that orders a subject's records: of the rows switched on, only each subject's greatest is in effect, so a value that was replaced is not stated in the ontology."
+      },
+      {
         "name": "InverseLabel",
         "datatype": "string",
         "type": "raw",
@@ -6905,7 +6912,8 @@
         "DisjointWith": null,
         "ChainOf": null,
         "DomainClass": "Person",
-        "RangeClass": null
+        "RangeClass": null,
+        "CurrentBy": "StatedSeq"
       },
       {
         "ERBTableId": "RoleRecords",
@@ -6924,7 +6932,8 @@
         "DisjointWith": null,
         "ChainOf": null,
         "DomainClass": "Person",
-        "RangeClass": null
+        "RangeClass": null,
+        "CurrentBy": "StatedSeq"
       },
       {
         "ERBTableId": "Reasoning",
@@ -7595,20 +7604,20 @@
       },
       {
         "WorldCaseId": "two-grades",
-        "Title": "Two current grades",
-        "Question": "What if Stan is put in grade 5 while grade 4 stays switched on?",
-        "Edits": "[{\"op\": \"insert\", \"table\": \"GradeLevelRecords\", \"values\": {\"GradeLevelRecordId\": \"Stan|hasGradeLevel|case-5\", \"Individual\": \"Stan\", \"GradeLevel\": 5, \"StatedSeq\": 99, \"IsOn\": true}}]",
-        "OpenWorldSays": "Stan has grade 4 and grade 5: both are stated, and \"one current grade\" is the page's policy, not an axiom.",
-        "ClosedWorldSays": "A violation: the shapes allow one grade level per person (sh:maxCount 1).",
-        "Lesson": "One value in effect is a rule about the data you keep, so it is a check, never an OWL axiom.",
+        "Title": "A new grade replaces the old one",
+        "Question": "What if Stan is put in grade 6?",
+        "Edits": "[{\"op\": \"insert\", \"table\": \"GradeLevelRecords\", \"values\": {\"GradeLevelRecordId\": \"Stan|hasGradeLevel|case-6\", \"Individual\": \"Stan\", \"GradeLevel\": 6, \"StatedSeq\": 999, \"IsOn\": true, \"Reasoning\": \"south-park\"}}]",
+        "OpenWorldSays": "Stan has grade 6, and his earlier grade is no longer stated: the town writes a person's latest grade only (CurrentBy, a row of ERBTables). That choice is made when the town is written out; the reasoner itself only adds.",
+        "ClosedWorldSays": "One current grade per person, so the check passes.",
+        "Lesson": "Which value is current is a policy of the data you keep, applied before anything is reasoned over. Inside the ontology nothing is ever taken back, and one current value stays a check (sh:maxCount 1), never an OWL axiom.",
         "SortOrder": 3
       },
       {
         "WorldCaseId": "adding-never-retracts",
         "Title": "Adding a fact never takes one away",
-        "Question": "What if Sharon is also stated as Stan's parent?",
-        "Edits": "[{\"op\": \"insert\", \"table\": \"Parenthoods\", \"values\": {\"ParenthoodId\": \"Sharon|isParentOf|Stan\", \"Parent\": \"Sharon\", \"Child\": \"Stan\", \"IsStatedAsParentOf\": true, \"IsStatedAsChildOf\": false}}]",
-        "OpenWorldSays": "Every earlier conclusion still holds, and new ones follow (Stan is Sharon's child; Sharon is his ancestor).",
+        "Question": "What if somebody new, Butters, is stated to be Kenny's friend?",
+        "Edits": "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\"}}, {\"op\": \"insert\", \"table\": \"Friendships\", \"values\": {\"FriendshipId\": \"Butters|isFriendOf|Kenny\", \"FriendA\": \"Butters\", \"FriendB\": \"Kenny\", \"Reasoning\": \"south-park\"}}]",
+        "OpenWorldSays": "Every earlier conclusion still holds, and a new one follows: Kenny is Butters's friend, because friendship is symmetric.",
         "ClosedWorldSays": "Every check that passed still passes.",
         "Lesson": "Open-world reasoning is monotonic: more facts give more conclusions, never fewer.",
         "SortOrder": 4
@@ -7626,10 +7635,10 @@
       {
         "WorldCaseId": "a-student-is-a-person",
         "Title": "A kind of a kind",
-        "Question": "What if Kyle is stated to be a Student?",
-        "Edits": "[{\"op\": \"patch\", \"table\": \"Individuals\", \"key\": \"Kyle\", \"values\": {\"IsAssertedStudent\": true}}]",
-        "OpenWorldSays": "Kyle is a Person too: a Student is a kind of Person (rdfs:subClassOf), and OWL 2 RL's subclass rule (cax-sco) concludes it.",
-        "ClosedWorldSays": "Nothing new to check: the rows hold only that Kyle is a Student.",
+        "Question": "What if somebody new, Butters, is stated to be a Student?",
+        "Edits": "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\", \"IsAssertedStudent\": true}}]",
+        "OpenWorldSays": "Butters is a Person too: a Student is a kind of Person (rdfs:subClassOf), and OWL 2 RL's subclass rule (cax-sco) concludes it.",
+        "ClosedWorldSays": "Nothing new to check: the rows hold only that Butters is a Student.",
         "Lesson": "A class hierarchy is the core of most ontologies: membership flows up it in the open world, and a check over the rows sees only what was stated.",
         "SortOrder": 6
       }

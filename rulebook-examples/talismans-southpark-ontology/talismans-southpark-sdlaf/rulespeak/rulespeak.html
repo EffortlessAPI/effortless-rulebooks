@@ -18579,6 +18579,15 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">A yes/no field: a row is a stated fact only when it is TRUE.</p>
     </article>
+  <article class="field tone-raw" id="en-f-erbtables-currentby" data-entity="ERB Table" data-field="Current by">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Current by</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">A records table's stored field that orders a subject's records: of the rows switched on, only each subject's greatest is in effect, so a value that was replaced is not stated in the ontology.</p>
+    </article>
   <article class="field tone-raw" id="en-f-erbtables-inverselabel" data-entity="ERB Table" data-field="Inverse Label">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
@@ -18672,6 +18681,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <th>Object Field</th>
         <th>Value Field</th>
         <th>Stated Field</th>
+        <th>Current by</th>
         <th>Inverse Label</th>
         <th>Inverse Stated Field</th>
         <th>Is Symmetric</th>
@@ -18700,6 +18710,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
         </tr>
         <tr>
           <td>Parenthoods</td>
@@ -18709,6 +18720,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>Child</td>
           <td>—</td>
           <td>IsStatedAsParentOf</td>
+          <td>—</td>
           <td>isChildOf</td>
           <td>IsStatedAsChildOf</td>
           <td>—</td>
@@ -18725,6 +18737,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>isSpouseOf</td>
           <td>PartnerA</td>
           <td>PartnerB</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -19132,12 +19145,12 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>2</td>
         </tr>
         <tr>
-          <td>Two current grades</td>
-          <td>What if Stan is put in grade 5 while grade 4 stays switched on?</td>
-          <td>[{&quot;op&quot;: &quot;insert&quot;, &quot;table&quot;: &quot;GradeLevelRecords&quot;, &quot;values&quot;: {&quot;GradeLevelRecordId&quot;: &quot;Stan|hasGradeLevel|case-5&quot;, &quot;Individual&quot;: &quot;Stan&quot;, &quot;GradeLevel&quot;: 5, &quot;StatedSeq&quot;: 99, &quot;IsOn&quot;: true}}]</td>
-          <td>Stan has grade 4 and grade 5: both are stated, and &quot;one current grade&quot; is the page's policy, not an axiom.</td>
-          <td>A violation: the shapes allow one grade level per person (sh:maxCount 1).</td>
-          <td>One value in effect is a rule about the data you keep, so it is a check, never an OWL axiom.</td>
+          <td>A new grade replaces the old one</td>
+          <td>What if Stan is put in grade 6?</td>
+          <td>[{&quot;op&quot;: &quot;insert&quot;, &quot;table&quot;: &quot;GradeLevelRecords&quot;, &quot;values&quot;: {&quot;GradeLevelRecordId&quot;: &quot;Stan|hasGradeLevel|case-6&quot;, &quot;Individual&quot;: &quot;Stan&quot;, &quot;GradeLevel&quot;: 6, &quot;StatedSeq&quot;: 999, &quot;IsOn&quot;: true, &quot;Reasoning&quot;: &quot;south-park&quot;}}]</td>
+          <td>Stan has grade 6, and his earlier grade is no longer stated: the town writes a person's latest grade only (CurrentBy, a row of ERBTables). That choice is made when the town is written out; the reasoner itself only adds.</td>
+          <td>One current grade per person, so the check passes.</td>
+          <td>Which value is current is a policy of the data you keep, applied before anything is reasoned over. Inside the ontology nothing is ever taken back, and one current value stays a check (sh:maxCount 1), never an OWL axiom.</td>
           <td>3</td>
         </tr>
       </tbody>
