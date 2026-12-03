@@ -71,8 +71,8 @@
       "RelativePath": "/effortless-typescript",
       "CommandLine": "rulebook-to-typescript -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0616",
-      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-02-0616-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.1205",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-1205-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "TypeScript substrate: the app's TypeScript engine and the conformance harness run it."
     },
     {
@@ -131,8 +131,8 @@
       "RelativePath": "/explainer/rulebook-explainer-dag/typescript",
       "CommandLine": "rulebook-to-typescript -i ../../../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0616",
-      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-02-0616-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.1205",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-1205-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "A second copy of the TypeScript substrate inside the explainer's folder, where the explainer looks for it to compute witnesses in the page."
     },
     {
@@ -189,8 +189,8 @@
       "RelativePath": "/concept-rulebook/explainer/rulebook-explainer-dag/typescript",
       "CommandLine": "rulebook-to-typescript -i ../../../talismans-southpark-ontology-concepts.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0616",
-      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-02-0616-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.1205",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-1205-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The TypeScript substrate of the concept rulebook inside its explainer's folder, where the explainer looks for it to compute witnesses in the page (as explainertypescript does for the rulebook)."
     },
     {
