@@ -484,6 +484,7 @@ SELECT
   t.property,                                                                   -- Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other).
   t.object_class,                                                               -- For isA: the class.
   t.wording,                                                                    -- The fact in words, between subject and object.
+  t.inverse_wording,                                                            -- How the fact reads from its object's side, for a card that lists it there (South Park Elementary: is attended by Stan). Blank: the object's card does not list it.
   t.table_name,                                                                 -- The table of this model that holds it.
   t.subject_field,                                                              -- The field holding the fact's subject. Blank: the row itself is the subject.
   t.object_field,                                                               -- The field holding the fact's object or value.

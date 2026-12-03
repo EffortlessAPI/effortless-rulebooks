@@ -117,11 +117,14 @@
     return { facts, clashes, clashing, rulesOf, is: (id, state) => facts.some((f) => f.id === id && f.state === state) };
   }
   // What an individual is known to be: each class as stated, concluded or not known.
-  const classesOf = (row) => kind('class').map((c) => {
+  const classesOf = (row) => [...kind('class').map((c) => {
     const conclusion = kind('conclusion').find((x) => x.Property === c.Property && x.ObjectClass === c.ObjectClass);
     const state = row[c.FlagField] === true ? 'stated' : (conclusion && row[conclusion.FlagField] === true ? 'concluded' : 'off');
     return { c, state, conclusion, rules: state === 'concluded' ? F.rulesOf.get(conclusion.FactPatternId) : [] };
-  });
+  }),
+  // A class the town defines (FactPatterns kind defined): concluded by its formula, never stated, and only shown while it holds.
+  ...kind('defined').filter((c) => row[c.FlagField] === true).map((c) => ({ c, state: 'defined', conclusion: c, rules: [] }))];
+  const className = (c) => worded(`class-name-${c.ObjectClass}`, c.ObjectClass);
   const clashesOf = (id) => F.clashes.filter((c) => c.s === id || c.o === id);
 
   // ---- her properties the model has no column for (FactPatterns kind properties: its ObjectField
@@ -344,11 +347,11 @@
       const classes = classesOf(row).filter((c) => c.state !== 'off');
       const portrait = portraitOf(row), crop = cropOf(portrait);
       const known = [
-        ...classes.map((c) => classText(c.c)),
+        ...classes.map((c) => (c.state === 'defined' ? `${c.c.Wording} ${className(c.c)}` : classText(c.c))),
         ...kind('attribute').filter((a) => !isBlank(row[a.ObjectField])).map((a) => `${a.Wording} ${row[a.ObjectField]}`),
         ...kind('record').flatMap((p) => table(p.TableName).rows.filter((x) => x[p.SubjectField] === id && x[p.InEffectField] === true).map((x) => `${p.Wording} ${x[p.ObjectField]}`)),
       ];
-      const cls = ['node', row.PortraitImage ? 'has-picture' : 'nopic', selected === id ? 'sel' : '', selected && !near.has(id) ? 'dim' : '', inClash.has(id) ? 'bad' : '', before.has(`who ${id}`) ? '' : 'fresh'].filter(Boolean).join(' ');
+      const cls = ['node', row.PortraitImage ? 'has-picture' : 'nopic', selected === id ? 'sel' : '', selected && !near.has(id) ? 'dim' : '', inClash.has(id) ? 'bad' : '', classes.some((c) => c.state === 'defined' && kind('defined').find((d) => d === c.c)?.CountField) ? 'defined' : '', before.has(`who ${id}`) ? '' : 'fresh'].filter(Boolean).join(' ');
       drawn.add(`who ${id}`);
       const letter = `<text class="initial"${row.PortraitImage ? ' style="display:none"' : ''} x="${x}" y="${y + 7}" text-anchor="middle">${esc(initial(row))}</text>`;
       const face = !row.PortraitImage ? '' : `<circle class="picture-backdrop" cx="${x}" cy="${y}" r="${r}"/><g class="node-picture" clip-path="url(#face-${i})" aria-hidden="true">` +
@@ -357,7 +360,7 @@
       const long = row.Label.split(' ').length > 2;
       const nameY = y + r + 15;
       const kinds = classes.length ? `<text class="kind" x="${x}" y="${nameY + (long ? 27 : 13)}" text-anchor="middle">` +
-        classes.map((c, n) => `${n ? '<tspan> · </tspan>' : ''}<tspan class="${c.state}">${esc(c.c.ObjectClass)}</tspan>`).join('') + '</text>' : '';
+        classes.map((c, n) => `${n ? '<tspan> · </tspan>' : ''}<tspan class="${c.state}">${esc(c.state === 'defined' ? className(c.c) : c.c.ObjectClass)}</tspan>`).join('') + '</text>' : '';
       out += `<g class="${cls}" data-node="${esc(id)}" data-rules="${esc(ruleIds(classes.flatMap((c) => c.rules)))}" tabindex="0" role="button" aria-pressed="${selected === id}" aria-label="${esc(row.Label)}">` +
         `<title>${esc([row.Label, ...known].join(' · '))}</title>${face}<circle class="shape" cx="${x}" cy="${y}" r="${r}"/>${letter}` +
         `<text x="${x}" y="${nameY}" text-anchor="middle">${long ? twoLines(row.Label, x) : esc(row.Label)}</text>${kinds}</g>`;
@@ -435,8 +438,19 @@
     };
     // Her five rules, then the ones this rebuild added (the switch's own pattern row says which: IsAddition).
     const hers = kind('switch').filter((p) => p.IsAddition !== true), added = kind('switch').filter((p) => p.IsAddition === true);
+    // The town's settings (FactPatterns kind setting: a stored value of the world row), each beside the classes it defines
+    // and how many hold now. A setting is a value the rulebook reads, never a line of code.
+    const settingRow = (p) => {
+      const f = fields.find((x) => x.name === p.ObjectField);
+      const effects = kind('defined').filter((d) => d.CountField && fields.some((x) => x.name === d.CountField)).map((d) =>
+        `<span class="effect${w[d.CountField] > 0 ? ' some' : ''}"><b>${townCount(d.CountField, esc(w[d.CountField]))}</b> ${esc(className(d))}</span>`).join('');
+      return `<li class="setting"><label class="row" title="${esc(f.description)}"><span><span class="rule-name">${esc(p.Wording)}</span>` +
+        `<input type="number" min="0" class="setting-value" data-setting="${esc(p.ObjectField)}" value="${esc(w[p.ObjectField] ?? '')}" aria-label="${esc(p.Wording)}">` +
+        `<span class="effects">${effects}</span></span></label></li>`;
+    };
     $('rules').innerHTML = hers.map(ruleRow).join('') +
-      (added.length ? `<li class="rules-added"><span>${esc(T('rules-added-title'))}</span></li>` + added.map(ruleRow).join('') : '');
+      (added.length ? `<li class="rules-added"><span>${esc(T('rules-added-title'))}</span></li>` + added.map(ruleRow).join('') : '') +
+      (kind('setting').length ? `<li class="rules-added"><span>${esc(T('settings-title'))}</span></li>` + kind('setting').map(settingRow).join('') : '');
 
     const by = (rules) => (rules.length ? `<span class="by" title="${esc(T('concluded-by', { rule: ruleNames(rules) }))}">${esc(ruleNames(rules))}</span>` : '');
     const clashes = F.clashes.map((c) => `<li class="clash"><span>${dag(c.p.TableName, c.p.FlagField, c.key, esc(T('contradiction', { sentence: c.sentence })))}</span><span class="by">${esc(ruleNames(c.rules))}</span></li>`);
@@ -465,9 +479,10 @@
   // ---- the people: a profile each, drawn from the patterns
   function card(row) {
     const t = things(), id = String(row[t.key]);
-    const classes = classesOf(row).map(({ c, state, conclusion }) =>
-      `<button type="button" class="chip ${state}" data-flag="${esc(c.FlagField)}" data-on="${state === 'stated' ? '0' : '1'}" title="${esc(T(`class-${state}`))}">${state === 'concluded' ? dag(conclusion.TableName, conclusion.FlagField, id, esc(c.ObjectClass)) : esc(c.ObjectClass)}` +
-      (state === 'off' ? '' : `<small>${esc(T(state === 'stated' ? 'stated-tag' : 'concluded-tag'))}</small>`) + '</button>').join('');
+    const classes = classesOf(row).map(({ c, state, conclusion }) => (state === 'defined'
+      ? `<span class="chip defined" title="${esc(T('class-defined'))}" data-defined="${esc(c.ObjectClass)}">${dag(c.TableName, c.FlagField, id, esc(className(c)))}<small>${esc(T('defined-tag'))}</small></span>`
+      : `<button type="button" class="chip ${state}" data-flag="${esc(c.FlagField)}" data-on="${state === 'stated' ? '0' : '1'}" title="${esc(T(`class-${state}`))}">${state === 'concluded' ? dag(conclusion.TableName, conclusion.FlagField, id, esc(c.ObjectClass)) : esc(c.ObjectClass)}` +
+      (state === 'off' ? '' : `<small>${esc(T(state === 'stated' ? 'stated-tag' : 'concluded-tag'))}</small>`) + '</button>')).join('');
     const wording = [...new Set(kind('class').map((c) => c.Wording))].join(' / ');
 
     // The facts about this individual, grouped the way the page words each table (Family, Friends, School...).
@@ -488,6 +503,15 @@
       put(f.p, f.state === 'stated'
         ? `<span class="chip stated${bad}" title="${esc(T('stated-tag'))}">${avatar(person(f.o), 'mini')}${esc(nameOf(f.o))}<button type="button" class="x" data-unstate="${esc(f.p.FactPatternId)}" data-key="${esc(f.key)}" aria-label="${esc(T('remove'))}">×</button></span>`
         : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}">${avatar(person(f.o), 'mini')}${dag(f.p.TableName, f.p.FlagField, f.key, esc(nameOf(f.o)))}<small>${esc(T('concluded-tag'))}</small></span>`);
+    }
+    // A fact read from its object's side (FactPatterns InverseWording): the school lists who attends it, a grandchild
+    // its grandparents, so a card's count is always of what it lists.
+    for (const f of F.facts) {
+      if (f.o !== id || isBlank(f.p.InverseWording)) continue;
+      const bad = f.bad ? ' bad' : '';
+      lineIn(f.p.TableName, f.p.InverseWording).push(f.state === 'stated'
+        ? `<span class="chip stated${bad}" title="${esc(T('stated-tag'))}">${avatar(person(f.s), 'mini')}${esc(nameOf(f.s))}</span>`
+        : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}">${avatar(person(f.s), 'mini')}${dag(f.p.TableName, f.p.FlagField, f.key, esc(nameOf(f.s)))}<small>${esc(T('concluded-tag'))}</small></span>`);
     }
     for (const p of kind('record')) {
       const tt = table(p.TableName);
@@ -787,6 +811,7 @@
   document.addEventListener('change', (e) => {
     const el = e.target;
     if (el.dataset.rule) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.rule]: el.checked } }]);
+    if (el.dataset.setting) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.setting]: Number(el.value) } }]);
     if (el.dataset.flagCell) return edit([{ op: 'patch', table: el.dataset.table, key: el.dataset.key, values: { [el.dataset.flagCell]: el.checked } }]);
     const personCard = el.closest('.person');
     if (personCard && el.dataset.attr) {
@@ -913,6 +938,9 @@
     const options = kind('link').filter((p) => !fact || p.FactPatternId !== fact.p.FactPatternId);
     menu.innerHTML = `<p class="menu-title">${esc(fact ? T('link-change-title', { sentence: `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` }) : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</p>` +
       options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') +
+      // Moving: the same kind of link, taken from where it points now (Kenny attends North Park, instead of South Park).
+      (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p === p && f.s === s && f.o !== o).map((f) =>
+        `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) +
       (fact ? `<button type="button" class="danger" data-link-remove="1">${esc(T('link-remove'))}</button>` : '') +
       `<button type="button" data-link-cancel="1">${esc(T('link-cancel'))}</button>`;
     menu.style.left = `${Math.min(window.innerWidth - 280, e.clientX + 8) + window.scrollX}px`;
@@ -924,8 +952,10 @@
       menu.hidden = true;
       if (b.dataset.linkCancel) return null;
       const edits = [];
-      if (fact) edits.push(isBlank(fact.p.FlagField) ? { op: 'remove', table: fact.p.TableName, key: fact.key }
-        : { op: 'patch', table: fact.p.TableName, key: fact.key, values: { [fact.p.FlagField]: false } });
+      const unstate = (f) => edits.push(isBlank(f.p.FlagField) ? { op: 'remove', table: f.p.TableName, key: f.key }
+        : { op: 'patch', table: f.p.TableName, key: f.key, values: { [f.p.FlagField]: false } });
+      if (fact) unstate(fact);
+      if (b.dataset.linkInstead) unstate(F.facts.find((f) => f.state === 'stated' && String(f.key) === b.dataset.linkInstead));
       if (b.dataset.linkAs) {
         try { stateLink(kind('link').find((p) => p.FactPatternId === b.dataset.linkAs), s, o, edits); } catch (err) { return say(err.message, true); }
       }
