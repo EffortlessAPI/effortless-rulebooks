@@ -11,7 +11,14 @@
 
 <urn:effortless:a1-effortless-init-sample> a owl:Ontology ;
     rdfs:label "a1-effortless-init-sample" ;
-    rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." .
+    rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
+    dcterms:title "a1-effortless-init-sample" ;
+    dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
+    owl:versionIRI <urn:effortless:a1-effortless-init-sample/version/1ce6d21530ab381f> ;
+    owl:versionInfo "1ce6d21530ab381f" .
+
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
 
 # Classes
 

@@ -13,6 +13,11 @@ over the data in hand, which is what SHACL is for, so they are written here and 
 
 A property with a domain class is checked on that class's individuals (``sh:targetClass``); one without, on
 whatever it is said of (``sh:targetSubjectsOf``).
+
+A characteristic the rulebook declares of a property that is not simple (irreflexive or asymmetric of a transitive
+property, or of the head of a chain: ``ontology_owl.characteristics``) cannot be an OWL 2 DL axiom, so it is a SHACL
+shape with a SPARQL constraint here, which reports each node the data relates to itself (or back to what relates to
+it), with a comment that says why it is a shape.
 """
 from __future__ import annotations
 
@@ -71,6 +76,29 @@ def to_shacl(rulebook: dict, namespace: str | None = None, stated: bool = False)
                       + " ;\n".join(f"    sh:property [\n        {path} ;\n        {constraint} ;\n        sh:message {oo._string(message)}\n    ]"
                                      for constraint, message in checks)
                       + " .\n")
+    _, checked = oo.characteristics(o)
+    for p in o.properties:
+        pid = p["PropertyId"]
+        for kind in checked.get(pid, []):
+            iri = o.property_iri[pid]
+            label = p.get("Label") or pid
+            local = pid.replace(".", "_").replace("/", "_")
+            if kind == "irreflexive":
+                query = f"SELECT $this ?value WHERE {{ $this <{iri}> $this . BIND ($this AS ?value) }}"
+                message = f"nothing may be {label} itself"
+                said = f"{pid} is irreflexive: nothing has it to itself"
+            else:
+                query = f"SELECT $this ?value WHERE {{ $this <{iri}> ?value . ?value <{iri}> $this . }}"
+                message = f"when A {label} B, B may not {label} A"
+                said = f"{pid} is asymmetric: when A has it to B, B never has it to A"
+            why = (f"{said}. OWL 2 DL does not allow owl:{'Irreflexive' if kind == 'irreflexive' else 'Asymmetric'}Property "
+                   f"on {pid}, which is not simple (transitive, the head of a property chain, or with such a sub-property), "
+                   f"so the rulebook's declaration is checked here, over the data in hand.")
+            shapes.append(f"<{o.namespace}shape-{kind}-{local}> a sh:NodeShape ;\n"
+                          f"    rdfs:comment {oo._string(why)} ;\n"
+                          f"    sh:targetSubjectsOf {term(iri)} ;\n"
+                          f"    sh:sparql [\n        a sh:SPARQLConstraint ;\n        sh:message {oo._string(message)} ;\n"
+                          f"        sh:select {oo._string(query)}\n    ] .\n")
     header = (f"# {o.meta.get('model_title') or o.meta.get('title') or rulebook.get('Name') or 'An ontology'}: the checks over the data it holds (SHACL)\n"
               f"# Generated from the rulebook by rulebook-to-ontology. Change the rulebook, not this file.\n")
     prefixes = "".join(f"@prefix {prefix}: <{ns}> .\n" for prefix, ns in o.prefixes) + f"@prefix sh: <{SH}> .\n"

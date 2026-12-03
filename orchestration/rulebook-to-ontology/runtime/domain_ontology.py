@@ -34,16 +34,28 @@ as further triples.
                      is not stated. Read from stored values, so it needs no build.
   IsSymmetric, IsTransitive, IsFunctional, SubPropertyOf, DisjointWith, ChainOf ("first, second"),
   DomainClass, RangeClass                 the property's axioms
+  IsIrreflexive, IsAsymmetric             yes/no: nothing has the link to itself; A to B is never also B to A.
+                     owl:IrreflexiveProperty / owl:AsymmetricProperty when the property is SIMPLE under OWL 2 DL
+                     (not transitive, not the head of a chain, no such sub-property: ontology_owl.not_simple
+                     computes it); otherwise no OWL axiom (it would leave OWL 2 DL) but a SHACL shape with a SPARQL
+                     constraint in the .shapes.ttl, and erb:closedWorldCharacteristic on the property. Either way a
+                     PropertyAxioms row (irreflexive:P, asymmetric:P) of the ontology form.
   SubClassOf, DisjointClasses             a class's axioms (comma-separated class names)
   RdfsLabel, InverseRdfsLabel             the rdfs:label of the class or property (and of its inverse); empty: none
+  RowsAreDistinct    yes/no, on a class or individuals table: its rows are distinct individuals (one owl:AllDifferent
+                     with owl:distinctMembers, in the order of their IRIs). OWL does not assume that two names are two
+                     things. A table of fewer than two rows says nothing. ``__meta__`` unique_names "true" says it of
+                     every individual at once (one owl:AllDifferent of them all); the default is off.
 
 ``ERBFields`` columns (one row per field, matched on ``ERBTable`` and ``FieldName``):
 
   OntologyRole       property (the default for a stated field), type (a yes/no field: TRUE states that the row is
                      of the class TypeOf), label (the individual's rdfs:label), seeAlso (a page about it: the
                      field's text, or for a link the ValueField of the row it names), none
-  OntologyLabel, TypeOf, SubClassOf (for a type field: the class TypeOf is a kind of), ValueField, RdfsLabel (of the property, or of a type field's class; empty: none), InverseOf, IsSymmetric, IsTransitive, IsFunctional, SubPropertyOf, DisjointWith,
-  DomainClass, RangeClass
+  OntologyLabel, TypeOf, SubClassOf (for a type field: the class TypeOf is a kind of), DisjointClasses (for a type
+  field: classes that share no member with TypeOf, owl:disjointWith), RowsAreDistinct (for a type field: the rows it
+  says are members are distinct individuals, owl:AllDifferent), ValueField, RdfsLabel (of the property, or of a type field's class; empty: none), InverseOf, IsSymmetric, IsTransitive, IsFunctional,
+  IsIrreflexive, IsAsymmetric (as on ERBTables), SubPropertyOf, DisjointWith, DomainClass, RangeClass
 
 ``ERBOntologyAxioms`` (optional): Subject, Predicate, Object (CURIEs with the ontology's prefixes or full IRIs),
 ObjectIsLiteral, Datatype: axioms that belong to the ontology alone, written as they are; or Turtle: an axiom with
@@ -92,8 +104,35 @@ def _list(value) -> list:
     return [part.strip() for part in value.split(",") if part.strip()]
 
 
+def _unique_names(rulebook: dict) -> bool:
+    """__meta__ unique_names: "true" says every individual's name names a different thing (one owl:AllDifferent of them
+    all); "false", or no row, says nothing (OWL's own reading: two names may name one thing)."""
+    if not of.is_table(rulebook.get(of.META_TABLE)):
+        return False
+    for row in rulebook[of.META_TABLE]["data"]:
+        if row.get("MetaKey") == "unique_names":
+            value = row.get("StringValue")
+            if value not in ("true", "false"):
+                raise OntologyFormError(f"__meta__ unique_names is {value!r}: true or false")
+            return value == "true"
+    return False
+
+
 def _yes(value) -> bool:
     return value is True
+
+
+def _from(kind: str, key: str) -> tuple:
+    """Where in the rulebook a term came from: a row of ERBTables or ERBFields that said it, or, where no such row
+    did, the table or the field itself. ``ontology_owl.to_owl`` writes it as prov:wasDerivedFrom an IRI it mints for
+    that row in the ontology's namespace (``<ns>rulebook/ERBFields/People.Age``)."""
+    return ("provenance", kind, key)
+
+
+def _said_where(source: tuple) -> str:
+    """A source in words, for an error: ERBFields People.Age, the field People.Age."""
+    _, kind, key = source
+    return f"{kind} {key}" if kind.startswith("ERB") else f"the {kind} {key}"
 
 
 class _Declarations:
@@ -133,6 +172,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         model[name]["data"] = [of._stored_row(template[name], r) for r in template[name]["data"]]
 
     tables = [(name, t) for name, t in rulebook.items() if of.is_table(t)]
+    unique_names = _unique_names(rulebook)
     roles = {}
     for name, table in tables:
         role = said.table(name, "OntologyRole")
@@ -142,6 +182,9 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             role = "class"
         if role not in ROLES_OF_TABLES:
             raise OntologyFormError(f"ERBTables {name}: OntologyRole {role!r} is not one of {', '.join(ROLES_OF_TABLES)}")
+        if said.table(name, "RowsAreDistinct") is True and role not in ("class", "individuals"):
+            raise OntologyFormError(f"ERBTables {name}: RowsAreDistinct says its rows are distinct individuals, and a {role} "
+                                    f"table's rows are not individuals (only a class or an individuals table's are)")
         roles[name] = role
 
     things, properties, axioms, statements, extra = [], {}, [], [], []
@@ -156,7 +199,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             thing_ids[cid] = "class"
             things.append({"ThingId": cid, "Label": cid, "Kind": "class", "SortOrder": None, "Portrait": None,
                            "Description": None, "Carry": None})
-            extra.append((f"{{{cid}}}", "erb:derivedFrom", source))
+            extra.append((f"{{{cid}}}", "prov:wasDerivedFrom", source))
         elif thing_ids[cid] != "class":
             raise OntologyFormError(f"{cid} is both an individual and a class")
 
@@ -184,7 +227,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                            "RecordKind": None, "RecordOrder": None, "Description": None, "FieldType": None,
                            "Formula": None, "Carry": None}
         properties[pid].update({k: v for k, v in values.items() if v is not None})
-        extra.append((f"{{{pid}}}", "erb:derivedFrom", source))
+        extra.append((f"{{{pid}}}", "prov:wasDerivedFrom", source))
         return properties[pid]
 
     def state(subject, pid, obj, value):
@@ -194,7 +237,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                            "ObjectValue": None if obj is not None else value, "IsListed": True, "IsBuiltIn": True,
                            "IsDetail": False, "IsStated": True, "ActivationSeq": seq, "SortOrder": seq})
 
-    add_property(TYPE_PROPERTY, "type", "the class of each individual", IsUserAddable=True)
+    add_property(TYPE_PROPERTY, "type", None, IsUserAddable=True)
     extra.pop()     # the class membership is rdf:type itself, which no annotation is about
 
     def key_of(name: str, table: dict) -> str:
@@ -207,6 +250,12 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             properties[pid]["IsSymmetric"] = True
         if getter("IsTransitive") is True:
             properties[pid]["IsTransitive"] = True
+        for flag, kind in of.CHARACTERISTIC_AXIOMS.items():
+            if getter(flag) is True:
+                if properties[pid]["PropertyKind"] != "object":
+                    raise OntologyFormError(f"{_said_where(source)}: {flag} is said of {pid}, which holds values; only a "
+                                            f"property that links two things can be {kind}")
+                axioms.append((kind, pid, None, None))
         if getter("IsFunctional") is True:
             properties[pid]["HasOneCurrentValue"] = True
         elif getter("IsFunctional") is False:
@@ -222,7 +271,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         chain = _list(getter("ChainOf"))
         if chain:
             if len(chain) != 2:
-                raise OntologyFormError(f"{source}: ChainOf names {len(chain)} properties; a chain has two links")
+                raise OntologyFormError(f"{_said_where(source)}: ChainOf names {len(chain)} properties; a chain has two links")
             axioms.append(("chain", pid, chain[0], chain[1]))
         inverse = getter("InverseOf") or getter("InverseLabel")
         if inverse:
@@ -232,15 +281,19 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
     # Pass 1: the individuals of class and individuals tables, so a link can point forward.
     individual_tables = [(n, t) for n, t in tables if roles[n] in ("class", "individuals")]
     for name, table in individual_tables:
+        table_source = _from("ERBTables", name) if name in said.tables else _from("table", name)
         if roles[name] == "class":
-            add_class(said.table(name, "OntologyLabel") or name, f"ERBTables {name}: a table of individuals")
+            add_class(said.table(name, "OntologyLabel") or name, table_source)
             for sup in _list(said.table(name, "SubClassOf")):
-                add_class(sup, f"ERBTables {name}: SubClassOf")
+                add_class(sup, table_source)
                 broader(said.table(name, "OntologyLabel") or name, sup)
             for other in _list(said.table(name, "DisjointClasses")):
-                add_class(other, f"ERBTables {name}: DisjointClasses")
+                add_class(other, table_source)
                 extra.append((f"{{{said.table(name, 'OntologyLabel') or name}}}", "owl:disjointWith", f"{{{other}}}"))
         key = key_of(name, table)
+        if said.table(name, "RowsAreDistinct") is True and len(table["data"]) > 1 and not unique_names:
+            # owl:AllDifferent: OWL does not assume that two names are two things; the rulebook says its rows are.
+            extra.append(("#alldifferent", [row.get(key) for row in table["data"]], _from("ERBTables", name)))
         for row in table["data"]:
             tid = row.get(key)
             if not isinstance(tid, str) or not tid:
@@ -250,6 +303,12 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             thing_ids[tid] = "individual"
             things.append({"ThingId": tid, "Label": tid, "Kind": "individual", "SortOrder": None,
                            "Portrait": None, "Description": None, "Carry": None})
+
+    if unique_names:
+        # Every name is a different thing: one owl:AllDifferent of every individual (each table's is implied).
+        everyone = [t["ThingId"] for t in things if t["Kind"] == "individual"]
+        if len(everyone) > 1:
+            extra.append(("#alldifferent", everyone, None))
 
     def target(value, where: str):
         if value in (None, ""):
@@ -277,7 +336,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                     raise OntologyFormError(f"ERBFields {name}.{fname}: OntologyRole {frole!r} is not one of {', '.join(ROLES_OF_FIELDS)}")
                 if frole == "none":
                     continue
-                source = f"ERBFields {name}.{fname}" if (name, fname) in said.fields else f"the field {name}.{fname}"
+                source = _from("ERBFields", f"{name}.{fname}") if (name, fname) in said.fields else _from("field", f"{name}.{fname}")
                 if frole == "label":
                     # The label is this field's text; where it is blank, the individual has no label.
                     for row in table["data"]:
@@ -305,8 +364,15 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                         raise OntologyFormError(f"ERBFields {name}.{fname} is a type field and names no class (TypeOf)")
                     add_class(cls, source)
                     for sup in _list(said.field(name, fname, "SubClassOf")):
-                        add_class(sup, f"{source}: SubClassOf")
+                        add_class(sup, source)
                         broader(cls, sup)
+                    for other in _list(said.field(name, fname, "DisjointClasses")):
+                        add_class(other, source)
+                        extra.append((f"{{{cls}}}", "owl:disjointWith", f"{{{other}}}"))
+                    if said.field(name, fname, "RowsAreDistinct") is True and not unique_names:
+                        members = [row[key] for row in table["data"] if row.get(fname) is True]
+                        if len(members) > 1:
+                            extra.append(("#alldifferent", members, source))
                     for row in table["data"]:
                         if row.get(fname) is True:
                             state(row[key], TYPE_PROPERTY, cls, None)
@@ -340,7 +406,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         elif role in ("relationship", "records", "property"):
             if not label:
                 raise OntologyFormError(f"ERBTables {name} is a {role} and names no property (OntologyLabel)")
-            source = f"ERBTables {name}: a {role} table"
+            source = _from("ERBTables", name)
             if role == "relationship":
                 links = [f["name"] for f in schema if f.get("type") == "relationship"
                          and roles.get(f.get("RelatedTo") or f.get("formula")) in ("class", "individuals")]
