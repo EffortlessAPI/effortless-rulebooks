@@ -1207,7 +1207,17 @@ export interface AggregateSpec {
   suffix?: (v: Value) => Value;
   parts?: AggregateSpec[];
   scalar?: (row: any, aggregates: Record<string, Value>) => Value;
+  /** The own-row fields `scalar` reads (null: the formula could not be read). */
+  scalarReads?: string[] | null;
   error?: string;
+}
+
+/** One calculated field: what it reads on its own row (null: the formula could
+ *  not be read) and how to compute it on a row. */
+export interface CalcSpec {
+  field: string;
+  deps: string[] | null;
+  run: (row: any) => void;
 }
 
 /** Materializes vw_<entity>_closure. `filter`, when set, names the edge table
@@ -1233,6 +1243,8 @@ export interface TableSpec {
    *  hands evaluate(). Everything else is computed. */
   stored: string[];
   compute: (row: any) => void;
+  /** Each calculated field on its own, in level order: what the schedule runs. */
+  calcs: CalcSpec[];
   lookups: LookupSpec[];
   aggregations: AggregateSpec[];
 }
@@ -1341,6 +1353,27 @@ class Dataset {
 
   // ───────────── lookups ─────────────
 
+  /** The target's rows by their match value (the last row of equal values wins).
+   *  A stored match field never changes while the dataset computes, so its index
+   *  is built once and shared by every lookup through it; a derived one is built
+   *  for the call. */
+  private readonly lookupIndexes = new Map<string, Map<string, Row>>();
+
+  lookupIndex(file: string, match: string, target: TableRows): Map<string, Row> {
+    const spec = this.closures.has(file) ? undefined : this.byFile.get(file);
+    const kept = spec !== undefined && spec.stored.includes(match) ? `${file}.${match}` : null;
+    const known = kept === null ? undefined : this.lookupIndexes.get(kept);
+    if (known) return known;
+    const index = new Map<string, Row>();
+    for (const t of target.rows) {
+      const pk = target.get(t, match);
+      if (pk.k === KNull) continue;
+      index.set(lookupKey(pk), t);
+    }
+    if (kept !== null) this.lookupIndexes.set(kept, index);
+    return index;
+  }
+
   computeLookup(lookup: LookupSpec, owner: TableSpec, rows: Row[]): void {
     const failAll = (message: string) => {
       for (const r of rows) {
@@ -1354,12 +1387,8 @@ class Dataset {
     }
     try {
       const target = this.tableRows(lookup.target as string);
-      const index = new Map<string, Value>();
-      for (const t of target.rows) {
-        const pk = target.get(t, lookup.match as string);
-        if (pk.k === KNull) continue;
-        index.set(lookupKey(pk), target.get(t, lookup.ret as string));
-      }
+      const index = this.lookupIndex(lookup.target as string, lookup.match as string, target);
+      const ret = lookup.ret as string;
       // A lookup whose link is empty, or names no row, is BLANK (docs/ERB-BUILD-PARAMETERS.md, fixed
       // rules, 2026-12-02). Until then it rendered "the blank-join value": the target field's formula
       // on an all-NULL row, as a LEFT JOIN evaluates a calculated column.
@@ -1367,7 +1396,7 @@ class Dataset {
       for (const r of rows) {
         const key = get(r, lookup.key as string);
         const found = key.k !== KNull ? index.get(lookupKey(key)) : undefined;
-        this.set(owner, r, lookup.field, found ?? Null);
+        this.set(owner, r, lookup.field, found === undefined ? Null : target.get(found, ret));
       }
     } catch (e) {
       failAll(errorText(e));
@@ -1529,7 +1558,8 @@ function criteriaKey(values: Value[]): string | null {
     if (key === null) return null;
     keys.push(key);
   }
-  return JSON.stringify(keys);
+  // One matcher's keys all have the same length, so one value needs no wrapping.
+  return keys.length === 1 ? keys[0] : JSON.stringify(keys);
 }
 
 function criterionMatches(c: Criterion, cell: Value, recordField: () => Value): boolean {
@@ -1587,6 +1617,114 @@ function materializeClosure(d: Dataset, spec: ClosureSpec): TableRows {
   return { rows, get: (row, field) => (row[field] as Value | undefined) ?? Null };
 }
 
+// ───────────────────────────── the schedule ─────────────────────────────
+
+/** One field computed over all its table's rows, or a closure view built. */
+type Step =
+  | { kind: "lookup"; spec: TableSpec; lookup: LookupSpec }
+  | { kind: "aggregation"; spec: TableSpec; agg: AggregateSpec }
+  | { kind: "calc"; spec: TableSpec; calc: CalcSpec }
+  | { kind: "closure"; closure: ClosureSpec };
+
+/**
+ * Every derived field of the loaded tables, in an order where each comes after
+ * everything it reads, so one pass computes the dataset. A field's inputs are
+ * named by the specs themselves: a lookup reads its key and the target's
+ * return and match fields, an aggregation the aggregated table's criteria and
+ * target fields and the record's criteria fields (and, through a closure view,
+ * the edge fields that build it), a calculated field its `deps`. A field that is
+ * stored, or on a table not loaded, is an input and needs no step.
+ *
+ * Null when no such order exists: a field reads itself (an aggregation over its
+ * own column, which reads the rows before it as they are written), the fields
+ * read each other in a circle, or a formula could not be read. erbCompute then
+ * repeats every field until nothing changes, as it always did.
+ */
+function schedule(d: Dataset, closures: ClosureSpec[]): Step[] | null {
+  const nodes = new Map<string, { step: Step; reads: string[] }>();
+  const order: string[] = [];
+  const add = (id: string, step: Step, reads: string[]) => { nodes.set(id, { step, reads }); order.push(id); };
+  const closureByView = new Map(closures.map(c => [c.view, c]));
+  for (const c of closures) {
+    const reads = [`${c.source}.${c.from}`, `${c.source}.${c.to}`];
+    if (c.filter !== null) reads.push(`${c.source}.${c.filter}`);
+    add(`closure:${c.view}`, { kind: "closure", closure: c }, reads);
+  }
+  const aggregateReads = (agg: AggregateSpec, owner: TableSpec): string[] | null => {
+    if (agg.error) return [];
+    if (agg.op === "COMPOSITE") {
+      if (!agg.scalarReads) return null;
+      const reads = agg.scalarReads.map(f => `${owner.file}.${f}`);
+      for (const part of agg.parts ?? []) {
+        const partReads = aggregateReads(part, owner);
+        if (partReads === null) return null;
+        reads.push(...partReads);
+      }
+      return reads;
+    }
+    const table = agg.table as string;
+    const reads: string[] = [];
+    if (closureByView.has(table)) reads.push(`closure:${table}`);
+    else {
+      if (agg.target) reads.push(`${table}.${agg.target}`);
+      for (const c of agg.criteria ?? []) reads.push(`${table}.${c.range}`);
+    }
+    for (const c of agg.criteria ?? []) if (c.kind === "field") reads.push(`${owner.file}.${c.field}`);
+    return reads;
+  };
+  for (const spec of d.specs) {
+    if (!d.rows.has(spec.file)) continue;
+    for (const lookup of spec.lookups) {
+      const reads = lookup.error ? [] : [`${spec.file}.${lookup.key}`, `${lookup.target}.${lookup.ret}`, `${lookup.target}.${lookup.match}`];
+      add(`${spec.file}.${lookup.field}`, { kind: "lookup", spec, lookup }, reads);
+    }
+    for (const agg of spec.aggregations) {
+      const reads = aggregateReads(agg, spec);
+      if (reads === null) return null;
+      add(`${spec.file}.${agg.field}`, { kind: "aggregation", spec, agg }, reads);
+    }
+    for (const calc of spec.calcs) {
+      if (calc.deps === null) return null;
+      add(`${spec.file}.${calc.field}`, { kind: "calc", spec, calc }, calc.deps.map(f => `${spec.file}.${f}`));
+    }
+  }
+  // Depth-first, in declaration order: a field is placed after what it reads.
+  const placed = new Set<string>();
+  const visiting = new Set<string>();
+  const steps: Step[] = [];
+  const place = (id: string): boolean => {
+    if (placed.has(id)) return true;
+    if (visiting.has(id)) return false;
+    const node = nodes.get(id);
+    if (!node) return true;
+    visiting.add(id);
+    for (const read of node.reads) if (!place(read)) return false;
+    visiting.delete(id);
+    placed.add(id);
+    steps.push(node.step);
+    return true;
+  };
+  for (const id of order) if (!place(id)) return null;
+  return steps;
+}
+
+function runStep(d: Dataset, step: Step): void {
+  switch (step.kind) {
+    case "closure":
+      d.closures.set(step.closure.view, materializeClosure(d, step.closure));
+      return;
+    case "lookup":
+      d.computeLookup(step.lookup, step.spec, d.rows.get(step.spec.file) as Row[]);
+      return;
+    case "aggregation":
+      d.computeAggregation(step.agg, step.spec, d.rows.get(step.spec.file) as Row[]);
+      return;
+    case "calc":
+      for (const r of d.rows.get(step.spec.file) as Row[]) step.calc.run(r);
+      return;
+  }
+}
+
 // ───────────────────────────── the run ─────────────────────────────
 
 function fatal(message: string): never {
@@ -1604,8 +1742,9 @@ export interface ErbComputed {
 }
 
 /**
- * Computes lookups, aggregations and calculations across the whole dataset until
- * nothing changes. `input` holds each table's stored rows under its `file` name,
+ * Computes lookups, aggregations and calculations across the whole dataset: in
+ * one pass, each field after what it reads (`schedule`), or, when the fields
+ * leave no such order, again and again until nothing changes. `input` holds each table's stored rows under its `file` name,
  * as plain objects keyed by snake_case field name. A table absent from `input`
  * reads as empty when the rulebook declares it empty, and is otherwise left
  * unloaded, so anything that reads it fails naming the gap. Throws ErbError;
@@ -1644,10 +1783,16 @@ export function erbCompute(specs: TableSpec[], closures: ClosureSpec[], calculat
     closurePairs.set(c.view, closure.rows.length);
   }
 
+  const steps = schedule(d, closures);
+  let passes = 0;
+  if (steps !== null) {
+    passes = 1;
+    for (const step of steps) runStep(d, step);
+  }
+
   const maxPasses = computed + calculatedFieldCount + 2;
   let previous = "";
-  let passes = 0;
-  for (;;) {
+  while (steps === null) {
     passes++;
     if (passes > maxPasses) fail(`the dataset did not settle within ${maxPasses} passes — the field dependencies are cyclic.`);
     // A filtered closure's filter may be a derived field, so it is re-read from
