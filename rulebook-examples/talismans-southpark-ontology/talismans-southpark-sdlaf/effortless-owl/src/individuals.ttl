@@ -4440,9 +4440,9 @@ south-park-ontology-in-sdlaf:adding-never-retracts a south-park-ontology-in-sdla
     erb:key "adding-never-retracts" ;
     south-park-ontology-in-sdlaf:worldCaseId "adding-never-retracts" ;
     south-park-ontology-in-sdlaf:title "Adding a fact never takes one away" ;
-    south-park-ontology-in-sdlaf:question "What if somebody new, Butters, is stated to be Kenny's friend?" ;
-    south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\"}}, {\"op\": \"insert\", \"table\": \"Friendships\", \"values\": {\"FriendshipId\": \"Butters|isFriendOf|Kenny\", \"FriendA\": \"Butters\", \"FriendB\": \"Kenny\", \"Reasoning\": \"south-park\"}}]" ;
-    south-park-ontology-in-sdlaf:openWorldSays "Every earlier conclusion still holds, and a new one follows: Kenny is Butters's friend, because friendship is symmetric." ;
+    south-park-ontology-in-sdlaf:question "What if somebody new, Butters, is stated to be Stan's friend?" ;
+    south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\"}}, {\"op\": \"insert\", \"table\": \"Friendships\", \"values\": {\"FriendshipId\": \"Butters|isFriendOf|Stan\", \"FriendA\": \"Butters\", \"FriendB\": \"Stan\", \"Reasoning\": \"south-park\"}}]" ;
+    south-park-ontology-in-sdlaf:openWorldSays "Every earlier conclusion still holds, and a new one follows: Stan is Butters's friend, because friendship is symmetric." ;
     south-park-ontology-in-sdlaf:closedWorldSays "Every check that passed still passes." ;
     south-park-ontology-in-sdlaf:lesson "Open-world reasoning is monotonic: more facts give more conclusions, never fewer." ;
     south-park-ontology-in-sdlaf:sortOrder 4 .
