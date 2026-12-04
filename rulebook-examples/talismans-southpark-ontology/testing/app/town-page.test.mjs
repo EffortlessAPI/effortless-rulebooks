@@ -96,6 +96,28 @@ test('the town: hovering a rule lights its conclusions on the cards and in What 
   }
 });
 
+// A count of one is said in the singular (the teaser film showed "1 Parents", "1 schools" on every profile, 2026-12-04),
+// and a count of the class Person says it counts the class, not every human in town ("2 people" beside seven of them).
+test('the town: a count of one reads in the singular, on the profiles and in the town in numbers', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
+  try {
+    await page.until(`document.querySelectorAll('#cards .person').length === 7`);
+    const tiles = (id) => page.run(`Object.fromEntries([...document.querySelectorAll('.person[data-id="${id}"] .tiles > div')].map((d) => [d.querySelector('dd [data-er-dag]').dataset.erDag.split('.')[1], [parseInt(d.querySelector('dd').textContent, 10), d.querySelector('dt').textContent]]))`);
+    assert.deepEqual((await tiles('Marvin')).ChildCount, [1, 'Child'], 'one child');
+    assert.deepEqual((await tiles('Randy')).ChildCount, [2, 'Children'], 'two children');
+    const counts = await page.run(`[...document.querySelectorAll('#counts li')].map((li) => [li.querySelector('[data-er-dag]').dataset.erDag.split('.')[1], parseInt(li.querySelector('b').textContent, 10), li.textContent.replace(/^\\s*\\d+\\s*/, '').trim()])`);
+    assert.ok(counts.length > 3, 'the town counts several things');
+    for (const [field, n, words] of counts) if (n === 1) assert.doesNotMatch(words, /(s|people|children)$/i, `${field}: "1 ${words}"`);
+    const people = counts.find(([field]) => field === 'CountOfPeople');
+    assert.ok(people, 'the town counts the class Person');
+    assert.match(people[2], /class Person/, 'and says it counts the class');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
 // The two rules this rebuild added (2026-12-01): listed apart from her five, and what they conclude is on the
 // cards, in the list of what follows, on the Relationships tab and on her page.
 test('the town: the two added rules stand apart from her five, and the ancestors they conclude show here and on her page', async () => {
