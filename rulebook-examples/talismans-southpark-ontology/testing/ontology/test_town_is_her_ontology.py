@@ -41,6 +41,18 @@ ADDED = {
     (SP.BigSchoolStudent, RDF.type, OWL.Class),      # Individuals.AttendsBigSchool
     (SP.BigSchoolStudent, RDFS.label, Literal("BigSchoolStudent")),
 }
+# Ontology loop 3 (2026-12-03): each defined class says its definition (owl:equivalentClass), and every derived field
+# of the individuals' table is a datatype property that holds its computed value (with its formula and how it is
+# read, erb:translation, in the notes this test leaves out). Named by kind: a new formula is not a new decision.
+DEFINED = {SP.Student, SP.BigSchool, SP.BigSchoolStudent}
+DERIVED = str(SP) + "Individuals_"
+
+
+def loop_3(t):
+    s, p, o = t
+    if s in DEFINED and p == OWL.equivalentClass:
+        return True
+    return str(s).startswith(DERIVED) and (p in (RDFS.range, RDFS.label) or (p, o) == (RDF.type, OWL.DatatypeProperty))
 
 
 def town_graph(name="talismans-southpark-sdlaf-rulebook.ttl"):
@@ -84,7 +96,9 @@ def test_the_town_holds_her_whole_ontology():
     only_hers = {t for t in hers - town if not tooling(t)}
     only_town = {t for t in town - hers if not tooling(t)}
     assert not only_hers, "her ontology says what the town model does not:\n  " + "\n  ".join(map(str, sorted(only_hers, key=str)))
-    assert {t for t in only_town if not isinstance(t[0], tuple)} == ADDED, "the town says beyond her ontology:\n  " + "\n  ".join(map(str, sorted(only_town, key=str)))
+    assert all(s in DEFINED for s, p, _ in only_town if p == OWL.equivalentClass and not isinstance(s, tuple)) and \
+        {s for s, p, _ in only_town if p == OWL.equivalentClass} == DEFINED, "each defined class, and only those, says its definition"
+    assert {t for t in only_town if not isinstance(t[0], tuple) and not loop_3(t)} == ADDED, "the town says beyond her ontology:\n  " + "\n  ".join(map(str, sorted(only_town, key=str)))
     # Ontology loop 2 (2026-12-03): the cast are different people, one owl:AllDifferent; no other structure is added.
     structure = [t for t in only_town if isinstance(t[0], tuple)]
     assert structure and all("owl#AllDifferent" in repr(t[0]) for t in structure), "the only structure the town adds is its owl:AllDifferent"
