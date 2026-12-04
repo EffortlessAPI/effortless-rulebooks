@@ -5954,7 +5954,7 @@ south-park-ontology-in-sdlaf:detail-other-rule a owl:NamedIndividual , south-par
 south-park-ontology-in-sdlaf:rules-added-title a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "rules-added-title" ;
     south-park-ontology-in-sdlaf:pageTextId "rules-added-title" ;
-    south-park-ontology-in-sdlaf:text "Two more rules, added by this rebuild" .
+    south-park-ontology-in-sdlaf:text "Three more rules, added by this rebuild" .
 
 south-park-ontology-in-sdlaf:incomplete-note a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "incomplete-note" ;
@@ -6649,9 +6649,10 @@ south-park-ontology-in-sdlaf:school-by-range a owl:NamedIndividual , south-park-
     erb:key "school-by-range" ;
     south-park-ontology-in-sdlaf:worldCaseId "school-by-range" ;
     south-park-ontology-in-sdlaf:title "A school nobody said was a school" ;
-    south-park-ontology-in-sdlaf:question "Is South Park Elementary a school?" ;
+    south-park-ontology-in-sdlaf:question "Say Stan is a Student. Is South Park Elementary, which he attends, a school?" ;
+    south-park-ontology-in-sdlaf:edits "[{\"op\": \"patch\", \"table\": \"Individuals\", \"key\": \"Stan\", \"values\": {\"IsAssertedStudent\": true}}]" ;
     south-park-ontology-in-sdlaf:openWorldSays "Yes. attends has the range School, so whatever Stan attends is a school." ;
-    south-park-ontology-in-sdlaf:closedWorldSays "Not as stated: the shapes check that what a person attends is a School, and nothing states it of South Park Elementary." ;
+    south-park-ontology-in-sdlaf:closedWorldSays "Not as stated: the shapes check that what a Student attends is a School, and nothing states it of South Park Elementary. (In the town as it is, nobody is stated to be a Student, so that check has nobody to look at: Student is concluded, from attends.)" ;
     south-park-ontology-in-sdlaf:lesson "The same range is a conclusion in the open world and a check in the closed one. After the conclusion is added, the check passes." ;
     south-park-ontology-in-sdlaf:sortOrder 1 .
 

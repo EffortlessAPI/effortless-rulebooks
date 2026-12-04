@@ -11085,16 +11085,16 @@ talismans-south-park-ontology-explainer:default-Student a owl:NamedIndividual , 
     talismans-south-park-ontology-explainer:nodeLayoutId "default:Student" ;
     talismans-south-park-ontology-explainer:layout "default" ;
     talismans-south-park-ontology-explainer:nodeKey "Student" ;
-    talismans-south-park-ontology-explainer:x 95 ;
-    talismans-south-park-ontology-explainer:y 300 .
+    talismans-south-park-ontology-explainer:x 120 ;
+    talismans-south-park-ontology-explainer:y 430 .
 
 talismans-south-park-ontology-explainer:stan-details-Student a owl:NamedIndividual , talismans-south-park-ontology-explainer:NodeLayouts ;
     erb:key "stan-details:Student" ;
     talismans-south-park-ontology-explainer:nodeLayoutId "stan-details:Student" ;
     talismans-south-park-ontology-explainer:layout "stan-details" ;
     talismans-south-park-ontology-explainer:nodeKey "Student" ;
-    talismans-south-park-ontology-explainer:x 195 ;
-    talismans-south-park-ontology-explainer:y 420 .
+    talismans-south-park-ontology-explainer:x 40 ;
+    talismans-south-park-ontology-explainer:y 260 .
 
 # === Individuals: PageTexts ===
 

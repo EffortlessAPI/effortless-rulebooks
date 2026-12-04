@@ -3835,10 +3835,10 @@ INSERT INTO node_layouts (node_layout_id, layout, node_key, x, y)
 VALUES ('stan-details:Person', 'stan-details', 'Person', 100, 355) ON CONFLICT (node_layout_id) DO UPDATE SET layout = EXCLUDED.layout, node_key = EXCLUDED.node_key, x = EXCLUDED.x, y = EXCLUDED.y;
 
 INSERT INTO node_layouts (node_layout_id, layout, node_key, x, y)
-VALUES ('default:Student', 'default', 'Student', 95, 300) ON CONFLICT (node_layout_id) DO UPDATE SET layout = EXCLUDED.layout, node_key = EXCLUDED.node_key, x = EXCLUDED.x, y = EXCLUDED.y;
+VALUES ('default:Student', 'default', 'Student', 120, 430) ON CONFLICT (node_layout_id) DO UPDATE SET layout = EXCLUDED.layout, node_key = EXCLUDED.node_key, x = EXCLUDED.x, y = EXCLUDED.y;
 
 INSERT INTO node_layouts (node_layout_id, layout, node_key, x, y)
-VALUES ('stan-details:Student', 'stan-details', 'Student', 195, 420) ON CONFLICT (node_layout_id) DO UPDATE SET layout = EXCLUDED.layout, node_key = EXCLUDED.node_key, x = EXCLUDED.x, y = EXCLUDED.y;
+VALUES ('stan-details:Student', 'stan-details', 'Student', 40, 260) ON CONFLICT (node_layout_id) DO UPDATE SET layout = EXCLUDED.layout, node_key = EXCLUDED.node_key, x = EXCLUDED.x, y = EXCLUDED.y;
 
 -- ----------------------------------------------------------------------------
 -- LayoutSlots: Places for nodes no layout positions, used in turn.

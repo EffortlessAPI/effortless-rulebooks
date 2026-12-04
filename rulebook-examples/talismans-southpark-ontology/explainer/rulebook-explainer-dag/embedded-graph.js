@@ -1710,8 +1710,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"NodeLayoutId": "stan-details:literal|Student|xsd:string", "Layout": "stan-details", "NodeKey": "literal|Student|xsd:string", "X": 290, "Y": 245, "Name": "stan-details:literal|Student|xsd:string"},
       {"NodeLayoutId": "stan-details:School", "Layout": "stan-details", "NodeKey": "School", "X": 315, "Y": 405, "Name": "stan-details:School"},
       {"NodeLayoutId": "stan-details:Person", "Layout": "stan-details", "NodeKey": "Person", "X": 100, "Y": 355, "Name": "stan-details:Person"},
-      {"NodeLayoutId": "default:Student", "Layout": "default", "NodeKey": "Student", "X": 95, "Y": 300, "Name": "default:Student"},
-      {"NodeLayoutId": "stan-details:Student", "Layout": "stan-details", "NodeKey": "Student", "X": 195, "Y": 420, "Name": "stan-details:Student"}
+      {"NodeLayoutId": "default:Student", "Layout": "default", "NodeKey": "Student", "X": 120, "Y": 430, "Name": "default:Student"},
+      {"NodeLayoutId": "stan-details:Student", "Layout": "stan-details", "NodeKey": "Student", "X": 40, "Y": 260, "Name": "stan-details:Student"}
     ]
   },
   "LayoutSlots": {
@@ -91234,4 +91234,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "eb3cc0edc8b6d11e" };
+}, stamp: "9898fa101c7e9be7" };

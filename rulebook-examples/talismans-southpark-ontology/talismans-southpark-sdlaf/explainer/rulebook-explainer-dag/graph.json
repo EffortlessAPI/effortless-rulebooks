@@ -6780,7 +6780,7 @@
       },
       {
         "PageTextId": "rules-added-title",
-        "Text": "Two more rules, added by this rebuild"
+        "Text": "Three more rules, added by this rebuild"
       },
       {
         "PageTextId": "incomplete-note",
@@ -8230,10 +8230,10 @@
       {
         "WorldCaseId": "school-by-range",
         "Title": "A school nobody said was a school",
-        "Question": "Is South Park Elementary a school?",
-        "Edits": "",
+        "Question": "Say Stan is a Student. Is South Park Elementary, which he attends, a school?",
+        "Edits": "[{\"op\": \"patch\", \"table\": \"Individuals\", \"key\": \"Stan\", \"values\": {\"IsAssertedStudent\": true}}]",
         "OpenWorldSays": "Yes. attends has the range School, so whatever Stan attends is a school.",
-        "ClosedWorldSays": "Not as stated: the shapes check that what a person attends is a School, and nothing states it of South Park Elementary.",
+        "ClosedWorldSays": "Not as stated: the shapes check that what a Student attends is a School, and nothing states it of South Park Elementary. (In the town as it is, nobody is stated to be a Student, so that check has nobody to look at: Student is concluded, from attends.)",
         "Lesson": "The same range is a conclusion in the open world and a check in the closed one. After the conclusion is added, the check passes.",
         "SortOrder": 1
       },
