@@ -174,6 +174,30 @@ nothing of this project, and what it entails is held against what the rulebook c
 HermiT runs through ROBOT in Docker ([`orchestration/owl_reasoner.py`](../../orchestration/owl_reasoner.py)); it is
 the answer key and never an engine: nothing it says goes into the rulebook.
 
+**Competency questions.** HermiT agreeing with the rulebook shows the rules are compiled faithfully, not that they
+mean what the town means. So the rulebook also carries the questions an ontologist would ask (its `CompetencyQuestions`
+table), written from what Talisman's explainer teaches, not from the axioms: is Stan a child of Randy, is Marvin Stan's
+grandparent, is South Park Elementary a school, is Randy Stan's spouse (no: he is his parent, and her disjoint rule
+says no one is both), is Sharon Stan's parent (not known: nothing says so either way). Each says the answer it expects
+(holds, does not hold, not known) and the rules it is asked with. `POST /api/owl/ask` (and `python3
+orchestration/owl_reasoner.py ask <ontology.json>`) answers each three ways:
+
+- **HermiT**: entailed is holds; the fact added makes the ontology inconsistent is does not hold; neither is not known.
+- **The engine**: the rulebook is open world, so it answers holds or not known, never "does not hold". A question that
+  does not hold is graded as "the engine does not hold it".
+- **SHACL's closed world**, over the facts as stated and after OWL 2 RL's rules: present or absent. This is reported,
+  not graded: the closed world has no "not known", and South Park Elementary is absent as a school until the range
+  rule has run, which is the point of asking it.
+
+With her five rules on, all eight agree on each engine ([`testing/app/owl-reasoner.test.mjs`](testing/app/owl-reasoner.test.mjs)).
+
+**Her model, exactly.** The town model writes, beside its own ontology, the Turtle her page offers and nothing else
+(`talismans-southpark-sdlaf/ontology/talismans-southpark-sdlaf-rulebook.explainer.ttl`, from `rulebook-to-ontology -p
+profile=exact-source` and its `Vocabularies` row, which says her file has no header, no labels and no individual
+declarations). It is graph-identical to hers, and
+[`testing/ontology/test_town_is_her_ontology.py`](testing/ontology/test_town_is_her_ontology.py) downloads her page each
+time to hold it so.
+
 ### Where it differs from OWL, exactly
 
 - **No rule concludes that a thing is linked to itself.** Her page's reasoner refuses such a conclusion, and this

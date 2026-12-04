@@ -476,6 +476,29 @@ _ƒ signale une colonne calculée._
 
 | Terme | Description | Commentaire narratif |
 |------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | Un attribut défini. | _The question in words._ |
+| Subject | Un attribut défini. | _What the question asks about._ |
+| Property | Un attribut défini. | _The link or kind asked about (isA for "is a")._ |
+| Object | Un attribut défini. | _The thing or class asked about._ |
+| Expected | Un attribut défini. | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | Un attribut défini. | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | Un attribut défini. | _What in Talisman's explainer the question comes from._ |
+| Sort Order | Un attribut défini. | _Position in the list._ |
+
+<details open>
+<summary>Données d'exemple</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
+
+</details>
+
+| Terme | Description | Commentaire narratif |
+|------|-------------|-------------------|
 | **Scenario** | The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order. | — |
 | Graph | Un attribut défini. | _The graph._ |
 | Label | Un attribut défini. | _The button's text._ |
@@ -1021,6 +1044,8 @@ _ƒ signale une colonne calculée._
 - un **vocabulary link** peut référencer un **thing**
 - un **vocabulary link** peut référencer un **property**
 - un **vocabulary link** référence exactement un **vocabulary**
+- une **competency question** référence exactement un **thing**
+- une **competency question** référence exactement un **property**
 - un **scenario** référence exactement un **graph**
 - un **scenario fact change** référence exactement un **scenario**
 - un **scenario fact change** référence exactement un **thing**
@@ -1083,6 +1108,10 @@ s'appuyant sur un booléen déjà calculé (référencé DR-N dans les règles d
 - Un vocabulary **doit** avoir un label; un namespace; et un sort order.
 - Un vocabulary link **doit** référencer exactement un vocabulary.
 - Un vocabulary link **doit** avoir une relation; un local name; et un sort order.
+- Une competency question **doit** référencer exactement un thing comme son subject.
+- Une competency question **doit** référencer exactement un property.
+- Une competency question **doit** référencer exactement un thing comme son object.
+- Une competency question **doit** avoir une question; un expected; un rules on; un source; et un sort order.
 - Un scenario **doit** référencer exactement un graph.
 - Un scenario **doit** avoir un label; un sort order; un button group; et un fact baseline, et consigner si il est primary; si il est clears selection; et si il est clears form message.
 - Un scenario fact change **doit** référencer exactement un scenario.

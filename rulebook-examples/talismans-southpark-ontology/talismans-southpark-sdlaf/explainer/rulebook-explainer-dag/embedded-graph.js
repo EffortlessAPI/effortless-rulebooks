@@ -1072,13 +1072,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "The vocabulary's name."},
       {"name": "Namespace", "datatype": "string", "type": "raw", "nullable": false, "Description": "The IRI every term of the vocabulary starts with."},
       {"name": "Homepage", "datatype": "string", "type": "raw", "nullable": true, "Description": "Where the vocabulary is described."},
-      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the list."}
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the list."},
+      {"name": "OmitsOntologyHeader", "datatype": "boolean", "type": "raw", "Description": "TRUE when the vocabulary's published model has no owl:Ontology header, so the town's copy of it (rulebook-to-ontology -p profile=exact-source) has none either."},
+      {"name": "OmitsLabels", "datatype": "boolean", "type": "raw", "Description": "TRUE when the published model gives its terms no rdfs:label, so the town's copy of it gives none."},
+      {"name": "OmitsIndividualDeclarations", "datatype": "boolean", "type": "raw", "Description": "TRUE when the published model types its individuals by their class without declaring them owl:NamedIndividual, so the town's copy declares none."}
     ],
     "data": [
-      {"VocabularyId": "explainer", "Label": "Jessica Talisman's explainer model", "Namespace": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#", "Homepage": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/", "SortOrder": 1},
-      {"VocabularyId": "schema", "Label": "Schema.org", "Namespace": "https://schema.org/", "Homepage": "https://schema.org/", "SortOrder": 2},
-      {"VocabularyId": "foaf", "Label": "FOAF (Friend of a Friend)", "Namespace": "http://xmlns.com/foaf/0.1/", "Homepage": "http://xmlns.com/foaf/spec/", "SortOrder": 3},
-      {"VocabularyId": "rel", "Label": "RELATIONSHIP", "Namespace": "http://purl.org/vocab/relationship/", "Homepage": "http://purl.org/vocab/relationship/", "SortOrder": 4}
+      {"VocabularyId": "explainer", "Label": "Jessica Talisman's explainer model", "Namespace": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#", "Homepage": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/", "SortOrder": 1, "OmitsOntologyHeader": true, "OmitsLabels": true, "OmitsIndividualDeclarations": true},
+      {"VocabularyId": "schema", "Label": "Schema.org", "Namespace": "https://schema.org/", "Homepage": "https://schema.org/", "SortOrder": 2, "OmitsOntologyHeader": false, "OmitsLabels": false, "OmitsIndividualDeclarations": false},
+      {"VocabularyId": "foaf", "Label": "FOAF (Friend of a Friend)", "Namespace": "http://xmlns.com/foaf/0.1/", "Homepage": "http://xmlns.com/foaf/spec/", "SortOrder": 3, "OmitsOntologyHeader": false, "OmitsLabels": false, "OmitsIndividualDeclarations": false},
+      {"VocabularyId": "rel", "Label": "RELATIONSHIP", "Namespace": "http://purl.org/vocab/relationship/", "Homepage": "http://purl.org/vocab/relationship/", "SortOrder": 4, "OmitsOntologyHeader": false, "OmitsLabels": false, "OmitsIndividualDeclarations": false}
     ]
   },
   "VocabularyLinks": {
@@ -7018,7 +7021,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A page text **must** have a text."
       ],
       "Vocabularies": [
-        "A vocabulary **must** have a label; a namespace; and a sort order."
+        "A vocabulary **must** have a label; a namespace; and a sort order, and record whether it is omits ontology header; whether it is omits labels; and whether it is omits individual declarations."
       ],
       "VocabularyLinks": [
         "A vocabulary link **must** reference exactly one vocabulary.",
@@ -7056,4 +7059,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "b08f1d65732a0437" };
+}, stamp: "c876b7edb0387b2f" };

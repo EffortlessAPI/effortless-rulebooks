@@ -9,6 +9,9 @@ concluded, fact for fact:
                          assertion it entails about the named individuals.
 * ``compare(rulebook)``  the rulebook written as OWL with only the axioms of the rules that are switched on
                          (``to_owl(switched=True)``), reasoned over, and held against ``Statements.Holds``.
+* ``ask(rulebook)``      the rulebook's competency questions (``CompetencyQuestions``: a fact, the answer an
+                         ontologist expects, the rules it is asked with), answered by the engine's values, by HermiT
+                         (holds, does-not-hold, not-known) and by pySHACL's closed world, each graded or reported.
 
 HermiT is run the way the conformance harness already runs it for a generated ontology: ROBOT in Docker
 (``execution-substrates/owl/take-test.py``, whose runner is used here, not copied). It is the answer key, never
@@ -30,6 +33,7 @@ Everything else HermiT entails and the rulebook does not, or the other way round
 Usage:
     python3 orchestration/owl_reasoner.py reason  <file.ttl>
     python3 orchestration/owl_reasoner.py compare <ontology.json>      (a built rulebook: its computed values are read)
+    python3 orchestration/owl_reasoner.py ask     <ontology.json>      (its CompetencyQuestions, answered three ways)
 """
 
 from __future__ import annotations
@@ -227,7 +231,105 @@ def compare(rulebook: dict, what: str = "the rulebook") -> dict:
     }
 
 
+ANSWERS = ("holds", "does-not-hold", "not-known")
+
+
+def _closed_world(graph, s: str, p: str, o: str, inference: str) -> str:
+    """pySHACL's reading of one fact over a graph: a shape on the subject that needs that value. The closed world
+    has no third answer: what is not in the data is absent."""
+    from pyshacl import validate
+    from rdflib import BNode, Graph, Namespace, RDF, URIRef
+    sh = Namespace("http://www.w3.org/ns/shacl#")
+    shapes, node, prop = Graph(), BNode(), BNode()
+    shapes.add((node, RDF.type, sh.NodeShape))
+    shapes.add((node, sh.targetNode, URIRef(s)))
+    shapes.add((node, sh.property, prop))
+    shapes.add((prop, sh.path, URIRef(p)))
+    shapes.add((prop, sh.hasValue, URIRef(o)))
+    conforms = validate(graph, shacl_graph=shapes, inference=inference)[0]
+    return "present" if conforms else "absent"
+
+
+def ask(rulebook: dict, what: str = "the rulebook") -> dict:
+    """The rulebook's competency questions (its ``CompetencyQuestions`` table), each answered three ways.
+
+    A question is a fact (``Subject``, ``Property``, ``Object``; the type property for "is a"), the answer an
+    ontologist expects (``Expected``: holds, does-not-hold or not-known) and the rules it is asked with
+    (``RulesOn``, rule ids, comma separated). It is asked when those rules are on in the rows handed over, and
+    otherwise says which are off: the answers are the rows' own, never of a state made up here.
+
+    * ``engine``: the rulebook's own answer, ``Statements.Holds`` as the engine computed it. The rulebook is open
+      world (a fact is TRUE or not known, never FALSE), so it answers holds or not-known, and a question whose
+      expected answer is does-not-hold is answered not-known by design: it is graded as "does not hold it".
+    * ``hermit``: HermiT, the answer key, three-valued: entailed is holds; the fact added makes the ontology
+      inconsistent is does-not-hold (its negation is entailed); neither is not-known.
+    * ``closedWorld`` / ``afterRL``: pySHACL over the facts as stated, and over them after OWL 2 RL's rules: present
+      or absent. Reported, never graded: the closed world has no "not known", which is the point of asking it.
+    """
+    if not of.is_table(rulebook.get("CompetencyQuestions")):
+        raise of.OntologyFormError(f"{what} has no CompetencyQuestions table: there is nothing to ask")
+    onto = ontology_owl._Ontology(rulebook, what)
+    statements = rulebook["Statements"]["data"]
+    if any("Holds" not in s for s in statements):
+        raise of.OntologyFormError(f"{what}: Statements rows carry no Holds value: build the rulebook first, or hand over an engine's values")
+    rules_on = {r["RuleId"] for r in rulebook["Rules"]["data"] if r.get("IsEnabled") is True}
+    known_rules = {r["RuleId"] for r in rulebook["Rules"]["data"]}
+    holds = {(s["Subject"], s["Property"], s.get("ObjectThing")): s.get("Holds") is True for s in statements}
+    turtle = ontology_owl.to_owl(rulebook, switched=True)
+    base = reason(turtle)
+    result = {"ran": base["ran"], "reasoner": base.get("reasoner"), "rulesOn": sorted(rules_on), "questions": []}
+    if not base["ran"]:
+        return {**result, "reason": base["reason"]}
+    if not base["consistent"]:
+        return {**result, "reason": "HermiT finds the ontology inconsistent with these rules on, and everything follows "
+                                     "from a contradiction: switch off what contradicts, then ask"}
+    import rdflib
+    stated = rdflib.Graph().parse(data=turtle, format="turtle")
+    entailed = {tuple(a) for a in base["assertions"]}
+    for row in sorted(rulebook["CompetencyQuestions"]["data"], key=lambda r: (r.get("SortOrder") or 0, r["CompetencyQuestionId"])):
+        qid, expected = row["CompetencyQuestionId"], row.get("Expected")
+        if expected not in ANSWERS:
+            raise of.OntologyFormError(f"CompetencyQuestions {qid}: Expected is {expected!r}: one of {', '.join(ANSWERS)}")
+        needs = [r.strip() for r in str(row.get("RulesOn") or "").split(",") if r.strip()]
+        for rule in needs:
+            if rule not in known_rules:
+                raise of.OntologyFormError(f"CompetencyQuestions {qid}: RulesOn names {rule!r}, which is not a rule")
+        subject, prop, obj = row["Subject"], row["Property"], row["Object"]
+        for name, term, table in (("Subject", subject, onto.thing_iri), ("Object", obj, onto.thing_iri),
+                                  ("Property", prop, {**onto.property_iri, onto.type_pid: RDF_TYPE})):
+            if term not in table:
+                raise of.OntologyFormError(f"CompetencyQuestions {qid}: {name} {term!r} is not a term of the ontology")
+        q = {"id": qid, "question": row.get("Question"), "expected": expected, "rulesOn": needs}
+        off = [r for r in needs if r not in rules_on]
+        if off:
+            result["questions"].append({**q, "asked": False, "reason": "needs these rules on: " + ", ".join(off)})
+            continue
+        s_iri, o_iri = onto.thing_iri[subject], onto.thing_iri[obj]
+        p_iri = RDF_TYPE if prop == onto.type_pid else onto.property_iri[prop]
+        if (s_iri, p_iri, o_iri) in entailed:
+            hermit = "holds"
+        else:
+            added = reason(turtle + f"\n<{s_iri}> <{p_iri}> <{o_iri}> .\n")
+            if not added["ran"]:
+                result["questions"].append({**q, "asked": False, "reason": added["reason"]})
+                continue
+            hermit = "does-not-hold" if not added["consistent"] else "not-known"
+        engine = "holds" if holds.get((subject, prop, obj)) else "not-known"
+        q.update(asked=True, engine=engine, hermit=hermit,
+                 closedWorld=_closed_world(stated, s_iri, p_iri, o_iri, "none"),
+                 afterRL=_closed_world(stated, s_iri, p_iri, o_iri, "owlrl"),
+                 hermitAgrees=hermit == expected,
+                 engineAgrees=(engine == "holds") == (expected == "holds"))
+        result["questions"].append(q)
+    asked = [q for q in result["questions"] if q["asked"]]
+    return {**result, "asked": len(asked), "skipped": len(result["questions"]) - len(asked),
+            "agree": all(q["hermitAgrees"] and q["engineAgrees"] for q in asked)}
+
+
 def main(argv: list) -> int:
+    if len(argv) == 2 and argv[0] == "ask":
+        print(json.dumps(ask(json.loads(Path(argv[1]).read_text(encoding="utf-8")), Path(argv[1]).name), indent=2, ensure_ascii=False))
+        return 0
     if len(argv) == 2 and argv[0] == "reason":
         print(json.dumps(reason(Path(argv[1]).read_text(encoding="utf-8")), indent=2))
         return 0

@@ -476,6 +476,29 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | Ein definiertes Attribut. | _The question in words._ |
+| Subject | Ein definiertes Attribut. | _What the question asks about._ |
+| Property | Ein definiertes Attribut. | _The link or kind asked about (isA for "is a")._ |
+| Object | Ein definiertes Attribut. | _The thing or class asked about._ |
+| Expected | Ein definiertes Attribut. | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | Ein definiertes Attribut. | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | Ein definiertes Attribut. | _What in Talisman's explainer the question comes from._ |
+| Sort Order | Ein definiertes Attribut. | _Position in the list._ |
+
+<details open>
+<summary>Beispieldaten</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
+
+</details>
+
+| Begriff | Beschreibung | Erläuternder Kommentar |
+|------|-------------|-------------------|
 | **Scenario** | The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order. | — |
 | Graph | Ein definiertes Attribut. | _The graph._ |
 | Label | Ein definiertes Attribut. | _The button's text._ |
@@ -1021,6 +1044,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 - ein **Vocabulary Link** kann auf ein **Thing** verweisen
 - ein **Vocabulary Link** kann auf ein **Property** verweisen
 - ein **Vocabulary Link** verweist auf genau ein **Vocabulary**
+- eine **Competency Question** verweist auf genau ein **Thing**
+- eine **Competency Question** verweist auf genau ein **Property**
 - ein **Scenario** verweist auf genau ein **Graph**
 - eine **Scenario Fact Change** verweist auf genau ein **Scenario**
 - eine **Scenario Fact Change** verweist auf genau ein **Thing**
@@ -1083,6 +1108,10 @@ den das Regelbuch bereits berechnet (querverwiesen als DR-N in den definitorisch
 - Ein Vocabulary **muss** ein Label; eine Namespace; und ein Sort Order haben.
 - Ein Vocabulary Link **muss** auf genau einen Vocabulary verweisen.
 - Ein Vocabulary Link **muss** eine Relation; eine Local Name; und ein Sort Order haben.
+- Eine Competency Question **muss** auf genau einen Thing als seinen Subject verweisen.
+- Eine Competency Question **muss** auf genau einen Property verweisen.
+- Eine Competency Question **muss** auf genau einen Thing als seinen Object verweisen.
+- Eine Competency Question **muss** eine Question; ein Expected; ein Rules on; eine Source; und ein Sort Order haben.
 - Ein Scenario **muss** auf genau einen Graph verweisen.
 - Ein Scenario **muss** ein Label; ein Sort Order; ein Button Group; und eine Fact Baseline haben und erfassen, ob es ist ein Primary; ob es ist Clears Selection; und ob es ist Clears Form Message.
 - Eine Scenario Fact Change **muss** auf genau einen Scenario verweisen.

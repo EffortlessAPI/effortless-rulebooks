@@ -476,6 +476,29 @@ _ƒ đánh dấu cột được tính._
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | Thuộc tính đã được định nghĩa. | _The question in words._ |
+| Subject | Thuộc tính đã được định nghĩa. | _What the question asks about._ |
+| Property | Thuộc tính đã được định nghĩa. | _The link or kind asked about (isA for "is a")._ |
+| Object | Thuộc tính đã được định nghĩa. | _The thing or class asked about._ |
+| Expected | Thuộc tính đã được định nghĩa. | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | Thuộc tính đã được định nghĩa. | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | Thuộc tính đã được định nghĩa. | _What in Talisman's explainer the question comes from._ |
+| Sort Order | Thuộc tính đã được định nghĩa. | _Position in the list._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
 | **Scenario** | The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order. | — |
 | Graph | Thuộc tính đã được định nghĩa. | _The graph._ |
 | Label | Thuộc tính đã được định nghĩa. | _The button's text._ |
@@ -1021,6 +1044,8 @@ _ƒ đánh dấu cột được tính._
 - Mỗi **vocabulary link** có thể tham chiếu đến một **thing**
 - Mỗi **vocabulary link** có thể tham chiếu đến một **property**
 - Mỗi **vocabulary link** tham chiếu đến đúng một **vocabulary**
+- Mỗi **competency question** tham chiếu đến đúng một **thing**
+- Mỗi **competency question** tham chiếu đến đúng một **property**
 - Mỗi **scenario** tham chiếu đến đúng một **graph**
 - Mỗi **scenario fact change** tham chiếu đến đúng một **scenario**
 - Mỗi **scenario fact change** tham chiếu đến đúng một **thing**
@@ -1083,6 +1108,10 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi vocabulary **phải** có label, namespace và sort order.
 - Mỗi vocabulary link **phải** tham chiếu đến đúng một vocabulary.
 - Mỗi vocabulary link **phải** có relation, local name và sort order.
+- Mỗi competency question **phải** tham chiếu đến đúng một thing với vai trò subject.
+- Mỗi competency question **phải** tham chiếu đến đúng một property.
+- Mỗi competency question **phải** tham chiếu đến đúng một thing với vai trò object.
+- Mỗi competency question **phải** có question, expected, rules on, source và sort order.
 - Mỗi scenario **phải** tham chiếu đến đúng một graph.
 - Mỗi scenario **phải** có label, sort order, button group và fact baseline, đồng thời được ghi nhận rõ là “primary” hay không, thỏa điều kiện “clears selection” hay không và thỏa điều kiện “clears form message” hay không.
 - Mỗi scenario fact change **phải** tham chiếu đến đúng một scenario.

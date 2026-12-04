@@ -513,7 +513,10 @@
         "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
         "Namespace": "https://example.org/south-park-ontology-in-sdlaf#namespace",
         "Homepage": "https://example.org/south-park-ontology-in-sdlaf#homepage",
-        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
+        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder",
+        "OmitsOntologyHeader": "https://example.org/south-park-ontology-in-sdlaf#omitsOntologyHeader",
+        "OmitsLabels": "https://example.org/south-park-ontology-in-sdlaf#omitsLabels",
+        "OmitsIndividualDeclarations": "https://example.org/south-park-ontology-in-sdlaf#omitsIndividualDeclarations"
       }
     },
     "VocabularyLinks": {

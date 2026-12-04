@@ -637,15 +637,18 @@ _ƒ marks a computed column._
 | Namespace | A defined attribute. | _The IRI every term of the vocabulary starts with._ |
 | Homepage | A defined attribute. | _Where the vocabulary is described._ |
 | Sort Order | A defined attribute. | _Position in the list._ |
+| Omits Ontology Header | True when an empty string. | _TRUE when the vocabulary's published model has no owl:Ontology header, so the town's copy of it (rulebook-to-ontology -p profile=exact-source) has none either._ |
+| Omits Labels | True when an empty string. | _TRUE when the published model gives its terms no rdfs:label, so the town's copy of it gives none._ |
+| Omits Individual Declarations | True when an empty string. | _TRUE when the published model types its individuals by their class without declaring them owl:NamedIndividual, so the town's copy declares none._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Label | Namespace | Homepage | Sort Order |
-|---|---|---|---|
-| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 |
-| Schema.org | https://schema.org/ | https://schema.org/ | 2 |
-| FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 |
+| Label | Namespace | Homepage | Sort Order | Omits Ontology Header | Omits Labels | Omits Individual Declarations |
+|---|---|---|---|---|---|---|
+| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 | true | true | true |
+| Schema.org | https://schema.org/ | https://schema.org/ | 2 | false | false | false |
+| FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | false | false | false |
 
 </details>
 
@@ -772,7 +775,7 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - An other property **must** have a label; a property kind; and a sort order, and record whether it has a one current value.
 - A fact pattern **must** have a kind; a table name; and a sort order, and record whether it is an addition.
 - A page text **must** have a text.
-- A vocabulary **must** have a label; a namespace; and a sort order.
+- A vocabulary **must** have a label; a namespace; and a sort order, and record whether it is omits ontology header; whether it is omits labels; and whether it is omits individual declarations.
 - A vocabulary link **must** reference exactly one vocabulary.
 - A vocabulary link **must** have a relation; a local name; and a sort order.
 

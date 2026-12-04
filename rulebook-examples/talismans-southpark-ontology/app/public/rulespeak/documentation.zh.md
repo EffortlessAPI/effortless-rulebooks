@@ -475,6 +475,29 @@ _ƒ 表示计算列。_
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | 一个已定义的属性。 | _The question in words._ |
+| Subject | 一个已定义的属性。 | _What the question asks about._ |
+| Property | 一个已定义的属性。 | _The link or kind asked about (isA for "is a")._ |
+| Object | 一个已定义的属性。 | _The thing or class asked about._ |
+| Expected | 一个已定义的属性。 | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | 一个已定义的属性。 | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | 一个已定义的属性。 | _What in Talisman's explainer the question comes from._ |
+| Sort Order | 一个已定义的属性。 | _Position in the list._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
 | **Scenario** | The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order. | — |
 | Graph | 一个已定义的属性。 | _The graph._ |
 | Label | 一个已定义的属性。 | _The button's text._ |
@@ -1020,6 +1043,8 @@ _ƒ 表示计算列。_
 - **vocabulary link**可引用一个**thing**
 - **vocabulary link**可引用一个**property**
 - **vocabulary link**恰好引用一个**vocabulary**
+- **competency question**恰好引用一个**thing**
+- **competency question**恰好引用一个**property**
 - **scenario**恰好引用一个**graph**
 - **scenario fact change**恰好引用一个**scenario**
 - **scenario fact change**恰好引用一个**thing**
@@ -1081,6 +1106,10 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - vocabulary**必须**具有label、namespace,且sort order。
 - vocabulary link**必须**恰好引用一个“vocabulary”。
 - vocabulary link**必须**具有relation、local name,且sort order。
+- competency question**必须**恰好引用一个“thing”作为其subject。
+- competency question**必须**恰好引用一个“property”。
+- competency question**必须**恰好引用一个“thing”作为其object。
+- competency question**必须**具有question、expected、rules on、source,且sort order。
 - scenario**必须**恰好引用一个“graph”。
 - scenario**必须**具有label、sort order、button group,且fact baseline,并记录其是“Primary”与否、其是“Clears Selection”与否,且其是“Clears Form Message”与否。
 - scenario fact change**必须**恰好引用一个“scenario”。

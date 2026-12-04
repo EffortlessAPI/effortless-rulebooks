@@ -20221,6 +20221,33 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Position in the list.</p>
     </article>
+  <article class="field tone-raw" id="en-f-vocabularies-omitsontologyheader" data-entity="Vocabulary" data-field="Omits Ontology Header">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Omits Ontology Header</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">TRUE when the vocabulary's published model has no owl:Ontology header, so the town's copy of it (rulebook-to-ontology -p profile=exact-source) has none either.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-vocabularies-omitslabels" data-entity="Vocabulary" data-field="Omits Labels">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Omits Labels</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">TRUE when the published model gives its terms no rdfs:label, so the town's copy of it gives none.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-vocabularies-omitsindividualdeclarations" data-entity="Vocabulary" data-field="Omits Individual Declarations">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Omits Individual Declarations</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">TRUE when the published model types its individuals by their class without declaring them owl:NamedIndividual, so the town's copy declares none.</p>
+    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Example data</summary>
     <div class="sample-scroll">
@@ -20230,6 +20257,9 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <th>Namespace</th>
         <th>Homepage</th>
         <th>Sort Order</th>
+        <th>Omits Ontology Header</th>
+        <th>Omits Labels</th>
+        <th>Omits Individual Declarations</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -20237,18 +20267,27 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#</td>
           <td>https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/</td>
           <td>1</td>
+          <td>true</td>
+          <td>true</td>
+          <td>true</td>
         </tr>
         <tr>
           <td>Schema.org</td>
           <td>https://schema.org/</td>
           <td>https://schema.org/</td>
           <td>2</td>
+          <td>false</td>
+          <td>false</td>
+          <td>false</td>
         </tr>
         <tr>
           <td>FOAF (Friend of a Friend)</td>
           <td>http://xmlns.com/foaf/0.1/</td>
           <td>http://xmlns.com/foaf/spec/</td>
           <td>3</td>
+          <td>false</td>
+          <td>false</td>
+          <td>false</td>
         </tr>
       </tbody>
     </table>

@@ -43,8 +43,8 @@
       "RelativePath": "/effortless-rulebook",
       "CommandLine": "compile-rulebook -i effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0600",
-      "LastUrl": "https://effortless-compile-rulebook-v2026-12-02-0600-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.2328",
+      "LastUrl": "https://effortless-compile-rulebook-v2026-12-03-2328-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Bake every calculated, lookup and aggregation value into the hub's own data rows; the conformance harness reads its answer keys from them."
     },
     {
@@ -61,8 +61,8 @@
       "RelativePath": "/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/effortless-rulebook.json -p stage=dev -p database=erb_talismans_southpark_ontology -p memo_fields=Firings.RuleEnabled,Statements.IsInEffect,Statements.CountOfFiringsInRound1,Statements.CountOfFiringsInRound2,Statements.CountOfFiringsInRound3,Statements.CountOfFiringsInRound4,Statements.CountOfFiringsInRound5,Statements.CountOfFiringsInRound6,Statements.CountOfPendingFirings,Statements.FirstRoundOneOrderKey,Statements.FirstFiredOrderKey,Things.CountAsPlace,Things.CountOfChildren,Things.CountOfGrandchildren,Things.CountOfDescendants,Things.CountAsSubject,Things.CountAsObject,Graphs.CountOfStatedFacts,Graphs.CountOfConclusions,Graphs.CountOfViolations,Graphs.CountOfPendingConclusions,Graphs.CountOfFactsToAdd,Graphs.NextFactSortOrder,Graphs.MaxActivationSeq,Graphs.MaxListedSortOrder,Graphs.MaxSortOrder",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0230",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-02-0230-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.2239",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-03-2239-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Postgres schema, vw_* views and seed data from the rulebook."
     },
     {
@@ -71,8 +71,8 @@
       "RelativePath": "/effortless-typescript",
       "CommandLine": "rulebook-to-typescript -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.1205",
-      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-1205-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.2251",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-2251-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "TypeScript substrate: the app's TypeScript engine and the conformance harness run it."
     },
     {
@@ -81,8 +81,8 @@
       "RelativePath": "/effortless-python",
       "CommandLine": "rulebook-to-python -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0556",
-      "LastUrl": "https://effortless-rulebook-to-python-v2026-12-02-0556-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.2326",
+      "LastUrl": "https://effortless-rulebook-to-python-v2026-12-03-2326-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Python substrate."
     },
     {
@@ -91,8 +91,8 @@
       "RelativePath": "/effortless-xlsx",
       "CommandLine": "rulebook-to-xlsx -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0148",
-      "LastUrl": "https://effortless-rulebook-to-xlsx-v2026-12-02-0148-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.2331",
+      "LastUrl": "https://effortless-rulebook-to-xlsx-v2026-12-03-2331-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Excel workbook with every rule as a live formula."
     },
     {
@@ -101,8 +101,8 @@
       "RelativePath": "/effortless-owl",
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.1655",
-      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-03-1655-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.2305",
+      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-03-2305-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "OWL ontology, individuals and SHACL rules: the app's OWL engine and the conformance harness run them."
     },
     {
@@ -111,8 +111,8 @@
       "RelativePath": "/app/public/rulespeak",
       "CommandLine": "rulebook-to-documentation -i ../../../effortless-rulebook/effortless-rulebook.json -p languages=all -p rulespeak=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0624",
-      "LastUrl": "https://effortless-rulebook-to-documenta-v2026-12-02-0624-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.2313",
+      "LastUrl": "https://effortless-rulebook-to-documenta-v2026-12-03-2313-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Every rule in plain language, in 16 languages (documentation.html and documentation.<language>.md). The step keeps its name, which the canonical project shape looks for; it names rulebook-to-documentation itself, the tool rulebook-to-rulespeak forwards to. It writes inside the app's folder because the 28 MB page is not committed: a published stage has only what is committed and what the steps inside the app's folder make at publish, and from the project root the page was missing there (404, found 2026-12-02)."
     },
     {
@@ -131,8 +131,8 @@
       "RelativePath": "/explainer/rulebook-explainer-dag/typescript",
       "CommandLine": "rulebook-to-typescript -i ../../../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.1205",
-      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-1205-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.2251",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-2251-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "A second copy of the TypeScript substrate inside the explainer's folder, where the explainer looks for it to compute witnesses in the page."
     },
     {
@@ -141,8 +141,8 @@
       "RelativePath": "/effortless-rulebook",
       "CommandLine": "effortless-rulebook-editor -i effortless-rulebook.json -p rulebookPath=effortless-rulebook.json -p dockerfilePath=docker/Dockerfile",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1442",
-      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-11-27-1442-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.1759",
+      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-03-1759-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated rulebook editor: its own Postgres, API and admin UI in a container (the admin's Rulebook editor link, or ./start.sh --editor). Its Save rewrites the rulebook file; the app takes it in as the next version."
     },
     {
@@ -159,8 +159,8 @@
       "RelativePath": "/concept-rulebook",
       "CommandLine": "effortless-rulebook-editor -i talismans-southpark-ontology-concepts.json -p rulebookPath=talismans-southpark-ontology-concepts.json -p dockerfilePath=docker/Dockerfile",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1442",
-      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-11-27-1442-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.1759",
+      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-03-1759-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated rulebook editor on the concept rulebook: its own Postgres, API and admin UI in a second container (the concept form's Rulebook editor link, or ./start.sh --concept-editor). Its Save rewrites the concept rulebook file; the app takes that file into the ontology as the rulebook's next version."
     },
     {
@@ -189,8 +189,8 @@
       "RelativePath": "/concept-rulebook/explainer/rulebook-explainer-dag/typescript",
       "CommandLine": "rulebook-to-typescript -i ../../../talismans-southpark-ontology-concepts.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.1205",
-      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-1205-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.2251",
+      "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-03-2251-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The TypeScript substrate of the concept rulebook inside its explainer's folder, where the explainer looks for it to compute witnesses in the page (as explainertypescript does for the rulebook)."
     },
     {
