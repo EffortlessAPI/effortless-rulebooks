@@ -64,8 +64,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
 |---|---|---|---|---|---|---|
 | Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
-| Symmetric | A friend link or a spouse link is true for both people. | false | 2 | false | Symmetric | 0 |
-| Property chain | A parent of a parent is a grandparent. | false | 3 | false | Property chain | 0 |
+| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric | 0 |
+| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain | 0 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -470,6 +470,29 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan | explainer:Stan | Stan | Stan is explainer:Stan |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | 정의된 속성입니다. | _The question in words._ |
+| Subject | 정의된 속성입니다. | _What the question asks about._ |
+| Property | 정의된 속성입니다. | _The link or kind asked about (isA for "is a")._ |
+| Object | 정의된 속성입니다. | _The thing or class asked about._ |
+| Expected | 정의된 속성입니다. | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | 정의된 속성입니다. | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | 정의된 속성입니다. | _What in Talisman's explainer the question comes from._ |
+| Sort Order | 정의된 속성입니다. | _Position in the list._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
 
 </details>
 
@@ -1020,6 +1043,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 - **vocabulary link** 레코드는 **thing** 레코드를 하나 참조할 수 있습니다
 - **vocabulary link** 레코드는 **property** 레코드를 하나 참조할 수 있습니다
 - **vocabulary link** 레코드는 **vocabulary** 레코드를 정확히 하나 참조합니다
+- **competency question** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **competency question** 레코드는 **property** 레코드를 정확히 하나 참조합니다
 - **scenario** 레코드는 **graph** 레코드를 정확히 하나 참조합니다
 - **scenario fact change** 레코드는 **scenario** 레코드를 정확히 하나 참조합니다
 - **scenario fact change** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
@@ -1082,6 +1107,10 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘vocabulary’ 레코드는 ‘label’, ‘namespace’ 및 ‘sort order’ 값을 포함**해야 합니다**.
 - ‘vocabulary link’ 레코드는 ‘vocabulary’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘vocabulary link’ 레코드는 ‘relation’, ‘local name’ 및 ‘sort order’ 값을 포함**해야 합니다**.
+- ‘competency question’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘competency question’ 레코드는 ‘property’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘competency question’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘competency question’ 레코드는 ‘question’, ‘expected’, ‘rules on’, ‘source’ 및 ‘sort order’ 값을 포함**해야 합니다**.
 - ‘scenario’ 레코드는 ‘graph’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘scenario’ 레코드는 ‘label’, ‘sort order’, ‘button group’ 및 ‘fact baseline’ 값을 포함하고, 해당 레코드가 ‘primary’에 해당하는지 여부, 해당 레코드가 ‘clears selection’에 해당하는지 여부 및 해당 레코드가 ‘clears form message’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘scenario fact change’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.

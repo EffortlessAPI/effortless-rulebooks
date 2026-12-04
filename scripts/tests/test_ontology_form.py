@@ -451,7 +451,9 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         # A broader property that goes takes the axiom with it, and no other.
         d = self.changed({"op": "removeTable", "table": "isAncestorOf"})
         self.assertEqual(d["PropertyAxioms"], {"-": ["subproperty:isParentOf~isAncestorOf"]})
-        self.assertEqual(d["VocabularyLinks"], {"-": ["isAncestorOf~rel:ancestorOf"]})
+        # isAncestorOf has no outside link to take away: RELATIONSHIP's ancestorOf is not linked (2026-12-03, its
+        # vocabulary words its family terms from opposite sides; rulebook-examples/talismans-southpark-ontology).
+        self.assertNotIn("VocabularyLinks", d)
         with self.assertRaisesRegex(of.OntologyFormError, "'isCousinOf', which is not a property"):
             self.after({"op": "patch", "table": "ERBTables", "key": "isParentOf", "values": {"SubPropertyOf": "isCousinOf"}})
         with self.assertRaisesRegex(of.OntologyFormError, "name each property once"):

@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS
+from rdflib.namespace import DCTERMS, PROV
 from rdflib.compare import graph_diff, to_isomorphic
 
 PROJECT = Path(__file__).resolve().parents[2]
@@ -26,10 +27,32 @@ EX = Namespace("https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.s
 # What the town says beyond her ontology, and why.
 ADDED = {
     (SP.hasAge, RDF.type, OWL.FunctionalProperty),   # one cell per individual: one age
-    (SP.Student, RDF.type, OWL.Class),               # a class the town adds (Individuals.IsAssertedStudent)
+    # Ontology loop 1 (2026-12-03): what her explainer refuses without a word, said as axioms.
+    (SP.isParentOf, RDF.type, OWL.IrreflexiveProperty),   # nobody is their own parent
+    (SP.isParentOf, RDF.type, OWL.AsymmetricProperty),    # nor each other's
+    (SP.isSpouseOf, RDF.type, OWL.IrreflexiveProperty),
+    (SP.isFriendOf, RDF.type, OWL.IrreflexiveProperty),
+    (EX.Person, OWL.disjointWith, EX.School),            # loop 2: nothing is both a person and a school
+    # Classes the town defines (2026-12-03): membership is concluded by a formula, never stated.
+    (SP.Student, RDF.type, OWL.Class),               # Individuals.IsStudent: a person whose role is Student
     (SP.Student, RDFS.label, Literal("Student")),
-    (SP.Student, RDFS.subClassOf, EX.Person),        # ...which it says is a kind of her Person
+    (SP.BigSchool, RDF.type, OWL.Class),             # Individuals.IsBigSchool: more students than the town's setting
+    (SP.BigSchool, RDFS.label, Literal("BigSchool")),
+    (SP.BigSchoolStudent, RDF.type, OWL.Class),      # Individuals.AttendsBigSchool
+    (SP.BigSchoolStudent, RDFS.label, Literal("BigSchoolStudent")),
 }
+# Ontology loop 3 (2026-12-03): each defined class says its definition (owl:equivalentClass), and every derived field
+# of the individuals' table is a datatype property that holds its computed value (with its formula and how it is
+# read, erb:translation, in the notes this test leaves out). Named by kind: a new formula is not a new decision.
+DEFINED = {SP.Student, SP.BigSchool, SP.BigSchoolStudent}
+DERIVED = str(SP) + "Individuals_"
+
+
+def loop_3(t):
+    s, p, o = t
+    if s in DEFINED and p == OWL.equivalentClass:
+        return True
+    return str(s).startswith(DERIVED) and (p in (RDFS.range, RDFS.label) or (p, o) == (RDF.type, OWL.DatatypeProperty))
 
 
 def town_graph(name="talismans-southpark-sdlaf-rulebook.ttl"):
@@ -41,27 +64,74 @@ def town_graph(name="talismans-southpark-sdlaf-rulebook.ttl"):
 def without_notes(g):
     out = Graph()
     for s, p, o in g:
-        if not str(p).startswith(ERB) and not str(s).startswith(ERB):
+        if not str(p).startswith(ERB) and not str(s).startswith(ERB) and p != PROV.wasDerivedFrom and not str(s).startswith(str(SP) + "rulebook/"):
             out.add((s, p, o))
     return out
 
 
+def described(g):
+    """The graph's triples with every blank node replaced by what it says (a list by its members, a restriction by its
+    own triples, recursively), so one graph can be held to be part of another: graph_diff canonicalises blank nodes over
+    the WHOLE graph, so a graph with more blank nodes (an owl:AllDifferent) gives the same list another label."""
+    from rdflib import BNode
+    def node(n, seen=()):
+        if not isinstance(n, BNode):
+            return n
+        if n in seen:
+            raise AssertionError(f"a cycle of blank nodes at {n}")
+        return ("_", tuple(sorted((str(p), repr(node(o, seen + (n,)))) for p, o in g.predicate_objects(n))))
+    referenced = {o for _, _, o in g if isinstance(o, BNode)}
+    from rdflib import BNode as B
+    return {(node(s), p, node(o)) for s, p, o in g if not (isinstance(s, B) and s in referenced)}
+
+
 def test_the_town_holds_her_whole_ontology():
-    hers = without_notes(Graph().parse(HERS, format="turtle"))
-    town = without_notes(town_graph())
-    _, only_hers, only_town = graph_diff(to_isomorphic(hers), to_isomorphic(town))
-    # The file header says which tool wrote it; that is the only line of hers allowed to differ.
-    only_hers = {t for t in only_hers if t[1] != Namespace("http://www.w3.org/2000/01/rdf-schema#").comment}
-    only_town = {t for t in only_town if t[1] != Namespace("http://www.w3.org/2000/01/rdf-schema#").comment}
-    assert not only_hers, "her ontology says what the town model does not:\n  " + "\n  ".join(map(str, sorted(only_hers)))
-    assert set(only_town) == ADDED, "the town says beyond her ontology:\n  " + "\n  ".join(map(str, sorted(only_town)))
+    hers = described(without_notes(Graph().parse(HERS, format="turtle")))
+    town = described(without_notes(town_graph()))
+    comment, header = RDFS.comment, {OWL.versionIRI, OWL.versionInfo, DCTERMS.title, DCTERMS.description}
+    # The file header says which tool wrote it and which version it is; those are the only lines allowed to differ.
+    # So are the declarations of the header's and provenance's own vocabulary (dcterms, prov), which each writer
+    # declares as it uses them.
+    tooling = lambda t: t[1] == comment or t[1] in header or str(t[0]).startswith((str(DCTERMS), str(PROV)))
+    only_hers = {t for t in hers - town if not tooling(t)}
+    only_town = {t for t in town - hers if not tooling(t)}
+    assert not only_hers, "her ontology says what the town model does not:\n  " + "\n  ".join(map(str, sorted(only_hers, key=str)))
+    assert all(s in DEFINED for s, p, _ in only_town if p == OWL.equivalentClass and not isinstance(s, tuple)) and \
+        {s for s, p, _ in only_town if p == OWL.equivalentClass} == DEFINED, "each defined class, and only those, says its definition"
+    assert {t for t in only_town if not isinstance(t[0], tuple) and not loop_3(t)} == ADDED, "the town says beyond her ontology:\n  " + "\n  ".join(map(str, sorted(only_town, key=str)))
+    # Ontology loop 2 (2026-12-03): the cast are different people, one owl:AllDifferent; no other structure is added.
+    structure = [t for t in only_town if isinstance(t[0], tuple)]
+    assert structure and all("owl#AllDifferent" in repr(t[0]) for t in structure), "the only structure the town adds is its owl:AllDifferent"
+
+
+def her_page_model():
+    """The Turtle model her page offers for download, read out of her page as it is now (the root's own reader)."""
+    import importlib.util
+    path = PROJECT.parents[1] / "scripts" / "tests" / "test_ontology_owl.py"
+    spec = importlib.util.spec_from_file_location("test_ontology_owl", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return Graph().parse(data=module.her_turtle(), format="turtle")
+
+
+def test_the_town_writes_her_model_exactly():
+    """Ontology loop 7: the town's build writes, beside its own ontology, her published model and nothing else
+    (-p profile=exact-source, the explainer vocabulary's Omits... columns): graph-identical to the Turtle her page
+    offers, so the town is the whole truth and her model is one projection of it, exactly."""
+    from rdflib.compare import isomorphic
+    written = town_graph("talismans-southpark-sdlaf-rulebook.explainer.ttl")
+    hers = her_page_model()
+    if not isomorphic(written, hers):
+        _, only_town, only_hers = graph_diff(to_isomorphic(written), to_isomorphic(hers))
+        raise AssertionError("the town's copy of her model differs from her page's:\n  only the town's: "
+                             + "\n  ".join(map(str, sorted(only_town))) + "\n  only hers: " + "\n  ".join(map(str, sorted(only_hers))))
 
 
 def test_every_term_says_where_in_the_town_it_came_from():
     town = town_graph()
     for term in (SP.hasAge,):
         assert any(True for _ in town.triples((term, None, None)))
-    derived = {s for s, p, _ in town if str(p) == ERB + "derivedFrom"}
+    derived = {s for s, _, _ in town.triples((None, PROV.wasDerivedFrom, None))}
     assert len(derived) >= 10, f"only {len(derived)} terms say where they came from"
 
 

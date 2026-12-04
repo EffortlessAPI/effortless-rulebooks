@@ -64,8 +64,8 @@ _ƒ تدل على عمود محسوب._
 | Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
 |---|---|---|---|---|---|---|
 | Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
-| Symmetric | A friend link or a spouse link is true for both people. | false | 2 | false | Symmetric | 0 |
-| Property chain | A parent of a parent is a grandparent. | false | 3 | false | Property chain | 0 |
+| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric | 0 |
+| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain | 0 |
 
 _ƒ تدل على عمود محسوب._
 
@@ -470,6 +470,29 @@ _ƒ تدل على عمود محسوب._
 | is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan | explainer:Stan | Stan | Stan is explainer:Stan |
 
 _ƒ تدل على عمود محسوب._
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | سمة معرّفة. | _The question in words._ |
+| Subject | سمة معرّفة. | _What the question asks about._ |
+| Property | سمة معرّفة. | _The link or kind asked about (isA for "is a")._ |
+| Object | سمة معرّفة. | _The thing or class asked about._ |
+| Expected | سمة معرّفة. | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | سمة معرّفة. | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | سمة معرّفة. | _What in Talisman's explainer the question comes from._ |
+| Sort Order | سمة معرّفة. | _Position in the list._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
 
 </details>
 
@@ -1020,6 +1043,8 @@ _ƒ تدل على عمود محسوب._
 - كل سجل «**vocabulary link**» يجوز أن يشير إلى سجل «**thing**» واحد
 - كل سجل «**vocabulary link**» يجوز أن يشير إلى سجل «**property**» واحد
 - كل سجل «**vocabulary link**» يشير إلى سجل «**vocabulary**» واحد فقط
+- كل سجل «**competency question**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**competency question**» يشير إلى سجل «**property**» واحد فقط
 - كل سجل «**scenario**» يشير إلى سجل «**graph**» واحد فقط
 - كل سجل «**scenario fact change**» يشير إلى سجل «**scenario**» واحد فقط
 - كل سجل «**scenario fact change**» يشير إلى سجل «**thing**» واحد فقط
@@ -1082,6 +1107,10 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - في كل سجل «vocabulary»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «namespace»، وحقل «sort order».
 - **يجب أن** يشير كل سجل «vocabulary link» إلى سجل «vocabulary» واحد فقط.
 - في كل سجل «vocabulary link»، **يجب أن** تُحدّد قيمة حقل «relation»، وحقل «local name»، وحقل «sort order».
+- **يجب أن** يشير كل سجل «competency question» إلى سجل «thing» واحد فقط عبر حقل «subject».
+- **يجب أن** يشير كل سجل «competency question» إلى سجل «property» واحد فقط.
+- **يجب أن** يشير كل سجل «competency question» إلى سجل «thing» واحد فقط عبر حقل «object».
+- في كل سجل «competency question»، **يجب أن** تُحدّد قيمة حقل «question»، وحقل «expected»، وحقل «rules on»، وحقل «source»، وحقل «sort order».
 - **يجب أن** يشير كل سجل «scenario» إلى سجل «graph» واحد فقط.
 - في كل سجل «scenario»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «sort order»، وحقل «button group»، وحقل «fact baseline»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «primary»، وما إذا كان موسومًا بعلامة «clears selection»، وما إذا كان موسومًا بعلامة «clears form message».
 - **يجب أن** يشير كل سجل «scenario fact change» إلى سجل «scenario» واحد فقط.

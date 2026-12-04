@@ -476,6 +476,9 @@ app.post('/api/owl/check', route(async (req) => {
   return { ...r, message };
 }));
 
+// The competency questions, written from her explainer, asked of the ontology as it is now (orchestration/owl_reasoner.py ask).
+app.post('/api/owl/ask', route(async (req) => owl.ask(engineOf(req))));
+
 // The concept rulebook as a file: the concept form of version 1, which the build and Make v1 write
 // (Save never does). That editor's own Save rewrites the file, and the file is then taken in (see "a
 // file saved from outside this app"); "Load the concept rulebook file" does the same by hand, as

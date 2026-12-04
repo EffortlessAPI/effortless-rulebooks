@@ -121,7 +121,7 @@
       "RelativePath": "/xlsx",
       "CommandLine": "rulebook-to-xlsx -i ../effortless-rulebook/effortless-rulebook.json",
       "IsDisabled": false,
-      "Description": "Generate an Excel workbook snapshot of the rulebook's tables, offered as a download from the portal's Export tab. Enabled by default."
+      "Description": "Generate an Excel workbook snapshot of the rulebook's tables, offered as a download from the portal's Export tab. On by default. A project switches it off in its rulebook (_meta.erb.modules.excel.enabled = false, the Admin page's switch for this step), and the entrypoint sets this step from that before every build; while it is off, the boot server runs this one step when someone asks for the workbook (GET /__tools/xlsx/)."
     }
   ]
 }

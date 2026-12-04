@@ -29,6 +29,7 @@
         "ReasoningId": "https://example.org/south-park-ontology-in-sdlaf#reasoningId",
         "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
         "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
+        "BigSchoolMoreThan": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolMoreThan",
         "InverseIsOn": "https://example.org/south-park-ontology-in-sdlaf#inverseIsOn",
         "SymmetricIsOn": "https://example.org/south-park-ontology-in-sdlaf#symmetricIsOn",
         "ChainIsOn": "https://example.org/south-park-ontology-in-sdlaf#chainIsOn",
@@ -61,6 +62,13 @@
         "CountOfAncestorsThroughOthers": "https://example.org/south-park-ontology-in-sdlaf#countOfAncestorsThroughOthers",
         "CountOfConclusions": "https://example.org/south-park-ontology-in-sdlaf#countOfConclusions",
         "CountOfContradictions": "https://example.org/south-park-ontology-in-sdlaf#countOfContradictions",
+        "CountOfPersonSchools": "https://example.org/south-park-ontology-in-sdlaf#countOfPersonSchools",
+        "CountOfAxiomViolations": "https://example.org/south-park-ontology-in-sdlaf#countOfAxiomViolations",
+        "CountOfSelfFriendships": "https://example.org/south-park-ontology-in-sdlaf#countOfSelfFriendships",
+        "CountOfSelfMarriages": "https://example.org/south-park-ontology-in-sdlaf#countOfSelfMarriages",
+        "CountOfReversedParenthoods": "https://example.org/south-park-ontology-in-sdlaf#countOfReversedParenthoods",
+        "CountOfSelfParenthoods": "https://example.org/south-park-ontology-in-sdlaf#countOfSelfParenthoods",
+        "CountOfBigSchools": "https://example.org/south-park-ontology-in-sdlaf#countOfBigSchools",
         "IsConsistent": "https://example.org/south-park-ontology-in-sdlaf#isConsistent",
         "CountOfPendingAncestries": "https://example.org/south-park-ontology-in-sdlaf#countOfPendingAncestries",
         "IsComplete": "https://example.org/south-park-ontology-in-sdlaf#isComplete",
@@ -102,7 +110,6 @@
         "DomainRangeIsOn": "https://example.org/south-park-ontology-in-sdlaf#domainRangeIsOn",
         "IsAssertedPerson": "https://example.org/south-park-ontology-in-sdlaf#isAssertedPerson",
         "IsAssertedSchool": "https://example.org/south-park-ontology-in-sdlaf#isAssertedSchool",
-        "IsAssertedStudent": "https://example.org/south-park-ontology-in-sdlaf#isAssertedStudent",
         "Age": "https://example.org/south-park-ontology-in-sdlaf#age",
         "HasAge": "https://example.org/south-park-ontology-in-sdlaf#hasAge",
         "StatedFactCount": "https://example.org/south-park-ontology-in-sdlaf#statedFactCount",
@@ -141,7 +148,13 @@
         "SpouseCount": "https://example.org/south-park-ontology-in-sdlaf#spouseCount",
         "StatedFriendCount": "https://example.org/south-park-ontology-in-sdlaf#statedFriendCount",
         "MirroredFriendCount": "https://example.org/south-park-ontology-in-sdlaf#mirroredFriendCount",
-        "FriendCount": "https://example.org/south-park-ontology-in-sdlaf#friendCount"
+        "FriendCount": "https://example.org/south-park-ontology-in-sdlaf#friendCount",
+        "BigSchoolMoreThan": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolMoreThan",
+        "IsBigSchool": "https://example.org/south-park-ontology-in-sdlaf#isBigSchool",
+        "BigSchoolEnrollmentCount": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolEnrollmentCount",
+        "AttendsBigSchool": "https://example.org/south-park-ontology-in-sdlaf#attendsBigSchool",
+        "IsStudent": "https://example.org/south-park-ontology-in-sdlaf#isStudent",
+        "IsPersonAndSchool": "https://example.org/south-park-ontology-in-sdlaf#isPersonAndSchool"
       }
     },
     "Parenthoods": {
@@ -171,7 +184,10 @@
         "SpouseAsMirroredCount": "https://example.org/south-park-ontology-in-sdlaf#spouseAsMirroredCount",
         "ParentIsSpouseOfChild": "https://example.org/south-park-ontology-in-sdlaf#parentIsSpouseOfChild",
         "IsContradiction": "https://example.org/south-park-ontology-in-sdlaf#isContradiction",
-        "LineageClosure": "https://example.org/south-park-ontology-in-sdlaf#lineageClosure"
+        "LineageClosure": "https://example.org/south-park-ontology-in-sdlaf#lineageClosure",
+        "IsSelfLink": "https://example.org/south-park-ontology-in-sdlaf#isSelfLink",
+        "ReverseRowCount": "https://example.org/south-park-ontology-in-sdlaf#reverseRowCount",
+        "IsReversed": "https://example.org/south-park-ontology-in-sdlaf#isReversed"
       }
     },
     "Marriages": {
@@ -193,7 +209,8 @@
         "IsOnlyStatement": "https://example.org/south-park-ontology-in-sdlaf#isOnlyStatement",
         "MirrorHolds": "https://example.org/south-park-ontology-in-sdlaf#mirrorHolds",
         "MirrorIsConcluded": "https://example.org/south-park-ontology-in-sdlaf#mirrorIsConcluded",
-        "MirrorSentence": "https://example.org/south-park-ontology-in-sdlaf#mirrorSentence"
+        "MirrorSentence": "https://example.org/south-park-ontology-in-sdlaf#mirrorSentence",
+        "IsSelfLink": "https://example.org/south-park-ontology-in-sdlaf#isSelfLink"
       }
     },
     "Friendships": {
@@ -215,7 +232,8 @@
         "IsOnlyStatement": "https://example.org/south-park-ontology-in-sdlaf#isOnlyStatement",
         "MirrorHolds": "https://example.org/south-park-ontology-in-sdlaf#mirrorHolds",
         "MirrorIsConcluded": "https://example.org/south-park-ontology-in-sdlaf#mirrorIsConcluded",
-        "MirrorSentence": "https://example.org/south-park-ontology-in-sdlaf#mirrorSentence"
+        "MirrorSentence": "https://example.org/south-park-ontology-in-sdlaf#mirrorSentence",
+        "IsSelfLink": "https://example.org/south-park-ontology-in-sdlaf#isSelfLink"
       }
     },
     "Enrollments": {
@@ -228,7 +246,8 @@
         "Student": "https://example.org/south-park-ontology-in-sdlaf#student",
         "School": "https://example.org/south-park-ontology-in-sdlaf#school",
         "StudentLabel": "https://example.org/south-park-ontology-in-sdlaf#studentLabel",
-        "SchoolLabel": "https://example.org/south-park-ontology-in-sdlaf#schoolLabel"
+        "SchoolLabel": "https://example.org/south-park-ontology-in-sdlaf#schoolLabel",
+        "SchoolIsBig": "https://example.org/south-park-ontology-in-sdlaf#schoolIsBig"
       }
     },
     "Grandparenthoods": {
@@ -410,6 +429,7 @@
         "Property": "https://example.org/south-park-ontology-in-sdlaf#property",
         "ObjectClass": "https://example.org/south-park-ontology-in-sdlaf#objectClass",
         "Wording": "https://example.org/south-park-ontology-in-sdlaf#wording",
+        "InverseWording": "https://example.org/south-park-ontology-in-sdlaf#inverseWording",
         "TableName": "https://example.org/south-park-ontology-in-sdlaf#tableName",
         "SubjectField": "https://example.org/south-park-ontology-in-sdlaf#subjectField",
         "ObjectField": "https://example.org/south-park-ontology-in-sdlaf#objectField",
@@ -457,7 +477,10 @@
         "DisjointWith": "https://example.org/south-park-ontology-in-sdlaf#disjointWith",
         "ChainOf": "https://example.org/south-park-ontology-in-sdlaf#chainOf",
         "DomainClass": "https://example.org/south-park-ontology-in-sdlaf#domainClass",
-        "RangeClass": "https://example.org/south-park-ontology-in-sdlaf#rangeClass"
+        "RangeClass": "https://example.org/south-park-ontology-in-sdlaf#rangeClass",
+        "IsIrreflexive": "https://example.org/south-park-ontology-in-sdlaf#isIrreflexive",
+        "IsAsymmetric": "https://example.org/south-park-ontology-in-sdlaf#isAsymmetric",
+        "RowsAreDistinct": "https://example.org/south-park-ontology-in-sdlaf#rowsAreDistinct"
       }
     },
     "ERBFields": {
@@ -471,7 +494,15 @@
         "OntologyLabel": "https://example.org/south-park-ontology-in-sdlaf#ontologyLabel",
         "TypeOf": "https://example.org/south-park-ontology-in-sdlaf#typeOf",
         "ValueField": "https://example.org/south-park-ontology-in-sdlaf#valueField",
-        "SubClassOf": "https://example.org/south-park-ontology-in-sdlaf#subClassOf"
+        "SubClassOf": "https://example.org/south-park-ontology-in-sdlaf#subClassOf",
+        "IntersectionOf": "https://example.org/south-park-ontology-in-sdlaf#intersectionOf",
+        "OnProperty": "https://example.org/south-park-ontology-in-sdlaf#onProperty",
+        "OnInverse": "https://example.org/south-park-ontology-in-sdlaf#onInverse",
+        "HasValue": "https://example.org/south-park-ontology-in-sdlaf#hasValue",
+        "SomeValuesFrom": "https://example.org/south-park-ontology-in-sdlaf#someValuesFrom",
+        "MoreThanFrom": "https://example.org/south-park-ontology-in-sdlaf#moreThanFrom",
+        "OnClass": "https://example.org/south-park-ontology-in-sdlaf#onClass",
+        "DisjointClasses": "https://example.org/south-park-ontology-in-sdlaf#disjointClasses"
       }
     },
     "Vocabularies": {
@@ -482,7 +513,10 @@
         "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
         "Namespace": "https://example.org/south-park-ontology-in-sdlaf#namespace",
         "Homepage": "https://example.org/south-park-ontology-in-sdlaf#homepage",
-        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
+        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder",
+        "OmitsOntologyHeader": "https://example.org/south-park-ontology-in-sdlaf#omitsOntologyHeader",
+        "OmitsLabels": "https://example.org/south-park-ontology-in-sdlaf#omitsLabels",
+        "OmitsIndividualDeclarations": "https://example.org/south-park-ontology-in-sdlaf#omitsIndividualDeclarations"
       }
     },
     "VocabularyLinks": {
@@ -515,9 +549,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 207,
-    "fromAbsence": 131,
-    "neverFromAbsence": 76,
+    "derivedFields": 226,
+    "fromAbsence": 146,
+    "neverFromAbsence": 80,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
       "AncestryPaths",
@@ -941,6 +975,14 @@
         ]
       },
       {
+        "table": "Enrollments",
+        "field": "SchoolIsBig",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsBigSchool"
+        ]
+      },
+      {
         "table": "Friendships",
         "field": "IsOnlyStatement",
         "restsOn": [],
@@ -1032,6 +1074,28 @@
         ],
         "inherits": [
           "Ancestries.Holds"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "AttendsBigSchool",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.BigSchoolEnrollmentCount"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "BigSchoolEnrollmentCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Enrollments",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Enrollments.SchoolIsBig"
         ]
       },
       {
@@ -1195,10 +1259,28 @@
       },
       {
         "table": "Individuals",
+        "field": "IsBigSchool",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsSchool",
+          "Individuals.StudentCount"
+        ]
+      },
+      {
+        "table": "Individuals",
         "field": "IsPerson",
         "restsOn": [],
         "inherits": [
           "Individuals.IsPersonByDomain"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsPersonAndSchool",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsPerson",
+          "Individuals.IsSchool"
         ]
       },
       {
@@ -1239,6 +1321,15 @@
         "restsOn": [],
         "inherits": [
           "Individuals.IsSchoolByRange"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsStudent",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsPerson",
+          "Individuals.Role"
         ]
       },
       {
@@ -1486,12 +1577,32 @@
       },
       {
         "table": "Parenthoods",
+        "field": "IsReversed",
+        "restsOn": [],
+        "inherits": [
+          "Parenthoods.ReverseRowCount"
+        ]
+      },
+      {
+        "table": "Parenthoods",
         "field": "ParentIsSpouseOfChild",
         "restsOn": [],
         "inherits": [
           "Parenthoods.SpouseAsMirroredCount",
           "Parenthoods.SpouseAsStatedCount"
         ]
+      },
+      {
+        "table": "Parenthoods",
+        "field": "ReverseRowCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Parenthoods",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
       },
       {
         "table": "Parenthoods",
@@ -1543,6 +1654,32 @@
         ],
         "inherits": [
           "Ancestries.IsConcludedThroughOthers"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfAxiomViolations",
+        "restsOn": [],
+        "inherits": [
+          "Reasoning.CountOfPersonSchools",
+          "Reasoning.CountOfReversedParenthoods",
+          "Reasoning.CountOfSelfFriendships",
+          "Reasoning.CountOfSelfMarriages",
+          "Reasoning.CountOfSelfParenthoods"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfBigSchools",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsBigSchool"
         ]
       },
       {
@@ -1737,6 +1874,34 @@
       },
       {
         "table": "Reasoning",
+        "field": "CountOfPersonSchools",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsPersonAndSchool"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfReversedParenthoods",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Parenthoods",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Parenthoods.IsReversed"
+        ]
+      },
+      {
+        "table": "Reasoning",
         "field": "CountOfSchoolConclusions",
         "restsOn": [
           {
@@ -1762,6 +1927,42 @@
         "inherits": [
           "Individuals.IsSchool"
         ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfSelfFriendships",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Friendships",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfSelfMarriages",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Marriages",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfSelfParenthoods",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Parenthoods",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
       },
       {
         "table": "Reasoning",
@@ -1879,6 +2080,7 @@
         "field": "IsConsistent",
         "restsOn": [],
         "inherits": [
+          "Reasoning.CountOfAxiomViolations",
           "Reasoning.CountOfContradictions"
         ]
       },

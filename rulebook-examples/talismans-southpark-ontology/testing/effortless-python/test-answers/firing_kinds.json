@@ -40,6 +40,14 @@
     "rule_enabled": false
   },
   {
+    "firing_kind_id": "subclass",
+    "rule": "subclass",
+    "wording": "subclass rule",
+    "sort_order": 9,
+    "name": "subclass rule",
+    "rule_enabled": false
+  },
+  {
     "firing_kind_id": "subproperty",
     "rule": "subproperty",
     "wording": "subproperty rule",

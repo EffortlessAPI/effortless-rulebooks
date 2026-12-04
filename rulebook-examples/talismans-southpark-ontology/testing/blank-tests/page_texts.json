@@ -870,6 +870,16 @@
     "name": null
   },
   {
+    "page_text_id": "flip",
+    "text": "Flip",
+    "name": null
+  },
+  {
+    "page_text_id": "flip-hint",
+    "text": "Turn the coin over: the same town, from the other side.",
+    "name": null
+  },
+  {
     "page_text_id": "focus-appears",
     "text": "{name} appears in {count} facts.",
     "name": null
@@ -1246,7 +1256,7 @@
   },
   {
     "page_text_id": "peek-open-tab",
-    "text": "Open it as tab 1",
+    "text": "Open Talisman's explainer",
     "name": null
   },
   {
@@ -1306,7 +1316,7 @@
   },
   {
     "page_text_id": "rules-added-note",
-    "text": "Two more rules, added by this rebuild. Her page has the five above.",
+    "text": "Three more rules, added by this rebuild. Her page has the five above.",
     "name": null
   },
   {
@@ -1341,17 +1351,17 @@
   },
   {
     "page_text_id": "step-1",
-    "text": "1 \u00b7 Talisman's explainer",
+    "text": "Talisman's explainer",
     "name": null
   },
   {
     "page_text_id": "step-1-hint",
-    "text": "Talisman's page, rebuilt on the rulebook: hover a dotted value for the rule behind it.",
+    "text": "One side of the coin: Talisman's page, rebuilt on the rulebook. Hover a dotted value for the rule behind it.",
     "name": null
   },
   {
     "page_text_id": "step-1-short",
-    "text": "1 \u00b7 Explainer",
+    "text": "Explainer",
     "name": null
   },
   {
@@ -1371,7 +1381,7 @@
   },
   {
     "page_text_id": "step-3",
-    "text": "3 \u00b7 The concept form",
+    "text": "1 \u00b7 The concept form",
     "name": null
   },
   {
@@ -1381,22 +1391,37 @@
   },
   {
     "page_text_id": "step-3-short",
-    "text": "3 \u00b7 Concepts",
+    "text": "1 \u00b7 Concepts",
     "name": null
   },
   {
     "page_text_id": "step-4",
-    "text": "4 \u00b7 The town as a model",
+    "text": "The town: a rulebook",
     "name": null
   },
   {
     "page_text_id": "step-4-hint",
-    "text": "The same facts as people, families and schools, with everything that follows about each.",
+    "text": "The other side of the coin: the same town, said only as what it is (people, families, schools), with everything that follows about each.",
     "name": null
   },
   {
     "page_text_id": "step-4-short",
-    "text": "4 \u00b7 Model",
+    "text": "The town",
+    "name": null
+  },
+  {
+    "page_text_id": "step-5",
+    "text": "3 \u00b7 OWL and SHACL",
+    "name": null
+  },
+  {
+    "page_text_id": "step-5-hint",
+    "text": "The end of the line: the town written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes.",
+    "name": null
+  },
+  {
+    "page_text_id": "step-5-short",
+    "text": "3 \u00b7 OWL",
     "name": null
   },
   {
@@ -1405,8 +1430,13 @@
     "name": null
   },
   {
+    "page_text_id": "step-down-label",
+    "text": "Down the line:",
+    "name": null
+  },
+  {
     "page_text_id": "step-label",
-    "text": "One town, four ways:",
+    "text": "One town, two sides of one coin:",
     "name": null
   },
   {

@@ -58,6 +58,14 @@ export function createOwl({ ws, concepts }) {
       return { ...concepts.load(JSON.parse(fs.readFileSync(back, 'utf8')), nextCandidate), imported: changes };
     }),
 
+    // The rulebook's competency questions (CompetencyQuestions rows), asked of the ontology as it is now: by this
+    // engine's values, by HermiT and by SHACL's closed world. Which are asked and how each is graded is the platform's.
+    ask: (engine) => concepts.inTemp(async (dir) => {
+      const { doc } = await live(engine, { conclusions: true });
+      await ensurePythonPackages();
+      return JSON.parse(await concepts.platform('owl_reasoner.py', ['ask', concepts.put(dir, 'ontology.json', doc)], { timeout: CHECK_LIMIT_MS, packages: true }));
+    }),
+
     // HermiT's reading of the ontology as it is now, for the rules that are switched on, beside this engine's.
     check: (engine) => concepts.inTemp(async (dir) => {
       const { doc } = await live(engine, { conclusions: true });

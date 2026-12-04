@@ -176,22 +176,6 @@
     "name": null
   },
   {
-    "vocabulary_link_id": "isAncestorOf~rel:ancestorOf",
-    "thing": null,
-    "property": "isAncestorOf",
-    "relation": "rdfs:subPropertyOf",
-    "vocabulary": "rel",
-    "local_name": "ancestorOf",
-    "sort_order": 17,
-    "namespace": null,
-    "thing_label": null,
-    "property_label": null,
-    "iri": null,
-    "curie": null,
-    "term_label": null,
-    "name": null
-  },
-  {
     "vocabulary_link_id": "isChildOf~schema:parent",
     "thing": null,
     "property": "isChildOf",

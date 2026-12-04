@@ -62,5 +62,13 @@
     "rule": "transitive",
     "name": "transitive rule",
     "rule_enabled": false
+  },
+  {
+    "firing_kind_id": "subclass",
+    "wording": "subclass rule",
+    "sort_order": 9,
+    "rule": "subclass",
+    "name": "subclass rule",
+    "rule_enabled": false
   }
 ]

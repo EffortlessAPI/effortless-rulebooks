@@ -73,8 +73,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ],
     "data": [
       {"RuleId": "inverse", "Label": "Inverse", "Explanation": "A parent link also gives a child link between the same two people.", "IsEnabled": false, "SortOrder": 1, "IsAddition": false, "Name": "Inverse", "CountOfFirings": 0},
-      {"RuleId": "symmetric", "Label": "Symmetric", "Explanation": "A friend link or a spouse link is true for both people.", "IsEnabled": false, "SortOrder": 2, "IsAddition": false, "Name": "Symmetric", "CountOfFirings": 0},
-      {"RuleId": "chain", "Label": "Property chain", "Explanation": "A parent of a parent is a grandparent.", "IsEnabled": false, "SortOrder": 3, "IsAddition": false, "Name": "Property chain", "CountOfFirings": 0},
+      {"RuleId": "symmetric", "Label": "Symmetric", "Explanation": "A friend link or a spouse link is true for both people.", "IsEnabled": false, "SortOrder": 3, "IsAddition": false, "Name": "Symmetric", "CountOfFirings": 0},
+      {"RuleId": "chain", "Label": "Property chain", "Explanation": "A parent of a parent is a grandparent.", "IsEnabled": false, "SortOrder": 2, "IsAddition": false, "Name": "Property chain", "CountOfFirings": 0},
       {"RuleId": "domain", "Label": "Domain and range", "Explanation": "An attends, has grade level or has role statement implies that its subject is a Person. The place attended is a School. This rule adds no role or grade value.", "IsEnabled": false, "SortOrder": 4, "IsAddition": false, "Name": "Domain and range", "CountOfFirings": 0},
       {"RuleId": "disjoint", "Label": "Disjoint", "Explanation": "In this example, no person is both the parent and the spouse of the same person.", "IsEnabled": false, "SortOrder": 5, "IsAddition": false, "Name": "Disjoint", "CountOfFirings": 0},
       {"RuleId": "subproperty", "Label": "Subproperty", "Explanation": "A parent is also an ancestor.", "IsEnabled": false, "SortOrder": 6, "IsAddition": true, "Name": "Subproperty", "CountOfFirings": 0},
@@ -1515,7 +1515,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"VocabularyId": "explainer", "Label": "Jessica Talisman's explainer model", "Namespace": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#", "Homepage": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/", "SortOrder": 1, "Name": "Jessica Talisman's explainer model", "CountOfLinks": 7},
       {"VocabularyId": "schema", "Label": "Schema.org", "Namespace": "https://schema.org/", "Homepage": "https://schema.org/", "SortOrder": 2, "Name": "Schema.org", "CountOfLinks": 5},
       {"VocabularyId": "foaf", "Label": "FOAF (Friend of a Friend)", "Namespace": "http://xmlns.com/foaf/0.1/", "Homepage": "http://xmlns.com/foaf/spec/", "SortOrder": 3, "Name": "FOAF (Friend of a Friend)", "CountOfLinks": 3},
-      {"VocabularyId": "rel", "Label": "RELATIONSHIP", "Namespace": "http://purl.org/vocab/relationship/", "Homepage": "http://purl.org/vocab/relationship/", "SortOrder": 4, "Name": "RELATIONSHIP", "CountOfLinks": 3}
+      {"VocabularyId": "rel", "Label": "RELATIONSHIP", "Namespace": "http://purl.org/vocab/relationship/", "Homepage": "http://purl.org/vocab/relationship/", "SortOrder": 4, "Name": "RELATIONSHIP", "CountOfLinks": 2}
     ]
   },
   "VocabularyLinks": {
@@ -1553,8 +1553,31 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"VocabularyLinkId": "isSpouseOf~rel:spouseOf", "Thing": null, "Property": "isSpouseOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "rel", "LocalName": "spouseOf", "SortOrder": 14, "Namespace": "http://purl.org/vocab/relationship/", "ThingLabel": null, "PropertyLabel": "is spouse of", "Iri": "http://purl.org/vocab/relationship/spouseOf", "Curie": "rel:spouseOf", "TermLabel": "is spouse of", "Name": "is spouse of rdfs:subPropertyOf rel:spouseOf"},
       {"VocabularyLinkId": "isFriendOf~foaf:knows", "Thing": null, "Property": "isFriendOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "foaf", "LocalName": "knows", "SortOrder": 15, "Namespace": "http://xmlns.com/foaf/0.1/", "ThingLabel": null, "PropertyLabel": "is friend of", "Iri": "http://xmlns.com/foaf/0.1/knows", "Curie": "foaf:knows", "TermLabel": "is friend of", "Name": "is friend of rdfs:subPropertyOf foaf:knows"},
       {"VocabularyLinkId": "isFriendOf~rel:friendOf", "Thing": null, "Property": "isFriendOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "rel", "LocalName": "friendOf", "SortOrder": 16, "Namespace": "http://purl.org/vocab/relationship/", "ThingLabel": null, "PropertyLabel": "is friend of", "Iri": "http://purl.org/vocab/relationship/friendOf", "Curie": "rel:friendOf", "TermLabel": "is friend of", "Name": "is friend of rdfs:subPropertyOf rel:friendOf"},
-      {"VocabularyLinkId": "isAncestorOf~rel:ancestorOf", "Thing": null, "Property": "isAncestorOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "rel", "LocalName": "ancestorOf", "SortOrder": 17, "Namespace": "http://purl.org/vocab/relationship/", "ThingLabel": null, "PropertyLabel": "is ancestor of", "Iri": "http://purl.org/vocab/relationship/ancestorOf", "Curie": "rel:ancestorOf", "TermLabel": "is ancestor of", "Name": "is ancestor of rdfs:subPropertyOf rel:ancestorOf"},
       {"VocabularyLinkId": "hasAge~foaf:age", "Thing": null, "Property": "hasAge", "Relation": "rdfs:subPropertyOf", "Vocabulary": "foaf", "LocalName": "age", "SortOrder": 18, "Namespace": "http://xmlns.com/foaf/0.1/", "ThingLabel": null, "PropertyLabel": "has age", "Iri": "http://xmlns.com/foaf/0.1/age", "Curie": "foaf:age", "TermLabel": "has age", "Name": "has age rdfs:subPropertyOf foaf:age"}
+    ]
+  },
+  "CompetencyQuestions": {
+    "Description": "Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world.",
+    "schema": [
+      {"name": "CompetencyQuestionId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the question."},
+      {"name": "Question", "datatype": "string", "type": "raw", "nullable": false, "Description": "The question in words."},
+      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What the question asks about.", "RelatedTo": "Things"},
+      {"name": "Property", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The link or kind asked about (isA for \"is a\").", "RelatedTo": "Properties"},
+      {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The thing or class asked about.", "RelatedTo": "Things"},
+      {"name": "Expected", "datatype": "string", "type": "raw", "nullable": false, "Description": "The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)."},
+      {"name": "RulesOn", "datatype": "string", "type": "raw", "nullable": false, "Description": "The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on."},
+      {"name": "Source", "datatype": "string", "type": "raw", "nullable": false, "Description": "What in Talisman's explainer the question comes from."},
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the list."}
+    ],
+    "data": [
+      {"CompetencyQuestionId": "cq-01", "Question": "Is Stan a child of Randy?", "Subject": "Stan", "Property": "isChildOf", "Object": "Randy", "Expected": "holds", "RulesOn": "inverse", "Source": "The inverse rule: a parent link read the other way.", "SortOrder": 1},
+      {"CompetencyQuestionId": "cq-02", "Question": "Is Sharon Randy's spouse?", "Subject": "Sharon", "Property": "isSpouseOf", "Object": "Randy", "Expected": "holds", "RulesOn": "symmetric", "Source": "The symmetric rule: a marriage holds both ways.", "SortOrder": 2},
+      {"CompetencyQuestionId": "cq-03", "Question": "Is Kyle Stan's friend?", "Subject": "Kyle", "Property": "isFriendOf", "Object": "Stan", "Expected": "holds", "RulesOn": "symmetric", "Source": "The symmetric rule: a friendship holds both ways.", "SortOrder": 3},
+      {"CompetencyQuestionId": "cq-04", "Question": "Is Marvin Stan's grandparent?", "Subject": "Marvin", "Property": "isGrandparentOf", "Object": "Stan", "Expected": "holds", "RulesOn": "chain", "Source": "The property chain: a parent of a parent is a grandparent.", "SortOrder": 4},
+      {"CompetencyQuestionId": "cq-05", "Question": "Is South Park Elementary a school?", "Subject": "SouthParkElementary", "Property": "isA", "Object": "School", "Expected": "holds", "RulesOn": "domain", "Source": "Domain and range: what Stan attends is a school.", "SortOrder": 5},
+      {"CompetencyQuestionId": "cq-06", "Question": "Is Randy Stan's spouse?", "Subject": "Randy", "Property": "isSpouseOf", "Object": "Stan", "Expected": "does-not-hold", "RulesOn": "disjoint", "Source": "Disjoint properties: no one is both the parent and the spouse of the same person, and Randy is Stan's parent.", "SortOrder": 6},
+      {"CompetencyQuestionId": "cq-07", "Question": "Is Marvin Randy's spouse?", "Subject": "Marvin", "Property": "isSpouseOf", "Object": "Randy", "Expected": "does-not-hold", "RulesOn": "disjoint", "Source": "Disjoint properties: Marvin is Randy's parent, so he is not his spouse.", "SortOrder": 7},
+      {"CompetencyQuestionId": "cq-08", "Question": "Is Sharon Stan's parent?", "Subject": "Sharon", "Property": "isParentOf", "Object": "Stan", "Expected": "not-known", "RulesOn": "inverse,symmetric,chain,domain,disjoint", "Source": "The open world: nothing says she is, and nothing says she is not; with every rule on, the answer stays unknown.", "SortOrder": 8}
     ]
   },
   "Scenarios": {
@@ -1910,12 +1933,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "jsonfile-tables", "Text": "Show the tables behind the page too", "Name": "jsonfile-tables"},
       {"PageTextId": "jsonfile-table-folded", "Text": "{fields} fields and {rows} rows, folded", "Name": "jsonfile-table-folded"},
       {"PageTextId": "jsonfile-behind-folded", "Text": "The {count} tables behind the page are one line each: pick one under Go to and it opens.", "Name": "jsonfile-behind-folded"},
-      {"PageTextId": "step-label", "Text": "One town, four ways:", "Name": "step-label"},
-      {"PageTextId": "step-1", "Text": "1 · Talisman's explainer", "Name": "step-1"},
-      {"PageTextId": "step-1-hint", "Text": "Talisman's page, rebuilt on the rulebook: hover a dotted value for the rule behind it.", "Name": "step-1-hint"},
+      {"PageTextId": "step-label", "Text": "One town, two sides of one coin:", "Name": "step-label"},
+      {"PageTextId": "step-1", "Text": "Talisman's explainer", "Name": "step-1"},
+      {"PageTextId": "step-1-hint", "Text": "One side of the coin: Talisman's page, rebuilt on the rulebook. Hover a dotted value for the rule behind it.", "Name": "step-1-hint"},
       {"PageTextId": "step-2", "Text": "2 · The ontology form", "Name": "step-2"},
       {"PageTextId": "step-2-hint", "Text": "Things, properties and statements: one row per fact, as the graph draws them.", "Name": "step-2-hint"},
-      {"PageTextId": "step-3", "Text": "3 · The concept form", "Name": "step-3"},
+      {"PageTextId": "step-3", "Text": "1 · The concept form", "Name": "step-3"},
       {"PageTextId": "step-3-hint", "Text": "Ordinary tables: one per class, one per relationship, a column per value.", "Name": "step-3-hint"},
       {"PageTextId": "editor-heading-sdlaf", "Text": "The rulebook editor, on the model's rulebook", "Name": "editor-heading-sdlaf"},
       {"PageTextId": "form-switch-sdlaf", "Text": "The town as a model", "Name": "form-switch-sdlaf"},
@@ -1969,12 +1992,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "bar-more-heading", "Text": "{form}: everything else", "Name": "bar-more-heading"},
       {"PageTextId": "bar-close", "Text": "Close", "Name": "bar-close"},
       {"PageTextId": "jsonfile-heading-sdlaf", "Text": "The model's rulebook file", "Name": "jsonfile-heading-sdlaf"},
-      {"PageTextId": "step-4", "Text": "4 · The town as a model", "Name": "step-4"},
-      {"PageTextId": "step-4-hint", "Text": "The same facts as people, families and schools, with everything that follows about each.", "Name": "step-4-hint"},
-      {"PageTextId": "step-1-short", "Text": "1 · Explainer", "Name": "step-1-short"},
+      {"PageTextId": "step-4", "Text": "The town: a rulebook", "Name": "step-4"},
+      {"PageTextId": "step-4-hint", "Text": "The other side of the coin: the same town, said only as what it is (people, families, schools), with everything that follows about each.", "Name": "step-4-hint"},
+      {"PageTextId": "step-1-short", "Text": "Explainer", "Name": "step-1-short"},
       {"PageTextId": "step-2-short", "Text": "2 · Ontology", "Name": "step-2-short"},
-      {"PageTextId": "step-3-short", "Text": "3 · Concepts", "Name": "step-3-short"},
-      {"PageTextId": "step-4-short", "Text": "4 · Model", "Name": "step-4-short"},
+      {"PageTextId": "step-3-short", "Text": "1 · Concepts", "Name": "step-3-short"},
+      {"PageTextId": "step-4-short", "Text": "The town", "Name": "step-4-short"},
+      {"PageTextId": "step-5", "Text": "3 · OWL and SHACL", "Name": "step-5"},
+      {"PageTextId": "step-5-short", "Text": "3 · OWL", "Name": "step-5-short"},
+      {"PageTextId": "step-5-hint", "Text": "The end of the line: the town written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes.", "Name": "step-5-hint"},
+      {"PageTextId": "step-down-label", "Text": "Down the line:", "Name": "step-down-label"},
+      {"PageTextId": "flip", "Text": "Flip", "Name": "flip"},
+      {"PageTextId": "flip-hint", "Text": "Turn the coin over: the same town, from the other side.", "Name": "flip-hint"},
       {"PageTextId": "step-changed", "Text": "Changed since you last looked here", "Name": "step-changed"},
       {"PageTextId": "bar-more-heading-explainer", "Text": "Talisman's explainer is computed from the ontology rulebook", "Name": "bar-more-heading-explainer"},
       {"PageTextId": "version-label-short", "Text": "v{number}", "Name": "version-label-short"},
@@ -1983,7 +2012,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "peek-hint", "Text": "Keep Talisman's graph open beside any tab: change something and watch it redraw.", "Name": "peek-hint"},
       {"PageTextId": "peek-title", "Text": "Talisman's graph, computed by {engine}", "Name": "peek-title"},
       {"PageTextId": "peek-redrawn", "Text": "Redrawn {time}", "Name": "peek-redrawn"},
-      {"PageTextId": "peek-open-tab", "Text": "Open it as tab 1", "Name": "peek-open-tab"},
+      {"PageTextId": "peek-open-tab", "Text": "Open Talisman's explainer", "Name": "peek-open-tab"},
       {"PageTextId": "back-to", "Text": "Back to {tab}", "Name": "back-to"},
       {"PageTextId": "hood-line", "Text": "{stated} facts in effect · {conclusions} conclusions · {consistent} · {complete}", "Name": "hood-line"},
       {"PageTextId": "hood-inconsistent", "Text": "a contradiction", "Name": "hood-inconsistent"},
@@ -1996,7 +2025,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "hood-complete", "Text": "nothing left to conclude", "Name": "hood-complete"},
       {"PageTextId": "hood-incomplete", "Text": "{count} more to conclude", "Name": "hood-incomplete"},
       {"PageTextId": "incomplete-note", "Text": "The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished.", "Name": "incomplete-note"},
-      {"PageTextId": "rules-added-note", "Text": "Two more rules, added by this rebuild. Her page has the five above.", "Name": "rules-added-note"},
+      {"PageTextId": "rules-added-note", "Text": "Three more rules, added by this rebuild. Her page has the five above.", "Name": "rules-added-note"},
       {"PageTextId": "focus-descendants", "Text": "descendants", "Name": "focus-descendants"},
       {"PageTextId": "bar-reasoner", "Text": "Ask HermiT", "Name": "bar-reasoner"},
       {"PageTextId": "reasoner-button", "Text": "Write this ontology as OWL, hand it to the HermiT reasoner, and hold what it concludes against what this page concludes", "Name": "reasoner-button"},
@@ -7832,6 +7861,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A vocabulary link **must** reference exactly one vocabulary.",
         "A vocabulary link **must** have a relation; a local name; and a sort order."
       ],
+      "CompetencyQuestions": [
+        "A competency question **must** reference exactly one thing as its subject.",
+        "A competency question **must** reference exactly one property.",
+        "A competency question **must** reference exactly one thing as its object.",
+        "A competency question **must** have a question; an expected; a rules on; a source; and a sort order."
+      ],
       "Scenarios": [
         "A scenario **must** reference exactly one graph.",
         "A scenario **must** have a label; a sort order; a button group; and a fact baseline, and record whether it is primary; whether it is clears selection; and whether it is clears form message."
@@ -7884,6 +7919,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -13376,6 +13412,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "**يجب أن** يشير كل سجل «vocabulary link» إلى سجل «vocabulary» واحد فقط.",
         "في كل سجل «vocabulary link»، **يجب أن** تُحدّد قيمة حقل «relation»، وحقل «local name»، وحقل «sort order»."
       ],
+      "CompetencyQuestions": [
+        "**يجب أن** يشير كل سجل «competency question» إلى سجل «thing» واحد فقط عبر حقل «subject».",
+        "**يجب أن** يشير كل سجل «competency question» إلى سجل «property» واحد فقط.",
+        "**يجب أن** يشير كل سجل «competency question» إلى سجل «thing» واحد فقط عبر حقل «object».",
+        "في كل سجل «competency question»، **يجب أن** تُحدّد قيمة حقل «question»، وحقل «expected»، وحقل «rules on»، وحقل «source»، وحقل «sort order»."
+      ],
       "Scenarios": [
         "**يجب أن** يشير كل سجل «scenario» إلى سجل «graph» واحد فقط.",
         "في كل سجل «scenario»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «sort order»، وحقل «button group»، وحقل «fact baseline»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «primary»، وما إذا كان موسومًا بعلامة «clears selection»، وما إذا كان موسومًا بعلامة «clears form message»."
@@ -13428,6 +13470,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -18920,6 +18963,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Ein Vocabulary Link **muss** auf genau einen Vocabulary verweisen.",
         "Ein Vocabulary Link **muss** eine Relation; eine Local Name; und ein Sort Order haben."
       ],
+      "CompetencyQuestions": [
+        "Eine Competency Question **muss** auf genau einen Thing als seinen Subject verweisen.",
+        "Eine Competency Question **muss** auf genau einen Property verweisen.",
+        "Eine Competency Question **muss** auf genau einen Thing als seinen Object verweisen.",
+        "Eine Competency Question **muss** eine Question; ein Expected; ein Rules on; eine Source; und ein Sort Order haben."
+      ],
       "Scenarios": [
         "Ein Scenario **muss** auf genau einen Graph verweisen.",
         "Ein Scenario **muss** ein Label; ein Sort Order; ein Button Group; und eine Fact Baseline haben und erfassen, ob es ist ein Primary; ob es ist Clears Selection; und ob es ist Clears Form Message."
@@ -18972,6 +19021,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "Disjoint Check",
       "Vocabularies": "Vocabulary",
       "VocabularyLinks": "Vocabulary Link",
+      "CompetencyQuestions": "Competency Question",
       "Scenarios": "Scenario",
       "ScenarioFactChanges": "Scenario Fact Change",
       "ScenarioRuleSettings": "Scenario Rule Setting",
@@ -24464,6 +24514,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un vocabulary link **debe** referenciar exactamente un vocabulary.",
         "Un vocabulary link **debe** tener un relation; un local name; y un sort order."
       ],
+      "CompetencyQuestions": [
+        "Un competency question **debe** referenciar exactamente un thing como su subject.",
+        "Un competency question **debe** referenciar exactamente un property.",
+        "Un competency question **debe** referenciar exactamente un thing como su object.",
+        "Un competency question **debe** tener un question; un expected; un rules on; un source; y un sort order."
+      ],
       "Scenarios": [
         "Un scenario **debe** referenciar exactamente un graph.",
         "Un scenario **debe** tener un label; un sort order; un button group; y un fact baseline, y registrar si es primary; si es clears selection; y si es clears form message."
@@ -24516,6 +24572,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -30008,6 +30065,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un vocabulary link **doit** référencer exactement un vocabulary.",
         "Un vocabulary link **doit** avoir une relation; un local name; et un sort order."
       ],
+      "CompetencyQuestions": [
+        "Une competency question **doit** référencer exactement un thing comme son subject.",
+        "Une competency question **doit** référencer exactement un property.",
+        "Une competency question **doit** référencer exactement un thing comme son object.",
+        "Une competency question **doit** avoir une question; un expected; un rules on; un source; et un sort order."
+      ],
       "Scenarios": [
         "Un scenario **doit** référencer exactement un graph.",
         "Un scenario **doit** avoir un label; un sort order; un button group; et un fact baseline, et consigner si il est primary; si il est clears selection; et si il est clears form message."
@@ -30060,6 +30123,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -35552,6 +35616,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "vocabulary link को ठीक एक “vocabulary” का संदर्भ देना **अनिवार्य** है।",
         "vocabulary link को relation, local name और sort order रखना **अनिवार्य** है।"
       ],
+      "CompetencyQuestions": [
+        "competency question को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
+        "competency question को ठीक एक “property” का संदर्भ देना **अनिवार्य** है।",
+        "competency question को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
+        "competency question को question, expected, rules on, source और sort order रखना **अनिवार्य** है।"
+      ],
       "Scenarios": [
         "scenario को ठीक एक “graph” का संदर्भ देना **अनिवार्य** है।",
         "scenario को label, sort order, button group और fact baseline रखना, तथा यह कि वह “primary” है या नहीं, यह कि वह “clears selection” है या नहीं और यह कि वह “clears form message” है या नहीं दर्ज करना **अनिवार्य** है।"
@@ -35604,6 +35674,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -41096,6 +41167,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap vocabulary link **harus** merujuk pada tepat satu vocabulary.",
         "Setiap vocabulary link **harus** memiliki relation, local name, dan sort order."
       ],
+      "CompetencyQuestions": [
+        "Setiap competency question **harus** merujuk pada tepat satu thing sebagai subject.",
+        "Setiap competency question **harus** merujuk pada tepat satu property.",
+        "Setiap competency question **harus** merujuk pada tepat satu thing sebagai object.",
+        "Setiap competency question **harus** memiliki question, expected, rules on, source, dan sort order."
+      ],
       "Scenarios": [
         "Setiap scenario **harus** merujuk pada tepat satu graph.",
         "Setiap scenario **harus** memiliki label, sort order, button group, dan fact baseline, serta menyatakan apakah tergolong “primary”, apakah memenuhi kondisi “clears selection”, dan apakah memenuhi kondisi “clears form message”."
@@ -41148,6 +41225,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -46640,6 +46718,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un vocabulary link **deve** referenziare esattamente un vocabulary.",
         "Un vocabulary link **deve** avere un relation; un local name; e un sort order."
       ],
+      "CompetencyQuestions": [
+        "Un competency question **deve** referenziare esattamente un thing come suo subject.",
+        "Un competency question **deve** referenziare esattamente un property.",
+        "Un competency question **deve** referenziare esattamente un thing come suo object.",
+        "Un competency question **deve** avere un question; un expected; un rules on; un source; e un sort order."
+      ],
       "Scenarios": [
         "Un scenario **deve** referenziare esattamente un graph.",
         "Un scenario **deve** avere un label; un sort order; un button group; e un fact baseline, e registrare se è primary; se è clears selection; e se è clears form message."
@@ -46692,6 +46776,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -52184,6 +52269,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "vocabulary linkは「vocabulary」をちょうど 1 件参照し**なければなりません**。",
         "vocabulary linkは relation、local name、およびsort order を持た**なければなりません**。"
       ],
+      "CompetencyQuestions": [
+        "competency questionは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
+        "competency questionは「property」をちょうど 1 件参照し**なければなりません**。",
+        "competency questionは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。",
+        "competency questionは question、expected、rules on、source、およびsort order を持た**なければなりません**。"
+      ],
       "Scenarios": [
         "scenarioは「graph」をちょうど 1 件参照し**なければなりません**。",
         "scenarioは label、sort order、button group、およびfact baseline を持た、かつ 「Primary」であるかどうか、「Clears Selection」であるかどうか、および「Clears Form Message」であるかどうかを記録し**なければなりません**。"
@@ -52236,6 +52327,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -57728,6 +57820,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘vocabulary link’ 레코드는 ‘vocabulary’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘vocabulary link’ 레코드는 ‘relation’, ‘local name’ 및 ‘sort order’ 값을 포함**해야 합니다**."
       ],
+      "CompetencyQuestions": [
+        "‘competency question’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
+        "‘competency question’ 레코드는 ‘property’ 레코드를 정확히 하나 참조**해야 합니다**.",
+        "‘competency question’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
+        "‘competency question’ 레코드는 ‘question’, ‘expected’, ‘rules on’, ‘source’ 및 ‘sort order’ 값을 포함**해야 합니다**."
+      ],
       "Scenarios": [
         "‘scenario’ 레코드는 ‘graph’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘scenario’ 레코드는 ‘label’, ‘sort order’, ‘button group’ 및 ‘fact baseline’ 값을 포함하고, 해당 레코드가 ‘primary’에 해당하는지 여부, 해당 레코드가 ‘clears selection’에 해당하는지 여부 및 해당 레코드가 ‘clears form message’에 해당하는지 여부를 기록**해야 합니다**."
@@ -57780,6 +57878,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -63272,6 +63371,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een vocabulary link **moet** naar precies één vocabulary verwijzen.",
         "Een vocabulary link **moet** een relation; een local name; en een sort order hebben."
       ],
+      "CompetencyQuestions": [
+        "Een competency question **moet** naar precies één thing verwijzen als zijn subject.",
+        "Een competency question **moet** naar precies één property verwijzen.",
+        "Een competency question **moet** naar precies één thing verwijzen als zijn object.",
+        "Een competency question **moet** een question; een expected; een rules on; een source; en een sort order hebben."
+      ],
       "Scenarios": [
         "Een scenario **moet** naar precies één graph verwijzen.",
         "Een scenario **moet** een label; een sort order; een button group; en een fact baseline hebben, en vastleggen of het is primary; of het is clears selection; en of het is clears form message."
@@ -63324,6 +63429,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -68816,6 +68922,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um vocabulary link **deve** referenciar exatamente um vocabulary.",
         "Um vocabulary link **deve** ter um relation; um local name; e um sort order."
       ],
+      "CompetencyQuestions": [
+        "Um competency question **deve** referenciar exatamente um thing como seu subject.",
+        "Um competency question **deve** referenciar exatamente um property.",
+        "Um competency question **deve** referenciar exatamente um thing como seu object.",
+        "Um competency question **deve** ter um question; um expected; um rules on; um source; e um sort order."
+      ],
       "Scenarios": [
         "Um scenario **deve** referenciar exatamente um graph.",
         "Um scenario **deve** ter um label; um sort order; um button group; e um fact baseline, e registrar se é primary; se é clears selection; e se é clears form message."
@@ -68868,6 +68980,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -74360,6 +74473,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Vocabulary link **обязан** ссылаться ровно на один «vocabulary».",
         "Vocabulary link **обязан** иметь relation; local name; и sort order."
       ],
+      "CompetencyQuestions": [
+        "Competency question **обязан** ссылаться ровно на один «thing» в роли «subject».",
+        "Competency question **обязан** ссылаться ровно на один «property».",
+        "Competency question **обязан** ссылаться ровно на один «thing» в роли «object».",
+        "Competency question **обязан** иметь question; expected; rules on; source; и sort order."
+      ],
       "Scenarios": [
         "Scenario **обязан** ссылаться ровно на один «graph».",
         "Scenario **обязан** иметь label; sort order; button group; и fact baseline, а также фиксировать то, он является «primary» ли; то, он является «clears selection» ли; и то, он является «clears form message» ли."
@@ -74412,6 +74531,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -79904,6 +80024,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“vocabulary link” kaydı, tam olarak bir “vocabulary” kaydına referans vermek **zorundadır**.",
         "“vocabulary link” kaydı, “relation” alanı, “local name” alanı ve “sort order” alanı dolu olmak **zorundadır**."
       ],
+      "CompetencyQuestions": [
+        "“competency question” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
+        "“competency question” kaydı, tam olarak bir “property” kaydına referans vermek **zorundadır**.",
+        "“competency question” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
+        "“competency question” kaydı, “question” alanı, “expected” alanı, “rules on” alanı, “source” alanı ve “sort order” alanı dolu olmak **zorundadır**."
+      ],
       "Scenarios": [
         "“scenario” kaydı, tam olarak bir “graph” kaydına referans vermek **zorundadır**.",
         "“scenario” kaydı, “label” alanı, “sort order” alanı, “button group” alanı ve “fact baseline” alanı dolu olmak, ayrıca “primary” olup olmadığı bilgisini, “clears selection” olarak işaretli olup olmadığı bilgisini ve “clears form message” olarak işaretli olup olmadığı bilgisini kaydetmek **zorundadır**."
@@ -79956,6 +80082,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -85448,6 +85575,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi vocabulary link **phải** tham chiếu đến đúng một vocabulary.",
         "Mỗi vocabulary link **phải** có relation, local name và sort order."
       ],
+      "CompetencyQuestions": [
+        "Mỗi competency question **phải** tham chiếu đến đúng một thing với vai trò subject.",
+        "Mỗi competency question **phải** tham chiếu đến đúng một property.",
+        "Mỗi competency question **phải** tham chiếu đến đúng một thing với vai trò object.",
+        "Mỗi competency question **phải** có question, expected, rules on, source và sort order."
+      ],
       "Scenarios": [
         "Mỗi scenario **phải** tham chiếu đến đúng một graph.",
         "Mỗi scenario **phải** có label, sort order, button group và fact baseline, đồng thời được ghi nhận rõ là “primary” hay không, thỏa điều kiện “clears selection” hay không và thỏa điều kiện “clears form message” hay không."
@@ -85500,6 +85633,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -90992,6 +91126,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "vocabulary link**必须**恰好引用一个“vocabulary”。",
         "vocabulary link**必须**具有relation、local name,且sort order。"
       ],
+      "CompetencyQuestions": [
+        "competency question**必须**恰好引用一个“thing”作为其subject。",
+        "competency question**必须**恰好引用一个“property”。",
+        "competency question**必须**恰好引用一个“thing”作为其object。",
+        "competency question**必须**具有question、expected、rules on、source,且sort order。"
+      ],
       "Scenarios": [
         "scenario**必须**恰好引用一个“graph”。",
         "scenario**必须**具有label、sort order、button group,且fact baseline,并记录其是“Primary”与否、其是“Clears Selection”与否,且其是“Clears Form Message”与否。"
@@ -91044,6 +91184,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "DisjointChecks": "disjoint check",
       "Vocabularies": "vocabulary",
       "VocabularyLinks": "vocabulary link",
+      "CompetencyQuestions": "competency question",
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
@@ -91075,4 +91216,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "4f78e0fde75cba87" };
+}, stamp: "c10a4c98b10ea17b" };

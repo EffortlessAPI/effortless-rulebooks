@@ -65,8 +65,8 @@ _ƒ indica una columna calculada._
 | Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
 |---|---|---|---|---|---|---|
 | Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
-| Symmetric | A friend link or a spouse link is true for both people. | false | 2 | false | Symmetric | 0 |
-| Property chain | A parent of a parent is a grandparent. | false | 3 | false | Property chain | 0 |
+| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric | 0 |
+| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain | 0 |
 
 _ƒ indica una columna calculada._
 
@@ -471,6 +471,29 @@ _ƒ indica una columna calculada._
 | is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan | explainer:Stan | Stan | Stan is explainer:Stan |
 
 _ƒ indica una columna calculada._
+
+</details>
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | Un atributo definido. | _The question in words._ |
+| Subject | Un atributo definido. | _What the question asks about._ |
+| Property | Un atributo definido. | _The link or kind asked about (isA for "is a")._ |
+| Object | Un atributo definido. | _The thing or class asked about._ |
+| Expected | Un atributo definido. | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | Un atributo definido. | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | Un atributo definido. | _What in Talisman's explainer the question comes from._ |
+| Sort Order | Un atributo definido. | _Position in the list._ |
+
+<details open>
+<summary>Datos de ejemplo</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
 
 </details>
 
@@ -1021,6 +1044,8 @@ _ƒ indica una columna calculada._
 - un **vocabulary link** puede referenciar un **thing**
 - un **vocabulary link** puede referenciar un **property**
 - un **vocabulary link** referencia exactamente un **vocabulary**
+- un **competency question** referencia exactamente un **thing**
+- un **competency question** referencia exactamente un **property**
 - un **scenario** referencia exactamente un **graph**
 - un **scenario fact change** referencia exactamente un **scenario**
 - un **scenario fact change** referencia exactamente un **thing**
@@ -1083,6 +1108,10 @@ que el libro de reglas ya calcula (referenciado como DR-N en las reglas definito
 - Un vocabulary **debe** tener un label; un namespace; y un sort order.
 - Un vocabulary link **debe** referenciar exactamente un vocabulary.
 - Un vocabulary link **debe** tener un relation; un local name; y un sort order.
+- Un competency question **debe** referenciar exactamente un thing como su subject.
+- Un competency question **debe** referenciar exactamente un property.
+- Un competency question **debe** referenciar exactamente un thing como su object.
+- Un competency question **debe** tener un question; un expected; un rules on; un source; y un sort order.
 - Un scenario **debe** referenciar exactamente un graph.
 - Un scenario **debe** tener un label; un sort order; un button group; y un fact baseline, y registrar si es primary; si es clears selection; y si es clears form message.
 - Un scenario fact change **debe** referenciar exactamente un scenario.

@@ -177,9 +177,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Timestamp | Action Type | From Value | To Value | Reason | Is Override Action ƒ | Entry Age Hours ƒ | Source | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| audit-c-0002-2026-05-25t14-30-00-status_change | 2026-05-25T14:30:00Z | STATUS_CHANGE | NotContested | HearingRequested | Driver elected to contest the red-light citation. | false | 4590 | PORTAL | 2026-05-25T14:30:00Z | representative-example | 2026-05-25T14:30:00Z | representative-example | — |
-| audit-c-0002-2026-05-26t09-10-00-status_change | 2026-05-26T09:10:00Z | STATUS_CHANGE | HearingRequested | Scheduled | Hearing scheduled for 2026-06-20. | false | 4572 | UI | 2026-05-26T09:10:00Z | manager-example | 2026-05-26T09:10:00Z | manager-example | — |
-| audit-c-0003-2026-04-15t15-00-00-review-decision | 2026-04-15T15:00:00Z | review-decision | Scheduled | Heard | Hearing outcome recorded: Dismissed (no radar calibration records). | false | 5550 | UI | 2026-04-15T15:00:00Z | manager-example | 2026-04-15T15:00:00Z | manager-example | — |
+| audit-c-0002-2026-05-25t14-30-00-status_change | 2026-05-25T14:30:00Z | STATUS_CHANGE | NotContested | HearingRequested | Driver elected to contest the red-light citation. | false | 4616 | PORTAL | 2026-05-25T14:30:00Z | representative-example | 2026-05-25T14:30:00Z | representative-example | — |
+| audit-c-0002-2026-05-26t09-10-00-status_change | 2026-05-26T09:10:00Z | STATUS_CHANGE | HearingRequested | Scheduled | Hearing scheduled for 2026-06-20. | false | 4597 | UI | 2026-05-26T09:10:00Z | manager-example | 2026-05-26T09:10:00Z | manager-example | — |
+| audit-c-0003-2026-04-15t15-00-00-review-decision | 2026-04-15T15:00:00Z | review-decision | Scheduled | Heard | Hearing outcome recorded: Dismissed (no radar calibration records). | false | 5575 | UI | 2026-04-15T15:00:00Z | manager-example | 2026-04-15T15:00:00Z | manager-example | — |
 
 _ƒ marks a computed column._
 
@@ -718,9 +718,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Subject Table Name | Subject ID | Item Type | Current State Key | Due Date | Due in Days ƒ | Is Overdue ƒ | Urgency Bucket ƒ | Is Urgent ƒ | Created At | Created by | Modified At | Modified by | Modified by Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| wq-citations-tc-2026-0001 | Citations | tc-2026-0001 | response-due | Issued | 2026-05-22 | -194 | true | urgent | true | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
-| wq-citations-tc-2026-0006 | Citations | tc-2026-0006 | response-due | Issued | 2026-06-24 | -161 | true | urgent | true | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
-| wq-citations-tc-2026-0002 | Citations | tc-2026-0002 | hearing-prep | InContest | 2026-06-20 | -165 | true | urgent | true | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
+| wq-citations-tc-2026-0001 | Citations | tc-2026-0001 | response-due | Issued | 2026-05-22 | -195 | true | urgent | true | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
+| wq-citations-tc-2026-0006 | Citations | tc-2026-0006 | response-due | Issued | 2026-06-24 | -162 | true | urgent | true | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
+| wq-citations-tc-2026-0002 | Citations | tc-2026-0002 | hearing-prep | InContest | 2026-06-20 | -166 | true | urgent | true | 2026-06-06T12:00:00Z | admin-example | 2026-06-06T12:00:00Z | admin-example | — |
 
 _ƒ marks a computed column._
 

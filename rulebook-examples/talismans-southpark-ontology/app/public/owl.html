@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>South Park</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/sdlaf.css">
+</head>
+<!-- The end of the line: the town as the OWL 2 and SHACL the build writes from its rulebook (rulebook-to-ontology,
+     run over the live rows), what a reasoner concludes in the open world, and what the checks find in the closed
+     world. Every word is a row of the town rulebook's PageTexts (data-text) or a name in it. -->
+<body class="town owl">
+<div id="app-header"></div>
+<header class="town-head">
+  <div class="town-title">
+    <h1 data-text="owl-title"></h1>
+    <p class="lede" data-text="owl-lede"></p>
+  </div>
+</header>
+<main class="owl-page" id="owl-page">
+  <p class="hint" data-text="ontology-hint"></p>
+  <p class="downloads">
+    <a href="/api/sdlaf/ontology.ttl" data-kind="download" data-text="ontology-download-owl"></a>
+    <a href="/api/sdlaf/shapes.ttl" data-kind="download" data-text="ontology-download-shacl"></a>
+  </p>
+  <div class="ontology-grid">
+    <section class="card">
+      <h2 data-text="ontology-terms-title"></h2>
+      <p class="hint" data-text="ontology-terms-hint"></p>
+      <div id="ontology-terms"></div>
+    </section>
+    <section class="card">
+      <h2 data-text="ontology-worlds-title"></h2>
+      <p class="hint" data-text="ontology-worlds-hint"></p>
+      <div id="ontology-worlds"></div>
+    </section>
+  </div>
+  <section class="card">
+    <h2 data-text="cases-title"></h2>
+    <p class="hint" data-text="cases-hint"></p>
+    <div id="world-cases"></div>
+  </section>
+</main>
+<section class="card owl-files">
+  <h2 data-text="owl-files-title"></h2>
+  <details><summary data-text="ontology-download-owl"></summary><pre id="owl-text" class="turtle"></pre></details>
+  <details><summary data-text="ontology-download-shacl"></summary><pre id="shapes-text" class="turtle"></pre></details>
+</section>
+<script src="/admin-shared.js"></script>
+<script src="/owl.js"></script>
+</body>
+</html>

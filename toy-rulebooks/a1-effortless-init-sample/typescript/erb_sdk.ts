@@ -147,6 +147,8 @@ export const erbTables: TableSpec[] = [
     columns: { hello_who_id: "HelloWhoId", name: "Name", introduction: "Introduction" },
     stored: ["hello_who_id", "name"],
     compute: (row: any) => computeHelloWhos(row as HelloWhosRow),
+    calcs: [
+      { field: "introduction", deps: ["name"], run: (tc: any) => calcGuard(tc, helloWhosFieldTypes, "introduction", () => { tc.introduction = calcHelloWhosIntroduction(tc as HelloWhosRow); }) },],
     lookups: [],
     aggregations: [] },
 ];

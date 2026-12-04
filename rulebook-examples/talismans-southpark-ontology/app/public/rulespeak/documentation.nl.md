@@ -65,8 +65,8 @@ _ƒ markeert een berekende kolom._
 | Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
 |---|---|---|---|---|---|---|
 | Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
-| Symmetric | A friend link or a spouse link is true for both people. | false | 2 | false | Symmetric | 0 |
-| Property chain | A parent of a parent is a grandparent. | false | 3 | false | Property chain | 0 |
+| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric | 0 |
+| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain | 0 |
 
 _ƒ markeert een berekende kolom._
 
@@ -471,6 +471,29 @@ _ƒ markeert een berekende kolom._
 | is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan | explainer:Stan | Stan | Stan is explainer:Stan |
 
 _ƒ markeert een berekende kolom._
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | Een gedefinieerd attribuut. | _The question in words._ |
+| Subject | Een gedefinieerd attribuut. | _What the question asks about._ |
+| Property | Een gedefinieerd attribuut. | _The link or kind asked about (isA for "is a")._ |
+| Object | Een gedefinieerd attribuut. | _The thing or class asked about._ |
+| Expected | Een gedefinieerd attribuut. | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | Een gedefinieerd attribuut. | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | Een gedefinieerd attribuut. | _What in Talisman's explainer the question comes from._ |
+| Sort Order | Een gedefinieerd attribuut. | _Position in the list._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
 
 </details>
 
@@ -1021,6 +1044,8 @@ _ƒ markeert een berekende kolom._
 - een **vocabulary link** kan naar één **thing** verwijzen
 - een **vocabulary link** kan naar één **property** verwijzen
 - een **vocabulary link** verwijst naar precies één **vocabulary**
+- een **competency question** verwijst naar precies één **thing**
+- een **competency question** verwijst naar precies één **property**
 - een **scenario** verwijst naar precies één **graph**
 - een **scenario fact change** verwijst naar precies één **scenario**
 - een **scenario fact change** verwijst naar precies één **thing**
@@ -1083,6 +1108,10 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een vocabulary **moet** een label; een namespace; en een sort order hebben.
 - Een vocabulary link **moet** naar precies één vocabulary verwijzen.
 - Een vocabulary link **moet** een relation; een local name; en een sort order hebben.
+- Een competency question **moet** naar precies één thing verwijzen als zijn subject.
+- Een competency question **moet** naar precies één property verwijzen.
+- Een competency question **moet** naar precies één thing verwijzen als zijn object.
+- Een competency question **moet** een question; een expected; een rules on; een source; en een sort order hebben.
 - Een scenario **moet** naar precies één graph verwijzen.
 - Een scenario **moet** een label; een sort order; een button group; en een fact baseline hebben, en vastleggen of het is primary; of het is clears selection; en of het is clears form message.
 - Een scenario fact change **moet** naar precies één scenario verwijzen.

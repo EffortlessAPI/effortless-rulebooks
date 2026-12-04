@@ -65,8 +65,8 @@ _ƒ menandai kolom terhitung._
 | Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
 |---|---|---|---|---|---|---|
 | Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
-| Symmetric | A friend link or a spouse link is true for both people. | false | 2 | false | Symmetric | 0 |
-| Property chain | A parent of a parent is a grandparent. | false | 3 | false | Property chain | 0 |
+| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric | 0 |
+| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain | 0 |
 
 _ƒ menandai kolom terhitung._
 
@@ -471,6 +471,29 @@ _ƒ menandai kolom terhitung._
 | is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan | explainer:Stan | Stan | Stan is explainer:Stan |
 
 _ƒ menandai kolom terhitung._
+
+</details>
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | Atribut terdefinisi. | _The question in words._ |
+| Subject | Atribut terdefinisi. | _What the question asks about._ |
+| Property | Atribut terdefinisi. | _The link or kind asked about (isA for "is a")._ |
+| Object | Atribut terdefinisi. | _The thing or class asked about._ |
+| Expected | Atribut terdefinisi. | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | Atribut terdefinisi. | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | Atribut terdefinisi. | _What in Talisman's explainer the question comes from._ |
+| Sort Order | Atribut terdefinisi. | _Position in the list._ |
+
+<details open>
+<summary>Contoh data</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
 
 </details>
 
@@ -1021,6 +1044,8 @@ _ƒ menandai kolom terhitung._
 - Setiap **vocabulary link** dapat merujuk pada satu **thing**
 - Setiap **vocabulary link** dapat merujuk pada satu **property**
 - Setiap **vocabulary link** merujuk pada tepat satu **vocabulary**
+- Setiap **competency question** merujuk pada tepat satu **thing**
+- Setiap **competency question** merujuk pada tepat satu **property**
 - Setiap **scenario** merujuk pada tepat satu **graph**
 - Setiap **scenario fact change** merujuk pada tepat satu **scenario**
 - Setiap **scenario fact change** merujuk pada tepat satu **thing**
@@ -1083,6 +1108,10 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap vocabulary **harus** memiliki label, namespace, dan sort order.
 - Setiap vocabulary link **harus** merujuk pada tepat satu vocabulary.
 - Setiap vocabulary link **harus** memiliki relation, local name, dan sort order.
+- Setiap competency question **harus** merujuk pada tepat satu thing sebagai subject.
+- Setiap competency question **harus** merujuk pada tepat satu property.
+- Setiap competency question **harus** merujuk pada tepat satu thing sebagai object.
+- Setiap competency question **harus** memiliki question, expected, rules on, source, dan sort order.
 - Setiap scenario **harus** merujuk pada tepat satu graph.
 - Setiap scenario **harus** memiliki label, sort order, button group, dan fact baseline, serta menyatakan apakah tergolong “primary”, apakah memenuhi kondisi “clears selection”, dan apakah memenuhi kondisi “clears form message”.
 - Setiap scenario fact change **harus** merujuk pada tepat satu scenario.

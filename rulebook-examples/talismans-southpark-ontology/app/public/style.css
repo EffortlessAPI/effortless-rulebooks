@@ -4,7 +4,7 @@
   --pine: #1f6b4f; --flare: #d2541c; --flare-soft: #fbe6da; --alarm: #a8201a; --alarm-soft: #fbe3e1;
   /* What Effortless added wears --fx, a colour the original explainer never uses. Each form of the
      rulebook has its own (--onto, --concept); an editor page sets --fx to the form it edits. */
-  --fx: #5746d8; --fx-soft: #eeecfc; --fx-base: #5746d8; --fx-base-soft: #eeecfc; --sdlaf: #0d7d6c; --sdlaf-soft: #e2f4f0; --onto: #1c6fb8; --onto-soft: #e4f0fa; --concept: #9a3bb5; --concept-soft: #f6e9f9; --on-accent: #ffffff;
+  --fx: #5746d8; --fx-soft: #eeecfc; --fx-base: #5746d8; --fx-base-soft: #eeecfc; --sdlaf: #0d7d6c; --sdlaf-soft: #e2f4f0; --onto: #1c6fb8; --onto-soft: #e4f0fa; --concept: #9a3bb5; --concept-soft: #f6e9f9; --owl: #b5651d; --owl-soft: #fbeee2; --on-accent: #ffffff;
   --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --body: "Figtree", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
@@ -13,7 +13,7 @@
   :root {
     --snow: #0f1823; --panel: #18232f; --ink: #e8eef4; --quiet: #9fb0c2; --line: #34465a;
     --pine: #5fc49b; --flare: #ff8a4c; --flare-soft: #3a2418; --alarm: #ff8f88; --alarm-soft: #3b1c1b;
-    --fx: #aea3ff; --fx-soft: #25214a; --fx-base: #aea3ff; --fx-base-soft: #25214a; --sdlaf: #6fd3c0; --sdlaf-soft: #12332d; --onto: #7bbcf2; --onto-soft: #14293b; --concept: #dc97ec; --concept-soft: #33193a; --on-accent: #10141c;
+    --fx: #aea3ff; --fx-soft: #25214a; --fx-base: #aea3ff; --fx-base-soft: #25214a; --sdlaf: #6fd3c0; --sdlaf-soft: #12332d; --onto: #7bbcf2; --onto-soft: #14293b; --concept: #dc97ec; --concept-soft: #33193a; --owl: #f0a868; --owl-soft: #3a2614; --on-accent: #10141c;
     color-scheme: dark;
   }
 }
@@ -325,17 +325,25 @@ body.town .hdr-in { padding-left: 0; padding-right: 0; }
 .app-header button.primary { background: var(--fx); border-color: var(--fx); color: var(--on-accent); }
 .app-header .short { display: none; }
 
-.hdr-row { display: flex; align-items: center; gap: 8px 16px; }
+.hdr-row { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
 .hdr-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
 
 /* The tabs: the one you are on is filled with its form's colour; a dot says its rows changed since you looked. */
-.steps { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.steps { display: flex; align-items: center; gap: 6px 6px; min-width: 0; flex-wrap: wrap; }
 .steps .steps-label { color: var(--quiet); font-size: 0.85rem; margin-right: 2px; white-space: nowrap; }
 .steps .step { --tab: var(--ink); position: relative; display: inline-flex; align-items: center; padding: 6px 14px; min-height: 36px; border: 1px solid var(--line);
   border-radius: 999px; text-decoration: none; color: var(--ink); background: var(--panel); white-space: nowrap; }
 .steps .step.t2 { --tab: var(--onto); }
 .steps .step.t3 { --tab: var(--concept); }
 .steps .step.t4 { --tab: var(--sdlaf); }
+.steps .step.t5 { --tab: var(--owl); }
+/* The coin: her explainer and the town, its two faces, with Flip between them; the forms down the line after it. */
+.steps .coin-group { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-soft, transparent); }
+.steps .flip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; min-height: 30px; border-radius: 999px; color: var(--quiet); text-decoration: none; font-size: 0.85rem; white-space: nowrap; }
+.steps .flip:hover { color: var(--ink); background: var(--line); }
+.steps .flip .coin { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(90deg, var(--ink) 50%, var(--sdlaf) 50%); box-shadow: 0 0 0 1px var(--line); transition: transform .4s; }
+.steps .flip:hover .coin { transform: rotateY(180deg); }
+.steps .down-the-line { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding-left: 12px; border-left: 1px dashed var(--line); }
 .steps a.step:hover { border-color: var(--tab); color: var(--tab); }
 .steps .step.here { border-color: var(--tab); background: var(--tab); color: var(--on-accent); }
 .steps .step.t1.here { color: var(--panel); }

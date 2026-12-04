@@ -22,8 +22,12 @@ test('Tab 1 is one page: her explainer, with the header, on the engine picked th
     await page.until(`document.body.dataset.engine && document.querySelector('#steps [aria-current="page"]')`, 'the page names the engine computing it');
     assert.equal(await page.run(`location.pathname + location.search`), '/', 'an old link lands on tab 1');
     assert.equal(await page.run(`document.body.dataset.engine`), 'typescript', 'a first visit: TypeScript');
-    assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), "1 · Talisman's explainer");
-    assert.equal(await page.run(`document.querySelectorAll('#steps .step').length`), 4, 'four tabs');
+    assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), "Talisman's explainer");
+    // Owner, 2026-12-03: her explainer and the town are two sides of one coin, with Flip between them; the concept
+    // form, the ontology form and the OWL and SHACL follow, down the line.
+    assert.equal(await page.run(`document.querySelectorAll('#steps .coin-group .step').length`), 2, 'two faces of the coin');
+    assert.equal(await page.run(`document.querySelector('#steps .coin-group .flip').getAttribute('href')`), '/sdlaf.html', 'Flip turns her explainer over to the town');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#steps .down-the-line .step')].map((t) => t.getAttribute('href'))`), ['/concepts.html', '/admin.html', '/owl.html'], 'then down the line');
     assert.equal(await page.run(`!!document.getElementById('bar').offsetParent && !!document.getElementById('save').offsetParent`), true, 'the engine and Save are on tab 1 too');
     assert.equal(await page.run(`document.querySelectorAll('#hood-line [data-er-dag]').length`), 4, 'the town in four answers (facts, conclusions, consistent, nothing left to conclude), each one you can hover');
     assert.equal(await page.run(`!!document.querySelector('[data-mode], .tools-only, #hood-counts')`), false, 'no second mode of the page');

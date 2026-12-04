@@ -75,7 +75,25 @@ class Reason(unittest.TestCase):
 """)
         self.assertFalse(r["ran"])
         self.assertTrue(r["refused"])
-        self.assertIn("Non-simple property", r["reason"])
+        self.assertIn("outside OWL 2 DL", r["reason"])
+        self.assertIn("non-simple property", r["reason"])
+
+    def test_a_chain_that_feeds_itself_through_an_inverse_is_not_answered(self):
+        """Outside OWL 2 DL (the property hierarchy is not regular), and HermiT does not say so: it reasons anyway and
+        leaves out what the chain entails. Found 2026-12-03 by the South Park walk: ancestor is a subproperty of the
+        inverse of child, which is parent, and ancestor is parent then ancestor; HermiT entailed a parent of b and b a
+        parent of c, and not that a is grandparent of c. ROBOT's OWL 2 DL profile check names the cycle."""
+        r = owl_reasoner.reason(HEAD + """
+:parent a owl:ObjectProperty ; owl:inverseOf :child .
+:child a owl:ObjectProperty .
+:ancestor a owl:ObjectProperty ; rdfs:subPropertyOf [ owl:inverseOf :child ] ;
+    owl:propertyChainAxiom ( :parent :ancestor ) .
+:grand a owl:ObjectProperty ; owl:propertyChainAxiom ( :parent :parent ) .
+:a :parent :b . :b :ancestor :c .
+""")
+        self.assertFalse(r["ran"], r)
+        self.assertTrue(r["refused"])
+        self.assertIn("chain causes cycle", r["reason"])
 
     def test_a_symmetric_transitive_property_links_a_thing_to_itself(self):
         r = owl_reasoner.reason(HEAD + ":friend a owl:ObjectProperty , owl:SymmetricProperty , owl:TransitiveProperty .\n:a :friend :b .\n")
@@ -130,6 +148,67 @@ class Compare(unittest.TestCase):
             s.pop("Holds")
         with self.assertRaisesRegex(owl_reasoner.of.OntologyFormError, "carry no Holds value"):
             owl_reasoner.compare(self.rulebook, "an unbuilt rulebook")
+
+
+HERS = ("inverse", "symmetric", "chain", "domain", "disjoint")
+
+
+@unittest.skipUnless(OK, WHY)
+class Ask(unittest.TestCase):
+    """Ontology loop 6: competency questions, written from her explainer, answered three ways."""
+
+    def setUp(self):
+        self.rulebook = json.loads(SOUTH_PARK.read_text(encoding="utf-8"))
+
+    def switch_on(self, rules=HERS):
+        for row in self.rulebook["Rules"]["data"]:
+            row["IsEnabled"] = row["RuleId"] in rules
+
+    def engine_holds(self, *ids):
+        """Stand in for an engine's values: these facts hold (the app's test asks each real engine)."""
+        for st in self.rulebook["Statements"]["data"]:
+            if st["StatementId"] in ids:
+                st["Holds"] = True
+
+    def test_a_question_is_asked_only_with_its_rules_on(self):
+        r = owl_reasoner.ask(self.rulebook, "her seed, every rule off")
+        self.assertTrue(r["ran"], r)
+        self.assertEqual((r["asked"], r["skipped"]), (0, 8))
+        self.assertEqual(next(q for q in r["questions"] if q["id"] == "cq-08")["reason"],
+                         "needs these rules on: inverse, symmetric, chain, domain, disjoint")
+
+    def test_hermit_answers_every_question_as_an_ontologist_expects(self):
+        self.switch_on()
+        self.engine_holds("Stan|isChildOf|Randy", "Sharon|isSpouseOf|Randy", "Kyle|isFriendOf|Stan", "Marvin|isGrandparentOf|Stan",
+                          "SouthParkElementary|isA|School")
+        r = owl_reasoner.ask(self.rulebook, "her seed, her five rules on")
+        self.assertTrue(r["ran"], r)
+        self.assertEqual(r["asked"], 8)
+        answers = {q["id"]: (q["hermit"], q["engine"]) for q in r["questions"]}
+        self.assertEqual(answers["cq-06"], ("does-not-hold", "not-known"), "the open-world rulebook never says FALSE")
+        self.assertEqual(answers["cq-08"], ("not-known", "not-known"))
+        self.assertTrue(r["agree"], [q for q in r["questions"] if not (q["hermitAgrees"] and q["engineAgrees"])])
+        school = next(q for q in r["questions"] if q["id"] == "cq-05")
+        self.assertEqual((school["closedWorld"], school["afterRL"]), ("absent", "present"),
+                         "the closed world over what is stated misses the range rule; after OWL 2 RL it is there")
+
+    def test_an_engine_that_concludes_what_does_not_hold_disagrees(self):
+        self.switch_on()
+        self.engine_holds("Stan|isChildOf|Randy", "Sharon|isSpouseOf|Randy", "Kyle|isFriendOf|Stan", "Marvin|isGrandparentOf|Stan",
+                          "SouthParkElementary|isA|School", "Randy|isSpouseOf|Stan")
+        r = owl_reasoner.ask(self.rulebook, "an engine that says Randy is Stan's spouse")
+        self.assertFalse(r["agree"])
+        self.assertEqual([q["id"] for q in r["questions"] if q["asked"] and not q["engineAgrees"]], ["cq-06"])
+
+    def test_a_rulebook_without_questions_is_told_so(self):
+        del self.rulebook["CompetencyQuestions"]
+        with self.assertRaisesRegex(owl_reasoner.of.OntologyFormError, "no CompetencyQuestions table"):
+            owl_reasoner.ask(self.rulebook)
+
+    def test_a_question_naming_no_rule_or_term_is_refused_by_name(self):
+        self.rulebook["CompetencyQuestions"]["data"][0]["RulesOn"] = "inverse,telepathy"
+        with self.assertRaisesRegex(owl_reasoner.of.OntologyFormError, "cq-01: RulesOn names 'telepathy'"):
+            owl_reasoner.ask(self.rulebook)
 
 
 if __name__ == "__main__":

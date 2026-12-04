@@ -40,6 +40,16 @@
     "count_of_firings": 0
   },
   {
+    "rule_id": "subclass",
+    "label": "Subclass",
+    "explanation": "A member of a class is a member of the class it is a kind of.",
+    "is_enabled": false,
+    "sort_order": 8,
+    "is_addition": true,
+    "name": "Subclass",
+    "count_of_firings": 0
+  },
+  {
     "rule_id": "subproperty",
     "label": "Subproperty",
     "explanation": "A parent is also an ancestor.",

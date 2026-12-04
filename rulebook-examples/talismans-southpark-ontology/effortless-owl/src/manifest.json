@@ -359,6 +359,21 @@
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
     },
+    "CompetencyQuestions": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#CompetencyQuestions",
+      "keyField": "CompetencyQuestionId",
+      "fields": {
+        "CompetencyQuestionId": "https://example.org/talismans-south-park-ontology-explainer#competencyQuestionId",
+        "Question": "https://example.org/talismans-south-park-ontology-explainer#question",
+        "Subject": "https://example.org/talismans-south-park-ontology-explainer#subject",
+        "Property": "https://example.org/talismans-south-park-ontology-explainer#property",
+        "Object": "https://example.org/talismans-south-park-ontology-explainer#object",
+        "Expected": "https://example.org/talismans-south-park-ontology-explainer#expected",
+        "RulesOn": "https://example.org/talismans-south-park-ontology-explainer#rulesOn",
+        "Source": "https://example.org/talismans-south-park-ontology-explainer#source",
+        "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder"
+      }
+    },
     "Scenarios": {
       "class": "https://example.org/talismans-south-park-ontology-explainer#Scenarios",
       "keyField": "ScenarioId",

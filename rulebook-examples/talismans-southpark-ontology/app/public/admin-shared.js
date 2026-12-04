@@ -15,11 +15,16 @@ window.RulebookAdmin = (function () {
     el.classList.toggle('dirty', unsaved > 0);
   }
 
-  // The four tabs: four sides of one town, from her page to the model. Each acts on one form of the
-  // rulebook (her page is computed from the ontology). current 0: a page that is no tab (versions, a
-  // file, starting an editor); related is then the tab it belongs to, drawn with a thin line.
-  // changed: the tabs whose rows changed since this reader last looked at them (a dot).
-  const TABS = { 1: { href: '/', form: 'ontology' }, 2: { href: '/admin.html', form: 'ontology' }, 3: { href: '/concepts.html', form: 'concept' }, 4: { href: '/sdlaf.html', form: 'sdlaf' } };
+  // The tabs. Two faces of one coin, her explainer (1) and the town as a rulebook (4), with Flip between them;
+  // then, down the line, the same facts in the concept form (3), the ontology form (2) and the OWL and SHACL the
+  // build writes (5). Each acts on one form of the rulebook (her page is computed from the ontology). current 0:
+  // a page that is no tab (versions, a file, starting an editor); related is then the tab it belongs to, drawn
+  // with a thin line. changed: the tabs whose rows changed since this reader last looked at them (a dot).
+  const TABS = { 1: { href: '/', form: 'ontology' }, 2: { href: '/admin.html', form: 'ontology' }, 3: { href: '/concepts.html', form: 'concept' },
+    4: { href: '/sdlaf.html', form: 'sdlaf' }, 5: { href: '/owl.html', form: 'sdlaf' } };
+  const COIN = [1, 4];
+  const DOWN_THE_LINE = [3, 2, 5];
+  const ALL_TABS = [...COIN, ...DOWN_THE_LINE];
   const FORM_TAB = { ontology: 2, concept: 3, sdlaf: 4 };
   function steps(el, texts, current, related = 0, changed = new Set()) {
     const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`); return texts[key]; };
@@ -30,8 +35,12 @@ window.RulebookAdmin = (function () {
         ? `<span class="step here t${n}" aria-current="page" title="${esc(S(`step-${n}-hint`))}">${words}</span>`
         : `<a class="step t${n}${n === related ? ' related' : ''}" href="${TABS[n].href}" data-step="${n}" title="${esc(S(`step-${n}-hint`))}">${words}</a>`;
     };
+    // Flip: from either face to the other; on any other page, to the face this page is nearest.
+    const other = current === 1 ? 4 : 1;
+    const flip = `<a class="flip" id="flip" href="${TABS[other].href}" data-step="${other}" title="${esc(S('flip-hint'))}"><span class="coin" aria-hidden="true"></span><span class="long">${esc(S('flip'))}</span></a>`;
     el.setAttribute('aria-label', S('step-label'));
-    el.innerHTML = `<span class="steps-label">${esc(S('step-label'))}</span>${[1, 2, 3, 4].map(item).join('')}`;
+    el.innerHTML = `<span class="coin-group">${item(COIN[0])}${flip}${item(COIN[1])}</span>` +
+      `<span class="down-the-line"><span class="steps-label">${esc(S('step-down-label'))}</span>${DOWN_THE_LINE.map(item).join('')}</span>`;
   }
 
   // Each control says what kind it is (data-kind: page, newtab, download, upload); the
@@ -179,7 +188,7 @@ window.RulebookAdmin = (function () {
   //
   // The header asks the server how things stand every few seconds (a rulebook editor's Save,
   // another tab's edit) and has the page load what it shows again when that changed.
-  //   el: the page's #app-header. step: 1-4, or 0 for a page that is no tab.
+  //   el: the page's #app-header. step: 1-5, or 0 for a page that is no tab.
   //   form: 'ontology' | 'concept' | 'sdlaf': whose engines, Excel, editor and tools.
   //   engine: an engine named for this visit. onEngine(id): the page computes on it; if it throws,
   //   the header goes back to the engine before. reload(): the page loads what it shows again.
@@ -369,9 +378,9 @@ window.RulebookAdmin = (function () {
       }
       // Each tab remembers the rows it last showed; a tab that has not seen these rows is marked.
       const now = rowsMark(s), seen = readSeen();
-      for (const n of [1, 2, 3, 4]) if (!(n in seen) || n === step) seen[n] = now;
+      for (const n of ALL_TABS) if (!(n in seen) || n === step) seen[n] = now;
       writeSeen(seen);
-      steps($('steps'), texts, step, related, new Set([1, 2, 3, 4].filter((n) => seen[n] !== now)));
+      steps($('steps'), texts, step, related, new Set(ALL_TABS.filter((n) => seen[n] !== now)));
       if (before && before !== now) peekRedraw();
     }
     async function refresh() { show(await api('GET', '/api/admin/changes')); }

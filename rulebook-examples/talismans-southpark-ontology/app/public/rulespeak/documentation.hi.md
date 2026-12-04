@@ -65,8 +65,8 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
 |---|---|---|---|---|---|---|
 | Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
-| Symmetric | A friend link or a spouse link is true for both people. | false | 2 | false | Symmetric | 0 |
-| Property chain | A parent of a parent is a grandparent. | false | 3 | false | Property chain | 0 |
+| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric | 0 |
+| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain | 0 |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -471,6 +471,29 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan | explainer:Stan | Stan | Stan is explainer:Stan |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
+
+</details>
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | एक परिभाषित विशेषता। | _The question in words._ |
+| Subject | एक परिभाषित विशेषता। | _What the question asks about._ |
+| Property | एक परिभाषित विशेषता। | _The link or kind asked about (isA for "is a")._ |
+| Object | एक परिभाषित विशेषता। | _The thing or class asked about._ |
+| Expected | एक परिभाषित विशेषता। | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | एक परिभाषित विशेषता। | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | एक परिभाषित विशेषता। | _What in Talisman's explainer the question comes from._ |
+| Sort Order | एक परिभाषित विशेषता। | _Position in the list._ |
+
+<details open>
+<summary>उदाहरण डेटा</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
 
 </details>
 
@@ -1021,6 +1044,8 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 - **vocabulary link** एक **thing** का संदर्भ दे सकता है
 - **vocabulary link** एक **property** का संदर्भ दे सकता है
 - **vocabulary link** ठीक एक **vocabulary** का संदर्भ देता है
+- **competency question** ठीक एक **thing** का संदर्भ देता है
+- **competency question** ठीक एक **property** का संदर्भ देता है
 - **scenario** ठीक एक **graph** का संदर्भ देता है
 - **scenario fact change** ठीक एक **scenario** का संदर्भ देता है
 - **scenario fact change** ठीक एक **thing** का संदर्भ देता है
@@ -1083,6 +1108,10 @@ _प्रवर्तनकारी नियम बताते हैं क
 - vocabulary को label, namespace और sort order रखना **अनिवार्य** है।
 - vocabulary link को ठीक एक “vocabulary” का संदर्भ देना **अनिवार्य** है।
 - vocabulary link को relation, local name और sort order रखना **अनिवार्य** है।
+- competency question को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- competency question को ठीक एक “property” का संदर्भ देना **अनिवार्य** है।
+- competency question को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- competency question को question, expected, rules on, source और sort order रखना **अनिवार्य** है।
 - scenario को ठीक एक “graph” का संदर्भ देना **अनिवार्य** है।
 - scenario को label, sort order, button group और fact baseline रखना, तथा यह कि वह “primary” है या नहीं, यह कि वह “clears selection” है या नहीं और यह कि वह “clears form message” है या नहीं दर्ज करना **अनिवार्य** है।
 - scenario fact change को ठीक एक “scenario” का संदर्भ देना **अनिवार्य** है।

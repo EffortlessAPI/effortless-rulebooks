@@ -127,7 +127,7 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
     await page.close();
     page = await openPage(`http://127.0.0.1:${port}/concepts.html`);
     await page.until(`document.getElementById('save').textContent === ${JSON.stringify(counted)}`, 'the same count on the concept form');
-    assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), '3 · The concept form');
+    assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), '1 · The concept form');
     await page.run(`document.getElementById('save').click()`);
     await page.until(`!document.getElementById('unsaved').classList.contains('dirty') && /Saved/.test(document.getElementById('message').textContent)`, 'saved');
     assert.equal(read().Rules.data.find((r) => r.RuleId === 'inverse').IsEnabled, false, 'the file is not written (Save keeps a version in the app\'s database)');
@@ -170,12 +170,12 @@ test('Four sides of one town: a change marks the other tabs, and her graph besid
     await page.until(`${edges} > ${before}`, 'her graph shows what the rule concludes');
     assert.notEqual(await page.run(`document.getElementById('peek-redrawn').textContent`), '', 'and says when it was drawn');
     assert.ok(drawn, 'drawn before');
-    await page.until(`${JSON.stringify('1,3,4')} === ${dots}`, 'every other tab is marked: it has not shown this change');
+    await page.until(`${JSON.stringify('1,4,3,5')} === ${dots}`, 'every other tab is marked: it has not shown this change');
 
     // Over to the concept form: the graph is still open there, and the ontology form is no longer marked.
     await page.run(`(window.before = true, document.querySelector('#steps a.t3').click())`);
     await page.until(`!window.before && document.getElementById('peek-frame') && ${edges} > ${before}`, 'her graph, still open, on the concept form');
-    await page.until(`${JSON.stringify('1,4')} === ${dots}`, 'the two tabs seen since the change are not marked');
+    await page.until(`${JSON.stringify('1,4,5')} === ${dots}`, 'the two tabs seen since the change are not marked');
     // Escape closes it, and it stays closed.
     await page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`);
     assert.equal(await page.run(`!!document.getElementById('peek-panel')`), false, 'closed');

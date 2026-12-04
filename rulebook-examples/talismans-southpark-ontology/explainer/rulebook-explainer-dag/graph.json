@@ -426,7 +426,7 @@
         "Label": "Symmetric",
         "Explanation": "A friend link or a spouse link is true for both people.",
         "IsEnabled": false,
-        "SortOrder": 2,
+        "SortOrder": 3,
         "IsAddition": false,
         "Name": "Symmetric",
         "CountOfFirings": 0
@@ -436,7 +436,7 @@
         "Label": "Property chain",
         "Explanation": "A parent of a parent is a grandparent.",
         "IsEnabled": false,
-        "SortOrder": 3,
+        "SortOrder": 2,
         "IsAddition": false,
         "Name": "Property chain",
         "CountOfFirings": 0
@@ -69105,7 +69105,7 @@
         "Homepage": "http://purl.org/vocab/relationship/",
         "SortOrder": 4,
         "Name": "RELATIONSHIP",
-        "CountOfLinks": 3
+        "CountOfLinks": 2
       }
     ]
   },
@@ -69479,22 +69479,6 @@
         "Name": "is friend of rdfs:subPropertyOf rel:friendOf"
       },
       {
-        "VocabularyLinkId": "isAncestorOf~rel:ancestorOf",
-        "Thing": null,
-        "Property": "isAncestorOf",
-        "Relation": "rdfs:subPropertyOf",
-        "Vocabulary": "rel",
-        "LocalName": "ancestorOf",
-        "SortOrder": 17,
-        "Namespace": "http://purl.org/vocab/relationship/",
-        "ThingLabel": null,
-        "PropertyLabel": "is ancestor of",
-        "Iri": "http://purl.org/vocab/relationship/ancestorOf",
-        "Curie": "rel:ancestorOf",
-        "TermLabel": "is ancestor of",
-        "Name": "is ancestor of rdfs:subPropertyOf rel:ancestorOf"
-      },
-      {
         "VocabularyLinkId": "hasAge~foaf:age",
         "Thing": null,
         "Property": "hasAge",
@@ -69509,6 +69493,167 @@
         "Curie": "foaf:age",
         "TermLabel": "has age",
         "Name": "has age rdfs:subPropertyOf foaf:age"
+      }
+    ]
+  },
+  "CompetencyQuestions": {
+    "Description": "Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world.",
+    "schema": [
+      {
+        "name": "CompetencyQuestionId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "Key of the question."
+      },
+      {
+        "name": "Question",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The question in words."
+      },
+      {
+        "name": "Subject",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "What the question asks about.",
+        "RelatedTo": "Things"
+      },
+      {
+        "name": "Property",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "The link or kind asked about (isA for \"is a\").",
+        "RelatedTo": "Properties"
+      },
+      {
+        "name": "Object",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "The thing or class asked about.",
+        "RelatedTo": "Things"
+      },
+      {
+        "name": "Expected",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)."
+      },
+      {
+        "name": "RulesOn",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on."
+      },
+      {
+        "name": "Source",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "What in Talisman's explainer the question comes from."
+      },
+      {
+        "name": "SortOrder",
+        "datatype": "integer",
+        "type": "raw",
+        "nullable": false,
+        "Description": "Position in the list."
+      }
+    ],
+    "data": [
+      {
+        "CompetencyQuestionId": "cq-01",
+        "Question": "Is Stan a child of Randy?",
+        "Subject": "Stan",
+        "Property": "isChildOf",
+        "Object": "Randy",
+        "Expected": "holds",
+        "RulesOn": "inverse",
+        "Source": "The inverse rule: a parent link read the other way.",
+        "SortOrder": 1
+      },
+      {
+        "CompetencyQuestionId": "cq-02",
+        "Question": "Is Sharon Randy's spouse?",
+        "Subject": "Sharon",
+        "Property": "isSpouseOf",
+        "Object": "Randy",
+        "Expected": "holds",
+        "RulesOn": "symmetric",
+        "Source": "The symmetric rule: a marriage holds both ways.",
+        "SortOrder": 2
+      },
+      {
+        "CompetencyQuestionId": "cq-03",
+        "Question": "Is Kyle Stan's friend?",
+        "Subject": "Kyle",
+        "Property": "isFriendOf",
+        "Object": "Stan",
+        "Expected": "holds",
+        "RulesOn": "symmetric",
+        "Source": "The symmetric rule: a friendship holds both ways.",
+        "SortOrder": 3
+      },
+      {
+        "CompetencyQuestionId": "cq-04",
+        "Question": "Is Marvin Stan's grandparent?",
+        "Subject": "Marvin",
+        "Property": "isGrandparentOf",
+        "Object": "Stan",
+        "Expected": "holds",
+        "RulesOn": "chain",
+        "Source": "The property chain: a parent of a parent is a grandparent.",
+        "SortOrder": 4
+      },
+      {
+        "CompetencyQuestionId": "cq-05",
+        "Question": "Is South Park Elementary a school?",
+        "Subject": "SouthParkElementary",
+        "Property": "isA",
+        "Object": "School",
+        "Expected": "holds",
+        "RulesOn": "domain",
+        "Source": "Domain and range: what Stan attends is a school.",
+        "SortOrder": 5
+      },
+      {
+        "CompetencyQuestionId": "cq-06",
+        "Question": "Is Randy Stan's spouse?",
+        "Subject": "Randy",
+        "Property": "isSpouseOf",
+        "Object": "Stan",
+        "Expected": "does-not-hold",
+        "RulesOn": "disjoint",
+        "Source": "Disjoint properties: no one is both the parent and the spouse of the same person, and Randy is Stan's parent.",
+        "SortOrder": 6
+      },
+      {
+        "CompetencyQuestionId": "cq-07",
+        "Question": "Is Marvin Randy's spouse?",
+        "Subject": "Marvin",
+        "Property": "isSpouseOf",
+        "Object": "Randy",
+        "Expected": "does-not-hold",
+        "RulesOn": "disjoint",
+        "Source": "Disjoint properties: Marvin is Randy's parent, so he is not his spouse.",
+        "SortOrder": 7
+      },
+      {
+        "CompetencyQuestionId": "cq-08",
+        "Question": "Is Sharon Stan's parent?",
+        "Subject": "Sharon",
+        "Property": "isParentOf",
+        "Object": "Stan",
+        "Expected": "not-known",
+        "RulesOn": "inverse,symmetric,chain,domain,disjoint",
+        "Source": "The open world: nothing says she is, and nothing says she is not; with every rule on, the answer stays unknown.",
+        "SortOrder": 8
       }
     ]
   },
@@ -71456,17 +71601,17 @@
       },
       {
         "PageTextId": "step-label",
-        "Text": "One town, four ways:",
+        "Text": "One town, two sides of one coin:",
         "Name": "step-label"
       },
       {
         "PageTextId": "step-1",
-        "Text": "1 · Talisman's explainer",
+        "Text": "Talisman's explainer",
         "Name": "step-1"
       },
       {
         "PageTextId": "step-1-hint",
-        "Text": "Talisman's page, rebuilt on the rulebook: hover a dotted value for the rule behind it.",
+        "Text": "One side of the coin: Talisman's page, rebuilt on the rulebook. Hover a dotted value for the rule behind it.",
         "Name": "step-1-hint"
       },
       {
@@ -71481,7 +71626,7 @@
       },
       {
         "PageTextId": "step-3",
-        "Text": "3 · The concept form",
+        "Text": "1 · The concept form",
         "Name": "step-3"
       },
       {
@@ -71751,17 +71896,17 @@
       },
       {
         "PageTextId": "step-4",
-        "Text": "4 · The town as a model",
+        "Text": "The town: a rulebook",
         "Name": "step-4"
       },
       {
         "PageTextId": "step-4-hint",
-        "Text": "The same facts as people, families and schools, with everything that follows about each.",
+        "Text": "The other side of the coin: the same town, said only as what it is (people, families, schools), with everything that follows about each.",
         "Name": "step-4-hint"
       },
       {
         "PageTextId": "step-1-short",
-        "Text": "1 · Explainer",
+        "Text": "Explainer",
         "Name": "step-1-short"
       },
       {
@@ -71771,13 +71916,43 @@
       },
       {
         "PageTextId": "step-3-short",
-        "Text": "3 · Concepts",
+        "Text": "1 · Concepts",
         "Name": "step-3-short"
       },
       {
         "PageTextId": "step-4-short",
-        "Text": "4 · Model",
+        "Text": "The town",
         "Name": "step-4-short"
+      },
+      {
+        "PageTextId": "step-5",
+        "Text": "3 · OWL and SHACL",
+        "Name": "step-5"
+      },
+      {
+        "PageTextId": "step-5-short",
+        "Text": "3 · OWL",
+        "Name": "step-5-short"
+      },
+      {
+        "PageTextId": "step-5-hint",
+        "Text": "The end of the line: the town written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes.",
+        "Name": "step-5-hint"
+      },
+      {
+        "PageTextId": "step-down-label",
+        "Text": "Down the line:",
+        "Name": "step-down-label"
+      },
+      {
+        "PageTextId": "flip",
+        "Text": "Flip",
+        "Name": "flip"
+      },
+      {
+        "PageTextId": "flip-hint",
+        "Text": "Turn the coin over: the same town, from the other side.",
+        "Name": "flip-hint"
       },
       {
         "PageTextId": "step-changed",
@@ -71821,7 +71996,7 @@
       },
       {
         "PageTextId": "peek-open-tab",
-        "Text": "Open it as tab 1",
+        "Text": "Open Talisman's explainer",
         "Name": "peek-open-tab"
       },
       {
@@ -71886,7 +72061,7 @@
       },
       {
         "PageTextId": "rules-added-note",
-        "Text": "Two more rules, added by this rebuild. Her page has the five above.",
+        "Text": "Three more rules, added by this rebuild. Her page has the five above.",
         "Name": "rules-added-note"
       },
       {

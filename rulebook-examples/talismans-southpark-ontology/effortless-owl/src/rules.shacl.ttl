@@ -3837,6 +3837,12 @@ talismans-south-park-ontology-explainer-shapes:VocabularyLinks_Name a sh:NodeSha
     ] .
 
 # === Cardinality: single-valued forward FK properties ===
+talismans-south-park-ontology-explainer-shapes:CompetencyQuestionsCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:object ; sh:maxCount 1 ] ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:property ; sh:maxCount 1 ] ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:subject ; sh:maxCount 1 ] .
+
 talismans-south-park-ontology-explainer-shapes:DisjointChecksCardinality a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:DisjointChecks ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:first ; sh:maxCount 1 ] ;

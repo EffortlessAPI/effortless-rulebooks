@@ -3,6 +3,104 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# === Individuals: CompetencyQuestions ===
+
+talismans-south-park-ontology-explainer:cq-01 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-01" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-01" ;
+    talismans-south-park-ontology-explainer:question "Is Stan a child of Randy?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "inverse" ;
+    talismans-south-park-ontology-explainer:source "The inverse rule: a parent link read the other way." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 .
+
+talismans-south-park-ontology-explainer:cq-02 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-02" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-02" ;
+    talismans-south-park-ontology-explainer:question "Is Sharon Randy's spouse?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "symmetric" ;
+    talismans-south-park-ontology-explainer:source "The symmetric rule: a marriage holds both ways." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 .
+
+talismans-south-park-ontology-explainer:cq-03 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-03" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-03" ;
+    talismans-south-park-ontology-explainer:question "Is Kyle Stan's friend?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "symmetric" ;
+    talismans-south-park-ontology-explainer:source "The symmetric rule: a friendship holds both ways." ;
+    talismans-south-park-ontology-explainer:sortOrder 3 .
+
+talismans-south-park-ontology-explainer:cq-04 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-04" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-04" ;
+    talismans-south-park-ontology-explainer:question "Is Marvin Stan's grandparent?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "chain" ;
+    talismans-south-park-ontology-explainer:source "The property chain: a parent of a parent is a grandparent." ;
+    talismans-south-park-ontology-explainer:sortOrder 4 .
+
+talismans-south-park-ontology-explainer:cq-05 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-05" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-05" ;
+    talismans-south-park-ontology-explainer:question "Is South Park Elementary a school?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:School ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "domain" ;
+    talismans-south-park-ontology-explainer:source "Domain and range: what Stan attends is a school." ;
+    talismans-south-park-ontology-explainer:sortOrder 5 .
+
+talismans-south-park-ontology-explainer:cq-06 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-06" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-06" ;
+    talismans-south-park-ontology-explainer:question "Is Randy Stan's spouse?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:expected "does-not-hold" ;
+    talismans-south-park-ontology-explainer:rulesOn "disjoint" ;
+    talismans-south-park-ontology-explainer:source "Disjoint properties: no one is both the parent and the spouse of the same person, and Randy is Stan's parent." ;
+    talismans-south-park-ontology-explainer:sortOrder 6 .
+
+talismans-south-park-ontology-explainer:cq-07 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-07" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-07" ;
+    talismans-south-park-ontology-explainer:question "Is Marvin Randy's spouse?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:expected "does-not-hold" ;
+    talismans-south-park-ontology-explainer:rulesOn "disjoint" ;
+    talismans-south-park-ontology-explainer:source "Disjoint properties: Marvin is Randy's parent, so he is not his spouse." ;
+    talismans-south-park-ontology-explainer:sortOrder 7 .
+
+talismans-south-park-ontology-explainer:cq-08 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-08" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-08" ;
+    talismans-south-park-ontology-explainer:question "Is Sharon Stan's parent?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:expected "not-known" ;
+    talismans-south-park-ontology-explainer:rulesOn "inverse,symmetric,chain,domain,disjoint" ;
+    talismans-south-park-ontology-explainer:source "The open world: nothing says she is, and nothing says she is not; with every rule on, the answer stays unknown." ;
+    talismans-south-park-ontology-explainer:sortOrder 8 .
+
 # === Individuals: DisjointChecks ===
 
 talismans-south-park-ontology-explainer:Marvin-isParentOf-Randy-isSpouseOf a talismans-south-park-ontology-explainer:DisjointChecks ;
@@ -9419,17 +9517,17 @@ talismans-south-park-ontology-explainer:jsonfile-behind-folded a talismans-south
 talismans-south-park-ontology-explainer:step-label a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-label" ;
     talismans-south-park-ontology-explainer:pageTextId "step-label" ;
-    talismans-south-park-ontology-explainer:text "One town, four ways:" .
+    talismans-south-park-ontology-explainer:text "One town, two sides of one coin:" .
 
 talismans-south-park-ontology-explainer:step-1 a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-1" ;
     talismans-south-park-ontology-explainer:pageTextId "step-1" ;
-    talismans-south-park-ontology-explainer:text "1 · Talisman's explainer" .
+    talismans-south-park-ontology-explainer:text "Talisman's explainer" .
 
 talismans-south-park-ontology-explainer:step-1-hint a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-1-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "step-1-hint" ;
-    talismans-south-park-ontology-explainer:text "Talisman's page, rebuilt on the rulebook: hover a dotted value for the rule behind it." .
+    talismans-south-park-ontology-explainer:text "One side of the coin: Talisman's page, rebuilt on the rulebook. Hover a dotted value for the rule behind it." .
 
 talismans-south-park-ontology-explainer:step-2 a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-2" ;
@@ -9444,7 +9542,7 @@ talismans-south-park-ontology-explainer:step-2-hint a talismans-south-park-ontol
 talismans-south-park-ontology-explainer:step-3 a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-3" ;
     talismans-south-park-ontology-explainer:pageTextId "step-3" ;
-    talismans-south-park-ontology-explainer:text "3 · The concept form" .
+    talismans-south-park-ontology-explainer:text "1 · The concept form" .
 
 talismans-south-park-ontology-explainer:step-3-hint a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-3-hint" ;
@@ -9714,17 +9812,17 @@ talismans-south-park-ontology-explainer:jsonfile-heading-sdlaf a talismans-south
 talismans-south-park-ontology-explainer:step-4 a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-4" ;
     talismans-south-park-ontology-explainer:pageTextId "step-4" ;
-    talismans-south-park-ontology-explainer:text "4 · The town as a model" .
+    talismans-south-park-ontology-explainer:text "The town: a rulebook" .
 
 talismans-south-park-ontology-explainer:step-4-hint a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-4-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "step-4-hint" ;
-    talismans-south-park-ontology-explainer:text "The same facts as people, families and schools, with everything that follows about each." .
+    talismans-south-park-ontology-explainer:text "The other side of the coin: the same town, said only as what it is (people, families, schools), with everything that follows about each." .
 
 talismans-south-park-ontology-explainer:step-1-short a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-1-short" ;
     talismans-south-park-ontology-explainer:pageTextId "step-1-short" ;
-    talismans-south-park-ontology-explainer:text "1 · Explainer" .
+    talismans-south-park-ontology-explainer:text "Explainer" .
 
 talismans-south-park-ontology-explainer:step-2-short a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-2-short" ;
@@ -9734,12 +9832,42 @@ talismans-south-park-ontology-explainer:step-2-short a talismans-south-park-onto
 talismans-south-park-ontology-explainer:step-3-short a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-3-short" ;
     talismans-south-park-ontology-explainer:pageTextId "step-3-short" ;
-    talismans-south-park-ontology-explainer:text "3 · Concepts" .
+    talismans-south-park-ontology-explainer:text "1 · Concepts" .
 
 talismans-south-park-ontology-explainer:step-4-short a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-4-short" ;
     talismans-south-park-ontology-explainer:pageTextId "step-4-short" ;
-    talismans-south-park-ontology-explainer:text "4 · Model" .
+    talismans-south-park-ontology-explainer:text "The town" .
+
+talismans-south-park-ontology-explainer:step-5 a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-5" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-5" ;
+    talismans-south-park-ontology-explainer:text "3 · OWL and SHACL" .
+
+talismans-south-park-ontology-explainer:step-5-short a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-5-short" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-5-short" ;
+    talismans-south-park-ontology-explainer:text "3 · OWL" .
+
+talismans-south-park-ontology-explainer:step-5-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-5-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-5-hint" ;
+    talismans-south-park-ontology-explainer:text "The end of the line: the town written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes." .
+
+talismans-south-park-ontology-explainer:step-down-label a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "step-down-label" ;
+    talismans-south-park-ontology-explainer:pageTextId "step-down-label" ;
+    talismans-south-park-ontology-explainer:text "Down the line:" .
+
+talismans-south-park-ontology-explainer:flip a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "flip" ;
+    talismans-south-park-ontology-explainer:pageTextId "flip" ;
+    talismans-south-park-ontology-explainer:text "Flip" .
+
+talismans-south-park-ontology-explainer:flip-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "flip-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "flip-hint" ;
+    talismans-south-park-ontology-explainer:text "Turn the coin over: the same town, from the other side." .
 
 talismans-south-park-ontology-explainer:step-changed a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-changed" ;
@@ -9784,7 +9912,7 @@ talismans-south-park-ontology-explainer:peek-redrawn a talismans-south-park-onto
 talismans-south-park-ontology-explainer:peek-open-tab a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "peek-open-tab" ;
     talismans-south-park-ontology-explainer:pageTextId "peek-open-tab" ;
-    talismans-south-park-ontology-explainer:text "Open it as tab 1" .
+    talismans-south-park-ontology-explainer:text "Open Talisman's explainer" .
 
 talismans-south-park-ontology-explainer:back-to a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "back-to" ;
@@ -9849,7 +9977,7 @@ talismans-south-park-ontology-explainer:incomplete-note a talismans-south-park-o
 talismans-south-park-ontology-explainer:rules-added-note a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "rules-added-note" ;
     talismans-south-park-ontology-explainer:pageTextId "rules-added-note" ;
-    talismans-south-park-ontology-explainer:text "Two more rules, added by this rebuild. Her page has the five above." .
+    talismans-south-park-ontology-explainer:text "Three more rules, added by this rebuild. Her page has the five above." .
 
 talismans-south-park-ontology-explainer:focus-descendants a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "focus-descendants" ;
@@ -10693,7 +10821,7 @@ talismans-south-park-ontology-explainer:Rules-symmetric a talismans-south-park-o
     talismans-south-park-ontology-explainer:label "Symmetric" ;
     talismans-south-park-ontology-explainer:explanation "A friend link or a spouse link is true for both people." ;
     talismans-south-park-ontology-explainer:isEnabled false ;
-    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:sortOrder 3 ;
     talismans-south-park-ontology-explainer:isAddition false .
 
 talismans-south-park-ontology-explainer:Rules-chain a talismans-south-park-ontology-explainer:Rules ;
@@ -10702,7 +10830,7 @@ talismans-south-park-ontology-explainer:Rules-chain a talismans-south-park-ontol
     talismans-south-park-ontology-explainer:label "Property chain" ;
     talismans-south-park-ontology-explainer:explanation "A parent of a parent is a grandparent." ;
     talismans-south-park-ontology-explainer:isEnabled false ;
-    talismans-south-park-ontology-explainer:sortOrder 3 ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
     talismans-south-park-ontology-explainer:isAddition false .
 
 talismans-south-park-ontology-explainer:Rules-domain a talismans-south-park-ontology-explainer:Rules ;
@@ -15640,15 +15768,6 @@ talismans-south-park-ontology-explainer:isFriendOf-rel-friendOf a talismans-sout
     talismans-south-park-ontology-explainer:vocabulary talismans-south-park-ontology-explainer:rel ;
     talismans-south-park-ontology-explainer:localName "friendOf" ;
     talismans-south-park-ontology-explainer:sortOrder 16 .
-
-talismans-south-park-ontology-explainer:isAncestorOf-rel-ancestorOf a talismans-south-park-ontology-explainer:VocabularyLinks ;
-    erb:key "isAncestorOf~rel:ancestorOf" ;
-    talismans-south-park-ontology-explainer:vocabularyLinkId "isAncestorOf~rel:ancestorOf" ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
-    talismans-south-park-ontology-explainer:relation "rdfs:subPropertyOf" ;
-    talismans-south-park-ontology-explainer:vocabulary talismans-south-park-ontology-explainer:rel ;
-    talismans-south-park-ontology-explainer:localName "ancestorOf" ;
-    talismans-south-park-ontology-explainer:sortOrder 17 .
 
 talismans-south-park-ontology-explainer:hasAge-foaf-age a talismans-south-park-ontology-explainer:VocabularyLinks ;
     erb:key "hasAge~foaf:age" ;

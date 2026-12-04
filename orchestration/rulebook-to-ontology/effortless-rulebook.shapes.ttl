@@ -61,3 +61,32 @@
         sh:minCount 1 ;
         sh:message "Introduction is required"
     ] .
+
+# Each derived field's closed-world reading (formulas.py): rulebook-to-owl's rule for its formula, or a
+# SHACL Core check; each says which in the .ttl (erb:translation).
+
+@prefix a1-effortless-init-sample: <urn:effortless:a1-effortless-init-sample#> .
+@prefix a1-effortless-init-sample-shapes: <urn:effortless:a1-effortless-init-sample/shapes#> .
+@prefix erb: <https://effortlessapi.com/ns/erb#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+a1-effortless-init-sample-shapes:HelloWhos_Introduction a sh:NodeShape ;
+    sh:targetClass a1-effortless-init-sample:HelloWhos ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_HelloWhos_Introduction" ;
+        sh:construct """
+            PREFIX a1-effortless-init-sample: <urn:effortless:a1-effortless-init-sample#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this a1-effortless-init-sample:HelloWhos.Introduction ?_result .
+            }
+            WHERE {
+    $this a a1-effortless-init-sample:HelloWhos .
+    OPTIONAL { $this a1-effortless-init-sample:HelloWhos.Name ?name . OPTIONAL { ?name erb:key ?name__key . } }
+                BIND(CONCAT("Hello ", COALESCE(COALESCE(?name__key, IF(isIRI(?name), REPLACE(STR(?name), "^.*[#/]", ""), STR(?name))), ""), "!!!") AS ?_result)
+            }
+        """ ;
+    ] .

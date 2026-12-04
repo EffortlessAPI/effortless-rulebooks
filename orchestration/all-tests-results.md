@@ -2,27 +2,30 @@
 
 ## Configuration
 
-- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/rulebook-examples/traffic-ticket-contest/effortless-rulebook/traffic-ticket-contest-rulebook.json`
-- **Substrates Tested:** 2
-- **Computed Columns Tested:** 108
+- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/effortless-rulebook/effortless-rulebook.json`
+- **Substrates Tested:** 5
+- **Computed Columns Tested:** 150
 
 ## Summary by Substrate
 
 | Substrate | Passed | Failed | Total | Score | Duration | Status |
 |-----------|--------|--------|-------|-------|----------|--------|
-| effortless-python | 23685 | 0 | 23685 | 100.0% | 2s | PASS |
-| effortless-postgres | 23685 | 0 | 23685 | 100.0% | 7s | PASS |
+| effortless-typescript | 56431 | 0 | 56431 | 100.0% | 3s | PASS |
+| effortless-python | 56431 | 0 | 56431 | 100.0% | 3s | PASS |
+| effortless-xlsx | 56431 | 0 | 56431 | 100.0% | 18s | PASS |
+| effortless-owl | 56431 | 0 | 56431 | 100.0% | 24s | PASS |
+| effortless-postgres | 56431 | 0 | 56431 | 100.0% | 3m 42s | PASS |
 
 ## Overall Statistics
 
 | Metric | Value |
 |--------|-------|
-| Total Substrates | 2 |
-| Total Fields Tested | 47370 |
-| Total Passed | 47370 |
+| Total Substrates | 5 |
+| Total Fields Tested | 282155 |
+| Total Passed | 282155 |
 | Total Failed | 0 |
 | Overall Score | 100.0% |
-| Total Duration | 8s |
+| Total Duration | 4m 30s |
 
 ---
 

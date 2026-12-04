@@ -28,7 +28,7 @@
       "name",
       "count_of_firings"
     ],
-    "record_count": 7
+    "record_count": 8
   },
   "firing_kinds": {
     "primary_key": "firing_kind_id",
@@ -36,7 +36,7 @@
       "name",
       "rule_enabled"
     ],
-    "record_count": 8
+    "record_count": 9
   },
   "things": {
     "primary_key": "thing_id",
@@ -244,7 +244,7 @@
       "term_label",
       "name"
     ],
-    "record_count": 18
+    "record_count": 17
   },
   "scenarios": {
     "primary_key": "scenario_id",
@@ -267,7 +267,7 @@
     "computed_columns": [
       "name"
     ],
-    "record_count": 14
+    "record_count": 16
   },
   "node_layouts": {
     "primary_key": "node_layout_id",
@@ -288,7 +288,7 @@
     "computed_columns": [
       "name"
     ],
-    "record_count": 314
+    "record_count": 320
   },
   "engines": {
     "primary_key": "engine_id",

@@ -16,8 +16,14 @@
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark> a owl:Ontology ;
     rdfs:label "Talisman's South Park ontology explainer, with a rulebook underneath" ;
     rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook. The rulebook is a rebuild of https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/, the work of Jessica Talisman, Intentional Arrangement: this file was written from the rebuild and is not the author's own." ;
-    dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> .
+    dcterms:title "Talisman's South Park ontology explainer, with a rulebook underneath" ;
+    dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook. The rulebook is a rebuild of https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/, the work of Jessica Talisman, Intentional Arrangement: this file was written from the rebuild and is not the author's own." ;
+    dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/934012a6fff820ae> ;
+    owl:versionInfo "934012a6fff820ae" .
 
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
 dcterms:source a owl:AnnotationProperty .
 
 # Classes
@@ -76,8 +82,7 @@ southpark:isGrandparentOf a owl:ObjectProperty ;
     owl:propertyChainAxiom ( southpark:isParentOf southpark:isParentOf ) .
 
 southpark:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;
-    rdfs:label "is ancestor of" ;
-    rdfs:subPropertyOf rel:ancestorOf .
+    rdfs:label "is ancestor of" .
 
 # Terms of other vocabularies that the links above name
 
@@ -85,7 +90,6 @@ foaf:Person a owl:Class .
 schema:Person a owl:Class .
 schema:School a owl:Class .
 foaf:age a owl:DatatypeProperty .
-rel:ancestorOf a owl:ObjectProperty .
 rel:friendOf a owl:ObjectProperty .
 rel:spouseOf a owl:ObjectProperty .
 foaf:knows a owl:ObjectProperty .

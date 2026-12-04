@@ -105,6 +105,17 @@ ALTER TABLE vocabulary_links DROP CONSTRAINT IF EXISTS fk_vocabulary_links_vocab
 ALTER TABLE vocabulary_links ADD CONSTRAINT fk_vocabulary_links_vocabulary
   FOREIGN KEY (vocabulary) REFERENCES vocabularies (vocabulary_id);
 
+-- CompetencyQuestions
+ALTER TABLE competency_questions DROP CONSTRAINT IF EXISTS fk_competency_questions_subject;
+ALTER TABLE competency_questions ADD CONSTRAINT fk_competency_questions_subject
+  FOREIGN KEY (subject) REFERENCES things (thing_id);
+ALTER TABLE competency_questions DROP CONSTRAINT IF EXISTS fk_competency_questions_property;
+ALTER TABLE competency_questions ADD CONSTRAINT fk_competency_questions_property
+  FOREIGN KEY (property) REFERENCES properties (property_id);
+ALTER TABLE competency_questions DROP CONSTRAINT IF EXISTS fk_competency_questions_object;
+ALTER TABLE competency_questions ADD CONSTRAINT fk_competency_questions_object
+  FOREIGN KEY (object) REFERENCES things (thing_id);
+
 -- Scenarios
 ALTER TABLE scenarios DROP CONSTRAINT IF EXISTS fk_scenarios_graph;
 ALTER TABLE scenarios ADD CONSTRAINT fk_scenarios_graph
@@ -216,4 +227,4 @@ ALTER TABLE erb_story_dependencies DROP CONSTRAINT IF EXISTS fk_erb_story_depend
 ALTER TABLE erb_story_dependencies ADD CONSTRAINT fk_erb_story_dependencies_depends_on_story
   FOREIGN KEY (depends_on_story) REFERENCES erb_user_stories (erb_user_story_id);
 
--- 52 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- 55 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
