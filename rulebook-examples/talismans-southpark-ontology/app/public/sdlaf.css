@@ -132,6 +132,8 @@ button.face[aria-pressed="true"] .avatar { border-color: var(--fx); box-shadow: 
 .wording { color: var(--quiet); font-size: 0.86rem; }
 .chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; font-size: 0.82rem; background: var(--panel); color: var(--ink); }
 .chip small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--quiet); }
+/* a chip's mark (STATED, CONCLUDED, DEFINED) is set apart from its name by a rule, so "Person | CONCLUDED" never reads as one word (the teaser's frame review, 2026-12-04) */
+.chip > small { margin-left: 2px; padding-left: 7px; border-left: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
 button.chip { cursor: pointer; font-weight: 600; }
 .chip.stated { border: 1.5px solid var(--ink); }
 .chip.concluded { border: 1.5px dashed var(--fx); background: var(--fx-soft); color: var(--fx); font-weight: 600; }
