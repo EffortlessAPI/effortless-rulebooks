@@ -1372,6 +1372,42 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('stat-StudentCount', 'Students') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-ChildCount-one', 'Child') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-ParentCount-one', 'Parent') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-GrandchildCount-one', 'Grandchild') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-GrandparentCount-one', 'Grandparent') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-DescendantCount-one', 'Descendant') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-AncestorCount-one', 'Ancestor') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-SpouseCount-one', 'Spouse') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-FriendCount-one', 'Friend') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-SchoolCount-one', 'School') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stat-StudentCount-one', 'Student') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('count-CountOfPeople', 'in the class Person') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('count-CountOfSchools', 'in the class School') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('record-tag-current', 'in effect') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
