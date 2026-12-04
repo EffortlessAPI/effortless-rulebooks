@@ -40,6 +40,11 @@
   // A name of the rulebook as the page says it: its own PageTexts row when it has one, the name itself otherwise.
   const worded = (key, name) => V.texts[key] ?? name;
   const words = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase()).replace(/ ([A-Z])(?=[a-z])/g, (m, c) => ` ${c.toLowerCase()}`);
+  // a count's words, for one or for many: the town's PageTexts row (`<key>`, and `<key>-one` for a count of one) when it
+  // names the count, else the field's own name, its last word made singular for one ("1 stated marriage", never "1 schools")
+  const ONE = { people: 'person', children: 'child' };
+  const single = (w) => w.replace(/(\w+)$/, (m) => { const o = ONE[m.toLowerCase()]; return o ? (m[0] === m[0].toUpperCase() ? o[0].toUpperCase() + o.slice(1) : o) : m.replace(/ies$/, 'y').replace(/([^s])s$/, '$1'); });
+  const countWords = (key, name, n) => (Number(n) === 1 ? V.texts[`${key}-one`] ?? single(worded(key, name)) : worded(key, name));
   // raw: a file's bytes, sent as they are (the Excel import).
   async function api(method, url, body, raw) {
     const headers = raw ? {} : { 'content-type': 'application/json' };
@@ -476,7 +481,7 @@
     // The rest of the town's counts (the ones a rule already shows are beside that rule).
     const shown = new Set([...counted.values()].filter(Boolean).map((f) => f.name));
     $('counts').innerHTML = fields.filter((f) => f.type === 'aggregation' && w[f.name] > 0 && !shown.has(f.name))
-      .map((f) => `<li title="${esc(f.description)}"><b>${townCount(f.name, esc(w[f.name]))}</b> ${esc(countName(f).toLowerCase())}</li>`).join('');
+      .map((f) => `<li title="${esc(f.description)}"><b>${townCount(f.name, esc(w[f.name]))}</b> ${esc(countWords(`count-${f.name}`, countName(f).toLowerCase(), w[f.name]))}</li>`).join('');
 
     const credited = new Map(things().rows.map(portraitOf).filter((p) => p && p.Page).map((p) => [p.Page, p]));
     $('credits').innerHTML = [...credited.values()].map((p) => `<li><a href="${esc(p.Page)}" target="_blank" rel="noopener noreferrer" data-kind="newtab">${esc(p.DisplayName)}</a></li>`).join('');
@@ -550,7 +555,7 @@
 
     // The headline counts (ChildCount, FriendCount...); the counts behind them are under Everything known.
     const stats = t.fields.filter((f) => !f.stored && isNumber(f) && row[f.name] > 0 && /^[A-Z][a-z]+Count$/.test(f.name))
-      .map((f) => `<div title="${esc(f.description)}"><dt>${esc(worded(`stat-${f.name}`, words(f.name.replace(/Count$/, ''))))}</dt><dd>${dag(t.name, f.name, id, esc(row[f.name]))}</dd></div>`).join('');
+      .map((f) => `<div title="${esc(f.description)}"><dt>${esc(countWords(`stat-${f.name}`, words(f.name.replace(/Count$/, '')), row[f.name]))}</dt><dd>${dag(t.name, f.name, id, esc(row[f.name]))}</dd></div>`).join('');
     const clashes = clashesOf(id).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
     const choices = [...kind('link'), ...kind('record')].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('') +
       otherProps().map((op) => `<option value="other:${esc(op.id)}">${esc(op.wording)}</option>`).join('');
