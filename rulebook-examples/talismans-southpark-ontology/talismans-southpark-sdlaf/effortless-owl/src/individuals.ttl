@@ -3810,6 +3810,66 @@ south-park-ontology-in-sdlaf:stat-StudentCount a south-park-ontology-in-sdlaf:Pa
     south-park-ontology-in-sdlaf:pageTextId "stat-StudentCount" ;
     south-park-ontology-in-sdlaf:text "Students" .
 
+south-park-ontology-in-sdlaf:stat-ChildCount-one a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "stat-ChildCount-one" ;
+    south-park-ontology-in-sdlaf:pageTextId "stat-ChildCount-one" ;
+    south-park-ontology-in-sdlaf:text "Child" .
+
+south-park-ontology-in-sdlaf:stat-ParentCount-one a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "stat-ParentCount-one" ;
+    south-park-ontology-in-sdlaf:pageTextId "stat-ParentCount-one" ;
+    south-park-ontology-in-sdlaf:text "Parent" .
+
+south-park-ontology-in-sdlaf:stat-GrandchildCount-one a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "stat-GrandchildCount-one" ;
+    south-park-ontology-in-sdlaf:pageTextId "stat-GrandchildCount-one" ;
+    south-park-ontology-in-sdlaf:text "Grandchild" .
+
+south-park-ontology-in-sdlaf:stat-GrandparentCount-one a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "stat-GrandparentCount-one" ;
+    south-park-ontology-in-sdlaf:pageTextId "stat-GrandparentCount-one" ;
+    south-park-ontology-in-sdlaf:text "Grandparent" .
+
+south-park-ontology-in-sdlaf:stat-DescendantCount-one a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "stat-DescendantCount-one" ;
+    south-park-ontology-in-sdlaf:pageTextId "stat-DescendantCount-one" ;
+    south-park-ontology-in-sdlaf:text "Descendant" .
+
+south-park-ontology-in-sdlaf:stat-AncestorCount-one a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "stat-AncestorCount-one" ;
+    south-park-ontology-in-sdlaf:pageTextId "stat-AncestorCount-one" ;
+    south-park-ontology-in-sdlaf:text "Ancestor" .
+
+south-park-ontology-in-sdlaf:stat-SpouseCount-one a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "stat-SpouseCount-one" ;
+    south-park-ontology-in-sdlaf:pageTextId "stat-SpouseCount-one" ;
+    south-park-ontology-in-sdlaf:text "Spouse" .
+
+south-park-ontology-in-sdlaf:stat-FriendCount-one a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "stat-FriendCount-one" ;
+    south-park-ontology-in-sdlaf:pageTextId "stat-FriendCount-one" ;
+    south-park-ontology-in-sdlaf:text "Friend" .
+
+south-park-ontology-in-sdlaf:stat-SchoolCount-one a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "stat-SchoolCount-one" ;
+    south-park-ontology-in-sdlaf:pageTextId "stat-SchoolCount-one" ;
+    south-park-ontology-in-sdlaf:text "School" .
+
+south-park-ontology-in-sdlaf:stat-StudentCount-one a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "stat-StudentCount-one" ;
+    south-park-ontology-in-sdlaf:pageTextId "stat-StudentCount-one" ;
+    south-park-ontology-in-sdlaf:text "Student" .
+
+south-park-ontology-in-sdlaf:count-CountOfPeople a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "count-CountOfPeople" ;
+    south-park-ontology-in-sdlaf:pageTextId "count-CountOfPeople" ;
+    south-park-ontology-in-sdlaf:text "in the class Person" .
+
+south-park-ontology-in-sdlaf:count-CountOfSchools a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "count-CountOfSchools" ;
+    south-park-ontology-in-sdlaf:pageTextId "count-CountOfSchools" ;
+    south-park-ontology-in-sdlaf:text "in the class School" .
+
 south-park-ontology-in-sdlaf:record-tag-current a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "record-tag-current" ;
     south-park-ontology-in-sdlaf:pageTextId "record-tag-current" ;

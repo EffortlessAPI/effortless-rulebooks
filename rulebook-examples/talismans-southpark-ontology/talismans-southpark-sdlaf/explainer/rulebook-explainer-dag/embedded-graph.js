@@ -920,6 +920,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "stat-FriendCount", "Text": "Friends"},
       {"PageTextId": "stat-SchoolCount", "Text": "Schools"},
       {"PageTextId": "stat-StudentCount", "Text": "Students"},
+      {"PageTextId": "stat-ChildCount-one", "Text": "Child"},
+      {"PageTextId": "stat-ParentCount-one", "Text": "Parent"},
+      {"PageTextId": "stat-GrandchildCount-one", "Text": "Grandchild"},
+      {"PageTextId": "stat-GrandparentCount-one", "Text": "Grandparent"},
+      {"PageTextId": "stat-DescendantCount-one", "Text": "Descendant"},
+      {"PageTextId": "stat-AncestorCount-one", "Text": "Ancestor"},
+      {"PageTextId": "stat-SpouseCount-one", "Text": "Spouse"},
+      {"PageTextId": "stat-FriendCount-one", "Text": "Friend"},
+      {"PageTextId": "stat-SchoolCount-one", "Text": "School"},
+      {"PageTextId": "stat-StudentCount-one", "Text": "Student"},
+      {"PageTextId": "count-CountOfPeople", "Text": "in the class Person"},
+      {"PageTextId": "count-CountOfSchools", "Text": "in the class School"},
       {"PageTextId": "record-tag-current", "Text": "in effect"},
       {"PageTextId": "record-tag-replaced", "Text": "replaced"},
       {"PageTextId": "record-tag-off", "Text": "switched off"},
@@ -2926,7 +2938,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsStudent",
         "kind": "formula",
-        "rule": "An individual is considered a student if the IF of the OR of the is asserted student and the is student by domain and true.",
+        "rule": "An individual is considered a student if at least one of the following holds: the asserted student flag is set or the student by domain flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -2940,13 +2952,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is student by domain"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a student if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the asserted student flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the student by domain flag is set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Individuals.IsStudentConcluded": {
         "table": "Individuals",
         "field": "IsStudentConcluded",
         "kind": "formula",
-        "rule": "An individual is considered student-concluded if the IF of the AND of the is student by domain and the asserted student flag is not set and true.",
+        "rule": "An individual is considered student-concluded if all of the following hold: the student by domain flag is set and the asserted student flag is not set.",
         "mechanical": false,
         "refs": [
           {
@@ -2960,7 +2991,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is asserted student"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered student-concluded if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the student by domain flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the asserted student flag is not set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -3005,7 +3055,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPerson",
         "kind": "formula",
-        "rule": "An individual is considered a person if the IF of the OR of the is asserted person and the is person by subclass and true.",
+        "rule": "An individual is considered a person if at least one of the following holds: the asserted person flag is set or the person by subclass flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -3019,13 +3069,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is person by subclass"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a person if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the asserted person flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the person by subclass flag is set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Individuals.IsPersonConcluded": {
         "table": "Individuals",
         "field": "IsPersonConcluded",
         "kind": "formula",
-        "rule": "An individual is considered person-concluded if the IF of the AND of the is person by subclass and the asserted person flag is not set and true.",
+        "rule": "An individual is considered person-concluded if all of the following hold: the person by subclass flag is set and the asserted person flag is not set.",
         "mechanical": false,
         "refs": [
           {
@@ -3039,7 +3108,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is asserted person"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered person-concluded if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the person by subclass flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the asserted person flag is not set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Individuals.IsSchoolByRange": {
         "table": "Individuals",
@@ -3084,7 +3172,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsSchool",
         "kind": "formula",
-        "rule": "An individual is considered a school if the IF of the OR of the is asserted school and the is school by range and true.",
+        "rule": "An individual is considered a school if at least one of the following holds: the asserted school flag is set or the school by range flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -3098,13 +3186,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is school by range"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a school if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the asserted school flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the school by range flag is set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Individuals.IsSchoolConcluded": {
         "table": "Individuals",
         "field": "IsSchoolConcluded",
         "kind": "formula",
-        "rule": "An individual is considered school-concluded if the IF of the AND of the is school by range and the asserted school flag is not set and true.",
+        "rule": "An individual is considered school-concluded if all of the following hold: the school by range flag is set and the asserted school flag is not set.",
         "mechanical": false,
         "refs": [
           {
@@ -3118,7 +3225,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is asserted school"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered school-concluded if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the school by range flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the asserted school flag is not set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Individuals.Classes": {
         "table": "Individuals",
@@ -3525,7 +3651,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "An individual is considered a big school if the IF of the AND of the is school and the student count is greater than the big school more than and true.",
+        "rule": "An individual is considered a big school if all of the following hold: the school flag is set and the student count is greater than the big school more than.",
         "mechanical": false,
         "refs": [
           {
@@ -3544,7 +3670,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "big school more than"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a big school if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the school flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the student count is greater than the big school more than"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Individuals.BigSchoolEnrollmentCount": {
         "table": "Individuals",
@@ -3575,7 +3720,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "AttendsBigSchool",
         "kind": "formula",
-        "rule": "An individual is considered to attend a big school if the IF of the big school enrollment count is greater than 0 and true.",
+        "rule": "An individual is considered to attend a big school if the big school enrollment count is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -3590,7 +3735,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonAndSchool",
         "kind": "formula",
-        "rule": "An individual is considered a person and school if the IF of the AND of the OR of the is person and the is student and the is school and true.",
+        "rule": "An individual is considered a person and school if all of the following hold: at least one of the following holds: the person flag is set or the student flag is set and the school flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -3609,7 +3754,35 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is school"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered a person and school if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "any",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "the person flag is set"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the student flag is set"
+                    }
+                  ]
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the school flag is set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Parenthoods.Name": {
         "table": "Parenthoods",
@@ -3760,7 +3933,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Parenthoods",
         "field": "ParentOfHolds",
         "kind": "formula",
-        "rule": "A parenthood is flagged parent of holds if the IF of the OR of the is stated as parent of and the AND of the inverse is on and the is stated as child of and true.",
+        "rule": "A parenthood is flagged parent of holds if at least one of the following holds: the stated as parent of flag is set or all of the following hold: the inverse is on flag is set and the stated as child of flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -3779,13 +3952,41 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is stated as child of"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A parenthood is flagged parent of holds if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated as parent of flag is set"
+                },
+                {
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "the inverse is on flag is set"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the stated as child of flag is set"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       },
       "Parenthoods.ChildOfHolds": {
         "table": "Parenthoods",
         "field": "ChildOfHolds",
         "kind": "formula",
-        "rule": "A parenthood is flagged child of holds if the IF of the OR of the is stated as child of and the AND of the inverse is on and the is stated as parent of and true.",
+        "rule": "A parenthood is flagged child of holds if at least one of the following holds: the stated as child of flag is set or all of the following hold: the inverse is on flag is set and the stated as parent of flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -3804,13 +4005,41 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is stated as parent of"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A parenthood is flagged child of holds if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated as child of flag is set"
+                },
+                {
+                  "kind": "all",
+                  "children": [
+                    {
+                      "kind": "leaf",
+                      "text": "the inverse is on flag is set"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the stated as parent of flag is set"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       },
       "Parenthoods.ParentOfIsConcluded": {
         "table": "Parenthoods",
         "field": "ParentOfIsConcluded",
         "kind": "formula",
-        "rule": "A parenthood is flagged parent of is concluded if the IF of the AND of the parent of holds and the stated as parent of flag is not set and true.",
+        "rule": "A parenthood is flagged parent of is concluded if all of the following hold: the parent of holds flag is set and the stated as parent of flag is not set.",
         "mechanical": false,
         "refs": [
           {
@@ -3824,13 +4053,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is stated as parent of"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A parenthood is flagged parent of is concluded if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the parent of holds flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the stated as parent of flag is not set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Parenthoods.ChildOfIsConcluded": {
         "table": "Parenthoods",
         "field": "ChildOfIsConcluded",
         "kind": "formula",
-        "rule": "A parenthood is flagged child of is concluded if the IF of the AND of the child of holds and the stated as child of flag is not set and true.",
+        "rule": "A parenthood is flagged child of is concluded if all of the following hold: the child of holds flag is set and the stated as child of flag is not set.",
         "mechanical": false,
         "refs": [
           {
@@ -3844,7 +4092,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is stated as child of"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A parenthood is flagged child of is concluded if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the child of holds flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the stated as child of flag is not set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Parenthoods.ChildOfSentence": {
         "table": "Parenthoods",
@@ -4003,7 +4270,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Parenthoods",
         "field": "IsContradiction",
         "kind": "formula",
-        "rule": "A parenthood is considered a contradiction if the IF of the AND of the disjoint is on; the parent of holds; and the parent is spouse of child and true.",
+        "rule": "A parenthood is considered a contradiction if all of the following hold: the disjoint is on flag is set; the parent of holds flag is set; and the parent is spouse of child flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -4022,13 +4289,36 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "parent is spouse of child"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A parenthood is considered a contradiction if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the disjoint is on flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the parent of holds flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the parent is spouse of child flag is set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Parenthoods.IsSelfLink": {
         "table": "Parenthoods",
         "field": "IsSelfLink",
         "kind": "formula",
-        "rule": "A parenthood is considered a self link if the IF of the AND of the parent of holds and the parent is the child and true.",
+        "rule": "A parenthood is considered a self link if all of the following hold: the parent of holds flag is set and the parent is the child.",
         "mechanical": false,
         "refs": [
           {
@@ -4047,7 +4337,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "child"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A parenthood is considered a self link if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the parent of holds flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the parent is the child"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Parenthoods.ReverseRowCount": {
         "table": "Parenthoods",
@@ -4078,7 +4387,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Parenthoods",
         "field": "IsReversed",
         "kind": "formula",
-        "rule": "A parenthood is considered reversed if the IF of the AND of the parent of holds; the reverse row count is greater than 0; and the parent is not the child and true.",
+        "rule": "A parenthood is considered reversed if all of the following hold: the parent of holds flag is set; the reverse row count is greater than 0; and the parent is not the child.",
         "mechanical": false,
         "refs": [
           {
@@ -4102,7 +4411,30 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "child"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A parenthood is considered reversed if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the parent of holds flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the reverse row count is greater than 0"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the parent is not the child"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Marriages.Name": {
         "table": "Marriages",
@@ -4293,7 +4625,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Marriages",
         "field": "MirrorHolds",
         "kind": "formula",
-        "rule": "A marriage is flagged mirror holds if the IF of the OR of the symmetric is on and the reverse is stated and true.",
+        "rule": "A marriage is flagged mirror holds if at least one of the following holds: the symmetric is on flag is set or the reverse is stated flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -4307,13 +4639,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "reverse is stated"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A marriage is flagged mirror holds if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the symmetric is on flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the reverse is stated flag is set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Marriages.MirrorIsConcluded": {
         "table": "Marriages",
         "field": "MirrorIsConcluded",
         "kind": "formula",
-        "rule": "A marriage is flagged mirror is concluded if the IF of the AND of the symmetric is on and the reverse is stated flag is not set and true.",
+        "rule": "A marriage is flagged mirror is concluded if all of the following hold: the symmetric is on flag is set and the reverse is stated flag is not set.",
         "mechanical": false,
         "refs": [
           {
@@ -4327,7 +4678,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "reverse is stated"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A marriage is flagged mirror is concluded if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the symmetric is on flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the reverse is stated flag is not set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Marriages.MirrorSentence": {
         "table": "Marriages",
@@ -4353,7 +4723,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Marriages",
         "field": "IsSelfLink",
         "kind": "formula",
-        "rule": "A marriage is considered a self link if the IF of the partner a is the partner b and true.",
+        "rule": "A marriage is considered a self link if the partner a is the partner b.",
         "mechanical": false,
         "refs": [
           {
@@ -4558,7 +4928,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Friendships",
         "field": "MirrorHolds",
         "kind": "formula",
-        "rule": "A friendship is flagged mirror holds if the IF of the OR of the symmetric is on and the reverse is stated and true.",
+        "rule": "A friendship is flagged mirror holds if at least one of the following holds: the symmetric is on flag is set or the reverse is stated flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -4572,13 +4942,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "reverse is stated"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A friendship is flagged mirror holds if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the symmetric is on flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the reverse is stated flag is set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Friendships.MirrorIsConcluded": {
         "table": "Friendships",
         "field": "MirrorIsConcluded",
         "kind": "formula",
-        "rule": "A friendship is flagged mirror is concluded if the IF of the AND of the symmetric is on and the reverse is stated flag is not set and true.",
+        "rule": "A friendship is flagged mirror is concluded if all of the following hold: the symmetric is on flag is set and the reverse is stated flag is not set.",
         "mechanical": false,
         "refs": [
           {
@@ -4592,7 +4981,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "reverse is stated"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A friendship is flagged mirror is concluded if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the symmetric is on flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the reverse is stated flag is not set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Friendships.MirrorSentence": {
         "table": "Friendships",
@@ -4618,7 +5026,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Friendships",
         "field": "IsSelfLink",
         "kind": "formula",
-        "rule": "A friendship is considered a self link if the IF of the friend a is the friend b and true.",
+        "rule": "A friendship is considered a self link if the friend a is the friend b.",
         "mechanical": false,
         "refs": [
           {
@@ -5059,7 +5467,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Grandparenthoods",
         "field": "Holds",
         "kind": "formula",
-        "rule": "A grandparenthood is considered to hold if the IF of the AND of the links; the chain is on; the upper holds; and the lower holds and true.",
+        "rule": "A grandparenthood is considered to hold if all of the following hold: the links flag is set; the chain is on flag is set; the upper holds flag is set; and the lower holds flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -5083,7 +5491,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "lower holds"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A grandparenthood is considered to hold if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the links flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the chain is on flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the upper holds flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the lower holds flag is set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Grandparenthoods.HoldsUnit": {
         "table": "Grandparenthoods",
@@ -5188,7 +5623,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Grandparenthoods",
         "field": "IsConcluded",
         "kind": "formula",
-        "rule": "A grandparenthood is considered concluded if the IF of the AND of the holds and the path number is the first holding path and true.",
+        "rule": "A grandparenthood is considered concluded if all of the following hold: the holds flag is set and the path number is the first holding path.",
         "mechanical": false,
         "refs": [
           {
@@ -5207,7 +5642,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "first holding path"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A grandparenthood is considered concluded if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the holds flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the path number is the first holding path"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Ancestries.Name": {
         "table": "Ancestries",
@@ -5392,7 +5846,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Ancestries",
         "field": "HoldsDirectly",
         "kind": "formula",
-        "rule": "An ancestry is considered to hold a directly if the IF of the OR of the is stated and the follows from parenthood and true.",
+        "rule": "An ancestry is considered to hold a directly if at least one of the following holds: the stated flag is set or the follows from parenthood flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -5406,7 +5860,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "follows from parenthood"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An ancestry is considered to hold a directly if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the follows from parenthood flag is set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Ancestries.CountOfPathsInRound1": {
         "table": "Ancestries",
@@ -5437,7 +5910,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Ancestries",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "An ancestry is considered to hold an after round1 if the IF of the OR of the holds directly and the count of paths in round1 is greater than 0 and true.",
+        "rule": "An ancestry is considered to hold an after round1 if at least one of the following holds: the holds directly flag is set or the count of paths in round1 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -5451,7 +5924,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of paths in round1"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An ancestry is considered to hold an after round1 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the holds directly flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of paths in round1 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Ancestries.CountOfPathsInRound2": {
         "table": "Ancestries",
@@ -5482,7 +5974,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Ancestries",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "An ancestry is considered to hold an after round2 if the IF of the OR of the holds after round1 and the count of paths in round2 is greater than 0 and true.",
+        "rule": "An ancestry is considered to hold an after round2 if at least one of the following holds: the holds after round1 flag is set or the count of paths in round2 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -5496,7 +5988,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of paths in round2"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An ancestry is considered to hold an after round2 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the holds after round1 flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of paths in round2 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Ancestries.CountOfPathsInRound3": {
         "table": "Ancestries",
@@ -5527,7 +6038,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Ancestries",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "An ancestry is considered to hold an after round3 if the IF of the OR of the holds after round2 and the count of paths in round3 is greater than 0 and true.",
+        "rule": "An ancestry is considered to hold an after round3 if at least one of the following holds: the holds after round2 flag is set or the count of paths in round3 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -5541,7 +6052,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of paths in round3"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An ancestry is considered to hold an after round3 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the holds after round2 flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of paths in round3 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Ancestries.CountOfPathsInRound4": {
         "table": "Ancestries",
@@ -5572,7 +6102,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Ancestries",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "An ancestry is considered to hold an after round4 if the IF of the OR of the holds after round3 and the count of paths in round4 is greater than 0 and true.",
+        "rule": "An ancestry is considered to hold an after round4 if at least one of the following holds: the holds after round3 flag is set or the count of paths in round4 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -5586,7 +6116,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of paths in round4"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An ancestry is considered to hold an after round4 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the holds after round3 flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of paths in round4 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Ancestries.CountOfPathsInRound5": {
         "table": "Ancestries",
@@ -5617,7 +6166,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Ancestries",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "An ancestry is considered to hold an after round5 if the IF of the OR of the holds after round4 and the count of paths in round5 is greater than 0 and true.",
+        "rule": "An ancestry is considered to hold an after round5 if at least one of the following holds: the holds after round4 flag is set or the count of paths in round5 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -5631,7 +6180,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of paths in round5"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An ancestry is considered to hold an after round5 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the holds after round4 flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of paths in round5 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Ancestries.CountOfPathsInRound6": {
         "table": "Ancestries",
@@ -5662,7 +6230,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Ancestries",
         "field": "HoldsAfterRound6",
         "kind": "formula",
-        "rule": "An ancestry is considered to hold an after round6 if the IF of the OR of the holds after round5 and the count of paths in round6 is greater than 0 and true.",
+        "rule": "An ancestry is considered to hold an after round6 if at least one of the following holds: the holds after round5 flag is set or the count of paths in round6 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -5676,13 +6244,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of paths in round6"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An ancestry is considered to hold an after round6 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the holds after round5 flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of paths in round6 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Ancestries.Holds": {
         "table": "Ancestries",
         "field": "Holds",
         "kind": "formula",
-        "rule": "An ancestry is considered to hold if the IF of the holds after round6 and true.",
+        "rule": "An ancestry is considered to hold only if the ancestry is considered to hold an after round6.",
         "mechanical": false,
         "refs": [
           {
@@ -5697,7 +6284,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Ancestries",
         "field": "IsConcluded",
         "kind": "formula",
-        "rule": "An ancestry is considered concluded if the IF of the AND of the holds and the stated flag is not set and true.",
+        "rule": "An ancestry is considered concluded if all of the following hold: the holds flag is set and the stated flag is not set.",
         "mechanical": false,
         "refs": [
           {
@@ -5711,13 +6298,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is stated"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An ancestry is considered concluded if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the holds flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the stated flag is not set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Ancestries.IsConcludedFromParenthood": {
         "table": "Ancestries",
         "field": "IsConcludedFromParenthood",
         "kind": "formula",
-        "rule": "An ancestry is considered a concluded from parenthood if the IF of the AND of the is concluded and the follows from parenthood and true.",
+        "rule": "An ancestry is considered a concluded from parenthood if all of the following hold: the concluded flag is set and the follows from parenthood flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -5731,13 +6337,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "follows from parenthood"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An ancestry is considered a concluded from parenthood if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the concluded flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the follows from parenthood flag is set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Ancestries.IsConcludedThroughOthers": {
         "table": "Ancestries",
         "field": "IsConcludedThroughOthers",
         "kind": "formula",
-        "rule": "An ancestry is considered a concluded through others if the IF of the AND of the is concluded and the follows from parenthood flag is not set and true.",
+        "rule": "An ancestry is considered a concluded through others if all of the following hold: the concluded flag is set and the follows from parenthood flag is not set.",
         "mechanical": false,
         "refs": [
           {
@@ -5751,7 +6376,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "follows from parenthood"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "An ancestry is considered a concluded through others if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the concluded flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the follows from parenthood flag is not set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Ancestries.CountOfPendingPaths": {
         "table": "Ancestries",
@@ -7009,7 +7653,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "OtherProperties",
         "field": "ValueIsIndividual",
         "kind": "formula",
-        "rule": "An other property is flagged value is individual if the IF of the property kind is “object” and true.",
+        "rule": "An other property is flagged value is individual if the property kind is “object”.",
         "mechanical": false,
         "refs": [
           {
@@ -7186,4 +7830,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "514ac780b4928a19" };
+}, stamp: "9fa0118e05b6aae6" };

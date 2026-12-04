@@ -6723,6 +6723,54 @@
         "Text": "Students"
       },
       {
+        "PageTextId": "stat-ChildCount-one",
+        "Text": "Child"
+      },
+      {
+        "PageTextId": "stat-ParentCount-one",
+        "Text": "Parent"
+      },
+      {
+        "PageTextId": "stat-GrandchildCount-one",
+        "Text": "Grandchild"
+      },
+      {
+        "PageTextId": "stat-GrandparentCount-one",
+        "Text": "Grandparent"
+      },
+      {
+        "PageTextId": "stat-DescendantCount-one",
+        "Text": "Descendant"
+      },
+      {
+        "PageTextId": "stat-AncestorCount-one",
+        "Text": "Ancestor"
+      },
+      {
+        "PageTextId": "stat-SpouseCount-one",
+        "Text": "Spouse"
+      },
+      {
+        "PageTextId": "stat-FriendCount-one",
+        "Text": "Friend"
+      },
+      {
+        "PageTextId": "stat-SchoolCount-one",
+        "Text": "School"
+      },
+      {
+        "PageTextId": "stat-StudentCount-one",
+        "Text": "Student"
+      },
+      {
+        "PageTextId": "count-CountOfPeople",
+        "Text": "in the class Person"
+      },
+      {
+        "PageTextId": "count-CountOfSchools",
+        "Text": "in the class School"
+      },
+      {
         "PageTextId": "record-tag-current",
         "Text": "in effect"
       },
