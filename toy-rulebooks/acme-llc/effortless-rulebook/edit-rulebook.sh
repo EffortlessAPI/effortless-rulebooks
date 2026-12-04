@@ -20,13 +20,88 @@ EXTERNAL_SRC_MOUNTED=
 EXTERNAL_SRC_HOST_PATH=""
 ENABLE_MODULES="false"
 RULEBOOK_SELF_UPDATE_PATH="acme-llc-rulebook.json"
-EDITOR_RUNTIME_VERSION="2026.11.27.1442"
+EDITOR_RUNTIME_VERSION="2026.12.3.1759"
+
+# The project this rulebook belongs to: the nearest effortless.json above this
+# folder. The self-update below reads the editor's published version from it, and
+# the editor is shown the project (mounted read-only at /app/project, or
+# PROJECT_DIR without Docker) so it builds its database with the project's own
+# Postgres parameters (memo_fields, ...): carry_project_build_params in the
+# entrypoint. PROJECT_RULEBOOK is where this rulebook is inside the project, as
+# the project's steps' -i name it.
+PROJECT_SEARCH_DIR="$(pwd -P)"
+PROJECT_FILE=""
+while [ "$PROJECT_SEARCH_DIR" != "/" ]; do
+  if [ -f "$PROJECT_SEARCH_DIR/effortless.json" ]; then
+    PROJECT_FILE="$PROJECT_SEARCH_DIR/effortless.json"
+    break
+  fi
+  PROJECT_SEARCH_DIR="$(dirname "$PROJECT_SEARCH_DIR")"
+done
+PROJECT_ROOT=""
+PROJECT_RULEBOOK=""
+if [ -n "$PROJECT_FILE" ]; then
+  PROJECT_ROOT="$(dirname "$PROJECT_FILE")"
+  PROJECT_RULEBOOK="$(pwd -P)/$RULEBOOK_SELF_UPDATE_PATH"
+  PROJECT_RULEBOOK="${PROJECT_RULEBOOK#"$PROJECT_ROOT"/}"
+fi
 
 # The launcher is the OUTER half of the editor and therefore cannot rely on the
 # container's inner `effortless -upgradeAll`. Update and regenerate this runtime
 # from the published head before Docker starts, then re-exec the newly written
 # launcher exactly once. This makes "stop it and start it again" sufficient to
 # pick up both editor fixes and inner pipeline-tool updates.
+# --host: the same editor without Docker, run here as this user. A machine with no Docker (a
+# published site, where the app runs as `node`) runs each of its rulebooks' editors this way, side
+# by side. It runs the files this launcher sits beside (docker/), as they are: no update from the
+# catalog first, since a release runs what it carries. Each editor keeps its Postgres cluster, its
+# build and its state in a folder of its own (EDITOR_HOST_DIR, by default one per rulebook folder
+# under the system's temp folder) and listens where it is told: RULEBOOK_EDITOR_UI_PORT (the page
+# people open), RULEBOOK_EDITOR_API_PORT, RULEBOOK_EDITOR_PG_PORT and RULEBOOK_EDITOR_VITE_PORT
+# (the portal's dev server, behind the UI port), and under EDITOR_BASE_PATH when several editors
+# are served behind one address (/editor/<form>/). It needs what the editor image has: Postgres,
+# psql, curl, inotifywait, fuser, setsid and the effortless CLI.
+if [ "${1:-}" = "--host" ]; then
+  for HOST_COMMAND in effortless psql curl inotifywait fuser setsid node npm; do
+    if ! command -v "$HOST_COMMAND" >/dev/null 2>&1; then
+      echo "ERROR: the rulebook editor without Docker needs '$HOST_COMMAND', which is not on this machine's PATH." >&2
+      exit 1
+    fi
+  done
+  for HOST_PORT_NAME in RULEBOOK_EDITOR_UI_PORT RULEBOOK_EDITOR_API_PORT RULEBOOK_EDITOR_PG_PORT RULEBOOK_EDITOR_VITE_PORT; do
+    HOST_PORT_VALUE="${!HOST_PORT_NAME:-}"
+    if ! [[ "$HOST_PORT_VALUE" =~ ^[0-9]+$ ]]; then
+      echo "ERROR: the rulebook editor without Docker listens on the ports it is given: set $HOST_PORT_NAME (got '$HOST_PORT_VALUE')." >&2
+      exit 1
+    fi
+  done
+  HERE="$(pwd -P)"
+  RUNTIME_DIR="$HERE/$(dirname "$DOCKERFILE_PATH")"
+  HOST_DIR="${EDITOR_HOST_DIR:-${TMPDIR:-/tmp}/effortless-rulebook-editor-$(printf '%s' "$HERE" | cksum | awk '{print $1}')}"
+  HOST_DIR="${HOST_DIR%/}"
+  if [[ "$HOST_DIR" =~ [[:space:]] ]]; then
+    echo "ERROR: the editor's folder may not contain a space: '$HOST_DIR' (set EDITOR_HOST_DIR)." >&2
+    exit 1
+  fi
+  mkdir -p "$HOST_DIR/home" "$HOST_DIR/state"
+  # What the image has at /app: the rulebook's folder (mounted there), the boot server and the seed pipeline.
+  ln -sfn "$HERE" "$HOST_DIR/home/effortless-rulebook"
+  ln -sfn "$RUNTIME_DIR/boot-server.js" "$HOST_DIR/home/boot-server.js"
+  ln -sfn "$RUNTIME_DIR/effortless.editor.json" "$HOST_DIR/home/effortless.editor.json.seed"
+  export EDITOR_HOME="$HOST_DIR/home" EDITOR_STATE="$HOST_DIR/state"
+  export EDITOR_UI_PORT="$RULEBOOK_EDITOR_UI_PORT" EDITOR_API_PORT="$RULEBOOK_EDITOR_API_PORT"
+  export EDITOR_PG_PORT="$RULEBOOK_EDITOR_PG_PORT" EDITOR_VITE_PORT="$RULEBOOK_EDITOR_VITE_PORT"
+  export RULEBOOK_FILENAME="$RULEBOOK_SELF_UPDATE_PATH" ENABLE_MODULES
+  if [ -n "$PROJECT_ROOT" ]; then
+    export PROJECT_DIR="$PROJECT_ROOT" PROJECT_RULEBOOK
+  fi
+  echo "effortless-rulebook-editor without Docker, in $HOST_DIR"
+  echo "  UI:   http://localhost:$EDITOR_UI_PORT${EDITOR_BASE_PATH:-/}"
+  echo "  API:  http://localhost:$EDITOR_API_PORT/api/state"
+  echo "  PG:   postgresql://postgres:postgres@localhost:$EDITOR_PG_PORT/effortless-rulebook"
+  exec bash "$RUNTIME_DIR/container-entrypoint.sh"
+fi
+
 if [ "${EFFORTLESS_EDITOR_LAUNCHER_CURRENT:-}" != "1" ]; then
   if ! command -v effortless >/dev/null 2>&1; then
     echo "ERROR: the effortless CLI is required to update the rulebook editor before launch." >&2
@@ -35,15 +110,6 @@ if [ "${EFFORTLESS_EDITOR_LAUNCHER_CURRENT:-}" != "1" ]; then
   echo "Updating effortless-rulebook-editor to the published head..."
   effortless effortless-rulebook-editor -upgrade
 
-  PROJECT_SEARCH_DIR="$(pwd -P)"
-  PROJECT_FILE=""
-  while [ "$PROJECT_SEARCH_DIR" != "/" ]; do
-    if [ -f "$PROJECT_SEARCH_DIR/effortless.json" ]; then
-      PROJECT_FILE="$PROJECT_SEARCH_DIR/effortless.json"
-      break
-    fi
-    PROJECT_SEARCH_DIR="$(dirname "$PROJECT_SEARCH_DIR")"
-  done
   if [ -z "$PROJECT_FILE" ]; then
     echo "ERROR: no effortless.json found above $(pwd -P) after editor upgrade." >&2
     exit 1
@@ -255,6 +321,14 @@ DOCKER_RUN_ARGS=(
   -e "RULEBOOK_FILENAME=$RULEBOOK_SELF_UPDATE_PATH"
   -e "ENABLE_MODULES=$ENABLE_MODULES"
 )
+
+# The project, read-only at /app/project (as Loops mounts it): the editor reads
+# the project's own effortless.json from it (its Postgres parameters) and never
+# writes there.
+if [ -n "$PROJECT_ROOT" ]; then
+  DOCKER_RUN_ARGS+=( -v "$(to_native_path "$PROJECT_ROOT"):/app/project:ro" )
+  DOCKER_RUN_ARGS+=( -e "PROJECT_RULEBOOK=$PROJECT_RULEBOOK" )
+fi
 
 # Second bind-mount: only when -p pathToExternalSrc=... was passed at
 # generation time. Otherwise the container keeps ALL of its scratch/

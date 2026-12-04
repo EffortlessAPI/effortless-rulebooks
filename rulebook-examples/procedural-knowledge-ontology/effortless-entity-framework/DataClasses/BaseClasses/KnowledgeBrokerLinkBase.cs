@@ -29,7 +29,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), __r => F.Of(__r.EvaluationContextId)))); set { }
         }
 
         // Formula DaysSinceConsulted (rulebook: =DATETIME_DIFF({{AsOfInstant}}, {{LastConsultedAt}}, "days"))
@@ -50,7 +50,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? BrokerIsStillEngaged
         {
-            get => F.AsBool(F.Memo(this, "BrokerIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.Broker), __r => F.Of(__r.IsStillEngaged)))); set { }
+            get => F.AsBool(F.Memo(this, "BrokerIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.Broker), __r => F.Of(__r.IsStillEngaged), __r => F.Of(__r.AgentId)))); set { }
         }
 
         // Formula IsAtRiskReliance (rulebook: =AND({{IsActiveReliance}}, NOT({{BrokerIsStillEngaged}})))
@@ -79,7 +79,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? PointedHolder
         {
-            get => F.AsString(F.Memo(this, "PointedHolder", () => F.Lookup<KnowHowCarrier>(this, "KnowHowCarriers", "KnowHowCarrierId", __c => __c.KnowHowCarriers, __r => F.Of(__r.KnowHowCarrierId), F.Of(this.PointsToKnowHow), __r => F.Of(__r.HolderAgent)))); set { }
+            get => F.AsString(F.Memo(this, "PointedHolder", () => F.Lookup<KnowHowCarrier>(this, "KnowHowCarriers", "KnowHowCarrierId", __c => __c.KnowHowCarriers, __r => F.Of(__r.KnowHowCarrierId), F.Of(this.PointsToKnowHow), __r => F.Of(__r.HolderAgent), __r => F.Of(__r.KnowHowCarrierId)))); set { }
         }
 
         // Formula LocatesOtherHolder (rulebook: =AND({{PointsToKnowHow}} <> "", {{PointedHolder}} <> "", {{PointedHolder}} <> {{Broker}}))

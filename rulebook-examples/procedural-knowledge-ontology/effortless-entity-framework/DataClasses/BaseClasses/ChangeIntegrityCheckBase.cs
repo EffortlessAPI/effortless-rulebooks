@@ -28,7 +28,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? CheckerKind
         {
-            get => F.AsString(F.Memo(this, "CheckerKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CheckedByAgent), __r => F.Of(__r.AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "CheckerKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CheckedByAgent), __r => F.Of(__r.AgentKind), __r => F.Of(__r.AgentId)))); set { }
         }
 
         public DateTimeOffset? CheckedAt { get; set; }

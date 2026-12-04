@@ -31,14 +31,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? AttributedArtifactCount
         {
-            get => F.AsInt(F.Memo(this, "AttributedArtifactCount", () => F.Integer(F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CurrentAgent), __r => F.Of(__r.AttributedArtifactCount))))); set { }
+            get => F.AsInt(F.Memo(this, "AttributedArtifactCount", () => F.Integer(F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CurrentAgent), __r => F.Of(__r.AttributedArtifactCount), __r => F.Of(__r.AgentId))))); set { }
         }
 
         // Formula TraversedDownstreamStepCount (rulebook: =INDEX(Agents!{{ArtifactBlastRadiusStepCount}}, MATCH({{CurrentAgent}}, Agents!{{AgentId}}, 0)))
         [NotMapped]
         public int? TraversedDownstreamStepCount
         {
-            get => F.AsInt(F.Memo(this, "TraversedDownstreamStepCount", () => F.Integer(F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CurrentAgent), __r => F.Of(__r.ArtifactBlastRadiusStepCount))))); set { }
+            get => F.AsInt(F.Memo(this, "TraversedDownstreamStepCount", () => F.Integer(F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CurrentAgent), __r => F.Of(__r.ArtifactBlastRadiusStepCount), __r => F.Of(__r.AgentId))))); set { }
         }
 
         // Formula MissedTraversedImpact (rulebook: ={{ListedAffectedStepCount}} < {{TraversedDownstreamStepCount}})

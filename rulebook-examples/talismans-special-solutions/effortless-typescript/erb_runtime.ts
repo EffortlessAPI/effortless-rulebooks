@@ -708,9 +708,10 @@ function countOperand(v: Value, fn: string): number {
   return Math.trunc(v.n);
 }
 
-export function erbLower(v: Value): Value { return vS(textOperand(v, "LOWER").toLowerCase()); }
-export function erbUpper(v: Value): Value { return vS(textOperand(v, "UPPER").toUpperCase()); }
-export function erbTrim(v: Value): Value { return vS(textOperand(v, "TRIM").replace(/^ +| +$/g, "")); }
+// LOWER, UPPER and TRIM of a blank are blank, as in the oracle (LOWER(NULL) is NULL) and erb_trim; they read "".
+export function erbLower(v: Value): Value { return v.k === KNull ? Null : vS(textOperand(v, "LOWER").toLowerCase()); }
+export function erbUpper(v: Value): Value { return v.k === KNull ? Null : vS(textOperand(v, "UPPER").toUpperCase()); }
+export function erbTrim(v: Value): Value { return v.k === KNull ? Null : vS(textOperand(v, "TRIM").replace(/^ +| +$/g, "")); }
 export function erbLen(v: Value): Value { return vI(Array.from(textOperand(v, "LEN")).length); }
 
 /** Clamps like a Python slice with non-negative-normalised bounds. */
@@ -873,6 +874,22 @@ export function erbDatevalue(v: Value): Value {
   const date = found ? parseDateOnly(found[1]) : null;
   if (!date) return fail(`DATEVALUE: invalid input syntax for type date: ${pyRepr(v)}`);
   return vT(date);
+}
+
+/** DATE(year, month, day): (MAKE_DATE(TRUNC(y), 1, 1) + (TRUNC(m) - 1) months + (TRUNC(d) - 1)
+ *  days)::date. Each part is truncated toward zero, and a month or day outside its range rolls
+ *  over, as in Excel: DATE(2024, 13, 1) is 2025-01-01 and DATE(2024, 3, 0) is 2024-02-29. A blank
+ *  part, or one that is not a number, makes the date blank. */
+export function erbDate(year: Value, month: Value, day: Value): Value {
+  const parts: number[] = [];
+  for (const v of [year, month, day]) {
+    const n = toNumber(v);
+    if (!n || !Number.isFinite(n.n)) return Null;
+    parts.push(Math.trunc(n.n));
+  }
+  const [y, m, d] = parts;
+  // makeTime sets the year, then the month, then the day, rolling each over in turn.
+  return vT(makeTime(y, m, d, 0, 0, 0, 0, 0));
 }
 
 /** (a, b) as instants when one is a date or timestamp a formula computed and the other
@@ -1183,6 +1200,8 @@ export interface LookupSpec {
   ret?: string;
   key?: string;
   match?: string;
+  /** The target's key, when `match` is another column: several matches give the first in its order. */
+  order?: string;
   error?: string;
 }
 
@@ -1314,6 +1333,22 @@ interface TableRows {
   get(row: Row, field: string): Value;
 }
 
+/** Two texts by code point, as Postgres COLLATE "C" orders them; a missing one last. */
+function byCodePoint(a: string | null, b: string | null): number {
+  if (a === null || b === null) return a === b ? 0 : a === null ? 1 : -1;
+  const x = Array.from(a), y = Array.from(b);
+  for (let i = 0; i < x.length && i < y.length; i++) {
+    const d = (x[i] as string).codePointAt(0)! - (y[i] as string).codePointAt(0)!;
+    if (d !== 0) return d;
+  }
+  return x.length - y.length;
+}
+
+/** A blank MATCH key, or a blank match value, matches nothing (NULL = NULL is never true). */
+function isBlankMatch(v: Value): boolean {
+  return v.k === KNull || (v.k === KStr && v.s === "");
+}
+
 class Dataset {
   readonly byFile = new Map<string, TableSpec>();
   readonly rows = new Map<string, Row[]>();
@@ -1359,16 +1394,32 @@ class Dataset {
    *  for the call. */
   private readonly lookupIndexes = new Map<string, Map<string, Row>>();
 
-  lookupIndex(file: string, match: string, target: TableRows): Map<string, Row> {
+  /**
+   * The rows of a lookup's target by their match value. MATCH on a column that is not the key takes the first
+   * match in the order of the target's key (`order`), as text by code point, and a blank match value matches
+   * nothing (docs/ERB-BUILD-PARAMETERS.md, fixed rules, 2026-12-03: the oracle's ORDER BY key COLLATE "C"
+   * LIMIT 1). Until then the last row listed won.
+   */
+  lookupIndex(file: string, match: string, target: TableRows, order?: string): Map<string, Row> {
     const spec = this.closures.has(file) ? undefined : this.byFile.get(file);
     const kept = spec !== undefined && spec.stored.includes(match) ? `${file}.${match}` : null;
     const known = kept === null ? undefined : this.lookupIndexes.get(kept);
     if (known) return known;
     const index = new Map<string, Row>();
-    for (const t of target.rows) {
+    let rows = target.rows;
+    if (order) {
+      const text = new Map<Row, string | null>();
+      for (const row of rows) {
+        const v = target.get(row, order);
+        text.set(row, v.k === KNull ? null : erbText(v).s);
+      }
+      rows = [...rows].sort((a, b) => byCodePoint(text.get(a) as string | null, text.get(b) as string | null));
+    }
+    for (const t of rows) {
       const pk = target.get(t, match);
-      if (pk.k === KNull) continue;
-      index.set(lookupKey(pk), t);
+      if (isBlankMatch(pk)) continue;
+      const k = lookupKey(pk);
+      if (!index.has(k)) index.set(k, t);
     }
     if (kept !== null) this.lookupIndexes.set(kept, index);
     return index;
@@ -1387,7 +1438,7 @@ class Dataset {
     }
     try {
       const target = this.tableRows(lookup.target as string);
-      const index = this.lookupIndex(lookup.target as string, lookup.match as string, target);
+      const index = this.lookupIndex(lookup.target as string, lookup.match as string, target, lookup.order);
       const ret = lookup.ret as string;
       // A lookup whose link is empty, or names no row, is BLANK (docs/ERB-BUILD-PARAMETERS.md, fixed
       // rules, 2026-12-02). Until then it rendered "the blank-join value": the target field's formula
@@ -1395,7 +1446,7 @@ class Dataset {
       const get = this.accessor(owner);
       for (const r of rows) {
         const key = get(r, lookup.key as string);
-        const found = key.k !== KNull ? index.get(lookupKey(key)) : undefined;
+        const found = !isBlankMatch(key) ? index.get(lookupKey(key)) : undefined;
         this.set(owner, r, lookup.field, found === undefined ? Null : target.get(found, ret));
       }
     } catch (e) {

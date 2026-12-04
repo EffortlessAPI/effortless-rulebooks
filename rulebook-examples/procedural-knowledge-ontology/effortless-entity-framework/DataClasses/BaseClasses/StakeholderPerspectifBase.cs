@@ -29,7 +29,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? SourceMaterialKind
         {
-            get => F.AsString(F.Memo(this, "SourceMaterialKind", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.MaterialKind)))); set { }
+            get => F.AsString(F.Memo(this, "SourceMaterialKind", () => F.Lookup<CollectedSourceMaterial>(this, "CollectedSourceMaterials", "CollectedSourceMaterialId", __c => __c.CollectedSourceMaterials, __r => F.Of(__r.CollectedSourceMaterialId), F.Of(this.SourceMaterial), __r => F.Of(__r.MaterialKind), __r => F.Of(__r.CollectedSourceMaterialId)))); set { }
         }
 
         // Formula ConflictPartnerCount (rulebook: =COUNTIFS(StakeholderPerspectives!{{ConflictsWithPerspective}}, {{StakeholderPerspectiveId}}))

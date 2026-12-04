@@ -46,7 +46,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? PrincipalIsAdmin
         {
-            get => F.AsBool(F.Memo(this, "PrincipalIsAdmin", () => F.Lookup<AccessPrincipal>(this, "AccessPrincipals", "AccessPrincipalId", __c => __c.AccessPrincipals, __r => F.Of(__r.AccessPrincipalId), F.Of(this.Principal), __r => F.Of(__r.IsAdministrator)))); set { }
+            get => F.AsBool(F.Memo(this, "PrincipalIsAdmin", () => F.Lookup<AccessPrincipal>(this, "AccessPrincipals", "AccessPrincipalId", __c => __c.AccessPrincipals, __r => F.Of(__r.AccessPrincipalId), F.Of(this.Principal), __r => F.Of(__r.IsAdministrator), __r => F.Of(__r.AccessPrincipalId)))); set { }
         }
 
         // Formula IsUnrestrictedNonAdminGrant (rulebook: =AND({{IsUnrestricted}}, NOT({{PrincipalIsAdmin}})))

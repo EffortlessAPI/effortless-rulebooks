@@ -29,35 +29,35 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? SystemAudience
         {
-            get => F.AsString(F.Memo(this, "SystemAudience", () => F.Lookup<KnowledgeConsumerSystem>(this, "KnowledgeConsumerSystems", "KnowledgeConsumerSystemId", __c => __c.KnowledgeConsumerSystems, __r => F.Of(__r.KnowledgeConsumerSystemId), F.Of(this.ConsumerSystem), __r => F.Of(__r.Audience)))); set { }
+            get => F.AsString(F.Memo(this, "SystemAudience", () => F.Lookup<KnowledgeConsumerSystem>(this, "KnowledgeConsumerSystems", "KnowledgeConsumerSystemId", __c => __c.KnowledgeConsumerSystems, __r => F.Of(__r.KnowledgeConsumerSystemId), F.Of(this.ConsumerSystem), __r => F.Of(__r.Audience), __r => F.Of(__r.KnowledgeConsumerSystemId)))); set { }
         }
 
         // Formula LoadedProcedure (rulebook: =INDEX(ProcedureVersions!{{Procedure}}, MATCH({{LoadedVersion}}, ProcedureVersions!{{ProcedureVersionId}}, 0)))
         [NotMapped]
         public string? LoadedProcedure
         {
-            get => F.AsString(F.Memo(this, "LoadedProcedure", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.LoadedVersion), __r => F.Of(__r.Procedure)))); set { }
+            get => F.AsString(F.Memo(this, "LoadedProcedure", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.LoadedVersion), __r => F.Of(__r.Procedure), __r => F.Of(__r.ProcedureVersionId)))); set { }
         }
 
         // Formula CanonicalVersion (rulebook: =INDEX(Procedures!{{CurrentVersionKey}}, MATCH({{LoadedProcedure}}, Procedures!{{ProcedureId}}, 0)))
         [NotMapped]
         public string? CanonicalVersion
         {
-            get => F.AsString(F.Memo(this, "CanonicalVersion", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.LoadedProcedure), __r => F.Of(__r.CurrentVersionKey)))); set { }
+            get => F.AsString(F.Memo(this, "CanonicalVersion", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.LoadedProcedure), __r => F.Of(__r.CurrentVersionKey), __r => F.Of(__r.ProcedureId)))); set { }
         }
 
         // Formula CanonicalVersionModifiedAt (rulebook: =INDEX(ProcedureVersions!{{ModifiedAt}}, MATCH({{CanonicalVersion}}, ProcedureVersions!{{ProcedureVersionId}}, 0)))
         [NotMapped]
         public DateTimeOffset? CanonicalVersionModifiedAt
         {
-            get => F.AsDateTime(F.Memo(this, "CanonicalVersionModifiedAt", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.CanonicalVersion), __r => F.Of(__r.ModifiedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "CanonicalVersionModifiedAt", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.CanonicalVersion), __r => F.Of(__r.ModifiedAt), __r => F.Of(__r.ProcedureVersionId)))); set { }
         }
 
         // Formula LoadedVersionCreator (rulebook: =INDEX(ProcedureVersions!{{CreatedByAgent}}, MATCH({{LoadedVersion}}, ProcedureVersions!{{ProcedureVersionId}}, 0)))
         [NotMapped]
         public string? LoadedVersionCreator
         {
-            get => F.AsString(F.Memo(this, "LoadedVersionCreator", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.LoadedVersion), __r => F.Of(__r.CreatedByAgent)))); set { }
+            get => F.AsString(F.Memo(this, "LoadedVersionCreator", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.LoadedVersion), __r => F.Of(__r.CreatedByAgent), __r => F.Of(__r.ProcedureVersionId)))); set { }
         }
 
         // Formula IsBehindCanonicalVersion (rulebook: =AND({{CanonicalVersion}} <> "", {{LoadedVersion}} <> {{CanonicalVersion}}))

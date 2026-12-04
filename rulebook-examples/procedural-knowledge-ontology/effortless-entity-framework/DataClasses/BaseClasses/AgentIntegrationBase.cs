@@ -30,7 +30,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? PathwayIntegrationCount
         {
-            get => F.AsInt(F.Memo(this, "PathwayIntegrationCount", () => F.Integer(F.Lookup<IntegrationPathway>(this, "IntegrationPathways", "IntegrationPathwayId", __c => __c.IntegrationPathways, __r => F.Of(__r.IntegrationPathwayId), F.Of(this.Pathway), __r => F.Of(__r.IntegrationCountOnPathway))))); set { }
+            get => F.AsInt(F.Memo(this, "PathwayIntegrationCount", () => F.Integer(F.Lookup<IntegrationPathway>(this, "IntegrationPathways", "IntegrationPathwayId", __c => __c.IntegrationPathways, __r => F.Of(__r.IntegrationPathwayId), F.Of(this.Pathway), __r => F.Of(__r.IntegrationCountOnPathway), __r => F.Of(__r.IntegrationPathwayId))))); set { }
         }
 
         // Formula ObservedAnswerCount (rulebook: =COUNTIFS(AssistantAnswers!{{ViaIntegration}}, {{AgentIntegrationId}}))
@@ -58,7 +58,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? SnapshotIsGoverned
         {
-            get => F.AsBool(F.Memo(this, "SnapshotIsGoverned", () => F.Lookup<GroundingSnapshot>(this, "GroundingSnapshots", "GroundingSnapshotId", __c => __c.GroundingSnapshots, __r => F.Of(__r.GroundingSnapshotId), F.Of(this.ServesSnapshot), __r => F.Of(__r.IsGoverned)))); set { }
+            get => F.AsBool(F.Memo(this, "SnapshotIsGoverned", () => F.Lookup<GroundingSnapshot>(this, "GroundingSnapshots", "GroundingSnapshotId", __c => __c.GroundingSnapshots, __r => F.Of(__r.GroundingSnapshotId), F.Of(this.ServesSnapshot), __r => F.Of(__r.IsGoverned), __r => F.Of(__r.GroundingSnapshotId)))); set { }
         }
 
         // Formula IsDeployedOnUngovernedGraph (rulebook: =AND({{ServesSnapshot}} <> "", {{SnapshotIsGoverned}} = FALSE))

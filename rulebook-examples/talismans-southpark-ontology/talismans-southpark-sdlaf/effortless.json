@@ -35,8 +35,8 @@
       "RelativePath": "/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p mode=drop-all -p stage=dev -p drop_all=true -p database=erb_talismans_southpark_sdlaf -p memo_fields=Ancestries.CountOfPathsInRound1,Ancestries.CountOfPathsInRound2,Ancestries.CountOfPathsInRound3,Ancestries.CountOfPathsInRound4,Ancestries.CountOfPathsInRound5,Ancestries.CountOfPathsInRound6,Ancestries.HoldingParenthoodCount,Ancestries.CountOfPendingPaths",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.2239",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-03-2239-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.04.0140",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-04-0140-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Postgres schema, vw_* views and seed data from the rulebook."
     },
     {

@@ -31,14 +31,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? SourceDirection
         {
-            get => F.AsString(F.Memo(this, "SourceDirection", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.SourceVariable), __r => F.Of(__r.Direction)))); set { }
+            get => F.AsString(F.Memo(this, "SourceDirection", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.SourceVariable), __r => F.Of(__r.Direction), __r => F.Of(__r.StepVariableId)))); set { }
         }
 
         // Formula SourceStep (rulebook: =INDEX(StepVariables!{{Step}}, MATCH({{SourceVariable}}, StepVariables!{{StepVariableId}}, 0)))
         [NotMapped]
         public string? SourceStep
         {
-            get => F.AsString(F.Memo(this, "SourceStep", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.SourceVariable), __r => F.Of(__r.Step)))); set { }
+            get => F.AsString(F.Memo(this, "SourceStep", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.SourceVariable), __r => F.Of(__r.Step), __r => F.Of(__r.StepVariableId)))); set { }
         }
 
         // Formula IsDanglingInput (rulebook: =AND({{Direction}} = "Input", {{SourceVariable}} = "", {{IsExternalInput}} = FALSE))
@@ -82,42 +82,42 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? StepAccountableAgent
         {
-            get => F.AsString(F.Memo(this, "StepAccountableAgent", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.AccountableAgent)))); set { }
+            get => F.AsString(F.Memo(this, "StepAccountableAgent", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.AccountableAgent), __r => F.Of(__r.StepId)))); set { }
         }
 
         // Formula StepAgentKind (rulebook: =INDEX(Steps!{{AssignedAgentKind}}, MATCH({{Step}}, Steps!{{StepId}}, 0)))
         [NotMapped]
         public string? StepAgentKind
         {
-            get => F.AsString(F.Memo(this, "StepAgentKind", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.AssignedAgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "StepAgentKind", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.AssignedAgentKind), __r => F.Of(__r.StepId)))); set { }
         }
 
         // Formula ConsumerRole (rulebook: =INDEX(Steps!{{AssignedRole}}, MATCH({{Step}}, Steps!{{StepId}}, 0)))
         [NotMapped]
         public string? ConsumerRole
         {
-            get => F.AsString(F.Memo(this, "ConsumerRole", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.AssignedRole)))); set { }
+            get => F.AsString(F.Memo(this, "ConsumerRole", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.AssignedRole), __r => F.Of(__r.StepId)))); set { }
         }
 
         // Formula ConsumerWorkflow (rulebook: =INDEX(Steps!{{ProcedureVersion}}, MATCH({{Step}}, Steps!{{StepId}}, 0)))
         [NotMapped]
         public string? ConsumerWorkflow
         {
-            get => F.AsString(F.Memo(this, "ConsumerWorkflow", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.ProcedureVersion)))); set { }
+            get => F.AsString(F.Memo(this, "ConsumerWorkflow", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.Step), __r => F.Of(__r.ProcedureVersion), __r => F.Of(__r.StepId)))); set { }
         }
 
         // Formula SourceStepAgent (rulebook: =INDEX(Steps!{{AccountableAgent}}, MATCH({{SourceStep}}, Steps!{{StepId}}, 0)))
         [NotMapped]
         public string? SourceStepAgent
         {
-            get => F.AsString(F.Memo(this, "SourceStepAgent", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.SourceStep), __r => F.Of(__r.AccountableAgent)))); set { }
+            get => F.AsString(F.Memo(this, "SourceStepAgent", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.SourceStep), __r => F.Of(__r.AccountableAgent), __r => F.Of(__r.StepId)))); set { }
         }
 
         // Formula SourceStepAgentKind (rulebook: =INDEX(Steps!{{AssignedAgentKind}}, MATCH({{SourceStep}}, Steps!{{StepId}}, 0)))
         [NotMapped]
         public string? SourceStepAgentKind
         {
-            get => F.AsString(F.Memo(this, "SourceStepAgentKind", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.SourceStep), __r => F.Of(__r.AssignedAgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "SourceStepAgentKind", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.SourceStep), __r => F.Of(__r.AssignedAgentKind), __r => F.Of(__r.StepId)))); set { }
         }
 
         // Formula IsInputFromAiArtifact (rulebook: =AND({{Direction}} = "Input", {{SourceStepAgentKind}} = "AIAgent"))

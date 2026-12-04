@@ -770,6 +770,24 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.Formulas
             return Wall(date);
         }
 
+        /// <summary>DATE(year, month, day) as Excel: each part cut to a whole number, a month or day
+        /// out of range rolls over (DATE(2024,13,1) = 2025-01-01, DATE(2024,3,0) = 2024-02-29);
+        /// a blank or non-numeric part gives a blank (docs/ERB-BUILD-PARAMETERS.md, fixed rules).</summary>
+        public static V Date(V year, V month, V day)
+        {
+            var parts = new long[3];
+            var values = new[] { year, month, day };
+            for (var i = 0; i < 3; i++)
+            {
+                if (Blank(values[i]) || !ToNumber(values[i], out var n) || double.IsNaN(n.N) || double.IsInfinity(n.N)) return Null;
+                parts[i] = (long)Math.Truncate(n.N);
+            }
+            var date = new DateTime((int)parts[0], 1, 1).AddMonths((int)(parts[1] - 1)).AddDays(parts[2] - 1);
+            // A date, held as a stored date is (Of(DateOnly?)): it orders against a stored date,
+            // and DATEVALUE and day arithmetic read it.
+            return S(date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+        }
+
         /// <summary>The wall-clock reading of v in erbTimezone (date arithmetic's operand).</summary>
         static DateTime CoerceDatetime(V v) => InZone(v).DateTime;
 
@@ -953,6 +971,13 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.Formulas
 
         // ───────────────────────────── lookups ─────────────────────────────
 
+        static string KeyText(V v) => v.K switch
+        {
+            VK.Str => v.S,
+            VK.Num => v.N.ToString("R", CultureInfo.InvariantCulture),
+            _ => ""
+        };
+
         static string LookupKey(V v) => v.K switch
         {
             VK.Str => "s:" + v.S,
@@ -967,8 +992,10 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.Formulas
         /// context to look in), is BLANK: docs/ERB-BUILD-PARAMETERS.md, fixed rules (2026-12-02). It is never
         /// the target field evaluated on an empty row, and never the CLR default of the field's type.
         /// </summary>
+        /// When several rows match, the first in the order of the target's primary key (byte order, as the
+        /// oracle's ORDER BY pk COLLATE "C") is taken (2026-12-03); until then the last row read won.
         public static V Lookup<T>(SoAEntityBase entity, string table, string matchColumn, Func<SoAEFContext, DbSet<T>> set,
-                                  Func<T, V> match, V key, Func<T, V> ret) where T : class
+                                  Func<T, V> match, V key, Func<T, V> ret, Func<T, V> primaryKey) where T : class
         {
             var context = entity.SoAContext;
             if (context == null || key.K == VK.Null) return Null;
@@ -982,7 +1009,11 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.Formulas
                 foreach (var row in Rows(context, table, set))
                 {
                     var pk = match(row);
-                    if (pk.K != VK.Null) index[LookupKey(pk)] = row;
+                    if (pk.K == VK.Null) continue;
+                    var at = LookupKey(pk);
+                    if (!index.TryGetValue(at, out var first)
+                        || string.CompareOrdinal(KeyText(primaryKey(row)), KeyText(primaryKey(first))) < 0)
+                        index[at] = row;
                 }
                 if (snapshot != null) snapshot.Indexes[indexName] = index;
             }

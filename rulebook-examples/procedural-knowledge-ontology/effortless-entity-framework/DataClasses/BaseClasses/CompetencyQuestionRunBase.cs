@@ -30,14 +30,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? EntryIsOriginal
         {
-            get => F.AsBool(F.Memo(this, "EntryIsOriginal", () => F.Lookup<CompetencyQuestionSetEntry>(this, "CompetencyQuestionSetEntries", "CompetencyQuestionSetEntryId", __c => __c.CompetencyQuestionSetEntries, __r => F.Of(__r.CompetencyQuestionSetEntryId), F.Of(this.CqSetEntry), __r => F.Of(__r.IsOriginalBaseline)))); set { }
+            get => F.AsBool(F.Memo(this, "EntryIsOriginal", () => F.Lookup<CompetencyQuestionSetEntry>(this, "CompetencyQuestionSetEntries", "CompetencyQuestionSetEntryId", __c => __c.CompetencyQuestionSetEntries, __r => F.Of(__r.CompetencyQuestionSetEntryId), F.Of(this.CqSetEntry), __r => F.Of(__r.IsOriginalBaseline), __r => F.Of(__r.CompetencyQuestionSetEntryId)))); set { }
         }
 
         // Formula PriorWasAnswerable (rulebook: =INDEX(CompetencyQuestionRuns!{{WasAnswerable}}, MATCH({{PriorRun}}, CompetencyQuestionRuns!{{CompetencyQuestionRunId}}, 0)))
         [NotMapped]
         public bool? PriorWasAnswerable
         {
-            get => F.AsBool(F.Memo(this, "PriorWasAnswerable", () => F.Lookup<CompetencyQuestionRun>(this, "CompetencyQuestionRuns", "CompetencyQuestionRunId", __c => __c.CompetencyQuestionRuns, __r => F.Of(__r.CompetencyQuestionRunId), F.Of(this.PriorRun), __r => F.Of(__r.WasAnswerable)))); set { }
+            get => F.AsBool(F.Memo(this, "PriorWasAnswerable", () => F.Lookup<CompetencyQuestionRun>(this, "CompetencyQuestionRuns", "CompetencyQuestionRunId", __c => __c.CompetencyQuestionRuns, __r => F.Of(__r.CompetencyQuestionRunId), F.Of(this.PriorRun), __r => F.Of(__r.WasAnswerable), __r => F.Of(__r.CompetencyQuestionRunId)))); set { }
         }
 
         // Formula IsBaselineRegression (rulebook: =AND({{EntryIsOriginal}}, {{PriorRun}} <> "", {{PriorWasAnswerable}}, {{WasAnswerable}} = FALSE))
