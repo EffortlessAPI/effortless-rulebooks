@@ -3379,14 +3379,6 @@ talismans-south-park-ontology-explainer:symmetric-SouthParkElementary-isFriendOf
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isFriendOf-SouthParkElementary ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isFriendOf-Kyle .
 
-talismans-south-park-ontology-explainer:domain-Marvin-attends-Randy-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Marvin|attends|Randy>Marvin|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Marvin|attends|Randy>Marvin|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Randy .
-
 talismans-south-park-ontology-explainer:range-Marvin-attends-Randy-Randy-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Marvin|attends|Randy>Randy|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Marvin|attends|Randy>Randy|isA|School" ;
@@ -3394,14 +3386,6 @@ talismans-south-park-ontology-explainer:range-Marvin-attends-Randy-Randy-isA-Sch
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Randy .
-
-talismans-south-park-ontology-explainer:domain-Marvin-attends-Sharon-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Marvin|attends|Sharon>Marvin|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Marvin|attends|Sharon>Marvin|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Sharon .
 
 talismans-south-park-ontology-explainer:range-Marvin-attends-Sharon-Sharon-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Marvin|attends|Sharon>Sharon|isA|School" ;
@@ -3411,14 +3395,6 @@ talismans-south-park-ontology-explainer:range-Marvin-attends-Sharon-Sharon-isA-S
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Sharon .
 
-talismans-south-park-ontology-explainer:domain-Marvin-attends-Stan-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Marvin|attends|Stan>Marvin|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Marvin|attends|Stan>Marvin|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Stan .
-
 talismans-south-park-ontology-explainer:range-Marvin-attends-Stan-Stan-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Marvin|attends|Stan>Stan|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Marvin|attends|Stan>Stan|isA|School" ;
@@ -3426,14 +3402,6 @@ talismans-south-park-ontology-explainer:range-Marvin-attends-Stan-Stan-isA-Schoo
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Stan .
-
-talismans-south-park-ontology-explainer:domain-Marvin-attends-Shelly-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Marvin|attends|Shelly>Marvin|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Marvin|attends|Shelly>Marvin|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Shelly .
 
 talismans-south-park-ontology-explainer:range-Marvin-attends-Shelly-Shelly-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Marvin|attends|Shelly>Shelly|isA|School" ;
@@ -3443,14 +3411,6 @@ talismans-south-park-ontology-explainer:range-Marvin-attends-Shelly-Shelly-isA-S
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Shelly .
 
-talismans-south-park-ontology-explainer:domain-Marvin-attends-Kyle-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Marvin|attends|Kyle>Marvin|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Marvin|attends|Kyle>Marvin|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Kyle .
-
 talismans-south-park-ontology-explainer:range-Marvin-attends-Kyle-Kyle-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Marvin|attends|Kyle>Kyle|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Marvin|attends|Kyle>Kyle|isA|School" ;
@@ -3458,14 +3418,6 @@ talismans-south-park-ontology-explainer:range-Marvin-attends-Kyle-Kyle-isA-Schoo
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Kyle .
-
-talismans-south-park-ontology-explainer:domain-Marvin-attends-SouthParkElementary-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Marvin|attends|SouthParkElementary>Marvin|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Marvin|attends|SouthParkElementary>Marvin|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-SouthParkElementary .
 
 talismans-south-park-ontology-explainer:range-Marvin-attends-SouthParkElementary-SouthParkElementary-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Marvin|attends|SouthParkElementary>SouthParkElementary|isA|School" ;
@@ -3475,14 +3427,6 @@ talismans-south-park-ontology-explainer:range-Marvin-attends-SouthParkElementary
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-SouthParkElementary .
 
-talismans-south-park-ontology-explainer:domain-Randy-attends-Marvin-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Randy|attends|Marvin>Randy|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Randy|attends|Marvin>Randy|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Marvin .
-
 talismans-south-park-ontology-explainer:range-Randy-attends-Marvin-Marvin-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Randy|attends|Marvin>Marvin|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Randy|attends|Marvin>Marvin|isA|School" ;
@@ -3490,14 +3434,6 @@ talismans-south-park-ontology-explainer:range-Randy-attends-Marvin-Marvin-isA-Sc
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Marvin .
-
-talismans-south-park-ontology-explainer:domain-Randy-attends-Sharon-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Randy|attends|Sharon>Randy|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Randy|attends|Sharon>Randy|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Sharon .
 
 talismans-south-park-ontology-explainer:range-Randy-attends-Sharon-Sharon-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Randy|attends|Sharon>Sharon|isA|School" ;
@@ -3507,14 +3443,6 @@ talismans-south-park-ontology-explainer:range-Randy-attends-Sharon-Sharon-isA-Sc
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Sharon .
 
-talismans-south-park-ontology-explainer:domain-Randy-attends-Stan-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Randy|attends|Stan>Randy|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Randy|attends|Stan>Randy|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Stan .
-
 talismans-south-park-ontology-explainer:range-Randy-attends-Stan-Stan-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Randy|attends|Stan>Stan|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Randy|attends|Stan>Stan|isA|School" ;
@@ -3522,14 +3450,6 @@ talismans-south-park-ontology-explainer:range-Randy-attends-Stan-Stan-isA-School
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Stan .
-
-talismans-south-park-ontology-explainer:domain-Randy-attends-Shelly-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Randy|attends|Shelly>Randy|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Randy|attends|Shelly>Randy|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Shelly .
 
 talismans-south-park-ontology-explainer:range-Randy-attends-Shelly-Shelly-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Randy|attends|Shelly>Shelly|isA|School" ;
@@ -3539,14 +3459,6 @@ talismans-south-park-ontology-explainer:range-Randy-attends-Shelly-Shelly-isA-Sc
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Shelly .
 
-talismans-south-park-ontology-explainer:domain-Randy-attends-Kyle-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Randy|attends|Kyle>Randy|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Randy|attends|Kyle>Randy|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Kyle .
-
 talismans-south-park-ontology-explainer:range-Randy-attends-Kyle-Kyle-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Randy|attends|Kyle>Kyle|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Randy|attends|Kyle>Kyle|isA|School" ;
@@ -3554,14 +3466,6 @@ talismans-south-park-ontology-explainer:range-Randy-attends-Kyle-Kyle-isA-School
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Kyle .
-
-talismans-south-park-ontology-explainer:domain-Randy-attends-SouthParkElementary-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Randy|attends|SouthParkElementary>Randy|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Randy|attends|SouthParkElementary>Randy|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-SouthParkElementary .
 
 talismans-south-park-ontology-explainer:range-Randy-attends-SouthParkElementary-SouthParkElementary-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Randy|attends|SouthParkElementary>SouthParkElementary|isA|School" ;
@@ -3571,14 +3475,6 @@ talismans-south-park-ontology-explainer:range-Randy-attends-SouthParkElementary-
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-SouthParkElementary .
 
-talismans-south-park-ontology-explainer:domain-Sharon-attends-Marvin-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Sharon|attends|Marvin>Sharon|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Sharon|attends|Marvin>Sharon|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Marvin .
-
 talismans-south-park-ontology-explainer:range-Sharon-attends-Marvin-Marvin-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Sharon|attends|Marvin>Marvin|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Sharon|attends|Marvin>Marvin|isA|School" ;
@@ -3586,14 +3482,6 @@ talismans-south-park-ontology-explainer:range-Sharon-attends-Marvin-Marvin-isA-S
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Marvin .
-
-talismans-south-park-ontology-explainer:domain-Sharon-attends-Randy-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Sharon|attends|Randy>Sharon|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Sharon|attends|Randy>Sharon|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Randy .
 
 talismans-south-park-ontology-explainer:range-Sharon-attends-Randy-Randy-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Sharon|attends|Randy>Randy|isA|School" ;
@@ -3603,14 +3491,6 @@ talismans-south-park-ontology-explainer:range-Sharon-attends-Randy-Randy-isA-Sch
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Randy .
 
-talismans-south-park-ontology-explainer:domain-Sharon-attends-Stan-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Sharon|attends|Stan>Sharon|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Sharon|attends|Stan>Sharon|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Stan .
-
 talismans-south-park-ontology-explainer:range-Sharon-attends-Stan-Stan-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Sharon|attends|Stan>Stan|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Sharon|attends|Stan>Stan|isA|School" ;
@@ -3618,14 +3498,6 @@ talismans-south-park-ontology-explainer:range-Sharon-attends-Stan-Stan-isA-Schoo
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Stan .
-
-talismans-south-park-ontology-explainer:domain-Sharon-attends-Shelly-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Sharon|attends|Shelly>Sharon|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Sharon|attends|Shelly>Sharon|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Shelly .
 
 talismans-south-park-ontology-explainer:range-Sharon-attends-Shelly-Shelly-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Sharon|attends|Shelly>Shelly|isA|School" ;
@@ -3635,14 +3507,6 @@ talismans-south-park-ontology-explainer:range-Sharon-attends-Shelly-Shelly-isA-S
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Shelly .
 
-talismans-south-park-ontology-explainer:domain-Sharon-attends-Kyle-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Sharon|attends|Kyle>Sharon|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Sharon|attends|Kyle>Sharon|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Kyle .
-
 talismans-south-park-ontology-explainer:range-Sharon-attends-Kyle-Kyle-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Sharon|attends|Kyle>Kyle|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Sharon|attends|Kyle>Kyle|isA|School" ;
@@ -3650,14 +3514,6 @@ talismans-south-park-ontology-explainer:range-Sharon-attends-Kyle-Kyle-isA-Schoo
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Kyle .
-
-talismans-south-park-ontology-explainer:domain-Sharon-attends-SouthParkElementary-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Sharon|attends|SouthParkElementary>Sharon|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Sharon|attends|SouthParkElementary>Sharon|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-SouthParkElementary .
 
 talismans-south-park-ontology-explainer:range-Sharon-attends-SouthParkElementary-SouthParkElementary-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Sharon|attends|SouthParkElementary>SouthParkElementary|isA|School" ;
@@ -3667,14 +3523,6 @@ talismans-south-park-ontology-explainer:range-Sharon-attends-SouthParkElementary
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-SouthParkElementary .
 
-talismans-south-park-ontology-explainer:domain-Stan-attends-Marvin-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Stan|attends|Marvin>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Stan|attends|Marvin>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Marvin .
-
 talismans-south-park-ontology-explainer:range-Stan-attends-Marvin-Marvin-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Stan|attends|Marvin>Marvin|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Stan|attends|Marvin>Marvin|isA|School" ;
@@ -3682,14 +3530,6 @@ talismans-south-park-ontology-explainer:range-Stan-attends-Marvin-Marvin-isA-Sch
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Marvin .
-
-talismans-south-park-ontology-explainer:domain-Stan-attends-Randy-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Stan|attends|Randy>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Stan|attends|Randy>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Randy .
 
 talismans-south-park-ontology-explainer:range-Stan-attends-Randy-Randy-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Stan|attends|Randy>Randy|isA|School" ;
@@ -3699,14 +3539,6 @@ talismans-south-park-ontology-explainer:range-Stan-attends-Randy-Randy-isA-Schoo
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Randy .
 
-talismans-south-park-ontology-explainer:domain-Stan-attends-Sharon-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Stan|attends|Sharon>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Stan|attends|Sharon>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Sharon .
-
 talismans-south-park-ontology-explainer:range-Stan-attends-Sharon-Sharon-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Stan|attends|Sharon>Sharon|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Stan|attends|Sharon>Sharon|isA|School" ;
@@ -3714,14 +3546,6 @@ talismans-south-park-ontology-explainer:range-Stan-attends-Sharon-Sharon-isA-Sch
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Sharon .
-
-talismans-south-park-ontology-explainer:domain-Stan-attends-Shelly-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Stan|attends|Shelly>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Stan|attends|Shelly>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Shelly .
 
 talismans-south-park-ontology-explainer:range-Stan-attends-Shelly-Shelly-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Stan|attends|Shelly>Shelly|isA|School" ;
@@ -3731,14 +3555,6 @@ talismans-south-park-ontology-explainer:range-Stan-attends-Shelly-Shelly-isA-Sch
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Shelly .
 
-talismans-south-park-ontology-explainer:domain-Stan-attends-Kyle-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Stan|attends|Kyle>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Stan|attends|Kyle>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Kyle .
-
 talismans-south-park-ontology-explainer:range-Stan-attends-Kyle-Kyle-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Stan|attends|Kyle>Kyle|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Stan|attends|Kyle>Kyle|isA|School" ;
@@ -3746,14 +3562,6 @@ talismans-south-park-ontology-explainer:range-Stan-attends-Kyle-Kyle-isA-School 
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Kyle .
-
-talismans-south-park-ontology-explainer:domain-Stan-attends-SouthParkElementary-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Stan|attends|SouthParkElementary>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Stan|attends|SouthParkElementary>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-SouthParkElementary .
 
 talismans-south-park-ontology-explainer:range-Stan-attends-SouthParkElementary-SouthParkElementary-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Stan|attends|SouthParkElementary>SouthParkElementary|isA|School" ;
@@ -3763,14 +3571,6 @@ talismans-south-park-ontology-explainer:range-Stan-attends-SouthParkElementary-S
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-SouthParkElementary .
 
-talismans-south-park-ontology-explainer:domain-Shelly-attends-Marvin-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Shelly|attends|Marvin>Shelly|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Shelly|attends|Marvin>Shelly|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Marvin .
-
 talismans-south-park-ontology-explainer:range-Shelly-attends-Marvin-Marvin-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Shelly|attends|Marvin>Marvin|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Shelly|attends|Marvin>Marvin|isA|School" ;
@@ -3778,14 +3578,6 @@ talismans-south-park-ontology-explainer:range-Shelly-attends-Marvin-Marvin-isA-S
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Marvin .
-
-talismans-south-park-ontology-explainer:domain-Shelly-attends-Randy-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Shelly|attends|Randy>Shelly|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Shelly|attends|Randy>Shelly|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Randy .
 
 talismans-south-park-ontology-explainer:range-Shelly-attends-Randy-Randy-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Shelly|attends|Randy>Randy|isA|School" ;
@@ -3795,14 +3587,6 @@ talismans-south-park-ontology-explainer:range-Shelly-attends-Randy-Randy-isA-Sch
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Randy .
 
-talismans-south-park-ontology-explainer:domain-Shelly-attends-Sharon-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Shelly|attends|Sharon>Shelly|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Shelly|attends|Sharon>Shelly|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Sharon .
-
 talismans-south-park-ontology-explainer:range-Shelly-attends-Sharon-Sharon-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Shelly|attends|Sharon>Sharon|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Shelly|attends|Sharon>Sharon|isA|School" ;
@@ -3810,14 +3594,6 @@ talismans-south-park-ontology-explainer:range-Shelly-attends-Sharon-Sharon-isA-S
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Sharon .
-
-talismans-south-park-ontology-explainer:domain-Shelly-attends-Stan-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Shelly|attends|Stan>Shelly|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Shelly|attends|Stan>Shelly|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Stan .
 
 talismans-south-park-ontology-explainer:range-Shelly-attends-Stan-Stan-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Shelly|attends|Stan>Stan|isA|School" ;
@@ -3827,14 +3603,6 @@ talismans-south-park-ontology-explainer:range-Shelly-attends-Stan-Stan-isA-Schoo
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Stan .
 
-talismans-south-park-ontology-explainer:domain-Shelly-attends-Kyle-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Shelly|attends|Kyle>Shelly|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Shelly|attends|Kyle>Shelly|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Kyle .
-
 talismans-south-park-ontology-explainer:range-Shelly-attends-Kyle-Kyle-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Shelly|attends|Kyle>Kyle|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Shelly|attends|Kyle>Kyle|isA|School" ;
@@ -3842,14 +3610,6 @@ talismans-south-park-ontology-explainer:range-Shelly-attends-Kyle-Kyle-isA-Schoo
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Kyle .
-
-talismans-south-park-ontology-explainer:domain-Shelly-attends-SouthParkElementary-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Shelly|attends|SouthParkElementary>Shelly|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Shelly|attends|SouthParkElementary>Shelly|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-SouthParkElementary .
 
 talismans-south-park-ontology-explainer:range-Shelly-attends-SouthParkElementary-SouthParkElementary-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Shelly|attends|SouthParkElementary>SouthParkElementary|isA|School" ;
@@ -3859,14 +3619,6 @@ talismans-south-park-ontology-explainer:range-Shelly-attends-SouthParkElementary
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-SouthParkElementary .
 
-talismans-south-park-ontology-explainer:domain-Kyle-attends-Marvin-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Kyle|attends|Marvin>Kyle|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Kyle|attends|Marvin>Kyle|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Marvin .
-
 talismans-south-park-ontology-explainer:range-Kyle-attends-Marvin-Marvin-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Kyle|attends|Marvin>Marvin|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Kyle|attends|Marvin>Marvin|isA|School" ;
@@ -3874,14 +3626,6 @@ talismans-south-park-ontology-explainer:range-Kyle-attends-Marvin-Marvin-isA-Sch
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Marvin .
-
-talismans-south-park-ontology-explainer:domain-Kyle-attends-Randy-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Kyle|attends|Randy>Kyle|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Kyle|attends|Randy>Kyle|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Randy .
 
 talismans-south-park-ontology-explainer:range-Kyle-attends-Randy-Randy-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Kyle|attends|Randy>Randy|isA|School" ;
@@ -3891,14 +3635,6 @@ talismans-south-park-ontology-explainer:range-Kyle-attends-Randy-Randy-isA-Schoo
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Randy .
 
-talismans-south-park-ontology-explainer:domain-Kyle-attends-Sharon-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Kyle|attends|Sharon>Kyle|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Kyle|attends|Sharon>Kyle|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Sharon .
-
 talismans-south-park-ontology-explainer:range-Kyle-attends-Sharon-Sharon-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Kyle|attends|Sharon>Sharon|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Kyle|attends|Sharon>Sharon|isA|School" ;
@@ -3906,14 +3642,6 @@ talismans-south-park-ontology-explainer:range-Kyle-attends-Sharon-Sharon-isA-Sch
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Sharon .
-
-talismans-south-park-ontology-explainer:domain-Kyle-attends-Stan-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Kyle|attends|Stan>Kyle|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Kyle|attends|Stan>Kyle|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Stan .
 
 talismans-south-park-ontology-explainer:range-Kyle-attends-Stan-Stan-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Kyle|attends|Stan>Stan|isA|School" ;
@@ -3923,14 +3651,6 @@ talismans-south-park-ontology-explainer:range-Kyle-attends-Stan-Stan-isA-School 
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Stan .
 
-talismans-south-park-ontology-explainer:domain-Kyle-attends-Shelly-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Kyle|attends|Shelly>Kyle|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Kyle|attends|Shelly>Kyle|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Shelly .
-
 talismans-south-park-ontology-explainer:range-Kyle-attends-Shelly-Shelly-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Kyle|attends|Shelly>Shelly|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:Kyle|attends|Shelly>Shelly|isA|School" ;
@@ -3938,14 +3658,6 @@ talismans-south-park-ontology-explainer:range-Kyle-attends-Shelly-Shelly-isA-Sch
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Shelly .
-
-talismans-south-park-ontology-explainer:domain-Kyle-attends-SouthParkElementary-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Kyle|attends|SouthParkElementary>Kyle|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Kyle|attends|SouthParkElementary>Kyle|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-SouthParkElementary .
 
 talismans-south-park-ontology-explainer:range-Kyle-attends-SouthParkElementary-SouthParkElementary-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:Kyle|attends|SouthParkElementary>SouthParkElementary|isA|School" ;
@@ -3955,14 +3667,6 @@ talismans-south-park-ontology-explainer:range-Kyle-attends-SouthParkElementary-S
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-SouthParkElementary .
 
-talismans-south-park-ontology-explainer:domain-SouthParkElementary-attends-Marvin-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:SouthParkElementary|attends|Marvin>SouthParkElementary|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|attends|Marvin>SouthParkElementary|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Marvin .
-
 talismans-south-park-ontology-explainer:range-SouthParkElementary-attends-Marvin-Marvin-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:SouthParkElementary|attends|Marvin>Marvin|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:SouthParkElementary|attends|Marvin>Marvin|isA|School" ;
@@ -3970,14 +3674,6 @@ talismans-south-park-ontology-explainer:range-SouthParkElementary-attends-Marvin
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Marvin .
-
-talismans-south-park-ontology-explainer:domain-SouthParkElementary-attends-Randy-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:SouthParkElementary|attends|Randy>SouthParkElementary|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|attends|Randy>SouthParkElementary|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Randy .
 
 talismans-south-park-ontology-explainer:range-SouthParkElementary-attends-Randy-Randy-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:SouthParkElementary|attends|Randy>Randy|isA|School" ;
@@ -3987,14 +3683,6 @@ talismans-south-park-ontology-explainer:range-SouthParkElementary-attends-Randy-
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Randy .
 
-talismans-south-park-ontology-explainer:domain-SouthParkElementary-attends-Sharon-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:SouthParkElementary|attends|Sharon>SouthParkElementary|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|attends|Sharon>SouthParkElementary|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Sharon .
-
 talismans-south-park-ontology-explainer:range-SouthParkElementary-attends-Sharon-Sharon-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:SouthParkElementary|attends|Sharon>Sharon|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:SouthParkElementary|attends|Sharon>Sharon|isA|School" ;
@@ -4002,14 +3690,6 @@ talismans-south-park-ontology-explainer:range-SouthParkElementary-attends-Sharon
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Sharon .
-
-talismans-south-park-ontology-explainer:domain-SouthParkElementary-attends-Stan-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:SouthParkElementary|attends|Stan>SouthParkElementary|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|attends|Stan>SouthParkElementary|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Stan .
 
 talismans-south-park-ontology-explainer:range-SouthParkElementary-attends-Stan-Stan-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:SouthParkElementary|attends|Stan>Stan|isA|School" ;
@@ -4019,14 +3699,6 @@ talismans-south-park-ontology-explainer:range-SouthParkElementary-attends-Stan-S
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Stan .
 
-talismans-south-park-ontology-explainer:domain-SouthParkElementary-attends-Shelly-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:SouthParkElementary|attends|Shelly>SouthParkElementary|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|attends|Shelly>SouthParkElementary|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Shelly .
-
 talismans-south-park-ontology-explainer:range-SouthParkElementary-attends-Shelly-Shelly-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:SouthParkElementary|attends|Shelly>Shelly|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:SouthParkElementary|attends|Shelly>Shelly|isA|School" ;
@@ -4035,14 +3707,6 @@ talismans-south-park-ontology-explainer:range-SouthParkElementary-attends-Shelly
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Shelly .
 
-talismans-south-park-ontology-explainer:domain-SouthParkElementary-attends-Kyle-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:SouthParkElementary|attends|Kyle>SouthParkElementary|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|attends|Kyle>SouthParkElementary|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Kyle .
-
 talismans-south-park-ontology-explainer:range-SouthParkElementary-attends-Kyle-Kyle-isA-School a talismans-south-park-ontology-explainer:Firings ;
     erb:key "range:SouthParkElementary|attends|Kyle>Kyle|isA|School" ;
     talismans-south-park-ontology-explainer:firingId "range:SouthParkElementary|attends|Kyle>Kyle|isA|School" ;
@@ -4050,30 +3714,6 @@ talismans-south-park-ontology-explainer:range-SouthParkElementary-attends-Kyle-K
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
     talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-School ;
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Kyle .
-
-talismans-south-park-ontology-explainer:domain-Stan-hasGradeLevel-4-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Stan|hasGradeLevel|4>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Stan|hasGradeLevel|4>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-hasGradeLevel-4 .
-
-talismans-south-park-ontology-explainer:domain-Stan-hasRole-Student-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Stan|hasRole|Student>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Stan|hasRole|Student>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-hasRole-Student .
-
-talismans-south-park-ontology-explainer:domain-Stan-hasGradeLevel-5-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
-    erb:key "domain:Stan|hasGradeLevel|5>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:firingId "domain:Stan|hasGradeLevel|5>Stan|isA|Person" ;
-    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
-    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-hasGradeLevel-5 .
 
 talismans-south-park-ontology-explainer:chain-Marvin-isParentOf-Randy-Randy-isParentOf-Sharon-Marvin-isGrandparentOf-Sharon a talismans-south-park-ontology-explainer:Firings ;
     erb:key "chain:Marvin|isParentOf|Randy+Randy|isParentOf|Sharon>Marvin|isGrandparentOf|Sharon" ;
@@ -8191,6 +7831,422 @@ talismans-south-park-ontology-explainer:transitive-SouthParkElementary-isAncesto
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isAncestorOf-Kyle ;
     talismans-south-park-ontology-explainer:second talismans-south-park-ontology-explainer:Kyle-isAncestorOf-Shelly .
 
+talismans-south-park-ontology-explainer:domain-Marvin-attends-Randy-Marvin-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|attends|Randy>Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|attends|Randy>Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Randy .
+
+talismans-south-park-ontology-explainer:domain-Marvin-attends-Sharon-Marvin-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|attends|Sharon>Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|attends|Sharon>Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Sharon .
+
+talismans-south-park-ontology-explainer:domain-Marvin-attends-Stan-Marvin-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|attends|Stan>Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|attends|Stan>Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Stan .
+
+talismans-south-park-ontology-explainer:domain-Marvin-attends-Shelly-Marvin-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|attends|Shelly>Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|attends|Shelly>Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Shelly .
+
+talismans-south-park-ontology-explainer:domain-Marvin-attends-Kyle-Marvin-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|attends|Kyle>Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|attends|Kyle>Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-Kyle .
+
+talismans-south-park-ontology-explainer:domain-Marvin-attends-SouthParkElementary-Marvin-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|attends|SouthParkElementary>Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|attends|SouthParkElementary>Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-attends-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-Randy-attends-Marvin-Randy-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|attends|Marvin>Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|attends|Marvin>Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Marvin .
+
+talismans-south-park-ontology-explainer:domain-Randy-attends-Sharon-Randy-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|attends|Sharon>Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|attends|Sharon>Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Sharon .
+
+talismans-south-park-ontology-explainer:domain-Randy-attends-Stan-Randy-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|attends|Stan>Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|attends|Stan>Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Stan .
+
+talismans-south-park-ontology-explainer:domain-Randy-attends-Shelly-Randy-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|attends|Shelly>Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|attends|Shelly>Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Shelly .
+
+talismans-south-park-ontology-explainer:domain-Randy-attends-Kyle-Randy-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|attends|Kyle>Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|attends|Kyle>Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-Kyle .
+
+talismans-south-park-ontology-explainer:domain-Randy-attends-SouthParkElementary-Randy-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|attends|SouthParkElementary>Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|attends|SouthParkElementary>Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-attends-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-Sharon-attends-Marvin-Sharon-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|attends|Marvin>Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|attends|Marvin>Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Marvin .
+
+talismans-south-park-ontology-explainer:domain-Sharon-attends-Randy-Sharon-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|attends|Randy>Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|attends|Randy>Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Randy .
+
+talismans-south-park-ontology-explainer:domain-Sharon-attends-Stan-Sharon-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|attends|Stan>Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|attends|Stan>Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Stan .
+
+talismans-south-park-ontology-explainer:domain-Sharon-attends-Shelly-Sharon-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|attends|Shelly>Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|attends|Shelly>Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Shelly .
+
+talismans-south-park-ontology-explainer:domain-Sharon-attends-Kyle-Sharon-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|attends|Kyle>Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|attends|Kyle>Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-Kyle .
+
+talismans-south-park-ontology-explainer:domain-Sharon-attends-SouthParkElementary-Sharon-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|attends|SouthParkElementary>Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|attends|SouthParkElementary>Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-attends-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-Stan-attends-Marvin-Stan-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|attends|Marvin>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|attends|Marvin>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Marvin .
+
+talismans-south-park-ontology-explainer:domain-Stan-attends-Randy-Stan-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|attends|Randy>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|attends|Randy>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Randy .
+
+talismans-south-park-ontology-explainer:domain-Stan-attends-Sharon-Stan-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|attends|Sharon>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|attends|Sharon>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Sharon .
+
+talismans-south-park-ontology-explainer:domain-Stan-attends-Shelly-Stan-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|attends|Shelly>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|attends|Shelly>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Shelly .
+
+talismans-south-park-ontology-explainer:domain-Stan-attends-Kyle-Stan-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|attends|Kyle>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|attends|Kyle>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-Kyle .
+
+talismans-south-park-ontology-explainer:domain-Stan-attends-SouthParkElementary-Stan-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|attends|SouthParkElementary>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|attends|SouthParkElementary>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-attends-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-Shelly-attends-Marvin-Shelly-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|attends|Marvin>Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|attends|Marvin>Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Marvin .
+
+talismans-south-park-ontology-explainer:domain-Shelly-attends-Randy-Shelly-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|attends|Randy>Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|attends|Randy>Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Randy .
+
+talismans-south-park-ontology-explainer:domain-Shelly-attends-Sharon-Shelly-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|attends|Sharon>Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|attends|Sharon>Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Sharon .
+
+talismans-south-park-ontology-explainer:domain-Shelly-attends-Stan-Shelly-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|attends|Stan>Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|attends|Stan>Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Stan .
+
+talismans-south-park-ontology-explainer:domain-Shelly-attends-Kyle-Shelly-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|attends|Kyle>Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|attends|Kyle>Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-Kyle .
+
+talismans-south-park-ontology-explainer:domain-Shelly-attends-SouthParkElementary-Shelly-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|attends|SouthParkElementary>Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|attends|SouthParkElementary>Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-attends-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-Kyle-attends-Marvin-Kyle-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|attends|Marvin>Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|attends|Marvin>Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Marvin .
+
+talismans-south-park-ontology-explainer:domain-Kyle-attends-Randy-Kyle-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|attends|Randy>Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|attends|Randy>Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Randy .
+
+talismans-south-park-ontology-explainer:domain-Kyle-attends-Sharon-Kyle-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|attends|Sharon>Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|attends|Sharon>Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Sharon .
+
+talismans-south-park-ontology-explainer:domain-Kyle-attends-Stan-Kyle-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|attends|Stan>Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|attends|Stan>Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Stan .
+
+talismans-south-park-ontology-explainer:domain-Kyle-attends-Shelly-Kyle-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|attends|Shelly>Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|attends|Shelly>Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-Shelly .
+
+talismans-south-park-ontology-explainer:domain-Kyle-attends-SouthParkElementary-Kyle-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|attends|SouthParkElementary>Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|attends|SouthParkElementary>Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-attends-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-SouthParkElementary-attends-Marvin-SouthParkElementary-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:SouthParkElementary|attends|Marvin>SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|attends|Marvin>SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Marvin .
+
+talismans-south-park-ontology-explainer:domain-SouthParkElementary-attends-Randy-SouthParkElementary-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:SouthParkElementary|attends|Randy>SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|attends|Randy>SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Randy .
+
+talismans-south-park-ontology-explainer:domain-SouthParkElementary-attends-Sharon-SouthParkElementary-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:SouthParkElementary|attends|Sharon>SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|attends|Sharon>SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Sharon .
+
+talismans-south-park-ontology-explainer:domain-SouthParkElementary-attends-Stan-SouthParkElementary-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:SouthParkElementary|attends|Stan>SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|attends|Stan>SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Stan .
+
+talismans-south-park-ontology-explainer:domain-SouthParkElementary-attends-Shelly-SouthParkElementary-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:SouthParkElementary|attends|Shelly>SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|attends|Shelly>SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Shelly .
+
+talismans-south-park-ontology-explainer:domain-SouthParkElementary-attends-Kyle-SouthParkElementary-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:SouthParkElementary|attends|Kyle>SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|attends|Kyle>SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-attends-Kyle .
+
+talismans-south-park-ontology-explainer:subclass-Marvin-isA-Student-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "subclass:Marvin|isA|Student>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "subclass:Marvin|isA|Student>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-subclass ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isA-Student .
+
+talismans-south-park-ontology-explainer:subclass-Randy-isA-Student-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "subclass:Randy|isA|Student>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "subclass:Randy|isA|Student>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-subclass ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isA-Student .
+
+talismans-south-park-ontology-explainer:subclass-Sharon-isA-Student-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "subclass:Sharon|isA|Student>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "subclass:Sharon|isA|Student>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-subclass ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isA-Student .
+
+talismans-south-park-ontology-explainer:subclass-Stan-isA-Student-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "subclass:Stan|isA|Student>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "subclass:Stan|isA|Student>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-subclass ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isA-Student .
+
+talismans-south-park-ontology-explainer:subclass-Shelly-isA-Student-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "subclass:Shelly|isA|Student>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "subclass:Shelly|isA|Student>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-subclass ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isA-Student .
+
+talismans-south-park-ontology-explainer:subclass-Kyle-isA-Student-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "subclass:Kyle|isA|Student>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "subclass:Kyle|isA|Student>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-subclass ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isA-Student .
+
+talismans-south-park-ontology-explainer:subclass-SouthParkElementary-isA-Student-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "subclass:SouthParkElementary|isA|Student>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "subclass:SouthParkElementary|isA|Student>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-subclass ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isA-Student .
+
+talismans-south-park-ontology-explainer:domain-Stan-hasGradeLevel-4-Stan-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|hasGradeLevel|4>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|hasGradeLevel|4>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-hasGradeLevel-4 .
+
+talismans-south-park-ontology-explainer:domain-Stan-hasRole-Student-Stan-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|hasRole|Student>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|hasRole|Student>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-hasRole-Student .
+
+talismans-south-park-ontology-explainer:domain-Stan-hasGradeLevel-5-Stan-isA-Student a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|hasGradeLevel|5>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|hasGradeLevel|5>Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Student ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-hasGradeLevel-5 .
+
 # === Individuals: Graphs ===
 
 talismans-south-park-ontology-explainer:south-park a talismans-south-park-ontology-explainer:Graphs ;
@@ -8471,6 +8527,22 @@ talismans-south-park-ontology-explainer:stan-details-Person a talismans-south-pa
     talismans-south-park-ontology-explainer:nodeKey "Person" ;
     talismans-south-park-ontology-explainer:x 100 ;
     talismans-south-park-ontology-explainer:y 355 .
+
+talismans-south-park-ontology-explainer:default-Student a talismans-south-park-ontology-explainer:NodeLayouts ;
+    erb:key "default:Student" ;
+    talismans-south-park-ontology-explainer:nodeLayoutId "default:Student" ;
+    talismans-south-park-ontology-explainer:layout "default" ;
+    talismans-south-park-ontology-explainer:nodeKey "Student" ;
+    talismans-south-park-ontology-explainer:x 95 ;
+    talismans-south-park-ontology-explainer:y 300 .
+
+talismans-south-park-ontology-explainer:stan-details-Student a talismans-south-park-ontology-explainer:NodeLayouts ;
+    erb:key "stan-details:Student" ;
+    talismans-south-park-ontology-explainer:nodeLayoutId "stan-details:Student" ;
+    talismans-south-park-ontology-explainer:layout "stan-details" ;
+    talismans-south-park-ontology-explainer:nodeKey "Student" ;
+    talismans-south-park-ontology-explainer:x 195 ;
+    talismans-south-park-ontology-explainer:y 420 .
 
 # === Individuals: PageTexts ===
 
@@ -10074,6 +10146,11 @@ talismans-south-park-ontology-explainer:owl-imported-same a talismans-south-park
     talismans-south-park-ontology-explainer:pageTextId "owl-imported-same" ;
     talismans-south-park-ontology-explainer:text "The file says what the ontology already says: nothing changed." .
 
+talismans-south-park-ontology-explainer:footer-swap a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "footer-swap" ;
+    talismans-south-park-ontology-explainer:pageTextId "footer-swap" ;
+    talismans-south-park-ontology-explainer:text "In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated." .
+
 # === Individuals: PortraitAliases ===
 
 talismans-south-park-ontology-explainer:marvin a talismans-south-park-ontology-explainer:PortraitAliases ;
@@ -10441,7 +10518,7 @@ talismans-south-park-ontology-explainer:attends a talismans-south-park-ontology-
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
+    talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Student ;
     talismans-south-park-ontology-explainer:rangeClass talismans-south-park-ontology-explainer:School ;
     talismans-south-park-ontology-explainer:sortOrder 5 ;
     talismans-south-park-ontology-explainer:recordKind "school" ;
@@ -10471,7 +10548,7 @@ talismans-south-park-ontology-explainer:hasGradeLevel a talismans-south-park-ont
     talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
+    talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Student ;
     talismans-south-park-ontology-explainer:sortOrder 7 ;
     talismans-south-park-ontology-explainer:valueNodeLabel "number value" ;
     talismans-south-park-ontology-explainer:currentValueWording "grade level" ;
@@ -10489,7 +10566,7 @@ talismans-south-park-ontology-explainer:hasRole a talismans-south-park-ontology-
     talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
+    talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Student ;
     talismans-south-park-ontology-explainer:sortOrder 8 ;
     talismans-south-park-ontology-explainer:valueNodeLabel "role value" ;
     talismans-south-park-ontology-explainer:currentValueWording "role" ;
@@ -10837,7 +10914,7 @@ talismans-south-park-ontology-explainer:Rules-domain a talismans-south-park-onto
     erb:key "domain" ;
     talismans-south-park-ontology-explainer:ruleId "domain" ;
     talismans-south-park-ontology-explainer:label "Domain and range" ;
-    talismans-south-park-ontology-explainer:explanation "An attends, has grade level or has role statement implies that its subject is a Person. The place attended is a School. This rule adds no role or grade value." ;
+    talismans-south-park-ontology-explainer:explanation "An attends, has grade level or has role statement implies that its subject is a Student. The place attended is a School. This rule adds no role or grade value." ;
     talismans-south-park-ontology-explainer:isEnabled false ;
     talismans-south-park-ontology-explainer:sortOrder 4 ;
     talismans-south-park-ontology-explainer:isAddition false .
@@ -15517,6 +15594,104 @@ talismans-south-park-ontology-explainer:SouthParkElementary-isAncestorOf-Kyle a 
     talismans-south-park-ontology-explainer:activationSeq 0 ;
     talismans-south-park-ontology-explainer:sortOrder 100311 .
 
+talismans-south-park-ontology-explainer:Marvin-isA-Student a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:statementId "Marvin|isA|Student" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Student ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100312 .
+
+talismans-south-park-ontology-explainer:Randy-isA-Student a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:statementId "Randy|isA|Student" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Student ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100313 .
+
+talismans-south-park-ontology-explainer:Sharon-isA-Student a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:statementId "Sharon|isA|Student" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Student ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100314 .
+
+talismans-south-park-ontology-explainer:Stan-isA-Student a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:statementId "Stan|isA|Student" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Student ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100315 .
+
+talismans-south-park-ontology-explainer:Shelly-isA-Student a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:statementId "Shelly|isA|Student" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Student ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100316 .
+
+talismans-south-park-ontology-explainer:Kyle-isA-Student a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:statementId "Kyle|isA|Student" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Student ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100317 .
+
+talismans-south-park-ontology-explainer:SouthParkElementary-isA-Student a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:statementId "SouthParkElementary|isA|Student" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Student ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100318 .
+
 # === Individuals: Things ===
 
 talismans-south-park-ontology-explainer:Things-Marvin a talismans-south-park-ontology-explainer:Things ;
@@ -15540,7 +15715,7 @@ talismans-south-park-ontology-explainer:Things-Sharon a talismans-south-park-ont
     talismans-south-park-ontology-explainer:thingId "Sharon" ;
     talismans-south-park-ontology-explainer:label "Sharon" ;
     talismans-south-park-ontology-explainer:kind_Things "individual" ;
-    talismans-south-park-ontology-explainer:sortOrder 3 ;
+    talismans-south-park-ontology-explainer:sortOrder 4 ;
     talismans-south-park-ontology-explainer:portrait talismans-south-park-ontology-explainer:Portraits-Sharon .
 
 talismans-south-park-ontology-explainer:Things-Stan a talismans-south-park-ontology-explainer:Things ;
@@ -15548,7 +15723,7 @@ talismans-south-park-ontology-explainer:Things-Stan a talismans-south-park-ontol
     talismans-south-park-ontology-explainer:thingId "Stan" ;
     talismans-south-park-ontology-explainer:label "Stan" ;
     talismans-south-park-ontology-explainer:kind_Things "individual" ;
-    talismans-south-park-ontology-explainer:sortOrder 4 ;
+    talismans-south-park-ontology-explainer:sortOrder 3 ;
     talismans-south-park-ontology-explainer:portrait talismans-south-park-ontology-explainer:Portraits-Stan .
 
 talismans-south-park-ontology-explainer:Things-Shelly a talismans-south-park-ontology-explainer:Things ;
@@ -15588,6 +15763,14 @@ talismans-south-park-ontology-explainer:School a talismans-south-park-ontology-e
     talismans-south-park-ontology-explainer:label "School" ;
     talismans-south-park-ontology-explainer:kind_Things "class" ;
     talismans-south-park-ontology-explainer:sortOrder 9 .
+
+talismans-south-park-ontology-explainer:Student a talismans-south-park-ontology-explainer:Things ;
+    erb:key "Student" ;
+    talismans-south-park-ontology-explainer:thingId "Student" ;
+    talismans-south-park-ontology-explainer:label "Student" ;
+    talismans-south-park-ontology-explainer:kind_Things "class" ;
+    talismans-south-park-ontology-explainer:sortOrder 10 ;
+    talismans-south-park-ontology-explainer:subClassOf "Person" .
 
 # === Individuals: Vocabularies ===
 

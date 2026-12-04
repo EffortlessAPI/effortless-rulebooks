@@ -25,7 +25,7 @@ INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addit
 VALUES ('chain', 'Property chain', 'A parent of a parent is a grandparent.', FALSE, 2, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
 INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
-VALUES ('domain', 'Domain and range', 'An attends, has grade level or has role statement implies that its subject is a Person. The place attended is a School. This rule adds no role or grade value.', FALSE, 4, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
+VALUES ('domain', 'Domain and range', 'An attends, has grade level or has role statement implies that its subject is a Student. The place attended is a School. This rule adds no role or grade value.', FALSE, 4, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
 INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
 VALUES ('disjoint', 'Disjoint', 'In this example, no person is both the parent and the spouse of the same person.', FALSE, 5, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
@@ -79,10 +79,10 @@ INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
 VALUES ('Randy', 'Randy', 'individual', 2, 'Randy', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
 INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
-VALUES ('Sharon', 'Sharon', 'individual', 3, 'Sharon', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
+VALUES ('Sharon', 'Sharon', 'individual', 4, 'Sharon', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
 INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
-VALUES ('Stan', 'Stan', 'individual', 4, 'Stan', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
+VALUES ('Stan', 'Stan', 'individual', 3, 'Stan', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
 INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
 VALUES ('Shelly', 'Shelly', 'individual', 5, 'Shelly', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
@@ -98,6 +98,9 @@ VALUES ('Person', 'Person', 'class', 8, NULL, NULL) ON CONFLICT (thing_id) DO UP
 
 INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
 VALUES ('School', 'School', 'class', 9, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
+
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
+VALUES ('Student', 'Student', 'class', 10, NULL, 'Person') ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
 -- ----------------------------------------------------------------------------
 -- Portraits: The page's Fandom portraits, including those for characters a reader may add.
@@ -256,16 +259,16 @@ INSERT INTO properties (property_id, label, property_kind, datatype, is_user_add
 VALUES ('isFriendOf', 'is friend of', 'object', '', TRUE, FALSE, TRUE, FALSE, NULL, NULL, 4, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
 INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('attends', 'attends', 'object', '', TRUE, FALSE, FALSE, FALSE, 'Person', 'School', 5, NULL, NULL, NULL, 'school', 3) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+VALUES ('attends', 'attends', 'object', '', TRUE, FALSE, FALSE, FALSE, 'Student', 'School', 5, NULL, NULL, NULL, 'school', 3) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
 INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
 VALUES ('hasAge', 'has age', 'datatype', 'xsd:integer', TRUE, FALSE, FALSE, FALSE, NULL, NULL, 6, 'number value', NULL, 'age', NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
 INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('hasGradeLevel', 'has grade level', 'datatype', 'xsd:integer', TRUE, TRUE, FALSE, FALSE, 'Person', NULL, 7, 'number value', 'grade level', 'grade level', 'grade', 2) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+VALUES ('hasGradeLevel', 'has grade level', 'datatype', 'xsd:integer', TRUE, TRUE, FALSE, FALSE, 'Student', NULL, 7, 'number value', 'grade level', 'grade level', 'grade', 2) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
 INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
-VALUES ('hasRole', 'has role', 'datatype', 'xsd:string', TRUE, TRUE, FALSE, FALSE, 'Person', NULL, 8, 'role value', 'role', NULL, 'role', 1) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
+VALUES ('hasRole', 'has role', 'datatype', 'xsd:string', TRUE, TRUE, FALSE, FALSE, 'Student', NULL, 8, 'role value', 'role', NULL, 'role', 1) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
 
 INSERT INTO properties (property_id, label, property_kind, datatype, is_user_addable, has_one_current_value, is_symmetric, is_transitive, domain_class, range_class, sort_order, value_node_label, current_value_wording, input_name, record_kind, record_order)
 VALUES ('isGrandparentOf', 'is grandparent of', 'object', '', FALSE, FALSE, FALSE, FALSE, NULL, NULL, 9, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (property_id) DO UPDATE SET label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, is_user_addable = EXCLUDED.is_user_addable, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, sort_order = EXCLUDED.sort_order, value_node_label = EXCLUDED.value_node_label, current_value_wording = EXCLUDED.current_value_wording, input_name = EXCLUDED.input_name, record_kind = EXCLUDED.record_kind, record_order = EXCLUDED.record_order;
@@ -1233,6 +1236,27 @@ VALUES ('SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'SouthParkEleme
 INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
 VALUES ('SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary', 'isAncestorOf', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100311) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
 
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|isA|Student', 'south-park', 'Marvin', 'isA', 'Student', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100312) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|isA|Student', 'south-park', 'Randy', 'isA', 'Student', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100313) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|isA|Student', 'south-park', 'Sharon', 'isA', 'Student', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100314) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|isA|Student', 'south-park', 'Stan', 'isA', 'Student', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100315) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|isA|Student', 'south-park', 'Shelly', 'isA', 'Student', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100316) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|isA|Student', 'south-park', 'Kyle', 'isA', 'Student', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100317) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|isA|Student', 'south-park', 'SouthParkElementary', 'isA', 'Student', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100318) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
 -- ----------------------------------------------------------------------------
 -- Firings: Every way a rule could conclude a candidate fact from the facts that hold: one row per rule application, with the round it fires in.
 -- ----------------------------------------------------------------------------
@@ -1741,265 +1765,130 @@ INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('symmetric:SouthParkElementary|isFriendOf|Kyle>Kyle|isFriendOf|SouthParkElementary', 'symmetric', 'symmetric', 'Kyle|isFriendOf|SouthParkElementary', 'SouthParkElementary|isFriendOf|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Marvin|attends|Randy>Marvin|isA|Person', 'domain', 'domain', 'Marvin|isA|Person', 'Marvin|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Marvin|attends|Randy>Randy|isA|School', 'range', 'domain', 'Randy|isA|School', 'Marvin|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Marvin|attends|Sharon>Marvin|isA|Person', 'domain', 'domain', 'Marvin|isA|Person', 'Marvin|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Marvin|attends|Sharon>Sharon|isA|School', 'range', 'domain', 'Sharon|isA|School', 'Marvin|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Marvin|attends|Stan>Marvin|isA|Person', 'domain', 'domain', 'Marvin|isA|Person', 'Marvin|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Marvin|attends|Stan>Stan|isA|School', 'range', 'domain', 'Stan|isA|School', 'Marvin|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Marvin|attends|Shelly>Marvin|isA|Person', 'domain', 'domain', 'Marvin|isA|Person', 'Marvin|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Marvin|attends|Shelly>Shelly|isA|School', 'range', 'domain', 'Shelly|isA|School', 'Marvin|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Marvin|attends|Kyle>Marvin|isA|Person', 'domain', 'domain', 'Marvin|isA|Person', 'Marvin|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Marvin|attends|Kyle>Kyle|isA|School', 'range', 'domain', 'Kyle|isA|School', 'Marvin|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Marvin|attends|SouthParkElementary>Marvin|isA|Person', 'domain', 'domain', 'Marvin|isA|Person', 'Marvin|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Marvin|attends|SouthParkElementary>SouthParkElementary|isA|School', 'range', 'domain', 'SouthParkElementary|isA|School', 'Marvin|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Randy|attends|Marvin>Randy|isA|Person', 'domain', 'domain', 'Randy|isA|Person', 'Randy|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Randy|attends|Marvin>Marvin|isA|School', 'range', 'domain', 'Marvin|isA|School', 'Randy|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Randy|attends|Sharon>Randy|isA|Person', 'domain', 'domain', 'Randy|isA|Person', 'Randy|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Randy|attends|Sharon>Sharon|isA|School', 'range', 'domain', 'Sharon|isA|School', 'Randy|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Randy|attends|Stan>Randy|isA|Person', 'domain', 'domain', 'Randy|isA|Person', 'Randy|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Randy|attends|Stan>Stan|isA|School', 'range', 'domain', 'Stan|isA|School', 'Randy|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Randy|attends|Shelly>Randy|isA|Person', 'domain', 'domain', 'Randy|isA|Person', 'Randy|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Randy|attends|Shelly>Shelly|isA|School', 'range', 'domain', 'Shelly|isA|School', 'Randy|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Randy|attends|Kyle>Randy|isA|Person', 'domain', 'domain', 'Randy|isA|Person', 'Randy|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Randy|attends|Kyle>Kyle|isA|School', 'range', 'domain', 'Kyle|isA|School', 'Randy|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Randy|attends|SouthParkElementary>Randy|isA|Person', 'domain', 'domain', 'Randy|isA|Person', 'Randy|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Randy|attends|SouthParkElementary>SouthParkElementary|isA|School', 'range', 'domain', 'SouthParkElementary|isA|School', 'Randy|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Sharon|attends|Marvin>Sharon|isA|Person', 'domain', 'domain', 'Sharon|isA|Person', 'Sharon|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Sharon|attends|Marvin>Marvin|isA|School', 'range', 'domain', 'Marvin|isA|School', 'Sharon|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Sharon|attends|Randy>Sharon|isA|Person', 'domain', 'domain', 'Sharon|isA|Person', 'Sharon|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Sharon|attends|Randy>Randy|isA|School', 'range', 'domain', 'Randy|isA|School', 'Sharon|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Sharon|attends|Stan>Sharon|isA|Person', 'domain', 'domain', 'Sharon|isA|Person', 'Sharon|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Sharon|attends|Stan>Stan|isA|School', 'range', 'domain', 'Stan|isA|School', 'Sharon|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Sharon|attends|Shelly>Sharon|isA|Person', 'domain', 'domain', 'Sharon|isA|Person', 'Sharon|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Sharon|attends|Shelly>Shelly|isA|School', 'range', 'domain', 'Shelly|isA|School', 'Sharon|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Sharon|attends|Kyle>Sharon|isA|Person', 'domain', 'domain', 'Sharon|isA|Person', 'Sharon|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Sharon|attends|Kyle>Kyle|isA|School', 'range', 'domain', 'Kyle|isA|School', 'Sharon|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Sharon|attends|SouthParkElementary>Sharon|isA|Person', 'domain', 'domain', 'Sharon|isA|Person', 'Sharon|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Sharon|attends|SouthParkElementary>SouthParkElementary|isA|School', 'range', 'domain', 'SouthParkElementary|isA|School', 'Sharon|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Stan|attends|Marvin>Stan|isA|Person', 'domain', 'domain', 'Stan|isA|Person', 'Stan|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Stan|attends|Marvin>Marvin|isA|School', 'range', 'domain', 'Marvin|isA|School', 'Stan|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Stan|attends|Randy>Stan|isA|Person', 'domain', 'domain', 'Stan|isA|Person', 'Stan|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Stan|attends|Randy>Randy|isA|School', 'range', 'domain', 'Randy|isA|School', 'Stan|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Stan|attends|Sharon>Stan|isA|Person', 'domain', 'domain', 'Stan|isA|Person', 'Stan|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Stan|attends|Sharon>Sharon|isA|School', 'range', 'domain', 'Sharon|isA|School', 'Stan|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Stan|attends|Shelly>Stan|isA|Person', 'domain', 'domain', 'Stan|isA|Person', 'Stan|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Stan|attends|Shelly>Shelly|isA|School', 'range', 'domain', 'Shelly|isA|School', 'Stan|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Stan|attends|Kyle>Stan|isA|Person', 'domain', 'domain', 'Stan|isA|Person', 'Stan|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Stan|attends|Kyle>Kyle|isA|School', 'range', 'domain', 'Kyle|isA|School', 'Stan|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Stan|attends|SouthParkElementary>Stan|isA|Person', 'domain', 'domain', 'Stan|isA|Person', 'Stan|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Stan|attends|SouthParkElementary>SouthParkElementary|isA|School', 'range', 'domain', 'SouthParkElementary|isA|School', 'Stan|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Shelly|attends|Marvin>Shelly|isA|Person', 'domain', 'domain', 'Shelly|isA|Person', 'Shelly|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Shelly|attends|Marvin>Marvin|isA|School', 'range', 'domain', 'Marvin|isA|School', 'Shelly|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Shelly|attends|Randy>Shelly|isA|Person', 'domain', 'domain', 'Shelly|isA|Person', 'Shelly|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Shelly|attends|Randy>Randy|isA|School', 'range', 'domain', 'Randy|isA|School', 'Shelly|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Shelly|attends|Sharon>Shelly|isA|Person', 'domain', 'domain', 'Shelly|isA|Person', 'Shelly|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Shelly|attends|Sharon>Sharon|isA|School', 'range', 'domain', 'Sharon|isA|School', 'Shelly|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Shelly|attends|Stan>Shelly|isA|Person', 'domain', 'domain', 'Shelly|isA|Person', 'Shelly|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Shelly|attends|Stan>Stan|isA|School', 'range', 'domain', 'Stan|isA|School', 'Shelly|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Shelly|attends|Kyle>Shelly|isA|Person', 'domain', 'domain', 'Shelly|isA|Person', 'Shelly|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Shelly|attends|Kyle>Kyle|isA|School', 'range', 'domain', 'Kyle|isA|School', 'Shelly|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Shelly|attends|SouthParkElementary>Shelly|isA|Person', 'domain', 'domain', 'Shelly|isA|Person', 'Shelly|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Shelly|attends|SouthParkElementary>SouthParkElementary|isA|School', 'range', 'domain', 'SouthParkElementary|isA|School', 'Shelly|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Kyle|attends|Marvin>Kyle|isA|Person', 'domain', 'domain', 'Kyle|isA|Person', 'Kyle|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Kyle|attends|Marvin>Marvin|isA|School', 'range', 'domain', 'Marvin|isA|School', 'Kyle|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Kyle|attends|Randy>Kyle|isA|Person', 'domain', 'domain', 'Kyle|isA|Person', 'Kyle|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Kyle|attends|Randy>Randy|isA|School', 'range', 'domain', 'Randy|isA|School', 'Kyle|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Kyle|attends|Sharon>Kyle|isA|Person', 'domain', 'domain', 'Kyle|isA|Person', 'Kyle|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Kyle|attends|Sharon>Sharon|isA|School', 'range', 'domain', 'Sharon|isA|School', 'Kyle|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Kyle|attends|Stan>Kyle|isA|Person', 'domain', 'domain', 'Kyle|isA|Person', 'Kyle|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Kyle|attends|Stan>Stan|isA|School', 'range', 'domain', 'Stan|isA|School', 'Kyle|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Kyle|attends|Shelly>Kyle|isA|Person', 'domain', 'domain', 'Kyle|isA|Person', 'Kyle|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Kyle|attends|Shelly>Shelly|isA|School', 'range', 'domain', 'Shelly|isA|School', 'Kyle|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Kyle|attends|SouthParkElementary>Kyle|isA|Person', 'domain', 'domain', 'Kyle|isA|Person', 'Kyle|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:Kyle|attends|SouthParkElementary>SouthParkElementary|isA|School', 'range', 'domain', 'SouthParkElementary|isA|School', 'Kyle|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:SouthParkElementary|attends|Marvin>SouthParkElementary|isA|Person', 'domain', 'domain', 'SouthParkElementary|isA|Person', 'SouthParkElementary|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:SouthParkElementary|attends|Marvin>Marvin|isA|School', 'range', 'domain', 'Marvin|isA|School', 'SouthParkElementary|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:SouthParkElementary|attends|Randy>SouthParkElementary|isA|Person', 'domain', 'domain', 'SouthParkElementary|isA|Person', 'SouthParkElementary|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:SouthParkElementary|attends|Randy>Randy|isA|School', 'range', 'domain', 'Randy|isA|School', 'SouthParkElementary|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:SouthParkElementary|attends|Sharon>SouthParkElementary|isA|Person', 'domain', 'domain', 'SouthParkElementary|isA|Person', 'SouthParkElementary|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:SouthParkElementary|attends|Sharon>Sharon|isA|School', 'range', 'domain', 'Sharon|isA|School', 'SouthParkElementary|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:SouthParkElementary|attends|Stan>SouthParkElementary|isA|Person', 'domain', 'domain', 'SouthParkElementary|isA|Person', 'SouthParkElementary|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:SouthParkElementary|attends|Stan>Stan|isA|School', 'range', 'domain', 'Stan|isA|School', 'SouthParkElementary|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:SouthParkElementary|attends|Shelly>SouthParkElementary|isA|Person', 'domain', 'domain', 'SouthParkElementary|isA|Person', 'SouthParkElementary|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:SouthParkElementary|attends|Shelly>Shelly|isA|School', 'range', 'domain', 'Shelly|isA|School', 'SouthParkElementary|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:SouthParkElementary|attends|Kyle>SouthParkElementary|isA|Person', 'domain', 'domain', 'SouthParkElementary|isA|Person', 'SouthParkElementary|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('range:SouthParkElementary|attends|Kyle>Kyle|isA|School', 'range', 'domain', 'Kyle|isA|School', 'SouthParkElementary|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Stan|hasGradeLevel|4>Stan|isA|Person', 'domain', 'domain', 'Stan|isA|Person', 'Stan|hasGradeLevel|4', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Stan|hasRole|Student>Stan|isA|Person', 'domain', 'domain', 'Stan|isA|Person', 'Stan|hasRole|Student', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
-
-INSERT INTO firings (firing_id, kind, rule, target, first, second)
-VALUES ('domain:Stan|hasGradeLevel|5>Stan|isA|Person', 'domain', 'domain', 'Stan|isA|Person', 'Stan|hasGradeLevel|5', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('chain:Marvin|isParentOf|Randy+Randy|isParentOf|Sharon>Marvin|isGrandparentOf|Sharon', 'chain', 'chain', 'Marvin|isGrandparentOf|Sharon', 'Marvin|isParentOf|Randy', 'Randy|isParentOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
@@ -3387,6 +3276,162 @@ VALUES ('transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Stan
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Shelly>SouthParkElementary|isAncestorOf|Shelly', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Marvin|attends|Randy>Marvin|isA|Student', 'domain', 'domain', 'Marvin|isA|Student', 'Marvin|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Marvin|attends|Sharon>Marvin|isA|Student', 'domain', 'domain', 'Marvin|isA|Student', 'Marvin|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Marvin|attends|Stan>Marvin|isA|Student', 'domain', 'domain', 'Marvin|isA|Student', 'Marvin|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Marvin|attends|Shelly>Marvin|isA|Student', 'domain', 'domain', 'Marvin|isA|Student', 'Marvin|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Marvin|attends|Kyle>Marvin|isA|Student', 'domain', 'domain', 'Marvin|isA|Student', 'Marvin|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Marvin|attends|SouthParkElementary>Marvin|isA|Student', 'domain', 'domain', 'Marvin|isA|Student', 'Marvin|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Randy|attends|Marvin>Randy|isA|Student', 'domain', 'domain', 'Randy|isA|Student', 'Randy|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Randy|attends|Sharon>Randy|isA|Student', 'domain', 'domain', 'Randy|isA|Student', 'Randy|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Randy|attends|Stan>Randy|isA|Student', 'domain', 'domain', 'Randy|isA|Student', 'Randy|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Randy|attends|Shelly>Randy|isA|Student', 'domain', 'domain', 'Randy|isA|Student', 'Randy|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Randy|attends|Kyle>Randy|isA|Student', 'domain', 'domain', 'Randy|isA|Student', 'Randy|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Randy|attends|SouthParkElementary>Randy|isA|Student', 'domain', 'domain', 'Randy|isA|Student', 'Randy|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Sharon|attends|Marvin>Sharon|isA|Student', 'domain', 'domain', 'Sharon|isA|Student', 'Sharon|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Sharon|attends|Randy>Sharon|isA|Student', 'domain', 'domain', 'Sharon|isA|Student', 'Sharon|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Sharon|attends|Stan>Sharon|isA|Student', 'domain', 'domain', 'Sharon|isA|Student', 'Sharon|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Sharon|attends|Shelly>Sharon|isA|Student', 'domain', 'domain', 'Sharon|isA|Student', 'Sharon|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Sharon|attends|Kyle>Sharon|isA|Student', 'domain', 'domain', 'Sharon|isA|Student', 'Sharon|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Sharon|attends|SouthParkElementary>Sharon|isA|Student', 'domain', 'domain', 'Sharon|isA|Student', 'Sharon|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Stan|attends|Marvin>Stan|isA|Student', 'domain', 'domain', 'Stan|isA|Student', 'Stan|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Stan|attends|Randy>Stan|isA|Student', 'domain', 'domain', 'Stan|isA|Student', 'Stan|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Stan|attends|Sharon>Stan|isA|Student', 'domain', 'domain', 'Stan|isA|Student', 'Stan|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Stan|attends|Shelly>Stan|isA|Student', 'domain', 'domain', 'Stan|isA|Student', 'Stan|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Stan|attends|Kyle>Stan|isA|Student', 'domain', 'domain', 'Stan|isA|Student', 'Stan|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Stan|attends|SouthParkElementary>Stan|isA|Student', 'domain', 'domain', 'Stan|isA|Student', 'Stan|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Shelly|attends|Marvin>Shelly|isA|Student', 'domain', 'domain', 'Shelly|isA|Student', 'Shelly|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Shelly|attends|Randy>Shelly|isA|Student', 'domain', 'domain', 'Shelly|isA|Student', 'Shelly|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Shelly|attends|Sharon>Shelly|isA|Student', 'domain', 'domain', 'Shelly|isA|Student', 'Shelly|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Shelly|attends|Stan>Shelly|isA|Student', 'domain', 'domain', 'Shelly|isA|Student', 'Shelly|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Shelly|attends|Kyle>Shelly|isA|Student', 'domain', 'domain', 'Shelly|isA|Student', 'Shelly|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Shelly|attends|SouthParkElementary>Shelly|isA|Student', 'domain', 'domain', 'Shelly|isA|Student', 'Shelly|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Kyle|attends|Marvin>Kyle|isA|Student', 'domain', 'domain', 'Kyle|isA|Student', 'Kyle|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Kyle|attends|Randy>Kyle|isA|Student', 'domain', 'domain', 'Kyle|isA|Student', 'Kyle|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Kyle|attends|Sharon>Kyle|isA|Student', 'domain', 'domain', 'Kyle|isA|Student', 'Kyle|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Kyle|attends|Stan>Kyle|isA|Student', 'domain', 'domain', 'Kyle|isA|Student', 'Kyle|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Kyle|attends|Shelly>Kyle|isA|Student', 'domain', 'domain', 'Kyle|isA|Student', 'Kyle|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Kyle|attends|SouthParkElementary>Kyle|isA|Student', 'domain', 'domain', 'Kyle|isA|Student', 'Kyle|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:SouthParkElementary|attends|Marvin>SouthParkElementary|isA|Student', 'domain', 'domain', 'SouthParkElementary|isA|Student', 'SouthParkElementary|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:SouthParkElementary|attends|Randy>SouthParkElementary|isA|Student', 'domain', 'domain', 'SouthParkElementary|isA|Student', 'SouthParkElementary|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:SouthParkElementary|attends|Sharon>SouthParkElementary|isA|Student', 'domain', 'domain', 'SouthParkElementary|isA|Student', 'SouthParkElementary|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:SouthParkElementary|attends|Stan>SouthParkElementary|isA|Student', 'domain', 'domain', 'SouthParkElementary|isA|Student', 'SouthParkElementary|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:SouthParkElementary|attends|Shelly>SouthParkElementary|isA|Student', 'domain', 'domain', 'SouthParkElementary|isA|Student', 'SouthParkElementary|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:SouthParkElementary|attends|Kyle>SouthParkElementary|isA|Student', 'domain', 'domain', 'SouthParkElementary|isA|Student', 'SouthParkElementary|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subclass:Marvin|isA|Student>Marvin|isA|Person', 'subclass', 'subclass', 'Marvin|isA|Person', 'Marvin|isA|Student', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subclass:Randy|isA|Student>Randy|isA|Person', 'subclass', 'subclass', 'Randy|isA|Person', 'Randy|isA|Student', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subclass:Sharon|isA|Student>Sharon|isA|Person', 'subclass', 'subclass', 'Sharon|isA|Person', 'Sharon|isA|Student', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subclass:Stan|isA|Student>Stan|isA|Person', 'subclass', 'subclass', 'Stan|isA|Person', 'Stan|isA|Student', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subclass:Shelly|isA|Student>Shelly|isA|Person', 'subclass', 'subclass', 'Shelly|isA|Person', 'Shelly|isA|Student', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subclass:Kyle|isA|Student>Kyle|isA|Person', 'subclass', 'subclass', 'Kyle|isA|Person', 'Kyle|isA|Student', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subclass:SouthParkElementary|isA|Student>SouthParkElementary|isA|Person', 'subclass', 'subclass', 'SouthParkElementary|isA|Person', 'SouthParkElementary|isA|Student', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Stan|hasGradeLevel|4>Stan|isA|Student', 'domain', 'domain', 'Stan|isA|Student', 'Stan|hasGradeLevel|4', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Stan|hasRole|Student>Stan|isA|Student', 'domain', 'domain', 'Stan|isA|Student', 'Stan|hasRole|Student', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Stan|hasGradeLevel|5>Stan|isA|Student', 'domain', 'domain', 'Stan|isA|Student', 'Stan|hasGradeLevel|5', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
 -- ----------------------------------------------------------------------------
 -- DisjointChecks: Every pair the disjointness rule watches: the same two people linked by two disjoint properties.
 -- ----------------------------------------------------------------------------
@@ -3788,6 +3833,12 @@ VALUES ('stan-details:School', 'stan-details', 'School', 315, 405) ON CONFLICT (
 
 INSERT INTO node_layouts (node_layout_id, layout, node_key, x, y)
 VALUES ('stan-details:Person', 'stan-details', 'Person', 100, 355) ON CONFLICT (node_layout_id) DO UPDATE SET layout = EXCLUDED.layout, node_key = EXCLUDED.node_key, x = EXCLUDED.x, y = EXCLUDED.y;
+
+INSERT INTO node_layouts (node_layout_id, layout, node_key, x, y)
+VALUES ('default:Student', 'default', 'Student', 95, 300) ON CONFLICT (node_layout_id) DO UPDATE SET layout = EXCLUDED.layout, node_key = EXCLUDED.node_key, x = EXCLUDED.x, y = EXCLUDED.y;
+
+INSERT INTO node_layouts (node_layout_id, layout, node_key, x, y)
+VALUES ('stan-details:Student', 'stan-details', 'Student', 195, 420) ON CONFLICT (node_layout_id) DO UPDATE SET layout = EXCLUDED.layout, node_key = EXCLUDED.node_key, x = EXCLUDED.x, y = EXCLUDED.y;
 
 -- ----------------------------------------------------------------------------
 -- LayoutSlots: Places for nodes no layout positions, used in turn.
@@ -4778,6 +4829,9 @@ VALUES ('owl-imported', 'The ontology was read from the file: {rows} of its rows
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('owl-imported-same', 'The file says what the ontology already says: nothing changed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('footer-swap', 'In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.

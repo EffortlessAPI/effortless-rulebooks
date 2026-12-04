@@ -23,7 +23,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |---|---|---|
 | Marvin | 1 | — |
 | Randy | 2 | — |
-| Sharon | 3 | — |
+| Stan | 3 | — |
 
 </details>
 
@@ -32,15 +32,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | 정의된 속성입니다. | _The individual's row in Things._ |
 | Is Asserted | 빈 문자열에 참입니다. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
-| has Grade Level | 정의된 속성입니다. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Role | 정의된 속성입니다. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Is Asserted | has Grade Level | has Role |
-|---|---|---|
-| true | 4 | Student |
+| Is Asserted |
+|---|
+| true |
 
 </details>
 
@@ -56,6 +54,23 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | 정의된 속성입니다. | _The individual's row in Things._ |
+| Is Asserted | 빈 문자열에 참입니다. | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Grade Level | 정의된 속성입니다. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Role | 정의된 속성입니다. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Is Asserted | has Grade Level | has Role |
+|---|---|---|
+| false | 4 | Student |
 
 </details>
 
@@ -220,11 +235,12 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 - **thing** 레코드는 **portrait** 레코드를 하나 참조할 수 있습니다
 - **person** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **school** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **student** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is parent of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is child of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is spouse of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is friend of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
-- **attend** 레코드는 **person** 레코드를 정확히 하나 참조합니다
+- **attend** 레코드는 **student** 레코드를 정확히 하나 참조합니다
 - **attend** 레코드는 **school** 레코드를 정확히 하나 참조합니다
 - **has age** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is grandparent of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
@@ -247,6 +263,8 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘person’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘school’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘school’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**.
+- ‘student’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘student’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘is parent of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is parent of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is child of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
@@ -255,7 +273,7 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘is spouse of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is friend of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is friend of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘attend’ 레코드는 ‘subject’ 필드를 통해 ‘person’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘attend’ 레코드는 ‘subject’ 필드를 통해 ‘student’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘attend’ 레코드는 ‘object’ 필드를 통해 ‘school’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘has age’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘has age’ 레코드는 ‘value’ 값을 포함**해야 합니다**.

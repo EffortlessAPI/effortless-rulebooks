@@ -46,10 +46,11 @@ SELECT
   t.inverse_is_on,                                                              -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   t.symmetric_is_on,                                                            -- Her Symmetric rule: a marriage or a friendship is true for both people.
   t.chain_is_on,                                                                -- Her Property chain rule: a parent of a parent is a grandparent.
-  t.domain_range_is_on,                                                         -- Her Domain and range rule: who attends, or has a grade level or a role, is a Person; the place attended is a School.
+  t.domain_range_is_on,                                                         -- Her Domain and range rule, as this rebuild tells it: who attends, or has a grade level or a role, is a Student (her explainer concludes Person there); the place attended is a School.
   t.disjoint_is_on,                                                             -- Her Disjoint rule: nobody is both the parent and the spouse of the same person.
   t.subproperty_is_on,                                                          -- The Subproperty rule, which this rebuild added: a parent is also an ancestor (isParentOf is a subproperty of isAncestorOf).
   t.transitive_is_on,                                                           -- The Transitive rule, which this rebuild added: an ancestor of an ancestor is an ancestor (isAncestorOf is transitive).
+  t.subclass_is_on,                                                             -- The Subclass rule, which this rebuild added: a member of a class is a member of the class it is a kind of (a Student is a Person).
   calc_reasoning_count_of_individuals(t.reasoning_id) AS count_of_individuals,  -- Individuals in the world.
   calc_reasoning_count_of_people(t.reasoning_id) AS count_of_people,            -- Individuals known to be a Person, asserted or concluded.
   calc_reasoning_count_of_schools(t.reasoning_id) AS count_of_schools,          -- Individuals known to be a School, asserted or concluded.
@@ -69,7 +70,8 @@ SELECT
   calc_reasoning_count_of_mirrored_marriages(t.reasoning_id) AS count_of_mirrored_marriages,-- isSpouseOf facts the Symmetric rule concludes.
   calc_reasoning_count_of_mirrored_friendships(t.reasoning_id) AS count_of_mirrored_friendships,-- isFriendOf facts the Symmetric rule concludes.
   calc_reasoning_count_of_grandparent_conclusions(t.reasoning_id) AS count_of_grandparent_conclusions,-- isGrandparentOf facts the Property chain rule concludes, each pair once.
-  calc_reasoning_count_of_person_conclusions(t.reasoning_id) AS count_of_person_conclusions,-- Individuals concluded (not asserted) to be a Person.
+  calc_reasoning_count_of_person_conclusions(t.reasoning_id) AS count_of_person_conclusions,-- Individuals concluded (not asserted) to be a Person: by the Subclass rule, from being a Student.
+  calc_reasoning_count_of_student_conclusions(t.reasoning_id) AS count_of_student_conclusions,-- Individuals concluded (not asserted) to be a Student: by the Domain and range rule.
   calc_reasoning_count_of_school_conclusions(t.reasoning_id) AS count_of_school_conclusions,-- Individuals concluded (not asserted) to be a School.
   calc_reasoning_count_of_ancestors_from_parenthoods(t.reasoning_id) AS count_of_ancestors_from_parenthoods,-- Ancestors the Subproperty rule concludes: a parent, whom nobody stated to be an ancestor.
   calc_reasoning_count_of_ancestors_through_others(t.reasoning_id) AS count_of_ancestors_through_others,-- Ancestors the Transitive rule concludes: an ancestor of an ancestor.
@@ -127,8 +129,10 @@ SELECT
   calc_individuals_portrait_height(t.individual_id) AS portrait_height,         -- The picture's height.
   calc_individuals_symmetric_is_on(t.individual_id) AS symmetric_is_on,         -- The Symmetric rule's switch.
   calc_individuals_domain_range_is_on(t.individual_id) AS domain_range_is_on,   -- The Domain and range rule's switch.
+  calc_individuals_subclass_is_on(t.individual_id) AS subclass_is_on,           -- The Subclass rule's switch.
   t.is_asserted_person,                                                         -- Stated: this individual is a Person (her isA Person).
   t.is_asserted_school,                                                         -- Stated: this individual is a School (her isA School).
+  t.is_asserted_student,                                                        -- Stated: this individual is a Student (her isA Student, a class this rebuild added: a kind of Person).
   t.age,                                                                        -- Stated age (her hasAge).
   calc_individuals_has_age(t.individual_id) AS has_age,                         -- An age is stated.
   calc_individuals_stated_fact_count(t.individual_id) AS stated_fact_count,     -- Facts stated on this row itself.
@@ -146,10 +150,13 @@ SELECT
   calc_individuals_role(t.individual_id) AS role,                               -- The hasRole value in effect.
   calc_individuals_school_count(t.individual_id) AS school_count,               -- Places this individual attends.
   calc_individuals_student_count(t.individual_id) AS student_count,             -- Individuals who attend this one.
-  calc_individuals_has_person_evidence(t.individual_id) AS has_person_evidence, -- Something is stated that only a Person has: it attends a place, or has a grade level or a role.
-  calc_individuals_is_person_by_domain(t.individual_id) AS is_person_by_domain, -- The Domain and range rule makes this individual a Person.
-  calc_individuals_is_person(t.individual_id) AS is_person,                     -- Known to be a Person: asserted or concluded. Not known otherwise (never false).
-  calc_individuals_is_person_concluded(t.individual_id) AS is_person_concluded, -- Concluded to be a Person, with nobody having stated it.
+  calc_individuals_has_student_evidence(t.individual_id) AS has_student_evidence,-- Something is stated that only a Student has: it attends a place, or has a grade level or a role (the domain of attends, hasGradeLevel and hasRole).
+  calc_individuals_is_student_by_domain(t.individual_id) AS is_student_by_domain,-- The Domain and range rule makes this individual a Student.
+  calc_individuals_is_student(t.individual_id) AS is_student,                   -- Known to be a Student: asserted, or concluded by the Domain and range rule. Not known otherwise (never false).
+  calc_individuals_is_student_concluded(t.individual_id) AS is_student_concluded,-- Concluded to be a Student, with nobody having stated it.
+  calc_individuals_is_person_by_subclass(t.individual_id) AS is_person_by_subclass,-- The Subclass rule makes this individual a Person: it is a Student, and a Student is a kind of Person.
+  calc_individuals_is_person(t.individual_id) AS is_person,                     -- Known to be a Person: asserted, or concluded from being a Student by the Subclass rule. Not known otherwise (never false).
+  calc_individuals_is_person_concluded(t.individual_id) AS is_person_concluded, -- Concluded to be a Person (by the Subclass rule, from being a Student), with nobody having stated it.
   calc_individuals_is_school_by_range(t.individual_id) AS is_school_by_range,   -- The Domain and range rule makes this individual a School: somebody attends it.
   calc_individuals_is_school(t.individual_id) AS is_school,                     -- Known to be a School: asserted or concluded. Not known otherwise.
   calc_individuals_is_school_concluded(t.individual_id) AS is_school_concluded, -- Concluded to be a School, with nobody having stated it.
@@ -169,11 +176,10 @@ SELECT
   calc_individuals_mirrored_friend_count(t.individual_id) AS mirrored_friend_count,-- Friendships stated by the other friend that the Symmetric rule mirrors to this one.
   calc_individuals_friend_count(t.individual_id) AS friend_count,               -- The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.
   calc_individuals_big_school_more_than(t.individual_id) AS big_school_more_than,-- The town's setting BigSchoolMoreThan, from the one Reasoning row.
-  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with more students than the town's setting. Open world: TRUE, or not known.
+  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
   calc_individuals_big_school_enrollment_count(t.individual_id) AS big_school_enrollment_count,-- How many big schools this individual attends.
   calc_individuals_attends_big_school(t.individual_id) AS attends_big_school,   -- Attends at least one big school.
-  calc_individuals_is_student(t.individual_id) AS is_student,                   -- A student: a person whose role in effect is Student. In the ontology, Student is defined as exactly that (Person and hasRole value "Student").
-  calc_individuals_is_person_and_school(t.individual_id) AS is_person_and_school-- A contradiction: nothing is both a person and a school (the classes are disjoint).
+  calc_individuals_is_person_and_school(t.individual_id) AS is_person_and_school-- A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too).
 FROM individuals t;
 
 -- ----------------------------------------------------------------------------

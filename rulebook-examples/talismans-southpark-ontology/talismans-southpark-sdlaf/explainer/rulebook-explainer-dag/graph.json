@@ -175,7 +175,7 @@
         "datatype": "boolean",
         "type": "raw",
         "nullable": false,
-        "Description": "Her Domain and range rule: who attends, or has a grade level or a role, is a Person; the place attended is a School."
+        "Description": "Her Domain and range rule, as this rebuild tells it: who attends, or has a grade level or a role, is a Student (her explainer concludes Person there); the place attended is a School."
       },
       {
         "name": "DisjointIsOn",
@@ -197,6 +197,13 @@
         "type": "raw",
         "nullable": false,
         "Description": "The Transitive rule, which this rebuild added: an ancestor of an ancestor is an ancestor (isAncestorOf is transitive)."
+      },
+      {
+        "name": "SubclassIsOn",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The Subclass rule, which this rebuild added: a member of a class is a member of the class it is a kind of (a Student is a Person)."
       },
       {
         "name": "CountOfIndividuals",
@@ -355,8 +362,16 @@
         "datatype": "integer",
         "type": "aggregation",
         "nullable": false,
-        "Description": "Individuals concluded (not asserted) to be a Person.",
+        "Description": "Individuals concluded (not asserted) to be a Person: by the Subclass rule, from being a Student.",
         "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsPersonConcluded}}, TRUE())"
+      },
+      {
+        "name": "CountOfStudentConclusions",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": false,
+        "Description": "Individuals concluded (not asserted) to be a Student: by the Domain and range rule.",
+        "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsStudentConcluded}}, TRUE())"
       },
       {
         "name": "CountOfSchoolConclusions",
@@ -388,7 +403,7 @@
         "type": "calculated",
         "nullable": true,
         "Description": "Every fact the rules conclude that nobody stated.",
-        "formula": "={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfSchoolConclusions}}"
+        "formula": "={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfStudentConclusions}} + {{CountOfSchoolConclusions}}"
       },
       {
         "name": "CountOfContradictions",
@@ -491,6 +506,7 @@
       {
         "ReasoningId": "south-park",
         "Label": "South Park",
+        "BigSchoolMoreThan": 3,
         "InverseIsOn": false,
         "SymmetricIsOn": false,
         "ChainIsOn": false,
@@ -498,7 +514,7 @@
         "DisjointIsOn": false,
         "SubpropertyIsOn": false,
         "TransitiveIsOn": false,
-        "BigSchoolMoreThan": 3
+        "SubclassIsOn": false
       }
     ]
   },
@@ -816,6 +832,14 @@
         "formula": "=INDEX(Reasoning!{{DomainRangeIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
       },
       {
+        "name": "SubclassIsOn",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "The Subclass rule's switch.",
+        "formula": "=INDEX(Reasoning!{{SubclassIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+      },
+      {
         "name": "IsAssertedPerson",
         "datatype": "boolean",
         "type": "raw",
@@ -828,6 +852,13 @@
         "type": "raw",
         "nullable": false,
         "Description": "Stated: this individual is a School (her isA School)."
+      },
+      {
+        "name": "IsAssertedStudent",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": false,
+        "Description": "Stated: this individual is a Student (her isA Student, a class this rebuild added: a kind of Person)."
       },
       {
         "name": "Age",
@@ -850,7 +881,7 @@
         "type": "calculated",
         "nullable": true,
         "Description": "Facts stated on this row itself.",
-        "formula": "=IF({{IsAssertedPerson}}, 1, 0) + IF({{IsAssertedSchool}}, 1, 0) + IF({{HasAge}}, 1, 0)"
+        "formula": "=IF({{IsAssertedPerson}}, 1, 0) + IF({{IsAssertedStudent}}, 1, 0) + IF({{IsAssertedSchool}}, 1, 0) + IF({{HasAge}}, 1, 0)"
       },
       {
         "name": "CountOfGradeLevelRecords",
@@ -965,36 +996,60 @@
         "formula": "=COUNTIFS(Enrollments!{{School}}, Individuals!{{IndividualId}})"
       },
       {
-        "name": "HasPersonEvidence",
+        "name": "HasStudentEvidence",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "Description": "Something is stated that only a Person has: it attends a place, or has a grade level or a role.",
+        "Description": "Something is stated that only a Student has: it attends a place, or has a grade level or a role (the domain of attends, hasGradeLevel and hasRole).",
         "formula": "=OR({{SchoolCount}} > 0, {{HasGradeLevel}}, {{HasRole}})"
       },
       {
-        "name": "IsPersonByDomain",
+        "name": "IsStudentByDomain",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "Description": "The Domain and range rule makes this individual a Person.",
-        "formula": "=AND({{DomainRangeIsOn}}, {{HasPersonEvidence}})"
+        "Description": "The Domain and range rule makes this individual a Student.",
+        "formula": "=AND({{DomainRangeIsOn}}, {{HasStudentEvidence}})"
+      },
+      {
+        "name": "IsStudent",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "Known to be a Student: asserted, or concluded by the Domain and range rule. Not known otherwise (never false).",
+        "formula": "=IF(OR({{IsAssertedStudent}}, {{IsStudentByDomain}}), TRUE())"
+      },
+      {
+        "name": "IsStudentConcluded",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "Concluded to be a Student, with nobody having stated it.",
+        "formula": "=IF(AND({{IsStudentByDomain}}, NOT({{IsAssertedStudent}})), TRUE())"
+      },
+      {
+        "name": "IsPersonBySubclass",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The Subclass rule makes this individual a Person: it is a Student, and a Student is a kind of Person.",
+        "formula": "=AND({{SubclassIsOn}}, {{IsStudent}})"
       },
       {
         "name": "IsPerson",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "Description": "Known to be a Person: asserted or concluded. Not known otherwise (never false).",
-        "formula": "=IF(OR({{IsAssertedPerson}}, {{IsPersonByDomain}}), TRUE())"
+        "Description": "Known to be a Person: asserted, or concluded from being a Student by the Subclass rule. Not known otherwise (never false).",
+        "formula": "=IF(OR({{IsAssertedPerson}}, {{IsPersonBySubclass}}), TRUE())"
       },
       {
         "name": "IsPersonConcluded",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "Description": "Concluded to be a Person, with nobody having stated it.",
-        "formula": "=IF(AND({{IsPersonByDomain}}, NOT({{IsAssertedPerson}})), TRUE())"
+        "Description": "Concluded to be a Person (by the Subclass rule, from being a Student), with nobody having stated it.",
+        "formula": "=IF(AND({{IsPersonBySubclass}}, NOT({{IsAssertedPerson}})), TRUE())"
       },
       {
         "name": "IsSchoolByRange",
@@ -1026,7 +1081,7 @@
         "type": "calculated",
         "nullable": true,
         "Description": "What this individual is known to be.",
-        "formula": "=IF(AND({{IsPerson}}, {{IsSchool}}), \"Person, School\", IF({{IsPerson}}, \"Person\", IF({{IsSchool}}, \"School\", \"\")))"
+        "formula": "=IF({{IsPerson}}, IF({{IsStudent}}, IF({{IsSchool}}, \"Person, Student, School\", \"Person, Student\"), IF({{IsSchool}}, \"Person, School\", \"Person\")), IF({{IsStudent}}, IF({{IsSchool}}, \"Student, School\", \"Student\"), IF({{IsSchool}}, \"School\", \"\")))"
       },
       {
         "name": "ChildCount",
@@ -1154,7 +1209,7 @@
         "type": "calculated",
         "nullable": true,
         "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE())",
-        "Description": "A big school: a school with more students than the town's setting. Open world: TRUE, or not known."
+        "Description": "A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known."
       },
       {
         "name": "BigSchoolEnrollmentCount",
@@ -1173,20 +1228,12 @@
         "Description": "Attends at least one big school."
       },
       {
-        "name": "IsStudent",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "formula": "=IF(AND({{IsPerson}}, {{Role}} = \"Student\"), TRUE())",
-        "Description": "A student: a person whose role in effect is Student. In the ontology, Student is defined as exactly that (Person and hasRole value \"Student\")."
-      },
-      {
         "name": "IsPersonAndSchool",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "formula": "=IF(AND({{IsPerson}}, {{IsSchool}}), TRUE())",
-        "Description": "A contradiction: nothing is both a person and a school (the classes are disjoint)."
+        "formula": "=IF(AND(OR({{IsPerson}}, {{IsStudent}}), {{IsSchool}}), TRUE())",
+        "Description": "A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)."
       }
     ],
     "data": [
@@ -1198,7 +1245,8 @@
         "Portrait": "Marvin",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
-        "Age": null
+        "Age": null,
+        "IsAssertedStudent": false
       },
       {
         "IndividualId": "Randy",
@@ -1208,27 +1256,30 @@
         "Portrait": "Randy",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
-        "Age": null
-      },
-      {
-        "IndividualId": "Sharon",
-        "Label": "Sharon",
-        "SortOrder": 3,
-        "Reasoning": "south-park",
-        "Portrait": "Sharon",
-        "IsAssertedPerson": false,
-        "IsAssertedSchool": false,
-        "Age": null
+        "Age": null,
+        "IsAssertedStudent": false
       },
       {
         "IndividualId": "Stan",
         "Label": "Stan",
-        "SortOrder": 4,
+        "SortOrder": 3,
         "Reasoning": "south-park",
         "Portrait": "Stan",
         "IsAssertedPerson": true,
         "IsAssertedSchool": false,
-        "Age": 10
+        "Age": 10,
+        "IsAssertedStudent": false
+      },
+      {
+        "IndividualId": "Sharon",
+        "Label": "Sharon",
+        "SortOrder": 4,
+        "Reasoning": "south-park",
+        "Portrait": "Sharon",
+        "IsAssertedPerson": false,
+        "IsAssertedSchool": false,
+        "Age": null,
+        "IsAssertedStudent": false
       },
       {
         "IndividualId": "Shelly",
@@ -1238,7 +1289,8 @@
         "Portrait": "Shelly",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
-        "Age": null
+        "Age": null,
+        "IsAssertedStudent": false
       },
       {
         "IndividualId": "Kyle",
@@ -1248,7 +1300,8 @@
         "Portrait": "Kyle",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
-        "Age": null
+        "Age": null,
+        "IsAssertedStudent": false
       },
       {
         "IndividualId": "SouthParkElementary",
@@ -1258,7 +1311,8 @@
         "Portrait": "SouthParkElementary",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
-        "Age": null
+        "Age": null,
+        "IsAssertedStudent": false
       }
     ]
   },
@@ -2362,18 +2416,18 @@
         "IsStated": false
       },
       {
-        "AncestryId": "Marvin|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Ancestor": "Marvin",
-        "Descendant": "Sharon",
-        "PairNumber": 3,
-        "IsStated": false
-      },
-      {
         "AncestryId": "Marvin|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Ancestor": "Marvin",
         "Descendant": "Stan",
+        "PairNumber": 3,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Marvin|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Ancestor": "Marvin",
+        "Descendant": "Sharon",
         "PairNumber": 4,
         "IsStated": false
       },
@@ -2410,18 +2464,18 @@
         "IsStated": false
       },
       {
-        "AncestryId": "Randy|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Ancestor": "Randy",
-        "Descendant": "Sharon",
-        "PairNumber": 10,
-        "IsStated": false
-      },
-      {
         "AncestryId": "Randy|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Ancestor": "Randy",
         "Descendant": "Stan",
+        "PairNumber": 10,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Randy|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Ancestor": "Randy",
+        "Descendant": "Sharon",
         "PairNumber": 11,
         "IsStated": false
       },
@@ -2450,59 +2504,11 @@
         "IsStated": false
       },
       {
-        "AncestryId": "Sharon|isAncestorOf|Marvin",
-        "Reasoning": "south-park",
-        "Ancestor": "Sharon",
-        "Descendant": "Marvin",
-        "PairNumber": 15,
-        "IsStated": false
-      },
-      {
-        "AncestryId": "Sharon|isAncestorOf|Randy",
-        "Reasoning": "south-park",
-        "Ancestor": "Sharon",
-        "Descendant": "Randy",
-        "PairNumber": 16,
-        "IsStated": false
-      },
-      {
-        "AncestryId": "Sharon|isAncestorOf|Stan",
-        "Reasoning": "south-park",
-        "Ancestor": "Sharon",
-        "Descendant": "Stan",
-        "PairNumber": 18,
-        "IsStated": false
-      },
-      {
-        "AncestryId": "Sharon|isAncestorOf|Shelly",
-        "Reasoning": "south-park",
-        "Ancestor": "Sharon",
-        "Descendant": "Shelly",
-        "PairNumber": 19,
-        "IsStated": false
-      },
-      {
-        "AncestryId": "Sharon|isAncestorOf|Kyle",
-        "Reasoning": "south-park",
-        "Ancestor": "Sharon",
-        "Descendant": "Kyle",
-        "PairNumber": 20,
-        "IsStated": false
-      },
-      {
-        "AncestryId": "Sharon|isAncestorOf|SouthParkElementary",
-        "Reasoning": "south-park",
-        "Ancestor": "Sharon",
-        "Descendant": "SouthParkElementary",
-        "PairNumber": 21,
-        "IsStated": false
-      },
-      {
         "AncestryId": "Stan|isAncestorOf|Marvin",
         "Reasoning": "south-park",
         "Ancestor": "Stan",
         "Descendant": "Marvin",
-        "PairNumber": 22,
+        "PairNumber": 15,
         "IsStated": false
       },
       {
@@ -2510,7 +2516,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Stan",
         "Descendant": "Randy",
-        "PairNumber": 23,
+        "PairNumber": 16,
         "IsStated": false
       },
       {
@@ -2518,7 +2524,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Stan",
         "Descendant": "Sharon",
-        "PairNumber": 24,
+        "PairNumber": 18,
         "IsStated": false
       },
       {
@@ -2526,7 +2532,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Stan",
         "Descendant": "Shelly",
-        "PairNumber": 26,
+        "PairNumber": 19,
         "IsStated": false
       },
       {
@@ -2534,13 +2540,61 @@
         "Reasoning": "south-park",
         "Ancestor": "Stan",
         "Descendant": "Kyle",
-        "PairNumber": 27,
+        "PairNumber": 20,
         "IsStated": false
       },
       {
         "AncestryId": "Stan|isAncestorOf|SouthParkElementary",
         "Reasoning": "south-park",
         "Ancestor": "Stan",
+        "Descendant": "SouthParkElementary",
+        "PairNumber": 21,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Sharon|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Ancestor": "Sharon",
+        "Descendant": "Marvin",
+        "PairNumber": 22,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Sharon|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Ancestor": "Sharon",
+        "Descendant": "Randy",
+        "PairNumber": 23,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Sharon|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Ancestor": "Sharon",
+        "Descendant": "Stan",
+        "PairNumber": 24,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Sharon|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Ancestor": "Sharon",
+        "Descendant": "Shelly",
+        "PairNumber": 26,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Sharon|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Ancestor": "Sharon",
+        "Descendant": "Kyle",
+        "PairNumber": 27,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Sharon|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Ancestor": "Sharon",
         "Descendant": "SouthParkElementary",
         "PairNumber": 28,
         "IsStated": false
@@ -2562,18 +2616,18 @@
         "IsStated": false
       },
       {
-        "AncestryId": "Shelly|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Ancestor": "Shelly",
-        "Descendant": "Sharon",
-        "PairNumber": 31,
-        "IsStated": false
-      },
-      {
         "AncestryId": "Shelly|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Ancestor": "Shelly",
         "Descendant": "Stan",
+        "PairNumber": 31,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Shelly|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Ancestor": "Shelly",
+        "Descendant": "Sharon",
         "PairNumber": 32,
         "IsStated": false
       },
@@ -2610,18 +2664,18 @@
         "IsStated": false
       },
       {
-        "AncestryId": "Kyle|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Ancestor": "Kyle",
-        "Descendant": "Sharon",
-        "PairNumber": 38,
-        "IsStated": false
-      },
-      {
         "AncestryId": "Kyle|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Ancestor": "Kyle",
         "Descendant": "Stan",
+        "PairNumber": 38,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Kyle|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Ancestor": "Kyle",
+        "Descendant": "Sharon",
         "PairNumber": 39,
         "IsStated": false
       },
@@ -2658,18 +2712,18 @@
         "IsStated": false
       },
       {
-        "AncestryId": "SouthParkElementary|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Ancestor": "SouthParkElementary",
-        "Descendant": "Sharon",
-        "PairNumber": 45,
-        "IsStated": false
-      },
-      {
         "AncestryId": "SouthParkElementary|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Ancestor": "SouthParkElementary",
         "Descendant": "Stan",
+        "PairNumber": 45,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "SouthParkElementary|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Ancestor": "SouthParkElementary",
+        "Descendant": "Sharon",
         "PairNumber": 46,
         "IsStated": false
       },
@@ -2959,19 +3013,19 @@
     ],
     "data": [
       {
-        "AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Marvin|isAncestorOf|Randy",
-        "Lower": "Randy|isAncestorOf|Sharon",
-        "Whole": "Marvin|isAncestorOf|Sharon",
-        "PathNumber": 8
-      },
-      {
         "AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Marvin|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Stan",
         "Whole": "Marvin|isAncestorOf|Stan",
+        "PathNumber": 8
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|Sharon",
+        "Whole": "Marvin|isAncestorOf|Sharon",
         "PathNumber": 9
       },
       {
@@ -2999,52 +3053,12 @@
         "PathNumber": 12
       },
       {
-        "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
-        "Reasoning": "south-park",
-        "Upper": "Marvin|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Randy",
-        "Whole": "Marvin|isAncestorOf|Randy",
-        "PathNumber": 56
-      },
-      {
-        "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
-        "Reasoning": "south-park",
-        "Upper": "Marvin|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Stan",
-        "Whole": "Marvin|isAncestorOf|Stan",
-        "PathNumber": 57
-      },
-      {
-        "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
-        "Reasoning": "south-park",
-        "Upper": "Marvin|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Shelly",
-        "Whole": "Marvin|isAncestorOf|Shelly",
-        "PathNumber": 58
-      },
-      {
-        "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
-        "Reasoning": "south-park",
-        "Upper": "Marvin|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Kyle",
-        "Whole": "Marvin|isAncestorOf|Kyle",
-        "PathNumber": 59
-      },
-      {
-        "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
-        "Reasoning": "south-park",
-        "Upper": "Marvin|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|SouthParkElementary",
-        "Whole": "Marvin|isAncestorOf|SouthParkElementary",
-        "PathNumber": 60
-      },
-      {
         "AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Randy",
         "Reasoning": "south-park",
         "Upper": "Marvin|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Randy",
         "Whole": "Marvin|isAncestorOf|Randy",
-        "PathNumber": 104
+        "PathNumber": 56
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Sharon",
@@ -3052,7 +3066,7 @@
         "Upper": "Marvin|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Sharon",
         "Whole": "Marvin|isAncestorOf|Sharon",
-        "PathNumber": 105
+        "PathNumber": 57
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Shelly",
@@ -3060,7 +3074,7 @@
         "Upper": "Marvin|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Shelly",
         "Whole": "Marvin|isAncestorOf|Shelly",
-        "PathNumber": 106
+        "PathNumber": 58
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Kyle",
@@ -3068,13 +3082,53 @@
         "Upper": "Marvin|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Kyle",
         "Whole": "Marvin|isAncestorOf|Kyle",
-        "PathNumber": 107
+        "PathNumber": 59
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary",
         "Reasoning": "south-park",
         "Upper": "Marvin|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|SouthParkElementary",
+        "Whole": "Marvin|isAncestorOf|SouthParkElementary",
+        "PathNumber": 60
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Randy",
+        "Whole": "Marvin|isAncestorOf|Randy",
+        "PathNumber": 104
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Stan",
+        "Whole": "Marvin|isAncestorOf|Stan",
+        "PathNumber": 105
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Shelly",
+        "Whole": "Marvin|isAncestorOf|Shelly",
+        "PathNumber": 106
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Kyle",
+        "Whole": "Marvin|isAncestorOf|Kyle",
+        "PathNumber": 107
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|SouthParkElementary",
         "Whole": "Marvin|isAncestorOf|SouthParkElementary",
         "PathNumber": 108
       },
@@ -3087,19 +3141,19 @@
         "PathNumber": 152
       },
       {
-        "AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Marvin|isAncestorOf|Shelly",
-        "Lower": "Shelly|isAncestorOf|Sharon",
-        "Whole": "Marvin|isAncestorOf|Sharon",
-        "PathNumber": 153
-      },
-      {
         "AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Marvin|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Stan",
         "Whole": "Marvin|isAncestorOf|Stan",
+        "PathNumber": 153
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|Sharon",
+        "Whole": "Marvin|isAncestorOf|Sharon",
         "PathNumber": 154
       },
       {
@@ -3127,19 +3181,19 @@
         "PathNumber": 200
       },
       {
-        "AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Marvin|isAncestorOf|Kyle",
-        "Lower": "Kyle|isAncestorOf|Sharon",
-        "Whole": "Marvin|isAncestorOf|Sharon",
-        "PathNumber": 201
-      },
-      {
         "AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Marvin|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Stan",
         "Whole": "Marvin|isAncestorOf|Stan",
+        "PathNumber": 201
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|Sharon",
+        "Whole": "Marvin|isAncestorOf|Sharon",
         "PathNumber": 202
       },
       {
@@ -3167,19 +3221,19 @@
         "PathNumber": 248
       },
       {
-        "AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Marvin|isAncestorOf|SouthParkElementary",
-        "Lower": "SouthParkElementary|isAncestorOf|Sharon",
-        "Whole": "Marvin|isAncestorOf|Sharon",
-        "PathNumber": 249
-      },
-      {
         "AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Marvin|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Stan",
         "Whole": "Marvin|isAncestorOf|Stan",
+        "PathNumber": 249
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Sharon",
+        "Whole": "Marvin|isAncestorOf|Sharon",
         "PathNumber": 250
       },
       {
@@ -3199,19 +3253,19 @@
         "PathNumber": 252
       },
       {
-        "AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Randy|isAncestorOf|Marvin",
-        "Lower": "Marvin|isAncestorOf|Sharon",
-        "Whole": "Randy|isAncestorOf|Sharon",
-        "PathNumber": 254
-      },
-      {
         "AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Randy|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Stan",
         "Whole": "Randy|isAncestorOf|Stan",
+        "PathNumber": 254
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|Sharon",
+        "Whole": "Randy|isAncestorOf|Sharon",
         "PathNumber": 255
       },
       {
@@ -3239,52 +3293,12 @@
         "PathNumber": 258
       },
       {
-        "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
-        "Reasoning": "south-park",
-        "Upper": "Randy|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Marvin",
-        "Whole": "Randy|isAncestorOf|Marvin",
-        "PathNumber": 307
-      },
-      {
-        "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
-        "Reasoning": "south-park",
-        "Upper": "Randy|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Stan",
-        "Whole": "Randy|isAncestorOf|Stan",
-        "PathNumber": 309
-      },
-      {
-        "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
-        "Reasoning": "south-park",
-        "Upper": "Randy|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Shelly",
-        "Whole": "Randy|isAncestorOf|Shelly",
-        "PathNumber": 310
-      },
-      {
-        "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
-        "Reasoning": "south-park",
-        "Upper": "Randy|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Kyle",
-        "Whole": "Randy|isAncestorOf|Kyle",
-        "PathNumber": 311
-      },
-      {
-        "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
-        "Reasoning": "south-park",
-        "Upper": "Randy|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|SouthParkElementary",
-        "Whole": "Randy|isAncestorOf|SouthParkElementary",
-        "PathNumber": 312
-      },
-      {
         "AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|Marvin",
         "Reasoning": "south-park",
         "Upper": "Randy|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Marvin",
         "Whole": "Randy|isAncestorOf|Marvin",
-        "PathNumber": 355
+        "PathNumber": 307
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|Sharon",
@@ -3292,7 +3306,7 @@
         "Upper": "Randy|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Sharon",
         "Whole": "Randy|isAncestorOf|Sharon",
-        "PathNumber": 357
+        "PathNumber": 309
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|Shelly",
@@ -3300,7 +3314,7 @@
         "Upper": "Randy|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Shelly",
         "Whole": "Randy|isAncestorOf|Shelly",
-        "PathNumber": 358
+        "PathNumber": 310
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|Kyle",
@@ -3308,13 +3322,53 @@
         "Upper": "Randy|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Kyle",
         "Whole": "Randy|isAncestorOf|Kyle",
-        "PathNumber": 359
+        "PathNumber": 311
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary",
         "Reasoning": "south-park",
         "Upper": "Randy|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|SouthParkElementary",
+        "Whole": "Randy|isAncestorOf|SouthParkElementary",
+        "PathNumber": 312
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Marvin",
+        "Whole": "Randy|isAncestorOf|Marvin",
+        "PathNumber": 355
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Stan",
+        "Whole": "Randy|isAncestorOf|Stan",
+        "PathNumber": 357
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Shelly",
+        "Whole": "Randy|isAncestorOf|Shelly",
+        "PathNumber": 358
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Kyle",
+        "Whole": "Randy|isAncestorOf|Kyle",
+        "PathNumber": 359
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|SouthParkElementary",
         "Whole": "Randy|isAncestorOf|SouthParkElementary",
         "PathNumber": 360
       },
@@ -3327,19 +3381,19 @@
         "PathNumber": 403
       },
       {
-        "AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Randy|isAncestorOf|Shelly",
-        "Lower": "Shelly|isAncestorOf|Sharon",
-        "Whole": "Randy|isAncestorOf|Sharon",
-        "PathNumber": 405
-      },
-      {
         "AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Randy|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Stan",
         "Whole": "Randy|isAncestorOf|Stan",
+        "PathNumber": 405
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|Sharon",
+        "Whole": "Randy|isAncestorOf|Sharon",
         "PathNumber": 406
       },
       {
@@ -3367,19 +3421,19 @@
         "PathNumber": 451
       },
       {
-        "AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Randy|isAncestorOf|Kyle",
-        "Lower": "Kyle|isAncestorOf|Sharon",
-        "Whole": "Randy|isAncestorOf|Sharon",
-        "PathNumber": 453
-      },
-      {
         "AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Randy|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Stan",
         "Whole": "Randy|isAncestorOf|Stan",
+        "PathNumber": 453
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|Sharon",
+        "Whole": "Randy|isAncestorOf|Sharon",
         "PathNumber": 454
       },
       {
@@ -3407,19 +3461,19 @@
         "PathNumber": 499
       },
       {
-        "AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Randy|isAncestorOf|SouthParkElementary",
-        "Lower": "SouthParkElementary|isAncestorOf|Sharon",
-        "Whole": "Randy|isAncestorOf|Sharon",
-        "PathNumber": 501
-      },
-      {
         "AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Randy|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Stan",
         "Whole": "Randy|isAncestorOf|Stan",
+        "PathNumber": 501
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Sharon",
+        "Whole": "Randy|isAncestorOf|Sharon",
         "PathNumber": 502
       },
       {
@@ -3439,252 +3493,12 @@
         "PathNumber": 504
       },
       {
-        "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Marvin",
-        "Lower": "Marvin|isAncestorOf|Randy",
-        "Whole": "Sharon|isAncestorOf|Randy",
-        "PathNumber": 505
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Marvin",
-        "Lower": "Marvin|isAncestorOf|Stan",
-        "Whole": "Sharon|isAncestorOf|Stan",
-        "PathNumber": 507
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Marvin",
-        "Lower": "Marvin|isAncestorOf|Shelly",
-        "Whole": "Sharon|isAncestorOf|Shelly",
-        "PathNumber": 508
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Marvin",
-        "Lower": "Marvin|isAncestorOf|Kyle",
-        "Whole": "Sharon|isAncestorOf|Kyle",
-        "PathNumber": 509
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Marvin",
-        "Lower": "Marvin|isAncestorOf|SouthParkElementary",
-        "Whole": "Sharon|isAncestorOf|SouthParkElementary",
-        "PathNumber": 510
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Marvin",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Randy",
-        "Lower": "Randy|isAncestorOf|Marvin",
-        "Whole": "Sharon|isAncestorOf|Marvin",
-        "PathNumber": 553
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Stan",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Randy",
-        "Lower": "Randy|isAncestorOf|Stan",
-        "Whole": "Sharon|isAncestorOf|Stan",
-        "PathNumber": 555
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Shelly",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Randy",
-        "Lower": "Randy|isAncestorOf|Shelly",
-        "Whole": "Sharon|isAncestorOf|Shelly",
-        "PathNumber": 556
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Kyle",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Randy",
-        "Lower": "Randy|isAncestorOf|Kyle",
-        "Whole": "Sharon|isAncestorOf|Kyle",
-        "PathNumber": 557
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Randy",
-        "Lower": "Randy|isAncestorOf|SouthParkElementary",
-        "Whole": "Sharon|isAncestorOf|SouthParkElementary",
-        "PathNumber": 558
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Marvin",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Stan",
-        "Lower": "Stan|isAncestorOf|Marvin",
-        "Whole": "Sharon|isAncestorOf|Marvin",
-        "PathNumber": 607
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Randy",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Stan",
-        "Lower": "Stan|isAncestorOf|Randy",
-        "Whole": "Sharon|isAncestorOf|Randy",
-        "PathNumber": 608
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Shelly",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Stan",
-        "Lower": "Stan|isAncestorOf|Shelly",
-        "Whole": "Sharon|isAncestorOf|Shelly",
-        "PathNumber": 610
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Kyle",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Stan",
-        "Lower": "Stan|isAncestorOf|Kyle",
-        "Whole": "Sharon|isAncestorOf|Kyle",
-        "PathNumber": 611
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Stan",
-        "Lower": "Stan|isAncestorOf|SouthParkElementary",
-        "Whole": "Sharon|isAncestorOf|SouthParkElementary",
-        "PathNumber": 612
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Shelly",
-        "Lower": "Shelly|isAncestorOf|Marvin",
-        "Whole": "Sharon|isAncestorOf|Marvin",
-        "PathNumber": 655
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Shelly",
-        "Lower": "Shelly|isAncestorOf|Randy",
-        "Whole": "Sharon|isAncestorOf|Randy",
-        "PathNumber": 656
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Shelly",
-        "Lower": "Shelly|isAncestorOf|Stan",
-        "Whole": "Sharon|isAncestorOf|Stan",
-        "PathNumber": 658
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Shelly",
-        "Lower": "Shelly|isAncestorOf|Kyle",
-        "Whole": "Sharon|isAncestorOf|Kyle",
-        "PathNumber": 659
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Shelly",
-        "Lower": "Shelly|isAncestorOf|SouthParkElementary",
-        "Whole": "Sharon|isAncestorOf|SouthParkElementary",
-        "PathNumber": 660
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Kyle",
-        "Lower": "Kyle|isAncestorOf|Marvin",
-        "Whole": "Sharon|isAncestorOf|Marvin",
-        "PathNumber": 703
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Kyle",
-        "Lower": "Kyle|isAncestorOf|Randy",
-        "Whole": "Sharon|isAncestorOf|Randy",
-        "PathNumber": 704
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Kyle",
-        "Lower": "Kyle|isAncestorOf|Stan",
-        "Whole": "Sharon|isAncestorOf|Stan",
-        "PathNumber": 706
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Kyle",
-        "Lower": "Kyle|isAncestorOf|Shelly",
-        "Whole": "Sharon|isAncestorOf|Shelly",
-        "PathNumber": 707
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|Kyle",
-        "Lower": "Kyle|isAncestorOf|SouthParkElementary",
-        "Whole": "Sharon|isAncestorOf|SouthParkElementary",
-        "PathNumber": 708
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|SouthParkElementary",
-        "Lower": "SouthParkElementary|isAncestorOf|Marvin",
-        "Whole": "Sharon|isAncestorOf|Marvin",
-        "PathNumber": 751
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|SouthParkElementary",
-        "Lower": "SouthParkElementary|isAncestorOf|Randy",
-        "Whole": "Sharon|isAncestorOf|Randy",
-        "PathNumber": 752
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|SouthParkElementary",
-        "Lower": "SouthParkElementary|isAncestorOf|Stan",
-        "Whole": "Sharon|isAncestorOf|Stan",
-        "PathNumber": 754
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|SouthParkElementary",
-        "Lower": "SouthParkElementary|isAncestorOf|Shelly",
-        "Whole": "Sharon|isAncestorOf|Shelly",
-        "PathNumber": 755
-      },
-      {
-        "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle",
-        "Reasoning": "south-park",
-        "Upper": "Sharon|isAncestorOf|SouthParkElementary",
-        "Lower": "SouthParkElementary|isAncestorOf|Kyle",
-        "Whole": "Sharon|isAncestorOf|Kyle",
-        "PathNumber": 756
-      },
-      {
         "AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy",
         "Reasoning": "south-park",
         "Upper": "Stan|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Randy",
         "Whole": "Stan|isAncestorOf|Randy",
-        "PathNumber": 757
+        "PathNumber": 505
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
@@ -3692,7 +3506,7 @@
         "Upper": "Stan|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Sharon",
         "Whole": "Stan|isAncestorOf|Sharon",
-        "PathNumber": 758
+        "PathNumber": 507
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly",
@@ -3700,7 +3514,7 @@
         "Upper": "Stan|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Shelly",
         "Whole": "Stan|isAncestorOf|Shelly",
-        "PathNumber": 760
+        "PathNumber": 508
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle",
@@ -3708,7 +3522,7 @@
         "Upper": "Stan|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Kyle",
         "Whole": "Stan|isAncestorOf|Kyle",
-        "PathNumber": 761
+        "PathNumber": 509
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary",
@@ -3716,7 +3530,7 @@
         "Upper": "Stan|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|SouthParkElementary",
         "Whole": "Stan|isAncestorOf|SouthParkElementary",
-        "PathNumber": 762
+        "PathNumber": 510
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|Marvin",
@@ -3724,7 +3538,7 @@
         "Upper": "Stan|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Marvin",
         "Whole": "Stan|isAncestorOf|Marvin",
-        "PathNumber": 805
+        "PathNumber": 553
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
@@ -3732,7 +3546,7 @@
         "Upper": "Stan|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Sharon",
         "Whole": "Stan|isAncestorOf|Sharon",
-        "PathNumber": 806
+        "PathNumber": 555
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|Shelly",
@@ -3740,7 +3554,7 @@
         "Upper": "Stan|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Shelly",
         "Whole": "Stan|isAncestorOf|Shelly",
-        "PathNumber": 808
+        "PathNumber": 556
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|Kyle",
@@ -3748,7 +3562,7 @@
         "Upper": "Stan|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Kyle",
         "Whole": "Stan|isAncestorOf|Kyle",
-        "PathNumber": 809
+        "PathNumber": 557
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary",
@@ -3756,7 +3570,7 @@
         "Upper": "Stan|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|SouthParkElementary",
         "Whole": "Stan|isAncestorOf|SouthParkElementary",
-        "PathNumber": 810
+        "PathNumber": 558
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
@@ -3764,7 +3578,7 @@
         "Upper": "Stan|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Marvin",
         "Whole": "Stan|isAncestorOf|Marvin",
-        "PathNumber": 853
+        "PathNumber": 607
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
@@ -3772,7 +3586,7 @@
         "Upper": "Stan|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Randy",
         "Whole": "Stan|isAncestorOf|Randy",
-        "PathNumber": 854
+        "PathNumber": 608
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
@@ -3780,7 +3594,7 @@
         "Upper": "Stan|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Shelly",
         "Whole": "Stan|isAncestorOf|Shelly",
-        "PathNumber": 856
+        "PathNumber": 610
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
@@ -3788,7 +3602,7 @@
         "Upper": "Stan|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Kyle",
         "Whole": "Stan|isAncestorOf|Kyle",
-        "PathNumber": 857
+        "PathNumber": 611
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
@@ -3796,7 +3610,7 @@
         "Upper": "Stan|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|SouthParkElementary",
         "Whole": "Stan|isAncestorOf|SouthParkElementary",
-        "PathNumber": 858
+        "PathNumber": 612
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin",
@@ -3804,7 +3618,7 @@
         "Upper": "Stan|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Marvin",
         "Whole": "Stan|isAncestorOf|Marvin",
-        "PathNumber": 907
+        "PathNumber": 655
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy",
@@ -3812,7 +3626,7 @@
         "Upper": "Stan|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Randy",
         "Whole": "Stan|isAncestorOf|Randy",
-        "PathNumber": 908
+        "PathNumber": 656
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
@@ -3820,7 +3634,7 @@
         "Upper": "Stan|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Sharon",
         "Whole": "Stan|isAncestorOf|Sharon",
-        "PathNumber": 909
+        "PathNumber": 658
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle",
@@ -3828,7 +3642,7 @@
         "Upper": "Stan|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Kyle",
         "Whole": "Stan|isAncestorOf|Kyle",
-        "PathNumber": 911
+        "PathNumber": 659
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary",
@@ -3836,7 +3650,7 @@
         "Upper": "Stan|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|SouthParkElementary",
         "Whole": "Stan|isAncestorOf|SouthParkElementary",
-        "PathNumber": 912
+        "PathNumber": 660
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin",
@@ -3844,7 +3658,7 @@
         "Upper": "Stan|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Marvin",
         "Whole": "Stan|isAncestorOf|Marvin",
-        "PathNumber": 955
+        "PathNumber": 703
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy",
@@ -3852,7 +3666,7 @@
         "Upper": "Stan|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Randy",
         "Whole": "Stan|isAncestorOf|Randy",
-        "PathNumber": 956
+        "PathNumber": 704
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
@@ -3860,7 +3674,7 @@
         "Upper": "Stan|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Sharon",
         "Whole": "Stan|isAncestorOf|Sharon",
-        "PathNumber": 957
+        "PathNumber": 706
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly",
@@ -3868,7 +3682,7 @@
         "Upper": "Stan|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Shelly",
         "Whole": "Stan|isAncestorOf|Shelly",
-        "PathNumber": 959
+        "PathNumber": 707
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary",
@@ -3876,7 +3690,7 @@
         "Upper": "Stan|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|SouthParkElementary",
         "Whole": "Stan|isAncestorOf|SouthParkElementary",
-        "PathNumber": 960
+        "PathNumber": 708
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin",
@@ -3884,7 +3698,7 @@
         "Upper": "Stan|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Marvin",
         "Whole": "Stan|isAncestorOf|Marvin",
-        "PathNumber": 1003
+        "PathNumber": 751
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy",
@@ -3892,7 +3706,7 @@
         "Upper": "Stan|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Randy",
         "Whole": "Stan|isAncestorOf|Randy",
-        "PathNumber": 1004
+        "PathNumber": 752
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
@@ -3900,7 +3714,7 @@
         "Upper": "Stan|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Sharon",
         "Whole": "Stan|isAncestorOf|Sharon",
-        "PathNumber": 1005
+        "PathNumber": 754
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly",
@@ -3908,7 +3722,7 @@
         "Upper": "Stan|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Shelly",
         "Whole": "Stan|isAncestorOf|Shelly",
-        "PathNumber": 1007
+        "PathNumber": 755
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle",
@@ -3916,6 +3730,246 @@
         "Upper": "Stan|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Kyle",
         "Whole": "Stan|isAncestorOf|Kyle",
+        "PathNumber": 756
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|Randy",
+        "Whole": "Sharon|isAncestorOf|Randy",
+        "PathNumber": 757
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|Stan",
+        "Whole": "Sharon|isAncestorOf|Stan",
+        "PathNumber": 758
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|Shelly",
+        "Whole": "Sharon|isAncestorOf|Shelly",
+        "PathNumber": 760
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|Kyle",
+        "Whole": "Sharon|isAncestorOf|Kyle",
+        "PathNumber": 761
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|SouthParkElementary",
+        "Whole": "Sharon|isAncestorOf|SouthParkElementary",
+        "PathNumber": 762
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|Marvin",
+        "Whole": "Sharon|isAncestorOf|Marvin",
+        "PathNumber": 805
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|Stan",
+        "Whole": "Sharon|isAncestorOf|Stan",
+        "PathNumber": 806
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|Shelly",
+        "Whole": "Sharon|isAncestorOf|Shelly",
+        "PathNumber": 808
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|Kyle",
+        "Whole": "Sharon|isAncestorOf|Kyle",
+        "PathNumber": 809
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|SouthParkElementary",
+        "Whole": "Sharon|isAncestorOf|SouthParkElementary",
+        "PathNumber": 810
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|Marvin",
+        "Whole": "Sharon|isAncestorOf|Marvin",
+        "PathNumber": 853
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|Randy",
+        "Whole": "Sharon|isAncestorOf|Randy",
+        "PathNumber": 854
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|Shelly",
+        "Whole": "Sharon|isAncestorOf|Shelly",
+        "PathNumber": 856
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|Kyle",
+        "Whole": "Sharon|isAncestorOf|Kyle",
+        "PathNumber": 857
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|SouthParkElementary",
+        "Whole": "Sharon|isAncestorOf|SouthParkElementary",
+        "PathNumber": 858
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|Marvin",
+        "Whole": "Sharon|isAncestorOf|Marvin",
+        "PathNumber": 907
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|Randy",
+        "Whole": "Sharon|isAncestorOf|Randy",
+        "PathNumber": 908
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|Stan",
+        "Whole": "Sharon|isAncestorOf|Stan",
+        "PathNumber": 909
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|Kyle",
+        "Whole": "Sharon|isAncestorOf|Kyle",
+        "PathNumber": 911
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|SouthParkElementary",
+        "Whole": "Sharon|isAncestorOf|SouthParkElementary",
+        "PathNumber": 912
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|Marvin",
+        "Whole": "Sharon|isAncestorOf|Marvin",
+        "PathNumber": 955
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|Randy",
+        "Whole": "Sharon|isAncestorOf|Randy",
+        "PathNumber": 956
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|Stan",
+        "Whole": "Sharon|isAncestorOf|Stan",
+        "PathNumber": 957
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|Shelly",
+        "Whole": "Sharon|isAncestorOf|Shelly",
+        "PathNumber": 959
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|SouthParkElementary",
+        "Whole": "Sharon|isAncestorOf|SouthParkElementary",
+        "PathNumber": 960
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Marvin",
+        "Whole": "Sharon|isAncestorOf|Marvin",
+        "PathNumber": 1003
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Randy",
+        "Whole": "Sharon|isAncestorOf|Randy",
+        "PathNumber": 1004
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Stan",
+        "Whole": "Sharon|isAncestorOf|Stan",
+        "PathNumber": 1005
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Shelly",
+        "Whole": "Sharon|isAncestorOf|Shelly",
+        "PathNumber": 1007
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Kyle",
+        "Whole": "Sharon|isAncestorOf|Kyle",
         "PathNumber": 1008
       },
       {
@@ -3927,19 +3981,19 @@
         "PathNumber": 1009
       },
       {
-        "AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Shelly|isAncestorOf|Marvin",
-        "Lower": "Marvin|isAncestorOf|Sharon",
-        "Whole": "Shelly|isAncestorOf|Sharon",
-        "PathNumber": 1010
-      },
-      {
         "AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Shelly|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Stan",
         "Whole": "Shelly|isAncestorOf|Stan",
+        "PathNumber": 1010
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|Sharon",
+        "Whole": "Shelly|isAncestorOf|Sharon",
         "PathNumber": 1011
       },
       {
@@ -3967,19 +4021,19 @@
         "PathNumber": 1057
       },
       {
-        "AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Shelly|isAncestorOf|Randy",
-        "Lower": "Randy|isAncestorOf|Sharon",
-        "Whole": "Shelly|isAncestorOf|Sharon",
-        "PathNumber": 1058
-      },
-      {
         "AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Shelly|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Stan",
         "Whole": "Shelly|isAncestorOf|Stan",
+        "PathNumber": 1058
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|Sharon",
+        "Whole": "Shelly|isAncestorOf|Sharon",
         "PathNumber": 1059
       },
       {
@@ -3999,52 +4053,12 @@
         "PathNumber": 1062
       },
       {
-        "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
-        "Reasoning": "south-park",
-        "Upper": "Shelly|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Marvin",
-        "Whole": "Shelly|isAncestorOf|Marvin",
-        "PathNumber": 1105
-      },
-      {
-        "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
-        "Reasoning": "south-park",
-        "Upper": "Shelly|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Randy",
-        "Whole": "Shelly|isAncestorOf|Randy",
-        "PathNumber": 1106
-      },
-      {
-        "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
-        "Reasoning": "south-park",
-        "Upper": "Shelly|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Stan",
-        "Whole": "Shelly|isAncestorOf|Stan",
-        "PathNumber": 1107
-      },
-      {
-        "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
-        "Reasoning": "south-park",
-        "Upper": "Shelly|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Kyle",
-        "Whole": "Shelly|isAncestorOf|Kyle",
-        "PathNumber": 1109
-      },
-      {
-        "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
-        "Reasoning": "south-park",
-        "Upper": "Shelly|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|SouthParkElementary",
-        "Whole": "Shelly|isAncestorOf|SouthParkElementary",
-        "PathNumber": 1110
-      },
-      {
         "AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Marvin",
         "Reasoning": "south-park",
         "Upper": "Shelly|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Marvin",
         "Whole": "Shelly|isAncestorOf|Marvin",
-        "PathNumber": 1153
+        "PathNumber": 1105
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Randy",
@@ -4052,7 +4066,7 @@
         "Upper": "Shelly|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Randy",
         "Whole": "Shelly|isAncestorOf|Randy",
-        "PathNumber": 1154
+        "PathNumber": 1106
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Sharon",
@@ -4060,7 +4074,7 @@
         "Upper": "Shelly|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Sharon",
         "Whole": "Shelly|isAncestorOf|Sharon",
-        "PathNumber": 1155
+        "PathNumber": 1107
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Kyle",
@@ -4068,13 +4082,53 @@
         "Upper": "Shelly|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Kyle",
         "Whole": "Shelly|isAncestorOf|Kyle",
-        "PathNumber": 1157
+        "PathNumber": 1109
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary",
         "Reasoning": "south-park",
         "Upper": "Shelly|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|SouthParkElementary",
+        "Whole": "Shelly|isAncestorOf|SouthParkElementary",
+        "PathNumber": 1110
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Marvin",
+        "Whole": "Shelly|isAncestorOf|Marvin",
+        "PathNumber": 1153
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Randy",
+        "Whole": "Shelly|isAncestorOf|Randy",
+        "PathNumber": 1154
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Stan",
+        "Whole": "Shelly|isAncestorOf|Stan",
+        "PathNumber": 1155
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Kyle",
+        "Whole": "Shelly|isAncestorOf|Kyle",
+        "PathNumber": 1157
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|SouthParkElementary",
         "Whole": "Shelly|isAncestorOf|SouthParkElementary",
         "PathNumber": 1158
       },
@@ -4095,19 +4149,19 @@
         "PathNumber": 1208
       },
       {
-        "AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Shelly|isAncestorOf|Kyle",
-        "Lower": "Kyle|isAncestorOf|Sharon",
-        "Whole": "Shelly|isAncestorOf|Sharon",
-        "PathNumber": 1209
-      },
-      {
         "AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Shelly|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Stan",
         "Whole": "Shelly|isAncestorOf|Stan",
+        "PathNumber": 1209
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|Sharon",
+        "Whole": "Shelly|isAncestorOf|Sharon",
         "PathNumber": 1210
       },
       {
@@ -4135,19 +4189,19 @@
         "PathNumber": 1256
       },
       {
-        "AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Shelly|isAncestorOf|SouthParkElementary",
-        "Lower": "SouthParkElementary|isAncestorOf|Sharon",
-        "Whole": "Shelly|isAncestorOf|Sharon",
-        "PathNumber": 1257
-      },
-      {
         "AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Shelly|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Stan",
         "Whole": "Shelly|isAncestorOf|Stan",
+        "PathNumber": 1257
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Sharon",
+        "Whole": "Shelly|isAncestorOf|Sharon",
         "PathNumber": 1258
       },
       {
@@ -4167,19 +4221,19 @@
         "PathNumber": 1261
       },
       {
-        "AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Kyle|isAncestorOf|Marvin",
-        "Lower": "Marvin|isAncestorOf|Sharon",
-        "Whole": "Kyle|isAncestorOf|Sharon",
-        "PathNumber": 1262
-      },
-      {
         "AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Kyle|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Stan",
         "Whole": "Kyle|isAncestorOf|Stan",
+        "PathNumber": 1262
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|Sharon",
+        "Whole": "Kyle|isAncestorOf|Sharon",
         "PathNumber": 1263
       },
       {
@@ -4207,19 +4261,19 @@
         "PathNumber": 1309
       },
       {
-        "AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Kyle|isAncestorOf|Randy",
-        "Lower": "Randy|isAncestorOf|Sharon",
-        "Whole": "Kyle|isAncestorOf|Sharon",
-        "PathNumber": 1310
-      },
-      {
         "AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Kyle|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Stan",
         "Whole": "Kyle|isAncestorOf|Stan",
+        "PathNumber": 1310
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|Sharon",
+        "Whole": "Kyle|isAncestorOf|Sharon",
         "PathNumber": 1311
       },
       {
@@ -4239,52 +4293,12 @@
         "PathNumber": 1314
       },
       {
-        "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
-        "Reasoning": "south-park",
-        "Upper": "Kyle|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Marvin",
-        "Whole": "Kyle|isAncestorOf|Marvin",
-        "PathNumber": 1357
-      },
-      {
-        "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
-        "Reasoning": "south-park",
-        "Upper": "Kyle|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Randy",
-        "Whole": "Kyle|isAncestorOf|Randy",
-        "PathNumber": 1358
-      },
-      {
-        "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
-        "Reasoning": "south-park",
-        "Upper": "Kyle|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Stan",
-        "Whole": "Kyle|isAncestorOf|Stan",
-        "PathNumber": 1359
-      },
-      {
-        "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
-        "Reasoning": "south-park",
-        "Upper": "Kyle|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Shelly",
-        "Whole": "Kyle|isAncestorOf|Shelly",
-        "PathNumber": 1360
-      },
-      {
-        "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
-        "Reasoning": "south-park",
-        "Upper": "Kyle|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|SouthParkElementary",
-        "Whole": "Kyle|isAncestorOf|SouthParkElementary",
-        "PathNumber": 1362
-      },
-      {
         "AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Marvin",
         "Reasoning": "south-park",
         "Upper": "Kyle|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Marvin",
         "Whole": "Kyle|isAncestorOf|Marvin",
-        "PathNumber": 1405
+        "PathNumber": 1357
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Randy",
@@ -4292,7 +4306,7 @@
         "Upper": "Kyle|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Randy",
         "Whole": "Kyle|isAncestorOf|Randy",
-        "PathNumber": 1406
+        "PathNumber": 1358
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Sharon",
@@ -4300,7 +4314,7 @@
         "Upper": "Kyle|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Sharon",
         "Whole": "Kyle|isAncestorOf|Sharon",
-        "PathNumber": 1407
+        "PathNumber": 1359
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Shelly",
@@ -4308,13 +4322,53 @@
         "Upper": "Kyle|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Shelly",
         "Whole": "Kyle|isAncestorOf|Shelly",
-        "PathNumber": 1408
+        "PathNumber": 1360
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary",
         "Reasoning": "south-park",
         "Upper": "Kyle|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|SouthParkElementary",
+        "Whole": "Kyle|isAncestorOf|SouthParkElementary",
+        "PathNumber": 1362
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Marvin",
+        "Whole": "Kyle|isAncestorOf|Marvin",
+        "PathNumber": 1405
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Randy",
+        "Whole": "Kyle|isAncestorOf|Randy",
+        "PathNumber": 1406
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Stan",
+        "Whole": "Kyle|isAncestorOf|Stan",
+        "PathNumber": 1407
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Shelly",
+        "Whole": "Kyle|isAncestorOf|Shelly",
+        "PathNumber": 1408
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|SouthParkElementary",
         "Whole": "Kyle|isAncestorOf|SouthParkElementary",
         "PathNumber": 1410
       },
@@ -4335,19 +4389,19 @@
         "PathNumber": 1454
       },
       {
-        "AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Kyle|isAncestorOf|Shelly",
-        "Lower": "Shelly|isAncestorOf|Sharon",
-        "Whole": "Kyle|isAncestorOf|Sharon",
-        "PathNumber": 1455
-      },
-      {
         "AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Kyle|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Stan",
         "Whole": "Kyle|isAncestorOf|Stan",
+        "PathNumber": 1455
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|Sharon",
+        "Whole": "Kyle|isAncestorOf|Sharon",
         "PathNumber": 1456
       },
       {
@@ -4375,19 +4429,19 @@
         "PathNumber": 1508
       },
       {
-        "AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "Kyle|isAncestorOf|SouthParkElementary",
-        "Lower": "SouthParkElementary|isAncestorOf|Sharon",
-        "Whole": "Kyle|isAncestorOf|Sharon",
-        "PathNumber": 1509
-      },
-      {
         "AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "Kyle|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Stan",
         "Whole": "Kyle|isAncestorOf|Stan",
+        "PathNumber": 1509
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Sharon",
+        "Whole": "Kyle|isAncestorOf|Sharon",
         "PathNumber": 1510
       },
       {
@@ -4407,19 +4461,19 @@
         "PathNumber": 1513
       },
       {
-        "AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "SouthParkElementary|isAncestorOf|Marvin",
-        "Lower": "Marvin|isAncestorOf|Sharon",
-        "Whole": "SouthParkElementary|isAncestorOf|Sharon",
-        "PathNumber": 1514
-      },
-      {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "SouthParkElementary|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Stan",
         "Whole": "SouthParkElementary|isAncestorOf|Stan",
+        "PathNumber": 1514
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|Sharon",
+        "Whole": "SouthParkElementary|isAncestorOf|Sharon",
         "PathNumber": 1515
       },
       {
@@ -4447,19 +4501,19 @@
         "PathNumber": 1561
       },
       {
-        "AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "SouthParkElementary|isAncestorOf|Randy",
-        "Lower": "Randy|isAncestorOf|Sharon",
-        "Whole": "SouthParkElementary|isAncestorOf|Sharon",
-        "PathNumber": 1562
-      },
-      {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "SouthParkElementary|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Stan",
         "Whole": "SouthParkElementary|isAncestorOf|Stan",
+        "PathNumber": 1562
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|Sharon",
+        "Whole": "SouthParkElementary|isAncestorOf|Sharon",
         "PathNumber": 1563
       },
       {
@@ -4479,52 +4533,12 @@
         "PathNumber": 1565
       },
       {
-        "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
-        "Reasoning": "south-park",
-        "Upper": "SouthParkElementary|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Marvin",
-        "Whole": "SouthParkElementary|isAncestorOf|Marvin",
-        "PathNumber": 1609
-      },
-      {
-        "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
-        "Reasoning": "south-park",
-        "Upper": "SouthParkElementary|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Randy",
-        "Whole": "SouthParkElementary|isAncestorOf|Randy",
-        "PathNumber": 1610
-      },
-      {
-        "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
-        "Reasoning": "south-park",
-        "Upper": "SouthParkElementary|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Stan",
-        "Whole": "SouthParkElementary|isAncestorOf|Stan",
-        "PathNumber": 1611
-      },
-      {
-        "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
-        "Reasoning": "south-park",
-        "Upper": "SouthParkElementary|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Shelly",
-        "Whole": "SouthParkElementary|isAncestorOf|Shelly",
-        "PathNumber": 1612
-      },
-      {
-        "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
-        "Reasoning": "south-park",
-        "Upper": "SouthParkElementary|isAncestorOf|Sharon",
-        "Lower": "Sharon|isAncestorOf|Kyle",
-        "Whole": "SouthParkElementary|isAncestorOf|Kyle",
-        "PathNumber": 1613
-      },
-      {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Marvin",
         "Reasoning": "south-park",
         "Upper": "SouthParkElementary|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Marvin",
         "Whole": "SouthParkElementary|isAncestorOf|Marvin",
-        "PathNumber": 1657
+        "PathNumber": 1609
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Randy",
@@ -4532,7 +4546,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Randy",
         "Whole": "SouthParkElementary|isAncestorOf|Randy",
-        "PathNumber": 1658
+        "PathNumber": 1610
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Sharon",
@@ -4540,7 +4554,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Sharon",
         "Whole": "SouthParkElementary|isAncestorOf|Sharon",
-        "PathNumber": 1659
+        "PathNumber": 1611
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Shelly",
@@ -4548,13 +4562,53 @@
         "Upper": "SouthParkElementary|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Shelly",
         "Whole": "SouthParkElementary|isAncestorOf|Shelly",
-        "PathNumber": 1660
+        "PathNumber": 1612
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Kyle",
         "Reasoning": "south-park",
         "Upper": "SouthParkElementary|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Kyle",
+        "Whole": "SouthParkElementary|isAncestorOf|Kyle",
+        "PathNumber": 1613
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Marvin",
+        "Whole": "SouthParkElementary|isAncestorOf|Marvin",
+        "PathNumber": 1657
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Randy",
+        "Whole": "SouthParkElementary|isAncestorOf|Randy",
+        "PathNumber": 1658
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Stan",
+        "Whole": "SouthParkElementary|isAncestorOf|Stan",
+        "PathNumber": 1659
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Shelly",
+        "Whole": "SouthParkElementary|isAncestorOf|Shelly",
+        "PathNumber": 1660
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Kyle",
         "Whole": "SouthParkElementary|isAncestorOf|Kyle",
         "PathNumber": 1661
       },
@@ -4575,19 +4629,19 @@
         "PathNumber": 1706
       },
       {
-        "AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "SouthParkElementary|isAncestorOf|Shelly",
-        "Lower": "Shelly|isAncestorOf|Sharon",
-        "Whole": "SouthParkElementary|isAncestorOf|Sharon",
-        "PathNumber": 1707
-      },
-      {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "SouthParkElementary|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Stan",
         "Whole": "SouthParkElementary|isAncestorOf|Stan",
+        "PathNumber": 1707
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|Sharon",
+        "Whole": "SouthParkElementary|isAncestorOf|Sharon",
         "PathNumber": 1708
       },
       {
@@ -4615,19 +4669,19 @@
         "PathNumber": 1754
       },
       {
-        "AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
-        "Reasoning": "south-park",
-        "Upper": "SouthParkElementary|isAncestorOf|Kyle",
-        "Lower": "Kyle|isAncestorOf|Sharon",
-        "Whole": "SouthParkElementary|isAncestorOf|Sharon",
-        "PathNumber": 1755
-      },
-      {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan",
         "Reasoning": "south-park",
         "Upper": "SouthParkElementary|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Stan",
         "Whole": "SouthParkElementary|isAncestorOf|Stan",
+        "PathNumber": 1755
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|Sharon",
+        "Whole": "SouthParkElementary|isAncestorOf|Sharon",
         "PathNumber": 1756
       },
       {
@@ -5155,6 +5209,7 @@
         "Property": null,
         "ObjectClass": null,
         "Wording": null,
+        "InverseWording": null,
         "TableName": "Individuals",
         "SubjectField": null,
         "ObjectField": null,
@@ -5177,6 +5232,7 @@
         "Property": null,
         "ObjectClass": null,
         "Wording": null,
+        "InverseWording": null,
         "TableName": "Portraits",
         "SubjectField": null,
         "ObjectField": null,
@@ -5199,6 +5255,7 @@
         "Property": "isA",
         "ObjectClass": "Person",
         "Wording": "is a",
+        "InverseWording": null,
         "TableName": "Individuals",
         "SubjectField": null,
         "ObjectField": null,
@@ -5216,11 +5273,35 @@
         "SortOrder": 3
       },
       {
+        "FactPatternId": "isA:Student",
+        "Kind": "class",
+        "Property": "isA",
+        "ObjectClass": "Student",
+        "Wording": "is a",
+        "InverseWording": null,
+        "TableName": "Individuals",
+        "SubjectField": null,
+        "ObjectField": null,
+        "FlagField": "IsAssertedStudent",
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": null,
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": null,
+        "CountField": null,
+        "IsAddition": false,
+        "SortOrder": 4
+      },
+      {
         "FactPatternId": "isA:School",
         "Kind": "class",
         "Property": "isA",
         "ObjectClass": "School",
         "Wording": "is a",
+        "InverseWording": null,
         "TableName": "Individuals",
         "SubjectField": null,
         "ObjectField": null,
@@ -5235,7 +5316,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 4
+        "SortOrder": 5
       },
       {
         "FactPatternId": "hasAge",
@@ -5243,6 +5324,7 @@
         "Property": "hasAge",
         "ObjectClass": null,
         "Wording": "has age",
+        "InverseWording": null,
         "TableName": "Individuals",
         "SubjectField": null,
         "ObjectField": "Age",
@@ -5257,7 +5339,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 5
+        "SortOrder": 6
       },
       {
         "FactPatternId": "hasGradeLevel",
@@ -5265,6 +5347,7 @@
         "Property": "hasGradeLevel",
         "ObjectClass": null,
         "Wording": "has grade level",
+        "InverseWording": null,
         "TableName": "GradeLevelRecords",
         "SubjectField": "Individual",
         "ObjectField": "GradeLevel",
@@ -5279,7 +5362,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 6
+        "SortOrder": 7
       },
       {
         "FactPatternId": "hasRole",
@@ -5287,6 +5370,7 @@
         "Property": "hasRole",
         "ObjectClass": null,
         "Wording": "has role",
+        "InverseWording": null,
         "TableName": "RoleRecords",
         "SubjectField": "Individual",
         "ObjectField": "Role",
@@ -5301,7 +5385,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 7
+        "SortOrder": 8
       },
       {
         "FactPatternId": "isParentOf",
@@ -5309,6 +5393,7 @@
         "Property": "isParentOf",
         "ObjectClass": null,
         "Wording": "is parent of",
+        "InverseWording": null,
         "TableName": "Parenthoods",
         "SubjectField": "Parent",
         "ObjectField": "Child",
@@ -5323,7 +5408,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 8
+        "SortOrder": 9
       },
       {
         "FactPatternId": "isChildOf",
@@ -5331,6 +5416,7 @@
         "Property": "isChildOf",
         "ObjectClass": null,
         "Wording": "is child of",
+        "InverseWording": null,
         "TableName": "Parenthoods",
         "SubjectField": "Child",
         "ObjectField": "Parent",
@@ -5345,7 +5431,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 9
+        "SortOrder": 10
       },
       {
         "FactPatternId": "isAncestorOf",
@@ -5353,6 +5439,7 @@
         "Property": "isAncestorOf",
         "ObjectClass": null,
         "Wording": "is ancestor of",
+        "InverseWording": "is descendant of",
         "TableName": "Ancestries",
         "SubjectField": "Ancestor",
         "ObjectField": "Descendant",
@@ -5367,8 +5454,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 10,
-        "InverseWording": "is descendant of"
+        "SortOrder": 11
       },
       {
         "FactPatternId": "isSpouseOf",
@@ -5376,6 +5462,7 @@
         "Property": "isSpouseOf",
         "ObjectClass": null,
         "Wording": "is spouse of",
+        "InverseWording": null,
         "TableName": "Marriages",
         "SubjectField": "PartnerA",
         "ObjectField": "PartnerB",
@@ -5390,7 +5477,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 11
+        "SortOrder": 12
       },
       {
         "FactPatternId": "isFriendOf",
@@ -5398,6 +5485,7 @@
         "Property": "isFriendOf",
         "ObjectClass": null,
         "Wording": "is friend of",
+        "InverseWording": null,
         "TableName": "Friendships",
         "SubjectField": "FriendA",
         "ObjectField": "FriendB",
@@ -5412,7 +5500,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 12
+        "SortOrder": 13
       },
       {
         "FactPatternId": "attends",
@@ -5420,6 +5508,7 @@
         "Property": "attends",
         "ObjectClass": null,
         "Wording": "attends",
+        "InverseWording": "is attended by",
         "TableName": "Enrollments",
         "SubjectField": "Student",
         "ObjectField": "School",
@@ -5434,8 +5523,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 13,
-        "InverseWording": "is attended by"
+        "SortOrder": 14
       },
       {
         "FactPatternId": "other",
@@ -5443,6 +5531,7 @@
         "Property": null,
         "ObjectClass": null,
         "Wording": null,
+        "InverseWording": null,
         "TableName": "OtherFacts",
         "SubjectField": "Subject",
         "ObjectField": "ObjectText",
@@ -5457,7 +5546,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 14
+        "SortOrder": 15
       },
       {
         "FactPatternId": "paths:isGrandparentOf",
@@ -5465,6 +5554,7 @@
         "Property": "isGrandparentOf",
         "ObjectClass": null,
         "Wording": null,
+        "InverseWording": null,
         "TableName": "Grandparenthoods",
         "SubjectField": "UpperLink",
         "ObjectField": "LowerLink",
@@ -5479,7 +5569,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 15
+        "SortOrder": 16
       },
       {
         "FactPatternId": "pairs:isAncestorOf",
@@ -5487,6 +5577,7 @@
         "Property": "isAncestorOf",
         "ObjectClass": null,
         "Wording": null,
+        "InverseWording": null,
         "TableName": "Ancestries",
         "SubjectField": "Ancestor",
         "ObjectField": "Descendant",
@@ -5501,7 +5592,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 16
+        "SortOrder": 17
       },
       {
         "FactPatternId": "paths:isAncestorOf",
@@ -5509,6 +5600,7 @@
         "Property": "isAncestorOf",
         "ObjectClass": null,
         "Wording": null,
+        "InverseWording": null,
         "TableName": "AncestryPaths",
         "SubjectField": "Upper",
         "ObjectField": "Lower",
@@ -5523,7 +5615,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 17
+        "SortOrder": 18
       },
       {
         "FactPatternId": "lineage:isParentOf",
@@ -5531,6 +5623,7 @@
         "Property": "isParentOf",
         "ObjectClass": null,
         "Wording": "stands a generation above",
+        "InverseWording": null,
         "TableName": "Parenthoods",
         "SubjectField": "Parent",
         "ObjectField": "Child",
@@ -5545,7 +5638,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 18
+        "SortOrder": 19
       },
       {
         "FactPatternId": "concluded:isChildOf",
@@ -5553,6 +5646,7 @@
         "Property": "isChildOf",
         "ObjectClass": null,
         "Wording": "is child of",
+        "InverseWording": null,
         "TableName": "Parenthoods",
         "SubjectField": "Child",
         "ObjectField": "Parent",
@@ -5567,7 +5661,7 @@
         "Rule": "inverse",
         "CountField": "CountOfChildOfConclusions",
         "IsAddition": false,
-        "SortOrder": 19
+        "SortOrder": 20
       },
       {
         "FactPatternId": "concluded:isParentOf",
@@ -5575,6 +5669,7 @@
         "Property": "isParentOf",
         "ObjectClass": null,
         "Wording": "is parent of",
+        "InverseWording": null,
         "TableName": "Parenthoods",
         "SubjectField": "Parent",
         "ObjectField": "Child",
@@ -5589,7 +5684,7 @@
         "Rule": "inverse",
         "CountField": "CountOfParentOfConclusions",
         "IsAddition": false,
-        "SortOrder": 20
+        "SortOrder": 21
       },
       {
         "FactPatternId": "concluded:isSpouseOf",
@@ -5597,6 +5692,7 @@
         "Property": "isSpouseOf",
         "ObjectClass": null,
         "Wording": "is spouse of",
+        "InverseWording": null,
         "TableName": "Marriages",
         "SubjectField": "PartnerB",
         "ObjectField": "PartnerA",
@@ -5611,7 +5707,7 @@
         "Rule": "symmetric",
         "CountField": "CountOfMirroredMarriages",
         "IsAddition": false,
-        "SortOrder": 21
+        "SortOrder": 22
       },
       {
         "FactPatternId": "concluded:isFriendOf",
@@ -5619,6 +5715,7 @@
         "Property": "isFriendOf",
         "ObjectClass": null,
         "Wording": "is friend of",
+        "InverseWording": null,
         "TableName": "Friendships",
         "SubjectField": "FriendB",
         "ObjectField": "FriendA",
@@ -5633,7 +5730,7 @@
         "Rule": "symmetric",
         "CountField": "CountOfMirroredFriendships",
         "IsAddition": false,
-        "SortOrder": 22
+        "SortOrder": 23
       },
       {
         "FactPatternId": "concluded:isGrandparentOf",
@@ -5641,6 +5738,7 @@
         "Property": "isGrandparentOf",
         "ObjectClass": null,
         "Wording": "is grandparent of",
+        "InverseWording": "is grandchild of",
         "TableName": "Grandparenthoods",
         "SubjectField": "Grandparent",
         "ObjectField": "Grandchild",
@@ -5655,8 +5753,7 @@
         "Rule": "chain",
         "CountField": "CountOfGrandparentConclusions",
         "IsAddition": false,
-        "SortOrder": 23,
-        "InverseWording": "is grandchild of"
+        "SortOrder": 24
       },
       {
         "FactPatternId": "concluded:isAncestorOf:subproperty",
@@ -5664,6 +5761,7 @@
         "Property": "isAncestorOf",
         "ObjectClass": null,
         "Wording": "is ancestor of",
+        "InverseWording": "is descendant of",
         "TableName": "Ancestries",
         "SubjectField": "Ancestor",
         "ObjectField": "Descendant",
@@ -5678,8 +5776,7 @@
         "Rule": "subproperty",
         "CountField": "CountOfAncestorsFromParenthoods",
         "IsAddition": false,
-        "SortOrder": 24,
-        "InverseWording": "is descendant of"
+        "SortOrder": 25
       },
       {
         "FactPatternId": "concluded:isAncestorOf:transitive",
@@ -5687,6 +5784,7 @@
         "Property": "isAncestorOf",
         "ObjectClass": null,
         "Wording": "is ancestor of",
+        "InverseWording": "is descendant of",
         "TableName": "Ancestries",
         "SubjectField": "Ancestor",
         "ObjectField": "Descendant",
@@ -5701,8 +5799,7 @@
         "Rule": "transitive",
         "CountField": "CountOfAncestorsThroughOthers",
         "IsAddition": false,
-        "SortOrder": 25,
-        "InverseWording": "is descendant of"
+        "SortOrder": 26
       },
       {
         "FactPatternId": "concluded:isA:Person",
@@ -5710,6 +5807,7 @@
         "Property": "isA",
         "ObjectClass": "Person",
         "Wording": "is a",
+        "InverseWording": null,
         "TableName": "Individuals",
         "SubjectField": "IndividualId",
         "ObjectField": null,
@@ -5721,10 +5819,33 @@
         "StartField": null,
         "EndField": null,
         "WholeField": null,
-        "Rule": "domain",
+        "Rule": "subclass",
         "CountField": "CountOfPersonConclusions",
         "IsAddition": false,
-        "SortOrder": 26
+        "SortOrder": 27
+      },
+      {
+        "FactPatternId": "concluded:isA:Student",
+        "Kind": "conclusion",
+        "Property": "isA",
+        "ObjectClass": "Student",
+        "Wording": "is a",
+        "InverseWording": null,
+        "TableName": "Individuals",
+        "SubjectField": "IndividualId",
+        "ObjectField": null,
+        "FlagField": "IsStudentConcluded",
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": null,
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": "domain",
+        "CountField": "CountOfStudentConclusions",
+        "IsAddition": false,
+        "SortOrder": 28
       },
       {
         "FactPatternId": "concluded:isA:School",
@@ -5732,6 +5853,7 @@
         "Property": "isA",
         "ObjectClass": "School",
         "Wording": "is a",
+        "InverseWording": null,
         "TableName": "Individuals",
         "SubjectField": "IndividualId",
         "ObjectField": null,
@@ -5746,7 +5868,7 @@
         "Rule": "domain",
         "CountField": "CountOfSchoolConclusions",
         "IsAddition": false,
-        "SortOrder": 27
+        "SortOrder": 29
       },
       {
         "FactPatternId": "contradiction:isParentOf~isSpouseOf",
@@ -5754,6 +5876,7 @@
         "Property": "isParentOf~isSpouseOf",
         "ObjectClass": null,
         "Wording": "is both parent and spouse of",
+        "InverseWording": null,
         "TableName": "Parenthoods",
         "SubjectField": "Parent",
         "ObjectField": "Child",
@@ -5768,7 +5891,7 @@
         "Rule": "disjoint",
         "CountField": "CountOfContradictions",
         "IsAddition": false,
-        "SortOrder": 28
+        "SortOrder": 30
       },
       {
         "FactPatternId": "pending:isAncestorOf",
@@ -5776,6 +5899,7 @@
         "Property": "isAncestorOf",
         "ObjectClass": null,
         "Wording": "more ancestors to conclude",
+        "InverseWording": null,
         "TableName": "Reasoning",
         "SubjectField": null,
         "ObjectField": "CountOfPendingAncestries",
@@ -5790,7 +5914,7 @@
         "Rule": "transitive",
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 29
+        "SortOrder": 31
       },
       {
         "FactPatternId": "rule:inverse",
@@ -5798,6 +5922,7 @@
         "Property": "inverse",
         "ObjectClass": null,
         "Wording": "Inverse",
+        "InverseWording": null,
         "TableName": "Reasoning",
         "SubjectField": null,
         "ObjectField": "InverseIsOn",
@@ -5812,7 +5937,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 30
+        "SortOrder": 32
       },
       {
         "FactPatternId": "rule:symmetric",
@@ -5820,6 +5945,7 @@
         "Property": "symmetric",
         "ObjectClass": null,
         "Wording": "Symmetric",
+        "InverseWording": null,
         "TableName": "Reasoning",
         "SubjectField": null,
         "ObjectField": "SymmetricIsOn",
@@ -5834,7 +5960,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 31
+        "SortOrder": 33
       },
       {
         "FactPatternId": "rule:chain",
@@ -5842,6 +5968,7 @@
         "Property": "chain",
         "ObjectClass": null,
         "Wording": "Property chain",
+        "InverseWording": null,
         "TableName": "Reasoning",
         "SubjectField": null,
         "ObjectField": "ChainIsOn",
@@ -5856,7 +5983,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 32
+        "SortOrder": 34
       },
       {
         "FactPatternId": "rule:domain",
@@ -5864,6 +5991,7 @@
         "Property": "domain",
         "ObjectClass": null,
         "Wording": "Domain and range",
+        "InverseWording": null,
         "TableName": "Reasoning",
         "SubjectField": null,
         "ObjectField": "DomainRangeIsOn",
@@ -5878,7 +6006,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 33
+        "SortOrder": 35
       },
       {
         "FactPatternId": "rule:disjoint",
@@ -5886,6 +6014,7 @@
         "Property": "disjoint",
         "ObjectClass": null,
         "Wording": "Disjoint",
+        "InverseWording": null,
         "TableName": "Reasoning",
         "SubjectField": null,
         "ObjectField": "DisjointIsOn",
@@ -5900,7 +6029,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 34
+        "SortOrder": 36
       },
       {
         "FactPatternId": "rule:subproperty",
@@ -5908,6 +6037,7 @@
         "Property": "subproperty",
         "ObjectClass": null,
         "Wording": "Subproperty",
+        "InverseWording": null,
         "TableName": "Reasoning",
         "SubjectField": null,
         "ObjectField": "SubpropertyIsOn",
@@ -5922,7 +6052,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": true,
-        "SortOrder": 35
+        "SortOrder": 37
       },
       {
         "FactPatternId": "rule:transitive",
@@ -5930,6 +6060,7 @@
         "Property": "transitive",
         "ObjectClass": null,
         "Wording": "Transitive",
+        "InverseWording": null,
         "TableName": "Reasoning",
         "SubjectField": null,
         "ObjectField": "TransitiveIsOn",
@@ -5944,7 +6075,30 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": true,
-        "SortOrder": 36
+        "SortOrder": 38
+      },
+      {
+        "FactPatternId": "rule:subclass",
+        "Kind": "switch",
+        "Property": "subclass",
+        "ObjectClass": null,
+        "Wording": "Subclass",
+        "InverseWording": null,
+        "TableName": "Reasoning",
+        "SubjectField": null,
+        "ObjectField": "SubclassIsOn",
+        "FlagField": null,
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": null,
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": null,
+        "CountField": null,
+        "IsAddition": true,
+        "SortOrder": 39
       },
       {
         "FactPatternId": "total:stated",
@@ -5952,6 +6106,7 @@
         "Property": "stated",
         "ObjectClass": null,
         "Wording": "Stated facts",
+        "InverseWording": null,
         "TableName": "Reasoning",
         "SubjectField": null,
         "ObjectField": "CountOfStatedFacts",
@@ -5966,7 +6121,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 37
+        "SortOrder": 40
       },
       {
         "FactPatternId": "total:concluded",
@@ -5974,6 +6129,7 @@
         "Property": "concluded",
         "ObjectClass": null,
         "Wording": "Conclusions",
+        "InverseWording": null,
         "TableName": "Reasoning",
         "SubjectField": null,
         "ObjectField": "CountOfConclusions",
@@ -5988,7 +6144,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 38
+        "SortOrder": 41
       },
       {
         "FactPatternId": "total:contradiction",
@@ -5996,6 +6152,7 @@
         "Property": "contradiction",
         "ObjectClass": null,
         "Wording": "Contradictions",
+        "InverseWording": null,
         "TableName": "Reasoning",
         "SubjectField": null,
         "ObjectField": "CountOfContradictions",
@@ -6010,7 +6167,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 39
+        "SortOrder": 42
       },
       {
         "FactPatternId": "properties",
@@ -6018,6 +6175,7 @@
         "Property": null,
         "ObjectClass": null,
         "Wording": null,
+        "InverseWording": null,
         "TableName": "OtherProperties",
         "SubjectField": null,
         "ObjectField": "Label",
@@ -6032,20 +6190,7 @@
         "Rule": null,
         "CountField": null,
         "IsAddition": false,
-        "SortOrder": 40
-      },
-      {
-        "FactPatternId": "defined:isA:Student",
-        "Kind": "defined",
-        "Property": "isA",
-        "ObjectClass": "Student",
-        "Wording": "is a",
-        "TableName": "Individuals",
-        "SubjectField": "IndividualId",
-        "FlagField": "IsStudent",
-        "CountField": null,
-        "IsAddition": true,
-        "SortOrder": 41
+        "SortOrder": 43
       },
       {
         "FactPatternId": "defined:isA:BigSchool",
@@ -6053,12 +6198,22 @@
         "Property": "isA",
         "ObjectClass": "BigSchool",
         "Wording": "is a",
+        "InverseWording": null,
         "TableName": "Individuals",
         "SubjectField": "IndividualId",
+        "ObjectField": null,
         "FlagField": "IsBigSchool",
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": null,
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": null,
         "CountField": "CountOfBigSchools",
         "IsAddition": true,
-        "SortOrder": 42
+        "SortOrder": 44
       },
       {
         "FactPatternId": "defined:isA:BigSchoolStudent",
@@ -6066,22 +6221,45 @@
         "Property": "isA",
         "ObjectClass": "BigSchoolStudent",
         "Wording": "is a",
+        "InverseWording": null,
         "TableName": "Individuals",
         "SubjectField": "IndividualId",
+        "ObjectField": null,
         "FlagField": "AttendsBigSchool",
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": null,
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": null,
         "CountField": null,
         "IsAddition": true,
-        "SortOrder": 43
+        "SortOrder": 45
       },
       {
         "FactPatternId": "setting:BigSchoolMoreThan",
         "Kind": "setting",
         "Property": "BigSchoolMoreThan",
+        "ObjectClass": null,
         "Wording": "A big school has more students than",
+        "InverseWording": null,
         "TableName": "Reasoning",
+        "SubjectField": null,
         "ObjectField": "BigSchoolMoreThan",
+        "FlagField": null,
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": null,
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": null,
+        "CountField": null,
         "IsAddition": true,
-        "SortOrder": 44
+        "SortOrder": 46
       }
     ]
   },
@@ -6805,10 +6983,6 @@
         "Text": "asymmetric: never both ways"
       },
       {
-        "PageTextId": "class-name-Student",
-        "Text": "Student"
-      },
-      {
         "PageTextId": "class-name-BigSchool",
         "Text": "Big school"
       },
@@ -6999,6 +7173,7 @@
         "ObjectField": null,
         "ValueField": null,
         "StatedField": null,
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7008,6 +7183,8 @@
         "ChainOf": null,
         "DomainClass": null,
         "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
         "RowsAreDistinct": true
       },
       {
@@ -7019,6 +7196,7 @@
         "ObjectField": "Child",
         "ValueField": null,
         "StatedField": "IsStatedAsParentOf",
+        "CurrentBy": null,
         "InverseLabel": "isChildOf",
         "InverseStatedField": "IsStatedAsChildOf",
         "IsSymmetric": null,
@@ -7029,7 +7207,8 @@
         "DomainClass": null,
         "RangeClass": null,
         "IsIrreflexive": true,
-        "IsAsymmetric": true
+        "IsAsymmetric": true,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "Marriages",
@@ -7040,6 +7219,7 @@
         "ObjectField": "PartnerB",
         "ValueField": null,
         "StatedField": null,
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": true,
@@ -7049,7 +7229,9 @@
         "ChainOf": null,
         "DomainClass": null,
         "RangeClass": null,
-        "IsIrreflexive": true
+        "IsIrreflexive": true,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "Friendships",
@@ -7060,6 +7242,7 @@
         "ObjectField": "FriendB",
         "ValueField": null,
         "StatedField": null,
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": true,
@@ -7069,7 +7252,9 @@
         "ChainOf": null,
         "DomainClass": null,
         "RangeClass": null,
-        "IsIrreflexive": true
+        "IsIrreflexive": true,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "Enrollments",
@@ -7080,6 +7265,7 @@
         "ObjectField": "School",
         "ValueField": null,
         "StatedField": null,
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7087,8 +7273,11 @@
         "SubPropertyOf": null,
         "DisjointWith": null,
         "ChainOf": null,
-        "DomainClass": "Person",
-        "RangeClass": "School"
+        "DomainClass": "Student",
+        "RangeClass": "School",
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "Grandparenthoods",
@@ -7099,6 +7288,7 @@
         "ObjectField": null,
         "ValueField": null,
         "StatedField": null,
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7107,7 +7297,10 @@
         "DisjointWith": null,
         "ChainOf": "isParentOf, isParentOf",
         "DomainClass": null,
-        "RangeClass": null
+        "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "Ancestries",
@@ -7118,6 +7311,7 @@
         "ObjectField": "Descendant",
         "ValueField": null,
         "StatedField": "IsStated",
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7127,7 +7321,9 @@
         "ChainOf": null,
         "DomainClass": null,
         "RangeClass": null,
-        "IsIrreflexive": true
+        "IsIrreflexive": true,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "GradeLevelRecords",
@@ -7138,6 +7334,7 @@
         "ObjectField": null,
         "ValueField": "GradeLevel",
         "StatedField": "IsOn",
+        "CurrentBy": "StatedSeq",
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7145,9 +7342,11 @@
         "SubPropertyOf": null,
         "DisjointWith": null,
         "ChainOf": null,
-        "DomainClass": "Person",
+        "DomainClass": "Student",
         "RangeClass": null,
-        "CurrentBy": "StatedSeq"
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "RoleRecords",
@@ -7158,6 +7357,7 @@
         "ObjectField": null,
         "ValueField": "Role",
         "StatedField": "IsOn",
+        "CurrentBy": "StatedSeq",
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7165,9 +7365,11 @@
         "SubPropertyOf": null,
         "DisjointWith": null,
         "ChainOf": null,
-        "DomainClass": "Person",
+        "DomainClass": "Student",
         "RangeClass": null,
-        "CurrentBy": "StatedSeq"
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "Reasoning",
@@ -7178,6 +7380,7 @@
         "ObjectField": null,
         "ValueField": null,
         "StatedField": null,
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7186,7 +7389,10 @@
         "DisjointWith": null,
         "ChainOf": null,
         "DomainClass": null,
-        "RangeClass": null
+        "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "Portraits",
@@ -7197,6 +7403,7 @@
         "ObjectField": null,
         "ValueField": null,
         "StatedField": null,
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7205,7 +7412,10 @@
         "DisjointWith": null,
         "ChainOf": null,
         "DomainClass": null,
-        "RangeClass": null
+        "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "AncestryPaths",
@@ -7216,6 +7426,7 @@
         "ObjectField": null,
         "ValueField": null,
         "StatedField": null,
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7224,7 +7435,10 @@
         "DisjointWith": null,
         "ChainOf": null,
         "DomainClass": null,
-        "RangeClass": null
+        "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "OtherFacts",
@@ -7235,6 +7449,7 @@
         "ObjectField": null,
         "ValueField": null,
         "StatedField": null,
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7243,7 +7458,10 @@
         "DisjointWith": null,
         "ChainOf": null,
         "DomainClass": null,
-        "RangeClass": null
+        "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "OtherProperties",
@@ -7254,6 +7472,7 @@
         "ObjectField": null,
         "ValueField": null,
         "StatedField": null,
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7262,7 +7481,10 @@
         "DisjointWith": null,
         "ChainOf": null,
         "DomainClass": null,
-        "RangeClass": null
+        "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "FactPatterns",
@@ -7273,6 +7495,7 @@
         "ObjectField": null,
         "ValueField": null,
         "StatedField": null,
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7281,7 +7504,10 @@
         "DisjointWith": null,
         "ChainOf": null,
         "DomainClass": null,
-        "RangeClass": null
+        "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "PageTexts",
@@ -7292,6 +7518,7 @@
         "ObjectField": null,
         "ValueField": null,
         "StatedField": null,
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7300,7 +7527,10 @@
         "DisjointWith": null,
         "ChainOf": null,
         "DomainClass": null,
-        "RangeClass": null
+        "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       },
       {
         "ERBTableId": "WorldCases",
@@ -7311,6 +7541,7 @@
         "ObjectField": null,
         "ValueField": null,
         "StatedField": null,
+        "CurrentBy": null,
         "InverseLabel": null,
         "InverseStatedField": null,
         "IsSymmetric": null,
@@ -7319,7 +7550,10 @@
         "DisjointWith": null,
         "ChainOf": null,
         "DomainClass": null,
-        "RangeClass": null
+        "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       }
     ]
   },
@@ -7448,7 +7682,15 @@
         "OntologyLabel": null,
         "TypeOf": null,
         "ValueField": null,
-        "SubClassOf": null
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MoreThanFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null
       },
       {
         "ERBFieldId": "Individuals.IsAssertedPerson",
@@ -7459,6 +7701,13 @@
         "TypeOf": "Person",
         "ValueField": null,
         "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MoreThanFrom": null,
+        "OnClass": null,
         "DisjointClasses": "School"
       },
       {
@@ -7469,7 +7718,33 @@
         "OntologyLabel": null,
         "TypeOf": "School",
         "ValueField": null,
-        "SubClassOf": null
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MoreThanFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null
+      },
+      {
+        "ERBFieldId": "Individuals.IsAssertedStudent",
+        "ERBTable": "Individuals",
+        "FieldName": "IsAssertedStudent",
+        "OntologyRole": "type",
+        "OntologyLabel": null,
+        "TypeOf": "Student",
+        "ValueField": null,
+        "SubClassOf": "Person",
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MoreThanFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null
       },
       {
         "ERBFieldId": "Individuals.Age",
@@ -7479,7 +7754,15 @@
         "OntologyLabel": "hasAge",
         "TypeOf": null,
         "ValueField": null,
-        "SubClassOf": null
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MoreThanFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null
       },
       {
         "ERBFieldId": "Individuals.Portrait",
@@ -7489,7 +7772,15 @@
         "OntologyLabel": null,
         "TypeOf": null,
         "ValueField": "Page",
-        "SubClassOf": null
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MoreThanFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null
       },
       {
         "ERBFieldId": "Individuals.SortOrder",
@@ -7499,7 +7790,15 @@
         "OntologyLabel": null,
         "TypeOf": null,
         "ValueField": null,
-        "SubClassOf": null
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MoreThanFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null
       },
       {
         "ERBFieldId": "Individuals.Reasoning",
@@ -7509,38 +7808,51 @@
         "OntologyLabel": null,
         "TypeOf": null,
         "ValueField": null,
-        "SubClassOf": null
-      },
-      {
-        "ERBFieldId": "Individuals.IsStudent",
-        "ERBTable": "Individuals",
-        "FieldName": "IsStudent",
-        "OntologyRole": "type",
-        "TypeOf": "Student",
-        "IntersectionOf": "Person",
-        "OnProperty": "hasRole",
-        "HasValue": "Student"
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MoreThanFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null
       },
       {
         "ERBFieldId": "Individuals.IsBigSchool",
         "ERBTable": "Individuals",
         "FieldName": "IsBigSchool",
         "OntologyRole": "type",
+        "OntologyLabel": null,
         "TypeOf": "BigSchool",
+        "ValueField": null,
+        "SubClassOf": null,
         "IntersectionOf": "School",
         "OnProperty": "attends",
         "OnInverse": true,
+        "HasValue": null,
+        "SomeValuesFrom": null,
         "MoreThanFrom": "Reasoning.BigSchoolMoreThan",
-        "OnClass": "Person"
+        "OnClass": "Student",
+        "DisjointClasses": null
       },
       {
         "ERBFieldId": "Individuals.AttendsBigSchool",
         "ERBTable": "Individuals",
         "FieldName": "AttendsBigSchool",
         "OntologyRole": "type",
+        "OntologyLabel": null,
         "TypeOf": "BigSchoolStudent",
+        "ValueField": null,
+        "SubClassOf": null,
+        "IntersectionOf": null,
         "OnProperty": "attends",
-        "SomeValuesFrom": "BigSchool"
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": "BigSchool",
+        "MoreThanFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null
       }
     ]
   },
@@ -7970,9 +8282,9 @@
         "Title": "A kind of a kind",
         "Question": "What if a new boy, Butters, moves to town, and all that is stated about him is that his role is Student?",
         "Edits": "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\"}}, {\"op\": \"insert\", \"table\": \"RoleRecords\", \"values\": {\"RoleRecordId\": \"Butters|hasRole|case-1\", \"Individual\": \"Butters\", \"Role\": \"Student\", \"StatedSeq\": 1, \"IsOn\": true, \"Reasoning\": \"south-park\"}}]",
-        "OpenWorldSays": "Butters is a Person (whoever has a role is a Person: the domain of hasRole), and so a Student: a Student is defined as a Person whose role is Student (owl:equivalentClass with owl:hasValue), and a reasoner concludes both.",
+        "OpenWorldSays": "Butters is a Student (whoever has a role is a Student: the domain of hasRole), and so a Person: a Student is a kind of Person (rdfs:subClassOf), and a reasoner concludes both.",
         "ClosedWorldSays": "Nothing new to check: the rows hold one role for Butters, the one in effect.",
-        "Lesson": "A defined class is concluded, never stated: say what someone is in the words of the town (a role), and the class follows.",
+        "Lesson": "A class hierarchy carries membership upward: say what someone does in the words of the town (a role), and the class follows, and the broader class after it.",
         "SortOrder": 6
       }
     ]
