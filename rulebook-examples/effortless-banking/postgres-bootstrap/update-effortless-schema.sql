@@ -501,6 +501,31 @@ RETURNS TEXT AS $$
               ELSE n::text END;
 $$ LANGUAGE sql IMMUTABLE;
 
+-- The calendar date of a value in erbTimezone (DAYS). NULL in, NULL out.
+CREATE OR REPLACE FUNCTION erb_calendar_date(d DATE)
+RETURNS DATE AS $$
+  SELECT d;
+$$ LANGUAGE sql IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION erb_calendar_date(ts TIMESTAMPTZ)
+RETURNS DATE AS $$
+  SELECT (ts AT TIME ZONE 'UTC')::date;
+$$ LANGUAGE sql IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION erb_calendar_date(ts TIMESTAMP)
+RETURNS DATE AS $$
+  SELECT ts::date;
+$$ LANGUAGE sql IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION erb_calendar_date(t TEXT)
+RETURNS DATE AS $$
+  SELECT CASE
+    WHEN NULLIF(btrim(t), '') IS NULL THEN NULL
+    WHEN btrim(t) ~ '^\d{4}-\d{2}-\d{2}$' THEN btrim(t)::date
+    WHEN btrim(t) ~ '^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?\s*(Z|z|[+-]\d{2}(:?\d{2})?)$' THEN (btrim(t)::timestamptz AT TIME ZONE 'UTC')::date
+    ELSE btrim(t)::timestamp::date END;
+$$ LANGUAGE sql STABLE;
+
 -- TEXT(value, date format): docs/ERB-TEXT-FUNCTION.md. fmt is a TO_CHAR pattern the
 -- translator built from the checked format. Dates format in erbTimezone.
 CREATE OR REPLACE FUNCTION erb_text_date(ts TIMESTAMPTZ, fmt TEXT)
@@ -666,7 +691,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_businesses_relationship_manager_label(p_businesses_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT full_name::text FROM users WHERE users_id = (SELECT relationship_manager FROM businesses WHERE businesses_id = p_businesses_id));
+  SELECT (SELECT full_name::text FROM users WHERE calc_users_name(users_id) = (SELECT relationship_manager FROM businesses WHERE businesses_id = p_businesses_id) ORDER BY users_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- get_users_full_name
@@ -937,7 +962,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_beneficial_owners_business_label(p_beneficial_owners_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT legal_name::text FROM businesses WHERE businesses_id = (SELECT business FROM beneficial_owners WHERE beneficial_owners_id = p_beneficial_owners_id));
+  SELECT (SELECT legal_name::text FROM businesses WHERE calc_businesses_name(businesses_id) = (SELECT business FROM beneficial_owners WHERE beneficial_owners_id = p_beneficial_owners_id) ORDER BY businesses_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_beneficial_owners_name
@@ -978,7 +1003,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_contacts_business_label(p_contacts_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT legal_name::text FROM businesses WHERE businesses_id = (SELECT business FROM contacts WHERE contacts_id = p_contacts_id));
+  SELECT (SELECT legal_name::text FROM businesses WHERE calc_businesses_name(businesses_id) = (SELECT business FROM contacts WHERE contacts_id = p_contacts_id) ORDER BY businesses_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_contacts_name
@@ -1019,7 +1044,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_accounts_business_label(p_accounts_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT legal_name::text FROM businesses WHERE businesses_id = (SELECT business FROM accounts WHERE accounts_id = p_accounts_id));
+  SELECT (SELECT legal_name::text FROM businesses WHERE calc_businesses_name(businesses_id) = (SELECT business FROM accounts WHERE accounts_id = p_accounts_id) ORDER BY businesses_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_accounts_name
@@ -1060,7 +1085,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_loans_business_label(p_loans_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT legal_name::text FROM businesses WHERE businesses_id = (SELECT business FROM loans WHERE loans_id = p_loans_id));
+  SELECT (SELECT legal_name::text FROM businesses WHERE calc_businesses_name(businesses_id) = (SELECT business FROM loans WHERE loans_id = p_loans_id) ORDER BY businesses_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_loans_business_naics_code
@@ -1071,7 +1096,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_loans_business_naics_code(p_loans_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT naics_code::text FROM businesses WHERE businesses_id = (SELECT business FROM loans WHERE loans_id = p_loans_id));
+  SELECT (SELECT naics_code::text FROM businesses WHERE calc_businesses_name(businesses_id) = (SELECT business FROM loans WHERE loans_id = p_loans_id) ORDER BY businesses_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_loans_originating_rm_label
@@ -1082,7 +1107,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_loans_originating_rm_label(p_loans_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT full_name::text FROM users WHERE users_id = (SELECT originating_rm FROM loans WHERE loans_id = p_loans_id));
+  SELECT (SELECT full_name::text FROM users WHERE calc_users_name(users_id) = (SELECT originating_rm FROM loans WHERE loans_id = p_loans_id) ORDER BY users_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_loans_underwriter_is_admin
@@ -1093,7 +1118,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_loans_underwriter_is_admin(p_loans_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_users_is_admin(users_id) FROM users WHERE users_id = (SELECT underwriter FROM loans WHERE loans_id = p_loans_id));
+  SELECT (SELECT calc_users_is_admin(users_id) FROM users WHERE calc_users_name(users_id) = (SELECT underwriter FROM loans WHERE loans_id = p_loans_id) ORDER BY users_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_loans_name
@@ -1234,7 +1259,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_covenants_loan_label(p_covenants_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT loan_number::text FROM loans WHERE loans_id = (SELECT loan FROM covenants WHERE covenants_id = p_covenants_id));
+  SELECT (SELECT loan_number::text FROM loans WHERE calc_loans_name(loans_id) = (SELECT loan FROM covenants WHERE covenants_id = p_covenants_id) ORDER BY loans_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_covenants_loan_business
@@ -1245,7 +1270,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_covenants_loan_business(p_covenants_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT business::text FROM loans WHERE loans_id = (SELECT loan FROM covenants WHERE covenants_id = p_covenants_id));
+  SELECT (SELECT business::text FROM loans WHERE calc_loans_name(loans_id) = (SELECT loan FROM covenants WHERE covenants_id = p_covenants_id) ORDER BY loans_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- get_loans_loan_number
@@ -1403,7 +1428,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_risk_rating_history_loan_label(p_risk_rating_history_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT loan_number::text FROM loans WHERE loans_id = (SELECT loan FROM risk_rating_history WHERE risk_rating_history_id = p_risk_rating_history_id));
+  SELECT (SELECT loan_number::text FROM loans WHERE calc_loans_name(loans_id) = (SELECT loan FROM risk_rating_history WHERE risk_rating_history_id = p_risk_rating_history_id) ORDER BY loans_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_risk_rating_history_changed_by_user_label
@@ -1414,7 +1439,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_risk_rating_history_changed_by_user_label(p_risk_rating_history_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT full_name::text FROM users WHERE users_id = (SELECT changed_by_user FROM risk_rating_history WHERE risk_rating_history_id = p_risk_rating_history_id));
+  SELECT (SELECT full_name::text FROM users WHERE calc_users_name(users_id) = (SELECT changed_by_user FROM risk_rating_history WHERE risk_rating_history_id = p_risk_rating_history_id) ORDER BY users_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_risk_rating_history_name
@@ -1475,7 +1500,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_documents_business_label(p_documents_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT legal_name::text FROM businesses WHERE businesses_id = (SELECT business FROM documents WHERE documents_id = p_documents_id));
+  SELECT (SELECT legal_name::text FROM businesses WHERE calc_businesses_name(businesses_id) = (SELECT business FROM documents WHERE documents_id = p_documents_id) ORDER BY businesses_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_documents_loan_label
@@ -1486,7 +1511,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_documents_loan_label(p_documents_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT loan_number::text FROM loans WHERE loans_id = (SELECT loan FROM documents WHERE documents_id = p_documents_id));
+  SELECT (SELECT loan_number::text FROM loans WHERE calc_loans_name(loans_id) = (SELECT loan FROM documents WHERE documents_id = p_documents_id) ORDER BY loans_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_documents_uploaded_by_user_label
@@ -1497,7 +1522,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_documents_uploaded_by_user_label(p_documents_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT full_name::text FROM users WHERE users_id = (SELECT uploaded_by_user FROM documents WHERE documents_id = p_documents_id));
+  SELECT (SELECT full_name::text FROM users WHERE calc_users_name(users_id) = (SELECT uploaded_by_user FROM documents WHERE documents_id = p_documents_id) ORDER BY users_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_documents_name
@@ -1538,7 +1563,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_interactions_business_label(p_interactions_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT legal_name::text FROM businesses WHERE businesses_id = (SELECT business FROM interactions WHERE interactions_id = p_interactions_id));
+  SELECT (SELECT legal_name::text FROM businesses WHERE calc_businesses_name(businesses_id) = (SELECT business FROM interactions WHERE interactions_id = p_interactions_id) ORDER BY businesses_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_interactions_user_label
@@ -1549,7 +1574,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_interactions_user_label(p_interactions_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT full_name::text FROM users WHERE users_id = (SELECT "user" FROM interactions WHERE interactions_id = p_interactions_id));
+  SELECT (SELECT full_name::text FROM users WHERE calc_users_name(users_id) = (SELECT "user" FROM interactions WHERE interactions_id = p_interactions_id) ORDER BY users_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_interactions_name

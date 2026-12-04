@@ -21,10 +21,10 @@
     dcterms:title "Talisman's South Park ontology explainer, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook. The rulebook is a rebuild of https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/, the work of Jessica Talisman, Intentional Arrangement: this file was written from the rebuild and is not the author's own." ;
     dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    erb:translationSummary "0 dl, 0 shacl, 2 sparql-only, 154 untranslated" ;
+    erb:translationSummary "0 dl, 0 shacl, 2 sparql-only, 157 untranslated" ;
     rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of southpark:BigSchool (a minimum cardinality); the definition of southpark:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/a54da7d2c8633dd6> ;
-    owl:versionInfo "a54da7d2c8633dd6" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/c8bcca3606a52f10> ;
+    owl:versionInfo "c8bcca3606a52f10" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -40,14 +40,15 @@ explainer:School a owl:Class ;
     rdfs:label "School" ;
     rdfs:subClassOf schema:School .
 
+southpark:Student a owl:Class ;
+    rdfs:label "Student" ;
+    rdfs:subClassOf explainer:Person .
+
 southpark:BigSchool a owl:Class ;
     rdfs:label "BigSchool" .
 
 southpark:BigSchoolStudent a owl:Class ;
     rdfs:label "BigSchoolStudent" .
-
-southpark:Student a owl:Class ;
-    rdfs:label "Student" .
 
 # Properties
 
@@ -77,7 +78,7 @@ southpark:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty, owl:Irreflexiv
 
 explainer:attends a owl:ObjectProperty ;
     rdfs:label "attends" ;
-    rdfs:domain explainer:Person ;
+    rdfs:domain southpark:Student ;
     rdfs:range explainer:School .
 
 southpark:isGrandparentOf a owl:ObjectProperty ;
@@ -90,12 +91,12 @@ southpark:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;
 
 explainer:hasGradeLevel a owl:DatatypeProperty ;
     rdfs:label "has grade level" ;
-    rdfs:domain explainer:Person ;
+    rdfs:domain southpark:Student ;
     rdfs:range xsd:integer .
 
 explainer:hasRole a owl:DatatypeProperty ;
     rdfs:label "has role" ;
-    rdfs:domain explainer:Person ;
+    rdfs:domain southpark:Student ;
     rdfs:range xsd:string .
 
 southpark:Individuals_Name a owl:DatatypeProperty ;
@@ -132,6 +133,10 @@ southpark:Individuals_SymmetricIsOn a owl:DatatypeProperty ;
 
 southpark:Individuals_DomainRangeIsOn a owl:DatatypeProperty ;
     rdfs:label "Individuals domain range is on" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_SubclassIsOn a owl:DatatypeProperty ;
+    rdfs:label "Individuals subclass is on" ;
     rdfs:range xsd:boolean .
 
 southpark:Individuals_HasAge a owl:DatatypeProperty ;
@@ -198,12 +203,24 @@ southpark:Individuals_StudentCount a owl:DatatypeProperty ;
     rdfs:label "Individuals student count" ;
     rdfs:range xsd:integer .
 
-southpark:Individuals_HasPersonEvidence a owl:DatatypeProperty ;
-    rdfs:label "Individuals has person evidence" ;
+southpark:Individuals_HasStudentEvidence a owl:DatatypeProperty ;
+    rdfs:label "Individuals has student evidence" ;
     rdfs:range xsd:boolean .
 
-southpark:Individuals_IsPersonByDomain a owl:DatatypeProperty ;
-    rdfs:label "Individuals is person by domain" ;
+southpark:Individuals_IsStudentByDomain a owl:DatatypeProperty ;
+    rdfs:label "Individuals is student by domain" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_IsStudent a owl:DatatypeProperty ;
+    rdfs:label "Individuals is student" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_IsStudentConcluded a owl:DatatypeProperty ;
+    rdfs:label "Individuals is student concluded" ;
+    rdfs:range xsd:boolean .
+
+southpark:Individuals_IsPersonBySubclass a owl:DatatypeProperty ;
+    rdfs:label "Individuals is person by subclass" ;
     rdfs:range xsd:boolean .
 
 southpark:Individuals_IsPerson a owl:DatatypeProperty ;
@@ -302,10 +319,6 @@ southpark:Individuals_AttendsBigSchool a owl:DatatypeProperty ;
     rdfs:label "Individuals attends big school" ;
     rdfs:range xsd:boolean .
 
-southpark:Individuals_IsStudent a owl:DatatypeProperty ;
-    rdfs:label "Individuals is student" ;
-    rdfs:range xsd:boolean .
-
 southpark:Individuals_IsPersonAndSchool a owl:DatatypeProperty ;
     rdfs:label "Individuals is person and school" ;
     rdfs:range xsd:boolean .
@@ -316,18 +329,16 @@ southpark:Individuals_IsPersonAndSchool a owl:DatatypeProperty ;
     owl:distinctMembers ( explainer:SouthParkElementary explainer:Stan southpark:Kyle southpark:Marvin southpark:Randy southpark:Sharon southpark:Shelly ) .
 southpark:Marvin rdfs:seeAlso <https://southpark.fandom.com/wiki/Marvin_Marsh> .
 southpark:Randy rdfs:seeAlso <https://southpark.fandom.com/wiki/Randy_Marsh> .
-southpark:Sharon rdfs:seeAlso <https://southpark.fandom.com/wiki/Sharon_Marsh> .
 explainer:Stan rdfs:seeAlso <https://southpark.fandom.com/wiki/Stan_Marsh> .
+southpark:Sharon rdfs:seeAlso <https://southpark.fandom.com/wiki/Sharon_Marsh> .
 southpark:Shelly rdfs:seeAlso <https://southpark.fandom.com/wiki/Shelley_Marsh> .
 southpark:Kyle rdfs:seeAlso <https://southpark.fandom.com/wiki/Kyle_Broflovski> .
 explainer:SouthParkElementary rdfs:seeAlso <https://southpark.fandom.com/wiki/South_Park_Elementary> .
 explainer:Person owl:disjointWith explainer:School .
-southpark:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( explainer:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf explainer:attends ] ; owl:minQualifiedCardinality "4"^^xsd:nonNegativeInteger ; owl:onClass explainer:Person ] ) ] .
-southpark:BigSchool rdfs:comment "BigSchool is defined: a member is exactly something that is a School, and that is what at least 4 Person have attends to. Membership is concluded, never stated. At least 4 is more than 3, the value of Reasoning.BigSchoolMoreThan, pinned when the ontology was built: a change to that setting is a new ontology." .
+southpark:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( explainer:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf explainer:attends ] ; owl:minQualifiedCardinality "4"^^xsd:nonNegativeInteger ; owl:onClass southpark:Student ] ) ] .
+southpark:BigSchool rdfs:comment "BigSchool is defined: a member is exactly something that is a School, and that is what at least 4 Student have attends to. Membership is concluded, never stated. At least 4 is more than 3, the value of Reasoning.BigSchoolMoreThan, pinned when the ontology was built: a change to that setting is a new ontology." .
 southpark:BigSchoolStudent owl:equivalentClass [ a owl:Restriction ; owl:onProperty explainer:attends ; owl:someValuesFrom southpark:BigSchool ] .
 southpark:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is exactly something that has attends to some BigSchool. Membership is concluded, never stated." .
-southpark:Student owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( explainer:Person [ a owl:Restriction ; owl:onProperty explainer:hasRole ; owl:hasValue "Student"^^xsd:string ] ) ] .
-southpark:Student rdfs:comment "Student is defined: a member is exactly something that is a Person, and that has hasRole \"Student\". Membership is concluded, never stated." .
 southpark:isAncestorOf erb:untranslatedField "Ancestries.AncestorLabel: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of AncestorLabel" .
 southpark:isAncestorOf erb:untranslatedField "Ancestries.CountOfPathsInRound1: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of CountOfPathsInRound1" .
 southpark:isAncestorOf erb:untranslatedField "Ancestries.CountOfPathsInRound2: Ancestries is the property isAncestorOf: its rows are facts, not individuals, so no row holds a value of CountOfPathsInRound2" .
@@ -414,9 +425,9 @@ southpark:Individuals_ChildCount erb:formula "=COUNTIFS(Parenthoods!{{Parent}}, 
 southpark:Individuals_ChildCount erb:fieldType "aggregation" .
 southpark:Individuals_ChildCount rdfs:comment "Individuals.ChildCount is derived (=COUNTIFS(Parenthoods!{{Parent}}, Individuals!{{IndividualId}}, Parenthoods!{{ParentOfHolds}}, TRUE())) and not read here: it reads Parenthoods.Parent: only the rows its IsStatedAsParentOf marks are facts of isParentOf, so a count of its rows is not a count of edges." .
 southpark:Individuals_Classes erb:translation "untranslated" .
-southpark:Individuals_Classes erb:formula "=IF(AND({{IsPerson}}, {{IsSchool}}), \"Person, School\", IF({{IsPerson}}, \"Person\", IF({{IsSchool}}, \"School\", \"\")))" .
+southpark:Individuals_Classes erb:formula "=IF({{IsPerson}}, IF({{IsStudent}}, IF({{IsSchool}}, \"Person, Student, School\", \"Person, Student\"), IF({{IsSchool}}, \"Person, School\", \"Person\")), IF({{IsStudent}}, IF({{IsSchool}}, \"Student, School\", \"Student\"), IF({{IsSchool}}, \"School\", \"\")))" .
 southpark:Individuals_Classes erb:fieldType "calculated" .
-southpark:Individuals_Classes rdfs:comment "Individuals.Classes is derived (=IF(AND({{IsPerson}}, {{IsSchool}}), \"Person, School\", IF({{IsPerson}}, \"Person\", IF({{IsSchool}}, \"School\", \"\")))) and not read here: it reads Individuals.IsPerson: Individuals.IsPerson is untranslated." .
+southpark:Individuals_Classes rdfs:comment "Individuals.Classes is derived (=IF({{IsPerson}}, IF({{IsStudent}}, IF({{IsSchool}}, \"Person, Student, School\", \"Person, Student\"), IF({{IsSchool}}, \"Person, School\", \"Person\")), IF({{IsStudent}}, IF({{IsSchool}}, \"Student, School\", \"Student\"), IF({{IsSchool}}, \"School\", \"\")))) and not read here: it reads Individuals.IsPerson: Individuals.IsPerson is untranslated." .
 southpark:Individuals_CountOfGradeLevelRecords erb:translation "untranslated" .
 southpark:Individuals_CountOfGradeLevelRecords erb:formula "=COUNTIFS(GradeLevelRecords!{{Individual}}, Individuals!{{IndividualId}})" .
 southpark:Individuals_CountOfGradeLevelRecords erb:fieldType "aggregation" .
@@ -465,35 +476,35 @@ southpark:Individuals_HasGradeLevel erb:translation "untranslated" .
 southpark:Individuals_HasGradeLevel erb:formula "=INDEX(GradeLevelRecords!{{IsOn}}, MATCH({{LatestGradeLevelRecord}}, GradeLevelRecords!{{GradeLevelRecordId}}, 0))" .
 southpark:Individuals_HasGradeLevel erb:fieldType "lookup" .
 southpark:Individuals_HasGradeLevel rdfs:comment "Individuals.HasGradeLevel is derived (=INDEX(GradeLevelRecords!{{IsOn}}, MATCH({{LatestGradeLevelRecord}}, GradeLevelRecords!{{GradeLevelRecordId}}, 0))) and not read here: it reads GradeLevelRecords.GradeLevelRecordId: its rows are records of hasGradeLevel over time, not individuals." .
-southpark:Individuals_HasPersonEvidence erb:translation "untranslated" .
-southpark:Individuals_HasPersonEvidence erb:formula "=OR({{SchoolCount}} > 0, {{HasGradeLevel}}, {{HasRole}})" .
-southpark:Individuals_HasPersonEvidence erb:fieldType "calculated" .
-southpark:Individuals_HasPersonEvidence rdfs:comment "Individuals.HasPersonEvidence is derived (=OR({{SchoolCount}} > 0, {{HasGradeLevel}}, {{HasRole}})) and not read here: it reads Individuals.HasGradeLevel: Individuals.HasGradeLevel is untranslated." .
 southpark:Individuals_HasRole erb:translation "untranslated" .
 southpark:Individuals_HasRole erb:formula "=INDEX(RoleRecords!{{IsOn}}, MATCH({{LatestRoleRecord}}, RoleRecords!{{RoleRecordId}}, 0))" .
 southpark:Individuals_HasRole erb:fieldType "lookup" .
 southpark:Individuals_HasRole rdfs:comment "Individuals.HasRole is derived (=INDEX(RoleRecords!{{IsOn}}, MATCH({{LatestRoleRecord}}, RoleRecords!{{RoleRecordId}}, 0))) and not read here: it reads Individuals.LatestRoleRecord: Individuals.LatestRoleRecord is untranslated." .
+southpark:Individuals_HasStudentEvidence erb:translation "untranslated" .
+southpark:Individuals_HasStudentEvidence erb:formula "=OR({{SchoolCount}} > 0, {{HasGradeLevel}}, {{HasRole}})" .
+southpark:Individuals_HasStudentEvidence erb:fieldType "calculated" .
+southpark:Individuals_HasStudentEvidence rdfs:comment "Individuals.HasStudentEvidence is derived (=OR({{SchoolCount}} > 0, {{HasGradeLevel}}, {{HasRole}})) and not read here: it reads Individuals.HasGradeLevel: Individuals.HasGradeLevel is untranslated." .
 southpark:Individuals_IsBigSchool erb:translation "untranslated" .
 southpark:Individuals_IsBigSchool erb:formula "=IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE())" .
 southpark:Individuals_IsBigSchool erb:fieldType "calculated" .
 southpark:Individuals_IsBigSchool erb:defines southpark:BigSchool .
 southpark:Individuals_IsBigSchool rdfs:comment "Individuals.IsBigSchool is derived (=IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE())) and not read here: it reads Individuals.BigSchoolMoreThan: Individuals.BigSchoolMoreThan is untranslated." .
 southpark:Individuals_IsPerson erb:translation "untranslated" .
-southpark:Individuals_IsPerson erb:formula "=IF(OR({{IsAssertedPerson}}, {{IsPersonByDomain}}), TRUE())" .
+southpark:Individuals_IsPerson erb:formula "=IF(OR({{IsAssertedPerson}}, {{IsPersonBySubclass}}), TRUE())" .
 southpark:Individuals_IsPerson erb:fieldType "calculated" .
-southpark:Individuals_IsPerson rdfs:comment "Individuals.IsPerson is derived (=IF(OR({{IsAssertedPerson}}, {{IsPersonByDomain}}), TRUE())) and not read here: it reads Individuals.IsAssertedPerson: it is held as class membership (rdf:type), not a value." .
+southpark:Individuals_IsPerson rdfs:comment "Individuals.IsPerson is derived (=IF(OR({{IsAssertedPerson}}, {{IsPersonBySubclass}}), TRUE())) and not read here: it reads Individuals.IsAssertedPerson: it is held as class membership (rdf:type), not a value." .
 southpark:Individuals_IsPersonAndSchool erb:translation "untranslated" .
-southpark:Individuals_IsPersonAndSchool erb:formula "=IF(AND({{IsPerson}}, {{IsSchool}}), TRUE())" .
+southpark:Individuals_IsPersonAndSchool erb:formula "=IF(AND(OR({{IsPerson}}, {{IsStudent}}), {{IsSchool}}), TRUE())" .
 southpark:Individuals_IsPersonAndSchool erb:fieldType "calculated" .
-southpark:Individuals_IsPersonAndSchool rdfs:comment "Individuals.IsPersonAndSchool is derived (=IF(AND({{IsPerson}}, {{IsSchool}}), TRUE())) and not read here: it reads Individuals.IsPerson: Individuals.IsPerson is untranslated." .
-southpark:Individuals_IsPersonByDomain erb:translation "untranslated" .
-southpark:Individuals_IsPersonByDomain erb:formula "=AND({{DomainRangeIsOn}}, {{HasPersonEvidence}})" .
-southpark:Individuals_IsPersonByDomain erb:fieldType "calculated" .
-southpark:Individuals_IsPersonByDomain rdfs:comment "Individuals.IsPersonByDomain is derived (=AND({{DomainRangeIsOn}}, {{HasPersonEvidence}})) and not read here: it reads Individuals.DomainRangeIsOn: Individuals.DomainRangeIsOn is untranslated." .
+southpark:Individuals_IsPersonAndSchool rdfs:comment "Individuals.IsPersonAndSchool is derived (=IF(AND(OR({{IsPerson}}, {{IsStudent}}), {{IsSchool}}), TRUE())) and not read here: it reads Individuals.IsPerson: Individuals.IsPerson is untranslated." .
+southpark:Individuals_IsPersonBySubclass erb:translation "untranslated" .
+southpark:Individuals_IsPersonBySubclass erb:formula "=AND({{SubclassIsOn}}, {{IsStudent}})" .
+southpark:Individuals_IsPersonBySubclass erb:fieldType "calculated" .
+southpark:Individuals_IsPersonBySubclass rdfs:comment "Individuals.IsPersonBySubclass is derived (=AND({{SubclassIsOn}}, {{IsStudent}})) and not read here: it reads Individuals.IsStudent: Individuals.IsStudent is untranslated." .
 southpark:Individuals_IsPersonConcluded erb:translation "untranslated" .
-southpark:Individuals_IsPersonConcluded erb:formula "=IF(AND({{IsPersonByDomain}}, NOT({{IsAssertedPerson}})), TRUE())" .
+southpark:Individuals_IsPersonConcluded erb:formula "=IF(AND({{IsPersonBySubclass}}, NOT({{IsAssertedPerson}})), TRUE())" .
 southpark:Individuals_IsPersonConcluded erb:fieldType "calculated" .
-southpark:Individuals_IsPersonConcluded rdfs:comment "Individuals.IsPersonConcluded is derived (=IF(AND({{IsPersonByDomain}}, NOT({{IsAssertedPerson}})), TRUE())) and not read here: it reads Individuals.IsAssertedPerson: it is held as class membership (rdf:type), not a value." .
+southpark:Individuals_IsPersonConcluded rdfs:comment "Individuals.IsPersonConcluded is derived (=IF(AND({{IsPersonBySubclass}}, NOT({{IsAssertedPerson}})), TRUE())) and not read here: it reads Individuals.IsAssertedPerson: it is held as class membership (rdf:type), not a value." .
 southpark:Individuals_IsSchool erb:translation "untranslated" .
 southpark:Individuals_IsSchool erb:formula "=IF(OR({{IsAssertedSchool}}, {{IsSchoolByRange}}), TRUE())" .
 southpark:Individuals_IsSchool erb:fieldType "calculated" .
@@ -507,10 +518,17 @@ southpark:Individuals_IsSchoolConcluded erb:formula "=IF(AND({{IsSchoolByRange}}
 southpark:Individuals_IsSchoolConcluded erb:fieldType "calculated" .
 southpark:Individuals_IsSchoolConcluded rdfs:comment "Individuals.IsSchoolConcluded is derived (=IF(AND({{IsSchoolByRange}}, NOT({{IsAssertedSchool}})), TRUE())) and not read here: it reads Individuals.IsAssertedSchool: it is held as class membership (rdf:type), not a value." .
 southpark:Individuals_IsStudent erb:translation "untranslated" .
-southpark:Individuals_IsStudent erb:formula "=IF(AND({{IsPerson}}, {{Role}} = \"Student\"), TRUE())" .
+southpark:Individuals_IsStudent erb:formula "=IF(OR({{IsAssertedStudent}}, {{IsStudentByDomain}}), TRUE())" .
 southpark:Individuals_IsStudent erb:fieldType "calculated" .
-southpark:Individuals_IsStudent erb:defines southpark:Student .
-southpark:Individuals_IsStudent rdfs:comment "Individuals.IsStudent is derived (=IF(AND({{IsPerson}}, {{Role}} = \"Student\"), TRUE())) and not read here: it reads Individuals.IsPerson: Individuals.IsPerson is untranslated." .
+southpark:Individuals_IsStudent rdfs:comment "Individuals.IsStudent is derived (=IF(OR({{IsAssertedStudent}}, {{IsStudentByDomain}}), TRUE())) and not read here: it reads Individuals.IsAssertedStudent: it is held as class membership (rdf:type), not a value." .
+southpark:Individuals_IsStudentByDomain erb:translation "untranslated" .
+southpark:Individuals_IsStudentByDomain erb:formula "=AND({{DomainRangeIsOn}}, {{HasStudentEvidence}})" .
+southpark:Individuals_IsStudentByDomain erb:fieldType "calculated" .
+southpark:Individuals_IsStudentByDomain rdfs:comment "Individuals.IsStudentByDomain is derived (=AND({{DomainRangeIsOn}}, {{HasStudentEvidence}})) and not read here: it reads Individuals.DomainRangeIsOn: Individuals.DomainRangeIsOn is untranslated." .
+southpark:Individuals_IsStudentConcluded erb:translation "untranslated" .
+southpark:Individuals_IsStudentConcluded erb:formula "=IF(AND({{IsStudentByDomain}}, NOT({{IsAssertedStudent}})), TRUE())" .
+southpark:Individuals_IsStudentConcluded erb:fieldType "calculated" .
+southpark:Individuals_IsStudentConcluded rdfs:comment "Individuals.IsStudentConcluded is derived (=IF(AND({{IsStudentByDomain}}, NOT({{IsAssertedStudent}})), TRUE())) and not read here: it reads Individuals.IsAssertedStudent: it is held as class membership (rdf:type), not a value." .
 southpark:Individuals_LatestGradeLevelRecord erb:translation "untranslated" .
 southpark:Individuals_LatestGradeLevelRecord erb:formula "=IF({{CountOfGradeLevelRecords}} > 0, CONCAT({{IndividualId}}, \"|hasGradeLevel|\", {{LatestGradeLevelSeq}}), \"\")" .
 southpark:Individuals_LatestGradeLevelRecord erb:fieldType "calculated" .
@@ -588,9 +606,9 @@ southpark:Individuals_SpouseCount erb:formula "={{StatedSpouseCount}} + {{Mirror
 southpark:Individuals_SpouseCount erb:fieldType "calculated" .
 southpark:Individuals_SpouseCount rdfs:comment "Individuals.SpouseCount is derived (={{StatedSpouseCount}} + {{MirroredSpouseCount}}) and not read here: it reads Individuals.MirroredSpouseCount: Individuals.MirroredSpouseCount is untranslated." .
 southpark:Individuals_StatedFactCount erb:translation "untranslated" .
-southpark:Individuals_StatedFactCount erb:formula "=IF({{IsAssertedPerson}}, 1, 0) + IF({{IsAssertedSchool}}, 1, 0) + IF({{HasAge}}, 1, 0)" .
+southpark:Individuals_StatedFactCount erb:formula "=IF({{IsAssertedPerson}}, 1, 0) + IF({{IsAssertedStudent}}, 1, 0) + IF({{IsAssertedSchool}}, 1, 0) + IF({{HasAge}}, 1, 0)" .
 southpark:Individuals_StatedFactCount erb:fieldType "calculated" .
-southpark:Individuals_StatedFactCount rdfs:comment "Individuals.StatedFactCount is derived (=IF({{IsAssertedPerson}}, 1, 0) + IF({{IsAssertedSchool}}, 1, 0) + IF({{HasAge}}, 1, 0)) and not read here: it reads Individuals.IsAssertedPerson: it is held as class membership (rdf:type), not a value." .
+southpark:Individuals_StatedFactCount rdfs:comment "Individuals.StatedFactCount is derived (=IF({{IsAssertedPerson}}, 1, 0) + IF({{IsAssertedStudent}}, 1, 0) + IF({{IsAssertedSchool}}, 1, 0) + IF({{HasAge}}, 1, 0)) and not read here: it reads Individuals.IsAssertedPerson: it is held as class membership (rdf:type), not a value." .
 southpark:Individuals_StatedFriendCount erb:translation "untranslated" .
 southpark:Individuals_StatedFriendCount erb:formula "=COUNTIFS(Friendships!{{FriendA}}, Individuals!{{IndividualId}})" .
 southpark:Individuals_StatedFriendCount erb:fieldType "aggregation" .
@@ -603,6 +621,10 @@ southpark:Individuals_StudentCount erb:translation "untranslated" .
 southpark:Individuals_StudentCount erb:formula "=COUNTIFS(Enrollments!{{School}}, Individuals!{{IndividualId}})" .
 southpark:Individuals_StudentCount erb:fieldType "aggregation" .
 southpark:Individuals_StudentCount rdfs:comment "Individuals.StudentCount is derived (=COUNTIFS(Enrollments!{{School}}, Individuals!{{IndividualId}})) and not read here: it reads Enrollments.School: its subject and object (Student, School) are not its first two links, which is how a table that is a property is read." .
+southpark:Individuals_SubclassIsOn erb:translation "untranslated" .
+southpark:Individuals_SubclassIsOn erb:formula "=INDEX(Reasoning!{{SubclassIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))" .
+southpark:Individuals_SubclassIsOn erb:fieldType "lookup" .
+southpark:Individuals_SubclassIsOn rdfs:comment "Individuals.SubclassIsOn is derived (=INDEX(Reasoning!{{SubclassIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))) and not read here: it reads Individuals.Reasoning: the field is left out of the ontology." .
 southpark:Individuals_SymmetricIsOn erb:translation "untranslated" .
 southpark:Individuals_SymmetricIsOn erb:formula "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))" .
 southpark:Individuals_SymmetricIsOn erb:fieldType "lookup" .
@@ -654,10 +676,10 @@ prov:Entity a owl:Class .
 
 explainer:Person prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.IsAssertedPerson> .
 explainer:School prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.IsAssertedPerson> .
+southpark:Student prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.IsAssertedStudent> .
 southpark:hasAge prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.Age> .
 southpark:BigSchool prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.IsBigSchool> .
 southpark:BigSchoolStudent prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.AttendsBigSchool> .
-southpark:Student prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.IsStudent> .
 southpark:isParentOf prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBTables/Parenthoods> .
 southpark:isChildOf prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBTables/Parenthoods> .
 southpark:isSpouseOf prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBTables/Marriages> .
@@ -676,6 +698,7 @@ southpark:Individuals_PortraitWidth prov:wasDerivedFrom <https://effortlessapi.g
 southpark:Individuals_PortraitHeight prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.PortraitHeight> .
 southpark:Individuals_SymmetricIsOn prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.SymmetricIsOn> .
 southpark:Individuals_DomainRangeIsOn prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.DomainRangeIsOn> .
+southpark:Individuals_SubclassIsOn prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.SubclassIsOn> .
 southpark:Individuals_HasAge prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasAge> .
 southpark:Individuals_StatedFactCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.StatedFactCount> .
 southpark:Individuals_CountOfGradeLevelRecords prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.CountOfGradeLevelRecords> .
@@ -692,8 +715,11 @@ southpark:Individuals_CurrentRoleRecord prov:wasDerivedFrom <https://effortlessa
 southpark:Individuals_Role prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.Role> .
 southpark:Individuals_SchoolCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.SchoolCount> .
 southpark:Individuals_StudentCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.StudentCount> .
-southpark:Individuals_HasPersonEvidence prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasPersonEvidence> .
-southpark:Individuals_IsPersonByDomain prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonByDomain> .
+southpark:Individuals_HasStudentEvidence prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasStudentEvidence> .
+southpark:Individuals_IsStudentByDomain prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsStudentByDomain> .
+southpark:Individuals_IsStudent prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsStudent> .
+southpark:Individuals_IsStudentConcluded prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsStudentConcluded> .
+southpark:Individuals_IsPersonBySubclass prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonBySubclass> .
 southpark:Individuals_IsPerson prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPerson> .
 southpark:Individuals_IsPersonConcluded prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonConcluded> .
 southpark:Individuals_IsSchoolByRange prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsSchoolByRange> .
@@ -718,7 +744,6 @@ southpark:Individuals_BigSchoolMoreThan prov:wasDerivedFrom <https://effortlessa
 southpark:Individuals_IsBigSchool prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.IsBigSchool> .
 southpark:Individuals_BigSchoolEnrollmentCount prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.BigSchoolEnrollmentCount> .
 southpark:Individuals_AttendsBigSchool prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.AttendsBigSchool> .
-southpark:Individuals_IsStudent prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.IsStudent> .
 southpark:Individuals_IsPersonAndSchool prov:wasDerivedFrom <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonAndSchool> .
 
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.Age> a prov:Entity ;
@@ -727,10 +752,10 @@ southpark:Individuals_IsPersonAndSchool prov:wasDerivedFrom <https://effortlessa
     rdfs:label "the ERBFields row Individuals.AttendsBigSchool" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.IsAssertedPerson> a prov:Entity ;
     rdfs:label "the ERBFields row Individuals.IsAssertedPerson" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.IsAssertedStudent> a prov:Entity ;
+    rdfs:label "the ERBFields row Individuals.IsAssertedStudent" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.IsBigSchool> a prov:Entity ;
     rdfs:label "the ERBFields row Individuals.IsBigSchool" .
-<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBFields/Individuals.IsStudent> a prov:Entity ;
-    rdfs:label "the ERBFields row Individuals.IsStudent" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBTables/Ancestries> a prov:Entity ;
     rdfs:label "the ERBTables row Ancestries" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/ERBTables/Enrollments> a prov:Entity ;
@@ -781,16 +806,16 @@ southpark:Individuals_IsPersonAndSchool prov:wasDerivedFrom <https://effortlessa
     rdfs:label "the rulebook field Individuals.HasAge" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasGradeLevel> a prov:Entity ;
     rdfs:label "the rulebook field Individuals.HasGradeLevel" .
-<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasPersonEvidence> a prov:Entity ;
-    rdfs:label "the rulebook field Individuals.HasPersonEvidence" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasRole> a prov:Entity ;
     rdfs:label "the rulebook field Individuals.HasRole" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.HasStudentEvidence> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.HasStudentEvidence" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPerson> a prov:Entity ;
     rdfs:label "the rulebook field Individuals.IsPerson" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonAndSchool> a prov:Entity ;
     rdfs:label "the rulebook field Individuals.IsPersonAndSchool" .
-<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonByDomain> a prov:Entity ;
-    rdfs:label "the rulebook field Individuals.IsPersonByDomain" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonBySubclass> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.IsPersonBySubclass" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsPersonConcluded> a prov:Entity ;
     rdfs:label "the rulebook field Individuals.IsPersonConcluded" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsSchool> a prov:Entity ;
@@ -799,6 +824,12 @@ southpark:Individuals_IsPersonAndSchool prov:wasDerivedFrom <https://effortlessa
     rdfs:label "the rulebook field Individuals.IsSchoolByRange" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsSchoolConcluded> a prov:Entity ;
     rdfs:label "the rulebook field Individuals.IsSchoolConcluded" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsStudent> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.IsStudent" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsStudentByDomain> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.IsStudentByDomain" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.IsStudentConcluded> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.IsStudentConcluded" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.LatestGradeLevelRecord> a prov:Entity ;
     rdfs:label "the rulebook field Individuals.LatestGradeLevelRecord" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.LatestGradeLevelSeq> a prov:Entity ;
@@ -845,6 +876,8 @@ southpark:Individuals_IsPersonAndSchool prov:wasDerivedFrom <https://effortlessa
     rdfs:label "the rulebook field Individuals.StatedSpouseCount" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.StudentCount> a prov:Entity ;
     rdfs:label "the rulebook field Individuals.StudentCount" .
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.SubclassIsOn> a prov:Entity ;
+    rdfs:label "the rulebook field Individuals.SubclassIsOn" .
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/field/Individuals.SymmetricIsOn> a prov:Entity ;
     rdfs:label "the rulebook field Individuals.SymmetricIsOn" .
 
@@ -896,9 +929,6 @@ southpark:Randy a owl:NamedIndividual ;
     southpark:isParentOf explainer:Stan, southpark:Shelly ;
     southpark:isSpouseOf southpark:Sharon .
 
-southpark:Sharon a owl:NamedIndividual ;
-    rdfs:label "Sharon" .
-
 explainer:Stan a owl:NamedIndividual, explainer:Person ;
     rdfs:label "Stan" ;
     southpark:hasAge "10"^^xsd:integer ;
@@ -906,6 +936,9 @@ explainer:Stan a owl:NamedIndividual, explainer:Person ;
     explainer:attends explainer:SouthParkElementary ;
     explainer:hasGradeLevel "4"^^xsd:integer ;
     explainer:hasRole "Student"^^xsd:string .
+
+southpark:Sharon a owl:NamedIndividual ;
+    rdfs:label "Sharon" .
 
 southpark:Shelly a owl:NamedIndividual ;
     rdfs:label "Shelly" .

@@ -19,7 +19,7 @@ are her facts, written by `tools/ontology-to-sdlaf.mjs` and by the app's Save.
 
 | Her fact | Here |
 |---|---|
-| `Stan isA Person` | `Individuals.IsAssertedPerson` |
+| `Stan isA Person` | `Individuals.IsAssertedPerson` (and `IsAssertedStudent`, `IsAssertedSchool` for the other two classes) |
 | `Stan hasAge 10` | `Individuals.Age` |
 | `Stan attends South Park Elementary` | a row of `Enrollments`: `Student`, `School` |
 | `Stan hasGradeLevel 4`, `Stan hasRole Student` | a row of `GradeLevelRecords` / `RoleRecords`; `Individuals.GradeLevel` and `Role` are the one in effect |
@@ -47,8 +47,8 @@ to conclude than the rounds reached (`pending`).
 
 ## Where each rule lives
 
-All seven switches are columns of the one `Reasoning` row (her five, and `SubpropertyIsOn`
-and `TransitiveIsOn` for the two the rebuild added); every table links to it, so a
+All eight switches are columns of the one `Reasoning` row (her five, and `SubpropertyIsOn`,
+`TransitiveIsOn` and `SubclassIsOn` for the three the rebuild added); every table links to it, so a
 switch is one lookup from the field it gates. Every conclusion is open-world: TRUE, or not
 known (`IF(<condition>, TRUE())`).
 
@@ -57,7 +57,8 @@ known (`IF(<condition>, TRUE())`).
 | **Inverse** (`isParentOf` and `isChildOf`) | Nothing more is stored: a parenthood is one row, read from the other end. `Parenthoods.ParentOfHolds` and `ChildOfHolds` say which of her two facts hold; `ParentOfIsConcluded` and `ChildOfIsConcluded` say which of them nobody stated. |
 | **Symmetric** (spouse, friend) | A marriage or a friendship has no direction: `MirrorHolds` on the row, and `MirrorIsConcluded` unless the other one stated it too. |
 | **Property chain** (`isGrandparentOf`) | `Grandparenthoods`: every ordered pair of parenthoods is a candidate row (a formula cannot add a row), and it `Holds` when both parenthoods hold and the first one's child is the second one's parent. Two paths between the same two people are one conclusion (`IsConcluded`). |
-| **Domain and range** | Class membership is a formula, because it is concluded: `Individuals.IsPerson` (asserted, or attends something, or has a grade level or a role) and `IsSchool` (asserted, or someone attends it). |
+| **Domain and range** | Class membership is a formula, because it is concluded: `Individuals.IsStudent` (asserted, or attends something, or has a grade level or a role: `IsStudentByDomain`; her page concludes Person here, and this rebuild Student, owner 2026-12-04) and `IsSchool` (asserted, or someone attends it). `IsStudentConcluded` and `IsSchoolConcluded` are the ones nobody stated. |
+| **Subclass** (added: a Student is a kind of Person) | `Individuals.IsPersonBySubclass`: the rule is on and the individual is a Student. `IsPerson` is asserted or that; `IsPersonConcluded` unless somebody stated it. |
 | **Disjoint** | `Parenthoods.IsContradiction`: the parent is also the child's spouse, stated or mirrored. `Reasoning.IsConsistent` rolls it up. |
 | **Subproperty** (added: `isParentOf` is a subproperty of `isAncestorOf`) | `Ancestries.FollowsFromParenthood`: the rule is on and a parenthood between the two holds as parent-of (`Parenthoods.ParentOfHolds`, so a parent known only from the child's end waits for the Inverse rule). `IsConcludedFromParenthood` unless somebody stated the ancestor outright. |
 | **Transitive** (added: `isAncestorOf` is transitive) | `AncestryPaths`: two ancestries that meet in the middle are a candidate for the ancestry they make up. The rule is applied in six rounds (`Ancestries.HoldsAfterRound1` to `6`), each reading what held after the one before, so the reach doubles: 2 links, 4, 8, up to 64. `IsConcludedThroughOthers` is the conclusion; `Reasoning.CountOfPendingAncestries` counts the paths whose halves hold and whose whole does not, and `IsComplete` says there is none. |
@@ -88,6 +89,16 @@ stated only from the child's end. With Inverse, Subproperty and Transitive on an
 stated outright the two mechanisms must give the same answer, and
 [`testing/test_sdlaf.py`](testing/test_sdlaf.py) holds the rounds to the closure on a line of
 five parents.
+
+**Postgres also lists every link as a reader of the database would ask for it.** Because the
+`ERBTables` rows say a marriage and a friendship are symmetric and a parenthood has the inverse
+`isChildOf`, `rulebook-to-postgres` (since v2026.12.04.0140) writes `vw_marriages_inferred`,
+`vw_friendships_inferred` and `vw_parenthoods_inferred` beside the ordinary views: one row per
+(subject, object), each saying where it came from (`inferred_by`: `stated`, `inverse` or
+`symmetric`). Randy's marriage to Sharon is one stored row, and its view answers both
+"Randy isSpouseOf Sharon" (stated) and "Sharon isSpouseOf Randy" (symmetric). These views apply no
+rule switch: they are what the declarations mean, for SQL that does not want to know which end was
+stored. The rule fields above stay the answer the page shows.
 
 Beyond her page, each individual carries what a model makes cheap: `ChildCount`,
 `ParentCount`, `GrandchildCount`, `GrandparentCount`, `DescendantCount`, `AncestorCount`,

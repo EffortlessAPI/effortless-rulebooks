@@ -86,7 +86,8 @@ WORKDIR /app
 # (/api), rulebook-to-vite-admin-portal (/admin-portal),
 # rulebook-to-explainer-dag (/admin-portal/public, served at
 # /rulebook-explainer-dag/*), rulebook-to-rulespeak (/rulespeak, the core
-# languages), rulebook-to-xlsx (/xlsx).
+# languages), rulebook-to-xlsx (/xlsx; a project can switch it off in its
+# rulebook, and boot-server.js then runs it on demand for the Export tab).
 COPY effortless.editor.json /app/effortless.editor.json.seed
 COPY container-entrypoint.sh /app/container-entrypoint.sh
 COPY boot-server.js /app/boot-server.js

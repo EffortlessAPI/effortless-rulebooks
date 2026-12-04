@@ -36,14 +36,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? AssertionIsStale
         {
-            get => F.AsBool(F.Memo(this, "AssertionIsStale", () => F.Lookup<SnapshotAssertion>(this, "SnapshotAssertions", "SnapshotAssertionId", __c => __c.SnapshotAssertions, __r => F.Of(__r.SnapshotAssertionId), F.Of(this.SnapshotAssertion), __r => F.Of(__r.IsStaleRoleAssertion)))); set { }
+            get => F.AsBool(F.Memo(this, "AssertionIsStale", () => F.Lookup<SnapshotAssertion>(this, "SnapshotAssertions", "SnapshotAssertionId", __c => __c.SnapshotAssertions, __r => F.Of(__r.SnapshotAssertionId), F.Of(this.SnapshotAssertion), __r => F.Of(__r.IsStaleRoleAssertion), __r => F.Of(__r.SnapshotAssertionId)))); set { }
         }
 
         // Formula AssertionPresentsDeprecated (rulebook: =INDEX(SnapshotAssertions!{{PresentsDeprecatedAsCurrent}}, MATCH({{SnapshotAssertion}}, SnapshotAssertions!{{SnapshotAssertionId}}, 0)))
         [NotMapped]
         public bool? AssertionPresentsDeprecated
         {
-            get => F.AsBool(F.Memo(this, "AssertionPresentsDeprecated", () => F.Lookup<SnapshotAssertion>(this, "SnapshotAssertions", "SnapshotAssertionId", __c => __c.SnapshotAssertions, __r => F.Of(__r.SnapshotAssertionId), F.Of(this.SnapshotAssertion), __r => F.Of(__r.PresentsDeprecatedAsCurrent)))); set { }
+            get => F.AsBool(F.Memo(this, "AssertionPresentsDeprecated", () => F.Lookup<SnapshotAssertion>(this, "SnapshotAssertions", "SnapshotAssertionId", __c => __c.SnapshotAssertions, __r => F.Of(__r.SnapshotAssertionId), F.Of(this.SnapshotAssertion), __r => F.Of(__r.PresentsDeprecatedAsCurrent), __r => F.Of(__r.SnapshotAssertionId)))); set { }
         }
 
         // Formula GroundsOnStaleAssertion (rulebook: =AND({{SnapshotAssertion}} <> "", OR({{AssertionIsStale}}, {{AssertionPresentsDeprecated}})))

@@ -98,22 +98,26 @@ for (const engine of ENGINES) {
   });
 }
 
-// Subclass (2026-12-02): a class a reader adds, a kind of her Person; a member of it is concluded to be a Person,
-// and through the domain rule that follows on, on every engine. With the rule off, nothing is concluded.
+// Subclass (2026-12-02): a class a reader adds, here a kind of Student, which is a kind of her Person (the seed's own
+// Student, 2026-12-04); a member of it is concluded to be a Student and then a Person, on every engine. With the rule
+// off, nothing is concluded.
 for (const engine of ENGINES) {
   test(`${engine}: the subclass rule concludes membership of the broader class`, async () => {
     const app = await startApp({ engine, port: PORT });
     try {
       const { rows } = await app.api('GET', '/api/admin/tables/Things');
+      assert.equal(rows.find((r) => r.ThingId === 'Student')?.SubClassOf, 'Person', 'the seed\'s Student is a kind of Person');
       const sortOrder = Math.max(...rows.map((r) => r.SortOrder)) + 1;
-      await app.api('POST', '/api/admin/tables/Things/rows', { ThingId: 'Student', Label: 'Student', Kind: 'class', SortOrder: sortOrder, SubClassOf: 'Person' });
+      await app.api('POST', '/api/admin/tables/Things/rows', { ThingId: 'FourthGrader', Label: 'Fourth grader', Kind: 'class', SortOrder: sortOrder, SubClassOf: 'Student' });
       // Her form offers no class to state, so the candidate fact the class brought is stated in the admin, as tab 2 does.
-      await app.api('PATCH', `/api/admin/tables/Statements/rows/${encodeURIComponent('Kyle|isA|Student')}`, { IsStated: true, IsListed: true, ActivationSeq: 99 });
+      await app.api('PATCH', `/api/admin/tables/Statements/rows/${encodeURIComponent('Kyle|isA|FourthGrader')}`, { IsStated: true, IsListed: true, ActivationSeq: 99 });
       let s = await statements(app);
-      assert.notEqual(s['Kyle|isA|Person']?.Holds, true, 'with the rule off, Kyle is a Student and nothing more');
+      assert.notEqual(s['Kyle|isA|Student']?.Holds, true, 'with the rule off, Kyle is a fourth grader and nothing more');
+      assert.notEqual(s['Kyle|isA|Person']?.Holds, true);
       await rules(app, 'subclass');
       s = await statements(app);
-      assert.equal(s['Kyle|isA|Person'].Holds, true, 'a Student is a kind of Person');
+      assert.equal(s['Kyle|isA|Student'].Holds, true, 'a fourth grader is a kind of Student');
+      assert.equal(s['Kyle|isA|Person'].Holds, true, 'and a Student a kind of Person');
       assert.equal(s['Kyle|isA|Person'].IsConclusion, true, 'and it is a conclusion, not a stated fact');
       assert.equal((await graph(app)).is_complete, true, 'nothing left to conclude');
     } finally {

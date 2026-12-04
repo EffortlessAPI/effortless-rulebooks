@@ -9,8 +9,10 @@ call it: oss-ontology-rulebook-to-owl and oss-owl-to-ontology-rulebook.
 What holds here:
 
 * The export of the South Park rulebook is RDF, and holds EVERY statement of the Turtle
-  model her own page offers for download. Her page is downloaded each run (her file is
-  not copied into the repo), so a change to her page fails here and says what changed.
+  model her own page offers for download, with the rebuild's one swap made in it (the
+  domain of attends, hasGradeLevel and hasRole is Student, not Person: her_turtle_as_rebuilt).
+  Her page is downloaded each run (her file is not copied into the repo), so a change to
+  her page fails here and says what changed.
 * The export laid back over the rulebook gives the rulebook back: its things, properties,
   axioms, vocabulary links and stated facts unchanged.
 * Each kind of row is the OWL it should be (a small hand-made ontology shows each line of
@@ -77,6 +79,28 @@ def her_turtle() -> str:
     return json.loads(found.group(1))
 
 
+# The one place the South Park rebuild says something her model does not (owner, 2026-12-04: "on OUR end we want to
+# just BASICALLY search/replace person<->student - since that just tells the story better"). Her model gives attends,
+# hasGradeLevel and hasRole the domain Person; the rebuild gives them the domain Student, a class of its own (its own
+# namespace, never hers) that is a kind of her Person, and Person is only ever stated. Her page's tab-1 footer in the
+# rebuild says so (PageTexts footer-swap); testing/her-app/lib.mjs withStudentDomain makes the same swap in her
+# page's script. A swap that no longer finds its text fails: her model changed.
+HER_PERSON_DOMAIN = "rdfs:domain :Person ;"
+
+
+def her_turtle_as_rebuilt() -> str:
+    """Her page's Turtle model with the rebuild's one swap made in it: the domain of attends, hasGradeLevel and
+    hasRole is Student (in the rebuild's namespace, __meta__ model_namespace), and Student is a class, a kind of
+    her Person."""
+    text = her_turtle()
+    if text.count(HER_PERSON_DOMAIN) != 3:
+        raise AssertionError(f"Her page changed: its model no longer says {HER_PERSON_DOMAIN!r} of exactly three properties")
+    namespace = {r["MetaKey"]: r.get("StringValue") for r in south_park()["__meta__"]["data"]}["model_namespace"]
+    return (f"@prefix southpark: <{namespace}> .\n"
+            + text.replace(HER_PERSON_DOMAIN, "rdfs:domain southpark:Student ;")
+            + '\nsouthpark:Student a owl:Class ;\n    rdfs:label "Student" ;\n    rdfs:subClassOf :Person .\n')
+
+
 def stored(table: dict) -> dict:
     key = table["schema"][0]["name"]
     return {row[key]: of._stored_row(table, row) for row in table["data"]}
@@ -85,7 +109,7 @@ def stored(table: dict) -> dict:
 class HerOwnModelIsInOurs(unittest.TestCase):
     def test_the_export_holds_every_statement_of_the_model_her_page_offers(self):
         ours = graph(oo.to_owl(south_park()))
-        hers = graph(her_turtle())
+        hers = graph(her_turtle_as_rebuilt())      # with the rebuild's one swap: Student is the domain (above)
         self.assertGreater(len(hers), 10, "her Turtle model is nearly empty: her page changed")
         missing = sorted(" ".join(hers.namespace_manager.normalizeUri(x) if isinstance(x, URIRef) else x.n3()
                                   for x in t) for t in hers if t not in ours)

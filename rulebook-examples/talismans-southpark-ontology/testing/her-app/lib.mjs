@@ -18,10 +18,31 @@ const TEST_DB = `erb_${SLUG.replace(/-/g, '_')}_test`;
 export const TEST_DATABASE_URL = `postgresql://postgres@localhost:5432/${TEST_DB}`;
 
 // ------------------------------------------------------------------ her page
+// THE ONE PLACE THIS REBUILD SAYS SOMETHING HER PAGE DOES NOT (owner, 2026-12-04: "on OUR end we want to just
+// BASICALLY search/replace person<->student - since that just tells the story better"). Her Domain and range rule
+// concludes that whoever attends, or has a grade level or a role, is a Person; this rebuild's concludes Student (a
+// class beside Person and School, and a kind of Person), and Person is only ever stated. So before her page's own
+// script is run to be compared with this app, the same swap is made in it here, on our side, and nowhere else: the
+// two places her rule concludes Person, and its explanation. Tab 1's footer says so (PageTexts footer-swap). A
+// swap that no longer finds its text fails at once: her page changed.
+export const STUDENT_DOMAIN_SWAPS = [
+  ["add(f.s, 'type', 'Person', 'domain rule', [words(f), 'attends has domain Person'])", "add(f.s, 'type', 'Student', 'domain rule', [words(f), 'attends has domain Student'])"],
+  ["add(f.s, 'type', 'Person', 'domain rule', [words(f), f.p + ' has domain Person'])", "add(f.s, 'type', 'Student', 'domain rule', [words(f), f.p + ' has domain Student'])"],
+  ['statement implies that its subject is a Person.', 'statement implies that its subject is a Student.'],
+];
+export function withStudentDomain(text) {
+  for (const [hers, ours] of STUDENT_DOMAIN_SWAPS) {
+    if (!text.includes(hers)) throw new Error(`Her page changed: the swap of Person for Student cannot find ${JSON.stringify(hers)}`);
+    text = text.split(hers).join(ours);
+  }
+  return text;
+}
+
+// Her page, with this rebuild's one swap made in her script (withStudentDomain): script is what the tests run.
 export async function downloadHerPage() {
   const res = await fetch(APP_URL);
   if (!res.ok) throw new Error(`Could not download her page: ${APP_URL} answered ${res.status}`);
-  const html = await res.text();
+  const html = withStudentDomain(await res.text());
   const scripts = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   const script = scripts.find((s) => s.includes('function reason()'));
   if (!script) throw new Error('Her page changed: no inline script defines reason()');

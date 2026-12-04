@@ -61,7 +61,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? FailureModeResponse
         {
-            get => F.AsString(F.Memo(this, "FailureModeResponse", () => F.Lookup<FailureMode>(this, "FailureModes", "FailureModeId", __c => __c.FailureModes, __r => F.Of(__r.FailureModeId), F.Of(this.SignalsFailureMode), __r => F.Of(__r.Response)))); set { }
+            get => F.AsString(F.Memo(this, "FailureModeResponse", () => F.Lookup<FailureMode>(this, "FailureModes", "FailureModeId", __c => __c.FailureModes, __r => F.Of(__r.FailureModeId), F.Of(this.SignalsFailureMode), __r => F.Of(__r.Response), __r => F.Of(__r.FailureModeId)))); set { }
         }
 
         // Formula IsUnanswerableSign (rulebook: =AND({{SignalsIncompleteStep}} = TRUE, {{SignalsFailureMode}} = ""))

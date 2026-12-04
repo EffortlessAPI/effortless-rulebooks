@@ -24,7 +24,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |---|---|---|
 | Marvin | 1 | — |
 | Randy | 2 | — |
-| Sharon | 3 | — |
+| Stan | 3 | — |
 
 </details>
 
@@ -33,15 +33,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Een gedefinieerd attribuut. | _The individual's row in Things._ |
 | Is Asserted | Waar wanneer een lege tekenreeks. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
-| has Grade Level | Een gedefinieerd attribuut. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Role | Een gedefinieerd attribuut. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Is Asserted | has Grade Level | has Role |
-|---|---|---|
-| true | 4 | Student |
+| Is Asserted |
+|---|
+| true |
 
 </details>
 
@@ -57,6 +55,23 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Een gedefinieerd attribuut. | _The individual's row in Things._ |
+| Is Asserted | Waar wanneer een lege tekenreeks. | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Grade Level | Een gedefinieerd attribuut. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Role | Een gedefinieerd attribuut. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Is Asserted | has Grade Level | has Role |
+|---|---|---|
+| false | 4 | Student |
 
 </details>
 
@@ -221,11 +236,12 @@ _ƒ markeert een berekende kolom._
 - een **thing** kan naar één **portrait** verwijzen
 - een **person** verwijst naar precies één **thing**
 - een **school** verwijst naar precies één **thing**
+- een **student** verwijst naar precies één **thing**
 - een **is parent of** verwijst naar precies één **thing**
 - een **is child of** verwijst naar precies één **thing**
 - een **is spouse of** verwijst naar precies één **thing**
 - een **is friend of** verwijst naar precies één **thing**
-- een **attend** verwijst naar precies één **person**
+- een **attend** verwijst naar precies één **student**
 - een **attend** verwijst naar precies één **school**
 - een **has age** verwijst naar precies één **thing**
 - een **is grandparent of** verwijst naar precies één **thing**
@@ -248,6 +264,8 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een person **moet** vastleggen of het is asserted.
 - Een school **moet** naar precies één thing verwijzen.
 - Een school **moet** vastleggen of het is asserted.
+- Een student **moet** naar precies één thing verwijzen.
+- Een student **moet** vastleggen of het is asserted.
 - Een is parent of **moet** naar precies één thing verwijzen als zijn subject.
 - Een is parent of **moet** naar precies één thing verwijzen als zijn object.
 - Een is child of **moet** naar precies één thing verwijzen als zijn subject.
@@ -256,7 +274,7 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een is spouse of **moet** naar precies één thing verwijzen als zijn object.
 - Een is friend of **moet** naar precies één thing verwijzen als zijn subject.
 - Een is friend of **moet** naar precies één thing verwijzen als zijn object.
-- Een attend **moet** naar precies één person verwijzen als zijn subject.
+- Een attend **moet** naar precies één student verwijzen als zijn subject.
 - Een attend **moet** naar precies één school verwijzen als zijn object.
 - Een has age **moet** naar precies één thing verwijzen als zijn subject.
 - Een has age **moet** een value hebben.

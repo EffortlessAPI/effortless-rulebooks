@@ -9,15 +9,12 @@ explainer:Person a owl:Class .
 explainer:School a owl:Class .
 
 explainer:attends a owl:ObjectProperty ;
-    rdfs:domain explainer:Person ;
     rdfs:range explainer:School .
 
 explainer:hasGradeLevel a owl:DatatypeProperty ;
-    rdfs:domain explainer:Person ;
     rdfs:range xsd:integer .
 
 explainer:hasRole a owl:DatatypeProperty ;
-    rdfs:domain explainer:Person ;
     rdfs:range xsd:string .
 
 explainer:Stan a explainer:Person ;

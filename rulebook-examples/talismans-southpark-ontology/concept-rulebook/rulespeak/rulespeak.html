@@ -409,6 +409,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#en-t-things">Thing</a> <span class="toc-meta">0 rules · 1 links</span></li>
     <li><a href="#en-t-person">Person</a> <span class="toc-meta">0 rules · 1 links</span></li>
     <li><a href="#en-t-school">School</a> <span class="toc-meta">0 rules · 1 links</span></li>
+    <li><a href="#en-t-student">Student</a> <span class="toc-meta">0 rules · 1 links</span></li>
     <li><a href="#en-t-isparentof">is Parent of</a> <span class="toc-meta">0 rules · 2 links</span></li>
     <li><a href="#en-t-ischildof">is Child of</a> <span class="toc-meta">0 rules · 2 links</span></li>
     <li><a href="#en-t-isspouseof">is Spouse of</a> <span class="toc-meta">0 rules · 2 links</span></li>
@@ -487,7 +488,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -522,38 +523,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="en-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="Ground truth">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="en-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="Ground truth">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Example data</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -596,6 +575,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="en-t-student" data-entity="Student" data-links="en-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="en-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="Relationship">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">Relationship</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">A pointer to <a href="#en-t-things">Thing</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="en-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -722,7 +765,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="en-t-attends" data-entity="attend" data-links="en-t-person en-t-school" data-rules="0">
+<section class="entity" id="en-t-attends" data-entity="attend" data-links="en-t-student en-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -736,7 +779,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">A pointer to <a href="#en-t-person">Person</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
+      <p class="gt-body">A pointer to <a href="#en-t-student">Student</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
     </div>
     </article>
   <article class="field tone-rel" id="en-f-attends-object" data-entity="attend" data-field="Object">
@@ -1724,6 +1767,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#ar-t-things">Thing</a> <span class="toc-meta">القواعد: 0 · الروابط: 1</span></li>
     <li><a href="#ar-t-person">Person</a> <span class="toc-meta">القواعد: 0 · الروابط: 1</span></li>
     <li><a href="#ar-t-school">School</a> <span class="toc-meta">القواعد: 0 · الروابط: 1</span></li>
+    <li><a href="#ar-t-student">Student</a> <span class="toc-meta">القواعد: 0 · الروابط: 1</span></li>
     <li><a href="#ar-t-isparentof">is Parent of</a> <span class="toc-meta">القواعد: 0 · الروابط: 2</span></li>
     <li><a href="#ar-t-ischildof">is Child of</a> <span class="toc-meta">القواعد: 0 · الروابط: 2</span></li>
     <li><a href="#ar-t-isspouseof">is Spouse of</a> <span class="toc-meta">القواعد: 0 · الروابط: 2</span></li>
@@ -1802,7 +1846,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -1837,38 +1881,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="ar-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="بيانات أصلية">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات integer)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="ar-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="بيانات أصلية">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات string)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>بيانات توضيحية</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -1911,6 +1933,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="ar-t-student" data-entity="Student" data-links="ar-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="ar-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="علاقة">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">علاقة</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">مؤشّر إلى سجل «<a href="#ar-t-things">Thing</a>». لا يُشتق من أي شيء آخر — فهو الرابط الذي يتعلّق به سائر DAG.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="ar-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="بيانات أصلية">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات boolean)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="ar-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="بيانات أصلية">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات integer)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="ar-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="بيانات أصلية">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات string)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>بيانات توضيحية</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -2037,7 +2123,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="ar-t-attends" data-entity="attend" data-links="ar-t-person ar-t-school" data-rules="0">
+<section class="entity" id="ar-t-attends" data-entity="attend" data-links="ar-t-student ar-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -2051,7 +2137,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">مؤشّر إلى سجل «<a href="#ar-t-person">Person</a>». لا يُشتق من أي شيء آخر — فهو الرابط الذي يتعلّق به سائر DAG.</p>
+      <p class="gt-body">مؤشّر إلى سجل «<a href="#ar-t-student">Student</a>». لا يُشتق من أي شيء آخر — فهو الرابط الذي يتعلّق به سائر DAG.</p>
     </div>
     </article>
   <article class="field tone-rel" id="ar-f-attends-object" data-entity="attend" data-field="Object">
@@ -3039,6 +3125,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#de-t-things">Thing</a> <span class="toc-meta">0 Regeln · 1 Verknüpfungen</span></li>
     <li><a href="#de-t-person">Person</a> <span class="toc-meta">0 Regeln · 1 Verknüpfungen</span></li>
     <li><a href="#de-t-school">School</a> <span class="toc-meta">0 Regeln · 1 Verknüpfungen</span></li>
+    <li><a href="#de-t-student">Student</a> <span class="toc-meta">0 Regeln · 1 Verknüpfungen</span></li>
     <li><a href="#de-t-isparentof">is Parent of</a> <span class="toc-meta">0 Regeln · 2 Verknüpfungen</span></li>
     <li><a href="#de-t-ischildof">is Child of</a> <span class="toc-meta">0 Regeln · 2 Verknüpfungen</span></li>
     <li><a href="#de-t-isspouseof">is Spouse of</a> <span class="toc-meta">0 Regeln · 2 Verknüpfungen</span></li>
@@ -3117,7 +3204,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -3152,38 +3239,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="de-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="Grundwahrheit">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp integer); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="de-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="Grundwahrheit">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp string); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Beispieldaten</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -3226,6 +3291,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="de-t-student" data-entity="Student" data-links="de-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="de-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="Beziehung">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">Beziehung</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">Ein Zeiger auf <a href="#de-t-things">Thing</a>. Er ist von nichts anderem abgeleitet — er ist die Verknüpfung, an der der Rest des DAG hängt.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="de-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="Grundwahrheit">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp boolean); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="de-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="Grundwahrheit">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp integer); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="de-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="Grundwahrheit">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp string); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Beispieldaten</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -3352,7 +3481,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="de-t-attends" data-entity="attend" data-links="de-t-person de-t-school" data-rules="0">
+<section class="entity" id="de-t-attends" data-entity="attend" data-links="de-t-student de-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -3366,7 +3495,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Ein Zeiger auf <a href="#de-t-person">Person</a>. Er ist von nichts anderem abgeleitet — er ist die Verknüpfung, an der der Rest des DAG hängt.</p>
+      <p class="gt-body">Ein Zeiger auf <a href="#de-t-student">Student</a>. Er ist von nichts anderem abgeleitet — er ist die Verknüpfung, an der der Rest des DAG hängt.</p>
     </div>
     </article>
   <article class="field tone-rel" id="de-f-attends-object" data-entity="attend" data-field="Object">
@@ -4354,6 +4483,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#es-t-things">Thing</a> <span class="toc-meta">0 reglas · 1 vínculos</span></li>
     <li><a href="#es-t-person">Person</a> <span class="toc-meta">0 reglas · 1 vínculos</span></li>
     <li><a href="#es-t-school">School</a> <span class="toc-meta">0 reglas · 1 vínculos</span></li>
+    <li><a href="#es-t-student">Student</a> <span class="toc-meta">0 reglas · 1 vínculos</span></li>
     <li><a href="#es-t-isparentof">is Parent of</a> <span class="toc-meta">0 reglas · 2 vínculos</span></li>
     <li><a href="#es-t-ischildof">is Child of</a> <span class="toc-meta">0 reglas · 2 vínculos</span></li>
     <li><a href="#es-t-isspouseof">is Spouse of</a> <span class="toc-meta">0 reglas · 2 vínculos</span></li>
@@ -4432,7 +4562,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -4467,38 +4597,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="es-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="Verdad fundamental">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo integer); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="es-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="Verdad fundamental">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo string); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Datos de ejemplo</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -4541,6 +4649,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="es-t-student" data-entity="Student" data-links="es-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="es-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="Relación">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">Relación</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">Un puntero a <a href="#es-t-things">Thing</a>. No se deriva de nada más — es el vínculo del que cuelga el resto del DAG.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="es-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdad fundamental">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo boolean); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="es-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdad fundamental">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo integer); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="es-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdad fundamental">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo string); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Datos de ejemplo</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -4667,7 +4839,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="es-t-attends" data-entity="attend" data-links="es-t-person es-t-school" data-rules="0">
+<section class="entity" id="es-t-attends" data-entity="attend" data-links="es-t-student es-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -4681,7 +4853,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Un puntero a <a href="#es-t-person">Person</a>. No se deriva de nada más — es el vínculo del que cuelga el resto del DAG.</p>
+      <p class="gt-body">Un puntero a <a href="#es-t-student">Student</a>. No se deriva de nada más — es el vínculo del que cuelga el resto del DAG.</p>
     </div>
     </article>
   <article class="field tone-rel" id="es-f-attends-object" data-entity="attend" data-field="Object">
@@ -5669,6 +5841,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#fr-t-things">Thing</a> <span class="toc-meta">0 règles · 1 liens</span></li>
     <li><a href="#fr-t-person">Person</a> <span class="toc-meta">0 règles · 1 liens</span></li>
     <li><a href="#fr-t-school">School</a> <span class="toc-meta">0 règles · 1 liens</span></li>
+    <li><a href="#fr-t-student">Student</a> <span class="toc-meta">0 règles · 1 liens</span></li>
     <li><a href="#fr-t-isparentof">is Parent of</a> <span class="toc-meta">0 règles · 2 liens</span></li>
     <li><a href="#fr-t-ischildof">is Child of</a> <span class="toc-meta">0 règles · 2 liens</span></li>
     <li><a href="#fr-t-isspouseof">is Spouse of</a> <span class="toc-meta">0 règles · 2 liens</span></li>
@@ -5747,7 +5920,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -5782,38 +5955,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="fr-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="Vérité de base">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type integer) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="fr-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="Vérité de base">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type string) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Données d'exemple</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -5856,6 +6007,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="fr-t-student" data-entity="Student" data-links="fr-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="fr-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="Relation">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">Relation</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">Un pointeur vers <a href="#fr-t-things">Thing</a>. Il n'est dérivé de rien d'autre — c'est le lien auquel le reste du DAG est suspendu.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="fr-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="Vérité de base">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type boolean) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="fr-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="Vérité de base">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type integer) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="fr-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="Vérité de base">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type string) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Données d'exemple</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -5982,7 +6197,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="fr-t-attends" data-entity="attend" data-links="fr-t-person fr-t-school" data-rules="0">
+<section class="entity" id="fr-t-attends" data-entity="attend" data-links="fr-t-student fr-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -5996,7 +6211,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Un pointeur vers <a href="#fr-t-person">Person</a>. Il n'est dérivé de rien d'autre — c'est le lien auquel le reste du DAG est suspendu.</p>
+      <p class="gt-body">Un pointeur vers <a href="#fr-t-student">Student</a>. Il n'est dérivé de rien d'autre — c'est le lien auquel le reste du DAG est suspendu.</p>
     </div>
     </article>
   <article class="field tone-rel" id="fr-f-attends-object" data-entity="attend" data-field="Object">
@@ -6984,6 +7199,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#hi-t-things">Thing</a> <span class="toc-meta">0 नियम · 1 कड़ियाँ</span></li>
     <li><a href="#hi-t-person">Person</a> <span class="toc-meta">0 नियम · 1 कड़ियाँ</span></li>
     <li><a href="#hi-t-school">School</a> <span class="toc-meta">0 नियम · 1 कड़ियाँ</span></li>
+    <li><a href="#hi-t-student">Student</a> <span class="toc-meta">0 नियम · 1 कड़ियाँ</span></li>
     <li><a href="#hi-t-isparentof">is Parent of</a> <span class="toc-meta">0 नियम · 2 कड़ियाँ</span></li>
     <li><a href="#hi-t-ischildof">is Child of</a> <span class="toc-meta">0 नियम · 2 कड़ियाँ</span></li>
     <li><a href="#hi-t-isspouseof">is Spouse of</a> <span class="toc-meta">0 नियम · 2 कड़ियाँ</span></li>
@@ -7062,7 +7278,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -7097,38 +7313,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="hi-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार integer); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="hi-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार string); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>उदाहरण डेटा</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -7171,6 +7365,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="hi-t-student" data-entity="Student" data-links="hi-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="hi-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="संबंध">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">संबंध</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">एक संकेतक <a href="#hi-t-things">Thing</a> की ओर। यह किसी और से नहीं निकाला जाता — यही वह कड़ी है जिस पर शेष DAG टिका है।</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="hi-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार boolean); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="hi-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार integer); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="hi-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार string); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>उदाहरण डेटा</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -7297,7 +7555,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="hi-t-attends" data-entity="attend" data-links="hi-t-person hi-t-school" data-rules="0">
+<section class="entity" id="hi-t-attends" data-entity="attend" data-links="hi-t-student hi-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -7311,7 +7569,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">एक संकेतक <a href="#hi-t-person">Person</a> की ओर। यह किसी और से नहीं निकाला जाता — यही वह कड़ी है जिस पर शेष DAG टिका है।</p>
+      <p class="gt-body">एक संकेतक <a href="#hi-t-student">Student</a> की ओर। यह किसी और से नहीं निकाला जाता — यही वह कड़ी है जिस पर शेष DAG टिका है।</p>
     </div>
     </article>
   <article class="field tone-rel" id="hi-f-attends-object" data-entity="attend" data-field="Object">
@@ -8299,6 +8557,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#id-t-things">Thing</a> <span class="toc-meta">0 aturan · 1 tautan</span></li>
     <li><a href="#id-t-person">Person</a> <span class="toc-meta">0 aturan · 1 tautan</span></li>
     <li><a href="#id-t-school">School</a> <span class="toc-meta">0 aturan · 1 tautan</span></li>
+    <li><a href="#id-t-student">Student</a> <span class="toc-meta">0 aturan · 1 tautan</span></li>
     <li><a href="#id-t-isparentof">is Parent of</a> <span class="toc-meta">0 aturan · 2 tautan</span></li>
     <li><a href="#id-t-ischildof">is Child of</a> <span class="toc-meta">0 aturan · 2 tautan</span></li>
     <li><a href="#id-t-isspouseof">is Spouse of</a> <span class="toc-meta">0 aturan · 2 tautan</span></li>
@@ -8377,7 +8636,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -8412,38 +8671,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="id-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="Fakta dasar">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data integer); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="id-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="Fakta dasar">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data string); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Contoh data</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -8486,6 +8723,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="id-t-student" data-entity="Student" data-links="id-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="id-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="Relasi">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">Relasi</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">Penunjuk ke <a href="#id-t-things">Thing</a>. Nilai ini tidak diturunkan dari apa pun — inilah tautan tempat seluruh bagian lain DAG bergantung.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="id-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="Fakta dasar">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data boolean); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="id-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="Fakta dasar">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data integer); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="id-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="Fakta dasar">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data string); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Contoh data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -8612,7 +8913,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="id-t-attends" data-entity="attend" data-links="id-t-person id-t-school" data-rules="0">
+<section class="entity" id="id-t-attends" data-entity="attend" data-links="id-t-student id-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -8626,7 +8927,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Penunjuk ke <a href="#id-t-person">Person</a>. Nilai ini tidak diturunkan dari apa pun — inilah tautan tempat seluruh bagian lain DAG bergantung.</p>
+      <p class="gt-body">Penunjuk ke <a href="#id-t-student">Student</a>. Nilai ini tidak diturunkan dari apa pun — inilah tautan tempat seluruh bagian lain DAG bergantung.</p>
     </div>
     </article>
   <article class="field tone-rel" id="id-f-attends-object" data-entity="attend" data-field="Object">
@@ -9614,6 +9915,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#it-t-things">Thing</a> <span class="toc-meta">0 regole · 1 collegamenti</span></li>
     <li><a href="#it-t-person">Person</a> <span class="toc-meta">0 regole · 1 collegamenti</span></li>
     <li><a href="#it-t-school">School</a> <span class="toc-meta">0 regole · 1 collegamenti</span></li>
+    <li><a href="#it-t-student">Student</a> <span class="toc-meta">0 regole · 1 collegamenti</span></li>
     <li><a href="#it-t-isparentof">is Parent of</a> <span class="toc-meta">0 regole · 2 collegamenti</span></li>
     <li><a href="#it-t-ischildof">is Child of</a> <span class="toc-meta">0 regole · 2 collegamenti</span></li>
     <li><a href="#it-t-isspouseof">is Spouse of</a> <span class="toc-meta">0 regole · 2 collegamenti</span></li>
@@ -9692,7 +9994,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -9727,38 +10029,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="it-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="Verità di base">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo integer); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="it-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="Verità di base">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo string); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Dati di esempio</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -9801,6 +10081,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="it-t-student" data-entity="Student" data-links="it-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="it-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="Relazione">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">Relazione</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">Un puntatore a <a href="#it-t-things">Thing</a>. Non deriva da nient'altro — è il collegamento a cui è appeso il resto del DAG.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="it-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="Verità di base">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo boolean); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="it-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="Verità di base">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo integer); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="it-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="Verità di base">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo string); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Dati di esempio</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -9927,7 +10271,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="it-t-attends" data-entity="attend" data-links="it-t-person it-t-school" data-rules="0">
+<section class="entity" id="it-t-attends" data-entity="attend" data-links="it-t-student it-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -9941,7 +10285,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Un puntatore a <a href="#it-t-person">Person</a>. Non deriva da nient'altro — è il collegamento a cui è appeso il resto del DAG.</p>
+      <p class="gt-body">Un puntatore a <a href="#it-t-student">Student</a>. Non deriva da nient'altro — è il collegamento a cui è appeso il resto del DAG.</p>
     </div>
     </article>
   <article class="field tone-rel" id="it-f-attends-object" data-entity="attend" data-field="Object">
@@ -10929,6 +11273,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#ja-t-things">Thing</a> <span class="toc-meta">ルール 0 件 · リンク 1 件</span></li>
     <li><a href="#ja-t-person">Person</a> <span class="toc-meta">ルール 0 件 · リンク 1 件</span></li>
     <li><a href="#ja-t-school">School</a> <span class="toc-meta">ルール 0 件 · リンク 1 件</span></li>
+    <li><a href="#ja-t-student">Student</a> <span class="toc-meta">ルール 0 件 · リンク 1 件</span></li>
     <li><a href="#ja-t-isparentof">is Parent of</a> <span class="toc-meta">ルール 0 件 · リンク 2 件</span></li>
     <li><a href="#ja-t-ischildof">is Child of</a> <span class="toc-meta">ルール 0 件 · リンク 2 件</span></li>
     <li><a href="#ja-t-isspouseof">is Spouse of</a> <span class="toc-meta">ルール 0 件 · リンク 2 件</span></li>
@@ -11007,7 +11352,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -11042,38 +11387,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="ja-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="グラウンドトゥルース">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 integer)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="ja-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="グラウンドトゥルース">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 string)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>サンプルデータ</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -11116,6 +11439,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="ja-t-student" data-entity="Student" data-links="ja-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="ja-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="関係">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">関係</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">ポインター(<a href="#ja-t-things">Thing</a> へ)。他の何からも導出されません — DAG の残り全体がぶら下がるリンクです。</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="ja-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="グラウンドトゥルース">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 boolean)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="ja-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="グラウンドトゥルース">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 integer)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="ja-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="グラウンドトゥルース">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 string)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>サンプルデータ</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -11242,7 +11629,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="ja-t-attends" data-entity="attend" data-links="ja-t-person ja-t-school" data-rules="0">
+<section class="entity" id="ja-t-attends" data-entity="attend" data-links="ja-t-student ja-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -11256,7 +11643,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">ポインター(<a href="#ja-t-person">Person</a> へ)。他の何からも導出されません — DAG の残り全体がぶら下がるリンクです。</p>
+      <p class="gt-body">ポインター(<a href="#ja-t-student">Student</a> へ)。他の何からも導出されません — DAG の残り全体がぶら下がるリンクです。</p>
     </div>
     </article>
   <article class="field tone-rel" id="ja-f-attends-object" data-entity="attend" data-field="Object">
@@ -12244,6 +12631,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#ko-t-things">Thing</a> <span class="toc-meta">규칙 0개 · 링크 1개</span></li>
     <li><a href="#ko-t-person">Person</a> <span class="toc-meta">규칙 0개 · 링크 1개</span></li>
     <li><a href="#ko-t-school">School</a> <span class="toc-meta">규칙 0개 · 링크 1개</span></li>
+    <li><a href="#ko-t-student">Student</a> <span class="toc-meta">규칙 0개 · 링크 1개</span></li>
     <li><a href="#ko-t-isparentof">is Parent of</a> <span class="toc-meta">규칙 0개 · 링크 2개</span></li>
     <li><a href="#ko-t-ischildof">is Child of</a> <span class="toc-meta">규칙 0개 · 링크 2개</span></li>
     <li><a href="#ko-t-isspouseof">is Spouse of</a> <span class="toc-meta">규칙 0개 · 링크 2개</span></li>
@@ -12322,7 +12710,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -12357,38 +12745,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="ko-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="원천 데이터">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 integer), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="ko-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="원천 데이터">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 string), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>예시 데이터</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -12431,6 +12797,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="ko-t-student" data-entity="Student" data-links="ko-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="ko-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="관계">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">관계</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">참조 포인터(<a href="#ko-t-things">Thing</a> 레코드를 가리킴)입니다. 다른 값에서 파생되지 않으며, DAG의 나머지 부분이 이 링크에 연결됩니다.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="ko-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="원천 데이터">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 boolean), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="ko-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="원천 데이터">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 integer), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="ko-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="원천 데이터">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 string), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>예시 데이터</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -12557,7 +12987,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="ko-t-attends" data-entity="attend" data-links="ko-t-person ko-t-school" data-rules="0">
+<section class="entity" id="ko-t-attends" data-entity="attend" data-links="ko-t-student ko-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -12571,7 +13001,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">참조 포인터(<a href="#ko-t-person">Person</a> 레코드를 가리킴)입니다. 다른 값에서 파생되지 않으며, DAG의 나머지 부분이 이 링크에 연결됩니다.</p>
+      <p class="gt-body">참조 포인터(<a href="#ko-t-student">Student</a> 레코드를 가리킴)입니다. 다른 값에서 파생되지 않으며, DAG의 나머지 부분이 이 링크에 연결됩니다.</p>
     </div>
     </article>
   <article class="field tone-rel" id="ko-f-attends-object" data-entity="attend" data-field="Object">
@@ -13559,6 +13989,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#nl-t-things">Thing</a> <span class="toc-meta">0 regels · 1 koppelingen</span></li>
     <li><a href="#nl-t-person">Person</a> <span class="toc-meta">0 regels · 1 koppelingen</span></li>
     <li><a href="#nl-t-school">School</a> <span class="toc-meta">0 regels · 1 koppelingen</span></li>
+    <li><a href="#nl-t-student">Student</a> <span class="toc-meta">0 regels · 1 koppelingen</span></li>
     <li><a href="#nl-t-isparentof">is Parent of</a> <span class="toc-meta">0 regels · 2 koppelingen</span></li>
     <li><a href="#nl-t-ischildof">is Child of</a> <span class="toc-meta">0 regels · 2 koppelingen</span></li>
     <li><a href="#nl-t-isspouseof">is Spouse of</a> <span class="toc-meta">0 regels · 2 koppelingen</span></li>
@@ -13637,7 +14068,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -13672,38 +14103,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="nl-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="Grondwaarheid">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype integer); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="nl-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="Grondwaarheid">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype string); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Voorbeeldgegevens</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -13746,6 +14155,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="nl-t-student" data-entity="Student" data-links="nl-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="nl-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="Relatie">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">Relatie</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">Een verwijzing naar <a href="#nl-t-things">Thing</a>. Hij is nergens van afgeleid — het is de koppeling waaraan de rest van de DAG hangt.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="nl-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="Grondwaarheid">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype boolean); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="nl-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="Grondwaarheid">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype integer); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="nl-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="Grondwaarheid">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype string); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Voorbeeldgegevens</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -13872,7 +14345,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="nl-t-attends" data-entity="attend" data-links="nl-t-person nl-t-school" data-rules="0">
+<section class="entity" id="nl-t-attends" data-entity="attend" data-links="nl-t-student nl-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -13886,7 +14359,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Een verwijzing naar <a href="#nl-t-person">Person</a>. Hij is nergens van afgeleid — het is de koppeling waaraan de rest van de DAG hangt.</p>
+      <p class="gt-body">Een verwijzing naar <a href="#nl-t-student">Student</a>. Hij is nergens van afgeleid — het is de koppeling waaraan de rest van de DAG hangt.</p>
     </div>
     </article>
   <article class="field tone-rel" id="nl-f-attends-object" data-entity="attend" data-field="Object">
@@ -14874,6 +15347,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#pt-t-things">Thing</a> <span class="toc-meta">0 regras · 1 vínculos</span></li>
     <li><a href="#pt-t-person">Person</a> <span class="toc-meta">0 regras · 1 vínculos</span></li>
     <li><a href="#pt-t-school">School</a> <span class="toc-meta">0 regras · 1 vínculos</span></li>
+    <li><a href="#pt-t-student">Student</a> <span class="toc-meta">0 regras · 1 vínculos</span></li>
     <li><a href="#pt-t-isparentof">is Parent of</a> <span class="toc-meta">0 regras · 2 vínculos</span></li>
     <li><a href="#pt-t-ischildof">is Child of</a> <span class="toc-meta">0 regras · 2 vínculos</span></li>
     <li><a href="#pt-t-isspouseof">is Spouse of</a> <span class="toc-meta">0 regras · 2 vínculos</span></li>
@@ -14952,7 +15426,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -14987,38 +15461,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="pt-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="Verdade fundamental">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo integer); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="pt-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="Verdade fundamental">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo string); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Dados de exemplo</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -15061,6 +15513,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="pt-t-student" data-entity="Student" data-links="pt-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="pt-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="Relação">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">Relação</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">Um ponteiro para <a href="#pt-t-things">Thing</a>. Não deriva de nada mais — é o vínculo do qual pende o resto do DAG.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="pt-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdade fundamental">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo boolean); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="pt-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdade fundamental">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo integer); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="pt-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdade fundamental">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo string); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Dados de exemplo</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -15187,7 +15703,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="pt-t-attends" data-entity="attend" data-links="pt-t-person pt-t-school" data-rules="0">
+<section class="entity" id="pt-t-attends" data-entity="attend" data-links="pt-t-student pt-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -15201,7 +15717,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Um ponteiro para <a href="#pt-t-person">Person</a>. Não deriva de nada mais — é o vínculo do qual pende o resto do DAG.</p>
+      <p class="gt-body">Um ponteiro para <a href="#pt-t-student">Student</a>. Não deriva de nada mais — é o vínculo do qual pende o resto do DAG.</p>
     </div>
     </article>
   <article class="field tone-rel" id="pt-f-attends-object" data-entity="attend" data-field="Object">
@@ -16189,6 +16705,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#ru-t-things">Thing</a> <span class="toc-meta">0 правил · 1 связей</span></li>
     <li><a href="#ru-t-person">Person</a> <span class="toc-meta">0 правил · 1 связей</span></li>
     <li><a href="#ru-t-school">School</a> <span class="toc-meta">0 правил · 1 связей</span></li>
+    <li><a href="#ru-t-student">Student</a> <span class="toc-meta">0 правил · 1 связей</span></li>
     <li><a href="#ru-t-isparentof">is Parent of</a> <span class="toc-meta">0 правил · 2 связей</span></li>
     <li><a href="#ru-t-ischildof">is Child of</a> <span class="toc-meta">0 правил · 2 связей</span></li>
     <li><a href="#ru-t-isspouseof">is Spouse of</a> <span class="toc-meta">0 правил · 2 связей</span></li>
@@ -16267,7 +16784,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -16302,38 +16819,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="ru-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="Первичная истина">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип integer); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="ru-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="Первичная истина">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип string); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Примеры данных</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -16376,6 +16871,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="ru-t-student" data-entity="Student" data-links="ru-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="ru-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="Отношение">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">Отношение</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">Указатель на <a href="#ru-t-things">Thing</a>. Он ни из чего не выводится — это связь, на которой держится остальной DAG.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="ru-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="Первичная истина">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип boolean); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="ru-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="Первичная истина">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип integer); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="ru-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="Первичная истина">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип string); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Примеры данных</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -16502,7 +17061,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="ru-t-attends" data-entity="attend" data-links="ru-t-person ru-t-school" data-rules="0">
+<section class="entity" id="ru-t-attends" data-entity="attend" data-links="ru-t-student ru-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -16516,7 +17075,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Указатель на <a href="#ru-t-person">Person</a>. Он ни из чего не выводится — это связь, на которой держится остальной DAG.</p>
+      <p class="gt-body">Указатель на <a href="#ru-t-student">Student</a>. Он ни из чего не выводится — это связь, на которой держится остальной DAG.</p>
     </div>
     </article>
   <article class="field tone-rel" id="ru-f-attends-object" data-entity="attend" data-field="Object">
@@ -17504,6 +18063,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#tr-t-things">Thing</a> <span class="toc-meta">0 kural · 1 bağlantı</span></li>
     <li><a href="#tr-t-person">Person</a> <span class="toc-meta">0 kural · 1 bağlantı</span></li>
     <li><a href="#tr-t-school">School</a> <span class="toc-meta">0 kural · 1 bağlantı</span></li>
+    <li><a href="#tr-t-student">Student</a> <span class="toc-meta">0 kural · 1 bağlantı</span></li>
     <li><a href="#tr-t-isparentof">is Parent of</a> <span class="toc-meta">0 kural · 2 bağlantı</span></li>
     <li><a href="#tr-t-ischildof">is Child of</a> <span class="toc-meta">0 kural · 2 bağlantı</span></li>
     <li><a href="#tr-t-isspouseof">is Spouse of</a> <span class="toc-meta">0 kural · 2 bağlantı</span></li>
@@ -17582,7 +18142,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -17617,38 +18177,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="tr-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="Temel veri">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü integer); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="tr-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="Temel veri">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü string); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Örnek veri</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -17691,6 +18229,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="tr-t-student" data-entity="Student" data-links="tr-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="tr-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="İlişki">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">İlişki</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">Bir referans (hedef: <a href="#tr-t-things">Thing</a>). Başka hiçbir şeyden türetilmez — DAG yapısının geri kalanının bağlandığı bağlantıdır.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="tr-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="Temel veri">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü boolean); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="tr-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="Temel veri">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü integer); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="tr-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="Temel veri">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü string); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Örnek veri</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -17817,7 +18419,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="tr-t-attends" data-entity="attend" data-links="tr-t-person tr-t-school" data-rules="0">
+<section class="entity" id="tr-t-attends" data-entity="attend" data-links="tr-t-student tr-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -17831,7 +18433,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Bir referans (hedef: <a href="#tr-t-person">Person</a>). Başka hiçbir şeyden türetilmez — DAG yapısının geri kalanının bağlandığı bağlantıdır.</p>
+      <p class="gt-body">Bir referans (hedef: <a href="#tr-t-student">Student</a>). Başka hiçbir şeyden türetilmez — DAG yapısının geri kalanının bağlandığı bağlantıdır.</p>
     </div>
     </article>
   <article class="field tone-rel" id="tr-f-attends-object" data-entity="attend" data-field="Object">
@@ -18819,6 +19421,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#vi-t-things">Thing</a> <span class="toc-meta">0 quy tắc · 1 liên kết</span></li>
     <li><a href="#vi-t-person">Person</a> <span class="toc-meta">0 quy tắc · 1 liên kết</span></li>
     <li><a href="#vi-t-school">School</a> <span class="toc-meta">0 quy tắc · 1 liên kết</span></li>
+    <li><a href="#vi-t-student">Student</a> <span class="toc-meta">0 quy tắc · 1 liên kết</span></li>
     <li><a href="#vi-t-isparentof">is Parent of</a> <span class="toc-meta">0 quy tắc · 2 liên kết</span></li>
     <li><a href="#vi-t-ischildof">is Child of</a> <span class="toc-meta">0 quy tắc · 2 liên kết</span></li>
     <li><a href="#vi-t-isspouseof">is Spouse of</a> <span class="toc-meta">0 quy tắc · 2 liên kết</span></li>
@@ -18897,7 +19500,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -18932,38 +19535,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="vi-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="Dữ liệu gốc">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu integer); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="vi-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="Dữ liệu gốc">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu string); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Dữ liệu mẫu</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -19006,6 +19587,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="vi-t-student" data-entity="Student" data-links="vi-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="vi-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="Quan hệ">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">Quan hệ</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">Một con trỏ tới <a href="#vi-t-things">Thing</a>. Nó không được suy ra từ bất kỳ giá trị nào khác — đây là mối liên kết mà phần còn lại của DAG bám vào.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="vi-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="Dữ liệu gốc">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu boolean); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="vi-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="Dữ liệu gốc">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu integer); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="vi-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="Dữ liệu gốc">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu string); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Dữ liệu mẫu</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -19132,7 +19777,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="vi-t-attends" data-entity="attend" data-links="vi-t-person vi-t-school" data-rules="0">
+<section class="entity" id="vi-t-attends" data-entity="attend" data-links="vi-t-student vi-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -19146,7 +19791,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Một con trỏ tới <a href="#vi-t-person">Person</a>. Nó không được suy ra từ bất kỳ giá trị nào khác — đây là mối liên kết mà phần còn lại của DAG bám vào.</p>
+      <p class="gt-body">Một con trỏ tới <a href="#vi-t-student">Student</a>. Nó không được suy ra từ bất kỳ giá trị nào khác — đây là mối liên kết mà phần còn lại của DAG bám vào.</p>
     </div>
     </article>
   <article class="field tone-rel" id="vi-f-attends-object" data-entity="attend" data-field="Object">
@@ -20134,6 +20779,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     <li><a href="#zh-t-things">Thing</a> <span class="toc-meta">0 条规则 · 1 个关联</span></li>
     <li><a href="#zh-t-person">Person</a> <span class="toc-meta">0 条规则 · 1 个关联</span></li>
     <li><a href="#zh-t-school">School</a> <span class="toc-meta">0 条规则 · 1 个关联</span></li>
+    <li><a href="#zh-t-student">Student</a> <span class="toc-meta">0 条规则 · 1 个关联</span></li>
     <li><a href="#zh-t-isparentof">is Parent of</a> <span class="toc-meta">0 条规则 · 2 个关联</span></li>
     <li><a href="#zh-t-ischildof">is Child of</a> <span class="toc-meta">0 条规则 · 2 个关联</span></li>
     <li><a href="#zh-t-isspouseof">is Spouse of</a> <span class="toc-meta">0 条规则 · 2 个关联</span></li>
@@ -20212,7 +20858,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>—</td>
         </tr>
         <tr>
-          <td>Sharon</td>
+          <td>Stan</td>
           <td>3</td>
           <td>—</td>
         </tr>
@@ -20247,38 +20893,16 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
     </article>
-  <article class="field tone-raw" id="zh-f-person-hasgradelevel" data-entity="Person" data-field="has Grade Level">
-    <div class="field-head">
-      <span class="field-glyph" title="基础事实">●</span>
-      <span class="field-name">has Grade Level</span>
-      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 integer);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
-      <span class="pill pill-muted">integer</span>
-    </div>
-    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
-  <article class="field tone-raw" id="zh-f-person-hasrole" data-entity="Person" data-field="has Role">
-    <div class="field-head">
-      <span class="field-glyph" title="基础事实">●</span>
-      <span class="field-name">has Role</span>
-      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 string);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>示例数据</summary>
     <div class="sample-scroll">
     <table class="sample-table">
       <thead><tr>
         <th>Is Asserted</th>
-        <th>has Grade Level</th>
-        <th>has Role</th>
       </tr></thead>
       <tbody>
         <tr>
           <td>true</td>
-          <td>4</td>
-          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -20321,6 +20945,70 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
       <tbody>
         <tr>
           <td>false</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+<section class="entity" id="zh-t-student" data-entity="Student" data-links="zh-t-things" data-rules="0">
+  <header class="entity-head">
+    <h2 class="entity-title">Student</h2>
+    <p class="entity-synopsis">The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.</p>
+  </header>
+  <article class="field tone-rel" id="zh-f-student-thing" data-entity="Student" data-field="Thing">
+    <div class="field-head">
+      <span class="field-glyph" title="关系">⇢</span>
+      <span class="field-name">Thing</span>
+      <span class="pill pill-type">关系</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The individual's row in Things.</p>
+    <div class="gt">
+      <p class="gt-body">一个指针(指向 <a href="#zh-t-things">Thing</a>)。它不由任何东西推导——它是整个 DAG 悬挂其上的关联。</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="zh-f-student-isasserted" data-entity="Student" data-field="Is Asserted">
+    <div class="field-head">
+      <span class="field-glyph" title="基础事实">●</span>
+      <span class="field-name">Is Asserted</span>
+      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 boolean);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.</p>
+    </article>
+  <article class="field tone-raw" id="zh-f-student-hasgradelevel" data-entity="Student" data-field="has Grade Level">
+    <div class="field-head">
+      <span class="field-glyph" title="基础事实">●</span>
+      <span class="field-name">has Grade Level</span>
+      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 integer);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <article class="field tone-raw" id="zh-f-student-hasrole" data-entity="Student" data-field="has Role">
+    <div class="field-head">
+      <span class="field-glyph" title="基础事实">●</span>
+      <span class="field-name">has Role</span>
+      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 string);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>示例数据</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th>Is Asserted</th>
+        <th>has Grade Level</th>
+        <th>has Role</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>false</td>
+          <td>4</td>
+          <td>Student</td>
         </tr>
       </tbody>
     </table>
@@ -20447,7 +21135,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="zh-t-attends" data-entity="attend" data-links="zh-t-person zh-t-school" data-rules="0">
+<section class="entity" id="zh-t-attends" data-entity="attend" data-links="zh-t-student zh-t-school" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">attend</h2>
     <p class="entity-synopsis">attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -20461,7 +21149,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">一个指针(指向 <a href="#zh-t-person">Person</a>)。它不由任何东西推导——它是整个 DAG 悬挂其上的关联。</p>
+      <p class="gt-body">一个指针(指向 <a href="#zh-t-student">Student</a>)。它不由任何东西推导——它是整个 DAG 悬挂其上的关联。</p>
     </div>
     </article>
   <article class="field tone-rel" id="zh-f-attends-object" data-entity="attend" data-field="Object">

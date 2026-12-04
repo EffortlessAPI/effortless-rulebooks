@@ -55,12 +55,14 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       let view = await api('GET', '/api/concepts');
       assert.equal(view.changes.total, 0);
       assert.deepEqual(Object.keys(view.concepts).filter((k) => view.concepts[k].schema),
-        ['__meta__', 'Things', 'Person', 'School', 'isParentOf', 'isChildOf', 'isSpouseOf', 'isFriendOf', 'attends', 'hasAge',
+        ['__meta__', 'Things', 'Person', 'School', 'Student', 'isParentOf', 'isChildOf', 'isSpouseOf', 'isFriendOf', 'attends', 'hasAge',
           'isGrandparentOf', 'isAncestorOf', 'Portraits', 'ERBTables', 'ERBFields']);
       assert.deepEqual([role(view, 'Things'), role(view, 'Person'), role(view, 'isParentOf'), role(view, 'hasAge'), role(view, 'ERBTables')],
         ['individuals', 'class', 'relationship', 'values', 'attributes']);
       assert.deepEqual(rows(view, 'isParentOf').map((r) => `${r.Subject}>${r.Object}`), ['Marvin>Randy', 'Randy>Stan', 'Randy>Shelly']);
-      assert.deepEqual(row(view, 'Person', 'Stan'), { PersonId: 'Stan', Thing: 'Stan', IsAsserted: true, hasGradeLevel: 4, hasRole: 'Student' });
+      assert.deepEqual(row(view, 'Person', 'Stan'), { PersonId: 'Stan', Thing: 'Stan', IsAsserted: true });
+      // The domain of hasGradeLevel and hasRole is Student (this rebuild's swap; her page's is Person), so their columns are Student's.
+      assert.deepEqual(row(view, 'Student', 'Stan'), { StudentId: 'Stan', Thing: 'Stan', IsAsserted: false, hasGradeLevel: 4, hasRole: 'Student' });
       const parent = row(view, 'ERBTables', 'isParentOf');
       assert.deepEqual([parent.Label, parent.InverseOf, parent.DisjointWith, parent.IsSymmetric], ['is parent of', 'isChildOf', 'isSpouseOf', false]);
       assert.equal(row(view, 'ERBTables', 'isSpouseOf').IsSymmetric, true);
@@ -194,22 +196,37 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
 
 // The concept rulebook is a rulebook: the catalog's rulebook-to-xlsx and xlsx-to-rulebook take
 // it as they take any other. One cell edited in the concept workbook (Stan's role, a cell of
-// the Person sheet) comes back as the matching change of the ontology's rows.
-const EDIT_ONE_TEXT = `
-import sys, zipfile
-src, dst, old, new = sys.argv[1:5]
+// the Student sheet) comes back as the matching change of the ontology's rows. The workbook keeps
+// each text once (xl/sharedStrings.xml) and "Student" is also the class's own name, so the one cell
+// is pointed at a new text of its own, on its own sheet, and every other cell keeps the old one.
+const EDIT_ONE_CELL = `
+import sys, zipfile, re, html
+src, dst, sheet, old, new = sys.argv[1:6]
 zin = zipfile.ZipFile(src)
-hits = 0
+book = zin.read('xl/workbook.xml').decode('utf-8')
+rels = zin.read('xl/_rels/workbook.xml.rels').decode('utf-8')
+rid = re.search(r'<sheet [^>]*name="' + re.escape(sheet) + r'"[^>]*r:id="([^"]+)"', book).group(1)
+target = re.search(r'<Relationship [^>]*Id="' + re.escape(rid) + r'"[^>]*Target="([^"]+)"', rels) or re.search(r'<Relationship [^>]*Target="([^"]+)"[^>]*Id="' + re.escape(rid) + r'"', rels)
+part = 'xl/' + target.group(1).lstrip('/').replace('xl/', '', 1)
+strings = zin.read('xl/sharedStrings.xml').decode('utf-8')
+items = re.findall(r'<si>(.*?)</si>', strings, re.S)
+index = [n for n, si in enumerate(items) if html.unescape(re.sub(r'<[^>]+>', '', si)) == old]
+if len(index) != 1:
+    sys.exit(f'expected the text once among the shared strings, found it {len(index)} times')
+cells = zin.read(part).decode('utf-8')
+pattern = r'(<c [^>]*t="s"[^>]*>\\s*<v>)' + str(index[0]) + r'(</v>)'
+hits = len(re.findall(pattern, cells))
+if hits != 1:
+    sys.exit(f'expected one cell holding the text on the sheet {sheet}, found {hits}')
+cells = re.sub(pattern, lambda m: m.group(1) + str(len(items)) + m.group(2), cells)
+strings = strings.replace('</sst>', '<si><t>' + html.escape(new) + '</t></si></sst>')
+strings = re.sub(r'uniqueCount="(\\d+)"', lambda m: 'uniqueCount="' + str(int(m.group(1)) + 1) + '"', strings)
 with zipfile.ZipFile(dst, 'w', zipfile.ZIP_DEFLATED) as zout:
     for info in zin.infolist():
         data = zin.read(info.filename)
-        if info.filename == 'xl/sharedStrings.xml':
-            text = data.decode('utf-8')
-            hits = text.count('>' + old + '<')
-            data = text.replace('>' + old + '<', '>' + new + '<').encode('utf-8')
+        if info.filename == 'xl/sharedStrings.xml': data = strings.encode('utf-8')
+        elif info.filename == part: data = cells.encode('utf-8')
         zout.writestr(info, data)
-if hits != 1:
-    sys.exit(f'expected the text once in the workbook, found it {hits} times')
 `;
 async function job(base, kind, body) {
   const answer = await fetch(`${base}/api/admin/jobs/${kind}`, { method: 'POST', ...(body ? { body } : { headers: { 'content-type': 'application/json' } }) });
@@ -236,10 +253,10 @@ test('Excel, both ways, on the concept rulebook: a cell edited in the concept wo
     const original = path.join(dir, 'exported.xlsx'), edited = path.join(dir, 'edited.xlsx');
     fs.writeFileSync(original, Buffer.from(await download.arrayBuffer()));
     const sheets = spawnSync('python3', ['-c', 'import sys, zipfile, re; print(",".join(re.findall(r\'<sheet [^>]*name="([^"]+)"\', zipfile.ZipFile(sys.argv[1]).read("xl/workbook.xml").decode())))', original], { encoding: 'utf8' });
-    for (const sheet of ['Things', 'Person', 'isParentOf', 'ERBTables', 'ERBFields']) assert.ok(sheets.stdout.split(',').includes(sheet), `the workbook has a ${sheet} sheet`);
+    for (const sheet of ['Things', 'Person', 'Student', 'isParentOf', 'ERBTables', 'ERBFields']) assert.ok(sheets.stdout.split(',').includes(sheet), `the workbook has a ${sheet} sheet`);
     assert.ok(!sheets.stdout.split(',').includes('Statements'), 'and none of the ontology form\'s');
 
-    const change = spawnSync('python3', ['-c', EDIT_ONE_TEXT, original, edited, 'Student', 'Fourth grader'], { encoding: 'utf8' });
+    const change = spawnSync('python3', ['-c', EDIT_ONE_CELL, original, edited, 'Student', 'Student', 'Fourth grader'], { encoding: 'utf8' });
     assert.equal(change.status, 0, change.stderr);
     const asThePageSendsIt = (file) => { const b = fs.readFileSync(file); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
 
@@ -250,7 +267,7 @@ test('Excel, both ways, on the concept rulebook: a cell edited in the concept wo
     assert.deepEqual(changed.Statements.changed, [{ key: 'Stan|hasRole|Student', fields: { IsStated: [true, false] } }]);
     assert.deepEqual(Object.keys(changed).sort(), ['Firings', 'Statements'], 'nothing else of the ontology changed');
     const view = await app.api('GET', '/api/concepts');
-    assert.equal(row(view, 'Person', 'Stan').hasRole, 'Fourth grader');
+    assert.equal(row(view, 'Student', 'Stan').hasRole, 'Fourth grader');
 
     // The same workbook unedited changes nothing.
     await app.api('POST', '/api/admin/discard');

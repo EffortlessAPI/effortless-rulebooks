@@ -202,7 +202,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), __r => F.Of(__r.EvaluationContextId)))); set { }
         }
 
         // Formula DaysSinceModified (rulebook: =DATETIME_DIFF({{AsOfInstant}}, {{ModifiedAt}}, "days"))
@@ -230,7 +230,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ModifierIsAuthority
         {
-            get => F.AsString(F.Memo(this, "ModifierIsAuthority", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.ModifiedByAgent), __r => F.Of(__r.AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "ModifierIsAuthority", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.ModifiedByAgent), __r => F.Of(__r.AgentKind), __r => F.Of(__r.AgentId)))); set { }
         }
 
         // Formula HasUnwitnessedChange (rulebook: =AND({{IsLive}}, {{WasModifiedSinceLastReview}}))
@@ -548,7 +548,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? StatusIsPko
         {
-            get => F.AsBool(F.Memo(this, "StatusIsPko", () => F.Lookup<LifecycleStatuse>(this, "LifecycleStatuses", "LifecycleStatusId", __c => __c.LifecycleStatuses, __r => F.Of(__r.LifecycleStatusId), F.Of(this.Status), __r => F.Of(__r.IsPkoStatus)))); set { }
+            get => F.AsBool(F.Memo(this, "StatusIsPko", () => F.Lookup<LifecycleStatuse>(this, "LifecycleStatuses", "LifecycleStatusId", __c => __c.LifecycleStatuses, __r => F.Of(__r.LifecycleStatusId), F.Of(this.Status), __r => F.Of(__r.IsPkoStatus), __r => F.Of(__r.LifecycleStatusId)))); set { }
         }
 
         // Formula UsesNonPkoStatus (rulebook: ={{StatusIsPko}} = FALSE)
@@ -744,14 +744,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ProcedureTypeOfVersion
         {
-            get => F.AsString(F.Memo(this, "ProcedureTypeOfVersion", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.ProcedureType)))); set { }
+            get => F.AsString(F.Memo(this, "ProcedureTypeOfVersion", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.ProcedureType), __r => F.Of(__r.ProcedureId)))); set { }
         }
 
         // Formula CreatedByAgentKind (rulebook: =INDEX(Agents!{{AgentKind}}, MATCH({{CreatedByAgent}}, Agents!{{AgentId}}, 0)))
         [NotMapped]
         public string? CreatedByAgentKind
         {
-            get => F.AsString(F.Memo(this, "CreatedByAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CreatedByAgent), __r => F.Of(__r.AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "CreatedByAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CreatedByAgent), __r => F.Of(__r.AgentKind), __r => F.Of(__r.AgentId)))); set { }
         }
 
         // Formula ElicitationSessionCount (rulebook: =COUNTIFS(ElicitationSessions!{{ProcedureVersion}}, {{ProcedureVersionId}}))
@@ -1277,7 +1277,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? OwnerOrganization
         {
-            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.OwnerOrganization)))); set { }
+            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.OwnerOrganization), __r => F.Of(__r.ProcedureId)))); set { }
         }
 
 

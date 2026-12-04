@@ -48,6 +48,31 @@ RETURNS TEXT AS $$
               ELSE n::text END;
 $$ LANGUAGE sql IMMUTABLE;
 
+-- The calendar date of a value in erbTimezone (DAYS). NULL in, NULL out.
+CREATE OR REPLACE FUNCTION erb_calendar_date(d DATE)
+RETURNS DATE AS $$
+  SELECT d;
+$$ LANGUAGE sql IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION erb_calendar_date(ts TIMESTAMPTZ)
+RETURNS DATE AS $$
+  SELECT (ts AT TIME ZONE 'UTC')::date;
+$$ LANGUAGE sql IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION erb_calendar_date(ts TIMESTAMP)
+RETURNS DATE AS $$
+  SELECT ts::date;
+$$ LANGUAGE sql IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION erb_calendar_date(t TEXT)
+RETURNS DATE AS $$
+  SELECT CASE
+    WHEN NULLIF(btrim(t), '') IS NULL THEN NULL
+    WHEN btrim(t) ~ '^\d{4}-\d{2}-\d{2}$' THEN btrim(t)::date
+    WHEN btrim(t) ~ '^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?\s*(Z|z|[+-]\d{2}(:?\d{2})?)$' THEN (btrim(t)::timestamptz AT TIME ZONE 'UTC')::date
+    ELSE btrim(t)::timestamp::date END;
+$$ LANGUAGE sql STABLE;
+
 -- TEXT(value, date format): docs/ERB-TEXT-FUNCTION.md. fmt is a TO_CHAR pattern the
 -- translator built from the checked format. Dates format in erbTimezone.
 CREATE OR REPLACE FUNCTION erb_text_date(ts TIMESTAMPTZ, fmt TEXT)
@@ -300,7 +325,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_studies_distortion_type(p_study_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_treatment_rankings_distortion_type(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) LIMIT 1);
+  SELECT (SELECT calc_treatment_rankings_distortion_type(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_studies_policy_implication
@@ -311,7 +336,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_studies_policy_implication(p_study_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_treatment_rankings_corrected_policy_implication(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) LIMIT 1);
+  SELECT (SELECT calc_treatment_rankings_corrected_policy_implication(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_studies_allocation_distortion
@@ -322,7 +347,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_studies_allocation_distortion(p_study_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT calc_treatment_rankings_allocation_distortion(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) LIMIT 1);
+  SELECT (SELECT calc_treatment_rankings_allocation_distortion(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_studies_signal_purity
@@ -333,7 +358,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_studies_signal_purity(p_study_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT calc_treatment_rankings_signal_purity(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) LIMIT 1);
+  SELECT (SELECT calc_treatment_rankings_signal_purity(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_studies_is_sign_flip
@@ -344,7 +369,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_studies_is_sign_flip(p_study_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_treatment_rankings_is_sign_flip(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) LIMIT 1);
+  SELECT (SELECT calc_treatment_rankings_is_sign_flip(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_studies_corrected_winner
@@ -355,7 +380,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_studies_corrected_winner(p_study_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_treatment_rankings_corrected_winner(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) LIMIT 1);
+  SELECT (SELECT calc_treatment_rankings_corrected_winner(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_studies_confounding_variable
@@ -366,7 +391,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_studies_confounding_variable(p_study_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT variable_name::text FROM stratum_variables WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) LIMIT 1);
+  SELECT (SELECT variable_name::text FROM stratum_variables WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) ORDER BY stratum_variable_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_studies_causal_role
@@ -377,7 +402,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_studies_causal_role(p_study_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) LIMIT 1);
+  SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = (SELECT study_id FROM studies WHERE study_id = p_study_id) ORDER BY stratum_variable_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- get_researchers_name
@@ -615,7 +640,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_studies_ingestion_cell_parity(p_study_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(COALESCE((((SELECT calc_treatment_rankings_stratum_count(treatment_ranking_id) FROM treatment_rankings WHERE study = ((SELECT NULLIF(study_id, '') FROM studies WHERE study_id = p_study_id))::text)))::NUMERIC, 0) >= 2, FALSE) AND COALESCE(COALESCE(calc_studies_cell_count(p_study_id), 0) = COALESCE((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT calc_treatment_rankings_stratum_count(treatment_ranking_id) FROM treatment_rankings WHERE study = ((SELECT NULLIF(study_id, '') FROM studies WHERE study_id = p_study_id))::text))) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(2, 0)), 0), FALSE)));
+  SELECT ((COALESCE(COALESCE((((SELECT calc_treatment_rankings_stratum_count(treatment_ranking_id) FROM treatment_rankings WHERE study = ((SELECT NULLIF(study_id, '') FROM studies WHERE study_id = p_study_id))::text ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1)))::NUMERIC, 0) >= 2, FALSE) AND COALESCE(COALESCE(calc_studies_cell_count(p_study_id), 0) = COALESCE((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT calc_treatment_rankings_stratum_count(treatment_ranking_id) FROM treatment_rankings WHERE study = ((SELECT NULLIF(study_id, '') FROM studies WHERE study_id = p_study_id))::text ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1))) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(2, 0)), 0), FALSE)));
 $$ LANGUAGE sql STABLE;
 
 -- calc_studies_ingestion_compliance
@@ -625,7 +650,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_studies_ingestion_compliance(p_study_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (CASE WHEN COALESCE((SELECT is_synthetic FROM studies WHERE study_id = p_study_id), FALSE) THEN ('exempt-synthetic')::text ELSE (CASE WHEN (COALESCE(calc_studies_ingestion_cell_parity(p_study_id), FALSE) AND COALESCE(((((SELECT variable_name::text FROM stratum_variables WHERE study = ((SELECT NULLIF(study_id, '') FROM studies WHERE study_id = p_study_id))::text))) IS NOT NULL AND (((SELECT variable_name::text FROM stratum_variables WHERE study = ((SELECT NULLIF(study_id, '') FROM studies WHERE study_id = p_study_id))::text)))::text <> ''), FALSE)) THEN ('all')::text ELSE ('partial')::text END)::text END)::text;
+  SELECT (CASE WHEN COALESCE((SELECT is_synthetic FROM studies WHERE study_id = p_study_id), FALSE) THEN ('exempt-synthetic')::text ELSE (CASE WHEN (COALESCE(calc_studies_ingestion_cell_parity(p_study_id), FALSE) AND COALESCE(((((SELECT variable_name::text FROM stratum_variables WHERE study = ((SELECT NULLIF(study_id, '') FROM studies WHERE study_id = p_study_id))::text ORDER BY stratum_variable_id COLLATE "C" LIMIT 1))) IS NOT NULL AND (((SELECT variable_name::text FROM stratum_variables WHERE study = ((SELECT NULLIF(study_id, '') FROM studies WHERE study_id = p_study_id))::text ORDER BY stratum_variable_id COLLATE "C" LIMIT 1)))::text <> ''), FALSE)) THEN ('all')::text ELSE ('partial')::text END)::text END)::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_studies_valid_time_midpoint
@@ -1248,7 +1273,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_age_identity_manifest_flip_rate(p_model_summary_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT calc_identity_cluster_summaries_manifest_flip_rate(identity_cluster_id) FROM identity_cluster_summaries WHERE identity_cluster_id = 'id-age-composition');
+  SELECT (SELECT calc_identity_cluster_summaries_manifest_flip_rate(identity_cluster_id) FROM identity_cluster_summaries WHERE confounder_identity = 'id-age-composition' ORDER BY identity_cluster_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_age_identity_study_count
@@ -1259,7 +1284,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_age_identity_study_count(p_model_summary_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (SELECT study_count::integer FROM identity_cluster_summaries WHERE identity_cluster_id = 'id-age-composition');
+  SELECT (SELECT study_count::integer FROM identity_cluster_summaries WHERE confounder_identity = 'id-age-composition' ORDER BY identity_cluster_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_age_identity_latent_fraction_among_type_d
@@ -1270,7 +1295,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_age_identity_latent_fraction_among_type_d(p_model_summary_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT latent_fraction_among_type_d::numeric FROM identity_cluster_summaries WHERE identity_cluster_id = 'id-age-composition');
+  SELECT (SELECT latent_fraction_among_type_d::numeric FROM identity_cluster_summaries WHERE confounder_identity = 'id-age-composition' ORDER BY identity_cluster_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_severity_identity_latent_fraction_among_type
@@ -1281,7 +1306,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_severity_identity_latent_fraction_among_type(p_model_summary_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT latent_fraction_among_type_d::numeric FROM identity_cluster_summaries WHERE identity_cluster_id = 'id-disease-severity');
+  SELECT (SELECT latent_fraction_among_type_d::numeric FROM identity_cluster_summaries WHERE confounder_identity = 'id-disease-severity' ORDER BY identity_cluster_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_severity_medicine_manifest_flip_rate
@@ -1347,7 +1372,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_severity_drift_direction(p_model_summary_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_confounder_distortion_timeline_drift_direction(cell_id) FROM confounder_distortion_timeline WHERE cell_id = 'id-disease-severity');
+  SELECT (SELECT calc_confounder_distortion_timeline_drift_direction(cell_id) FROM confounder_distortion_timeline WHERE confounder_identity = 'id-disease-severity' ORDER BY cell_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_geographic_drift_direction
@@ -1358,7 +1383,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_geographic_drift_direction(p_model_summary_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_confounder_distortion_timeline_drift_direction(cell_id) FROM confounder_distortion_timeline WHERE cell_id = 'id-geographic-composition');
+  SELECT (SELECT calc_confounder_distortion_timeline_drift_direction(cell_id) FROM confounder_distortion_timeline WHERE confounder_identity = 'id-geographic-composition' ORDER BY cell_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_situational_drift_direction
@@ -1369,7 +1394,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_situational_drift_direction(p_model_summary_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_confounder_distortion_timeline_drift_direction(cell_id) FROM confounder_distortion_timeline WHERE cell_id = 'id-situational-context');
+  SELECT (SELECT calc_confounder_distortion_timeline_drift_direction(cell_id) FROM confounder_distortion_timeline WHERE confounder_identity = 'id-situational-context' ORDER BY cell_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_age_drift_direction
@@ -1380,7 +1405,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_age_drift_direction(p_model_summary_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_confounder_distortion_timeline_drift_direction(cell_id) FROM confounder_distortion_timeline WHERE cell_id = 'id-age-composition');
+  SELECT (SELECT calc_confounder_distortion_timeline_drift_direction(cell_id) FROM confounder_distortion_timeline WHERE confounder_identity = 'id-age-composition' ORDER BY cell_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_institutional_drift_direction
@@ -1391,7 +1416,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_institutional_drift_direction(p_model_summary_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_confounder_distortion_timeline_drift_direction(cell_id) FROM confounder_distortion_timeline WHERE cell_id = 'id-institutional-unit');
+  SELECT (SELECT calc_confounder_distortion_timeline_drift_direction(cell_id) FROM confounder_distortion_timeline WHERE confounder_identity = 'id-institutional-unit' ORDER BY cell_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_socioeconomic_drift_direction
@@ -1402,7 +1427,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_socioeconomic_drift_direction(p_model_summary_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_confounder_distortion_timeline_drift_direction(cell_id) FROM confounder_distortion_timeline WHERE cell_id = 'id-socioeconomic-status');
+  SELECT (SELECT calc_confounder_distortion_timeline_drift_direction(cell_id) FROM confounder_distortion_timeline WHERE confounder_identity = 'id-socioeconomic-status' ORDER BY cell_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_name
@@ -1622,7 +1647,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_sweep_corrected_gap_max(p_model_summary_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COALESCE(MAX((((SELECT (SELECT sweep_corrected_gap::numeric FROM sweep_study_config WHERE study_id = erb_r1.study_id LIMIT 1)))::numeric)::numeric), 0) FROM allocation_sweep erb_r1 WHERE study_id = 'kidney-1986'))::numeric;
+  SELECT ((SELECT COALESCE(MAX((((SELECT (SELECT sweep_corrected_gap::numeric FROM sweep_study_config WHERE study_id = erb_r1.study_id ORDER BY config_id COLLATE "C" LIMIT 1)))::numeric)::numeric), 0) FROM allocation_sweep erb_r1 WHERE study_id = 'kidney-1986'))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_sweep_corrected_gap_min
@@ -1632,7 +1657,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_sweep_corrected_gap_min(p_model_summary_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COALESCE(MIN((((SELECT (SELECT sweep_corrected_gap::numeric FROM sweep_study_config WHERE study_id = erb_r1.study_id LIMIT 1)))::numeric)::numeric), 0) FROM allocation_sweep erb_r1 WHERE study_id = 'kidney-1986'))::numeric;
+  SELECT ((SELECT COALESCE(MIN((((SELECT (SELECT sweep_corrected_gap::numeric FROM sweep_study_config WHERE study_id = erb_r1.study_id ORDER BY config_id COLLATE "C" LIMIT 1)))::numeric)::numeric), 0) FROM allocation_sweep erb_r1 WHERE study_id = 'kidney-1986'))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_sweep_corrected_gap_range
@@ -1872,7 +1897,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_confounder_sign_flip_count(p_model_summary_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r1.study LIMIT 1)))::text = 'confounder' AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_weighted_stratum_gap_sum(erb_r1.treatment_ranking_id) AS val), __erb_dedup_v2 AS (SELECT calc_treatment_rankings_signed_pooled_gap(erb_r1.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 0 THEN (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) < 0)::text ELSE (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) > 0)::text END)::text END)::boolean))::boolean = TRUE))::numeric;
+  SELECT ((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r1.study ORDER BY stratum_variable_id COLLATE "C" LIMIT 1)))::text = 'confounder' AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_weighted_stratum_gap_sum(erb_r1.treatment_ranking_id) AS val), __erb_dedup_v2 AS (SELECT calc_treatment_rankings_signed_pooled_gap(erb_r1.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 0 THEN (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) < 0)::text ELSE (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) > 0)::text END)::text END)::boolean))::boolean = TRUE))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_confounder_latent_only_count
@@ -1882,7 +1907,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_confounder_latent_only_count(p_model_summary_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r1.study LIMIT 1)))::text = 'confounder' AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_pooled_gap_crosses_zero(erb_r1.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE ((COALESCE(COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) = TRUE, FALSE) AND COALESCE(COALESCE(calc_treatment_rankings_is_sign_flip(erb_r1.treatment_ranking_id), FALSE) = FALSE, FALSE)))::text END)::boolean))::boolean = TRUE))::numeric;
+  SELECT ((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r1.study ORDER BY stratum_variable_id COLLATE "C" LIMIT 1)))::text = 'confounder' AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_pooled_gap_crosses_zero(erb_r1.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE ((COALESCE(COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) = TRUE, FALSE) AND COALESCE(COALESCE(calc_treatment_rankings_is_sign_flip(erb_r1.treatment_ranking_id), FALSE) = FALSE, FALSE)))::text END)::boolean))::boolean = TRUE))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_collider_selection_count
@@ -1892,7 +1917,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_collider_selection_count(p_model_summary_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r1.study LIMIT 1)))::text = 'collider'))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r2 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r2.study LIMIT 1)))::text = 'selection'))) AS v OFFSET 0) __safe_numeric), 0)))::numeric;
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r1.study ORDER BY stratum_variable_id COLLATE "C" LIMIT 1)))::text = 'collider'))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r2 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r2.study ORDER BY stratum_variable_id COLLATE "C" LIMIT 1)))::text = 'selection'))) AS v OFFSET 0) __safe_numeric), 0)))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_collider_selection_manifest_count
@@ -1902,7 +1927,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_collider_selection_manifest_count(p_model_summary_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r1.study LIMIT 1)))::text = 'collider' AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_weighted_stratum_gap_sum(erb_r1.treatment_ranking_id) AS val), __erb_dedup_v2 AS (SELECT calc_treatment_rankings_signed_pooled_gap(erb_r1.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 0 THEN (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) < 0)::text ELSE (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) > 0)::text END)::text END)::boolean))::boolean = TRUE))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r2 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r2.study LIMIT 1)))::text = 'selection' AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_weighted_stratum_gap_sum(erb_r2.treatment_ranking_id) AS val), __erb_dedup_v2 AS (SELECT calc_treatment_rankings_signed_pooled_gap(erb_r2.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 0 THEN (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) < 0)::text ELSE (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) > 0)::text END)::text END)::boolean))::boolean = TRUE))) AS v OFFSET 0) __safe_numeric), 0)))::numeric;
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r1.study ORDER BY stratum_variable_id COLLATE "C" LIMIT 1)))::text = 'collider' AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_weighted_stratum_gap_sum(erb_r1.treatment_ranking_id) AS val), __erb_dedup_v2 AS (SELECT calc_treatment_rankings_signed_pooled_gap(erb_r1.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 0 THEN (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) < 0)::text ELSE (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) > 0)::text END)::text END)::boolean))::boolean = TRUE))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r2 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r2.study ORDER BY stratum_variable_id COLLATE "C" LIMIT 1)))::text = 'selection' AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_weighted_stratum_gap_sum(erb_r2.treatment_ranking_id) AS val), __erb_dedup_v2 AS (SELECT calc_treatment_rankings_signed_pooled_gap(erb_r2.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 0 THEN (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) < 0)::text ELSE (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) > 0)::text END)::text END)::boolean))::boolean = TRUE))) AS v OFFSET 0) __safe_numeric), 0)))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_collider_selection_latent_only_count
@@ -1912,7 +1937,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_collider_selection_latent_only_count(p_model_summary_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r1.study LIMIT 1)))::text = 'collider' AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_pooled_gap_crosses_zero(erb_r1.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE ((COALESCE(COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) = TRUE, FALSE) AND COALESCE(COALESCE(calc_treatment_rankings_is_sign_flip(erb_r1.treatment_ranking_id), FALSE) = FALSE, FALSE)))::text END)::boolean))::boolean = TRUE))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r2 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r2.study LIMIT 1)))::text = 'selection' AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_pooled_gap_crosses_zero(erb_r2.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE ((COALESCE(COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) = TRUE, FALSE) AND COALESCE(COALESCE(calc_treatment_rankings_is_sign_flip(erb_r2.treatment_ranking_id), FALSE) = FALSE, FALSE)))::text END)::boolean))::boolean = TRUE))) AS v OFFSET 0) __safe_numeric), 0)))::numeric;
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r1.study ORDER BY stratum_variable_id COLLATE "C" LIMIT 1)))::text = 'collider' AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_pooled_gap_crosses_zero(erb_r1.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE ((COALESCE(COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) = TRUE, FALSE) AND COALESCE(COALESCE(calc_treatment_rankings_is_sign_flip(erb_r1.treatment_ranking_id), FALSE) = FALSE, FALSE)))::text END)::boolean))::boolean = TRUE))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r2 WHERE ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r2.study ORDER BY stratum_variable_id COLLATE "C" LIMIT 1)))::text = 'selection' AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_pooled_gap_crosses_zero(erb_r2.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE ((COALESCE(COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) = TRUE, FALSE) AND COALESCE(COALESCE(calc_treatment_rankings_is_sign_flip(erb_r2.treatment_ranking_id), FALSE) = FALSE, FALSE)))::text END)::boolean))::boolean = TRUE))) AS v OFFSET 0) __safe_numeric), 0)))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_explained_confounder_count
@@ -2002,7 +2027,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_expansion_wave1_economics_expected_ad_count(p_model_summary_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM candidate_study_catalog erb_r1 WHERE expansion_wave = 'expansion-wave-1' AND domain = 'economics' AND ((SELECT (COALESCE(NULLIF(erb_r1.ingestion_status, ''), '') = 'imported')::boolean))::boolean = TRUE AND expected_distortion_type = 'A' AND ((SELECT (SELECT calc_treatment_rankings_distortion_type(treatment_ranking_id) FROM treatment_rankings WHERE study = erb_r1.linked_study_id LIMIT 1)))::text = 'D'))::integer;
+  SELECT ((SELECT COUNT(*) FROM candidate_study_catalog erb_r1 WHERE expansion_wave = 'expansion-wave-1' AND domain = 'economics' AND ((SELECT (COALESCE(NULLIF(erb_r1.ingestion_status, ''), '') = 'imported')::boolean))::boolean = TRUE AND expected_distortion_type = 'A' AND ((SELECT (SELECT calc_treatment_rankings_distortion_type(treatment_ranking_id) FROM treatment_rankings WHERE study = erb_r1.linked_study_id ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1)))::text = 'D'))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_economics_expected_a_mismatch_rate
@@ -2052,7 +2077,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_false_positive_explained_count(p_model_summary_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((SELECT ((COALESCE(calc_treatment_rankings_is_reversal(erb_r1.treatment_ranking_id), FALSE) AND COALESCE(COALESCE((calc_treatment_rankings_confounders_in_study(erb_r1.treatment_ranking_id))::NUMERIC, 0) > 0, FALSE)))))::boolean = TRUE AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_weighted_stratum_gap_sum(erb_r1.treatment_ranking_id) AS val), __erb_dedup_v2 AS (SELECT calc_treatment_rankings_signed_pooled_gap(erb_r1.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 0 THEN (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) < 0)::text ELSE (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) > 0)::text END)::text END)::boolean))::boolean = FALSE))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r2 WHERE ((SELECT ((COALESCE(calc_treatment_rankings_is_reversal(erb_r2.treatment_ranking_id), FALSE) AND COALESCE(COALESCE((calc_treatment_rankings_confounders_in_study(erb_r2.treatment_ranking_id))::NUMERIC, 0) > 0, FALSE)))))::boolean = TRUE AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_weighted_stratum_gap_sum(erb_r2.treatment_ranking_id) AS val), __erb_dedup_v2 AS (SELECT calc_treatment_rankings_signed_pooled_gap(erb_r2.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 0 THEN (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) < 0)::text ELSE (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) > 0)::text END)::text END)::boolean))::boolean = TRUE AND (((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r2.study LIMIT 1)))::text)::numeric <> ('confounder')::numeric))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((SELECT ((COALESCE(calc_treatment_rankings_is_reversal(erb_r1.treatment_ranking_id), FALSE) AND COALESCE(COALESCE((calc_treatment_rankings_confounders_in_study(erb_r1.treatment_ranking_id))::NUMERIC, 0) > 0, FALSE)))))::boolean = TRUE AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_weighted_stratum_gap_sum(erb_r1.treatment_ranking_id) AS val), __erb_dedup_v2 AS (SELECT calc_treatment_rankings_signed_pooled_gap(erb_r1.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 0 THEN (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) < 0)::text ELSE (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) > 0)::text END)::text END)::boolean))::boolean = FALSE))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT COUNT(*) FROM treatment_rankings erb_r2 WHERE ((SELECT ((COALESCE(calc_treatment_rankings_is_reversal(erb_r2.treatment_ranking_id), FALSE) AND COALESCE(COALESCE((calc_treatment_rankings_confounders_in_study(erb_r2.treatment_ranking_id))::NUMERIC, 0) > 0, FALSE)))))::boolean = TRUE AND ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_weighted_stratum_gap_sum(erb_r2.treatment_ranking_id) AS val), __erb_dedup_v2 AS (SELECT calc_treatment_rankings_signed_pooled_gap(erb_r2.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 0 THEN (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) < 0)::text ELSE (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) > 0)::text END)::text END)::boolean))::boolean = TRUE AND (((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r2.study ORDER BY stratum_variable_id COLLATE "C" LIMIT 1)))::text)::numeric <> ('confounder')::numeric))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_unexplained_confounder_sign_flip_count
@@ -2062,7 +2087,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_summary_unexplained_confounder_sign_flip_count(p_model_summary_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_weighted_stratum_gap_sum(erb_r1.treatment_ranking_id) AS val), __erb_dedup_v2 AS (SELECT calc_treatment_rankings_signed_pooled_gap(erb_r1.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 0 THEN (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) < 0)::text ELSE (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) > 0)::text END)::text END)::boolean))::boolean = TRUE AND ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r1.study LIMIT 1)))::text = 'confounder' AND ((SELECT ((COALESCE(calc_treatment_rankings_is_reversal(erb_r1.treatment_ranking_id), FALSE) AND COALESCE(COALESCE((calc_treatment_rankings_confounders_in_study(erb_r1.treatment_ranking_id))::NUMERIC, 0) > 0, FALSE)))))::boolean = FALSE))::integer;
+  SELECT ((SELECT COUNT(*) FROM treatment_rankings erb_r1 WHERE ((WITH __erb_dedup_v1 AS (SELECT calc_treatment_rankings_weighted_stratum_gap_sum(erb_r1.treatment_ranking_id) AS val), __erb_dedup_v2 AS (SELECT calc_treatment_rankings_signed_pooled_gap(erb_r1.treatment_ranking_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN NULL ELSE (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 0 THEN (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) < 0)::text ELSE (COALESCE(((SELECT val FROM __erb_dedup_v2))::NUMERIC, 0) > 0)::text END)::text END)::boolean))::boolean = TRUE AND ((SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = erb_r1.study ORDER BY stratum_variable_id COLLATE "C" LIMIT 1)))::text = 'confounder' AND ((SELECT ((COALESCE(calc_treatment_rankings_is_reversal(erb_r1.treatment_ranking_id), FALSE) AND COALESCE(COALESCE((calc_treatment_rankings_confounders_in_study(erb_r1.treatment_ranking_id))::NUMERIC, 0) > 0, FALSE)))))::boolean = FALSE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_summary_theorem_count
@@ -2263,7 +2288,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_stratum_variables_confounder_identity(p_stratum_variable_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT confounder_identity::text FROM stratum_variable_identity_maps WHERE stratum_variable = (SELECT stratum_variable_id FROM stratum_variables WHERE stratum_variable_id = p_stratum_variable_id) LIMIT 1);
+  SELECT (SELECT confounder_identity::text FROM stratum_variable_identity_maps WHERE stratum_variable = (SELECT stratum_variable_id FROM stratum_variables WHERE stratum_variable_id = p_stratum_variable_id) ORDER BY map_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- get_stratum_variable_identity_maps_variable_name_normalized
@@ -2336,7 +2361,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_treatment_rankings_stratum_causal_role(p_treatment_ranking_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = (SELECT study FROM treatment_rankings WHERE treatment_ranking_id = p_treatment_ranking_id) LIMIT 1);
+  SELECT (SELECT causal_role::text FROM stratum_variables WHERE study = (SELECT study FROM treatment_rankings WHERE treatment_ranking_id = p_treatment_ranking_id) ORDER BY stratum_variable_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_treatment_rankings_name
@@ -3105,7 +3130,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_conclusions_live_status_confirmed(p_conclusion_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_discovery_findings_is_confirmed(finding_id) FROM discovery_findings WHERE hypothesis_id = (SELECT validating_hypothesis FROM conclusions WHERE conclusion_id = p_conclusion_id) LIMIT 1);
+  SELECT (SELECT calc_discovery_findings_is_confirmed(finding_id) FROM discovery_findings WHERE hypothesis_id = (SELECT validating_hypothesis FROM conclusions WHERE conclusion_id = p_conclusion_id) ORDER BY finding_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_conclusions_live_status_observed_metric
@@ -3116,7 +3141,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_conclusions_live_status_observed_metric(p_conclusion_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_discovery_findings_observed_metric(finding_id) FROM discovery_findings WHERE hypothesis_id = (SELECT validating_hypothesis FROM conclusions WHERE conclusion_id = p_conclusion_id) LIMIT 1);
+  SELECT (SELECT calc_discovery_findings_observed_metric(finding_id) FROM discovery_findings WHERE hypothesis_id = (SELECT validating_hypothesis FROM conclusions WHERE conclusion_id = p_conclusion_id) ORDER BY finding_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_conclusions_tradition_name
@@ -3430,7 +3455,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_allocation_sweep_n_sweep_stratum_total(p_sweep_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT n_sweep_stratum_total::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) LIMIT 1);
+  SELECT (SELECT n_sweep_stratum_total::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) ORDER BY config_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_allocation_sweep_n_fixed_a
@@ -3441,7 +3466,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_allocation_sweep_n_fixed_a(p_sweep_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT n_fixed_a::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) LIMIT 1);
+  SELECT (SELECT n_fixed_a::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) ORDER BY config_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_allocation_sweep_n_fixed_b
@@ -3452,7 +3477,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_allocation_sweep_n_fixed_b(p_sweep_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT n_fixed_b::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) LIMIT 1);
+  SELECT (SELECT n_fixed_b::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) ORDER BY config_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_allocation_sweep_sweep_rate_a
@@ -3463,7 +3488,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_allocation_sweep_sweep_rate_a(p_sweep_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT sweep_rate_a::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) LIMIT 1);
+  SELECT (SELECT sweep_rate_a::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) ORDER BY config_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_allocation_sweep_sweep_rate_b
@@ -3474,7 +3499,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_allocation_sweep_sweep_rate_b(p_sweep_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT sweep_rate_b::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) LIMIT 1);
+  SELECT (SELECT sweep_rate_b::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) ORDER BY config_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_allocation_sweep_fixed_rate_a
@@ -3485,7 +3510,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_allocation_sweep_fixed_rate_a(p_sweep_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT fixed_rate_a::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) LIMIT 1);
+  SELECT (SELECT fixed_rate_a::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) ORDER BY config_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_allocation_sweep_fixed_rate_b
@@ -3496,7 +3521,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_allocation_sweep_fixed_rate_b(p_sweep_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT fixed_rate_b::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) LIMIT 1);
+  SELECT (SELECT fixed_rate_b::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) ORDER BY config_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_allocation_sweep_sweep_corrected_gap
@@ -3507,7 +3532,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_allocation_sweep_sweep_corrected_gap(p_sweep_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT (SELECT sweep_corrected_gap::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) LIMIT 1);
+  SELECT (SELECT sweep_corrected_gap::numeric FROM sweep_study_config WHERE study_id = (SELECT study_id FROM allocation_sweep WHERE sweep_id = p_sweep_id) ORDER BY config_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_allocation_sweep_name
@@ -3527,7 +3552,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_allocation_sweep_is_original(p_sweep_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (COALESCE((ABS((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT alloc_fraction_a FROM allocation_sweep WHERE sweep_id = p_sweep_id)) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT original_alloc_fraction_a::text FROM sweep_study_config WHERE study_id = ((SELECT NULLIF(study_id, '') FROM allocation_sweep WHERE sweep_id = p_sweep_id))::text))) AS v OFFSET 0) __safe_numeric), 0))))::NUMERIC, 0) < 0.03)::boolean;
+  SELECT (COALESCE((ABS((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT alloc_fraction_a FROM allocation_sweep WHERE sweep_id = p_sweep_id)) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT original_alloc_fraction_a::text FROM sweep_study_config WHERE study_id = ((SELECT NULLIF(study_id, '') FROM allocation_sweep WHERE sweep_id = p_sweep_id))::text ORDER BY config_id COLLATE "C" LIMIT 1))) AS v OFFSET 0) __safe_numeric), 0))))::NUMERIC, 0) < 0.03)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_allocation_sweep_n_sweep_a
@@ -3598,7 +3623,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_sweep_study_summary_distortion_type_label(p_sweep_study_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_treatment_rankings_distortion_type(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT sweep_study_id FROM sweep_study_summary WHERE sweep_study_id = p_sweep_study_id) LIMIT 1);
+  SELECT (SELECT calc_treatment_rankings_distortion_type(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT sweep_study_id FROM sweep_study_summary WHERE sweep_study_id = p_sweep_study_id) ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_sweep_study_summary_sweep_stratum_label
@@ -3609,7 +3634,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_sweep_study_summary_sweep_stratum_label(p_sweep_study_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT sweep_stratum_label::text FROM sweep_study_config WHERE study_id = (SELECT sweep_study_id FROM sweep_study_summary WHERE sweep_study_id = p_sweep_study_id) LIMIT 1);
+  SELECT (SELECT sweep_stratum_label::text FROM sweep_study_config WHERE study_id = (SELECT sweep_study_id FROM sweep_study_summary WHERE sweep_study_id = p_sweep_study_id) ORDER BY config_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_sweep_study_summary_name
@@ -3662,7 +3687,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_research_traditions_illustrated_by_study_distortion_type(p_tradition_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_treatment_rankings_distortion_type(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT illustrated_by_study FROM research_traditions WHERE tradition_id = p_tradition_id) LIMIT 1);
+  SELECT (SELECT calc_treatment_rankings_distortion_type(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT illustrated_by_study FROM research_traditions WHERE tradition_id = p_tradition_id) ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_research_traditions_supporting_conclusion_title
@@ -3758,7 +3783,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_researchers_canonical_study_distortion_type(p_researcher_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_treatment_rankings_distortion_type(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT canonical_study_id FROM researchers WHERE researcher_id = p_researcher_id) LIMIT 1);
+  SELECT (SELECT calc_treatment_rankings_distortion_type(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT canonical_study_id FROM researchers WHERE researcher_id = p_researcher_id) ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_researchers_canonical_study_policy_implication
@@ -3769,7 +3794,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_researchers_canonical_study_policy_implication(p_researcher_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_treatment_rankings_corrected_policy_implication(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT canonical_study_id FROM researchers WHERE researcher_id = p_researcher_id) LIMIT 1);
+  SELECT (SELECT calc_treatment_rankings_corrected_policy_implication(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT canonical_study_id FROM researchers WHERE researcher_id = p_researcher_id) ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_researchers_illustrates_conclusion_title
@@ -4111,7 +4136,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ingestion_summary_structural_compliant_count(p_ingestion_summary_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM studies erb_r1 WHERE ((SELECT ((COALESCE(COALESCE((((SELECT calc_treatment_rankings_stratum_count(treatment_ranking_id) FROM treatment_rankings WHERE study = (NULLIF(erb_r1.study_id, ''))::text)))::NUMERIC, 0) >= 2, FALSE) AND COALESCE(COALESCE(calc_studies_cell_count(erb_r1.study_id), 0) = COALESCE((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT calc_treatment_rankings_stratum_count(treatment_ranking_id) FROM treatment_rankings WHERE study = (NULLIF(erb_r1.study_id, ''))::text))) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(2, 0)), 0), FALSE)))))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM studies erb_r1 WHERE ((SELECT ((COALESCE(COALESCE((((SELECT calc_treatment_rankings_stratum_count(treatment_ranking_id) FROM treatment_rankings WHERE study = (NULLIF(erb_r1.study_id, ''))::text ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1)))::NUMERIC, 0) >= 2, FALSE) AND COALESCE(COALESCE(calc_studies_cell_count(erb_r1.study_id), 0) = COALESCE((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (((SELECT calc_treatment_rankings_stratum_count(treatment_ranking_id) FROM treatment_rankings WHERE study = (NULLIF(erb_r1.study_id, ''))::text ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1))) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(2, 0)), 0), FALSE)))))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_ingestion_summary_all_studies_structural
@@ -4141,7 +4166,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ingestion_summary_real_fully_compliant_count(p_ingestion_summary_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM studies erb_r1 WHERE ((SELECT (CASE WHEN COALESCE(erb_r1.is_synthetic, FALSE) THEN ('exempt-synthetic')::text ELSE (CASE WHEN (COALESCE(calc_studies_ingestion_cell_parity(erb_r1.study_id), FALSE) AND COALESCE(((((SELECT variable_name::text FROM stratum_variables WHERE study = (NULLIF(erb_r1.study_id, ''))::text))) IS NOT NULL AND (((SELECT variable_name::text FROM stratum_variables WHERE study = (NULLIF(erb_r1.study_id, ''))::text)))::text <> ''), FALSE)) THEN ('all')::text ELSE ('partial')::text END)::text END)::text))::text = 'all'))::integer;
+  SELECT ((SELECT COUNT(*) FROM studies erb_r1 WHERE ((SELECT (CASE WHEN COALESCE(erb_r1.is_synthetic, FALSE) THEN ('exempt-synthetic')::text ELSE (CASE WHEN (COALESCE(calc_studies_ingestion_cell_parity(erb_r1.study_id), FALSE) AND COALESCE(((((SELECT variable_name::text FROM stratum_variables WHERE study = (NULLIF(erb_r1.study_id, ''))::text ORDER BY stratum_variable_id COLLATE "C" LIMIT 1))) IS NOT NULL AND (((SELECT variable_name::text FROM stratum_variables WHERE study = (NULLIF(erb_r1.study_id, ''))::text ORDER BY stratum_variable_id COLLATE "C" LIMIT 1)))::text <> ''), FALSE)) THEN ('all')::text ELSE ('partial')::text END)::text END)::text))::text = 'all'))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_ingestion_summary_all_real_studies_compliant
@@ -4182,7 +4207,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_candidate_study_catalog_observed_distortion_type(p_candidate_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_treatment_rankings_distortion_type(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT linked_study_id FROM candidate_study_catalog WHERE candidate_id = p_candidate_id) LIMIT 1);
+  SELECT (SELECT calc_treatment_rankings_distortion_type(treatment_ranking_id) FROM treatment_rankings WHERE study = (SELECT linked_study_id FROM candidate_study_catalog WHERE candidate_id = p_candidate_id) ORDER BY treatment_ranking_id COLLATE "C" LIMIT 1);
 $$ LANGUAGE sql STABLE;
 
 -- calc_candidate_study_catalog_name

@@ -31,7 +31,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ProgramSponsorDiscipline
         {
-            get => F.AsString(F.Memo(this, "ProgramSponsorDiscipline", () => F.Lookup<CorporateGovernanceProgram>(this, "CorporateGovernancePrograms", "CorporateGovernanceProgramId", __c => __c.CorporateGovernancePrograms, __r => F.Of(__r.CorporateGovernanceProgramId), F.Of(this.GovernanceProgram), __r => F.Of(__r.SponsorDiscipline)))); set { }
+            get => F.AsString(F.Memo(this, "ProgramSponsorDiscipline", () => F.Lookup<CorporateGovernanceProgram>(this, "CorporateGovernancePrograms", "CorporateGovernanceProgramId", __c => __c.CorporateGovernancePrograms, __r => F.Of(__r.CorporateGovernanceProgramId), F.Of(this.GovernanceProgram), __r => F.Of(__r.SponsorDiscipline), __r => F.Of(__r.CorporateGovernanceProgramId)))); set { }
         }
 
         // Formula IsLegalLedKnowledgeDestruction (rulebook: =AND({{ProgramSponsorDiscipline}} = "Legal", {{RetentionDriver}} = "ComplianceRisk", {{RetentionYears}} < {{KnowledgeUsefulLifeYears}}))

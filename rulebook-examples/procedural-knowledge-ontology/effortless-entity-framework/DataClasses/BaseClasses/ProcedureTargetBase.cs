@@ -29,7 +29,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? MachineIsNonStandard
         {
-            get => F.AsBool(F.Memo(this, "MachineIsNonStandard", () => F.Lookup<Machine>(this, "Machines", "MachineId", __c => __c.Machines, __r => F.Of(__r.MachineId), F.Of(this.Machine), __r => F.Of(__r.IsNonStandardConfiguration)))); set { }
+            get => F.AsBool(F.Memo(this, "MachineIsNonStandard", () => F.Lookup<Machine>(this, "Machines", "MachineId", __c => __c.Machines, __r => F.Of(__r.MachineId), F.Of(this.Machine), __r => F.Of(__r.IsNonStandardConfiguration), __r => F.Of(__r.MachineId)))); set { }
         }
 
         // Formula HandlingFailureModeCount (rulebook: =COUNTIFS(FailureModes!{{ProcedureTarget}}, {{ProcedureTargetId}}))

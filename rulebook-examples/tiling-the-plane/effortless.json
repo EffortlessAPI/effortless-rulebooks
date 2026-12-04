@@ -15,8 +15,8 @@
       "RelativePath": "/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/tiling-the-plane-rulebook.json -p mode=drop-all -p stage=dev -p drop_all=true -p database=erb_tiling_the_plane",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0230",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-02-0230-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.2239",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-03-2239-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Generate Postgres schema + functions + views + seed data from the rulebook."
     },
     {
@@ -59,8 +59,8 @@
       "RelativePath": "/effortless-rulebook",
       "CommandLine": "effortless-rulebook-editor -i tiling-the-plane-rulebook.json -p rulebookPath=tiling-the-plane-rulebook.json -p dockerfilePath=docker/Dockerfile",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1442",
-      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-11-27-1442-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.03.1759",
+      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-03-1759-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     }
   ],
   "ShowHidden": false,

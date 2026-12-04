@@ -12,7 +12,8 @@
 #   2. run `effortless build` once (generates SQL + runs the database reset
 #      wrapper against
 #      the local Postgres + generates the Node API + Vite UI + RuleSpeak® +
-#      RuleSpeak-DE + XLSX export) -- consumed transpilers resolve from the
+#      RuleSpeak-DE + XLSX export, unless the rulebook switches the XLSX
+#      export off) -- consumed transpilers resolve from the
 #      normal published registry, same as any other effortless transpiler
 #   3. start the generated Node API and Vite UI (Vite binds the INTERNAL port
 #      5175 -- boot-server.js proxies 5174 -> 5175 once the build succeeds)
@@ -32,9 +33,33 @@
 
 set -uo pipefail
 
-BOOT_STATE_FILE="/tmp/boot-state"
-BUILD_LOG_FILE="/tmp/current-build.log"
-REBUILD_TRIGGER_FILE="/tmp/rebuild-trigger"
+# Where this editor lives and keeps its state, and its ports. In the editor image they are
+# fixed: /app, /tmp, 5174 (the UI: boot-server.js), 5175 (the portal's dev server behind it),
+# 5177 (the generated API) and 5432 (Postgres). edit-rulebook.sh --host runs this same script
+# without Docker and gives each editor its own, so a machine with no Docker (a published site)
+# runs one per rulebook, side by side. Exported: the boot server, the generated API and the
+# build's own scripts read them too.
+export EDITOR_HOME="${EDITOR_HOME:-/app}"
+export EDITOR_STATE="${EDITOR_STATE:-/tmp}"
+export EDITOR_UI_PORT="${EDITOR_UI_PORT:-5174}"
+export EDITOR_VITE_PORT="${EDITOR_VITE_PORT:-5175}"
+export EDITOR_API_PORT="${EDITOR_API_PORT:-5177}"
+export EDITOR_PG_PORT="${EDITOR_PG_PORT:-5432}"
+# The path the editor is served under: '/' here; /editor/<form>/ where one site serves several
+# editors behind one address. boot-server.js answers under it and the portal's Vite takes it as its base.
+export EDITOR_BASE_PATH="${EDITOR_BASE_PATH:-/}"
+mkdir -p "$EDITOR_STATE"
+
+BOOT_STATE_FILE="$EDITOR_STATE/boot-state"
+BUILD_LOG_FILE="$EDITOR_STATE/current-build.log"
+REBUILD_TRIGGER_FILE="$EDITOR_STATE/rebuild-trigger"
+# Which build the next one is (full | quick | data), written by whoever asks for it
+# (Loops writes it beside the rebuild trigger); run_build reads it and removes it.
+BUILD_MODE_FILE="$EDITOR_STATE/pw-build-mode"
+# Present while a build runs with the API and the portal left running (a data
+# build, see rebuild()): boot-server.js goes on proxying the app meanwhile.
+LIVE_BUILD_FILE="$EDITOR_STATE/boot-live-build"
+rm -f "$LIVE_BUILD_FILE"
 # Both touched immediately so the RULEBOOK_FILENAME check just below can write
 # to them under `set -u` (the fuller boot-state init these are also part of
 # happens again, harmlessly, a few lines down alongside the other boot files).
@@ -68,7 +93,7 @@ if [ -z "${RULEBOOK_FILENAME:-}" ]; then
   sleep 2
   exit 1
 fi
-RULEBOOK_PATH="/app/effortless-rulebook/$RULEBOOK_FILENAME"
+RULEBOOK_PATH="$EDITOR_HOME/effortless-rulebook/$RULEBOOK_FILENAME"
 # The generated API (rulebook-to-node-postgres-api) reads the rulebook file it saves
 # into, syncs a workbook into, and names its pending-change files after, from
 # RULEBOOK_FILE_PATH; its default is effortless-rulebook.json. Exported here, where the
@@ -76,22 +101,22 @@ RULEBOOK_PATH="/app/effortless-rulebook/$RULEBOOK_FILENAME"
 # into the rulebook that is actually mounted. Until 2026-11-27 nothing set it, and Save
 # answered ENOENT for every rulebook named <slug>-rulebook.json.
 export RULEBOOK_FILE_PATH="$RULEBOOK_PATH"
-RULEBOOK_DIR="/app/effortless-rulebook"
+RULEBOOK_DIR="$EDITOR_HOME/effortless-rulebook"
 # Where the effortless CLI writes its structured build-failure record when
 # -continueOnError is in effect (see BuildErrorLog in the CLI): the project root,
 # which for this container is always the effortless-root symlink target. Its mere
 # EXISTENCE is the contract -- present means the last build had failures, absent
 # means it was clean. Copied to BOOT_ERRORS_FILE so boot-server.js can serve it
 # from a fixed path without knowing where effortless-root actually resolved to.
-ERRORS_JSON_PATH="/app/effortless-root/errors.json"
+ERRORS_JSON_PATH="$EDITOR_HOME/effortless-root/errors.json"
 # Where everything `effortless build` generates lives (named for the functions that
 # are run on their own by scripts/test-rulebook-save.js; older code spells it out).
-EDITOR_ROOT="/app/effortless-root"
+EDITOR_ROOT="$EDITOR_HOME/effortless-root"
 # refresh_rows_files (a Save rebuilding the Explainer DAG's files): the folder it
 # builds them in before putting the changed ones in place, and the tool's output,
 # in its own file and never the build log. See that function.
-ROWS_FILES_DIR="/tmp/rows-files"
-ROWS_FILES_LOG_FILE="/tmp/rows-files.log"
+ROWS_FILES_DIR="$EDITOR_STATE/rows-files"
+ROWS_FILES_LOG_FILE="$EDITOR_STATE/rows-files.log"
 # The project's own files (build_project_files, further down). PROJECT_DIR is the
 # project's root as this container sees it (the folder that holds the project's own
 # effortless.json); whoever runs this container mounts it there or sets PROJECT_DIR.
@@ -99,22 +124,27 @@ ROWS_FILES_LOG_FILE="/tmp/rows-files.log"
 # PROJECT_APP_DIR_FILE, written by whoever starts the app. Neither given, or no
 # project there: nothing is built and nothing is said.
 PROJECT_DIR="${PROJECT_DIR:-/app/project}"
-PROJECT_APP_DIR_FILE="/tmp/project-app-dir"
-PROJECT_FILES_DIR="/tmp/project-files"
-PROJECT_FILES_LOG_FILE="/tmp/project-files.log"
-PROJECT_FILES_BUILT_FILE="/tmp/project-files-built-from"
+# Where this rulebook is inside PROJECT_DIR, as the project's own steps' -i name it
+# (carry_project_build_params: which of the project's Postgres steps builds THIS
+# rulebook). The launcher says it (a project may have several rulebook folders, each
+# with its editor); Loops mounts the canonical shape, effortless-rulebook/<file>.
+PROJECT_RULEBOOK="${PROJECT_RULEBOOK:-effortless-rulebook/$RULEBOOK_FILENAME}"
+PROJECT_APP_DIR_FILE="$EDITOR_STATE/project-app-dir"
+PROJECT_FILES_DIR="$EDITOR_STATE/project-files"
+PROJECT_FILES_LOG_FILE="$EDITOR_STATE/project-files.log"
+PROJECT_FILES_BUILT_FILE="$EDITOR_STATE/project-files-built-from"
 PROJECT_FILES_POLL_SECS="${PROJECT_FILES_POLL_SECS:-3}"
-BOOT_ERRORS_FILE="/tmp/build-errors.json"
+BOOT_ERRORS_FILE="$EDITOR_STATE/build-errors.json"
 # Why the app could not START after a build that itself succeeded (the portal's
 # dev server never answered, or it was never generated): a headline line, then
 # the tail of that process's own log. boot-server.js puts it at the top of the
 # boot page and in GET /__boot/status, so the reason is on screen instead of
 # only in /tmp/ui.log inside the container. Present means the last start failed.
-BOOT_FAILURE_FILE="/tmp/boot-failure.txt"
+BOOT_FAILURE_FILE="$EDITOR_STATE/boot-failure.txt"
 # Component-level health snapshot written after every build (see
 # write_status_json below), served as GET /__boot/status. This is what makes
 # "which parts of this container are alive?" answerable when most of them aren't.
-BOOT_STATUS_FILE="/tmp/boot-status.json"
+BOOT_STATUS_FILE="$EDITOR_STATE/boot-status.json"
 # The declared build pipeline (effortless.json's ProjectTranspilers), seeded onto
 # disk further down BEFORE the first build runs. Served as GET /__boot/pipeline so
 # the boot page can show the whole sequence -- and what each step is for -- from the
@@ -122,22 +152,22 @@ BOOT_STATUS_FILE="/tmp/boot-status.json"
 # Addressed through the /app/effortless-root symlink deliberately: that link is
 # created below, after boot-server.js has already started, and boot-server reads
 # this path per request rather than at startup.
-BOOT_PIPELINE_FILE="/app/effortless-root/effortless.json"
+BOOT_PIPELINE_FILE="$EDITOR_HOME/effortless-root/effortless.json"
 # Build-gating on pending uncommitted changes (see check_uncommitted_before_build
 # below). CONFLICT_CHOICE_FILE is the signal file boot-server.js's new
 # POST /__boot/resolve-conflict route writes to, following the exact same
 # poll-a-fixed-path pattern already used for BOOT_STATE_FILE/REBUILD_TRIGGER_FILE
 # above -- no new IPC mechanism invented for this.
-CONFLICT_CHOICE_FILE="/tmp/conflict-choice"
+CONFLICT_CHOICE_FILE="$EDITOR_STATE/conflict-choice"
 # The rebuild OFFER made when the rulebook file changes on disk (see
 # prompt_for_rebuild below). Same poll-a-fixed-path pattern as everything else
 # here: the entrypoint writes REBUILD_PROMPT_FILE (containing the epoch second
 # the offer expires) and waits; boot-server.js reads it to answer
 # GET /__boot/rebuild-prompt, and writes one of the two answer files when the
 # user clicks Rebuild now / Not now in the app.
-REBUILD_PROMPT_FILE="/tmp/rebuild-prompt"
-REBUILD_PROMPT_CONFIRM_FILE="/tmp/rebuild-prompt-confirm"
-REBUILD_PROMPT_DISMISS_FILE="/tmp/rebuild-prompt-dismiss"
+REBUILD_PROMPT_FILE="$EDITOR_STATE/rebuild-prompt"
+REBUILD_PROMPT_CONFIRM_FILE="$EDITOR_STATE/rebuild-prompt-confirm"
+REBUILD_PROMPT_DISMISS_FILE="$EDITOR_STATE/rebuild-prompt-dismiss"
 REBUILD_PROMPT_TIMEOUT_SECS=45
 # Touched by the generated API immediately before IT writes the rulebook file
 # (see uncommitted.js's mergeUncommittedIntoRulebook). A rulebook change that
@@ -146,8 +176,12 @@ REBUILD_PROMPT_TIMEOUT_SECS=45
 # ask about, because Save leaves Postgres already matching the rulebook. Without
 # this, every Save popped a "the rulebook changed, rebuild?" toast, and with
 # auto-save switched on it would pop one every few edits.
-SELF_WRITE_MARKER_FILE="/tmp/rulebook-self-write"
+SELF_WRITE_MARKER_FILE="$EDITOR_STATE/rulebook-self-write"
 SELF_WRITE_GRACE_SECS=10
+# The generated API touches both (uncommitted.js); its defaults are the image's /tmp ones, so they
+# are handed to it here, where EDITOR_STATE may be somewhere else.
+export REBUILD_TRIGGER_FILE
+export RULEBOOK_SELF_WRITE_MARKER="$SELF_WRITE_MARKER_FILE"
 # Auto-save setting file, written by the generated API's
 # PATCH /api/admin/auto-save-setting (uncommitted.js owns the path convention:
 # a sibling of the rulebook named <base>.editor-settings.json). Read here so a
@@ -159,7 +193,7 @@ EDITOR_SETTINGS_FILE="$RULEBOOK_DIR/$(basename "$RULEBOOK_PATH" .json).editor-se
 # curl the API's own /api/save-changes merge endpoint directly, when that
 # instance of the API is still up and reachable (see the caveat in that
 # function).
-API_PORT=5177
+API_PORT=${EDITOR_API_PORT}
 API_PID=""
 UI_PID=""
 BOOT_SERVER_PID=""
@@ -168,7 +202,7 @@ echo "booting" > "$BOOT_STATE_FILE"
 touch "$BUILD_LOG_FILE" "$REBUILD_TRIGGER_FILE"
 rm -f "$CONFLICT_CHOICE_FILE" "$REBUILD_PROMPT_FILE" "$REBUILD_PROMPT_CONFIRM_FILE" "$REBUILD_PROMPT_DISMISS_FILE"
 
-echo "[entrypoint] starting boot-server.js on :5174 (immediate progress page + log stream + rebuild button)..."
+echo "[entrypoint] starting boot-server.js on :${EDITOR_UI_PORT} (immediate progress page + log stream + rebuild button)..."
 BOOT_LOG_FILE="$BUILD_LOG_FILE" BOOT_STATE_FILE="$BOOT_STATE_FILE" BOOT_REBUILD_TRIGGER="$REBUILD_TRIGGER_FILE" \
 BOOT_CONFLICT_CHOICE_FILE="$CONFLICT_CHOICE_FILE" \
 BOOT_REBUILD_PROMPT_FILE="$REBUILD_PROMPT_FILE" \
@@ -178,7 +212,8 @@ BOOT_ERRORS_FILE="$BOOT_ERRORS_FILE" \
 BOOT_FAILURE_FILE="$BOOT_FAILURE_FILE" \
 BOOT_STATUS_FILE="$BOOT_STATUS_FILE" \
 BOOT_PIPELINE_FILE="$BOOT_PIPELINE_FILE" \
-  node /app/boot-server.js > /tmp/boot-server.log 2>&1 &
+BOOT_LIVE_BUILD_FILE="$LIVE_BUILD_FILE" \
+  node $EDITOR_HOME/boot-server.js > $EDITOR_STATE/boot-server.log 2>&1 &
 BOOT_SERVER_PID=$!
 
 # The host's ~/.ssotme is bind-mounted READ-ONLY at /root/.ssotme-ro (auth
@@ -207,12 +242,12 @@ fi
 # through /app/effortless-root, never through either real target directly, so
 # the rest of this script does not need to know which case it's in.
 if [ -n "${EFFORTLESS_EDITOR_TEMPDIR_MOUNTED:-}" ]; then
-  EFFORTLESS_ROOT_TARGET="/app/effortless-editor-tmp/effortless-editor-src"
+  EFFORTLESS_ROOT_TARGET="$EDITOR_HOME/effortless-editor-tmp/effortless-editor-src"
 else
-  EFFORTLESS_ROOT_TARGET="/app/effortless-root-internal"
+  EFFORTLESS_ROOT_TARGET="$EDITOR_HOME/effortless-root-internal"
 fi
 mkdir -p "$EFFORTLESS_ROOT_TARGET"
-ln -sfn "$EFFORTLESS_ROOT_TARGET" /app/effortless-root
+ln -sfn "$EFFORTLESS_ROOT_TARGET" $EDITOR_HOME/effortless-root
 
 # Make the bind-mounted rulebook reachable from INSIDE the build root.
 #
@@ -233,7 +268,7 @@ ln -sfn "$EFFORTLESS_ROOT_TARGET" /app/effortless-root
 # the real rulebook file and its uncommitted-change log through
 # /app/effortless-rulebook, and those writes have to land on the host mount,
 # not on a stale duplicate.
-ln -sfn /app/effortless-rulebook "$EFFORTLESS_ROOT_TARGET/effortless-rulebook"
+ln -sfn $EDITOR_HOME/effortless-rulebook "$EFFORTLESS_ROOT_TARGET/effortless-rulebook"
 
 # Seed effortless.json ONLY if missing -- this is what makes everything
 # `effortless build` generates under /app/effortless-root (SQL, the Node API,
@@ -245,7 +280,7 @@ ln -sfn /app/effortless-rulebook "$EFFORTLESS_ROOT_TARGET/effortless-rulebook"
 # whole tempDir, when host-backed) and restart.
 if [ ! -f "$EFFORTLESS_ROOT_TARGET/effortless.json" ]; then
   echo "[entrypoint] seeding $EFFORTLESS_ROOT_TARGET/effortless.json (first boot, or a reset) from the tool's default pipeline config..."
-  cp /app/effortless.editor.json.seed "$EFFORTLESS_ROOT_TARGET/effortless.json"
+  cp $EDITOR_HOME/effortless.editor.json.seed "$EFFORTLESS_ROOT_TARGET/effortless.json"
 
   # The seed's every -i flag hardcodes the placeholder "effortless-rulebook.json"
   # (see EffortlessEditorJson -- it is baked into the image and cannot know any
@@ -477,6 +512,7 @@ if (currentVersion < targetVersion) {
     console.log('[entrypoint] added the TypeScript build step: the explainer\'s witness is computed by it');
   }
 
+
   if (marker) marker.Value = String(targetVersion);
   else settings.push({ Name: 'editor-pipeline-defaults-version', Value: String(targetVersion) });
   const tmp = file + '.tmp-defaults';
@@ -490,35 +526,50 @@ then
   exit 1
 fi
 
-# ERB modules: a rulebook that arrives with a module already switched on
-# (_meta.erb.modules.<name>.enabled) gets that module's build steps switched
-# on BEFORE the first build, so the very first boot compiles its policies
-# rather than waiting for the generated API to notice and a rebuild.
-# Mirrors the module->steps table in the API's erb-schema.js.
-if [ -f "$RULEBOOK_PATH" ]; then
-  node - "$EFFORTLESS_ROOT_TARGET/effortless.json" "$RULEBOOK_PATH" <<'NODE' || echo "[entrypoint] warning: could not reconcile ERB module build steps (continuing)"
-const fs = require('fs');
-const [file, rulebookPath] = process.argv.slice(2);
-const MODULE_STEPS = {
-  security: ['rulebooktorbac', 'rbactopostgrespolicies', 'rbactosqlserverpolicies'],
-};
-let modules = {};
-try { modules = (JSON.parse(fs.readFileSync(rulebookPath, 'utf8'))._meta || {}).erb?.modules || {}; } catch { process.exit(0); }
-const cfg = JSON.parse(fs.readFileSync(file, 'utf8'));
-const steps = Array.isArray(cfg.ProjectTranspilers) ? cfg.ProjectTranspilers : [];
-const switched = [];
-for (const [name, list] of Object.entries(MODULE_STEPS)) {
-  if (modules[name]?.enabled !== true) continue;
-  for (const step of steps) if (list.includes(step.Name) && step.IsDisabled === true) { step.IsDisabled = false; switched.push(step.Name); }
-}
-if (switched.length) {
-  const tmp = file + '.tmp-modules';
-  fs.writeFileSync(tmp, JSON.stringify(cfg, null, 2) + '\n');
-  fs.renameSync(tmp, file);
-  console.log('[entrypoint] ERB modules already on in the rulebook: switched on build steps ' + switched.join(', '));
-}
+# ERB modules switch build steps, and the rulebook says which are on
+# (_meta.erb.modules.<name>.enabled), so the choice survives a container being
+# made again (the pipeline file inside it is seeded afresh). Before EVERY build
+# (run_build), the steps of each module are set from the rulebook as it is
+# then: switched on when the module is on (or says nothing and is on by
+# default), switched off when it says enabled: false. A module that says
+# nothing and is off by default leaves its steps as they are.
+# Mirrors the module table (steps, enabledByDefault) in the API's erb-schema.js.
+#   excel  the Excel workbook (owner, 2026-11-29: on by default, "easily changed
+#          for specific projects"). Off, the Export tab makes it on demand
+#          (boot-server.js, /__tools/xlsx).
+reconcile_module_steps() {
+  [ -f "$RULEBOOK_PATH" ] || return 0
+  node - "$1" "$RULEBOOK_PATH" <<'NODE' || echo "[entrypoint] WARNING: could not set the ERB modules' build steps from the rulebook; they are as the last build left them"
+  const fs = require('fs');
+  const [file, rulebookPath] = process.argv.slice(2);
+  const MODULES = {
+    security: { steps: ['rulebooktorbac', 'rbactopostgrespolicies', 'rbactosqlserverpolicies'], enabledByDefault: false },
+    excel: { steps: ['rulebooktoxlsx'], enabledByDefault: true },
+  };
+  let modules;
+  try { modules = (JSON.parse(fs.readFileSync(rulebookPath, 'utf8'))._meta || {}).erb?.modules || {}; }
+  catch (e) { console.log('[entrypoint] the rulebook could not be read (' + e.message + '); the ERB modules\' build steps are left as they are'); process.exit(0); }
+  const cfg = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const steps = Array.isArray(cfg.ProjectTranspilers) ? cfg.ProjectTranspilers : [];
+  const on = [], off = [];
+  for (const [name, def] of Object.entries(MODULES)) {
+    const said = modules[name]?.enabled;
+    const want = said === true ? true : said === false ? false : def.enabledByDefault ? true : null;
+    if (want === null) continue;
+    for (const step of steps) {
+      if (!def.steps.includes(step.Name) || (step.IsDisabled === true) === !want) continue;
+      step.IsDisabled = !want;
+      (want ? on : off).push(step.Name);
+    }
+  }
+  if (on.length || off.length) {
+    const tmp = file + '.tmp-modules';
+    fs.writeFileSync(tmp, JSON.stringify(cfg, null, 2) + '\n');
+    fs.renameSync(tmp, file);
+    console.log('[entrypoint] set build steps from the rulebook\'s ERB modules:' + (on.length ? ' on ' + on.join(', ') + ';' : '') + (off.length ? ' off ' + off.join(', ') : ''));
+  }
 NODE
-fi
+}
 
 # Fail loudly, immediately, if the project's effortless-rulebook/ folder was
 # not actually bind-mounted to $RULEBOOK_DIR. Without this check, `effortless
@@ -541,7 +592,7 @@ if [ ! -d "$RULEBOOK_DIR" ] || [ ! -f "$RULEBOOK_PATH" ]; then
     echo "[entrypoint]   Contents of $RULEBOOK_DIR (if mounted):"
     ls -la "$RULEBOOK_DIR" 2>&1 | sed 's/^/[entrypoint]     /'
     echo "[entrypoint]   Contents of /app:"
-    ls -la /app 2>&1 | sed 's/^/[entrypoint]     /'
+    ls -la $EDITOR_HOME 2>&1 | sed 's/^/[entrypoint]     /'
     echo "[entrypoint]   If the folder above IS mounted but under a DIFFERENT filename than $RULEBOOK_FILENAME:"
     echo "[entrypoint]     re-run \`effortless effortless-rulebook-editor -p rulebookPath=../effortless-rulebook/<actual-name>.json\`"
     echo "[entrypoint]     to regenerate edit-rulebook.sh with the correct RULEBOOK_FILENAME, then relaunch it."
@@ -582,10 +633,32 @@ else
 fi
 
 echo "[entrypoint] starting local Postgres cluster..."
-mkdir -p /var/lib/postgresql/data
-chown -R postgres:postgres /var/lib/postgresql
-if [ ! -s /var/lib/postgresql/data/PG_VERSION ]; then
-  su postgres -c "/usr/lib/postgresql/*/bin/initdb -D /var/lib/postgresql/data" >/tmp/initdb.log 2>&1
+# In the editor image this script runs as root and Postgres as its own user, as it always has.
+# Run by any other user (edit-rulebook.sh --host: a machine with no Docker, such as a published
+# site, where the app runs as `node`), the cluster is that user's own: its data and its socket in
+# EDITOR_STATE, listening on 127.0.0.1 only, on EDITOR_PG_PORT.
+PG_BIN="$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | tail -n 1)"
+if [ -z "$PG_BIN" ]; then
+  echo "[entrypoint] FATAL: no Postgres server here (/usr/lib/postgresql/<version>/bin)." | tee -a "$BUILD_LOG_FILE" >&2
+  echo "error" > "$BOOT_STATE_FILE"
+  exit 1
+fi
+if [ "$(id -u)" = 0 ]; then
+  as_postgres() { su postgres -c "$1"; }
+  PG_DATA=/var/lib/postgresql/data
+  mkdir -p "$PG_DATA"
+  chown -R postgres:postgres /var/lib/postgresql
+  PG_LISTEN="-h 0.0.0.0 -p $EDITOR_PG_PORT"
+else
+  as_postgres() { bash -c "$1"; }
+  PG_DATA="$EDITOR_STATE/postgres-data"
+  mkdir -p "$PG_DATA"
+  PG_LISTEN="-h 127.0.0.1 -p $EDITOR_PG_PORT -k $EDITOR_STATE"
+  # psql and createdb below reach this cluster, not a default one.
+  export PGHOST=127.0.0.1 PGPORT="$EDITOR_PG_PORT" PGUSER=postgres
+fi
+if [ ! -s "$PG_DATA/PG_VERSION" ]; then
+  as_postgres "$PG_BIN/initdb -U postgres -D $PG_DATA" >"$EDITOR_STATE/initdb.log" 2>&1
 fi
 # initdb's default pg_hba.conf only trusts 127.0.0.1/::1 -- a host client
 # connecting through the published -p 5432 port arrives via Docker Desktop's
@@ -593,28 +666,29 @@ fi
 # address (varies by platform), so a scoped rule can't reliably match. This
 # is a container-local dev DB, rebuilt from scratch on every container start,
 # behind the user's own firewall -- open trust to any host is fine here.
-if ! grep -q "0.0.0.0/0" /var/lib/postgresql/data/pg_hba.conf 2>/dev/null; then
-  echo "host    all             all             0.0.0.0/0               trust" >> /var/lib/postgresql/data/pg_hba.conf
-  echo "host    all             all             ::/0                    trust" >> /var/lib/postgresql/data/pg_hba.conf
+# (Without Docker the cluster listens on 127.0.0.1 alone, and no such rule is added.)
+if [ "$(id -u)" = 0 ] && ! grep -q "0.0.0.0/0" "$PG_DATA/pg_hba.conf" 2>/dev/null; then
+  echo "host    all             all             0.0.0.0/0               trust" >> "$PG_DATA/pg_hba.conf"
+  echo "host    all             all             ::/0                    trust" >> "$PG_DATA/pg_hba.conf"
 fi
-su postgres -c "/usr/lib/postgresql/*/bin/pg_ctl -D /var/lib/postgresql/data -l /tmp/postgres.log -o '-h 0.0.0.0' start"
+as_postgres "$PG_BIN/pg_ctl -D $PG_DATA -l $EDITOR_STATE/postgres.log -o '$PG_LISTEN' start"
 
 echo "[entrypoint] waiting for Postgres to accept connections..."
 for i in $(seq 1 60); do
-  su postgres -c "psql -c 'select 1' >/dev/null 2>&1" && break
+  as_postgres "psql -p $EDITOR_PG_PORT -c 'select 1' >/dev/null 2>&1" && break
   sleep 1
 done
 
 # Ensure the app role + database exist (idempotent -- safe on restart loops).
-su postgres -c "psql -c \"ALTER USER postgres PASSWORD 'postgres';\" " >/dev/null 2>&1
-su postgres -c "createdb effortless-rulebook" >/dev/null 2>&1 || true
+as_postgres "psql -p $EDITOR_PG_PORT -c \"ALTER USER postgres PASSWORD 'postgres';\" " >/dev/null 2>&1
+as_postgres "createdb -p $EDITOR_PG_PORT effortless-rulebook" >/dev/null 2>&1 || true
 
 export PGHOST=localhost
-export PGPORT=5432
+export PGPORT=$EDITOR_PG_PORT
 export PGUSER=postgres
 export PGPASSWORD=postgres
 export PGDATABASE=effortless-rulebook
-export DATABASE_URL="postgresql://postgres:postgres@localhost:5432/effortless-rulebook"
+export DATABASE_URL="postgresql://postgres:postgres@localhost:$EDITOR_PG_PORT/effortless-rulebook"
 
 # The CLI's -exec form accepts one command token and cannot express shell
 # conditionals. These two no-args wrappers give the pipeline a stable command:
@@ -627,8 +701,8 @@ export DATABASE_URL="postgresql://postgres:postgres@localhost:5432/effortless-ru
 #
 # Both wrappers are written before every build because rulebook-to-postgres
 # creates the postgres directory during the first build.
-mkdir -p /app/effortless-root/postgres
-cat > /app/effortless-root/postgres/chmod-initdb.sh <<'EOF'
+mkdir -p $EDITOR_HOME/effortless-root/postgres
+cat > $EDITOR_HOME/effortless-root/postgres/chmod-initdb.sh <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -636,7 +710,7 @@ chmod +x "$SCRIPT_DIR/run-rulebook-db-reset.sh"
 [ ! -f "$SCRIPT_DIR/reset-rulebook-db.sh" ] || chmod +x "$SCRIPT_DIR/reset-rulebook-db.sh"
 [ ! -f "$SCRIPT_DIR/init-db.sh" ] || chmod +x "$SCRIPT_DIR/init-db.sh"
 EOF
-cat > /app/effortless-root/postgres/run-rulebook-db-reset.sh <<'EOF'
+cat > $EDITOR_HOME/effortless-root/postgres/run-rulebook-db-reset.sh <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -689,7 +763,7 @@ fi
 # generated files: the project's own are its own (a role schema rebuilt with
 # DROP SCHEMA, say).
 # ------------------------------------------------------------------------
-PROJECT_SQL_DIR="${PROJECT_POSTGRES_DIR:-/app/project-postgres}"
+PROJECT_SQL_DIR="${PROJECT_POSTGRES_DIR:-${EDITOR_HOME:-/app}/project-postgres}"
 OVERLAY_LIST="$SCRIPT_DIR/.project-overlay"
 if [ -f "$OVERLAY_LIST" ]; then
   while IFS= read -r copied; do [ -n "$copied" ] && rm -f "$SCRIPT_DIR/$copied"; done < "$OVERLAY_LIST"
@@ -710,7 +784,7 @@ if [ -d "$PROJECT_SQL_DIR" ]; then
   [ -f "$OVERLAY_LIST" ] && echo "[db-apply] the project's own SQL: $(wc -l < "$OVERLAY_LIST") file(s) from $PROJECT_SQL_DIR"
 fi
 
-STAMP_FILE="${EFFORTLESS_EDITOR_DB_STAMP:-/tmp/rulebook-db-applied}"
+STAMP_FILE="${EFFORTLESS_EDITOR_DB_STAMP:-${EDITOR_STATE:-/tmp}/rulebook-db-applied}"
 
 if [ ! -f "$STAMP_FILE" ]; then
   echo "[db-apply] first apply for this container -- building the database from scratch"
@@ -728,7 +802,17 @@ else
     # pipefail is off inside the subshell on purpose. grep -q exits at its
     # first match, sed then dies of SIGPIPE, and pipefail would report that
     # as "no match" -- turning the guard into a silent no-op.
-    if ( set +o pipefail; sed 's/--.*$//' "$sql_file" \
+    #
+    # The memo tables (rulebook-to-postgres's memo_fields, and the memo of a
+    # table whose lookups read its own rows) are a cache the generated SQL
+    # empties and refills itself: DELETE FROM erb_memo_<...>, and a trigger
+    # that fires "AFTER ... OR TRUNCATE ON <table>". Neither is a row of the
+    # editor's, so those phrases come off too (as the generator spells them;
+    # anything else still counts), and a DELETE or TRUNCATE of a table of the
+    # rulebook is still refused.
+    if ( set +o pipefail; sed -E -e 's/--.*$//' \
+           -e 's/DELETE[[:space:]]+FROM[[:space:]]+erb_memo_[A-Za-z0-9_]+//g' \
+           -e 's/(OR|AFTER|BEFORE)[[:space:]]+TRUNCATE[[:space:]]+ON[[:space:]]//g' "$sql_file" \
          | grep -qiE '(DROP[[:space:]]+(TABLE|SCHEMA|DATABASE)|TRUNCATE[[:space:]]|DELETE[[:space:]]+FROM)' ); then
       OFFENDING_FILES="$OFFENDING_FILES $(basename "$sql_file")"
     fi
@@ -752,8 +836,8 @@ fi
 touch "$STAMP_FILE"
 EOF
 chmod +x \
-  /app/effortless-root/postgres/chmod-initdb.sh \
-  /app/effortless-root/postgres/run-rulebook-db-reset.sh
+  $EDITOR_HOME/effortless-root/postgres/chmod-initdb.sh \
+  $EDITOR_HOME/effortless-root/postgres/run-rulebook-db-reset.sh
 
 
 check_uncommitted_before_build() {
@@ -1161,30 +1245,50 @@ project_files_stamp() {
   echo "$app $(cksum < "$PROJECT_DIR/effortless.json") $(cksum < "$RULEBOOK_PATH")"
 }
 
-# The manifest build_project_files builds: the project's enabled steps inside
-# its app's folder, as the project wrote them, without the versions it last ran
-# them at. Exit 3 when the project has no such step; the steps, in words, go to
-# <folder>/.steps.
+# The project's own manifest: the steps (ProjectTranspilers) and the settings
+# (ProjectSettings) of its effortless.json, as JSON on one line,
+# {"ProjectTranspilers":[...],"ProjectSettings":[...]}, exactly as the project
+# wrote them. The one reader of that file in this container (build_project_files
+# and carry_project_build_params take them from here). Exit 1 when there is no
+# project here; 2, with the reason on stderr, when its effortless.json cannot be
+# read.
+project_manifest() {
+  [ -f "$PROJECT_DIR/effortless.json" ] || return 1
+  node - "$PROJECT_DIR/effortless.json" <<'NODE'
+  const fs = require('fs');
+  let cfg;
+  try { cfg = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); }
+  catch (e) { console.error('the project\'s effortless.json could not be read: ' + e.message); process.exit(2); }
+  const list = (v) => (Array.isArray(v) ? v : []);
+  process.stdout.write(JSON.stringify({ ProjectTranspilers: list(cfg.ProjectTranspilers), ProjectSettings: list(cfg.ProjectSettings) }));
+NODE
+}
+
+# The manifest build_project_files builds: the project's enabled steps (as
+# project_manifest gives them) inside its app's folder, as the project wrote them,
+# without the versions it last ran them at, under the project's ERB build
+# parameters (its erb* ProjectSettings, as its own build has them). Exit 3 when
+# the project has no such step; the steps, in words, go to <folder>/.steps.
 project_files_manifest() {
   node - "$1" "$2" "$3" <<'NODE'
   const fs = require('fs');
   const path = require('path');
-  const [file, out, app] = process.argv.slice(2);
+  const [manifestJson, out, app] = process.argv.slice(2);
   const parts = (s) => String(s.RelativePath || '').split(/[\\/]/).filter(Boolean);
-  let all;
-  try { all = JSON.parse(fs.readFileSync(file, 'utf8')).ProjectTranspilers || []; }
-  catch (e) { console.error('the project\'s effortless.json could not be read: ' + e.message); process.exit(2); }
+  const manifest = JSON.parse(manifestJson);
+  const all = manifest.ProjectTranspilers;
+  const erb = manifest.ProjectSettings.filter((s) => s && /^erb[A-Z]/.test(String(s.Name)));
   const own = all.filter((s) => !s.IsDisabled && !parts(s).includes('..') && ('/' + parts(s).join('/') + '/').startsWith('/' + app + '/'));
   if (!own.length) process.exit(3);
   const steps = own.map((s) => ({ IsSSoTTranspiler: false, Name: s.Name, RelativePath: '/' + parts(s).join('/'), CommandLine: s.CommandLine, IsDisabled: false }));
   for (const s of steps) fs.mkdirSync(path.join(out, s.RelativePath), { recursive: true });
-  fs.writeFileSync(path.join(out, 'effortless.json'), JSON.stringify({ Name: 'project-files', Description: 'The steps of the project\'s own effortless.json that write inside its app\'s folder.', SSoTmeProjectId: '', ProjectSettings: [], ProjectTranspilers: steps }, null, 2) + '\n');
+  fs.writeFileSync(path.join(out, 'effortless.json'), JSON.stringify({ Name: 'project-files', Description: 'The steps of the project\'s own effortless.json that write inside its app\'s folder.', SSoTmeProjectId: '', ProjectSettings: erb, ProjectTranspilers: steps }, null, 2) + '\n');
   fs.writeFileSync(path.join(out, '.steps'), steps.map((s) => String(s.CommandLine || '').trim().split(/\s+/)[0] + ' in ' + s.RelativePath.slice(1) + '/').join(', ') + '\n');
 NODE
 }
 
 build_project_files() {
-  local stamp app picked status steps file target changed=0
+  local stamp app all picked status steps file target changed=0
   stamp=$(project_files_stamp) || return 0
   if [ "$stamp" = "$(cat "$PROJECT_FILES_BUILT_FILE" 2>/dev/null)" ]; then
     return 0
@@ -1193,7 +1297,7 @@ build_project_files() {
   rm -rf "$PROJECT_FILES_DIR"
   mkdir -p "$PROJECT_FILES_DIR"
   ln -s "$(dirname "$RULEBOOK_PATH")" "$PROJECT_FILES_DIR/effortless-rulebook"
-  project_files_manifest "$PROJECT_DIR/effortless.json" "$PROJECT_FILES_DIR" "$app" > "$PROJECT_FILES_LOG_FILE" 2>&1
+  { all=$(project_manifest) && project_files_manifest "$all" "$PROJECT_FILES_DIR" "$app"; } > "$PROJECT_FILES_LOG_FILE" 2>&1
   picked=$?
   if [ "$picked" != 0 ]; then
     # 3: the project builds nothing into its app. Anything else is said once.
@@ -1249,6 +1353,120 @@ watch_project_files() {
   done
 }
 
+# ------------------------------------------------------------------------
+# The project's own build parameters: its ERB build parameters, and its Postgres
+# parameters.
+#
+# A project's ProjectSettings named erb* (erbDateDiff, erbTimezone,
+# erbDateTimeText, erbBlankLogic, erbBlankValue, erbWholeNumber: the contract is
+# docs/ERB-BUILD-PARAMETERS.md) are what the CLI hands every tool as the formula
+# semantics the project is computed under. This container's pipeline had none of
+# them, so an open-world project (erbBlankLogic=propagate) was computed under
+# the defaults here and under its own rules everywhere else. So before every
+# build the pipeline's erb* settings are the project's, as its effortless.json
+# says them now (one it drops is dropped here; its other settings, such as
+# project-name, are not carried, and the editor's own settings stay), whichever
+# of the project's rulebooks this editor is for.
+#
+# A project says how its Postgres is built on its own rulebook-to-postgres step
+# (memo_fields, optimize_reads, ...). This container builds its own pipeline, and
+# until 2026-12-03 that pipeline's Postgres step carried only mode=check-add: the
+# South Park town model asks for memo_fields (opt-in memo tables), the editor's
+# database had none, and a view that answers in 5 ms in the project's own
+# database took minutes in the editor's, built from the same rulebook.
+#
+# So before every build (run_build) the Postgres step of this pipeline takes the
+# -p parameters of the project's own enabled step that builds THIS rulebook (its
+# -i, read from its own folder, is PROJECT_RULEBOOK), in the project's order, in
+# place of the ones it carried before: a parameter the project drops is dropped
+# here at the next build. What the editor owns stays its own: mode (check-add,
+# against a live database; the data guard in run-rulebook-db-reset.sh refuses
+# anything else), drop_all, stage and database. The step's -i and its other
+# flags are not touched, and the project's effortless.json is only read.
+#   - no project here (no effortless.json at PROJECT_DIR): the step and the
+#     settings are left as they are, and the build log says so;
+#   - the project builds no Postgres from this rulebook: the step carries
+#     nothing of the project;
+#   - several of its enabled steps do: refused by name, the step left as the
+#     last build left it, said in the build log (the settings are still the
+#     project's).
+# ------------------------------------------------------------------------
+carry_project_build_params() {
+  local all
+  if [ ! -f "$PROJECT_DIR/effortless.json" ]; then
+    echo "[entrypoint] the project's effortless.json is not here ($PROJECT_DIR/effortless.json): this build runs with the editor's own settings and Postgres parameters, not the project's"
+    return 0
+  fi
+  if ! all=$(project_manifest 2>&1); then
+    echo "[entrypoint] WARNING: $all; this build keeps the settings and Postgres parameters the last build gave it"
+    return 0
+  fi
+  node - "$1" "$all" "$PROJECT_RULEBOOK" <<'NODE'
+  const fs = require('fs');
+  const path = require('path');
+  const [file, manifestJson, rulebook] = process.argv.slice(2);
+  const project = JSON.parse(manifestJson);
+  const cfg = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const write = () => {
+    const tmp = file + '.tmp-project-params';
+    fs.writeFileSync(tmp, JSON.stringify(cfg, null, 2) + '\n');
+    fs.renameSync(tmp, file);
+  };
+
+  // The ERB build parameters: the project's erb* settings, in its order, in place of any here.
+  const isErb = (s) => s && /^erb[A-Z]/.test(String(s.Name));
+  const settings = Array.isArray(cfg.ProjectSettings) ? cfg.ProjectSettings : [];
+  const erb = project.ProjectSettings.filter(isErb).map((s) => ({ Name: s.Name, Value: s.Value }));
+  const nextSettings = settings.filter((s) => !isErb(s)).concat(erb);
+  if (JSON.stringify(nextSettings) !== JSON.stringify(settings)) {
+    cfg.ProjectSettings = nextSettings;
+    write();
+    console.log('[entrypoint] this build runs under the project\'s own ERB build parameters: ' + (erb.map((s) => s.Name + '=' + s.Value).join(' ') || 'none (the tools\' defaults)'));
+  }
+
+  // The Postgres parameters.
+  const EDITOR_OWNS = ['mode', 'drop_all', 'stage', 'database'];
+  const words = (s) => String(s || '').trim().split(/\s+/).filter(Boolean);
+  const nameOf = (param) => param.split('=')[0];
+  // The file a step's -i reads, from the project's root.
+  const reads = (s) => {
+    const w = words(s.CommandLine), i = w.indexOf('-i');
+    return i >= 0 && w[i + 1] ? path.posix.join('/', String(s.RelativePath || '/'), w[i + 1]) : null;
+  };
+  const target = path.posix.join('/', rulebook);
+  const builds = project.ProjectTranspilers.filter((s) => s && !s.IsDisabled && words(s.CommandLine)[0] === 'rulebook-to-postgres' && reads(s) === target);
+  if (builds.length > 1) {
+    console.log('[entrypoint] WARNING: the project builds Postgres from ' + rulebook + ' in ' + builds.length + ' steps (' + builds.map((s) => s.Name).join(', ') + '), so which parameters the editor should build with is not said: the Postgres step keeps the ones the last build gave it');
+    process.exit(0);
+  }
+  const carried = [];
+  const w = builds.length ? words(builds[0].CommandLine) : [];
+  for (let i = 0; i < w.length - 1; i++) {
+    if (w[i] !== '-p') continue;
+    if (!EDITOR_OWNS.includes(nameOf(w[i + 1]))) carried.push('-p', w[i + 1]);
+    i++;
+  }
+  const step = (cfg.ProjectTranspilers || []).find((s) => s && s.Name === 'rulebooktopostgres');
+  if (!step) {
+    console.log('[entrypoint] WARNING: this pipeline has no rulebooktopostgres step, so the project\'s Postgres parameters (' + (carried.join(' ') || 'none') + ') are not built with');
+    process.exit(0);
+  }
+  // The step as the editor owns it: its command without any -p it does not own.
+  const own = [], cw = words(step.CommandLine);
+  for (let i = 0; i < cw.length; i++) {
+    if (cw[i] === '-p' && i + 1 < cw.length) {
+      if (EDITOR_OWNS.includes(nameOf(cw[i + 1]))) own.push(cw[i], cw[i + 1]);
+      i++;
+    } else own.push(cw[i]);
+  }
+  const command = own.concat(carried).join(' ');
+  if (command === step.CommandLine) process.exit(0);
+  step.CommandLine = command;
+  write();
+  console.log('[entrypoint] the Postgres step now builds with the project\'s own parameters' + (builds.length ? ' (its ' + builds[0].Name + ' step)' : '') + ': ' + (carried.join(' ') || 'none'));
+NODE
+}
+
 run_build() {
   echo "building" > "$BOOT_STATE_FILE"
   # Every build bakes the Explainer DAG from the file as it is now: what a Save
@@ -1288,23 +1506,6 @@ run_build() {
   # markers so the log carries a short, unambiguous summary of which step
   # failed and why.
   #
-  # `effortless build` alone does NOT re-resolve `[latest]` for already-
-  # pinned transpilers -- effortless.json caches each step's LastUrl /
-  # LastVersionUsed from the last time it ran, so a newly published tool
-  # version sits unused until something re-pins it. `-upgradeAll` is the
-  # documented, project-scoped command for exactly this: it walks every
-  # registered ProjectTranspiler and updates its pinned version/URL to the
-  # current head, so this rebuild (and every rebuild after it) always
-  # consumes whatever is actually live, not a stale build-time snapshot.
-  # Runs every time, not just the first build, since a tool can be
-  # (re)published at any point while this container is up.
-  echo "[entrypoint] $(date -Iseconds) running effortless -upgradeAll to pick up any newly published tool versions..." >> "$BUILD_LOG_FILE"
-  # `|| true`: refreshing the tools index is a nice-to-have, not a prerequisite.
-  # If the tools server is unreachable (offline laptop, DNS blip, expired token)
-  # the build must still run against whatever versions are already pinned --
-  # exactly the same "degrade, don't die" rule the build itself now follows.
-  (cd /app/effortless-root && effortless -upgradeAll) >> >(tee -a "$BUILD_LOG_FILE") 2>&1 || \
-    echo "[entrypoint] WARNING: -upgradeAll failed (tools index not refreshed) -- building with the currently pinned versions." >> "$BUILD_LOG_FILE"
   # Which build (MERGE-NOT-LEASES.md 8.2, D7): /tmp/pw-build-mode, written by
   # whoever asked for this one and consumed here.
   #   full  (or none)  every step that is not IsDisabled, as always;
@@ -1316,10 +1517,41 @@ run_build() {
   # quick/data build against a copy of effortless.json with every other step
   # IsDisabled, and the project's own file is put back afterwards (or at the
   # next build, if this one was killed): the manifest itself never changes.
-  local mode manifest="/app/effortless-root/effortless.json" full_copy="/app/effortless-root/.effortless.full.json"
-  mode=$(cat /tmp/pw-build-mode 2>/dev/null || echo full)
-  rm -f /tmp/pw-build-mode
+  local mode manifest="$EDITOR_ROOT/effortless.json" full_copy="$EDITOR_ROOT/.effortless.full.json"
+  mode=$(cat "$BUILD_MODE_FILE" 2>/dev/null || echo full)
+  rm -f "$BUILD_MODE_FILE"
+  case "$mode" in quick|data) ;; *) mode=full ;; esac
+  # `effortless build` alone does NOT re-resolve `[latest]` for already-
+  # pinned transpilers -- effortless.json caches each step's LastUrl /
+  # LastVersionUsed from the last time it ran, so a newly published tool
+  # version sits unused until something re-pins it. `-upgradeAll` is the
+  # documented, project-scoped command for exactly this: it walks every
+  # registered ProjectTranspiler and updates its pinned version/URL to the
+  # current head, so this rebuild (and every rebuild after it) always
+  # consumes whatever is actually live, not a stale build-time snapshot.
+  # Runs on every FULL build, not just the first, since a tool can be
+  # (re)published at any point while this container is up. Not on a quick or a
+  # data build (2026-11-29): a 7 s call to the cloud catalog in the middle of a
+  # 17 s data load, which changes no tool, is what the owner asked about ("why
+  # does it keep having to step all the way out to the platform"). The next
+  # full build picks up whatever was published meanwhile.
+  if [ "$mode" = full ]; then
+    echo "[entrypoint] $(date -Iseconds) running effortless -upgradeAll to pick up any newly published tool versions..." >> "$BUILD_LOG_FILE"
+    # `|| true`: refreshing the tools index is a nice-to-have, not a prerequisite.
+    # If the tools server is unreachable (offline laptop, DNS blip, expired token)
+    # the build must still run against whatever versions are already pinned --
+    # exactly the same "degrade, don't die" rule the build itself now follows.
+    (cd "$EDITOR_ROOT" && effortless -upgradeAll) >> >(tee -a "$BUILD_LOG_FILE") 2>&1 || \
+      echo "[entrypoint] WARNING: -upgradeAll failed (tools index not refreshed) -- building with the currently pinned versions." >> "$BUILD_LOG_FILE"
+  fi
   [ -f "$full_copy" ] && mv -f "$full_copy" "$manifest"
+  # The rulebook changes while the container runs: its modules set their steps
+  # on the manifest itself, before any narrowing below.
+  reconcile_module_steps "$manifest" >> "$BUILD_LOG_FILE" 2>&1
+  # The project's own ERB build parameters (erb* ProjectSettings) and Postgres
+  # parameters (memo_fields, ...), as its effortless.json says them now: the
+  # editor's views are the project's views.
+  carry_project_build_params "$manifest" >> "$BUILD_LOG_FILE" 2>&1
   if [ "$mode" = quick ] || [ "$mode" = data ]; then
     cp "$manifest" "$full_copy"
     if narrow_manifest "$manifest" "$mode"; then
@@ -1327,11 +1559,14 @@ run_build() {
     else
       mv -f "$full_copy" "$manifest"
       echo "[entrypoint] could not narrow the build to '${mode}'; running the full build" >> "$BUILD_LOG_FILE"
+      mode=full
     fi
   fi
-  (cd /app/effortless-root && effortless build $CONTINUE_ON_ERROR_FLAG) >> >(tee -a "$BUILD_LOG_FILE") 2>&1
+  (cd "$EDITOR_ROOT" && effortless build $CONTINUE_ON_ERROR_FLAG) >> >(tee -a "$BUILD_LOG_FILE") 2>&1
   build_status=$?
   [ -f "$full_copy" ] && mv -f "$full_copy" "$manifest"
+  # What was built in the end (rebuild() restarts the API and the portal after anything but a data build).
+  BUILT_MODE="$mode"
   echo "[entrypoint] $(date -Iseconds) effortless build finished (exit $build_status)" >> "$BUILD_LOG_FILE"
 
   # errors.json is the CLI's structured record of what failed (see BuildErrorLog
@@ -1410,10 +1645,10 @@ start_services() {
   API_PID=""
   UI_PID=""
 
-  if [ ! -f /app/effortless-root/api/index.js ]; then
-    echo "[entrypoint] SKIPPING API start -- /app/effortless-root/api/index.js was not generated (rulebook-to-node-postgres-api did not produce expected output)." >> "$BUILD_LOG_FILE"
+  if [ ! -f $EDITOR_HOME/effortless-root/api/index.js ]; then
+    echo "[entrypoint] SKIPPING API start -- $EDITOR_HOME/effortless-root/api/index.js was not generated (rulebook-to-node-postgres-api did not produce expected output)." >> "$BUILD_LOG_FILE"
   else
-    echo "[entrypoint] starting generated Node API (port 5177)..." >> "$BUILD_LOG_FILE"
+    echo "[entrypoint] starting generated Node API (port ${EDITOR_API_PORT})..." >> "$BUILD_LOG_FILE"
     # setsid makes this chain (and everything npm/node fork under it) its own
     # process-group leader, so stop_services can kill the WHOLE group with
     # `kill -- -$PID` -- killing just $! (the setsid wrapper's own PID) would
@@ -1426,20 +1661,20 @@ start_services() {
     # the SAME log boot-server.js already tails over SSE -- otherwise that
     # logging only reaches /tmp/api.log below, which the boot page never
     # shows.
-    BUILD_LOG_FILE="$BUILD_LOG_FILE" setsid bash -c 'cd /app/effortless-root/api && npm install --omit=dev --silent && PORT=5177 exec node index.js' \
-      > /tmp/api.log 2>&1 &
+    BUILD_LOG_FILE="$BUILD_LOG_FILE" setsid bash -c 'cd $EDITOR_HOME/effortless-root/api && npm install --omit=dev --silent && PORT=${EDITOR_API_PORT} exec node index.js' \
+      > $EDITOR_STATE/api.log 2>&1 &
     API_PID=$!
   fi
 
-  if [ ! -d /app/effortless-root/admin-portal ]; then
+  if [ ! -d $EDITOR_HOME/effortless-root/admin-portal ]; then
     # The portal is the last thing we want to lose, so losing it is the one case
     # that keeps the boot page in front of the user -- with the build log and
     # /__boot/errors right there, which is strictly more than a dead tab.
     {
-      echo "[entrypoint] SKIPPING UI start -- /app/effortless-root/admin-portal was not generated (rulebook-to-vite-admin-portal did not produce expected output)."
-      echo "[entrypoint] The boot page stays up on :5174 with the build log and, if the build reported failures, GET /__boot/errors."
+      echo "[entrypoint] SKIPPING UI start -- $EDITOR_HOME/effortless-root/admin-portal was not generated (rulebook-to-vite-admin-portal did not produce expected output)."
+      echo "[entrypoint] The boot page stays up on :${EDITOR_UI_PORT} with the build log and, if the build reported failures, GET /__boot/errors."
       if [ -n "$API_PID" ]; then
-        echo "[entrypoint] The generated API IS running on :5177 -- reachable from the host for debugging even without the portal."
+        echo "[entrypoint] The generated API IS running on :${EDITOR_API_PORT} -- reachable from the host for debugging even without the portal."
       fi
     } >> "$BUILD_LOG_FILE"
     report_start_failure "The rulebook editor was not generated: rulebook-to-vite-admin-portal produced no admin-portal folder."
@@ -1452,11 +1687,11 @@ start_services() {
   # missing folder is not a cosmetic gap -- every derived cell loses its ƒ
   # badge and the Provenance tab has nothing to render. Say so in the build
   # log rather than letting it look like the portal decided not to show them.
-  if [ ! -d /app/effortless-root/admin-portal/public/rulebook-explainer-dag ]; then
+  if [ ! -d $EDITOR_HOME/effortless-root/admin-portal/public/rulebook-explainer-dag ]; then
     echo "[entrypoint] WARNING: admin-portal/public/rulebook-explainer-dag is missing -- the rulebooktoexplainerdag step did not produce output. The portal will report the Provenance tab as not built."  >> "$BUILD_LOG_FILE"
   fi
 
-  echo "[entrypoint] starting generated Vite UI (internal port 5175, dev server)..." >> "$BUILD_LOG_FILE"
+  echo "[entrypoint] starting generated Vite UI (internal port ${EDITOR_VITE_PORT}, dev server)..." >> "$BUILD_LOG_FILE"
   # `vite dev --host` (not `vite build` + a static server) for v1: this repo
   # already runs its own file-watch/rebuild loop at the rulebook level, so a
   # live dev server that also hot-reloads the generated frontend files
@@ -1468,8 +1703,8 @@ start_services() {
   # container with NODE_ENV=production (the Loops runner) would otherwise skip
   # them; `npx vite` then fetched an unrelated vite major that could not load
   # vite.config.js and exited. Run the installed binary so that cannot recur.
-  setsid bash -c 'cd /app/effortless-root/admin-portal && npm install --silent --include=dev && API_PROXY_TARGET=http://127.0.0.1:5177 VITE_ENABLE_MODULES="${ENABLE_MODULES:-false}" exec ./node_modules/.bin/vite --host 0.0.0.0 --port 5175' \
-    > /tmp/ui.log 2>&1 &
+  setsid bash -c 'cd $EDITOR_HOME/effortless-root/admin-portal && npm install --silent --include=dev && API_PROXY_TARGET=http://127.0.0.1:${EDITOR_API_PORT} VITE_ENABLE_MODULES="${ENABLE_MODULES:-false}" exec ./node_modules/.bin/vite --host 0.0.0.0 --port ${EDITOR_VITE_PORT}' \
+    > $EDITOR_STATE/ui.log 2>&1 &
   UI_PID=$!
 
   echo "[entrypoint] waiting for internal Vite UI to accept connections..."  >> "$BUILD_LOG_FILE"
@@ -1479,7 +1714,7 @@ start_services() {
   # reported at once, not after 5 minutes.
   UI_UP=""
   for i in $(seq 1 300); do
-    if curl -sf "http://127.0.0.1:5175/" >/dev/null 2>&1; then UI_UP=1; break; fi
+    if curl -sf "http://127.0.0.1:${EDITOR_VITE_PORT}/" >/dev/null 2>&1; then UI_UP=1; break; fi
     kill -0 "$UI_PID" 2>/dev/null || break
     [ $((i % 30)) -eq 0 ] && echo "[entrypoint] still waiting for the portal's dev server (${i}s of 300s)..." >> "$BUILD_LOG_FILE"
     sleep 1
@@ -1490,13 +1725,13 @@ start_services() {
     # failed, a syntax error in generated code, port already held). Same rule as
     # above: keep the boot page in front of the user so they see WHY.
     {
-      echo "[entrypoint] the generated Vite UI did not answer on :5175 -- its own output (/tmp/ui.log) follows below."
-      echo "[entrypoint] Keeping the boot page on :5174 so the log and /__boot/errors stay reachable."
+      echo "[entrypoint] the generated Vite UI did not answer on :${EDITOR_VITE_PORT} -- its own output ($EDITOR_STATE/ui.log) follows below."
+      echo "[entrypoint] Keeping the boot page on :${EDITOR_UI_PORT} so the log and /__boot/errors stay reachable."
     } >> "$BUILD_LOG_FILE"
     if kill -0 "$UI_PID" 2>/dev/null; then
-      report_start_failure "The rulebook editor did not start: its dev server (npm install + vite, port 5175) was still not answering after 5 minutes." /tmp/ui.log
+      report_start_failure "The rulebook editor did not start: its dev server (npm install + vite, port ${EDITOR_VITE_PORT}) was still not answering after 5 minutes." $EDITOR_STATE/ui.log
     else
-      report_start_failure "The rulebook editor did not start: its dev server (npm install + vite, port 5175) exited." /tmp/ui.log
+      report_start_failure "The rulebook editor did not start: its dev server (npm install + vite, port ${EDITOR_VITE_PORT}) exited." $EDITOR_STATE/ui.log
     fi
     write_status_json "error"
     echo "error" > "$BOOT_STATE_FILE"
@@ -1509,6 +1744,11 @@ start_services() {
   # the failure is visible instead of silent -- boot-server.js proxies on both,
   # and the portal can surface a banner off /__boot/status. Reporting 'ready'
   # after a partial failure is exactly the silent-error behavior being fixed here.
+  set_serving_state
+}
+
+# The app is up: ready, or degraded when this build had a failed step.
+set_serving_state() {
   if [ -n "${BUILD_HAD_FAILURES:-}" ]; then
     echo "[entrypoint] app is UP but this build had failed step(s) -- state=degraded. See GET /__boot/errors." >> "$BUILD_LOG_FILE"
     write_status_json "degraded"
@@ -1527,9 +1767,9 @@ start_services() {
 write_status_json() {
   local state="$1"
   local pg="down" api="down" ui="down" failed="false"
-  su postgres -c "psql -c 'select 1' >/dev/null 2>&1" && pg="up"
+  as_postgres "psql -p $EDITOR_PG_PORT -c 'select 1' >/dev/null 2>&1" && pg="up"
   curl -sf "http://127.0.0.1:${API_PORT}/api/health" >/dev/null 2>&1 && api="up"
-  curl -sf "http://127.0.0.1:5175/" >/dev/null 2>&1 && ui="up"
+  curl -sf "http://127.0.0.1:${EDITOR_VITE_PORT}/" >/dev/null 2>&1 && ui="up"
   [ -n "${BUILD_HAD_FAILURES:-}" ] && failed="true"
   # Which version of each generator tool actually produced what's running --
   # read from the SAME effortless.json readPipeline() already parses, so both
@@ -1578,8 +1818,8 @@ write_status_json() {
   "failedSteps": $failed_steps,
   "components": {
     "postgres": { "status": "$pg", "note": "in-container cluster; the launcher prints its resolved host port", "version": $([ -n "$pg_version" ] && echo "\"$pg_version\"" || echo null) },
-    "api":      { "status": "$api", "note": "generated Node API on container :5177; the launcher prints its resolved host port", "version": $([ -n "$api_version" ] && echo "\"$api_version\"" || echo null) },
-    "portal":   { "status": "$ui", "note": "generated Vite UI on internal :5175, proxied through the current browser URL", "version": $([ -n "$portal_version" ] && echo "\"$portal_version\"" || echo null) },
+    "api":      { "status": "$api", "note": "generated Node API on :${EDITOR_API_PORT}; the launcher prints its resolved host port", "version": $([ -n "$api_version" ] && echo "\"$api_version\"" || echo null) },
+    "portal":   { "status": "$ui", "note": "generated Vite UI on internal :${EDITOR_VITE_PORT}, proxied through the current browser URL", "version": $([ -n "$portal_version" ] && echo "\"$portal_version\"" || echo null) },
     "bootServer": { "status": "up", "note": "owns the published UI port for the container's whole lifetime" }
   },
   "errorsUrl": "/__boot/errors",
@@ -1597,9 +1837,45 @@ stop_services() {
   [ -n "$UI_PID" ] && kill -- "-$UI_PID" 2>/dev/null
   # fuser is a backstop, not the primary mechanism, in case something outside
   # these two process groups is still bound to the ports.
-  fuser -k 5177/tcp 2>/dev/null || true
-  fuser -k 5175/tcp 2>/dev/null || true
+  fuser -k ${EDITOR_API_PORT}/tcp 2>/dev/null || true
+  fuser -k ${EDITOR_VITE_PORT}/tcp 2>/dev/null || true
   sleep 1
+}
+
+# One build from the watch loop below (2026-11-29: every build used to stop the
+# API and the portal first, a data build too: "literally in the middle of the dev
+# engine itself being MID PROCESS"). What each kind of build has to restart:
+#   data   nothing. It upserts rows into the Postgres the API reads live (every
+#          read is a vw_* view; check-add SQL, never a drop) and rewrites the
+#          Explainer DAG's files, which the portal's dev server serves as plain
+#          files (a Save already rebuilds them this way, refresh_rows_files). So
+#          the API and the portal go on running and the app stays on screen: the
+#          state still says building (Loops waits on it), and LIVE_BUILD_FILE has
+#          boot-server.js go on proxying the app meanwhile.
+#   quick  both. It regenerates the API's and the portal's own code (index.js,
+#   full   the routes, the views, package.json): a running API would go on
+#          answering from the old code, so both are stopped and started again.
+# A data build that ran in full after all (the manifest could not be narrowed)
+# restarts both afterwards; so does one whose app was not running.
+rebuild() {
+  if [ "$(cat "$BUILD_MODE_FILE" 2>/dev/null)" = data ] && [ -n "${API_PID:-}" ] && [ -n "${UI_PID:-}" ]; then
+    echo "[entrypoint] $(date -Iseconds) a data build: the API and the portal stay up while the rows load" >> "$BUILD_LOG_FILE"
+    touch "$LIVE_BUILD_FILE"
+    run_build
+    if [ "$BUILT_MODE" = data ]; then
+      set_serving_state
+      rm -f "$LIVE_BUILD_FILE"
+      return 0
+    fi
+    rm -f "$LIVE_BUILD_FILE"
+    echo "[entrypoint] $(date -Iseconds) that build ran in full: restarting the API and the portal" >> "$BUILD_LOG_FILE"
+    stop_services
+    start_services
+    return 0
+  fi
+  stop_services
+  run_build
+  start_services
 }
 
 run_build
@@ -1612,9 +1888,9 @@ report_ready_state() {
   local state
   state="$(cat "$BOOT_STATE_FILE" 2>/dev/null || echo unknown)"
   echo "[entrypoint] READY STATE: $state"
-  echo "[entrypoint]   postgres: $(su postgres -c "psql -c 'select 1' >/dev/null 2>&1" && echo up || echo DOWN)"
-  echo "[entrypoint]   api:      $([ -n "${API_PID:-}" ] && echo "launched (internal :5177; see launcher output for host port)" || echo "NOT RUNNING (see SKIPPING lines above / /tmp/api.log)")"
-  echo "[entrypoint]   portal:   $([ -n "${UI_PID:-}" ] && echo "launched (internal :5175, proxied through the published UI port)" || echo "NOT RUNNING (see SKIPPING lines above / /tmp/ui.log)")"
+  echo "[entrypoint]   postgres: $(as_postgres "psql -p $EDITOR_PG_PORT -c 'select 1' >/dev/null 2>&1" && echo up || echo DOWN)"
+  echo "[entrypoint]   api:      $([ -n "${API_PID:-}" ] && echo "launched (internal :${EDITOR_API_PORT}; see launcher output for host port)" || echo "NOT RUNNING (see SKIPPING lines above / $EDITOR_STATE/api.log)")"
+  echo "[entrypoint]   portal:   $([ -n "${UI_PID:-}" ] && echo "launched (internal :${EDITOR_VITE_PORT}, proxied through the published UI port)" || echo "NOT RUNNING (see SKIPPING lines above / $EDITOR_STATE/ui.log)")"
   echo "[entrypoint]   bootpage: up (published UI port; /__boot/log, /__boot/status, /__boot/errors)"
   if [ -n "${BUILD_HAD_FAILURES:-}" ]; then
     echo "[entrypoint]   NOTE: this build had failed step(s). Everything above that says 'launched' is still fully usable;"
@@ -1655,20 +1931,20 @@ while true; do
   # ignored without so much as a prompt.
   if trigger_pending; then
     # Requested while this loop was busy (a build, or the offer): no event will come for it.
-    echo "$REBUILD_TRIGGER_FILE REQUESTED_WHILE_BUSY" > /tmp/watch.log
-  elif ! inotifywait -e modify -e close_write -e move -e create "$RULEBOOK_DIR" "$REBUILD_TRIGGER_FILE" >/tmp/watch.log 2>&1; then
+    echo "$REBUILD_TRIGGER_FILE REQUESTED_WHILE_BUSY" > $EDITOR_STATE/watch.log
+  elif ! inotifywait -e modify -e close_write -e move -e create "$RULEBOOK_DIR" "$REBUILD_TRIGGER_FILE" >$EDITOR_STATE/watch.log 2>&1; then
     # inotifywait only returns non-zero when it failed to SET UP the watch --
     # never on a real event, which always exits 0. Treating a setup failure as
     # an event is what once caused an infinite instant-rebuild loop: the watch
     # would fail instantly, get logged as "change detected", rebuild, re-enter
     # the loop, fail instantly again, forever. Fail loudly and stop instead.
     echo "[entrypoint] FATAL: inotifywait failed -- this is an error watching the path(s) below, NOT a detected file change:" >&2
-    cat /tmp/watch.log >&2
+    cat $EDITOR_STATE/watch.log >&2
     {
       echo ""
       echo "############################################################"
       echo "[entrypoint] FATAL: $(date -Iseconds) file watcher failed -- see below. Stopping instead of retry-looping."
-      cat /tmp/watch.log | sed 's/^/[entrypoint]   /'
+      cat $EDITOR_STATE/watch.log | sed 's/^/[entrypoint]   /'
       echo "[entrypoint] This almost always means $RULEBOOK_DIR lost its bind mount (host path missing/wrong)."
       echo "############################################################"
       echo ""
@@ -1682,13 +1958,13 @@ while true; do
   # and most of them are the API's own bookkeeping (the uncommitted-change log,
   # the editor-settings file) that must never trigger anything.
   RULEBOOK_BASENAME="$(basename "$RULEBOOK_PATH")"
-  if ! grep -q "$REBUILD_TRIGGER_FILE" /tmp/watch.log 2>/dev/null \
-     && ! grep -q "$RULEBOOK_BASENAME" /tmp/watch.log 2>/dev/null; then
+  if ! grep -q "$REBUILD_TRIGGER_FILE" $EDITOR_STATE/watch.log 2>/dev/null \
+     && ! grep -q "$RULEBOOK_BASENAME" $EDITOR_STATE/watch.log 2>/dev/null; then
     continue
   fi
 
   # Two very different reasons to be here, handled differently on purpose.
-  if grep -q "$REBUILD_TRIGGER_FILE" /tmp/watch.log 2>/dev/null; then
+  if grep -q "$REBUILD_TRIGGER_FILE" $EDITOR_STATE/watch.log 2>/dev/null; then
     # The Rebuild button (or POST /__boot/rebuild) -- somebody asked for this
     # in so many words, so there is nothing to ask about.
     LAST_TRIGGER_STAMP=$(trigger_stamp)
@@ -1725,8 +2001,6 @@ while true; do
   # FIRST build above (before this loop) is deliberately NOT gated, since
   # nothing can be pending yet at container boot.
   check_uncommitted_before_build
-  stop_services
-  run_build
-  start_services
+  rebuild
   report_ready_state
 done

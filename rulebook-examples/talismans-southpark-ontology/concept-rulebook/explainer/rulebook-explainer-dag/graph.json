@@ -185,17 +185,17 @@
         "SubClassOf": null
       },
       {
-        "ThingId": "Sharon",
-        "Label": "Sharon",
+        "ThingId": "Stan",
+        "Label": "Stan",
         "SortOrder": 3,
-        "Portrait": "Sharon",
+        "Portrait": "Stan",
         "SubClassOf": null
       },
       {
-        "ThingId": "Stan",
-        "Label": "Stan",
+        "ThingId": "Sharon",
+        "Label": "Sharon",
         "SortOrder": 4,
-        "Portrait": "Stan",
+        "Portrait": "Sharon",
         "SubClassOf": null
       },
       {
@@ -245,29 +245,13 @@
         "type": "raw",
         "nullable": false,
         "Description": "True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand."
-      },
-      {
-        "name": "hasGradeLevel",
-        "datatype": "integer",
-        "type": "raw",
-        "nullable": true,
-        "Description": "has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row."
-      },
-      {
-        "name": "hasRole",
-        "datatype": "string",
-        "type": "raw",
-        "nullable": true,
-        "Description": "has role: the one current value. A property of the ontology; its other attributes are its ERBFields row."
       }
     ],
     "data": [
       {
         "PersonId": "Stan",
         "Thing": "Stan",
-        "IsAsserted": true,
-        "hasGradeLevel": 4,
-        "hasRole": "Student"
+        "IsAsserted": true
       }
     ]
   },
@@ -302,6 +286,56 @@
         "SchoolId": "SouthParkElementary",
         "Thing": "SouthParkElementary",
         "IsAsserted": false
+      }
+    ]
+  },
+  "Student": {
+    "Description": "The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.",
+    "schema": [
+      {
+        "name": "StudentId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The individual (its ThingId)."
+      },
+      {
+        "name": "Thing",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "The individual's row in Things.",
+        "RelatedTo": "Things"
+      },
+      {
+        "name": "IsAsserted",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": false,
+        "Description": "True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand."
+      },
+      {
+        "name": "hasGradeLevel",
+        "datatype": "integer",
+        "type": "raw",
+        "nullable": true,
+        "Description": "has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row."
+      },
+      {
+        "name": "hasRole",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "has role: the one current value. A property of the ontology; its other attributes are its ERBFields row."
+      }
+    ],
+    "data": [
+      {
+        "StudentId": "Stan",
+        "Thing": "Stan",
+        "IsAsserted": false,
+        "hasGradeLevel": 4,
+        "hasRole": "Student"
       }
     ]
   },
@@ -465,7 +499,7 @@
         "type": "relationship",
         "nullable": false,
         "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
-        "RelatedTo": "Person"
+        "RelatedTo": "Student"
       },
       {
         "name": "Object",
@@ -1029,6 +1063,32 @@
         "Label": "School",
         "Portrait": null,
         "SubClassOf": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null
+      },
+      {
+        "ERBTableId": "Student",
+        "TableName": "Student",
+        "Description": "The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.",
+        "IsMetaTable": false,
+        "IsTenantScoped": null,
+        "TenantParentTable": null,
+        "TenantParentField": null,
+        "SortOrder": 10,
+        "Label": "Student",
+        "Portrait": null,
+        "SubClassOf": "Person",
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1684,54 +1744,6 @@
         "DisjointWith": null
       },
       {
-        "ERBFieldId": "Person.hasGradeLevel",
-        "ERBTable": "Person",
-        "FieldName": "hasGradeLevel",
-        "FieldType": "raw",
-        "Datatype": "integer",
-        "IsPrimaryKey": false,
-        "Description": "has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.",
-        "Label": "has grade level",
-        "IsUserAddable": true,
-        "IsSymmetric": false,
-        "IsTransitive": false,
-        "SortOrder": 7,
-        "ValueNodeLabel": "number value",
-        "CurrentValueWording": "grade level",
-        "InputName": "grade level",
-        "RecordKind": "grade",
-        "RecordOrder": 2,
-        "InverseOf": null,
-        "SubPropertyOf": null,
-        "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
-      },
-      {
-        "ERBFieldId": "Person.hasRole",
-        "ERBTable": "Person",
-        "FieldName": "hasRole",
-        "FieldType": "raw",
-        "Datatype": "string",
-        "IsPrimaryKey": false,
-        "Description": "has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.",
-        "Label": "has role",
-        "IsUserAddable": true,
-        "IsSymmetric": false,
-        "IsTransitive": false,
-        "SortOrder": 8,
-        "ValueNodeLabel": "role value",
-        "CurrentValueWording": "role",
-        "InputName": null,
-        "RecordKind": "role",
-        "RecordOrder": 1,
-        "InverseOf": null,
-        "SubPropertyOf": null,
-        "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
-      },
-      {
         "ERBFieldId": "School.SchoolId",
         "ERBTable": "School",
         "FieldName": "SchoolId",
@@ -1797,6 +1809,126 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null
+      },
+      {
+        "ERBFieldId": "Student.StudentId",
+        "ERBTable": "Student",
+        "FieldName": "StudentId",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": true,
+        "Description": "The individual (its ThingId).",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null
+      },
+      {
+        "ERBFieldId": "Student.Thing",
+        "ERBTable": "Student",
+        "FieldName": "Thing",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "The individual's row in Things.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null
+      },
+      {
+        "ERBFieldId": "Student.IsAsserted",
+        "ERBTable": "Student",
+        "FieldName": "IsAsserted",
+        "FieldType": "raw",
+        "Datatype": "boolean",
+        "IsPrimaryKey": false,
+        "Description": "True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null
+      },
+      {
+        "ERBFieldId": "Student.hasGradeLevel",
+        "ERBTable": "Student",
+        "FieldName": "hasGradeLevel",
+        "FieldType": "raw",
+        "Datatype": "integer",
+        "IsPrimaryKey": false,
+        "Description": "has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.",
+        "Label": "has grade level",
+        "IsUserAddable": true,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "SortOrder": 7,
+        "ValueNodeLabel": "number value",
+        "CurrentValueWording": "grade level",
+        "InputName": "grade level",
+        "RecordKind": "grade",
+        "RecordOrder": 2,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null
+      },
+      {
+        "ERBFieldId": "Student.hasRole",
+        "ERBTable": "Student",
+        "FieldName": "hasRole",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.",
+        "Label": "has role",
+        "IsUserAddable": true,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "SortOrder": 8,
+        "ValueNodeLabel": "role value",
+        "CurrentValueWording": "role",
+        "InputName": null,
+        "RecordKind": "role",
+        "RecordOrder": 1,
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,

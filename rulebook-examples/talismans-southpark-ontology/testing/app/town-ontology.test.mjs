@@ -33,15 +33,22 @@ test('the town as an ontology: her property kinds come from the town, and the tw
     assert.ok(O.axioms.some((a) => a.Kind === 'chain' && a.Property === 'isGrandparentOf'), 'the grandparent chain');
     assert.ok(p.hasAge.HasOneCurrentValue && !p.hasAge.RecordKind, 'one Age cell: functional');
     assert.ok(O.reading.consistent);
-    assert.deepEqual(O.reading.closed.map((v) => v.path), ['explainer:attends'], 'closed world: South Park Elementary is not STATED to be a school');
-    assert.deepEqual(O.reading.closed_after_reasoning, [], 'open world: the range of attends makes it one');
-    assert.match(`${O.reading.closed[0].value}: ${O.reading.closed[0].message}`, /SouthParkElementary: what attends links to must be a School$/, 'the check names the value and says what it expected, in words');
+    // The domain of attends is Student (this rebuild's swap: her page's is Person, owner 2026-12-04), and the shape that
+    // checks what is attended targets the domain: in the town as it is nobody is STATED to be a Student, so it checks nobody.
+    assert.deepEqual(O.reading.closed, [], 'closed world: nobody is stated to be a Student, so the range check has nobody to look at');
+    assert.ok(O.reading.concluded.some((c) => /:Stan$/.test(c.subject) && c.property === 'rdf:type' && /:Student$/.test(c.object)), 'open world: the domain of attends makes Stan a Student');
 
     const ask = (c) => app.api('POST', '/api/sdlaf/ontology/case', { case: c });
+    // The case "A school nobody said was a school" says Stan is a Student first.
+    const range = await ask('school-by-range');
+    assert.deepEqual(range.reading.closed.map((v) => v.path), ['explainer:attends'], 'closed world: South Park Elementary is not STATED to be a school');
+    assert.deepEqual(range.reading.closed_after_reasoning, [], 'open world: the range of attends makes it one');
+    assert.match(`${range.reading.closed[0].value}: ${range.reading.closed[0].message}`, /SouthParkElementary: what attends links to must be a School$/, 'the check names the value and says what it expected, in words');
     const grades = await ask('two-grades');
     assert.deepEqual(grades.closed.added, [], 'a new grade replaces the old one (CurrentBy): one current grade, so the check passes');
     assert.ok(grades.reading.consistent, 'and OWL is not told it is functional, so nothing is inconsistent');
     const kind = await ask('a-student-is-a-person');
+    assert.ok(kind.concluded.added.some((c) => /Butters$/.test(c.subject) && c.property === 'rdf:type' && /:Student$/.test(c.object)), 'whoever has a role is a Student: the domain of hasRole');
     assert.ok(kind.concluded.added.some((c) => /Butters$/.test(c.subject) && c.property === 'rdf:type' && /:Person$/.test(c.object)), 'a Student is a kind of Person: somebody new who is a Student is concluded to be a Person');
     const more = await ask('adding-never-retracts');
     assert.ok(more.concluded.added.length > 0 && more.concluded.gone.length === 0, 'adding a fact only adds conclusions');
@@ -73,7 +80,8 @@ test('the town as an ontology, at the end of the line (tab 5): the properties, a
     // .fx is the explainer's class for a formula (monospace): a chip of ours named so was drawn as code (2026-12-02)
     assert.equal(await page.run(`document.querySelectorAll('#owl-page .fx').length`), 0, 'no chip carries the explainer\'s .fx class');
     assert.match(await page.run(`getComputedStyle(document.querySelector('#ontology-terms .chip.functional')).fontFamily`), /^(?!.*mono)/i, 'the functional chip is in the page\'s own type');
-    assert.match(await page.run(`document.querySelector('#ontology-worlds').textContent`), /attends/);
+    await page.run(`document.querySelector('[data-ask-case="school-by-range"]').click()`);
+    await page.until(`/attends/.test(document.querySelector('[data-case-id="school-by-range"] .case-answer').textContent)`, 'the case finds what Stan attends unchecked as stated');
     // Owner, 2026-12-03: "remove the ERBTables from the owl presentation - and instead, frame it as just
     // 'Parenthoods' - because for a person that's what it is." Where a property lives in the model, in its own words.
     const fromOf = (property) => page.run(`[...document.querySelectorAll('#ontology-terms li')].find((li) => li.querySelector('b').textContent === '${property}')?.querySelector('.hint')?.textContent`);

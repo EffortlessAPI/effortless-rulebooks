@@ -37,6 +37,7 @@
         "DisjointIsOn": "https://example.org/south-park-ontology-in-sdlaf#disjointIsOn",
         "SubpropertyIsOn": "https://example.org/south-park-ontology-in-sdlaf#subpropertyIsOn",
         "TransitiveIsOn": "https://example.org/south-park-ontology-in-sdlaf#transitiveIsOn",
+        "SubclassIsOn": "https://example.org/south-park-ontology-in-sdlaf#subclassIsOn",
         "CountOfIndividuals": "https://example.org/south-park-ontology-in-sdlaf#countOfIndividuals",
         "CountOfPeople": "https://example.org/south-park-ontology-in-sdlaf#countOfPeople",
         "CountOfSchools": "https://example.org/south-park-ontology-in-sdlaf#countOfSchools",
@@ -57,6 +58,7 @@
         "CountOfMirroredFriendships": "https://example.org/south-park-ontology-in-sdlaf#countOfMirroredFriendships",
         "CountOfGrandparentConclusions": "https://example.org/south-park-ontology-in-sdlaf#countOfGrandparentConclusions",
         "CountOfPersonConclusions": "https://example.org/south-park-ontology-in-sdlaf#countOfPersonConclusions",
+        "CountOfStudentConclusions": "https://example.org/south-park-ontology-in-sdlaf#countOfStudentConclusions",
         "CountOfSchoolConclusions": "https://example.org/south-park-ontology-in-sdlaf#countOfSchoolConclusions",
         "CountOfAncestorsFromParenthoods": "https://example.org/south-park-ontology-in-sdlaf#countOfAncestorsFromParenthoods",
         "CountOfAncestorsThroughOthers": "https://example.org/south-park-ontology-in-sdlaf#countOfAncestorsThroughOthers",
@@ -108,8 +110,10 @@
         "PortraitHeight": "https://example.org/south-park-ontology-in-sdlaf#portraitHeight",
         "SymmetricIsOn": "https://example.org/south-park-ontology-in-sdlaf#symmetricIsOn",
         "DomainRangeIsOn": "https://example.org/south-park-ontology-in-sdlaf#domainRangeIsOn",
+        "SubclassIsOn": "https://example.org/south-park-ontology-in-sdlaf#subclassIsOn",
         "IsAssertedPerson": "https://example.org/south-park-ontology-in-sdlaf#isAssertedPerson",
         "IsAssertedSchool": "https://example.org/south-park-ontology-in-sdlaf#isAssertedSchool",
+        "IsAssertedStudent": "https://example.org/south-park-ontology-in-sdlaf#isAssertedStudent",
         "Age": "https://example.org/south-park-ontology-in-sdlaf#age",
         "HasAge": "https://example.org/south-park-ontology-in-sdlaf#hasAge",
         "StatedFactCount": "https://example.org/south-park-ontology-in-sdlaf#statedFactCount",
@@ -127,8 +131,11 @@
         "Role": "https://example.org/south-park-ontology-in-sdlaf#role",
         "SchoolCount": "https://example.org/south-park-ontology-in-sdlaf#schoolCount",
         "StudentCount": "https://example.org/south-park-ontology-in-sdlaf#studentCount",
-        "HasPersonEvidence": "https://example.org/south-park-ontology-in-sdlaf#hasPersonEvidence",
-        "IsPersonByDomain": "https://example.org/south-park-ontology-in-sdlaf#isPersonByDomain",
+        "HasStudentEvidence": "https://example.org/south-park-ontology-in-sdlaf#hasStudentEvidence",
+        "IsStudentByDomain": "https://example.org/south-park-ontology-in-sdlaf#isStudentByDomain",
+        "IsStudent": "https://example.org/south-park-ontology-in-sdlaf#isStudent",
+        "IsStudentConcluded": "https://example.org/south-park-ontology-in-sdlaf#isStudentConcluded",
+        "IsPersonBySubclass": "https://example.org/south-park-ontology-in-sdlaf#isPersonBySubclass",
         "IsPerson": "https://example.org/south-park-ontology-in-sdlaf#isPerson",
         "IsPersonConcluded": "https://example.org/south-park-ontology-in-sdlaf#isPersonConcluded",
         "IsSchoolByRange": "https://example.org/south-park-ontology-in-sdlaf#isSchoolByRange",
@@ -153,7 +160,6 @@
         "IsBigSchool": "https://example.org/south-park-ontology-in-sdlaf#isBigSchool",
         "BigSchoolEnrollmentCount": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolEnrollmentCount",
         "AttendsBigSchool": "https://example.org/south-park-ontology-in-sdlaf#attendsBigSchool",
-        "IsStudent": "https://example.org/south-park-ontology-in-sdlaf#isStudent",
         "IsPersonAndSchool": "https://example.org/south-park-ontology-in-sdlaf#isPersonAndSchool"
       }
     },
@@ -549,9 +555,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 226,
-    "fromAbsence": 146,
-    "neverFromAbsence": 80,
+    "derivedFields": 230,
+    "fromAbsence": 149,
+    "neverFromAbsence": 81,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
       "AncestryPaths",
@@ -1116,7 +1122,8 @@
         "restsOn": [],
         "inherits": [
           "Individuals.IsPerson",
-          "Individuals.IsSchool"
+          "Individuals.IsSchool",
+          "Individuals.IsStudent"
         ]
       },
       {
@@ -1241,20 +1248,20 @@
       },
       {
         "table": "Individuals",
-        "field": "HasPersonEvidence",
+        "field": "HasRole",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.LatestRoleRecord"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "HasStudentEvidence",
         "restsOn": [],
         "inherits": [
           "Individuals.HasGradeLevel",
           "Individuals.HasRole",
           "Individuals.SchoolCount"
-        ]
-      },
-      {
-        "table": "Individuals",
-        "field": "HasRole",
-        "restsOn": [],
-        "inherits": [
-          "Individuals.LatestRoleRecord"
         ]
       },
       {
@@ -1271,7 +1278,7 @@
         "field": "IsPerson",
         "restsOn": [],
         "inherits": [
-          "Individuals.IsPersonByDomain"
+          "Individuals.IsPersonBySubclass"
         ]
       },
       {
@@ -1280,15 +1287,16 @@
         "restsOn": [],
         "inherits": [
           "Individuals.IsPerson",
-          "Individuals.IsSchool"
+          "Individuals.IsSchool",
+          "Individuals.IsStudent"
         ]
       },
       {
         "table": "Individuals",
-        "field": "IsPersonByDomain",
+        "field": "IsPersonBySubclass",
         "restsOn": [],
         "inherits": [
-          "Individuals.HasPersonEvidence"
+          "Individuals.IsStudent"
         ]
       },
       {
@@ -1296,7 +1304,7 @@
         "field": "IsPersonConcluded",
         "restsOn": [],
         "inherits": [
-          "Individuals.IsPersonByDomain"
+          "Individuals.IsPersonBySubclass"
         ]
       },
       {
@@ -1328,8 +1336,23 @@
         "field": "IsStudent",
         "restsOn": [],
         "inherits": [
-          "Individuals.IsPerson",
-          "Individuals.Role"
+          "Individuals.IsStudentByDomain"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsStudentByDomain",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.HasStudentEvidence"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsStudentConcluded",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsStudentByDomain"
         ]
       },
       {
@@ -1707,7 +1730,8 @@
           "Reasoning.CountOfMirroredMarriages",
           "Reasoning.CountOfParentOfConclusions",
           "Reasoning.CountOfPersonConclusions",
-          "Reasoning.CountOfSchoolConclusions"
+          "Reasoning.CountOfSchoolConclusions",
+          "Reasoning.CountOfStudentConclusions"
         ]
       },
       {
@@ -2066,6 +2090,20 @@
           }
         ],
         "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfStudentConclusions",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsStudentConcluded"
+        ]
       },
       {
         "table": "Reasoning",

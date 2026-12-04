@@ -20,7 +20,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ParentPath
         {
-            get => F.AsString(F.Memo(this, "ParentPath", () => F.Lookup<Workflow>(this, "Workflows", "WorkflowId", __c => __c.Workflows, __r => F.Of(__r.WorkflowId), F.Of(this.Workflow), __r => F.Of(__r.RelativePath)))); set { }
+            get => F.AsString(F.Memo(this, "ParentPath", () => F.Lookup<Workflow>(this, "Workflows", "WorkflowId", __c => __c.Workflows, __r => F.Of(__r.WorkflowId), F.Of(this.Workflow), __r => F.Of(__r.RelativePath), __r => F.Of(__r.WorkflowId)))); set { }
         }
 
         // Formula RelativePath (rulebook: ={{ParentPath}} & "/steps/" & {{WorkflowStepId}})
@@ -73,21 +73,21 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ExecutingHumanAgent
         {
-            get => F.AsString(F.Memo(this, "ExecutingHumanAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.FilledByHumanAgent)))); set { }
+            get => F.AsString(F.Memo(this, "ExecutingHumanAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.FilledByHumanAgent), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula ExecutingAIAgent (rulebook: =INDEX(Roles!{{FilledByAIAgent}}, MATCH({{AssignedRole}}, Roles!{{RoleId}}, 0)))
         [NotMapped]
         public string? ExecutingAIAgent
         {
-            get => F.AsString(F.Memo(this, "ExecutingAIAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.FilledByAIAgent)))); set { }
+            get => F.AsString(F.Memo(this, "ExecutingAIAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.FilledByAIAgent), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula ExecutingAutomatedPipeline (rulebook: =INDEX(Roles!{{FilledByAutomatedPipeline}}, MATCH({{AssignedRole}}, Roles!{{RoleId}}, 0)))
         [NotMapped]
         public string? ExecutingAutomatedPipeline
         {
-            get => F.AsString(F.Memo(this, "ExecutingAutomatedPipeline", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.FilledByAutomatedPipeline)))); set { }
+            get => F.AsString(F.Memo(this, "ExecutingAutomatedPipeline", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.FilledByAutomatedPipeline), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula ExecutingAgentType (rulebook: =IF(NOT(ISBLANK({{ExecutingHumanAgent}})), "HumanAgent", IF(NOT(ISBLANK({{ExecutingAIAgent}})), "AIAgent", IF(NOT(ISBLANK({{ExecutingAutomatedPipeline}})), "AutomatedPipeline", ""))))
@@ -136,7 +136,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? OwningDepartment
         {
-            get => F.AsString(F.Memo(this, "OwningDepartment", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.OwnedBy)))); set { }
+            get => F.AsString(F.Memo(this, "OwningDepartment", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AssignedRole), __r => F.Of(__r.OwnedBy), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula IsLegalOwned (rulebook: ={{OwningDepartment}} = "ntwf-legal-dept")

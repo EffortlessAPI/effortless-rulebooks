@@ -24,7 +24,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |---|---|---|
 | Marvin | 1 | — |
 | Randy | 2 | — |
-| Sharon | 3 | — |
+| Stan | 3 | — |
 
 </details>
 
@@ -33,15 +33,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Atribut terdefinisi. | _The individual's row in Things._ |
 | Is Asserted | Bernilai benar jika teks kosong. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
-| has Grade Level | Atribut terdefinisi. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Role | Atribut terdefinisi. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Is Asserted | has Grade Level | has Role |
-|---|---|---|
-| true | 4 | Student |
+| Is Asserted |
+|---|
+| true |
 
 </details>
 
@@ -57,6 +55,23 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+
+</details>
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Atribut terdefinisi. | _The individual's row in Things._ |
+| Is Asserted | Bernilai benar jika teks kosong. | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Grade Level | Atribut terdefinisi. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Role | Atribut terdefinisi. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>Contoh data</summary>
+
+| Is Asserted | has Grade Level | has Role |
+|---|---|---|
+| false | 4 | Student |
 
 </details>
 
@@ -221,11 +236,12 @@ _ƒ menandai kolom terhitung._
 - Setiap **thing** dapat merujuk pada satu **portrait**
 - Setiap **person** merujuk pada tepat satu **thing**
 - Setiap **school** merujuk pada tepat satu **thing**
+- Setiap **student** merujuk pada tepat satu **thing**
 - Setiap **is parent of** merujuk pada tepat satu **thing**
 - Setiap **is child of** merujuk pada tepat satu **thing**
 - Setiap **is spouse of** merujuk pada tepat satu **thing**
 - Setiap **is friend of** merujuk pada tepat satu **thing**
-- Setiap **attend** merujuk pada tepat satu **person**
+- Setiap **attend** merujuk pada tepat satu **student**
 - Setiap **attend** merujuk pada tepat satu **school**
 - Setiap **has age** merujuk pada tepat satu **thing**
 - Setiap **is grandparent of** merujuk pada tepat satu **thing**
@@ -248,6 +264,8 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap person **harus** menyatakan apakah tergolong “asserted”.
 - Setiap school **harus** merujuk pada tepat satu thing.
 - Setiap school **harus** menyatakan apakah tergolong “asserted”.
+- Setiap student **harus** merujuk pada tepat satu thing.
+- Setiap student **harus** menyatakan apakah tergolong “asserted”.
 - Setiap is parent of **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap is parent of **harus** merujuk pada tepat satu thing sebagai object.
 - Setiap is child of **harus** merujuk pada tepat satu thing sebagai subject.
@@ -256,7 +274,7 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap is spouse of **harus** merujuk pada tepat satu thing sebagai object.
 - Setiap is friend of **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap is friend of **harus** merujuk pada tepat satu thing sebagai object.
-- Setiap attend **harus** merujuk pada tepat satu person sebagai subject.
+- Setiap attend **harus** merujuk pada tepat satu student sebagai subject.
 - Setiap attend **harus** merujuk pada tepat satu school sebagai object.
 - Setiap has age **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap has age **harus** memiliki value.

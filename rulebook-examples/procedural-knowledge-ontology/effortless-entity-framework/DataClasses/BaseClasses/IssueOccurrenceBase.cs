@@ -46,7 +46,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ExecutedStep
         {
-            get => F.AsString(F.Memo(this, "ExecutedStep", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step)))); set { }
+            get => F.AsString(F.Memo(this, "ExecutedStep", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step), __r => F.Of(__r.StepExecutionId)))); set { }
         }
 
         // Formula FailedConditionCountOnRun (rulebook: =SUMIFS(StepExecutions!{{FailedPreconditionCount}}, StepExecutions!{{StepExecutionId}}, {{StepExecution}}))
@@ -74,7 +74,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? RedesignImplementedAt
         {
-            get => F.AsDateTime(F.Memo(this, "RedesignImplementedAt", () => F.Lookup<ChangeRequest>(this, "ChangeRequests", "ChangeRequestId", __c => __c.ChangeRequests, __r => F.Of(__r.ChangeRequestId), F.Of(this.RedesignChangeRequest), __r => F.Of(__r.ImplementedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "RedesignImplementedAt", () => F.Lookup<ChangeRequest>(this, "ChangeRequests", "ChangeRequestId", __c => __c.ChangeRequests, __r => F.Of(__r.ChangeRequestId), F.Of(this.RedesignChangeRequest), __r => F.Of(__r.ImplementedAt), __r => F.Of(__r.ChangeRequestId)))); set { }
         }
 
         // Formula IsFailureWithoutLandedRedesign (rulebook: =OR({{RedesignChangeRequest}} = "", {{RedesignImplementedAt}} = ""))

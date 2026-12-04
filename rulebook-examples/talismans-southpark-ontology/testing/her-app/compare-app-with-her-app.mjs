@@ -20,6 +20,8 @@
 //   - the contradiction alerts,
 //   - whether Add next fact is enabled,
 //   - the current-record summary, the button note and the form message.
+// Her script is run with this rebuild's one swap made in it (withStudentDomain in lib.mjs, applied by
+// downloadHerPage): her Domain and range rule concludes Person, this rebuild's concludes Student.
 // The Add fact form is given names and values the rulebook has never seen
 // (Kenny, Mr Garrison, grade 6...) as well as the original cast.
 //

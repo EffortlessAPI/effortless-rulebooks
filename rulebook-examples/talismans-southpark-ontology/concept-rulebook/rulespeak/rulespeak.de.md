@@ -24,7 +24,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |---|---|---|
 | Marvin | 1 | — |
 | Randy | 2 | — |
-| Sharon | 3 | — |
+| Stan | 3 | — |
 
 </details>
 
@@ -33,15 +33,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Ein definiertes Attribut. | _The individual's row in Things._ |
 | Is Asserted | Wahr, wenn eine leere Zeichenkette. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
-| has Grade Level | Ein definiertes Attribut. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Role | Ein definiertes Attribut. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Beispieldaten</summary>
 
-| Is Asserted | has Grade Level | has Role |
-|---|---|---|
-| true | 4 | Student |
+| Is Asserted |
+|---|
+| true |
 
 </details>
 
@@ -57,6 +55,23 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+
+</details>
+
+| Begriff | Beschreibung | Erläuternder Kommentar |
+|------|-------------|-------------------|
+| **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Ein definiertes Attribut. | _The individual's row in Things._ |
+| Is Asserted | Wahr, wenn eine leere Zeichenkette. | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Grade Level | Ein definiertes Attribut. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Role | Ein definiertes Attribut. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>Beispieldaten</summary>
+
+| Is Asserted | has Grade Level | has Role |
+|---|---|---|
+| false | 4 | Student |
 
 </details>
 
@@ -221,11 +236,12 @@ _ƒ kennzeichnet eine berechnete Spalte._
 - ein **Thing** kann auf ein **Portrait** verweisen
 - ein **Person** verweist auf genau ein **Thing**
 - ein **School** verweist auf genau ein **Thing**
+- ein **Student** verweist auf genau ein **Thing**
 - ein **is Parent of** verweist auf genau ein **Thing**
 - ein **is Child of** verweist auf genau ein **Thing**
 - ein **is Spouse of** verweist auf genau ein **Thing**
 - ein **is Friend of** verweist auf genau ein **Thing**
-- ein **attend** verweist auf genau ein **Person**
+- ein **attend** verweist auf genau ein **Student**
 - ein **attend** verweist auf genau ein **School**
 - eine **has Age** verweist auf genau ein **Thing**
 - ein **is Grandparent of** verweist auf genau ein **Thing**
@@ -248,6 +264,8 @@ den das Regelbuch bereits berechnet (querverwiesen als DR-N in den definitorisch
 - Ein Person **muss** erfassen, ob es ist asserted.
 - Ein School **muss** auf genau einen Thing verweisen.
 - Ein School **muss** erfassen, ob es ist asserted.
+- Ein Student **muss** auf genau einen Thing verweisen.
+- Ein Student **muss** erfassen, ob es ist asserted.
 - Ein is Parent of **muss** auf genau einen Thing als seinen Subject verweisen.
 - Ein is Parent of **muss** auf genau einen Thing als seinen Object verweisen.
 - Ein is Child of **muss** auf genau einen Thing als seinen Subject verweisen.
@@ -256,7 +274,7 @@ den das Regelbuch bereits berechnet (querverwiesen als DR-N in den definitorisch
 - Ein is Spouse of **muss** auf genau einen Thing als seinen Object verweisen.
 - Ein is Friend of **muss** auf genau einen Thing als seinen Subject verweisen.
 - Ein is Friend of **muss** auf genau einen Thing als seinen Object verweisen.
-- Ein attend **muss** auf genau einen Person als seinen Subject verweisen.
+- Ein attend **muss** auf genau einen Student als seinen Subject verweisen.
 - Ein attend **muss** auf genau einen School als seinen Object verweisen.
 - Eine has Age **muss** auf genau einen Thing als seinen Subject verweisen.
 - Eine has Age **muss** eine Value haben.

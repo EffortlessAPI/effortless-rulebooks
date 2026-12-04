@@ -13,6 +13,7 @@
        SD ERB-SORT.
        01 ERB-SORT-REC.
           05 SR-K PIC X(69).
+          05 SR-P PIC X(64).
           05 SR-R PIC 9(9) COMP.
        WORKING-STORAGE SECTION.
        COPY ERBRTWS.
@@ -4033,7 +4034,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF04
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX04-R(WS-IXLO - 1) TO Q01
+                       MOVE IX04-R(WS-IXLB) TO Q01
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -5252,7 +5253,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF11
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX11-R(WS-IXLO - 1) TO Q02
+                       MOVE IX11-R(WS-IXLB) TO Q02
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -6150,7 +6151,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF11
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX11-R(WS-IXLO - 1) TO Q02
+                       MOVE IX11-R(WS-IXLB) TO Q02
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -7068,7 +7069,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF11
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX11-R(WS-IXLO - 1) TO Q02
+                       MOVE IX11-R(WS-IXLB) TO Q02
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -9629,7 +9630,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF11
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX11-R(WS-IXLO - 1) TO Q02
+                       MOVE IX11-R(WS-IXLB) TO Q02
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -9654,7 +9655,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF11
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX11-R(WS-IXLO - 1) TO Q02
+                       MOVE IX11-R(WS-IXLB) TO Q02
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -9679,7 +9680,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF04
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX04-R(WS-IXLO - 1) TO Q01
+                       MOVE IX04-R(WS-IXLB) TO Q01
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -9704,7 +9705,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF04
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX04-R(WS-IXLO - 1) TO Q01
+                       MOVE IX04-R(WS-IXLB) TO Q01
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -10815,7 +10816,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF15
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX15-R(WS-IXLO - 1) TO Q06
+                       MOVE IX15-R(WS-IXLB) TO Q06
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -10840,7 +10841,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF15
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX15-R(WS-IXLO - 1) TO Q06
+                       MOVE IX15-R(WS-IXLB) TO Q06
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -11927,7 +11928,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF15
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX15-R(WS-IXLO - 1) TO Q06
+                       MOVE IX15-R(WS-IXLB) TO Q06
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -11952,7 +11953,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF04
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX04-R(WS-IXLO - 1) TO Q01
+                       MOVE IX04-R(WS-IXLB) TO Q01
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -13144,7 +13145,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF11
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX11-R(WS-IXLO - 1) TO Q02
+                       MOVE IX11-R(WS-IXLB) TO Q02
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -13169,7 +13170,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF15
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX15-R(WS-IXLO - 1) TO Q06
+                       MOVE IX15-R(WS-IXLB) TO Q06
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -13194,7 +13195,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF04
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX04-R(WS-IXLO - 1) TO Q01
+                       MOVE IX04-R(WS-IXLB) TO Q01
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -14504,7 +14505,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF11
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX11-R(WS-IXLO - 1) TO Q02
+                       MOVE IX11-R(WS-IXLB) TO Q02
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -14529,7 +14530,7 @@
                IF WS-IXK-OK = 1
                    PERFORM IXF04
                    IF WS-IXLO > WS-IXLB
-                       MOVE IX04-R(WS-IXLO - 1) TO Q01
+                       MOVE IX04-R(WS-IXLB) TO Q01
                        MOVE 1 TO WS-MATCH
                    END-IF
                END-IF
@@ -15731,7 +15732,7 @@
            CONTINUE
            .
        IXB01.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI01
            OUTPUT PROCEDURE IXO01
            .
@@ -15746,6 +15747,7 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q02 TO SR-R
+                   MOVE SPACES TO SR-P
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -15787,7 +15789,7 @@
            END-PERFORM
            .
        IXB02.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI02
            OUTPUT PROCEDURE IXO02
            .
@@ -15802,6 +15804,7 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q06 TO SR-R
+                   MOVE SPACES TO SR-P
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -15843,7 +15846,7 @@
            END-PERFORM
            .
        IXB03.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI03
            OUTPUT PROCEDURE IXO03
            .
@@ -15858,6 +15861,7 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q06 TO SR-R
+                   MOVE SPACES TO SR-P
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -15899,7 +15903,7 @@
            END-PERFORM
            .
        IXB04.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI04
            OUTPUT PROCEDURE IXO04
            .
@@ -15914,6 +15918,17 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q01 TO SR-R
+                   MOVE SPACES TO SR-P
+                   MOVE 0 TO VSP
+                   PERFORM Q01-001
+                   PERFORM RT-POP-A
+                   IF RA-K > 2 AND RA-L > 0
+                       IF RA-L > 64
+                           MOVE RA-S(1:64) TO SR-P(1:64)
+                       ELSE
+                           MOVE RA-S(1:RA-L) TO SR-P(1:RA-L)
+                       END-IF
+                   END-IF
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -15955,7 +15970,7 @@
            END-PERFORM
            .
        IXB05.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI05
            OUTPUT PROCEDURE IXO05
            .
@@ -15970,6 +15985,7 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q03 TO SR-R
+                   MOVE SPACES TO SR-P
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -16011,7 +16027,7 @@
            END-PERFORM
            .
        IXB06.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI06
            OUTPUT PROCEDURE IXO06
            .
@@ -16026,6 +16042,7 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q04 TO SR-R
+                   MOVE SPACES TO SR-P
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -16067,7 +16084,7 @@
            END-PERFORM
            .
        IXB07.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI07
            OUTPUT PROCEDURE IXO07
            .
@@ -16082,6 +16099,7 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q05 TO SR-R
+                   MOVE SPACES TO SR-P
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -16123,7 +16141,7 @@
            END-PERFORM
            .
        IXB08.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI08
            OUTPUT PROCEDURE IXO08
            .
@@ -16138,6 +16156,7 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q06 TO SR-R
+                   MOVE SPACES TO SR-P
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -16179,7 +16198,7 @@
            END-PERFORM
            .
        IXB09.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI09
            OUTPUT PROCEDURE IXO09
            .
@@ -16194,6 +16213,7 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q10 TO SR-R
+                   MOVE SPACES TO SR-P
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -16235,7 +16255,7 @@
            END-PERFORM
            .
        IXB10.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI10
            OUTPUT PROCEDURE IXO10
            .
@@ -16250,6 +16270,7 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q09 TO SR-R
+                   MOVE SPACES TO SR-P
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -16291,7 +16312,7 @@
            END-PERFORM
            .
        IXB11.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI11
            OUTPUT PROCEDURE IXO11
            .
@@ -16306,6 +16327,17 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q02 TO SR-R
+                   MOVE SPACES TO SR-P
+                   MOVE 0 TO VSP
+                   PERFORM Q02-001
+                   PERFORM RT-POP-A
+                   IF RA-K > 2 AND RA-L > 0
+                       IF RA-L > 64
+                           MOVE RA-S(1:64) TO SR-P(1:64)
+                       ELSE
+                           MOVE RA-S(1:RA-L) TO SR-P(1:RA-L)
+                       END-IF
+                   END-IF
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -16347,7 +16379,7 @@
            END-PERFORM
            .
        IXB12.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI12
            OUTPUT PROCEDURE IXO12
            .
@@ -16362,6 +16394,7 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q07 TO SR-R
+                   MOVE SPACES TO SR-P
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -16403,7 +16436,7 @@
            END-PERFORM
            .
        IXB13.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI13
            OUTPUT PROCEDURE IXO13
            .
@@ -16418,6 +16451,7 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q08 TO SR-R
+                   MOVE SPACES TO SR-P
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -16459,7 +16493,7 @@
            END-PERFORM
            .
        IXB14.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI14
            OUTPUT PROCEDURE IXO14
            .
@@ -16474,6 +16508,7 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q09 TO SR-R
+                   MOVE SPACES TO SR-P
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM
@@ -16515,7 +16550,7 @@
            END-PERFORM
            .
        IXB15.
-           SORT ERB-SORT ON ASCENDING KEY SR-K SR-R
+           SORT ERB-SORT ON ASCENDING KEY SR-K SR-P SR-R
            INPUT PROCEDURE IXI15
            OUTPUT PROCEDURE IXO15
            .
@@ -16530,6 +16565,17 @@
                IF WS-IXK-OK = 1
                    MOVE WS-IXK(1:69) TO SR-K
                    MOVE Q06 TO SR-R
+                   MOVE SPACES TO SR-P
+                   MOVE 0 TO VSP
+                   PERFORM Q06-001
+                   PERFORM RT-POP-A
+                   IF RA-K > 2 AND RA-L > 0
+                       IF RA-L > 64
+                           MOVE RA-S(1:64) TO SR-P(1:64)
+                       ELSE
+                           MOVE RA-S(1:RA-L) TO SR-P(1:RA-L)
+                       END-IF
+                   END-IF
                    RELEASE ERB-SORT-REC
                END-IF
            END-PERFORM

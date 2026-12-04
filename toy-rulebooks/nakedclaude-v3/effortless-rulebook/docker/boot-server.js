@@ -30,12 +30,22 @@ process.on('unhandledRejection', (err) => {
   console.error('[boot-server] unhandled rejection (server stays up):', err);
 });
 
-const EXTERNAL_PORT = 5174;
-const INTERNAL_UI_PORT = 5175;
-const STATE_FILE = process.env.BOOT_STATE_FILE || '/tmp/boot-state';
-const LOG_FILE = process.env.BOOT_LOG_FILE || '/tmp/current-build.log';
-const REBUILD_TRIGGER = process.env.BOOT_REBUILD_TRIGGER || '/tmp/rebuild-trigger';
-const CONFLICT_CHOICE_FILE = process.env.BOOT_CONFLICT_CHOICE_FILE || '/tmp/conflict-choice';
+// Where the editor lives and keeps its state, and its ports: fixed in the editor image (/app, /tmp,
+// 5174, 5175); container-entrypoint.sh exports its own when edit-rulebook.sh --host runs several
+// editors side by side without Docker.
+const EDITOR_HOME = process.env.EDITOR_HOME || '/app';
+const EDITOR_STATE = process.env.EDITOR_STATE || '/tmp';
+const EXTERNAL_PORT = Number(process.env.EDITOR_UI_PORT || 5174);
+const INTERNAL_UI_PORT = Number(process.env.EDITOR_VITE_PORT || 5175);
+// Where the editor is served: '/' (its own address), or a path when one site serves several
+// editors behind one address (a published site: /editor/<form>/). Every request then arrives
+// under that path; this server answers its own routes (/__boot, /__tools) from below it, and the
+// portal's dev server, started with the same path as its base, gets the request as it came.
+const BASE_PATH = String(process.env.EDITOR_BASE_PATH || '/').replace(/\/+$/, '');
+const STATE_FILE = process.env.BOOT_STATE_FILE || EDITOR_STATE + '/boot-state';
+const LOG_FILE = process.env.BOOT_LOG_FILE || EDITOR_STATE + '/current-build.log';
+const REBUILD_TRIGGER = process.env.BOOT_REBUILD_TRIGGER || EDITOR_STATE + '/rebuild-trigger';
+const CONFLICT_CHOICE_FILE = process.env.BOOT_CONFLICT_CHOICE_FILE || EDITOR_STATE + '/conflict-choice';
 
 // The rebuild OFFER (see prompt_for_rebuild() in container-entrypoint.sh).
 // REBUILD_PROMPT_FILE exists only while an offer is outstanding and contains
@@ -44,20 +54,20 @@ const CONFLICT_CHOICE_FILE = process.env.BOOT_CONFLICT_CHOICE_FILE || '/tmp/conf
 // BOOT_STATE_FILE while asking -- the state stays 'ready' so this server keeps
 // proxying the real app, and the question is asked as a toast INSIDE it rather
 // than by replacing it with the boot page.
-const REBUILD_PROMPT_FILE = process.env.BOOT_REBUILD_PROMPT_FILE || '/tmp/rebuild-prompt';
-const REBUILD_PROMPT_CONFIRM_FILE = process.env.BOOT_REBUILD_PROMPT_CONFIRM_FILE || '/tmp/rebuild-prompt-confirm';
-const REBUILD_PROMPT_DISMISS_FILE = process.env.BOOT_REBUILD_PROMPT_DISMISS_FILE || '/tmp/rebuild-prompt-dismiss';
+const REBUILD_PROMPT_FILE = process.env.BOOT_REBUILD_PROMPT_FILE || EDITOR_STATE + '/rebuild-prompt';
+const REBUILD_PROMPT_CONFIRM_FILE = process.env.BOOT_REBUILD_PROMPT_CONFIRM_FILE || EDITOR_STATE + '/rebuild-prompt-confirm';
+const REBUILD_PROMPT_DISMISS_FILE = process.env.BOOT_REBUILD_PROMPT_DISMISS_FILE || EDITOR_STATE + '/rebuild-prompt-dismiss';
 
 // The effortless CLI's structured build-failure record (errors.json), copied to a
 // fixed path by container-entrypoint.sh, plus the per-component health snapshot it
 // writes after every build. Both are served verbatim -- the whole point is that a
 // human or the portal can ask "what broke?" and "what is alive?" without shelling
 // into the container to read logs.
-const ERRORS_FILE = process.env.BOOT_ERRORS_FILE || '/tmp/build-errors.json';
-const STATUS_FILE = process.env.BOOT_STATUS_FILE || '/tmp/boot-status.json';
+const ERRORS_FILE = process.env.BOOT_ERRORS_FILE || EDITOR_STATE + '/build-errors.json';
+const STATUS_FILE = process.env.BOOT_STATUS_FILE || EDITOR_STATE + '/boot-status.json';
 // Why the app did not start after the build (container-entrypoint.sh,
 // report_start_failure): headline, then the failing process's log tail.
-const FAILURE_FILE = process.env.BOOT_FAILURE_FILE || '/tmp/boot-failure.txt';
+const FAILURE_FILE = process.env.BOOT_FAILURE_FILE || EDITOR_STATE + '/boot-failure.txt';
 const readFailure = () => {
   try { return fs.readFileSync(FAILURE_FILE, 'utf8').trim() || null; } catch { return null; }
 };
@@ -69,7 +79,7 @@ const readFailure = () => {
 // banners scroll past in the log. Read fresh on every request rather than cached:
 // the pipeline is user-editable (that is the point of seeding it only-if-missing),
 // and a rebuild can pick up an edited one without restarting this server.
-const PIPELINE_FILE = process.env.BOOT_PIPELINE_FILE || '/app/effortless-root/effortless.json';
+const PIPELINE_FILE = process.env.BOOT_PIPELINE_FILE || EDITOR_HOME + '/effortless-root/effortless.json';
 
 function readJsonFile(p) {
   try {
@@ -137,7 +147,7 @@ const STEP_COPY = {
   ],
   rulebooktoxlsx: [
     'Export everything to an Excel workbook',
-    'Writes your tables into a spreadsheet you can download and open in Excel. Enabled by default.',
+    'Writes your tables into a spreadsheet you can download and open in Excel. On by default; switched off for this project (Admin page, saved in the rulebook), it is made when you ask for it on the Export tab.',
   ],
 };
 
@@ -151,7 +161,7 @@ const STEP_COPY = {
 const MODULE_STEP_NAMES = new Set([
   'rulebooktorbac', 'rbactopostgrespolicies', 'rbactosqlserverpolicies',
 ]);
-const EDITOR_SETTINGS_FILE = '/app/effortless-rulebook/'
+const EDITOR_SETTINGS_FILE = EDITOR_HOME + '/effortless-rulebook/'
   + (process.env.RULEBOOK_FILENAME || 'effortless-rulebook.json').replace(/\.json$/, '') + '.editor-settings.json';
 
 function modulesEnabled() {
@@ -186,8 +196,12 @@ function readPipeline() {
 // 'ready' and 'degraded' both mean "the app is up, proxy to it". They differ only
 // in whether this build had failed steps -- degraded exists so that a partial
 // failure is VISIBLE (via /__boot/status and the banner below) instead of silent.
+// A data build leaves the API and the portal running (rebuild() in the
+// entrypoint), so the app is proxied while it runs; the state still says
+// building, which is what Loops and the portal's build monitor watch.
+const LIVE_BUILD_FILE = process.env.BOOT_LIVE_BUILD_FILE || EDITOR_STATE + '/boot-live-build';
 function isAppServing(state) {
-  return state === 'ready' || state === 'degraded';
+  return state === 'ready' || state === 'degraded' || (state === 'building' && fs.existsSync(LIVE_BUILD_FILE));
 }
 
 function readRebuildPrompt() {
@@ -556,7 +570,7 @@ const BOOT_PAGE = `<!doctype html>
   // the app is not up, and EXPLICITLY at /__boot/ while it is. The auto-reload
   // below must not fire in the second case -- reloading /__boot/ just serves
   // /__boot/ again, which would spin forever instead of showing diagnostics.
-  const ON_BOOT_PATH = location.pathname.replace(/[/]+$/, '') === '/__boot';
+  const ON_BOOT_PATH = location.pathname.replace(/[/]+$/, '') === (window.__EDITOR_BASE || '') + '/__boot';
   // Rebuild flows that intentionally send the user here include the app route
   // they came from. Keep plain /__boot/ stable for diagnostics, but return from
   // /__boot/?return=... after the build reaches a serving state. Accept local
@@ -1116,16 +1130,27 @@ function problemWatchTag(env) {
   const supportUrl = String(env.VITE_EFFORTLESS_SUPPORT_URL || '').trim();
   if (!supportUrl || !fs.existsSync(PROBLEM_WATCH_FILE)) return '';
   const cfg = JSON.stringify({ supportUrl, projectId: env.VITE_EFFORTLESS_PROJECT_ID || null, route: '/__boot' }).replace(/</g, '\\u003c');
-  return '<script type="module">import { installProblemWatch } from "/__boot/problem-watch.js"; installProblemWatch(' + cfg + ');</script>';
+  return '<script type="module">import { installProblemWatch } from "' + BASE_PATH + '/__boot/problem-watch.js"; installProblemWatch(' + cfg + ');</script>';
 }
-const BOOT_PAGE_SERVED = BOOT_PAGE.replace('</body>', problemWatchTag(process.env) + '</body>');
+// Under a base path, the boot page's addresses (written from the root, as '/__boot/...') go under
+// it: the same rule as the portal's lib/base.js, set before the page's own script runs.
+function basePathTag() {
+  if (!BASE_PATH) return '';
+  const base = JSON.stringify(BASE_PATH).replace(/</g, '\\u003c');
+  return '<script>(function () { var B = ' + base + '; window.__EDITOR_BASE = B;'
+    + ' var at = function (a) { return (typeof a === "string" && a.charAt(0) === "/" && a.charAt(1) !== "/" && a.indexOf(B + "/") !== 0) ? B + a : a; };'
+    + ' var f = window.fetch.bind(window); window.fetch = function (i, o) { return f(at(i), o); };'
+    + ' var E = window.EventSource; window.EventSource = function (a, o) { return new E(at(a), o); };'
+    + ' })();</script>';
+}
+const BOOT_PAGE_SERVED = BOOT_PAGE.replace('<head>', '<head>' + basePathTag()).replace('</body>', problemWatchTag(process.env) + '</body>');
 
 function proxyToInternalUI(req, res) {
   const proxyReq = http.request(
     {
       host: '127.0.0.1',
       port: INTERNAL_UI_PORT,
-      path: req.url,
+      path: req.fullUrl || req.url,
       method: req.method,
       // Vite (5.4.12+) refuses any Host it does not know -- behind a gateway
       // that is the gateway's internal name (e.g. runner-x.loops.cpln.local),
@@ -1172,11 +1197,178 @@ function proxyToInternalUI(req, res) {
 // server. Whitelisted prefix -> directory map only (no arbitrary path
 // passthrough), and each request is re-resolved against the real directory
 // + guarded against `..` escape before any read.
+const XLSX_DIR = process.env.BOOT_XLSX_DIR || EDITOR_HOME + '/effortless-root/xlsx';
 const STATIC_TOOL_DIRS = {
-  '/__tools/rulespeak': '/app/effortless-root/rulespeak',
-  '/__tools/xlsx': '/app/effortless-root/xlsx',
+  '/__tools/rulespeak': EDITOR_HOME + '/effortless-root/rulespeak',
+  '/__tools/xlsx': XLSX_DIR,
 };
 const path = require('path');
+const cp = require('child_process');
+
+// The Excel workbook, ON DEMAND while a project has it switched off (owner,
+// 2026-11-29). By default every build makes it. rulebook-to-xlsx is a remote tool
+// that can take minutes to answer, so a project can switch the step off in its
+// rulebook (_meta.erb.modules.excel.enabled = false; reconcile_module_steps in the
+// entrypoint sets the step from it before every build). While the step is off, a
+// request for /__tools/xlsx (the portal's Export tab) runs it when the workbook is
+// not there or was made from another rulebook (its
+// .made-from file holds the hash of the rulebook it was made from; a hash, not the
+// files' times, because the rulebook is on the host's clock and the workbook on
+// this container's).
+//
+// The CLI runs it, not this server: `effortless buildLocal -includeDisabled` in the
+// step's own folder runs exactly the step registered there, with its own command
+// line, switched off as it is. Like refresh_rows_files in the entrypoint, it runs in
+// a folder of its own (a copy of the pipeline beside a link to the rulebook's
+// folder), so the container's effortless.json and errors.json (which goes on
+// describing the last build) are never written, and the files it makes are put in
+// XLSX_DIR afterwards. While it runs the page says so and asks again by itself;
+// when it fails the page shows the tool's own error, and it is tried again only
+// when someone asks (?again=1) or the rulebook changes.
+const XLSX_STEP = 'rulebooktoxlsx';
+const XLSX_BUILD_DIR = process.env.BOOT_XLSX_BUILD_DIR || EDITOR_STATE + '/xlsx-on-demand';
+const XLSX_LOG_FILE = process.env.BOOT_XLSX_LOG_FILE || EDITOR_STATE + '/xlsx-on-demand.log';
+const RULEBOOK_FILE = path.join(process.env.BOOT_RULEBOOK_DIR || EDITOR_HOME + '/effortless-rulebook', process.env.RULEBOOK_FILENAME || 'effortless-rulebook.json');
+const XLSX_TIME_LIMIT_MINUTES = 15;
+let xlsxRun = null;      // the run in progress, if any
+let xlsxFailure = null;  // { stamp, message, log } of the last run, when it failed
+
+const XLSX_MADE_FROM = path.join(XLSX_DIR, '.made-from');
+
+function rulebookStamp() {
+  return require('crypto').createHash('sha256').update(fs.readFileSync(RULEBOOK_FILE)).digest('hex');
+}
+
+function workbookIsCurrent(stamp) {
+  let names;
+  try { names = fs.readdirSync(XLSX_DIR); } catch (err) { if (err.code === 'ENOENT') return false; throw err; }
+  let madeFrom = null;
+  try { madeFrom = fs.readFileSync(XLSX_MADE_FROM, 'utf8').trim(); } catch (err) { if (err.code !== 'ENOENT') throw err; }
+  return madeFrom === stamp && names.some((f) => f.endsWith('.xlsx'));
+}
+
+function makeWorkbook(stamp) {
+  const startedAt = new Date();
+  const lines = (text, n) => text.trim().split('\n').slice(-n).join('\n');
+  const finished = (failure) => {
+    xlsxRun = null;
+    xlsxFailure = failure ? { stamp, ...failure } : null;
+    const line = failure
+      ? `[boot-server] ${new Date().toISOString()} WARNING: the Excel workbook could NOT be made: ${failure.message} (see ${XLSX_LOG_FILE})`
+      : `[boot-server] ${new Date().toISOString()} the Excel workbook was made on demand from the rulebook (see ${XLSX_LOG_FILE})`;
+    try { fs.appendFileSync(LOG_FILE, line + '\n'); } catch {}
+  };
+  const pipeline = readJsonFile(PIPELINE_FILE);
+  const step = pipeline && (pipeline.ProjectTranspilers || []).find((s) => s && s.Name === XLSX_STEP);
+  if (!step) {
+    finished({ message: `the pipeline ${PIPELINE_FILE} has no ${XLSX_STEP} step to make it with`, log: '' });
+    return;
+  }
+  const cwd = path.join(XLSX_BUILD_DIR, String(step.RelativePath || ''));
+  try {
+    fs.rmSync(XLSX_BUILD_DIR, { recursive: true, force: true });
+    fs.mkdirSync(cwd, { recursive: true });
+    fs.copyFileSync(PIPELINE_FILE, path.join(XLSX_BUILD_DIR, 'effortless.json'));
+    fs.symlinkSync(path.dirname(RULEBOOK_FILE), path.join(XLSX_BUILD_DIR, 'effortless-rulebook'));
+  } catch (err) {
+    finished({ message: `could not set up ${XLSX_BUILD_DIR} to run it in: ${err.message}`, log: '' });
+    return;
+  }
+  const log = fs.openSync(XLSX_LOG_FILE, 'w');
+  fs.writeSync(log, `[boot-server] ${startedAt.toISOString()} making the Excel workbook on demand: ${step.CommandLine} (in ${step.RelativePath})\n`);
+  const child = cp.spawn('effortless', ['buildLocal', '-includeDisabled', '-continueOnError'], { cwd, stdio: ['ignore', log, log] });
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; child.kill('SIGTERM'); }, XLSX_TIME_LIMIT_MINUTES * 60 * 1000);
+  xlsxRun = { stamp, startedAt, command: step.CommandLine };
+  let done = false;
+  const end = (code, spawnError) => {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    try { fs.closeSync(log); } catch {}
+    const output = (() => { try { return lines(fs.readFileSync(XLSX_LOG_FILE, 'utf8'), 30); } catch { return ''; } })();
+    if (spawnError) { finished({ message: `could not run the effortless CLI: ${spawnError.message}`, log: output }); return; }
+    if (timedOut) { finished({ message: `${step.CommandLine} did not finish in ${XLSX_TIME_LIMIT_MINUTES} minutes and was stopped`, log: output }); return; }
+    const report = readJsonFile(path.join(XLSX_BUILD_DIR, 'errors.json')) || readJsonFile(path.join(cwd, 'errors.json'));
+    const made = fs.readdirSync(cwd).filter((f) => !f.startsWith('.') && fs.statSync(path.join(cwd, f)).isFile());
+    if (report || code !== 0 || !made.some((f) => f.endsWith('.xlsx'))) {
+      const said = report ? (report.errors || []).map((e) => e && e.message).filter(Boolean).join('; ') : '';
+      const why = said || (code !== 0 ? `the CLI exited ${code}` : 'it wrote no .xlsx file');
+      finished({ message: `${step.CommandLine} failed: ${why}`, log: output });
+      return;
+    }
+    try {
+      fs.mkdirSync(XLSX_DIR, { recursive: true });
+      for (const f of fs.readdirSync(XLSX_DIR)) {
+        if (!f.startsWith('.') && !made.includes(f)) fs.rmSync(path.join(XLSX_DIR, f), { force: true });
+      }
+      for (const f of made) {
+        const target = path.join(XLSX_DIR, f);
+        fs.copyFileSync(path.join(cwd, f), target + '.on-demand-new');
+        fs.renameSync(target + '.on-demand-new', target);
+      }
+      // The rulebook as it was when the run started: one saved while it ran is
+      // another rulebook, and the next request makes the workbook again.
+      fs.writeFileSync(XLSX_MADE_FROM, stamp + '\n');
+    } catch (err) {
+      finished({ message: `the workbook was made but could not be put in ${XLSX_DIR}: ${err.message}`, log: output });
+      return;
+    }
+    finished(null);
+  };
+  child.on('error', (err) => end(null, err));
+  child.on('exit', (code) => end(code, null));
+}
+
+function answerWorkbook(res, wantsHtml, status, title, detail, retry) {
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  if (!wantsHtml) {
+    res.writeHead(status, { 'content-type': 'text/plain', 'cache-control': 'no-store' });
+    res.end(title + (detail ? '\n\n' + detail : '') + '\n');
+    return;
+  }
+  const refresh = status === 202 ? '<meta http-equiv="refresh" content="3;url=/__tools/xlsx/">' : '';
+  const again = retry ? '<p><a href="?again=1">Try again</a></p>' : '';
+  res.writeHead(status, { 'content-type': 'text/html', 'cache-control': 'no-store' });
+  res.end(`<!doctype html><html><head><meta charset="utf-8"><title>Excel workbook</title>${refresh}</head>`
+    + `<body style="font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem">`
+    + `<h1 style="font-size:1.3rem">${esc(title)}</h1>${detail ? `<pre style="white-space:pre-wrap">${esc(detail)}</pre>` : ''}${again}</body></html>`);
+}
+
+function serveWorkbook(req, res, requestPath) {
+  const wantsHtml = String(req.headers['accept'] || '').includes('text/html');
+  // Switched on, the build makes it: served as the build left it.
+  const pipeline = readJsonFile(PIPELINE_FILE);
+  const step = pipeline && (pipeline.ProjectTranspilers || []).find((s) => s && s.Name === XLSX_STEP);
+  if (!xlsxRun && step && step.IsDisabled !== true) {
+    serveStaticTool(req, res, '/__tools/xlsx', XLSX_DIR);
+    return;
+  }
+  let stamp;
+  try { stamp = rulebookStamp(); } catch (err) {
+    answerWorkbook(res, wantsHtml, 500, 'The Excel workbook could not be made: the rulebook file is not readable.', err.message, false);
+    return;
+  }
+  if (!xlsxRun && new URL(req.url, 'http://boot.local').searchParams.get('again') === '1') xlsxFailure = null;
+  if (!xlsxRun && workbookIsCurrent(stamp)) {
+    serveStaticTool(req, res, '/__tools/xlsx', XLSX_DIR);
+    return;
+  }
+  if (!xlsxRun && xlsxFailure && xlsxFailure.stamp === stamp) {
+    answerWorkbook(res, wantsHtml, 500, 'The Excel workbook could not be made. ' + xlsxFailure.message, xlsxFailure.log, true);
+    return;
+  }
+  if (!xlsxRun) makeWorkbook(stamp);
+  if (!xlsxRun) {
+    // It could not even be started; finished() recorded why.
+    answerWorkbook(res, wantsHtml, 500, 'The Excel workbook could not be made. ' + xlsxFailure.message, xlsxFailure.log, true);
+    return;
+  }
+  const seconds = Math.round((Date.now() - xlsxRun.startedAt.getTime()) / 1000);
+  answerWorkbook(res, wantsHtml, 202,
+    'Making the Excel workbook from the rulebook as it is now. It downloads by itself when it is ready.',
+    `${xlsxRun.command} has been running for ${seconds} s (it can take a few minutes). This page asks again every 3 seconds.`, false);
+}
 
 function serveStaticTool(req, res, urlPrefix, rootDir) {
   // req.url still carries the query string (e.g. "?lang=zh" from the
@@ -1245,11 +1437,26 @@ function serveFile(res, target, rel) {
 
 const server = http.createServer((req, res) => {
   try {
+    if (BASE_PATH) {
+      const full = req.url;
+      if (!(full === BASE_PATH || full.startsWith(BASE_PATH + '/') || full.startsWith(BASE_PATH + '?'))) {
+        res.writeHead(404, { 'content-type': 'text/plain' });
+        res.end(`rulebook-editor: this editor is served under ${BASE_PATH}/`);
+        return;
+      }
+      req.fullUrl = full;
+      req.url = full.slice(BASE_PATH.length) || '/';
+      if (req.url[0] === '?') req.url = '/' + req.url;
+    }
     // Route on pathname, not the raw URL. Rebuild progress URLs carry
     // ?return=<app-route>; comparing req.url literally made that request miss
     // /__boot/ and get proxied to Vite, so the boot page's return logic never
     // ran.
     const requestPath = new URL(req.url, 'http://boot.local').pathname;
+    if (requestPath === '/__tools/xlsx' || requestPath.startsWith('/__tools/xlsx/')) {
+      serveWorkbook(req, res, requestPath);
+      return;
+    }
     for (const [prefix, dir] of Object.entries(STATIC_TOOL_DIRS)) {
       if (requestPath === prefix || requestPath.startsWith(prefix + '/')) {
         serveStaticTool(req, res, prefix, dir);

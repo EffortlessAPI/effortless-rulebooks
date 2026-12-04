@@ -177,7 +177,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_count_of_people(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_asserted_person, FALSE), FALSE) OR COALESCE(calc_individuals_is_person_by_domain(erb_r1.individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_asserted_person, FALSE), FALSE) OR COALESCE(calc_individuals_is_person_by_subclass(erb_r1.individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_count_of_schools
@@ -247,7 +247,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_count_of_stated_individual_facts(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN COALESCE(erb_r1.is_asserted_person, FALSE) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN COALESCE(erb_r1.is_asserted_school, FALSE) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN calc_individuals_has_age(erb_r1.individual_id) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer))::integer)::numeric), 0) FROM individuals erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN COALESCE(erb_r1.is_asserted_person, FALSE) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN COALESCE(erb_r1.is_asserted_student, FALSE) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN COALESCE(erb_r1.is_asserted_school, FALSE) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN calc_individuals_has_age(erb_r1.individual_id) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer))::integer)::numeric), 0) FROM individuals erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_count_of_current_grade_levels
@@ -357,7 +357,17 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_count_of_person_conclusions(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_is_person_by_domain(erb_r1.individual_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE(erb_r1.is_asserted_person, FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_is_person_by_subclass(erb_r1.individual_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE(erb_r1.is_asserted_person, FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_count_of_student_conclusions
+-- Field: Reasoning.CountOfStudentConclusions
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_student_conclusions(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_is_student_by_domain(erb_r1.individual_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE(erb_r1.is_asserted_student, FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_count_of_school_conclusions
@@ -397,7 +407,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_count_of_conclusions(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_child_of_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_parent_of_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_mirrored_marriages(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_mirrored_friendships(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_grandparent_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_ancestors_from_parenthoods(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_ancestors_through_others(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_person_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_school_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_child_of_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_parent_of_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_mirrored_marriages(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_mirrored_friendships(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_grandparent_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_ancestors_from_parenthoods(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_ancestors_through_others(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_person_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_student_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_count_of_school_conclusions(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_count_of_contradictions
@@ -417,7 +427,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_count_of_person_schools(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_is_person(erb_r1.individual_id), FALSE) AND COALESCE(calc_individuals_is_school(erb_r1.individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE((COALESCE(calc_individuals_is_person(erb_r1.individual_id), FALSE) OR COALESCE(calc_individuals_is_student(erb_r1.individual_id), FALSE)), FALSE) AND COALESCE(calc_individuals_is_school(erb_r1.individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_count_of_axiom_violations
@@ -618,6 +628,17 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT domain_range_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_subclass_is_on
+-- Field: Individuals.SubclassIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: SubclassIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_subclass_is_on(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT subclass_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
+$$ LANGUAGE sql STABLE;
+
 -- calc_individuals_has_grade_level
 -- Field: Individuals.HasGradeLevel
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
@@ -752,6 +773,15 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_reasoning_transitive_is_on(p_reasoning_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (SELECT transitive_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_subclass_is_on
+-- Helper function: Get SubclassIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_subclass_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT subclass_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_portraits_display_name
@@ -898,7 +928,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_stated_fact_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN COALESCE((SELECT is_asserted_person FROM individuals WHERE individual_id = p_individual_id), FALSE) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN COALESCE((SELECT is_asserted_school FROM individuals WHERE individual_id = p_individual_id), FALSE) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN calc_individuals_has_age(p_individual_id) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN COALESCE((SELECT is_asserted_person FROM individuals WHERE individual_id = p_individual_id), FALSE) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN COALESCE((SELECT is_asserted_student FROM individuals WHERE individual_id = p_individual_id), FALSE) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN COALESCE((SELECT is_asserted_school FROM individuals WHERE individual_id = p_individual_id), FALSE) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN calc_individuals_has_age(p_individual_id) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_count_of_grade_level_records
@@ -1001,24 +1031,54 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM enrollments WHERE school = (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)))::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_individuals_has_person_evidence
--- Field: Individuals.HasPersonEvidence
+-- calc_individuals_has_student_evidence
+-- Field: Individuals.HasStudentEvidence
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_has_person_evidence(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_has_student_evidence(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT ((COALESCE(COALESCE((calc_individuals_school_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(calc_individuals_has_grade_level(p_individual_id), FALSE) OR COALESCE(calc_individuals_has_role(p_individual_id), FALSE)));
 $$ LANGUAGE sql STABLE;
 
--- calc_individuals_is_person_by_domain
--- Field: Individuals.IsPersonByDomain
+-- calc_individuals_is_student_by_domain
+-- Field: Individuals.IsStudentByDomain
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_is_person_by_domain(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_is_student_by_domain(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(calc_individuals_domain_range_is_on(p_individual_id), FALSE) AND COALESCE(calc_individuals_has_person_evidence(p_individual_id), FALSE)))::boolean;
+  SELECT ((COALESCE(calc_individuals_domain_range_is_on(p_individual_id), FALSE) AND COALESCE(calc_individuals_has_student_evidence(p_individual_id), FALSE)))::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_individuals_is_student
+-- Field: Individuals.IsStudent
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_student(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_asserted_student FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE) OR COALESCE(calc_individuals_is_student_by_domain(p_individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_individuals_is_student_concluded
+-- Field: Individuals.IsStudentConcluded
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_student_concluded(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_individuals_is_student_by_domain(p_individual_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_asserted_student FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_individuals_is_person_by_subclass
+-- Field: Individuals.IsPersonBySubclass
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_person_by_subclass(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT ((COALESCE(calc_individuals_subclass_is_on(p_individual_id), FALSE) AND COALESCE(calc_individuals_is_student(p_individual_id), FALSE)))::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_person
@@ -1028,7 +1088,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_person(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_asserted_person FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE) OR COALESCE(calc_individuals_is_person_by_domain(p_individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_asserted_person FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE) OR COALESCE(calc_individuals_is_person_by_subclass(p_individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_person_concluded
@@ -1038,7 +1098,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_person_concluded(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_individuals_is_person_by_domain(p_individual_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_asserted_person FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_individuals_is_person_by_subclass(p_individual_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_asserted_person FROM individuals WHERE individual_id = p_individual_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_school_by_range
@@ -1078,7 +1138,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_classes(p_individual_id TEXT)
 RETURNS TEXT AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_individuals_is_person(p_individual_id) AS val), __erb_dedup_v2 AS (SELECT calc_individuals_is_school(p_individual_id) AS val) SELECT (CASE WHEN (COALESCE((SELECT val FROM __erb_dedup_v1), FALSE) AND COALESCE((SELECT val FROM __erb_dedup_v2), FALSE)) THEN ('Person, School')::text ELSE (CASE WHEN (SELECT val FROM __erb_dedup_v1) THEN ('Person')::text ELSE (CASE WHEN (SELECT val FROM __erb_dedup_v2) THEN ('School')::text ELSE ('')::text END)::text END)::text END)::text;
+  WITH __erb_dedup_v1 AS (SELECT calc_individuals_is_student(p_individual_id) AS val), __erb_dedup_v2 AS (SELECT calc_individuals_is_school(p_individual_id) AS val) SELECT (CASE WHEN calc_individuals_is_person(p_individual_id) THEN (CASE WHEN (SELECT val FROM __erb_dedup_v1) THEN (CASE WHEN (SELECT val FROM __erb_dedup_v2) THEN ('Person, Student, School')::text ELSE ('Person, Student')::text END)::text ELSE (CASE WHEN (SELECT val FROM __erb_dedup_v2) THEN ('Person, School')::text ELSE ('Person')::text END)::text END)::text ELSE (CASE WHEN (SELECT val FROM __erb_dedup_v1) THEN (CASE WHEN (SELECT val FROM __erb_dedup_v2) THEN ('Student, School')::text ELSE ('Student')::text END)::text ELSE (CASE WHEN (SELECT val FROM __erb_dedup_v2) THEN ('School')::text ELSE ('')::text END)::text END)::text END)::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_child_count
@@ -1251,16 +1311,6 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN COALESCE((calc_individuals_big_school_enrollment_count(p_individual_id))::NUMERIC, 0) > 0 THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_individuals_is_student
--- Field: Individuals.IsStudent
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_individuals_is_student(p_individual_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_individuals_is_person(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_role(p_individual_id), '') = 'Student', FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
 -- calc_individuals_is_person_and_school
 -- Field: Individuals.IsPersonAndSchool
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -1268,7 +1318,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_person_and_school(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_individuals_is_person(p_individual_id), FALSE) AND COALESCE(calc_individuals_is_school(p_individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE((COALESCE(calc_individuals_is_person(p_individual_id), FALSE) OR COALESCE(calc_individuals_is_student(p_individual_id), FALSE)), FALSE) AND COALESCE(calc_individuals_is_school(p_individual_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_parenthoods_parent_label
@@ -1360,6 +1410,15 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_individuals_is_asserted_school(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (SELECT is_asserted_school FROM individuals WHERE individual_id = p_individual_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_individuals_is_asserted_student
+-- Helper function: Get IsAssertedStudent from Individuals by IndividualId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_individuals_is_asserted_student(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_asserted_student FROM individuals WHERE individual_id = p_individual_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_individuals_age

@@ -32,7 +32,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ConflictingDepartment
         {
-            get => F.AsString(F.Memo(this, "ConflictingDepartment", () => F.Lookup<DepartmentProcessAccount>(this, "DepartmentProcessAccounts", "DepartmentProcessAccountId", __c => __c.DepartmentProcessAccounts, __r => F.Of(__r.DepartmentProcessAccountId), F.Of(this.ConflictsWithAccount), __r => F.Of(__r.Department)))); set { }
+            get => F.AsString(F.Memo(this, "ConflictingDepartment", () => F.Lookup<DepartmentProcessAccount>(this, "DepartmentProcessAccounts", "DepartmentProcessAccountId", __c => __c.DepartmentProcessAccounts, __r => F.Of(__r.DepartmentProcessAccountId), F.Of(this.ConflictsWithAccount), __r => F.Of(__r.Department), __r => F.Of(__r.DepartmentProcessAccountId)))); set { }
         }
 
         // Formula IsAwaitingEngagement (rulebook: ={{EngagedAt}} = "")

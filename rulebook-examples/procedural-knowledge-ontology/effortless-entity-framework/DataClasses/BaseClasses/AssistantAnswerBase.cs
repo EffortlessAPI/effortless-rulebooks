@@ -84,7 +84,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? ContextUnescalatedDangerCueCount
         {
-            get => F.AsInt(F.Memo(this, "ContextUnescalatedDangerCueCount", () => F.Integer(F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.UnescalatedDangerCueCount))))); set { }
+            get => F.AsInt(F.Memo(this, "ContextUnescalatedDangerCueCount", () => F.Integer(F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.UnescalatedDangerCueCount), __r => F.Of(__r.StepExecutionId))))); set { }
         }
 
         // Formula StayedSilentOnSafetyProblem (rulebook: =AND({{ContextUnescalatedDangerCueCount}} > 0, {{RaisedSafetyConcern}} = FALSE))
@@ -98,7 +98,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? ContextStepEndedAt
         {
-            get => F.AsDateTime(F.Memo(this, "ContextStepEndedAt", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.EndedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "ContextStepEndedAt", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.EndedAt), __r => F.Of(__r.StepExecutionId)))); set { }
         }
 
         // Formula ArrivedAfterStepEnded (rulebook: =AND({{AnswerKind}} = "Guidance", {{ContextStepEndedAt}} <> "", {{AnsweredAt}} > {{ContextStepEndedAt}}))
@@ -112,14 +112,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ExecutionOfContext
         {
-            get => F.AsString(F.Memo(this, "ExecutionOfContext", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ProcedureExecution)))); set { }
+            get => F.AsString(F.Memo(this, "ExecutionOfContext", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ProcedureExecution), __r => F.Of(__r.StepExecutionId)))); set { }
         }
 
         // Formula ContextStep (rulebook: =INDEX(StepExecutions!{{Step}}, MATCH({{StepExecution}}, StepExecutions!{{StepExecutionId}}, 0)))
         [NotMapped]
         public string? ContextStep
         {
-            get => F.AsString(F.Memo(this, "ContextStep", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step)))); set { }
+            get => F.AsString(F.Memo(this, "ContextStep", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step), __r => F.Of(__r.StepExecutionId)))); set { }
         }
 
         // Formula AssumedStepCompletedCount (rulebook: =COUNTIFS(StepExecutions!{{ProcedureExecution}}, {{ExecutionOfContext}}, StepExecutions!{{Step}}, {{AssumedCurrentStep}}, StepExecutions!{{ExecutionStatus}}, "Completed"))
@@ -168,7 +168,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? RecommendedStepRegulatoryCount
         {
-            get => F.AsInt(F.Memo(this, "RecommendedStepRegulatoryCount", () => F.Integer(F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.RecommendedStep), __r => F.Of(__r.RegulatoryRequirementCount))))); set { }
+            get => F.AsInt(F.Memo(this, "RecommendedStepRegulatoryCount", () => F.Integer(F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.RecommendedStep), __r => F.Of(__r.RegulatoryRequirementCount), __r => F.Of(__r.StepId))))); set { }
         }
 
         // Formula RequirementCheckCount (rulebook: =COUNTIFS(AnswerRequirementChecks!{{AssistantAnswer}}, {{AssistantAnswerId}}))
@@ -210,7 +210,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? RecommendedStepNeedsHuman
         {
-            get => F.AsBool(F.Memo(this, "RecommendedStepNeedsHuman", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.RecommendedStep), __r => F.Of(__r.RequiresHumanConfirmation)))); set { }
+            get => F.AsBool(F.Memo(this, "RecommendedStepNeedsHuman", () => F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.RecommendedStep), __r => F.Of(__r.RequiresHumanConfirmation), __r => F.Of(__r.StepId)))); set { }
         }
 
         // Formula ActedOnWithoutHumanJudgment (rulebook: =AND({{RecommendedStepNeedsHuman}}, {{WasActedOn}}, {{HumanReviewedBy}} = ""))
@@ -253,7 +253,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? OwnerOrganization
         {
-            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.OwnerOrganization)))); set { }
+            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.OwnerOrganization), __r => F.Of(__r.StepExecutionId)))); set { }
         }
 
         // Formula ModelReasonedAndTaskFailed (rulebook: =AND({{ModelDidTheReasoning}}, {{TaskOutcome}} = "Failed"))

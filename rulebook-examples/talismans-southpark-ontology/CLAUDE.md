@@ -282,11 +282,22 @@ her page.
 
 **Subclass (2026-12-02).** Her ontology's `Things.SubClassOf` names a class's broader class, and the Subclass rule
 (our addition, off in her seed, `Rules.IsAddition`) concludes "x is a D" from "x is a C" when C is a kind of D
-(`app/lib/candidates.mjs` writes its rule applications). Her seed has no class with a broader class, so tab 1 is hers
-screen for screen; a class added on tabs 2-3 or in OWL (`rdfs:subClassOf` between two of the ontology's own classes,
-read by `ontology_owl`) brings it in. The town says it in `ERBFields` (`Individuals.IsAssertedStudent` is a type field
-of the class Student, SubClassOf Person), which reaches the town's OWL and its open-world reading (the case "A kind of
-a kind"), not her page: Student is not one of her classes.
+(`app/lib/candidates.mjs` writes its rule applications). Student is a kind of Person (`Things` Student, `SubClassOf`
+Person); a class added on tabs 2-3 or in OWL (`rdfs:subClassOf` between two of the ontology's own classes, read by
+`ontology_owl`) brings in more. The town mirrors the rule: `Reasoning.SubclassIsOn`, `Individuals.IsPersonBySubclass`,
+FactPatterns `rule:subclass` and `concluded:isA:Person`; its `ERBFields` say `Individuals.IsAssertedStudent` is a type
+field of the class Student, SubClassOf Person.
+
+**Student, not Person, is what the Domain and range rule concludes (owner, 2026-12-04).** Her page's rule concludes
+that whoever attends, or has a grade level or a role, is a Person; this rebuild's concludes Student ("on OUR end we
+want to just BASICALLY search/replace person<->student - since that just tells the story better"), and Person is
+only stated (or concluded from Student by the Subclass rule). `Properties.DomainClass` of attends, hasGradeLevel and
+hasRole is Student; tab 1's footer says so (`PageTexts` footer-swap). Every test that checks against her LIVE page
+makes the same swap on our side before comparing, in one helper per language: `withStudentDomain` in
+`testing/her-app/lib.mjs` (her script) and `her_turtle_as_rebuilt` in `../../scripts/tests/test_ontology_owl.py`
+(her Turtle model). Never compare with her page without it, and never put Person back as the domain. In the town,
+the range check's SHACL shape targets the domain class, and nobody is stated a Student, so the case "A school nobody
+said was a school" says Stan is one first.
 
 **Drag and drop on tab 4's graph.** Drop one person on another and pick what links them (a link pattern of
 `FactPatterns`); click a stated link to change it or take it away. Each is a `town.edit`, stated as her facts.

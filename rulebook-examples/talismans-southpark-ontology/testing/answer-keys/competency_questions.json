@@ -1,0 +1,90 @@
+[
+  {
+    "competency_question_id": "cq-01",
+    "question": "Is Stan a child of Randy?",
+    "subject": "Stan",
+    "property": "isChildOf",
+    "object": "Randy",
+    "expected": "holds",
+    "rules_on": "inverse",
+    "source": "The inverse rule: a parent link read the other way.",
+    "sort_order": 1
+  },
+  {
+    "competency_question_id": "cq-02",
+    "question": "Is Sharon Randy's spouse?",
+    "subject": "Sharon",
+    "property": "isSpouseOf",
+    "object": "Randy",
+    "expected": "holds",
+    "rules_on": "symmetric",
+    "source": "The symmetric rule: a marriage holds both ways.",
+    "sort_order": 2
+  },
+  {
+    "competency_question_id": "cq-03",
+    "question": "Is Kyle Stan's friend?",
+    "subject": "Kyle",
+    "property": "isFriendOf",
+    "object": "Stan",
+    "expected": "holds",
+    "rules_on": "symmetric",
+    "source": "The symmetric rule: a friendship holds both ways.",
+    "sort_order": 3
+  },
+  {
+    "competency_question_id": "cq-04",
+    "question": "Is Marvin Stan's grandparent?",
+    "subject": "Marvin",
+    "property": "isGrandparentOf",
+    "object": "Stan",
+    "expected": "holds",
+    "rules_on": "chain",
+    "source": "The property chain: a parent of a parent is a grandparent.",
+    "sort_order": 4
+  },
+  {
+    "competency_question_id": "cq-05",
+    "question": "Is South Park Elementary a school?",
+    "subject": "SouthParkElementary",
+    "property": "isA",
+    "object": "School",
+    "expected": "holds",
+    "rules_on": "domain",
+    "source": "Domain and range: what Stan attends is a school.",
+    "sort_order": 5
+  },
+  {
+    "competency_question_id": "cq-06",
+    "question": "Is Randy Stan's spouse?",
+    "subject": "Randy",
+    "property": "isSpouseOf",
+    "object": "Stan",
+    "expected": "does-not-hold",
+    "rules_on": "disjoint",
+    "source": "Disjoint properties: no one is both the parent and the spouse of the same person, and Randy is Stan's parent.",
+    "sort_order": 6
+  },
+  {
+    "competency_question_id": "cq-07",
+    "question": "Is Marvin Randy's spouse?",
+    "subject": "Marvin",
+    "property": "isSpouseOf",
+    "object": "Randy",
+    "expected": "does-not-hold",
+    "rules_on": "disjoint",
+    "source": "Disjoint properties: Marvin is Randy's parent, so he is not his spouse.",
+    "sort_order": 7
+  },
+  {
+    "competency_question_id": "cq-08",
+    "question": "Is Sharon Stan's parent?",
+    "subject": "Sharon",
+    "property": "isParentOf",
+    "object": "Stan",
+    "expected": "not-known",
+    "rules_on": "inverse,symmetric,chain,domain,disjoint",
+    "source": "The open world: nothing says she is, and nothing says she is not; with every rule on, the answer stays unknown.",
+    "sort_order": 8
+  }
+]

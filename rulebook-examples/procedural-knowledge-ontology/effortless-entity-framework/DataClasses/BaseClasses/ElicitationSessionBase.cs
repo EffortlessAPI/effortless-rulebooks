@@ -31,7 +31,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), __r => F.Of(__r.EvaluationContextId)))); set { }
         }
 
         // Formula DaysSinceElicited (rulebook: =DATETIME_DIFF({{AsOfInstant}}, {{EndedAt}}, "days"))
@@ -52,7 +52,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? PractitionerIsStillEngaged
         {
-            get => F.AsBool(F.Memo(this, "PractitionerIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.PractitionerAgent), __r => F.Of(__r.IsStillEngaged)))); set { }
+            get => F.AsBool(F.Memo(this, "PractitionerIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.PractitionerAgent), __r => F.Of(__r.IsStillEngaged), __r => F.Of(__r.AgentId)))); set { }
         }
 
         // Formula ValidFragmentsProduced (rulebook: =COUNTIFS(KnowledgeFragments!{{ValidFragmentSessionKey}}, {{ElicitationSessionId}}))
@@ -190,7 +190,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? MethodFamily
         {
-            get => F.AsString(F.Memo(this, "MethodFamily", () => F.Lookup<KnowledgeMethod>(this, "KnowledgeMethods", "KnowledgeMethodId", __c => __c.KnowledgeMethods, __r => F.Of(__r.KnowledgeMethodId), F.Of(this.Method), __r => F.Of(__r.MethodFamily)))); set { }
+            get => F.AsString(F.Memo(this, "MethodFamily", () => F.Lookup<KnowledgeMethod>(this, "KnowledgeMethods", "KnowledgeMethodId", __c => __c.KnowledgeMethods, __r => F.Of(__r.KnowledgeMethodId), F.Of(this.Method), __r => F.Of(__r.MethodFamily), __r => F.Of(__r.KnowledgeMethodId)))); set { }
         }
 
         // Formula FacilitatorKnowledgeEngineerRoleCount (rulebook: =COUNTIFS(Roles!{{CurrentAgent}}, {{FacilitatorAgent}}, Roles!{{RoleId}}, "knowledge-engineer"))

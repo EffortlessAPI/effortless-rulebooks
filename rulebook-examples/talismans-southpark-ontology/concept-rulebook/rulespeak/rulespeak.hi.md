@@ -24,7 +24,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |---|---|---|
 | Marvin | 1 | — |
 | Randy | 2 | — |
-| Sharon | 3 | — |
+| Stan | 3 | — |
 
 </details>
 
@@ -33,15 +33,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | एक परिभाषित विशेषता। | _The individual's row in Things._ |
 | Is Asserted | तब सत्य, जब एक खाली स्ट्रिंग। | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
-| has Grade Level | एक परिभाषित विशेषता। | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Role | एक परिभाषित विशेषता। | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Is Asserted | has Grade Level | has Role |
-|---|---|---|
-| true | 4 | Student |
+| Is Asserted |
+|---|
+| true |
 
 </details>
 
@@ -57,6 +55,23 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+
+</details>
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | एक परिभाषित विशेषता। | _The individual's row in Things._ |
+| Is Asserted | तब सत्य, जब एक खाली स्ट्रिंग। | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Grade Level | एक परिभाषित विशेषता। | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Role | एक परिभाषित विशेषता। | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>उदाहरण डेटा</summary>
+
+| Is Asserted | has Grade Level | has Role |
+|---|---|---|
+| false | 4 | Student |
 
 </details>
 
@@ -221,11 +236,12 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 - **thing** एक **portrait** का संदर्भ दे सकता है
 - **person** ठीक एक **thing** का संदर्भ देता है
 - **school** ठीक एक **thing** का संदर्भ देता है
+- **student** ठीक एक **thing** का संदर्भ देता है
 - **is parent of** ठीक एक **thing** का संदर्भ देता है
 - **is child of** ठीक एक **thing** का संदर्भ देता है
 - **is spouse of** ठीक एक **thing** का संदर्भ देता है
 - **is friend of** ठीक एक **thing** का संदर्भ देता है
-- **attend** ठीक एक **person** का संदर्भ देता है
+- **attend** ठीक एक **student** का संदर्भ देता है
 - **attend** ठीक एक **school** का संदर्भ देता है
 - **has age** ठीक एक **thing** का संदर्भ देता है
 - **is grandparent of** ठीक एक **thing** का संदर्भ देता है
@@ -248,6 +264,8 @@ _प्रवर्तनकारी नियम बताते हैं क
 - person को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।
 - school को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - school को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।
+- student को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- student को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।
 - is parent of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is parent of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is child of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
@@ -256,7 +274,7 @@ _प्रवर्तनकारी नियम बताते हैं क
 - is spouse of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is friend of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is friend of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
-- attend को अपने “subject” के रूप में ठीक एक “person” का संदर्भ देना **अनिवार्य** है।
+- attend को अपने “subject” के रूप में ठीक एक “student” का संदर्भ देना **अनिवार्य** है।
 - attend को अपने “object” के रूप में ठीक एक “school” का संदर्भ देना **अनिवार्य** है।
 - has age को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - has age को value रखना **अनिवार्य** है।

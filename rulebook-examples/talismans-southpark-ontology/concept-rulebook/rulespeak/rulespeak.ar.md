@@ -23,7 +23,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |---|---|---|
 | Marvin | 1 | — |
 | Randy | 2 | — |
-| Sharon | 3 | — |
+| Stan | 3 | — |
 
 </details>
 
@@ -32,15 +32,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | سمة معرّفة. | _The individual's row in Things._ |
 | Is Asserted | صحيح إذا تحقق أنّ نص فارغ. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
-| has Grade Level | سمة معرّفة. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Role | سمة معرّفة. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Is Asserted | has Grade Level | has Role |
-|---|---|---|
-| true | 4 | Student |
+| Is Asserted |
+|---|
+| true |
 
 </details>
 
@@ -56,6 +54,23 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | سمة معرّفة. | _The individual's row in Things._ |
+| Is Asserted | صحيح إذا تحقق أنّ نص فارغ. | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Grade Level | سمة معرّفة. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Role | سمة معرّفة. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Is Asserted | has Grade Level | has Role |
+|---|---|---|
+| false | 4 | Student |
 
 </details>
 
@@ -220,11 +235,12 @@ _ƒ تدل على عمود محسوب._
 - كل سجل «**thing**» يجوز أن يشير إلى سجل «**portrait**» واحد
 - كل سجل «**person**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**school**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**student**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**is parent of**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**is child of**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**is spouse of**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**is friend of**» يشير إلى سجل «**thing**» واحد فقط
-- كل سجل «**attend**» يشير إلى سجل «**person**» واحد فقط
+- كل سجل «**attend**» يشير إلى سجل «**student**» واحد فقط
 - كل سجل «**attend**» يشير إلى سجل «**school**» واحد فقط
 - كل سجل «**has age**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**is grandparent of**» يشير إلى سجل «**thing**» واحد فقط
@@ -247,6 +263,8 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - في كل سجل «person»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted».
 - **يجب أن** يشير كل سجل «school» إلى سجل «thing» واحد فقط.
 - في كل سجل «school»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted».
+- **يجب أن** يشير كل سجل «student» إلى سجل «thing» واحد فقط.
+- في كل سجل «student»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted».
 - **يجب أن** يشير كل سجل «is parent of» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «is parent of» إلى سجل «thing» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «is child of» إلى سجل «thing» واحد فقط عبر حقل «subject».
@@ -255,7 +273,7 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - **يجب أن** يشير كل سجل «is spouse of» إلى سجل «thing» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «is friend of» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «is friend of» إلى سجل «thing» واحد فقط عبر حقل «object».
-- **يجب أن** يشير كل سجل «attend» إلى سجل «person» واحد فقط عبر حقل «subject».
+- **يجب أن** يشير كل سجل «attend» إلى سجل «student» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «attend» إلى سجل «school» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «has age» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - في كل سجل «has age»، **يجب أن** تُحدّد قيمة حقل «value».

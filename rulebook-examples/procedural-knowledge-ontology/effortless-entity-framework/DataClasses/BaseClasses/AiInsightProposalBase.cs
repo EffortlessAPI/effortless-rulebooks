@@ -31,7 +31,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? TargetCreatorKind
         {
-            get => F.AsString(F.Memo(this, "TargetCreatorKind", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.TargetProcedureVersion), __r => F.Of(__r.CreatedByAgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "TargetCreatorKind", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.TargetProcedureVersion), __r => F.Of(__r.CreatedByAgentKind), __r => F.Of(__r.ProcedureVersionId)))); set { }
         }
 
         // Formula IsUnvalidatedOrStrandedInsight (rulebook: =OR(AND({{FoldedIntoChangeRequest}} <> "", {{ValidatedByAgent}} = ""), AND({{ValidationVerdict}} = "Valid", {{FoldedIntoChangeRequest}} = "")))

@@ -61,7 +61,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), __r => F.Of(__r.EvaluationContextId)))); set { }
         }
 
         // Formula DaysOpen (rulebook: =IF({{IsOpen}}, DATETIME_DIFF({{AsOfInstant}}, {{IdentifiedAt}}, "days"), 0))
@@ -89,14 +89,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? OwnerAgent
         {
-            get => F.AsString(F.Memo(this, "OwnerAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.CurrentAgent)))); set { }
+            get => F.AsString(F.Memo(this, "OwnerAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.CurrentAgent), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula OwnerIsStillEngaged (rulebook: =INDEX(Agents!{{IsStillEngaged}}, MATCH({{OwnerAgent}}, Agents!{{AgentId}}, 0)))
         [NotMapped]
         public bool? OwnerIsStillEngaged
         {
-            get => F.AsBool(F.Memo(this, "OwnerIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.OwnerAgent), __r => F.Of(__r.IsStillEngaged)))); set { }
+            get => F.AsBool(F.Memo(this, "OwnerIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.OwnerAgent), __r => F.Of(__r.IsStillEngaged), __r => F.Of(__r.AgentId)))); set { }
         }
 
         // Formula HasResolutionPlan (rulebook: ={{ResolutionPlan}} <> "")
@@ -124,7 +124,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? OwnerRoleIsVacated
         {
-            get => F.AsBool(F.Memo(this, "OwnerRoleIsVacated", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.IsVacatedRole)))); set { }
+            get => F.AsBool(F.Memo(this, "OwnerRoleIsVacated", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.IsVacatedRole), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula IsOwnerlessOpenGap (rulebook: =AND({{IsOpen}}, {{OwnerRoleIsVacated}}))
@@ -170,21 +170,21 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? OwnerOrganization
         {
-            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.OwnerOrganization)))); set { }
+            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.OwnerOrganization), __r => F.Of(__r.ProcedureVersionId)))); set { }
         }
 
         // Formula AnsweringChangeTitle (rulebook: =INDEX(ModelChangeRequests!{{Title}}, MATCH({{AnsweredByModelChangeRequest}}, ModelChangeRequests!{{ModelChangeRequestId}}, 0)))
         [NotMapped]
         public string? AnsweringChangeTitle
         {
-            get => F.AsString(F.Memo(this, "AnsweringChangeTitle", () => F.Lookup<ModelChangeRequest>(this, "ModelChangeRequests", "ModelChangeRequestId", __c => __c.ModelChangeRequests, __r => F.Of(__r.ModelChangeRequestId), F.Of(this.AnsweredByModelChangeRequest), __r => F.Of(__r.Title)))); set { }
+            get => F.AsString(F.Memo(this, "AnsweringChangeTitle", () => F.Lookup<ModelChangeRequest>(this, "ModelChangeRequests", "ModelChangeRequestId", __c => __c.ModelChangeRequests, __r => F.Of(__r.ModelChangeRequestId), F.Of(this.AnsweredByModelChangeRequest), __r => F.Of(__r.Title), __r => F.Of(__r.ModelChangeRequestId)))); set { }
         }
 
         // Formula AnsweringChangeStatus (rulebook: =INDEX(ModelChangeRequests!{{Status}}, MATCH({{AnsweredByModelChangeRequest}}, ModelChangeRequests!{{ModelChangeRequestId}}, 0)))
         [NotMapped]
         public string? AnsweringChangeStatus
         {
-            get => F.AsString(F.Memo(this, "AnsweringChangeStatus", () => F.Lookup<ModelChangeRequest>(this, "ModelChangeRequests", "ModelChangeRequestId", __c => __c.ModelChangeRequests, __r => F.Of(__r.ModelChangeRequestId), F.Of(this.AnsweredByModelChangeRequest), __r => F.Of(__r.Status)))); set { }
+            get => F.AsString(F.Memo(this, "AnsweringChangeStatus", () => F.Lookup<ModelChangeRequest>(this, "ModelChangeRequests", "ModelChangeRequestId", __c => __c.ModelChangeRequests, __r => F.Of(__r.ModelChangeRequestId), F.Of(this.AnsweredByModelChangeRequest), __r => F.Of(__r.Status), __r => F.Of(__r.ModelChangeRequestId)))); set { }
         }
 
 

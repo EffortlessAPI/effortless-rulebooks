@@ -200,10 +200,6 @@ export interface PersonRow {
   thing: string;
   /** True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand. */
   is_asserted: boolean;
-  /** has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row. */
-  has_grade_level: number | null;
-  /** has role: the one current value. A property of the ontology; its other attributes are its ERBFields row. */
-  has_role: string | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -211,8 +207,6 @@ const personFieldTypes: Record<string, FieldType> = {
   person_id: "string",
   thing: "string",
   is_asserted: "bool",
-  has_grade_level: "*int",
-  has_role: "*string",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -255,6 +249,44 @@ export function computeSchool(tc: SchoolRow): SchoolRow {
 /** Reads School rows from a JSON array file. */
 export function loadSchoolRows(file: string): SchoolRow[] {
   return loadRows(file, { fields: schoolFieldTypes }) as unknown as SchoolRow[];
+}
+
+// =============================================================================
+// STUDENT TABLE
+// The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.
+// =============================================================================
+
+/** A row in the Student table. */
+export interface StudentRow {
+  /** The individual (its ThingId). */
+  student_id: string;
+  /** The individual's row in Things. */
+  thing: string;
+  /** True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand. */
+  is_asserted: boolean;
+  /** has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row. */
+  has_grade_level: number | null;
+  /** has role: the one current value. A property of the ontology; its other attributes are its ERBFields row. */
+  has_role: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const studentFieldTypes: Record<string, FieldType> = {
+  student_id: "string",
+  thing: "string",
+  is_asserted: "bool",
+  has_grade_level: "*int",
+  has_role: "*string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeStudent(tc: StudentRow): StudentRow {
+  return tc;
+}
+
+/** Reads Student rows from a JSON array file. */
+export function loadStudentRows(file: string): StudentRow[] {
+  return loadRows(file, { fields: studentFieldTypes }) as unknown as StudentRow[];
 }
 
 // =============================================================================
@@ -777,8 +809,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Person", file: "person", rulebookRows: 1, fields: personFieldTypes,
-    columns: { person_id: "PersonId", thing: "Thing", is_asserted: "IsAsserted", has_grade_level: "hasGradeLevel", has_role: "hasRole" },
-    stored: ["person_id", "thing", "is_asserted", "has_grade_level", "has_role"],
+    columns: { person_id: "PersonId", thing: "Thing", is_asserted: "IsAsserted" },
+    stored: ["person_id", "thing", "is_asserted"],
     compute: (row: any) => computePerson(row as PersonRow),
     calcs: [],
     lookups: [],
@@ -787,6 +819,13 @@ export const erbTables: TableSpec[] = [
     columns: { school_id: "SchoolId", thing: "Thing", is_asserted: "IsAsserted" },
     stored: ["school_id", "thing", "is_asserted"],
     compute: (row: any) => computeSchool(row as SchoolRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "Student", file: "student", rulebookRows: 1, fields: studentFieldTypes,
+    columns: { student_id: "StudentId", thing: "Thing", is_asserted: "IsAsserted", has_grade_level: "hasGradeLevel", has_role: "hasRole" },
+    stored: ["student_id", "thing", "is_asserted", "has_grade_level", "has_role"],
+    compute: (row: any) => computeStudent(row as StudentRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
@@ -854,14 +893,14 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["display_name"], run: (tc: any) => calcGuard(tc, portraitsFieldTypes, "name", () => { tc.name = calcPortraitsName(tc as PortraitsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "ERBTables", file: "erb_tables", rulebookRows: 14, fields: eRBTablesFieldTypes,
+  { name: "ERBTables", file: "erb_tables", rulebookRows: 15, fields: eRBTablesFieldTypes,
     columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", sub_class_of: "SubClassOf", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
     stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "sub_class_of", "is_user_addable", "is_symmetric", "is_transitive", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "ERBFields", file: "erb_fields", rulebookRows: 92, fields: eRBFieldsFieldTypes,
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 95, fields: eRBFieldsFieldTypes,
     columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
     stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),

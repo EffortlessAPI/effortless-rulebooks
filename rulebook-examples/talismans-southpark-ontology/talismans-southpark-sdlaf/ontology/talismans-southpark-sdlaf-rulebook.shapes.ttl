@@ -26,7 +26,7 @@
     ] .
 
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-attends> a sh:NodeShape ;
-    sh:targetClass explainer:Person ;
+    sh:targetClass southpark:Student ;
     sh:property [
         sh:path explainer:attends ;
         sh:class explainer:School ;
@@ -34,7 +34,7 @@
     ] .
 
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-hasGradeLevel> a sh:NodeShape ;
-    sh:targetClass explainer:Person ;
+    sh:targetClass southpark:Student ;
     sh:property [
         sh:path explainer:hasGradeLevel ;
         sh:datatype xsd:integer ;
@@ -47,7 +47,7 @@
     ] .
 
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-hasRole> a sh:NodeShape ;
-    sh:targetClass explainer:Person ;
+    sh:targetClass southpark:Student ;
     sh:property [
         sh:path explainer:hasRole ;
         sh:datatype xsd:string ;
@@ -129,6 +129,14 @@
         sh:path southpark:Individuals_DomainRangeIsOn ;
         sh:datatype xsd:boolean ;
         sh:message "Individuals domain range is on must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_SubclassIsOn> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_SubclassIsOn ;
+    sh:property [
+        sh:path southpark:Individuals_SubclassIsOn ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals subclass is on must hold a value of type xsd:boolean"
     ] .
 
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_HasAge> a sh:NodeShape ;
@@ -259,20 +267,44 @@
         sh:message "Individuals student count must hold a value of type xsd:integer"
     ] .
 
-<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_HasPersonEvidence> a sh:NodeShape ;
-    sh:targetSubjectsOf southpark:Individuals_HasPersonEvidence ;
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_HasStudentEvidence> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_HasStudentEvidence ;
     sh:property [
-        sh:path southpark:Individuals_HasPersonEvidence ;
+        sh:path southpark:Individuals_HasStudentEvidence ;
         sh:datatype xsd:boolean ;
-        sh:message "Individuals has person evidence must hold a value of type xsd:boolean"
+        sh:message "Individuals has student evidence must hold a value of type xsd:boolean"
     ] .
 
-<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsPersonByDomain> a sh:NodeShape ;
-    sh:targetSubjectsOf southpark:Individuals_IsPersonByDomain ;
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsStudentByDomain> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_IsStudentByDomain ;
     sh:property [
-        sh:path southpark:Individuals_IsPersonByDomain ;
+        sh:path southpark:Individuals_IsStudentByDomain ;
         sh:datatype xsd:boolean ;
-        sh:message "Individuals is person by domain must hold a value of type xsd:boolean"
+        sh:message "Individuals is student by domain must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsStudent> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_IsStudent ;
+    sh:property [
+        sh:path southpark:Individuals_IsStudent ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals is student must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsStudentConcluded> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_IsStudentConcluded ;
+    sh:property [
+        sh:path southpark:Individuals_IsStudentConcluded ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals is student concluded must hold a value of type xsd:boolean"
+    ] .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsPersonBySubclass> a sh:NodeShape ;
+    sh:targetSubjectsOf southpark:Individuals_IsPersonBySubclass ;
+    sh:property [
+        sh:path southpark:Individuals_IsPersonBySubclass ;
+        sh:datatype xsd:boolean ;
+        sh:message "Individuals is person by subclass must hold a value of type xsd:boolean"
     ] .
 
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsPerson> a sh:NodeShape ;
@@ -467,14 +499,6 @@
         sh:message "Individuals attends big school must hold a value of type xsd:boolean"
     ] .
 
-<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsStudent> a sh:NodeShape ;
-    sh:targetSubjectsOf southpark:Individuals_IsStudent ;
-    sh:property [
-        sh:path southpark:Individuals_IsStudent ;
-        sh:datatype xsd:boolean ;
-        sh:message "Individuals is student must hold a value of type xsd:boolean"
-    ] .
-
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_IsPersonAndSchool> a sh:NodeShape ;
     sh:targetSubjectsOf southpark:Individuals_IsPersonAndSchool ;
     sh:property [
@@ -500,11 +524,11 @@
     <http://www.w3.org/ns/shacl#targetNode> <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark> ;
     <http://www.w3.org/ns/shacl#order> -2 ;
     <http://www.w3.org/ns/shacl#rule> [ a <http://www.w3.org/ns/shacl#SPARQLRule> ; <http://www.w3.org/ns/shacl#order> -2 ;
-        <http://www.w3.org/ns/shacl#construct> "CONSTRUCT { ?row <https://effortlessapi.com/ns/erb#key> ?key . } WHERE { VALUES (?row ?key) { (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Marvin> \"Marvin\") (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Randy> \"Randy\") (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Sharon> \"Sharon\") (<https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan> \"Stan\") (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Shelly> \"Shelly\") (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Kyle> \"Kyle\") (<https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#SouthParkElementary> \"SouthParkElementary\") } }" ] .
+        <http://www.w3.org/ns/shacl#construct> "CONSTRUCT { ?row <https://effortlessapi.com/ns/erb#key> ?key . } WHERE { VALUES (?row ?key) { (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Marvin> \"Marvin\") (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Randy> \"Randy\") (<https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan> \"Stan\") (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Sharon> \"Sharon\") (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Shelly> \"Shelly\") (<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Kyle> \"Kyle\") (<https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#SouthParkElementary> \"SouthParkElementary\") } }" ] .
 
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-rows-Individuals> a <http://www.w3.org/ns/shacl#NodeShape> ;
     rdfs:comment "The rows of Individuals, a table of individuals with no class of its own, named so the formula rules of its fields find them (closed world: these rows, and no others)." ;
-    <http://www.w3.org/ns/shacl#targetNode> <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Marvin>, <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Randy>, <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Sharon>, <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan>, <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Shelly>, <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Kyle>, <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#SouthParkElementary> ;
+    <http://www.w3.org/ns/shacl#targetNode> <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Marvin>, <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Randy>, <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan>, <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Sharon>, <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Shelly>, <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#Kyle>, <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#SouthParkElementary> ;
     <http://www.w3.org/ns/shacl#order> -1 ;
     <http://www.w3.org/ns/shacl#rule> [ a <http://www.w3.org/ns/shacl#SPARQLRule> ; <http://www.w3.org/ns/shacl#order> -1 ;
         <http://www.w3.org/ns/shacl#construct> "CONSTRUCT { $this a <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#rulebook/rows/Individuals> . } WHERE { }" ] .

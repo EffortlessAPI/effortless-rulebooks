@@ -912,6 +912,25 @@ def _add_months(dt, months):
     return dt.replace(year=year, month=month, day=day)
 
 
+def erb_date(year, month, day):
+    """DATE(year, month, day): (MAKE_DATE(TRUNC(y), 1, 1) + (TRUNC(m) - 1) * INTERVAL
+    '1 month' + (TRUNC(d) - 1) * INTERVAL '1 day')::date. Each part is truncated toward
+    zero, and a month or day outside its range rolls over, as in Excel: DATE(2024, 13, 1)
+    is 2025-01-01 and DATE(2024, 3, 0) is 2024-02-29. A blank part, or one that is not a
+    number, makes the date blank (the oracle reads each part through its numeric guard)."""
+    parts = []
+    for value in (year, month, day):
+        if value is None or value == '':
+            return None
+        try:
+            number = _numeric(value, 'DATE')
+        except ValueError:
+            return None
+        parts.append(int(number))
+    y, m, d = parts
+    return _add_months(datetime.date(y, 1, 1), m - 1) + datetime.timedelta(days=d - 1)
+
+
 def erb_eomonth(value, months):
     """EOMONTH(x, n): (DATE_TRUNC('month', (x)::timestamp) + INTERVAL '1 month' *
     (n::integer + 1) - INTERVAL '1 day')::date."""
@@ -1215,6 +1234,12 @@ def compute_closure_relation(edges):
 # field): ">" & {{BidScore}}.
 
 
+def _is_blank_key(value):
+    """A blank MATCH key, or a blank match column, matches nothing: the oracle compares with =, and NULL = NULL
+    is never true."""
+    return value is None or value == ''
+
+
 class Dataset:
     def __init__(self, tables, closures):
         self.tables = tables
@@ -1246,9 +1271,9 @@ class Dataset:
             return
         try:
             index = {}
-            for target in self.table_rows(spec['target']):
+            for target in self.in_key_order(spec['target'], self.table_rows(spec['target'])):
                 pk = target.get(spec['match'])
-                if pk is not None:
+                if not _is_blank_key(pk) and pk not in index:
                     index[pk] = target.get(spec['return'])
         except Exception as exc:
             for record in rows:
@@ -1263,7 +1288,17 @@ class Dataset:
         key_field = spec['key']
         for record in rows:
             key = record.get(key_field)
-            record[field] = index[key] if key is not None and key in index else None
+            record[field] = index[key] if not _is_blank_key(key) and key in index else None
+
+    def in_key_order(self, file, rows):
+        """The rows of a table in the order of its primary key, byte order. MATCH on a column that is not the
+        key takes the first match in this order (docs/ERB-BUILD-PARAMETERS.md, fixed rules, 2026-12-03): the
+        oracle's ORDER BY key COLLATE "C" LIMIT 1. Until then the LAST row in file order won."""
+        table = self.by_file.get(file)
+        key = table.get('key') if table else None
+        if not key:
+            return rows
+        return sorted(rows, key=lambda r: (r.get(key) is None, str(r.get(key) if r.get(key) is not None else '')))
 
     # --- aggregations -------------------------------------------------------
 
@@ -1429,8 +1464,8 @@ def _compute_in_row_order(dataset, table, self_lookups, rows):
     dependency order within the pass, every row reads parents already computed
     in this same pass, so the whole chain settles at once.
 
-    A lookup resolves exactly as compute_lookup does — the LAST row whose match
-    field equals the key wins, and no match is blank — but
+    A lookup resolves exactly as compute_lookup does — the first row in key order
+    whose match field equals the key, and no match is blank — but
     against this pass's rows instead of the previous pass's. If the row-to-row
     references contain a genuine cycle there is no order: fall back to the
     table-wide computation against the previous pass, so the outer pass bound
@@ -1441,10 +1476,11 @@ def _compute_in_row_order(dataset, table, self_lookups, rows):
     resolved = []  # (spec, {match value: row index})
     for spec in self_lookups:
         index = {}
-        for i, r in enumerate(rows):
+        positions = {id(r): i for i, r in enumerate(rows)}
+        for r in dataset.in_key_order(table['file'], rows):
             pk = r.get(spec['match'])
-            if pk is not None:
-                index[pk] = i
+            if not _is_blank_key(pk) and pk not in index:
+                index[pk] = positions[id(r)]
         resolved.append((spec, index))
 
     parents = [[] for _ in range(n)]

@@ -35,7 +35,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? Release
         {
-            get => F.AsString(F.Memo(this, "Release", () => F.Lookup<ModelChangeRequest>(this, "ModelChangeRequests", "ModelChangeRequestId", __c => __c.ModelChangeRequests, __r => F.Of(__r.ModelChangeRequestId), F.Of(this.ModelChangeRequest), __r => F.Of(__r.TargetRelease)))); set { }
+            get => F.AsString(F.Memo(this, "Release", () => F.Lookup<ModelChangeRequest>(this, "ModelChangeRequests", "ModelChangeRequestId", __c => __c.ModelChangeRequests, __r => F.Of(__r.ModelChangeRequestId), F.Of(this.ModelChangeRequest), __r => F.Of(__r.TargetRelease), __r => F.Of(__r.ModelChangeRequestId)))); set { }
         }
 
         // Formula ExpectedChainCount (rulebook: =COUNTIFS(ExpectedInferenceChecks!{{ChangeValidationRun}}, {{ChangeValidationRunId}}))

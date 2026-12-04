@@ -48,6 +48,31 @@ RETURNS TEXT AS $$
               ELSE n::text END;
 $$ LANGUAGE sql IMMUTABLE;
 
+-- The calendar date of a value in erbTimezone (DAYS). NULL in, NULL out.
+CREATE OR REPLACE FUNCTION erb_calendar_date(d DATE)
+RETURNS DATE AS $$
+  SELECT d;
+$$ LANGUAGE sql IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION erb_calendar_date(ts TIMESTAMPTZ)
+RETURNS DATE AS $$
+  SELECT (ts AT TIME ZONE 'UTC')::date;
+$$ LANGUAGE sql IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION erb_calendar_date(ts TIMESTAMP)
+RETURNS DATE AS $$
+  SELECT ts::date;
+$$ LANGUAGE sql IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION erb_calendar_date(t TEXT)
+RETURNS DATE AS $$
+  SELECT CASE
+    WHEN NULLIF(btrim(t), '') IS NULL THEN NULL
+    WHEN btrim(t) ~ '^\d{4}-\d{2}-\d{2}$' THEN btrim(t)::date
+    WHEN btrim(t) ~ '^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?\s*(Z|z|[+-]\d{2}(:?\d{2})?)$' THEN (btrim(t)::timestamptz AT TIME ZONE 'UTC')::date
+    ELSE btrim(t)::timestamp::date END;
+$$ LANGUAGE sql STABLE;
+
 -- TEXT(value, date format): docs/ERB-TEXT-FUNCTION.md. fmt is a TO_CHAR pattern the
 -- translator built from the checked format. Dates format in erbTimezone.
 CREATE OR REPLACE FUNCTION erb_text_date(ts TIMESTAMPTZ, fmt TEXT)
@@ -5149,7 +5174,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_citations_days_until_response_due(p_citation_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (((calc_citations_response_due_date(p_citation_id))::date - ((SELECT as_of_date::timestamptz FROM citations WHERE citation_id = p_citation_id))::date))::integer;
+  SELECT (((erb_calendar_date(calc_citations_response_due_date(p_citation_id)) - erb_calendar_date(((SELECT as_of_date::timestamptz FROM citations WHERE citation_id = p_citation_id))::date)))::integer)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_citations_is_response_overdue

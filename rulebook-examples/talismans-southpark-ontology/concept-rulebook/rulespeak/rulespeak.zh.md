@@ -23,7 +23,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |---|---|---|
 | Marvin | 1 | — |
 | Randy | 2 | — |
-| Sharon | 3 | — |
+| Stan | 3 | — |
 
 </details>
 
@@ -32,15 +32,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | 一个已定义的属性。 | _The individual's row in Things._ |
 | Is Asserted | 当空字符串时为真。 | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
-| has Grade Level | 一个已定义的属性。 | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Role | 一个已定义的属性。 | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Is Asserted | has Grade Level | has Role |
-|---|---|---|
-| true | 4 | Student |
+| Is Asserted |
+|---|
+| true |
 
 </details>
 
@@ -56,6 +54,23 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | 一个已定义的属性。 | _The individual's row in Things._ |
+| Is Asserted | 当空字符串时为真。 | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Grade Level | 一个已定义的属性。 | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Role | 一个已定义的属性。 | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Is Asserted | has Grade Level | has Role |
+|---|---|---|
+| false | 4 | Student |
 
 </details>
 
@@ -220,11 +235,12 @@ _ƒ 表示计算列。_
 - **thing**可引用一个**portrait**
 - **person**恰好引用一个**thing**
 - **school**恰好引用一个**thing**
+- **student**恰好引用一个**thing**
 - **is parent of**恰好引用一个**thing**
 - **is child of**恰好引用一个**thing**
 - **is spouse of**恰好引用一个**thing**
 - **is friend of**恰好引用一个**thing**
-- **attend**恰好引用一个**person**
+- **attend**恰好引用一个**student**
 - **attend**恰好引用一个**school**
 - **has age**恰好引用一个**thing**
 - **is grandparent of**恰好引用一个**thing**
@@ -246,6 +262,8 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - person**必须**记录其是“Asserted”与否。
 - school**必须**恰好引用一个“thing”。
 - school**必须**记录其是“Asserted”与否。
+- student**必须**恰好引用一个“thing”。
+- student**必须**记录其是“Asserted”与否。
 - is parent of**必须**恰好引用一个“thing”作为其subject。
 - is parent of**必须**恰好引用一个“thing”作为其object。
 - is child of**必须**恰好引用一个“thing”作为其subject。
@@ -254,7 +272,7 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - is spouse of**必须**恰好引用一个“thing”作为其object。
 - is friend of**必须**恰好引用一个“thing”作为其subject。
 - is friend of**必须**恰好引用一个“thing”作为其object。
-- attend**必须**恰好引用一个“person”作为其subject。
+- attend**必须**恰好引用一个“student”作为其subject。
 - attend**必须**恰好引用一个“school”作为其object。
 - has age**必须**恰好引用一个“thing”作为其subject。
 - has age**必须**具有value。

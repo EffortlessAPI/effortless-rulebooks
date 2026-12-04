@@ -29,7 +29,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), __r => F.Of(__r.EvaluationContextId)))); set { }
         }
 
         public bool? DeprecatedBySource { get; set; }
@@ -41,28 +41,28 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? RehomedTermSameAs
         {
-            get => F.AsString(F.Memo(this, "RehomedTermSameAs", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.RehomedAsTerm), __r => F.Of(__r.SameAsIri)))); set { }
+            get => F.AsString(F.Memo(this, "RehomedTermSameAs", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.RehomedAsTerm), __r => F.Of(__r.SameAsIri), __r => F.Of(__r.VocabularyTermId)))); set { }
         }
 
         // Formula RehomedTermNamespace (rulebook: =INDEX(VocabularyTerms!{{NamespaceIri}}, MATCH({{RehomedAsTerm}}, VocabularyTerms!{{VocabularyTermId}}, 0)))
         [NotMapped]
         public string? RehomedTermNamespace
         {
-            get => F.AsString(F.Memo(this, "RehomedTermNamespace", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.RehomedAsTerm), __r => F.Of(__r.NamespaceIri)))); set { }
+            get => F.AsString(F.Memo(this, "RehomedTermNamespace", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.RehomedAsTerm), __r => F.Of(__r.NamespaceIri), __r => F.Of(__r.VocabularyTermId)))); set { }
         }
 
         // Formula RehomedTermReleaseIssuedAt (rulebook: =INDEX(VocabularyTerms!{{IntroducedReleaseIssuedAt}}, MATCH({{RehomedAsTerm}}, VocabularyTerms!{{VocabularyTermId}}, 0)))
         [NotMapped]
         public DateTimeOffset? RehomedTermReleaseIssuedAt
         {
-            get => F.AsDateTime(F.Memo(this, "RehomedTermReleaseIssuedAt", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.RehomedAsTerm), __r => F.Of(__r.IntroducedReleaseIssuedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "RehomedTermReleaseIssuedAt", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.RehomedAsTerm), __r => F.Of(__r.IntroducedReleaseIssuedAt), __r => F.Of(__r.VocabularyTermId)))); set { }
         }
 
         // Formula ProfileNamespaceIri (rulebook: =INDEX(OntologyProfiles!{{NamespaceIri}}, MATCH({{OntologyProfile}}, OntologyProfiles!{{OntologyProfileId}}, 0)))
         [NotMapped]
         public string? ProfileNamespaceIri
         {
-            get => F.AsString(F.Memo(this, "ProfileNamespaceIri", () => F.Lookup<OntologyProfile>(this, "OntologyProfiles", "OntologyProfileId", __c => __c.OntologyProfiles, __r => F.Of(__r.OntologyProfileId), F.Of(this.OntologyProfile), __r => F.Of(__r.NamespaceIri)))); set { }
+            get => F.AsString(F.Memo(this, "ProfileNamespaceIri", () => F.Lookup<OntologyProfile>(this, "OntologyProfiles", "OntologyProfileId", __c => __c.OntologyProfiles, __r => F.Of(__r.OntologyProfileId), F.Of(this.OntologyProfile), __r => F.Of(__r.NamespaceIri), __r => F.Of(__r.OntologyProfileId)))); set { }
         }
 
         // Formula DaysSinceDeprecated (rulebook: =IF({{DeprecatedAt}} = "", 0, DATETIME_DIFF({{AsOfInstant}}, {{DeprecatedAt}}, "days")))

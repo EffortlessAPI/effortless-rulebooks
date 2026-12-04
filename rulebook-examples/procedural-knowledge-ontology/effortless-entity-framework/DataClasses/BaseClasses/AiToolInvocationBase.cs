@@ -29,7 +29,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ExecutedStep
         {
-            get => F.AsString(F.Memo(this, "ExecutedStep", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step)))); set { }
+            get => F.AsString(F.Memo(this, "ExecutedStep", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step), __r => F.Of(__r.StepExecutionId)))); set { }
         }
 
         // Formula DeclaredFunctionCount (rulebook: =COUNTIFS(StepFunctions!{{Step}}, {{ExecutedStep}}, StepFunctions!{{Function}}, {{Function}}))
@@ -50,7 +50,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? DeclaredInputCount
         {
-            get => F.AsInt(F.Memo(this, "DeclaredInputCount", () => F.Integer(F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.StepInputVariableCount))))); set { }
+            get => F.AsInt(F.Memo(this, "DeclaredInputCount", () => F.Integer(F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.StepInputVariableCount), __r => F.Of(__r.StepExecutionId))))); set { }
         }
 
         // Formula ActedWithoutDeclaredContext (rulebook: =AND({{DeclaredInputCount}} > 0, {{SuppliedInputCount}} < {{DeclaredInputCount}}))

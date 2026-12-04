@@ -1783,6 +1783,51 @@
            PERFORM RT-R-TMP
            PERFORM RT-PUSH-R
            .
+       RT-DATE.
+      *>   DATE(year, month, day), as erb_runtime.ts erbDate: each part is
+      *>   truncated toward zero and a month or day out of range rolls over
+      *>   (DATE(2024,13,1) = 2025-01-01, DATE(2024,3,0) = 2024-02-29). A
+      *>   blank part, or one that is not a number, gives blank. Pushes the
+      *>   date as "YYYY-MM-DD".
+           PERFORM RT-POP-C
+           PERFORM RT-POP-B
+           PERFORM RT-POP-A
+           PERFORM RT-TONUM-A
+           IF WS-OK = 0 PERFORM RT-PUSH-NULL EXIT PARAGRAPH END-IF
+           COMPUTE WS-DT-Y = FUNCTION INTEGER-PART(WS-NUM-T)
+           PERFORM RT-CP-RB-RA
+           PERFORM RT-TONUM-A
+           IF WS-OK = 0 PERFORM RT-PUSH-NULL EXIT PARAGRAPH END-IF
+           COMPUTE WS-DT-M = FUNCTION INTEGER-PART(WS-NUM-T)
+           PERFORM RT-CP-RC-RA
+           PERFORM RT-TONUM-A
+           IF WS-OK = 0 PERFORM RT-PUSH-NULL EXIT PARAGRAPH END-IF
+           COMPUTE WS-DT-D = FUNCTION INTEGER-PART(WS-NUM-T)
+      *>   months since January of year 0, then back to a year and month
+           COMPUTE WS-DT-M = WS-DT-Y * 12 + WS-DT-M - 1
+           COMPUTE WS-DT-Y = FUNCTION INTEGER(WS-DT-M / 12)
+           COMPUTE WS-DT-M = WS-DT-M - WS-DT-Y * 12 + 1
+           IF WS-DT-Y < 1601 OR WS-DT-Y > 9999
+               MOVE "DATE: the year is out of range" TO WS-ERR-MSG
+               PERFORM RT-FAIL-PUSH-NULL
+               EXIT PARAGRAPH
+           END-IF
+           COMPUTE WS-YMD = WS-DT-Y * 10000 + WS-DT-M * 100 + 1
+           COMPUTE WS-T-DAYS = FUNCTION INTEGER-OF-DATE(WS-YMD) + WS-DT-D - 1
+           IF WS-T-DAYS < 1 OR WS-T-DAYS > 3067671
+               MOVE "DATE: the date is out of range" TO WS-ERR-MSG
+               PERFORM RT-FAIL-PUSH-NULL
+               EXIT PARAGRAPH
+           END-IF
+           COMPUTE WS-YMD = FUNCTION DATE-OF-INTEGER(WS-T-DAYS)
+           MOVE SPACES TO WS-TMP(1:10)
+           STRING WS-YMD-Y "-" WS-YMD-M "-" WS-YMD-D
+                  DELIMITED BY SIZE INTO WS-TMP
+           END-STRING
+           MOVE 10 TO WS-TMP-L
+           PERFORM RT-R-TMP
+           PERFORM RT-PUSH-R
+           .
        RT-NOW.
       *>   NOW()/TODAY(): the UTC instant, "YYYY-MM-DD HH:MM:SS+00". The
       *>   caller pins it in ERB-NOW (as FORMULA_NOW does in erb_runtime.ts);

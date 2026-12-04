@@ -24,7 +24,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |---|---|---|
 | Marvin | 1 | — |
 | Randy | 2 | — |
-| Sharon | 3 | — |
+| Stan | 3 | — |
 
 </details>
 
@@ -33,15 +33,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Thuộc tính đã được định nghĩa. | _The individual's row in Things._ |
 | Is Asserted | Đúng khi chuỗi rỗng. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
-| has Grade Level | Thuộc tính đã được định nghĩa. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Role | Thuộc tính đã được định nghĩa. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Is Asserted | has Grade Level | has Role |
-|---|---|---|
-| true | 4 | Student |
+| Is Asserted |
+|---|
+| true |
 
 </details>
 
@@ -57,6 +55,23 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Thuộc tính đã được định nghĩa. | _The individual's row in Things._ |
+| Is Asserted | Đúng khi chuỗi rỗng. | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Grade Level | Thuộc tính đã được định nghĩa. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Role | Thuộc tính đã được định nghĩa. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Is Asserted | has Grade Level | has Role |
+|---|---|---|
+| false | 4 | Student |
 
 </details>
 
@@ -221,11 +236,12 @@ _ƒ đánh dấu cột được tính._
 - Mỗi **thing** có thể tham chiếu đến một **portrait**
 - Mỗi **person** tham chiếu đến đúng một **thing**
 - Mỗi **school** tham chiếu đến đúng một **thing**
+- Mỗi **student** tham chiếu đến đúng một **thing**
 - Mỗi **is parent of** tham chiếu đến đúng một **thing**
 - Mỗi **is child of** tham chiếu đến đúng một **thing**
 - Mỗi **is spouse of** tham chiếu đến đúng một **thing**
 - Mỗi **is friend of** tham chiếu đến đúng một **thing**
-- Mỗi **attend** tham chiếu đến đúng một **person**
+- Mỗi **attend** tham chiếu đến đúng một **student**
 - Mỗi **attend** tham chiếu đến đúng một **school**
 - Mỗi **has age** tham chiếu đến đúng một **thing**
 - Mỗi **is grandparent of** tham chiếu đến đúng một **thing**
@@ -248,6 +264,8 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi person **phải** được ghi nhận rõ là “asserted” hay không.
 - Mỗi school **phải** tham chiếu đến đúng một thing.
 - Mỗi school **phải** được ghi nhận rõ là “asserted” hay không.
+- Mỗi student **phải** tham chiếu đến đúng một thing.
+- Mỗi student **phải** được ghi nhận rõ là “asserted” hay không.
 - Mỗi is parent of **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi is parent of **phải** tham chiếu đến đúng một thing với vai trò object.
 - Mỗi is child of **phải** tham chiếu đến đúng một thing với vai trò subject.
@@ -256,7 +274,7 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi is spouse of **phải** tham chiếu đến đúng một thing với vai trò object.
 - Mỗi is friend of **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi is friend of **phải** tham chiếu đến đúng một thing với vai trò object.
-- Mỗi attend **phải** tham chiếu đến đúng một person với vai trò subject.
+- Mỗi attend **phải** tham chiếu đến đúng một student với vai trò subject.
 - Mỗi attend **phải** tham chiếu đến đúng một school với vai trò object.
 - Mỗi has age **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi has age **phải** có value.

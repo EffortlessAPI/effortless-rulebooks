@@ -76,6 +76,7 @@ import {
   erbNotFound,
   erbWhen,
   erbDatevalue,
+  erbDate,
   erbLower,
   erbUpper,
   erbTrim,

@@ -30,21 +30,21 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? VariableDirection
         {
-            get => F.AsString(F.Memo(this, "VariableDirection", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.StepVariable), __r => F.Of(__r.Direction)))); set { }
+            get => F.AsString(F.Memo(this, "VariableDirection", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.StepVariable), __r => F.Of(__r.Direction), __r => F.Of(__r.StepVariableId)))); set { }
         }
 
         // Formula VariableStep (rulebook: =INDEX(StepVariables!{{Step}}, MATCH({{StepVariable}}, StepVariables!{{StepVariableId}}, 0)))
         [NotMapped]
         public string? VariableStep
         {
-            get => F.AsString(F.Memo(this, "VariableStep", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.StepVariable), __r => F.Of(__r.Step)))); set { }
+            get => F.AsString(F.Memo(this, "VariableStep", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.StepVariable), __r => F.Of(__r.Step), __r => F.Of(__r.StepVariableId)))); set { }
         }
 
         // Formula ExecutedStep (rulebook: =INDEX(StepExecutions!{{Step}}, MATCH({{StepExecution}}, StepExecutions!{{StepExecutionId}}, 0)))
         [NotMapped]
         public string? ExecutedStep
         {
-            get => F.AsString(F.Memo(this, "ExecutedStep", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step)))); set { }
+            get => F.AsString(F.Memo(this, "ExecutedStep", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.Step), __r => F.Of(__r.StepExecutionId)))); set { }
         }
 
         // Formula IsUsageDirectionMismatch (rulebook: =OR(AND({{Usage}} = "Used", {{VariableDirection}} <> "Input"), AND({{Usage}} = "Generated", {{VariableDirection}} <> "Output")))
@@ -82,14 +82,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? VariableDatatype
         {
-            get => F.AsString(F.Memo(this, "VariableDatatype", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.StepVariable), __r => F.Of(__r.Datatype)))); set { }
+            get => F.AsString(F.Memo(this, "VariableDatatype", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.StepVariable), __r => F.Of(__r.Datatype), __r => F.Of(__r.StepVariableId)))); set { }
         }
 
         // Formula VariableExpectedFormat (rulebook: =INDEX(StepVariables!{{ExpectedFormat}}, MATCH({{StepVariable}}, StepVariables!{{StepVariableId}}, 0)))
         [NotMapped]
         public string? VariableExpectedFormat
         {
-            get => F.AsString(F.Memo(this, "VariableExpectedFormat", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.StepVariable), __r => F.Of(__r.ExpectedFormat)))); set { }
+            get => F.AsString(F.Memo(this, "VariableExpectedFormat", () => F.Lookup<StepVariable>(this, "StepVariables", "StepVariableId", __c => __c.StepVariables, __r => F.Of(__r.StepVariableId), F.Of(this.StepVariable), __r => F.Of(__r.ExpectedFormat), __r => F.Of(__r.StepVariableId)))); set { }
         }
 
         // Formula ViolatesDeclaredDatatypeOrFormat (rulebook: =OR(AND({{RecordedDatatype}} <> "", {{RecordedDatatype}} <> {{VariableDatatype}}), AND({{RecordedFormat}} <> "", {{VariableExpectedFormat}} <> "", {{RecordedFormat}} <> {{VariableExpectedFormat}})))
@@ -103,7 +103,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? GeneratingAgent
         {
-            get => F.AsString(F.Memo(this, "GeneratingAgent", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ExecutedByAgent)))); set { }
+            get => F.AsString(F.Memo(this, "GeneratingAgent", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.ExecutedByAgent), __r => F.Of(__r.StepExecutionId)))); set { }
         }
 
         // Formula AttributedToAgent (rulebook: =IF({{Usage}} = "Generated", {{GeneratingAgent}}, ""))

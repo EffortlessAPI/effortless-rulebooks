@@ -24,7 +24,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |---|---|---|
 | Marvin | 1 | — |
 | Randy | 2 | — |
-| Sharon | 3 | — |
+| Stan | 3 | — |
 
 </details>
 
@@ -33,15 +33,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Определённый атрибут. | _The individual's row in Things._ |
 | Is Asserted | Истинно, когда пустая строка. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
-| has Grade Level | Определённый атрибут. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Role | Определённый атрибут. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Примеры данных</summary>
 
-| Is Asserted | has Grade Level | has Role |
-|---|---|---|
-| true | 4 | Student |
+| Is Asserted |
+|---|
+| true |
 
 </details>
 
@@ -57,6 +55,23 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Определённый атрибут. | _The individual's row in Things._ |
+| Is Asserted | Истинно, когда пустая строка. | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Grade Level | Определённый атрибут. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Role | Определённый атрибут. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Is Asserted | has Grade Level | has Role |
+|---|---|---|
+| false | 4 | Student |
 
 </details>
 
@@ -221,11 +236,12 @@ _ƒ обозначает вычисляемый столбец._
 - **thing** может ссылаться на один **portrait**
 - **person** ссылается ровно на один **thing**
 - **school** ссылается ровно на один **thing**
+- **student** ссылается ровно на один **thing**
 - **is parent of** ссылается ровно на один **thing**
 - **is child of** ссылается ровно на один **thing**
 - **is spouse of** ссылается ровно на один **thing**
 - **is friend of** ссылается ровно на один **thing**
-- **attend** ссылается ровно на один **person**
+- **attend** ссылается ровно на один **student**
 - **attend** ссылается ровно на один **school**
 - **has age** ссылается ровно на один **thing**
 - **is grandparent of** ссылается ровно на один **thing**
@@ -248,6 +264,8 @@ _Оперативные правила формулируют, что бизне
 - Person **обязан** фиксировать то, он является «asserted» ли.
 - School **обязан** ссылаться ровно на один «thing».
 - School **обязан** фиксировать то, он является «asserted» ли.
+- Student **обязан** ссылаться ровно на один «thing».
+- Student **обязан** фиксировать то, он является «asserted» ли.
 - Is parent of **обязан** ссылаться ровно на один «thing» в роли «subject».
 - Is parent of **обязан** ссылаться ровно на один «thing» в роли «object».
 - Is child of **обязан** ссылаться ровно на один «thing» в роли «subject».
@@ -256,7 +274,7 @@ _Оперативные правила формулируют, что бизне
 - Is spouse of **обязан** ссылаться ровно на один «thing» в роли «object».
 - Is friend of **обязан** ссылаться ровно на один «thing» в роли «subject».
 - Is friend of **обязан** ссылаться ровно на один «thing» в роли «object».
-- Attend **обязан** ссылаться ровно на один «person» в роли «subject».
+- Attend **обязан** ссылаться ровно на один «student» в роли «subject».
 - Attend **обязан** ссылаться ровно на один «school» в роли «object».
 - Has age **обязан** ссылаться ровно на один «thing» в роли «subject».
 - Has age **обязан** иметь value.

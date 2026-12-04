@@ -30,7 +30,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), __r => F.Of(__r.EvaluationContextId)))); set { }
         }
 
         // Formula IsProficient (rulebook: ={{ProficientAt}} <> "")
@@ -65,14 +65,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? ProcedureRepositoryEntryCount
         {
-            get => F.AsInt(F.Memo(this, "ProcedureRepositoryEntryCount", () => F.Integer(F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.RepositoryEntryCount))))); set { }
+            get => F.AsInt(F.Memo(this, "ProcedureRepositoryEntryCount", () => F.Integer(F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.RepositoryEntryCount), __r => F.Of(__r.ProcedureId))))); set { }
         }
 
         // Formula ProcedureDepartedOnlyCount (rulebook: =INDEX(Procedures!{{DepartedOnlyKnowHowCount}}, MATCH({{Procedure}}, Procedures!{{ProcedureId}}, 0)))
         [NotMapped]
         public int? ProcedureDepartedOnlyCount
         {
-            get => F.AsInt(F.Memo(this, "ProcedureDepartedOnlyCount", () => F.Integer(F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.DepartedOnlyKnowHowCount))))); set { }
+            get => F.AsInt(F.Memo(this, "ProcedureDepartedOnlyCount", () => F.Integer(F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.DepartedOnlyKnowHowCount), __r => F.Of(__r.ProcedureId))))); set { }
         }
 
         // Formula IsStartingFromNothing (rulebook: =AND({{ProcedureRepositoryEntryCount}} = 0, {{ProcedureDepartedOnlyCount}} > 0))
