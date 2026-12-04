@@ -1555,6 +1555,30 @@
       { "VocabularyLinkId": "hasAge~foaf:age", "Thing": null, "Property": "hasAge", "Relation": "rdfs:subPropertyOf", "Vocabulary": "foaf", "LocalName": "age", "SortOrder": 18, "Namespace": "http://xmlns.com/foaf/0.1/", "ThingLabel": null, "PropertyLabel": "has age", "Iri": "http://xmlns.com/foaf/0.1/age", "Curie": "foaf:age", "TermLabel": "has age", "Name": "has age rdfs:subPropertyOf foaf:age" }
     ]
   },
+  "CompetencyQuestions": {
+    "Description": "Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world.",
+    "schema": [
+      { "name": "CompetencyQuestionId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the question." },
+      { "name": "Question", "datatype": "string", "type": "raw", "nullable": false, "Description": "The question in words." },
+      { "name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What the question asks about.", "RelatedTo": "Things" },
+      { "name": "Property", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The link or kind asked about (isA for \"is a\").", "RelatedTo": "Properties" },
+      { "name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The thing or class asked about.", "RelatedTo": "Things" },
+      { "name": "Expected", "datatype": "string", "type": "raw", "nullable": false, "Description": "The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)." },
+      { "name": "RulesOn", "datatype": "string", "type": "raw", "nullable": false, "Description": "The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on." },
+      { "name": "Source", "datatype": "string", "type": "raw", "nullable": false, "Description": "What in Talisman's explainer the question comes from." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the list." }
+    ],
+    "data": [
+      { "CompetencyQuestionId": "cq-01", "Question": "Is Stan a child of Randy?", "Subject": "Stan", "Property": "isChildOf", "Object": "Randy", "Expected": "holds", "RulesOn": "inverse", "Source": "The inverse rule: a parent link read the other way.", "SortOrder": 1 },
+      { "CompetencyQuestionId": "cq-02", "Question": "Is Sharon Randy's spouse?", "Subject": "Sharon", "Property": "isSpouseOf", "Object": "Randy", "Expected": "holds", "RulesOn": "symmetric", "Source": "The symmetric rule: a marriage holds both ways.", "SortOrder": 2 },
+      { "CompetencyQuestionId": "cq-03", "Question": "Is Kyle Stan's friend?", "Subject": "Kyle", "Property": "isFriendOf", "Object": "Stan", "Expected": "holds", "RulesOn": "symmetric", "Source": "The symmetric rule: a friendship holds both ways.", "SortOrder": 3 },
+      { "CompetencyQuestionId": "cq-04", "Question": "Is Marvin Stan's grandparent?", "Subject": "Marvin", "Property": "isGrandparentOf", "Object": "Stan", "Expected": "holds", "RulesOn": "chain", "Source": "The property chain: a parent of a parent is a grandparent.", "SortOrder": 4 },
+      { "CompetencyQuestionId": "cq-05", "Question": "Is South Park Elementary a school?", "Subject": "SouthParkElementary", "Property": "isA", "Object": "School", "Expected": "holds", "RulesOn": "domain", "Source": "Domain and range: what Stan attends is a school.", "SortOrder": 5 },
+      { "CompetencyQuestionId": "cq-06", "Question": "Is Randy Stan's spouse?", "Subject": "Randy", "Property": "isSpouseOf", "Object": "Stan", "Expected": "does-not-hold", "RulesOn": "disjoint", "Source": "Disjoint properties: no one is both the parent and the spouse of the same person, and Randy is Stan's parent.", "SortOrder": 6 },
+      { "CompetencyQuestionId": "cq-07", "Question": "Is Marvin Randy's spouse?", "Subject": "Marvin", "Property": "isSpouseOf", "Object": "Randy", "Expected": "does-not-hold", "RulesOn": "disjoint", "Source": "Disjoint properties: Marvin is Randy's parent, so he is not his spouse.", "SortOrder": 7 },
+      { "CompetencyQuestionId": "cq-08", "Question": "Is Sharon Stan's parent?", "Subject": "Sharon", "Property": "isParentOf", "Object": "Stan", "Expected": "not-known", "RulesOn": "inverse,symmetric,chain,domain,disjoint", "Source": "The open world: nothing says she is, and nothing says she is not; with every rule on, the answer stays unknown.", "SortOrder": 8 }
+    ]
+  },
   "Scenarios": {
     "Description": "The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order.",
     "schema": [
