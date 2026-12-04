@@ -32,14 +32,14 @@ effortless-ntwf-shapes:AllocationSweep_NSweepStratumTotal a sh:NodeShape ;
         rdfs:label "rule_AllocationSweep_NSweepStratumTotal" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:nSweepStratumTotal ?_result .
             }
             WHERE {
     $this a effortless-ntwf:AllocationSweep .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?j1 ; effortless-ntwf:nSweepStratumTotal ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:AllocationSweep ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:SweepStudyConfig . OPTIONAL { ?fm0_row effortless-ntwf:nSweepStratumTotal ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -89,14 +89,14 @@ effortless-ntwf-shapes:AllocationSweep_NFixedA a sh:NodeShape ;
         rdfs:label "rule_AllocationSweep_NFixedA" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:nFixedA ?_result .
             }
             WHERE {
     $this a effortless-ntwf:AllocationSweep .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?j1 ; effortless-ntwf:nFixedA ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:AllocationSweep ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:SweepStudyConfig . OPTIONAL { ?fm0_row effortless-ntwf:nFixedA ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -108,14 +108,14 @@ effortless-ntwf-shapes:AllocationSweep_NFixedB a sh:NodeShape ;
         rdfs:label "rule_AllocationSweep_NFixedB" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:nFixedB ?_result .
             }
             WHERE {
     $this a effortless-ntwf:AllocationSweep .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?j1 ; effortless-ntwf:nFixedB ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:AllocationSweep ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:SweepStudyConfig . OPTIONAL { ?fm0_row effortless-ntwf:nFixedB ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -127,14 +127,14 @@ effortless-ntwf-shapes:AllocationSweep_SweepRateA a sh:NodeShape ;
         rdfs:label "rule_AllocationSweep_SweepRateA" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:sweepRateA ?_result .
             }
             WHERE {
     $this a effortless-ntwf:AllocationSweep .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?j1 ; effortless-ntwf:sweepRateA ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:AllocationSweep ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:SweepStudyConfig . OPTIONAL { ?fm0_row effortless-ntwf:sweepRateA ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -146,14 +146,14 @@ effortless-ntwf-shapes:AllocationSweep_SweepRateB a sh:NodeShape ;
         rdfs:label "rule_AllocationSweep_SweepRateB" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:sweepRateB ?_result .
             }
             WHERE {
     $this a effortless-ntwf:AllocationSweep .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?j1 ; effortless-ntwf:sweepRateB ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:AllocationSweep ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:SweepStudyConfig . OPTIONAL { ?fm0_row effortless-ntwf:sweepRateB ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -165,14 +165,14 @@ effortless-ntwf-shapes:AllocationSweep_FixedRateA a sh:NodeShape ;
         rdfs:label "rule_AllocationSweep_FixedRateA" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:fixedRateA ?_result .
             }
             WHERE {
     $this a effortless-ntwf:AllocationSweep .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?j1 ; effortless-ntwf:fixedRateA ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:AllocationSweep ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:SweepStudyConfig . OPTIONAL { ?fm0_row effortless-ntwf:fixedRateA ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -184,14 +184,14 @@ effortless-ntwf-shapes:AllocationSweep_FixedRateB a sh:NodeShape ;
         rdfs:label "rule_AllocationSweep_FixedRateB" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:fixedRateB ?_result .
             }
             WHERE {
     $this a effortless-ntwf:AllocationSweep .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?j1 ; effortless-ntwf:fixedRateB ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:AllocationSweep ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:SweepStudyConfig . OPTIONAL { ?fm0_row effortless-ntwf:fixedRateB ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -267,14 +267,14 @@ effortless-ntwf-shapes:AllocationSweep_SweepCorrectedGap a sh:NodeShape ;
         rdfs:label "rule_AllocationSweep_SweepCorrectedGap" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:sweepCorrectedGap ?_result .
             }
             WHERE {
     $this a effortless-ntwf:AllocationSweep .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?j1 ; effortless-ntwf:sweepCorrectedGap ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:AllocationSweep ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:SweepStudyConfig . OPTIONAL { ?fm0_row effortless-ntwf:sweepCorrectedGap ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -368,14 +368,14 @@ effortless-ntwf-shapes:CandidateStudyCatalog_ObservedDistortionType a sh:NodeSha
         rdfs:label "rule_CandidateStudyCatalog_ObservedDistortionType" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:observedDistortionType ?_result .
             }
             WHERE {
     $this a effortless-ntwf:CandidateStudyCatalog .
-                OPTIONAL { $this effortless-ntwf:linkedStudyId ?linked_study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?j1 ; effortless-ntwf:distortionType ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?linked_study_id), "^.*[#/]", "")) || (?j0 = ?linked_study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:CandidateStudyCatalog ; effortless-ntwf:linkedStudyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:TreatmentRankings . OPTIONAL { ?fm0_row effortless-ntwf:distortionType ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -620,14 +620,14 @@ effortless-ntwf-shapes:Conclusions_LiveStatusConfirmed a sh:NodeShape ;
         rdfs:label "rule_Conclusions_LiveStatusConfirmed" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:liveStatusConfirmed ?_result .
             }
             WHERE {
     $this a effortless-ntwf:Conclusions .
-                OPTIONAL { $this effortless-ntwf:validatingHypothesis ?validating_hypothesis . }
-                OPTIONAL { ?j0 a effortless-ntwf:DiscoveryFindings ; effortless-ntwf:hypothesisId ?j1 ; effortless-ntwf:isConfirmed ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?validating_hypothesis), "^.*[#/]", "")) || (?j0 = ?validating_hypothesis)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Conclusions ; effortless-ntwf:validatingHypothesis ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:DiscoveryFindings ; effortless-ntwf:hypothesisId ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:DiscoveryFindings . OPTIONAL { ?fm0_row effortless-ntwf:isConfirmed ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -639,14 +639,14 @@ effortless-ntwf-shapes:Conclusions_LiveStatusObservedMetric a sh:NodeShape ;
         rdfs:label "rule_Conclusions_LiveStatusObservedMetric" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:liveStatusObservedMetric ?_result .
             }
             WHERE {
     $this a effortless-ntwf:Conclusions .
-                OPTIONAL { $this effortless-ntwf:validatingHypothesis ?validating_hypothesis . }
-                OPTIONAL { ?j0 a effortless-ntwf:DiscoveryFindings ; effortless-ntwf:hypothesisId ?j1 ; effortless-ntwf:observedMetric ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?validating_hypothesis), "^.*[#/]", "")) || (?j0 = ?validating_hypothesis)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Conclusions ; effortless-ntwf:validatingHypothesis ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:DiscoveryFindings ; effortless-ntwf:hypothesisId ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:DiscoveryFindings . OPTIONAL { ?fm0_row effortless-ntwf:observedMetric ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -5861,14 +5861,14 @@ effortless-ntwf-shapes:ResearchTraditions_IllustratedByStudyDistortionType a sh:
         rdfs:label "rule_ResearchTraditions_IllustratedByStudyDistortionType" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:illustratedByStudyDistortionType ?_result .
             }
             WHERE {
     $this a effortless-ntwf:ResearchTraditions .
-                OPTIONAL { $this effortless-ntwf:illustratedByStudy ?illustrated_by_study . }
-                OPTIONAL { ?j0 a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?j1 ; effortless-ntwf:distortionType ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?illustrated_by_study), "^.*[#/]", "")) || (?j0 = ?illustrated_by_study)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:ResearchTraditions ; effortless-ntwf:illustratedByStudy ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:TreatmentRankings . OPTIONAL { ?fm0_row effortless-ntwf:distortionType ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -6058,14 +6058,14 @@ effortless-ntwf-shapes:Researchers_CanonicalStudyDistortionType a sh:NodeShape ;
         rdfs:label "rule_Researchers_CanonicalStudyDistortionType" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:canonicalStudyDistortionType ?_result .
             }
             WHERE {
     $this a effortless-ntwf:Researchers .
-                OPTIONAL { $this effortless-ntwf:canonicalStudyId ?canonical_study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?j1 ; effortless-ntwf:distortionType ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?canonical_study_id), "^.*[#/]", "")) || (?j0 = ?canonical_study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Researchers ; effortless-ntwf:canonicalStudyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:TreatmentRankings . OPTIONAL { ?fm0_row effortless-ntwf:distortionType ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -6077,14 +6077,14 @@ effortless-ntwf-shapes:Researchers_CanonicalStudyPolicyImplication a sh:NodeShap
         rdfs:label "rule_Researchers_CanonicalStudyPolicyImplication" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:canonicalStudyPolicyImplication ?_result .
             }
             WHERE {
     $this a effortless-ntwf:Researchers .
-                OPTIONAL { $this effortless-ntwf:canonicalStudyId ?canonical_study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?j1 ; effortless-ntwf:correctedPolicyImplication ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?canonical_study_id), "^.*[#/]", "")) || (?j0 = ?canonical_study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Researchers ; effortless-ntwf:canonicalStudyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:TreatmentRankings . OPTIONAL { ?fm0_row effortless-ntwf:correctedPolicyImplication ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -6960,14 +6960,14 @@ effortless-ntwf-shapes:StratumVariables_ConfounderIdentity a sh:NodeShape ;
         rdfs:label "rule_StratumVariables_ConfounderIdentity" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:confounderIdentity ?_result .
             }
             WHERE {
     $this a effortless-ntwf:StratumVariables .
-                OPTIONAL { $this effortless-ntwf:stratumVariableId ?stratum_variable_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:StratumVariableIdentityMaps ; effortless-ntwf:stratumVariable ?j1 ; effortless-ntwf:confounderIdentity ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?stratum_variable_id), "^.*[#/]", "")) || (?j0 = ?stratum_variable_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:StratumVariables ; effortless-ntwf:stratumVariableId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:StratumVariableIdentityMaps ; effortless-ntwf:stratumVariable ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:StratumVariableIdentityMaps . OPTIONAL { ?fm0_row effortless-ntwf:confounderIdentity ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -7128,14 +7128,14 @@ effortless-ntwf-shapes:Studies_DistortionType a sh:NodeShape ;
         rdfs:label "rule_Studies_DistortionType" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:distortionType ?_result .
             }
             WHERE {
     $this a effortless-ntwf:Studies .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?j1 ; effortless-ntwf:distortionType ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Studies ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:TreatmentRankings . OPTIONAL { ?fm0_row effortless-ntwf:distortionType ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -7147,14 +7147,14 @@ effortless-ntwf-shapes:Studies_PolicyImplication a sh:NodeShape ;
         rdfs:label "rule_Studies_PolicyImplication" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:policyImplication ?_result .
             }
             WHERE {
     $this a effortless-ntwf:Studies .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?j1 ; effortless-ntwf:correctedPolicyImplication ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Studies ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:TreatmentRankings . OPTIONAL { ?fm0_row effortless-ntwf:correctedPolicyImplication ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -7166,14 +7166,14 @@ effortless-ntwf-shapes:Studies_AllocationDistortion a sh:NodeShape ;
         rdfs:label "rule_Studies_AllocationDistortion" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:allocationDistortion ?_result .
             }
             WHERE {
     $this a effortless-ntwf:Studies .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?j1 ; effortless-ntwf:allocationDistortion ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Studies ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:TreatmentRankings . OPTIONAL { ?fm0_row effortless-ntwf:allocationDistortion ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -7185,14 +7185,14 @@ effortless-ntwf-shapes:Studies_SignalPurity a sh:NodeShape ;
         rdfs:label "rule_Studies_SignalPurity" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:signalPurity ?_result .
             }
             WHERE {
     $this a effortless-ntwf:Studies .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?j1 ; effortless-ntwf:signalPurity ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Studies ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:TreatmentRankings . OPTIONAL { ?fm0_row effortless-ntwf:signalPurity ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -7204,14 +7204,14 @@ effortless-ntwf-shapes:Studies_IsSignFlip a sh:NodeShape ;
         rdfs:label "rule_Studies_IsSignFlip" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:isSignFlip ?_result .
             }
             WHERE {
     $this a effortless-ntwf:Studies .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?j1 ; effortless-ntwf:isSignFlip ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Studies ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:TreatmentRankings . OPTIONAL { ?fm0_row effortless-ntwf:isSignFlip ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -7223,14 +7223,14 @@ effortless-ntwf-shapes:Studies_CorrectedWinner a sh:NodeShape ;
         rdfs:label "rule_Studies_CorrectedWinner" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:correctedWinner ?_result .
             }
             WHERE {
     $this a effortless-ntwf:Studies .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?j1 ; effortless-ntwf:correctedWinner ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Studies ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:TreatmentRankings . OPTIONAL { ?fm0_row effortless-ntwf:correctedWinner ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -7242,14 +7242,14 @@ effortless-ntwf-shapes:Studies_ConfoundingVariable a sh:NodeShape ;
         rdfs:label "rule_Studies_ConfoundingVariable" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:confoundingVariable ?_result .
             }
             WHERE {
     $this a effortless-ntwf:Studies .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:StratumVariables ; effortless-ntwf:study ?j1 ; effortless-ntwf:variableName ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Studies ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:StratumVariables ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:StratumVariables . OPTIONAL { ?fm0_row effortless-ntwf:variableName ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -7261,14 +7261,14 @@ effortless-ntwf-shapes:Studies_CausalRole a sh:NodeShape ;
         rdfs:label "rule_Studies_CausalRole" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:causalRole ?_result .
             }
             WHERE {
     $this a effortless-ntwf:Studies .
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:StratumVariables ; effortless-ntwf:study ?j1 ; effortless-ntwf:causalRole ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Studies ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:StratumVariables ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:StratumVariables . OPTIONAL { ?fm0_row effortless-ntwf:causalRole ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -7280,16 +7280,16 @@ effortless-ntwf-shapes:Studies_IngestionCellParity a sh:NodeShape ;
         rdfs:label "rule_Studies_IngestionCellParity" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:ingestionCellParity ?_result .
             }
             WHERE {
     $this a effortless-ntwf:Studies .
                 OPTIONAL { $this effortless-ntwf:cellCount ?cell_count . }
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?j1 ; effortless-ntwf:stratumCount ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                OPTIONAL { ?j3 a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?j4 ; effortless-ntwf:stratumCount ?j5 . FILTER((REPLACE(STR(?j4), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j3 = ?study_id)) }
-                BIND(((?j2 >= 2) && (?cell_count = (?j5 * 2))) AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Studies ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:TreatmentRankings . OPTIONAL { ?fm0_row effortless-ntwf:stratumCount ?fm0_r . } }
+                OPTIONAL { { SELECT $this (MIN(?fm1_pk) AS ?fm1_first) WHERE { $this a effortless-ntwf:Studies ; effortless-ntwf:studyId ?fm1_k . OPTIONAL { ?fm1_k erb:key ?fm1_kk . } BIND(COALESCE(?fm1_kk, STR(?fm1_k)) AS ?fm1_key) FILTER(?fm1_key != "") ?fm1_t a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm1_m ; erb:key ?fm1_pk . OPTIONAL { ?fm1_m erb:key ?fm1_mk . } FILTER(COALESCE(?fm1_mk, STR(?fm1_m)) = ?fm1_key) } GROUP BY $this } ?fm1_row erb:key ?fm1_first ; a effortless-ntwf:TreatmentRankings . OPTIONAL { ?fm1_row effortless-ntwf:stratumCount ?fm1_r . } }
+                BIND(((?fm0_r >= 2) && (?cell_count = (?fm1_r * 2))) AS ?_result)
             }
         """ ;
     ] .
@@ -7301,6 +7301,7 @@ effortless-ntwf-shapes:Studies_IngestionCompliance a sh:NodeShape ;
         rdfs:label "rule_Studies_IngestionCompliance" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:ingestionCompliance ?_result .
             }
@@ -7308,9 +7309,8 @@ effortless-ntwf-shapes:Studies_IngestionCompliance a sh:NodeShape ;
     $this a effortless-ntwf:Studies .
                 OPTIONAL { $this effortless-ntwf:ingestionCellParity ?ingestion_cell_parity . }
                 OPTIONAL { $this effortless-ntwf:isSynthetic ?is_synthetic . }
-                OPTIONAL { $this effortless-ntwf:studyId ?study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:StratumVariables ; effortless-ntwf:study ?j1 ; effortless-ntwf:variableName ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study_id), "^.*[#/]", "")) || (?j0 = ?study_id)) }
-                BIND(IF(?is_synthetic, "exempt-synthetic", IF((?ingestion_cell_parity && (?j2 != "")), "all", "partial")) AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:Studies ; effortless-ntwf:studyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:StratumVariables ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:StratumVariables . OPTIONAL { ?fm0_row effortless-ntwf:variableName ?fm0_r . } }
+                BIND(IF(?is_synthetic, "exempt-synthetic", IF((?ingestion_cell_parity && (?fm0_r != "")), "all", "partial")) AS ?_result)
             }
         """ ;
     ] .
@@ -7425,14 +7425,14 @@ effortless-ntwf-shapes:SweepStudySummary_DistortionTypeLabel a sh:NodeShape ;
         rdfs:label "rule_SweepStudySummary_DistortionTypeLabel" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:distortionTypeLabel ?_result .
             }
             WHERE {
     $this a effortless-ntwf:SweepStudySummary .
-                OPTIONAL { $this effortless-ntwf:sweepStudyId ?sweep_study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?j1 ; effortless-ntwf:distortionType ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?sweep_study_id), "^.*[#/]", "")) || (?j0 = ?sweep_study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:SweepStudySummary ; effortless-ntwf:sweepStudyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:TreatmentRankings . OPTIONAL { ?fm0_row effortless-ntwf:distortionType ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -7462,14 +7462,14 @@ effortless-ntwf-shapes:SweepStudySummary_SweepStratumLabel a sh:NodeShape ;
         rdfs:label "rule_SweepStudySummary_SweepStratumLabel" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:sweepStratumLabel ?_result .
             }
             WHERE {
     $this a effortless-ntwf:SweepStudySummary .
-                OPTIONAL { $this effortless-ntwf:sweepStudyId ?sweep_study_id . }
-                OPTIONAL { ?j0 a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?j1 ; effortless-ntwf:sweepStratumLabel ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?sweep_study_id), "^.*[#/]", "")) || (?j0 = ?sweep_study_id)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:SweepStudySummary ; effortless-ntwf:sweepStudyId ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:SweepStudyConfig ; effortless-ntwf:studyId ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:SweepStudyConfig . OPTIONAL { ?fm0_row effortless-ntwf:sweepStratumLabel ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .
@@ -8898,14 +8898,14 @@ effortless-ntwf-shapes:TreatmentRankings_StratumCausalRole a sh:NodeShape ;
         rdfs:label "rule_TreatmentRankings_StratumCausalRole" ;
         sh:construct """
             PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
                 $this effortless-ntwf:stratumCausalRole ?_result .
             }
             WHERE {
     $this a effortless-ntwf:TreatmentRankings .
-                OPTIONAL { $this effortless-ntwf:study ?study . }
-                OPTIONAL { ?j0 a effortless-ntwf:StratumVariables ; effortless-ntwf:study ?j1 ; effortless-ntwf:causalRole ?j2 . FILTER((REPLACE(STR(?j1), "^.*[#/]", "") = REPLACE(STR(?study), "^.*[#/]", "")) || (?j0 = ?study)) }
-                BIND(?j2 AS ?_result)
+                OPTIONAL { { SELECT $this (MIN(?fm0_pk) AS ?fm0_first) WHERE { $this a effortless-ntwf:TreatmentRankings ; effortless-ntwf:study ?fm0_k . OPTIONAL { ?fm0_k erb:key ?fm0_kk . } BIND(COALESCE(?fm0_kk, STR(?fm0_k)) AS ?fm0_key) FILTER(?fm0_key != "") ?fm0_t a effortless-ntwf:StratumVariables ; effortless-ntwf:study ?fm0_m ; erb:key ?fm0_pk . OPTIONAL { ?fm0_m erb:key ?fm0_mk . } FILTER(COALESCE(?fm0_mk, STR(?fm0_m)) = ?fm0_key) } GROUP BY $this } ?fm0_row erb:key ?fm0_first ; a effortless-ntwf:StratumVariables . OPTIONAL { ?fm0_row effortless-ntwf:causalRole ?fm0_r . } }
+                BIND(?fm0_r AS ?_result)
             }
         """ ;
     ] .

@@ -30,7 +30,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? EscalationRoleHasNoHolder
         {
-            get => F.AsBool(F.Memo(this, "EscalationRoleHasNoHolder", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.EscalateToRole), __r => F.Of(__r.HasNoCurrentHolder)))); set { }
+            get => F.AsBool(F.Memo(this, "EscalationRoleHasNoHolder", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.EscalateToRole), __r => F.Of(__r.HasNoCurrentHolder), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula EscalatesToVacantRole (rulebook: =AND({{RequiresEscalation}}, {{EscalationRoleHasNoHolder}}))

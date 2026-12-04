@@ -40,42 +40,42 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), __r => F.Of(__r.EvaluationContextId)))); set { }
         }
 
         // Formula TargetHasNoExplicitSteps (rulebook: =INDEX(Procedures!{{HasNoExplicitSteps}}, MATCH({{TargetProcedure}}, Procedures!{{ProcedureId}}, 0)))
         [NotMapped]
         public bool? TargetHasNoExplicitSteps
         {
-            get => F.AsBool(F.Memo(this, "TargetHasNoExplicitSteps", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.TargetProcedure), __r => F.Of(__r.HasNoExplicitSteps)))); set { }
+            get => F.AsBool(F.Memo(this, "TargetHasNoExplicitSteps", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.TargetProcedure), __r => F.Of(__r.HasNoExplicitSteps), __r => F.Of(__r.ProcedureId)))); set { }
         }
 
         // Formula TargetVersionIssuedAt (rulebook: =INDEX(ProcedureVersions!{{IssuedAt}}, MATCH({{TargetVersion}}, ProcedureVersions!{{ProcedureVersionId}}, 0)))
         [NotMapped]
         public DateTimeOffset? TargetVersionIssuedAt
         {
-            get => F.AsDateTime(F.Memo(this, "TargetVersionIssuedAt", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.TargetVersion), __r => F.Of(__r.IssuedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "TargetVersionIssuedAt", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.TargetVersion), __r => F.Of(__r.IssuedAt), __r => F.Of(__r.ProcedureVersionId)))); set { }
         }
 
         // Formula TargetVersionUnderSpecified (rulebook: =INDEX(ProcedureVersions!{{IsUnderSpecifiedForExecution}}, MATCH({{TargetVersion}}, ProcedureVersions!{{ProcedureVersionId}}, 0)))
         [NotMapped]
         public bool? TargetVersionUnderSpecified
         {
-            get => F.AsBool(F.Memo(this, "TargetVersionUnderSpecified", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.TargetVersion), __r => F.Of(__r.IsUnderSpecifiedForExecution)))); set { }
+            get => F.AsBool(F.Memo(this, "TargetVersionUnderSpecified", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.TargetVersion), __r => F.Of(__r.IsUnderSpecifiedForExecution), __r => F.Of(__r.ProcedureVersionId)))); set { }
         }
 
         // Formula TargetVersionNotationOnly (rulebook: =INDEX(ProcedureVersions!{{RestsOnNotationOnly}}, MATCH({{TargetVersion}}, ProcedureVersions!{{ProcedureVersionId}}, 0)))
         [NotMapped]
         public bool? TargetVersionNotationOnly
         {
-            get => F.AsBool(F.Memo(this, "TargetVersionNotationOnly", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.TargetVersion), __r => F.Of(__r.RestsOnNotationOnly)))); set { }
+            get => F.AsBool(F.Memo(this, "TargetVersionNotationOnly", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.TargetVersion), __r => F.Of(__r.RestsOnNotationOnly), __r => F.Of(__r.ProcedureVersionId)))); set { }
         }
 
         // Formula TargetElicitationEvidenceCount (rulebook: =INDEX(ProcedureVersions!{{ElicitationEvidenceCount}}, MATCH({{TargetVersion}}, ProcedureVersions!{{ProcedureVersionId}}, 0)))
         [NotMapped]
         public int? TargetElicitationEvidenceCount
         {
-            get => F.AsInt(F.Memo(this, "TargetElicitationEvidenceCount", () => F.Integer(F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.TargetVersion), __r => F.Of(__r.ElicitationEvidenceCount))))); set { }
+            get => F.AsInt(F.Memo(this, "TargetElicitationEvidenceCount", () => F.Integer(F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.TargetVersion), __r => F.Of(__r.ElicitationEvidenceCount), __r => F.Of(__r.ProcedureVersionId))))); set { }
         }
 
         // Formula ReviewedOutputCount (rulebook: =COUNTIFS(AssistantAnswers!{{ReviewedForInitiative}}, {{AiAdoptionInitiativeId}}))
@@ -89,7 +89,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? PrecedingReviewedOutputCount
         {
-            get => F.AsInt(F.Memo(this, "PrecedingReviewedOutputCount", () => F.Integer(F.Lookup<AiAdoptionInitiatif>(this, "AiAdoptionInitiatives", "AiAdoptionInitiativeId", __c => __c.AiAdoptionInitiatives, __r => F.Of(__r.AiAdoptionInitiativeId), F.Of(this.PrecedingInitiative), __r => F.Of(__r.ReviewedOutputCount))))); set { }
+            get => F.AsInt(F.Memo(this, "PrecedingReviewedOutputCount", () => F.Integer(F.Lookup<AiAdoptionInitiatif>(this, "AiAdoptionInitiatives", "AiAdoptionInitiativeId", __c => __c.AiAdoptionInitiatives, __r => F.Of(__r.AiAdoptionInitiativeId), F.Of(this.PrecedingInitiative), __r => F.Of(__r.ReviewedOutputCount), __r => F.Of(__r.AiAdoptionInitiativeId))))); set { }
         }
 
         // Formula LastOutcomeMeasuredAt (rulebook: =MAXIFS(KnowledgeOutcomeMeasurements!{{MeasuredAt}}, KnowledgeOutcomeMeasurements!{{AiInitiative}}, {{AiAdoptionInitiativeId}}))

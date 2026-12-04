@@ -60,12 +60,15 @@ def readings(turtle: str, shapes: str) -> dict:
                      | {f"{name(s)} is a member of owl:Nothing" for s in closure.subjects(RDF.type, OWL.Nothing)})
 
     def violations(data) -> list:
-        conforms, report, _ = validate(data, shacl_graph=Graph().parse(data=shapes, format="turtle"), inference="none")
+        conforms, report, _ = validate(data, shacl_graph=Graph().parse(data=shapes, format="turtle"), inference="none",
+                                       allow_infos=True)
         if conforms:
             return []
         sh = "http://www.w3.org/ns/shacl#"
         out = []
         for result in report.subjects(RDF.type, URIRef(sh + "ValidationResult")):
+            if report.value(result, URIRef(sh + "resultSeverity")) != URIRef(sh + "Violation"):
+                continue        # sh:Info: a derived yes/no field's FALSE (formulas.py), not an error
             out.append({"focus": name(report.value(result, URIRef(sh + "focusNode"))),
                         "path": name(report.value(result, URIRef(sh + "resultPath"))),
                         "value": name(report.value(result, URIRef(sh + "value"))) if report.value(result, URIRef(sh + "value")) is not None else "",

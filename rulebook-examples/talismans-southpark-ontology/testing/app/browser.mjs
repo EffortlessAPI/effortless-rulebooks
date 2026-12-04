@@ -67,6 +67,12 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
         await new Promise((r) => setTimeout(r, 100));
       }
     };
-    return { run, until, close };
+    // A picture of the page at a given size, as PNG bytes, for a reader to look at.
+    const shot = async (file, { width = 1500, height = 900 } = {}) => {
+      await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }, sessionId);
+      const { data } = await send('Page.captureScreenshot', { format: 'png' }, sessionId);
+      fs.writeFileSync(file, Buffer.from(data, 'base64'));
+    };
+    return { run, until, close, shot };
   } catch (e) { await close(); throw e; }
 }

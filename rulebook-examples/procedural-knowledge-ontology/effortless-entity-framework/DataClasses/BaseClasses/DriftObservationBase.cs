@@ -33,14 +33,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? ReleasePassedValidation
         {
-            get => F.AsBool(F.Memo(this, "ReleasePassedValidation", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.SinceRelease), __r => F.Of(__r.PassedValidationAtRelease)))); set { }
+            get => F.AsBool(F.Memo(this, "ReleasePassedValidation", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.SinceRelease), __r => F.Of(__r.PassedValidationAtRelease), __r => F.Of(__r.RulebookReleaseId)))); set { }
         }
 
         // Formula ReleaseIssuedAt (rulebook: =INDEX(RulebookReleases!{{IssuedAt}}, MATCH({{SinceRelease}}, RulebookReleases!{{RulebookReleaseId}}, 0)))
         [NotMapped]
         public DateTimeOffset? ReleaseIssuedAt
         {
-            get => F.AsDateTime(F.Memo(this, "ReleaseIssuedAt", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.SinceRelease), __r => F.Of(__r.IssuedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "ReleaseIssuedAt", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.SinceRelease), __r => F.Of(__r.IssuedAt), __r => F.Of(__r.RulebookReleaseId)))); set { }
         }
 
         // Formula IsOpenPracticeMismatch (rulebook: =AND({{DriftKind}} = "PracticeMismatch", {{ResolvedAt}} = ""))

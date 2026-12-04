@@ -20,7 +20,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ParentPath
         {
-            get => F.AsString(F.Memo(this, "ParentPath", () => F.Lookup<WorkflowStep>(this, "WorkflowSteps", "WorkflowStepId", __c => __c.WorkflowSteps, __r => F.Of(__r.WorkflowStepId), F.Of(this.WorkflowStep), __r => F.Of(__r.RelativePath)))); set { }
+            get => F.AsString(F.Memo(this, "ParentPath", () => F.Lookup<WorkflowStep>(this, "WorkflowSteps", "WorkflowStepId", __c => __c.WorkflowSteps, __r => F.Of(__r.WorkflowStepId), F.Of(this.WorkflowStep), __r => F.Of(__r.RelativePath), __r => F.Of(__r.WorkflowStepId)))); set { }
         }
 
         // Formula RelativePath (rulebook: ={{ParentPath}} & "/approval-gates/" & {{ApprovalGateId}})
@@ -50,14 +50,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? GateRole
         {
-            get => F.AsString(F.Memo(this, "GateRole", () => F.Lookup<WorkflowStep>(this, "WorkflowSteps", "WorkflowStepId", __c => __c.WorkflowSteps, __r => F.Of(__r.WorkflowStepId), F.Of(this.WorkflowStep), __r => F.Of(__r.AssignedRole)))); set { }
+            get => F.AsString(F.Memo(this, "GateRole", () => F.Lookup<WorkflowStep>(this, "WorkflowSteps", "WorkflowStepId", __c => __c.WorkflowSteps, __r => F.Of(__r.WorkflowStepId), F.Of(this.WorkflowStep), __r => F.Of(__r.AssignedRole), __r => F.Of(__r.WorkflowStepId)))); set { }
         }
 
         // Formula GateApproverHuman (rulebook: =INDEX(Roles!{{FilledByHumanAgent}}, MATCH({{GateRole}}, Roles!{{RoleId}}, 0)))
         [NotMapped]
         public string? GateApproverHuman
         {
-            get => F.AsString(F.Memo(this, "GateApproverHuman", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.GateRole), __r => F.Of(__r.FilledByHumanAgent)))); set { }
+            get => F.AsString(F.Memo(this, "GateApproverHuman", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.GateRole), __r => F.Of(__r.FilledByHumanAgent), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula HasHumanApprover (rulebook: =NOT(ISBLANK({{GateApproverHuman}})))

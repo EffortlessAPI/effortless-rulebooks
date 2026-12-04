@@ -1165,6 +1165,25 @@ south-park-ontology-in-sdlaf-shapes:Enrollments_SchoolLabel a sh:NodeShape ;
             }
         """ ;
     ] .
+south-park-ontology-in-sdlaf-shapes:Enrollments_SchoolIsBig a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Enrollments ;
+    sh:order 5 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Enrollments_SchoolIsBig" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:schoolIsBig ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Enrollments .
+                OPTIONAL { $this south-park-ontology-in-sdlaf:school ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a south-park-ontology-in-sdlaf:Individuals . OPTIONAL { ?j1 south-park-ontology-in-sdlaf:isBigSchool ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
 
 # === Rules for FactPatterns ===
 south-park-ontology-in-sdlaf-shapes:FactPatterns_Name a sh:NodeShape ;
@@ -1422,6 +1441,26 @@ south-park-ontology-in-sdlaf-shapes:Friendships_MirrorSentence a sh:NodeShape ;
     OPTIONAL { $this south-park-ontology-in-sdlaf:friendALabel ?friend_a_label . OPTIONAL { ?friend_a_label erb:key ?friend_a_label__key . } }
     OPTIONAL { $this south-park-ontology-in-sdlaf:friendBLabel ?friend_b_label . OPTIONAL { ?friend_b_label erb:key ?friend_b_label__key . } }
                 BIND(CONCAT(COALESCE(COALESCE(?friend_b_label__key, IF(isIRI(?friend_b_label), REPLACE(STR(?friend_b_label), "^.*[#/]", ""), STR(?friend_b_label))), ""), " is friend of ", COALESCE(COALESCE(?friend_a_label__key, IF(isIRI(?friend_a_label), REPLACE(STR(?friend_a_label), "^.*[#/]", ""), STR(?friend_a_label))), "")) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Friendships_IsSelfLink a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Friendships ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Friendships_IsSelfLink" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:isSelfLink ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Friendships .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:friendA ?friend_a . OPTIONAL { ?friend_a erb:key ?friend_a__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:friendB ?friend_b . OPTIONAL { ?friend_b erb:key ?friend_b__key . } }
+                BIND(IF(COALESCE((COALESCE(?friend_a__key, COALESCE(IF(isIRI(?friend_a), REPLACE(STR(?friend_a), "^.*[#/]", ""), STR(?friend_a)), "")) = COALESCE(?friend_b__key, COALESCE(IF(isIRI(?friend_b), REPLACE(STR(?friend_b), "^.*[#/]", ""), STR(?friend_b)), ""))), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -2887,6 +2926,129 @@ south-park-ontology-in-sdlaf-shapes:Individuals_FriendCount a sh:NodeShape ;
             }
         """ ;
     ] .
+south-park-ontology-in-sdlaf-shapes:Individuals_BigSchoolMoreThan a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_BigSchoolMoreThan" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:bigSchoolMoreThan ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Individuals .
+                OPTIONAL { $this south-park-ontology-in-sdlaf:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a south-park-ontology-in-sdlaf:Reasoning . OPTIONAL { ?j1 south-park-ontology-in-sdlaf:bigSchoolMoreThan ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Individuals_IsBigSchool a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
+    sh:order 4 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsBigSchool" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:isBigSchool ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Individuals .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:bigSchoolMoreThan ?big_school_more_than . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isSchool ?is_school . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:studentCount ?student_count . }
+                BIND(IF(COALESCE((COALESCE(?is_school, false) && COALESCE((COALESCE(?student_count, 0) > COALESCE(?big_school_more_than, 0)), false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Individuals_BigSchoolEnrollmentCount a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
+    sh:order 6 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_BigSchoolEnrollmentCount" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:bigSchoolEnrollmentCount ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Individuals .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Individuals .
+                    ?child a south-park-ontology-in-sdlaf:Enrollments .
+                    ?child south-park-ontology-in-sdlaf:student $this .
+                    OPTIONAL { ?child south-park-ontology-in-sdlaf:schoolIsBig ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Individuals_AttendsBigSchool a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
+    sh:order 7 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_AttendsBigSchool" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:attendsBigSchool ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Individuals .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:bigSchoolEnrollmentCount ?big_school_enrollment_count . }
+                BIND(IF(COALESCE((COALESCE(?big_school_enrollment_count, 0) > 0), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Individuals_IsStudent a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
+    sh:order 7 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsStudent" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:isStudent ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Individuals .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isPerson ?is_person . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:role ?role . OPTIONAL { ?role erb:key ?role__key . } }
+                BIND(IF(COALESCE((COALESCE(?is_person, false) && COALESCE((COALESCE(?role__key, COALESCE(IF(isIRI(?role), REPLACE(STR(?role), "^.*[#/]", ""), STR(?role)), "")) = "Student"), false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Individuals_IsPersonAndSchool a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
+    sh:order 7 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsPersonAndSchool" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:isPersonAndSchool ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Individuals .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isPerson ?is_person . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isSchool ?is_school . }
+                BIND(IF(COALESCE((COALESCE(?is_person, false) && COALESCE(?is_school, false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
 
 # === Rules for Marriages ===
 south-park-ontology-in-sdlaf-shapes:Marriages_Name a sh:NodeShape ;
@@ -3124,6 +3286,26 @@ south-park-ontology-in-sdlaf-shapes:Marriages_MirrorSentence a sh:NodeShape ;
     OPTIONAL { $this south-park-ontology-in-sdlaf:partnerALabel ?partner_a_label . OPTIONAL { ?partner_a_label erb:key ?partner_a_label__key . } }
     OPTIONAL { $this south-park-ontology-in-sdlaf:partnerBLabel ?partner_b_label . OPTIONAL { ?partner_b_label erb:key ?partner_b_label__key . } }
                 BIND(CONCAT(COALESCE(COALESCE(?partner_b_label__key, IF(isIRI(?partner_b_label), REPLACE(STR(?partner_b_label), "^.*[#/]", ""), STR(?partner_b_label))), ""), " is spouse of ", COALESCE(COALESCE(?partner_a_label__key, IF(isIRI(?partner_a_label), REPLACE(STR(?partner_a_label), "^.*[#/]", ""), STR(?partner_a_label))), "")) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Marriages_IsSelfLink a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Marriages ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Marriages_IsSelfLink" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:isSelfLink ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Marriages .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:partnerA ?partner_a . OPTIONAL { ?partner_a erb:key ?partner_a__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:partnerB ?partner_b . OPTIONAL { ?partner_b erb:key ?partner_b__key . } }
+                BIND(IF(COALESCE((COALESCE(?partner_a__key, COALESCE(IF(isIRI(?partner_a), REPLACE(STR(?partner_a), "^.*[#/]", ""), STR(?partner_a)), "")) = COALESCE(?partner_b__key, COALESCE(IF(isIRI(?partner_b), REPLACE(STR(?partner_b), "^.*[#/]", ""), STR(?partner_b)), ""))), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -3582,6 +3764,78 @@ south-park-ontology-in-sdlaf-shapes:Parenthoods_IsContradiction a sh:NodeShape ;
     OPTIONAL { $this south-park-ontology-in-sdlaf:parentIsSpouseOfChild ?parent_is_spouse_of_child . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:parentOfHolds ?parent_of_holds . }
                 BIND(IF(COALESCE((COALESCE(?disjoint_is_on, false) && COALESCE(?parent_of_holds, false) && COALESCE(?parent_is_spouse_of_child, false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Parenthoods_IsSelfLink a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Parenthoods ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Parenthoods_IsSelfLink" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:isSelfLink ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Parenthoods .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:child ?child . OPTIONAL { ?child erb:key ?child__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:parent ?parent . OPTIONAL { ?parent erb:key ?parent__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:parentOfHolds ?parent_of_holds . }
+                BIND(IF(COALESCE((COALESCE(?parent_of_holds, false) && COALESCE((COALESCE(?parent__key, COALESCE(IF(isIRI(?parent), REPLACE(STR(?parent), "^.*[#/]", ""), STR(?parent)), "")) = COALESCE(?child__key, COALESCE(IF(isIRI(?child), REPLACE(STR(?child), "^.*[#/]", ""), STR(?child)), ""))), false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Parenthoods_ReverseRowCount a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Parenthoods ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Parenthoods_ReverseRowCount" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:reverseRowCount ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Parenthoods .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Parenthoods .
+                    ?child a south-park-ontology-in-sdlaf:Parenthoods .
+                    ?child south-park-ontology-in-sdlaf:parentChildKey ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this south-park-ontology-in-sdlaf:childParentKey ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child south-park-ontology-in-sdlaf:parentOfHolds ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Parenthoods_IsReversed a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Parenthoods ;
+    sh:order 4 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Parenthoods_IsReversed" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:isReversed ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Parenthoods .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:child ?child . OPTIONAL { ?child erb:key ?child__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:parent ?parent . OPTIONAL { ?parent erb:key ?parent__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:parentOfHolds ?parent_of_holds . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:reverseRowCount ?reverse_row_count . }
+                BIND(IF(COALESCE((COALESCE(?parent_of_holds, false) && COALESCE((COALESCE(?reverse_row_count, 0) > 0), false) && COALESCE((COALESCE(?parent__key, COALESCE(IF(isIRI(?parent), REPLACE(STR(?parent), "^.*[#/]", ""), STR(?parent)), "")) != COALESCE(?child__key, COALESCE(IF(isIRI(?child), REPLACE(STR(?child), "^.*[#/]", ""), STR(?child)), ""))), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -4286,9 +4540,193 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfContradictions a sh:NodeSha
             }
         """ ;
     ] .
+south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfPersonSchools a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
+    sh:order 8 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_CountOfPersonSchools" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:countOfPersonSchools ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Reasoning .
+                    ?child a south-park-ontology-in-sdlaf:Individuals .
+                    ?child south-park-ontology-in-sdlaf:reasoning $this .
+                    OPTIONAL { ?child south-park-ontology-in-sdlaf:isPersonAndSchool ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfAxiomViolations a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
+    sh:order 9 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_CountOfAxiomViolations" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:countOfAxiomViolations ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Reasoning .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:countOfPersonSchools ?count_of_person_schools . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:countOfReversedParenthoods ?count_of_reversed_parenthoods . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:countOfSelfFriendships ?count_of_self_friendships . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:countOfSelfMarriages ?count_of_self_marriages . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:countOfSelfParenthoods ?count_of_self_parenthoods . }
+                BIND(ROUND(((((COALESCE(?count_of_self_parenthoods, 0) + COALESCE(?count_of_reversed_parenthoods, 0)) + COALESCE(?count_of_self_marriages, 0)) + COALESCE(?count_of_self_friendships, 0)) + COALESCE(?count_of_person_schools, 0))) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfSelfFriendships a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_CountOfSelfFriendships" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:countOfSelfFriendships ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Reasoning .
+                    ?child a south-park-ontology-in-sdlaf:Friendships .
+                    ?child south-park-ontology-in-sdlaf:reasoning $this .
+                    OPTIONAL { ?child south-park-ontology-in-sdlaf:isSelfLink ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfSelfMarriages a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_CountOfSelfMarriages" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:countOfSelfMarriages ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Reasoning .
+                    ?child a south-park-ontology-in-sdlaf:Marriages .
+                    ?child south-park-ontology-in-sdlaf:reasoning $this .
+                    OPTIONAL { ?child south-park-ontology-in-sdlaf:isSelfLink ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfReversedParenthoods a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
+    sh:order 5 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_CountOfReversedParenthoods" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:countOfReversedParenthoods ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Reasoning .
+                    ?child a south-park-ontology-in-sdlaf:Parenthoods .
+                    ?child south-park-ontology-in-sdlaf:reasoning $this .
+                    OPTIONAL { ?child south-park-ontology-in-sdlaf:isReversed ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfSelfParenthoods a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
+    sh:order 4 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_CountOfSelfParenthoods" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:countOfSelfParenthoods ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Reasoning .
+                    ?child a south-park-ontology-in-sdlaf:Parenthoods .
+                    ?child south-park-ontology-in-sdlaf:reasoning $this .
+                    OPTIONAL { ?child south-park-ontology-in-sdlaf:isSelfLink ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfBigSchools a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
+    sh:order 5 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_CountOfBigSchools" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:countOfBigSchools ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Reasoning .
+                    ?child a south-park-ontology-in-sdlaf:Individuals .
+                    ?child south-park-ontology-in-sdlaf:reasoning $this .
+                    OPTIONAL { ?child south-park-ontology-in-sdlaf:isBigSchool ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_IsConsistent a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 6 ;
+    sh:order 10 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_IsConsistent" ;
@@ -4299,8 +4737,9 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_IsConsistent a sh:NodeShape ;
             }
             WHERE {
     $this a south-park-ontology-in-sdlaf:Reasoning .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:countOfAxiomViolations ?count_of_axiom_violations . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfContradictions ?count_of_contradictions . }
-                BIND((COALESCE(?count_of_contradictions, 0) = 0) AS ?_result)
+                BIND((COALESCE((COALESCE(?count_of_contradictions, 0) = 0), false) && COALESCE((COALESCE(?count_of_axiom_violations, 0) = 0), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -4525,4 +4964,4 @@ south-park-ontology-in-sdlaf-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:VocabularyLinks ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 207 SHACL rules
+# Generated 226 SHACL rules

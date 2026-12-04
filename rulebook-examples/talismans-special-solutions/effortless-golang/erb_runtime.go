@@ -1194,6 +1194,23 @@ func erbDatevalue(v Value) Value {
 	return vT(t)
 }
 
+// erbDate is DATE(year, month, day): (MAKE_DATE(TRUNC(y), 1, 1) + (TRUNC(m) - 1) months +
+// (TRUNC(d) - 1) days)::date. Each part is truncated toward zero, and a month or day outside
+// its range rolls over, as in Excel: DATE(2024, 13, 1) is 2025-01-01 and DATE(2024, 3, 0) is
+// 2024-02-29. A blank part, or one that is not a number, makes the date blank.
+func erbDate(year, month, day Value) Value {
+	var parts [3]int
+	for i, v := range []Value{year, month, day} {
+		n, ok := toNumber(v)
+		if !ok {
+			return Null
+		}
+		parts[i] = int(math.Trunc(n.N))
+	}
+	first := time.Date(parts[0], time.January, 1, 0, 0, 0, 0, time.UTC)
+	return vT(first.AddDate(0, parts[1]-1, 0).AddDate(0, 0, parts[2]-1))
+}
+
 // instants is (a, b) as instants when one is a date or timestamp a formula
 // computed and the other is one too, or text that starts YYYY-MM-DD (a stored
 // date). A reading with no time is its midnight and one with no offset is in
@@ -1709,6 +1726,36 @@ func materializeClosure(d *dataset, spec ClosureSpec) []Record {
 
 // ───────────────────────────── lookups ─────────────────────────────
 
+// isBlankMatch: a blank MATCH key, or a blank match value, matches nothing (NULL = NULL is never true).
+func isBlankMatch(v Value) bool {
+	return v.K == KNull || (v.K == KStr && v.S == "")
+}
+
+// inKeyOrder is a table's rows in the order of its key field, as text by code point, a missing key last.
+func (d *dataset) inKeyOrder(file string, rows []Record) []Record {
+	t, ok := d.byFile[file]
+	if !ok || t.Key == "" {
+		return rows
+	}
+	sorted := append([]Record(nil), rows...)
+	keyOf := func(row Record) (string, bool) {
+		v := row.erbGet(t.Key)
+		if v.IsNull() {
+			return "", true
+		}
+		return erbText(v).S, false
+	}
+	sort.SliceStable(sorted, func(i, j int) bool {
+		a, aNull := keyOf(sorted[i])
+		b, bNull := keyOf(sorted[j])
+		if aNull != bNull {
+			return bNull
+		}
+		return a < b
+	})
+	return sorted
+}
+
 func lookupKey(v Value) string {
 	switch v.K {
 	case KStr:
@@ -1742,20 +1789,25 @@ func (d *dataset) computeLookup(spec LookupSpec, owner string, rows []Record) {
 		}
 		return
 	}
+	// MATCH on a column that is not the key takes the first match in the order of the target's key, as
+	// text by code point; a blank match value matches nothing (docs/ERB-BUILD-PARAMETERS.md, fixed rules,
+	// 2026-12-03: the oracle's ORDER BY key COLLATE "C" LIMIT 1). Until then the last row listed won.
 	index := map[string]Value{}
-	for _, t := range d.tableRows(spec.Target) {
+	for _, t := range d.inKeyOrder(spec.Target, d.tableRows(spec.Target)) {
 		pk := t.erbGet(spec.Match)
-		if pk.K == KNull {
+		if isBlankMatch(pk) {
 			continue
 		}
-		index[lookupKey(pk)] = t.erbGet(spec.Return)
+		if _, seen := index[lookupKey(pk)]; !seen {
+			index[lookupKey(pk)] = t.erbGet(spec.Return)
+		}
 	}
 	// A lookup whose link is empty, or names no row, is BLANK (docs/ERB-BUILD-PARAMETERS.md,
 	// fixed rules, 2026-12-02). Until then it rendered "the blank-join value": the target
 	// field's formula on an all-NULL row, as a LEFT JOIN evaluates a calculated column.
 	for _, r := range rows {
 		key := r.erbGet(spec.Key)
-		if v, ok := index[lookupKey(key)]; ok && key.K != KNull {
+		if v, ok := index[lookupKey(key)]; ok && !isBlankMatch(key) {
 			r.erbSet(spec.Field, v)
 		} else {
 			r.erbSet(spec.Field, Null)

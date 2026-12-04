@@ -33,6 +33,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "ReasoningId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the world."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The world's name.", "formula": "={{Label}}"},
       {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "The name the page shows."},
+      {"name": "BigSchoolMoreThan", "datatype": "integer", "type": "raw", "nullable": false, "Description": "A setting of the town: a school with more than this many students is a big school."},
       {"name": "InverseIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Inverse rule: a parenthood stated from one end is also true from the other."},
       {"name": "SymmetricIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Symmetric rule: a marriage or a friendship is true for both people."},
       {"name": "ChainIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Property chain rule: a parent of a parent is a grandparent."},
@@ -65,13 +66,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "CountOfAncestorsThroughOthers", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Ancestors the Transitive rule concludes: an ancestor of an ancestor.", "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsConcludedThroughOthers}}, TRUE())"},
       {"name": "CountOfConclusions", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Every fact the rules conclude that nobody stated.", "formula": "={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfSchoolConclusions}}"},
       {"name": "CountOfContradictions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Parenthoods the Disjoint rule objects to.", "formula": "=COUNTIFS(Parenthoods!{{Reasoning}}, Reasoning!{{ReasoningId}}, Parenthoods!{{IsContradiction}}, TRUE())"},
-      {"name": "IsConsistent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "No contradiction is found.", "formula": "={{CountOfContradictions}} = 0"},
+      {"name": "CountOfPersonSchools", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsPersonAndSchool}}, TRUE())", "Description": "Individuals that are both a person and a school."},
+      {"name": "CountOfAxiomViolations", "datatype": "integer", "type": "calculated", "nullable": true, "formula": "={{CountOfSelfParenthoods}} + {{CountOfReversedParenthoods}} + {{CountOfSelfMarriages}} + {{CountOfSelfFriendships}} + {{CountOfPersonSchools}}", "Description": "What the ontology's own axioms forbid and the rows state anyway: self links, parenthoods both ways, a person that is a school. Her explainer refuses a self link without a word; here it is counted."},
+      {"name": "CountOfSelfFriendships", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Friendships!{{Reasoning}}, Reasoning!{{ReasoningId}}, Friendships!{{IsSelfLink}}, TRUE())", "Description": "Friendships of someone with themselves."},
+      {"name": "CountOfSelfMarriages", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Marriages!{{Reasoning}}, Reasoning!{{ReasoningId}}, Marriages!{{IsSelfLink}}, TRUE())", "Description": "Marriages of someone with themselves."},
+      {"name": "CountOfReversedParenthoods", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Parenthoods!{{Reasoning}}, Reasoning!{{ReasoningId}}, Parenthoods!{{IsReversed}}, TRUE())", "Description": "Parenthoods that run both ways between two people."},
+      {"name": "CountOfSelfParenthoods", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Parenthoods!{{Reasoning}}, Reasoning!{{ReasoningId}}, Parenthoods!{{IsSelfLink}}, TRUE())", "Description": "Parenthoods of someone with themselves."},
+      {"name": "CountOfBigSchools", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsBigSchool}}, TRUE())", "Description": "How many big schools the town has."},
+      {"name": "IsConsistent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "No contradiction of her disjoint rule, and nothing the ontology's axioms forbid.", "formula": "=AND({{CountOfContradictions}} = 0, {{CountOfAxiomViolations}} = 0)"},
       {"name": "CountOfPendingAncestries", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links).", "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsPending}}, TRUE())"},
       {"name": "IsComplete", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too.", "formula": "={{CountOfPendingAncestries}} = 0"},
       {"name": "Summary", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The whole world in one line.", "formula": "=CONCAT({{CountOfStatedFacts}}, \" stated facts, \", {{CountOfConclusions}}, \" conclusions, \", {{CountOfContradictions}}, \" contradictions\")"}
     ],
     "data": [
-      {"ReasoningId": "south-park", "Label": "South Park", "InverseIsOn": false, "SymmetricIsOn": false, "ChainIsOn": false, "DomainRangeIsOn": false, "DisjointIsOn": false, "SubpropertyIsOn": false, "TransitiveIsOn": false}
+      {"ReasoningId": "south-park", "Label": "South Park", "InverseIsOn": false, "SymmetricIsOn": false, "ChainIsOn": false, "DomainRangeIsOn": false, "DisjointIsOn": false, "SubpropertyIsOn": false, "TransitiveIsOn": false, "BigSchoolMoreThan": 3}
     ]
   },
   "Portraits": {
@@ -122,7 +130,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "DomainRangeIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "The Domain and range rule's switch.", "formula": "=INDEX(Reasoning!{{DomainRangeIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
       {"name": "IsAssertedPerson", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Stated: this individual is a Person (her isA Person)."},
       {"name": "IsAssertedSchool", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Stated: this individual is a School (her isA School)."},
-      {"name": "IsAssertedStudent", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Stated to be a Student: a class her ontology does not have, which the town says is a kind of Person (ERBFields). Read as an ontology, the subclass rule makes every Student a Person."},
       {"name": "Age", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Stated age (her hasAge)."},
       {"name": "HasAge", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "An age is stated.", "formula": "={{Age}} <> \"\""},
       {"name": "StatedFactCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Facts stated on this row itself.", "formula": "=IF({{IsAssertedPerson}}, 1, 0) + IF({{IsAssertedSchool}}, 1, 0) + IF({{HasAge}}, 1, 0)"},
@@ -161,16 +168,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "SpouseCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "The is spouse of links this individual's card lists: the marriages it stated, and those stated by the other partner that the Symmetric rule concludes for it.", "formula": "={{StatedSpouseCount}} + {{MirroredSpouseCount}}"},
       {"name": "StatedFriendCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Friendships this individual stated.", "formula": "=COUNTIFS(Friendships!{{FriendA}}, Individuals!{{IndividualId}})"},
       {"name": "MirroredFriendCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Friendships stated by the other friend that the Symmetric rule mirrors to this one.", "formula": "=COUNTIFS(Friendships!{{FriendB}}, Individuals!{{IndividualId}}, Friendships!{{MirrorIsConcluded}}, TRUE())"},
-      {"name": "FriendCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.", "formula": "={{StatedFriendCount}} + {{MirroredFriendCount}}"}
+      {"name": "FriendCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.", "formula": "={{StatedFriendCount}} + {{MirroredFriendCount}}"},
+      {"name": "BigSchoolMoreThan", "datatype": "integer", "type": "lookup", "nullable": true, "formula": "=INDEX(Reasoning!{{BigSchoolMoreThan}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Description": "The town's setting BigSchoolMoreThan, from the one Reasoning row."},
+      {"name": "IsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE())", "Description": "A big school: a school with more students than the town's setting. Open world: TRUE, or not known."},
+      {"name": "BigSchoolEnrollmentCount", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Enrollments!{{Student}}, Individuals!{{IndividualId}}, Enrollments!{{SchoolIsBig}}, TRUE())", "Description": "How many big schools this individual attends."},
+      {"name": "AttendsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF({{BigSchoolEnrollmentCount}} > 0, TRUE())", "Description": "Attends at least one big school."},
+      {"name": "IsStudent", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{IsPerson}}, {{Role}} = \"Student\"), TRUE())", "Description": "A student: a person whose role in effect is Student. In the ontology, Student is defined as exactly that (Person and hasRole value \"Student\")."},
+      {"name": "IsPersonAndSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{IsPerson}}, {{IsSchool}}), TRUE())", "Description": "A contradiction: nothing is both a person and a school (the classes are disjoint)."}
     ],
     "data": [
-      {"IndividualId": "Marvin", "Label": "Marvin", "SortOrder": 1, "Reasoning": "south-park", "Portrait": "Marvin", "IsAssertedPerson": false, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": null},
-      {"IndividualId": "Randy", "Label": "Randy", "SortOrder": 2, "Reasoning": "south-park", "Portrait": "Randy", "IsAssertedPerson": false, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": null},
-      {"IndividualId": "Sharon", "Label": "Sharon", "SortOrder": 3, "Reasoning": "south-park", "Portrait": "Sharon", "IsAssertedPerson": false, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": null},
-      {"IndividualId": "Stan", "Label": "Stan", "SortOrder": 4, "Reasoning": "south-park", "Portrait": "Stan", "IsAssertedPerson": true, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": 10},
-      {"IndividualId": "Shelly", "Label": "Shelly", "SortOrder": 5, "Reasoning": "south-park", "Portrait": "Shelly", "IsAssertedPerson": false, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": null},
-      {"IndividualId": "Kyle", "Label": "Kyle", "SortOrder": 6, "Reasoning": "south-park", "Portrait": "Kyle", "IsAssertedPerson": false, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": null},
-      {"IndividualId": "SouthParkElementary", "Label": "South Park Elementary", "SortOrder": 7, "Reasoning": "south-park", "Portrait": "SouthParkElementary", "IsAssertedPerson": false, "IsAssertedSchool": false, "IsAssertedStudent": false, "Age": null}
+      {"IndividualId": "Marvin", "Label": "Marvin", "SortOrder": 1, "Reasoning": "south-park", "Portrait": "Marvin", "IsAssertedPerson": false, "IsAssertedSchool": false, "Age": null},
+      {"IndividualId": "Randy", "Label": "Randy", "SortOrder": 2, "Reasoning": "south-park", "Portrait": "Randy", "IsAssertedPerson": false, "IsAssertedSchool": false, "Age": null},
+      {"IndividualId": "Sharon", "Label": "Sharon", "SortOrder": 3, "Reasoning": "south-park", "Portrait": "Sharon", "IsAssertedPerson": false, "IsAssertedSchool": false, "Age": null},
+      {"IndividualId": "Stan", "Label": "Stan", "SortOrder": 4, "Reasoning": "south-park", "Portrait": "Stan", "IsAssertedPerson": true, "IsAssertedSchool": false, "Age": 10},
+      {"IndividualId": "Shelly", "Label": "Shelly", "SortOrder": 5, "Reasoning": "south-park", "Portrait": "Shelly", "IsAssertedPerson": false, "IsAssertedSchool": false, "Age": null},
+      {"IndividualId": "Kyle", "Label": "Kyle", "SortOrder": 6, "Reasoning": "south-park", "Portrait": "Kyle", "IsAssertedPerson": false, "IsAssertedSchool": false, "Age": null},
+      {"IndividualId": "SouthParkElementary", "Label": "South Park Elementary", "SortOrder": 7, "Reasoning": "south-park", "Portrait": "SouthParkElementary", "IsAssertedPerson": false, "IsAssertedSchool": false, "Age": null}
     ]
   },
   "Parenthoods": {
@@ -199,7 +212,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "SpouseAsMirroredCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages stated from this child to this parent, which the Symmetric rule mirrors.", "formula": "=COUNTIFS(Marriages!{{PairKey}}, {{ChildParentKey}})"},
       {"name": "ParentIsSpouseOfChild", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The parent is also the child's spouse: stated, or mirrored by the Symmetric rule.", "formula": "=OR({{SpouseAsStatedCount}} > 0, AND({{SymmetricIsOn}}, {{SpouseAsMirroredCount}} > 0))"},
       {"name": "IsContradiction", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The Disjoint rule objects: the parent is also the spouse of the same person.", "formula": "=IF(AND({{DisjointIsOn}}, {{ParentOfHolds}}, {{ParentIsSpouseOfChild}}), TRUE())"},
-      {"name": "LineageClosure", "datatype": "string", "type": "closure", "nullable": true, "Description": "The family tree as recorded: everybody a parenthood row leads to, at any depth (vw_parenthoods_closure: from_id, to_id, hop_distance, is_inferred). A true transitive closure, which each engine computes by its own means, with no rounds and no limit of depth. It reads every parenthood on record, whichever end stated it, and asks no rule. The Transitive RULE, which a switch turns on and off and which also reads stated ancestors, is Ancestries.", "EdgeTable": "Parenthoods", "FromColumn": "Parent", "ToColumn": "Child"}
+      {"name": "LineageClosure", "datatype": "string", "type": "closure", "nullable": true, "Description": "The family tree as recorded: everybody a parenthood row leads to, at any depth (vw_parenthoods_closure: from_id, to_id, hop_distance, is_inferred). A true transitive closure, which each engine computes by its own means, with no rounds and no limit of depth. It reads every parenthood on record, whichever end stated it, and asks no rule. The Transitive RULE, which a switch turns on and off and which also reads stated ancestors, is Ancestries.", "EdgeTable": "Parenthoods", "FromColumn": "Parent", "ToColumn": "Child"},
+      {"name": "IsSelfLink", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{ParentOfHolds}}, {{Parent}} = {{Child}}), TRUE())", "Description": "A contradiction: nobody is their own parent (isParentOf is irreflexive)."},
+      {"name": "ReverseRowCount", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Parenthoods!{{ParentChildKey}}, {{ChildParentKey}}, Parenthoods!{{ParentOfHolds}}, TRUE())", "Description": "How many parenthoods run the other way between the same two people and hold as parent of."},
+      {"name": "IsReversed", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{ParentOfHolds}}, {{ReverseRowCount}} > 0, {{Parent}} <> {{Child}}), TRUE())", "Description": "A contradiction: two people cannot each be the other's parent (isParentOf is asymmetric)."}
     ],
     "data": [
       {"ParenthoodId": "Marvin|isParentOf|Randy", "Reasoning": "south-park", "Parent": "Marvin", "Child": "Randy", "IsStatedAsParentOf": true, "IsStatedAsChildOf": false},
@@ -225,7 +241,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsOnlyStatement", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "This is the only row for this pair.", "formula": "=NOT({{ReverseIsStated}})"},
       {"name": "MirrorHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Her isSpouseOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.", "formula": "=IF(OR({{SymmetricIsOn}}, {{ReverseIsStated}}), TRUE())"},
       {"name": "MirrorIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.", "formula": "=IF(AND({{SymmetricIsOn}}, NOT({{ReverseIsStated}})), TRUE())"},
-      {"name": "MirrorSentence", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The mirrored fact in words.", "formula": "=CONCAT({{PartnerBLabel}}, \" is spouse of \", {{PartnerALabel}})"}
+      {"name": "MirrorSentence", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The mirrored fact in words.", "formula": "=CONCAT({{PartnerBLabel}}, \" is spouse of \", {{PartnerALabel}})"},
+      {"name": "IsSelfLink", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF({{PartnerA}} = {{PartnerB}}, TRUE())", "Description": "A contradiction: nobody is linked to themselves this way (the property is irreflexive)."}
     ],
     "data": [
       {"MarriageId": "Randy|isSpouseOf|Sharon", "Reasoning": "south-park", "PartnerA": "Randy", "PartnerB": "Sharon"}
@@ -249,7 +266,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsOnlyStatement", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "This is the only row for this pair.", "formula": "=NOT({{ReverseIsStated}})"},
       {"name": "MirrorHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Her isFriendOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.", "formula": "=IF(OR({{SymmetricIsOn}}, {{ReverseIsStated}}), TRUE())"},
       {"name": "MirrorIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.", "formula": "=IF(AND({{SymmetricIsOn}}, NOT({{ReverseIsStated}})), TRUE())"},
-      {"name": "MirrorSentence", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The mirrored fact in words.", "formula": "=CONCAT({{FriendBLabel}}, \" is friend of \", {{FriendALabel}})"}
+      {"name": "MirrorSentence", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The mirrored fact in words.", "formula": "=CONCAT({{FriendBLabel}}, \" is friend of \", {{FriendALabel}})"},
+      {"name": "IsSelfLink", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF({{FriendA}} = {{FriendB}}, TRUE())", "Description": "A contradiction: nobody is linked to themselves this way (the property is irreflexive)."}
     ],
     "data": [
       {"FriendshipId": "Stan|isFriendOf|Kyle", "Reasoning": "south-park", "FriendA": "Stan", "FriendB": "Kyle"}
@@ -264,7 +282,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Student", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who attends.", "RelatedTo": "Individuals"},
       {"name": "School", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The place attended.", "RelatedTo": "Individuals"},
       {"name": "StudentLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The student's name.", "formula": "=INDEX(Individuals!{{Label}}, MATCH({{Student}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "SchoolLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The place's name.", "formula": "=INDEX(Individuals!{{Label}}, MATCH({{School}}, Individuals!{{IndividualId}}, 0))"}
+      {"name": "SchoolLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The place's name.", "formula": "=INDEX(Individuals!{{Label}}, MATCH({{School}}, Individuals!{{IndividualId}}, 0))"},
+      {"name": "SchoolIsBig", "datatype": "boolean", "type": "lookup", "nullable": true, "formula": "=INDEX(Individuals!{{IsBigSchool}}, MATCH({{School}}, Individuals!{{IndividualId}}, 0))", "Description": "Whether the school attended is a big school."}
     ],
     "data": [
       {"EnrollmentId": "Stan|attends|SouthParkElementary", "Reasoning": "south-park", "Student": "Stan", "School": "SouthParkElementary"}
@@ -713,6 +732,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Property", "datatype": "string", "type": "raw", "nullable": true, "Description": "Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)."},
       {"name": "ObjectClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "For isA: the class."},
       {"name": "Wording", "datatype": "string", "type": "raw", "nullable": true, "Description": "The fact in words, between subject and object."},
+      {"name": "InverseWording", "datatype": "string", "type": "raw", "nullable": true, "Description": "How the fact reads from its object's side, for a card that lists it there (South Park Elementary: is attended by Stan). Blank: the object's card does not list it."},
       {"name": "TableName", "datatype": "string", "type": "raw", "nullable": false, "Description": "The table of this model that holds it."},
       {"name": "SubjectField", "datatype": "string", "type": "raw", "nullable": true, "Description": "The field holding the fact's subject. Blank: the row itself is the subject."},
       {"name": "ObjectField", "datatype": "string", "type": "raw", "nullable": true, "Description": "The field holding the fact's object or value."},
@@ -739,10 +759,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"FactPatternId": "hasRole", "Kind": "record", "Property": "hasRole", "ObjectClass": null, "Wording": "has role", "TableName": "RoleRecords", "SubjectField": "Individual", "ObjectField": "Role", "FlagField": "IsOn", "InEffectField": "IsCurrent", "SeqField": "StatedSeq", "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 7},
       {"FactPatternId": "isParentOf", "Kind": "link", "Property": "isParentOf", "ObjectClass": null, "Wording": "is parent of", "TableName": "Parenthoods", "SubjectField": "Parent", "ObjectField": "Child", "FlagField": "IsStatedAsParentOf", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 8},
       {"FactPatternId": "isChildOf", "Kind": "link", "Property": "isChildOf", "ObjectClass": null, "Wording": "is child of", "TableName": "Parenthoods", "SubjectField": "Child", "ObjectField": "Parent", "FlagField": "IsStatedAsChildOf", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 9},
-      {"FactPatternId": "isAncestorOf", "Kind": "link", "Property": "isAncestorOf", "ObjectClass": null, "Wording": "is ancestor of", "TableName": "Ancestries", "SubjectField": "Ancestor", "ObjectField": "Descendant", "FlagField": "IsStated", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 10},
+      {"FactPatternId": "isAncestorOf", "Kind": "link", "Property": "isAncestorOf", "ObjectClass": null, "Wording": "is ancestor of", "TableName": "Ancestries", "SubjectField": "Ancestor", "ObjectField": "Descendant", "FlagField": "IsStated", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 10, "InverseWording": "is descendant of"},
       {"FactPatternId": "isSpouseOf", "Kind": "link", "Property": "isSpouseOf", "ObjectClass": null, "Wording": "is spouse of", "TableName": "Marriages", "SubjectField": "PartnerA", "ObjectField": "PartnerB", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 11},
       {"FactPatternId": "isFriendOf", "Kind": "link", "Property": "isFriendOf", "ObjectClass": null, "Wording": "is friend of", "TableName": "Friendships", "SubjectField": "FriendA", "ObjectField": "FriendB", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 12},
-      {"FactPatternId": "attends", "Kind": "link", "Property": "attends", "ObjectClass": null, "Wording": "attends", "TableName": "Enrollments", "SubjectField": "Student", "ObjectField": "School", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 13},
+      {"FactPatternId": "attends", "Kind": "link", "Property": "attends", "ObjectClass": null, "Wording": "attends", "TableName": "Enrollments", "SubjectField": "Student", "ObjectField": "School", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 13, "InverseWording": "is attended by"},
       {"FactPatternId": "other", "Kind": "other", "Property": null, "ObjectClass": null, "Wording": null, "TableName": "OtherFacts", "SubjectField": "Subject", "ObjectField": "ObjectText", "FlagField": null, "InEffectField": null, "SeqField": "StatedSeq", "PropertyField": "Property", "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 14},
       {"FactPatternId": "paths:isGrandparentOf", "Kind": "pairs", "Property": "isGrandparentOf", "ObjectClass": null, "Wording": null, "TableName": "Grandparenthoods", "SubjectField": "UpperLink", "ObjectField": "LowerLink", "FlagField": null, "InEffectField": null, "SeqField": "PathNumber", "PropertyField": null, "SourceTable": "Parenthoods", "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 15},
       {"FactPatternId": "pairs:isAncestorOf", "Kind": "pairs", "Property": "isAncestorOf", "ObjectClass": null, "Wording": null, "TableName": "Ancestries", "SubjectField": "Ancestor", "ObjectField": "Descendant", "FlagField": null, "InEffectField": null, "SeqField": "PairNumber", "PropertyField": null, "SourceTable": "Individuals", "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 16},
@@ -752,9 +772,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"FactPatternId": "concluded:isParentOf", "Kind": "conclusion", "Property": "isParentOf", "ObjectClass": null, "Wording": "is parent of", "TableName": "Parenthoods", "SubjectField": "Parent", "ObjectField": "Child", "FlagField": "ParentOfIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "inverse", "CountField": "CountOfParentOfConclusions", "IsAddition": false, "SortOrder": 20},
       {"FactPatternId": "concluded:isSpouseOf", "Kind": "conclusion", "Property": "isSpouseOf", "ObjectClass": null, "Wording": "is spouse of", "TableName": "Marriages", "SubjectField": "PartnerB", "ObjectField": "PartnerA", "FlagField": "MirrorIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "symmetric", "CountField": "CountOfMirroredMarriages", "IsAddition": false, "SortOrder": 21},
       {"FactPatternId": "concluded:isFriendOf", "Kind": "conclusion", "Property": "isFriendOf", "ObjectClass": null, "Wording": "is friend of", "TableName": "Friendships", "SubjectField": "FriendB", "ObjectField": "FriendA", "FlagField": "MirrorIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "symmetric", "CountField": "CountOfMirroredFriendships", "IsAddition": false, "SortOrder": 22},
-      {"FactPatternId": "concluded:isGrandparentOf", "Kind": "conclusion", "Property": "isGrandparentOf", "ObjectClass": null, "Wording": "is grandparent of", "TableName": "Grandparenthoods", "SubjectField": "Grandparent", "ObjectField": "Grandchild", "FlagField": "IsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "chain", "CountField": "CountOfGrandparentConclusions", "IsAddition": false, "SortOrder": 23},
-      {"FactPatternId": "concluded:isAncestorOf:subproperty", "Kind": "conclusion", "Property": "isAncestorOf", "ObjectClass": null, "Wording": "is ancestor of", "TableName": "Ancestries", "SubjectField": "Ancestor", "ObjectField": "Descendant", "FlagField": "IsConcludedFromParenthood", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "subproperty", "CountField": "CountOfAncestorsFromParenthoods", "IsAddition": false, "SortOrder": 24},
-      {"FactPatternId": "concluded:isAncestorOf:transitive", "Kind": "conclusion", "Property": "isAncestorOf", "ObjectClass": null, "Wording": "is ancestor of", "TableName": "Ancestries", "SubjectField": "Ancestor", "ObjectField": "Descendant", "FlagField": "IsConcludedThroughOthers", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "transitive", "CountField": "CountOfAncestorsThroughOthers", "IsAddition": false, "SortOrder": 25},
+      {"FactPatternId": "concluded:isGrandparentOf", "Kind": "conclusion", "Property": "isGrandparentOf", "ObjectClass": null, "Wording": "is grandparent of", "TableName": "Grandparenthoods", "SubjectField": "Grandparent", "ObjectField": "Grandchild", "FlagField": "IsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "chain", "CountField": "CountOfGrandparentConclusions", "IsAddition": false, "SortOrder": 23, "InverseWording": "is grandchild of"},
+      {"FactPatternId": "concluded:isAncestorOf:subproperty", "Kind": "conclusion", "Property": "isAncestorOf", "ObjectClass": null, "Wording": "is ancestor of", "TableName": "Ancestries", "SubjectField": "Ancestor", "ObjectField": "Descendant", "FlagField": "IsConcludedFromParenthood", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "subproperty", "CountField": "CountOfAncestorsFromParenthoods", "IsAddition": false, "SortOrder": 24, "InverseWording": "is descendant of"},
+      {"FactPatternId": "concluded:isAncestorOf:transitive", "Kind": "conclusion", "Property": "isAncestorOf", "ObjectClass": null, "Wording": "is ancestor of", "TableName": "Ancestries", "SubjectField": "Ancestor", "ObjectField": "Descendant", "FlagField": "IsConcludedThroughOthers", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "transitive", "CountField": "CountOfAncestorsThroughOthers", "IsAddition": false, "SortOrder": 25, "InverseWording": "is descendant of"},
       {"FactPatternId": "concluded:isA:Person", "Kind": "conclusion", "Property": "isA", "ObjectClass": "Person", "Wording": "is a", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "IsPersonConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "domain", "CountField": "CountOfPersonConclusions", "IsAddition": false, "SortOrder": 26},
       {"FactPatternId": "concluded:isA:School", "Kind": "conclusion", "Property": "isA", "ObjectClass": "School", "Wording": "is a", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "IsSchoolConcluded", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "domain", "CountField": "CountOfSchoolConclusions", "IsAddition": false, "SortOrder": 27},
       {"FactPatternId": "contradiction:isParentOf~isSpouseOf", "Kind": "contradiction", "Property": "isParentOf~isSpouseOf", "ObjectClass": null, "Wording": "is both parent and spouse of", "TableName": "Parenthoods", "SubjectField": "Parent", "ObjectField": "Child", "FlagField": "IsContradiction", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "disjoint", "CountField": "CountOfContradictions", "IsAddition": false, "SortOrder": 28},
@@ -769,7 +789,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"FactPatternId": "total:stated", "Kind": "total", "Property": "stated", "ObjectClass": null, "Wording": "Stated facts", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfStatedFacts", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 37},
       {"FactPatternId": "total:concluded", "Kind": "total", "Property": "concluded", "ObjectClass": null, "Wording": "Conclusions", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfConclusions", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 38},
       {"FactPatternId": "total:contradiction", "Kind": "total", "Property": "contradiction", "ObjectClass": null, "Wording": "Contradictions", "TableName": "Reasoning", "SubjectField": null, "ObjectField": "CountOfContradictions", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 39},
-      {"FactPatternId": "properties", "Kind": "properties", "Property": null, "ObjectClass": null, "Wording": null, "TableName": "OtherProperties", "SubjectField": null, "ObjectField": "Label", "FlagField": "ValueIsIndividual", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 40}
+      {"FactPatternId": "properties", "Kind": "properties", "Property": null, "ObjectClass": null, "Wording": null, "TableName": "OtherProperties", "SubjectField": null, "ObjectField": "Label", "FlagField": "ValueIsIndividual", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 40},
+      {"FactPatternId": "defined:isA:Student", "Kind": "defined", "Property": "isA", "ObjectClass": "Student", "Wording": "is a", "TableName": "Individuals", "SubjectField": "IndividualId", "FlagField": "IsStudent", "CountField": null, "IsAddition": true, "SortOrder": 41},
+      {"FactPatternId": "defined:isA:BigSchool", "Kind": "defined", "Property": "isA", "ObjectClass": "BigSchool", "Wording": "is a", "TableName": "Individuals", "SubjectField": "IndividualId", "FlagField": "IsBigSchool", "CountField": "CountOfBigSchools", "IsAddition": true, "SortOrder": 42},
+      {"FactPatternId": "defined:isA:BigSchoolStudent", "Kind": "defined", "Property": "isA", "ObjectClass": "BigSchoolStudent", "Wording": "is a", "TableName": "Individuals", "SubjectField": "IndividualId", "FlagField": "AttendsBigSchool", "CountField": null, "IsAddition": true, "SortOrder": 43},
+      {"FactPatternId": "setting:BigSchoolMoreThan", "Kind": "setting", "Property": "BigSchoolMoreThan", "Wording": "A big school has more students than", "TableName": "Reasoning", "ObjectField": "BigSchoolMoreThan", "IsAddition": true, "SortOrder": 44}
     ]
   },
   "PageTexts": {
@@ -780,8 +804,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Text", "datatype": "string", "type": "raw", "nullable": false, "Description": "The words."}
     ],
     "data": [
-      {"PageTextId": "title", "Text": "South Park, as a model"},
-      {"PageTextId": "lede", "Text": "The same facts as Talisman's explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it."},
+      {"PageTextId": "title", "Text": "South Park, from the other side of the coin"},
+      {"PageTextId": "lede", "Text": "The same town as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it."},
       {"PageTextId": "engine-label", "Text": "Computed by"},
       {"PageTextId": "engine-ms", "Text": "{ms} ms"},
       {"PageTextId": "compare", "Text": "Compare the engines"},
@@ -906,7 +930,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "incomplete-note", "Text": "Not finished: {count} {what}. The rules are applied six times over and these need more. What is shown is right; the list is not complete."},
       {"PageTextId": "group-Ancestries", "Text": "Family"},
       {"PageTextId": "grid-candidates", "Text": "{count} candidate rows"},
-      {"PageTextId": "tab-ontology", "Text": "The town as an ontology"},
       {"PageTextId": "ontology-hint", "Text": "The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town's own rows about them, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once."},
       {"PageTextId": "ontology-download-owl", "Text": "Download the town as OWL (Turtle)"},
       {"PageTextId": "ontology-download-shacl", "Text": "Download its SHACL checks"},
@@ -948,7 +971,20 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "link-menu-title", "Text": "What is {s} to {o}?"},
       {"PageTextId": "link-change-title", "Text": "{sentence}: change it to"},
       {"PageTextId": "link-remove", "Text": "Remove this link"},
-      {"PageTextId": "link-cancel", "Text": "Cancel"}
+      {"PageTextId": "link-cancel", "Text": "Cancel"},
+      {"PageTextId": "owl-title", "Text": "The end of the line: the town as OWL and SHACL"},
+      {"PageTextId": "owl-lede", "Text": "The same town, written by the build from its rulebook: OWL 2 for what a reasoner may conclude in an open world, SHACL for what must be checked against the rows in hand. Nobody writes these files; change the town and they follow."},
+      {"PageTextId": "owl-files-title", "Text": "The files themselves"},
+      {"PageTextId": "onto-irreflexive", "Text": "irreflexive: nobody to themselves"},
+      {"PageTextId": "onto-asymmetric", "Text": "asymmetric: never both ways"},
+      {"PageTextId": "class-name-Student", "Text": "Student"},
+      {"PageTextId": "class-name-BigSchool", "Text": "Big school"},
+      {"PageTextId": "class-name-BigSchoolStudent", "Text": "At a big school"},
+      {"PageTextId": "class-defined", "Text": "Defined by the town: concluded from what it is, never stated. Talisman's explainer has no word for it."},
+      {"PageTextId": "defined-tag", "Text": "defined"},
+      {"PageTextId": "setting-BigSchoolMoreThan", "Text": "A big school has more students than"},
+      {"PageTextId": "settings-title", "Text": "The town's settings: values the rules read, never lines of code"},
+      {"PageTextId": "link-instead", "Text": "{sentence}, instead of {old}"}
     ]
   },
   "ERBTables": {
@@ -971,16 +1007,19 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "DisjointWith", "datatype": "string", "type": "raw", "nullable": true, "Description": "A property that never links the same pair (owl:propertyDisjointWith)."},
       {"name": "ChainOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "The two properties whose chain gives this one (owl:propertyChainAxiom), comma-separated."},
       {"name": "DomainClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class of what the property is said of (rdfs:domain)."},
-      {"name": "RangeClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class of what the property links to (rdfs:range)."}
+      {"name": "RangeClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class of what the property links to (rdfs:range)."},
+      {"name": "IsIrreflexive", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column IsIrreflexive."},
+      {"name": "IsAsymmetric", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column IsAsymmetric."},
+      {"name": "RowsAreDistinct", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column RowsAreDistinct."}
     ],
     "data": [
-      {"ERBTableId": "Individuals", "TableName": "Individuals", "OntologyRole": "individuals", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
-      {"ERBTableId": "Parenthoods", "TableName": "Parenthoods", "OntologyRole": "relationship", "OntologyLabel": "isParentOf", "SubjectField": "Parent", "ObjectField": "Child", "ValueField": null, "StatedField": "IsStatedAsParentOf", "InverseLabel": "isChildOf", "InverseStatedField": "IsStatedAsChildOf", "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": "isAncestorOf", "DisjointWith": "isSpouseOf", "ChainOf": null, "DomainClass": null, "RangeClass": null},
-      {"ERBTableId": "Marriages", "TableName": "Marriages", "OntologyRole": "relationship", "OntologyLabel": "isSpouseOf", "SubjectField": "PartnerA", "ObjectField": "PartnerB", "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
-      {"ERBTableId": "Friendships", "TableName": "Friendships", "OntologyRole": "relationship", "OntologyLabel": "isFriendOf", "SubjectField": "FriendA", "ObjectField": "FriendB", "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "Individuals", "TableName": "Individuals", "OntologyRole": "individuals", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null, "RowsAreDistinct": true},
+      {"ERBTableId": "Parenthoods", "TableName": "Parenthoods", "OntologyRole": "relationship", "OntologyLabel": "isParentOf", "SubjectField": "Parent", "ObjectField": "Child", "ValueField": null, "StatedField": "IsStatedAsParentOf", "InverseLabel": "isChildOf", "InverseStatedField": "IsStatedAsChildOf", "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": "isAncestorOf", "DisjointWith": "isSpouseOf", "ChainOf": null, "DomainClass": null, "RangeClass": null, "IsIrreflexive": true, "IsAsymmetric": true},
+      {"ERBTableId": "Marriages", "TableName": "Marriages", "OntologyRole": "relationship", "OntologyLabel": "isSpouseOf", "SubjectField": "PartnerA", "ObjectField": "PartnerB", "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null, "IsIrreflexive": true},
+      {"ERBTableId": "Friendships", "TableName": "Friendships", "OntologyRole": "relationship", "OntologyLabel": "isFriendOf", "SubjectField": "FriendA", "ObjectField": "FriendB", "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null, "IsIrreflexive": true},
       {"ERBTableId": "Enrollments", "TableName": "Enrollments", "OntologyRole": "relationship", "OntologyLabel": "attends", "SubjectField": "Student", "ObjectField": "School", "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Person", "RangeClass": "School"},
       {"ERBTableId": "Grandparenthoods", "TableName": "Grandparenthoods", "OntologyRole": "property", "OntologyLabel": "isGrandparentOf", "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": "isParentOf, isParentOf", "DomainClass": null, "RangeClass": null},
-      {"ERBTableId": "Ancestries", "TableName": "Ancestries", "OntologyRole": "relationship", "OntologyLabel": "isAncestorOf", "SubjectField": "Ancestor", "ObjectField": "Descendant", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": true, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
+      {"ERBTableId": "Ancestries", "TableName": "Ancestries", "OntologyRole": "relationship", "OntologyLabel": "isAncestorOf", "SubjectField": "Ancestor", "ObjectField": "Descendant", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": true, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null, "IsIrreflexive": true},
       {"ERBTableId": "GradeLevelRecords", "TableName": "GradeLevelRecords", "OntologyRole": "records", "OntologyLabel": "hasGradeLevel", "SubjectField": "Individual", "ObjectField": null, "ValueField": "GradeLevel", "StatedField": "IsOn", "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Person", "RangeClass": null, "CurrentBy": "StatedSeq"},
       {"ERBTableId": "RoleRecords", "TableName": "RoleRecords", "OntologyRole": "records", "OntologyLabel": "hasRole", "SubjectField": "Individual", "ObjectField": null, "ValueField": "Role", "StatedField": "IsOn", "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Person", "RangeClass": null, "CurrentBy": "StatedSeq"},
       {"ERBTableId": "Reasoning", "TableName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
@@ -1003,17 +1042,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "OntologyLabel", "datatype": "string", "type": "raw", "nullable": true, "Description": "The property the field is in the ontology, and so its IRI."},
       {"name": "TypeOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a type field: the class a TRUE value says the individual belongs to."},
       {"name": "ValueField", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a seeAlso link: the field of the linked row holding the page."},
-      {"name": "SubClassOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a type field: the class its class is a kind of (rdfs:subClassOf)."}
+      {"name": "SubClassOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a type field: the class its class is a kind of (rdfs:subClassOf)."},
+      {"name": "IntersectionOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column IntersectionOf."},
+      {"name": "OnProperty", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column OnProperty."},
+      {"name": "OnInverse", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column OnInverse."},
+      {"name": "HasValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column HasValue."},
+      {"name": "SomeValuesFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column SomeValuesFrom."},
+      {"name": "MoreThanFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1)."},
+      {"name": "OnClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column OnClass."},
+      {"name": "DisjointClasses", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with."}
     ],
     "data": [
       {"ERBFieldId": "Individuals.Label", "ERBTable": "Individuals", "FieldName": "Label", "OntologyRole": "label", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null},
-      {"ERBFieldId": "Individuals.IsAssertedPerson", "ERBTable": "Individuals", "FieldName": "IsAssertedPerson", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Person", "ValueField": null, "SubClassOf": null},
+      {"ERBFieldId": "Individuals.IsAssertedPerson", "ERBTable": "Individuals", "FieldName": "IsAssertedPerson", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Person", "ValueField": null, "SubClassOf": null, "DisjointClasses": "School"},
       {"ERBFieldId": "Individuals.IsAssertedSchool", "ERBTable": "Individuals", "FieldName": "IsAssertedSchool", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "School", "ValueField": null, "SubClassOf": null},
       {"ERBFieldId": "Individuals.Age", "ERBTable": "Individuals", "FieldName": "Age", "OntologyRole": "property", "OntologyLabel": "hasAge", "TypeOf": null, "ValueField": null, "SubClassOf": null},
       {"ERBFieldId": "Individuals.Portrait", "ERBTable": "Individuals", "FieldName": "Portrait", "OntologyRole": "seeAlso", "OntologyLabel": null, "TypeOf": null, "ValueField": "Page", "SubClassOf": null},
       {"ERBFieldId": "Individuals.SortOrder", "ERBTable": "Individuals", "FieldName": "SortOrder", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null},
       {"ERBFieldId": "Individuals.Reasoning", "ERBTable": "Individuals", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null},
-      {"ERBFieldId": "Individuals.IsAssertedStudent", "ERBTable": "Individuals", "FieldName": "IsAssertedStudent", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Student", "ValueField": null, "SubClassOf": "Person"}
+      {"ERBFieldId": "Individuals.IsStudent", "ERBTable": "Individuals", "FieldName": "IsStudent", "OntologyRole": "type", "TypeOf": "Student", "IntersectionOf": "Person", "OnProperty": "hasRole", "HasValue": "Student"},
+      {"ERBFieldId": "Individuals.IsBigSchool", "ERBTable": "Individuals", "FieldName": "IsBigSchool", "OntologyRole": "type", "TypeOf": "BigSchool", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "MoreThanFrom": "Reasoning.BigSchoolMoreThan", "OnClass": "Person"},
+      {"ERBFieldId": "Individuals.AttendsBigSchool", "ERBTable": "Individuals", "FieldName": "AttendsBigSchool", "OntologyRole": "type", "TypeOf": "BigSchoolStudent", "OnProperty": "attends", "SomeValuesFrom": "BigSchool"}
     ]
   },
   "Vocabularies": {
@@ -1023,13 +1072,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "The vocabulary's name."},
       {"name": "Namespace", "datatype": "string", "type": "raw", "nullable": false, "Description": "The IRI every term of the vocabulary starts with."},
       {"name": "Homepage", "datatype": "string", "type": "raw", "nullable": true, "Description": "Where the vocabulary is described."},
-      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the list."}
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the list."},
+      {"name": "OmitsOntologyHeader", "datatype": "boolean", "type": "raw", "Description": "TRUE when the vocabulary's published model has no owl:Ontology header, so the town's copy of it (rulebook-to-ontology -p profile=exact-source) has none either."},
+      {"name": "OmitsLabels", "datatype": "boolean", "type": "raw", "Description": "TRUE when the published model gives its terms no rdfs:label, so the town's copy of it gives none."},
+      {"name": "OmitsIndividualDeclarations", "datatype": "boolean", "type": "raw", "Description": "TRUE when the published model types its individuals by their class without declaring them owl:NamedIndividual, so the town's copy declares none."}
     ],
     "data": [
-      {"VocabularyId": "explainer", "Label": "Jessica Talisman's explainer model", "Namespace": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#", "Homepage": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/", "SortOrder": 1},
-      {"VocabularyId": "schema", "Label": "Schema.org", "Namespace": "https://schema.org/", "Homepage": "https://schema.org/", "SortOrder": 2},
-      {"VocabularyId": "foaf", "Label": "FOAF (Friend of a Friend)", "Namespace": "http://xmlns.com/foaf/0.1/", "Homepage": "http://xmlns.com/foaf/spec/", "SortOrder": 3},
-      {"VocabularyId": "rel", "Label": "RELATIONSHIP", "Namespace": "http://purl.org/vocab/relationship/", "Homepage": "http://purl.org/vocab/relationship/", "SortOrder": 4}
+      {"VocabularyId": "explainer", "Label": "Jessica Talisman's explainer model", "Namespace": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#", "Homepage": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/", "SortOrder": 1, "OmitsOntologyHeader": true, "OmitsLabels": true, "OmitsIndividualDeclarations": true},
+      {"VocabularyId": "schema", "Label": "Schema.org", "Namespace": "https://schema.org/", "Homepage": "https://schema.org/", "SortOrder": 2, "OmitsOntologyHeader": false, "OmitsLabels": false, "OmitsIndividualDeclarations": false},
+      {"VocabularyId": "foaf", "Label": "FOAF (Friend of a Friend)", "Namespace": "http://xmlns.com/foaf/0.1/", "Homepage": "http://xmlns.com/foaf/spec/", "SortOrder": 3, "OmitsOntologyHeader": false, "OmitsLabels": false, "OmitsIndividualDeclarations": false},
+      {"VocabularyId": "rel", "Label": "RELATIONSHIP", "Namespace": "http://purl.org/vocab/relationship/", "Homepage": "http://purl.org/vocab/relationship/", "SortOrder": 4, "OmitsOntologyHeader": false, "OmitsLabels": false, "OmitsIndividualDeclarations": false}
     ]
   },
   "VocabularyLinks": {
@@ -1060,7 +1112,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"VocabularyLinkId": "isSpouseOf~rel:spouseOf", "Thing": null, "Property": "isSpouseOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "rel", "LocalName": "spouseOf", "SortOrder": 14},
       {"VocabularyLinkId": "isFriendOf~foaf:knows", "Thing": null, "Property": "isFriendOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "foaf", "LocalName": "knows", "SortOrder": 15},
       {"VocabularyLinkId": "isFriendOf~rel:friendOf", "Thing": null, "Property": "isFriendOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "rel", "LocalName": "friendOf", "SortOrder": 16},
-      {"VocabularyLinkId": "isAncestorOf~rel:ancestorOf", "Thing": null, "Property": "isAncestorOf", "Relation": "rdfs:subPropertyOf", "Vocabulary": "rel", "LocalName": "ancestorOf", "SortOrder": 17},
       {"VocabularyLinkId": "hasAge~foaf:age", "Thing": null, "Property": "hasAge", "Relation": "rdfs:subPropertyOf", "Vocabulary": "foaf", "LocalName": "age", "SortOrder": 18}
     ]
   },
@@ -1082,7 +1133,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldCaseId": "two-grades", "Title": "A new grade replaces the old one", "Question": "What if Stan is put in grade 6?", "Edits": "[{\"op\": \"insert\", \"table\": \"GradeLevelRecords\", \"values\": {\"GradeLevelRecordId\": \"Stan|hasGradeLevel|case-6\", \"Individual\": \"Stan\", \"GradeLevel\": 6, \"StatedSeq\": 999, \"IsOn\": true, \"Reasoning\": \"south-park\"}}]", "OpenWorldSays": "Stan has grade 6, and his earlier grade is no longer stated: the town writes a person's latest grade only (the model says so). That choice is made when the town is written out; the reasoner itself only adds.", "ClosedWorldSays": "One current grade per person, so the check passes.", "Lesson": "Which value is current is a policy of the data you keep, applied before anything is reasoned over. Inside the ontology nothing is ever taken back, and one current value stays a check (sh:maxCount 1), never an OWL axiom.", "SortOrder": 3},
       {"WorldCaseId": "adding-never-retracts", "Title": "Adding a fact never takes one away", "Question": "What if a new boy, Butters, moves to town, and is stated to be Stan's friend?", "Edits": "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\"}}, {\"op\": \"insert\", \"table\": \"Friendships\", \"values\": {\"FriendshipId\": \"Butters|isFriendOf|Stan\", \"FriendA\": \"Butters\", \"FriendB\": \"Stan\", \"Reasoning\": \"south-park\"}}]", "OpenWorldSays": "Every earlier conclusion still holds, and a new one follows: Stan is Butters's friend, because friendship is symmetric.", "ClosedWorldSays": "Every check that passed still passes.", "Lesson": "Open-world reasoning is monotonic: more facts give more conclusions, never fewer.", "SortOrder": 4},
       {"WorldCaseId": "disjoint-contradiction", "Title": "A contradiction", "Question": "What if Randy is also stated as Stan's spouse?", "Edits": "[{\"op\": \"insert\", \"table\": \"Marriages\", \"values\": {\"MarriageId\": \"Randy|isSpouseOf|Stan\", \"PartnerA\": \"Randy\", \"PartnerB\": \"Stan\"}}]", "OpenWorldSays": "Inconsistent: isParentOf and isSpouseOf are disjoint, and Randy is now both to Stan.", "ClosedWorldSays": "No shape forbids it, so the checks pass. A traditional database might just store the row, but the rulebook itself does not make that choice.", "Lesson": "A contradiction is the one thing the open world can prove wrong; the closed-world checks only test the shape of each row.", "SortOrder": 5},
-      {"WorldCaseId": "a-student-is-a-person", "Title": "A kind of a kind", "Question": "What if a new boy, Butters, moves to town, and all that is stated about him is that he is a Student?", "Edits": "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\", \"IsAssertedStudent\": true}}]", "OpenWorldSays": "Butters is a Person too: a Student is a kind of Person (rdfs:subClassOf), and OWL 2 RL's subclass rule (cax-sco) concludes it.", "ClosedWorldSays": "Nothing new to check: the rows hold only that Butters is a Student.", "Lesson": "A class hierarchy is the core of most ontologies: membership flows up it in the open world, and a check over the rows sees only what was stated.", "SortOrder": 6}
+      {"WorldCaseId": "a-student-is-a-person", "Title": "A kind of a kind", "Question": "What if a new boy, Butters, moves to town, and all that is stated about him is that his role is Student?", "Edits": "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\"}}, {\"op\": \"insert\", \"table\": \"RoleRecords\", \"values\": {\"RoleRecordId\": \"Butters|hasRole|case-1\", \"Individual\": \"Butters\", \"Role\": \"Student\", \"StatedSeq\": 1, \"IsOn\": true, \"Reasoning\": \"south-park\"}}]", "OpenWorldSays": "Butters is a Person (whoever has a role is a Person: the domain of hasRole), and so a Student: a Student is defined as a Person whose role is Student (owl:equivalentClass with owl:hasValue), and a reasoner concludes both.", "ClosedWorldSays": "Nothing new to check: the rows hold one role for Butters, the one in effect.", "Lesson": "A defined class is concluded, never stated: say what someone is in the words of the town (a role), and the class follows.", "SortOrder": 6}
     ]
   }
 }, languages: [
@@ -1770,20 +1821,229 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Reasoning.CountOfPersonSchools": {
+        "table": "Reasoning",
+        "field": "CountOfPersonSchools",
+        "kind": "rollup",
+        "rule": "A reasoning's count of person schools is the number of the reasoning's individuals that are person and schools.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPersonAndSchool",
+            "label": "is person and school"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.CountOfAxiomViolations": {
+        "table": "Reasoning",
+        "field": "CountOfAxiomViolations",
+        "kind": "formula",
+        "rule": "A reasoning's count of axiom violations is computed as the count of self parenthoods plus the count of reversed parenthoods plus the count of self marriages plus the count of self friendships plus the count of person schools.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "CountOfSelfParenthoods",
+            "label": "count of self parenthoods"
+          },
+          {
+            "table": "Reasoning",
+            "field": "CountOfReversedParenthoods",
+            "label": "count of reversed parenthoods"
+          },
+          {
+            "table": "Reasoning",
+            "field": "CountOfSelfMarriages",
+            "label": "count of self marriages"
+          },
+          {
+            "table": "Reasoning",
+            "field": "CountOfSelfFriendships",
+            "label": "count of self friendships"
+          },
+          {
+            "table": "Reasoning",
+            "field": "CountOfPersonSchools",
+            "label": "count of person schools"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.CountOfSelfFriendships": {
+        "table": "Reasoning",
+        "field": "CountOfSelfFriendships",
+        "kind": "rollup",
+        "rule": "A reasoning's count of self friendships is the number of the reasoning's friendships that are self links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Friendships",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Friendships",
+            "field": "IsSelfLink",
+            "label": "is self link"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.CountOfSelfMarriages": {
+        "table": "Reasoning",
+        "field": "CountOfSelfMarriages",
+        "kind": "rollup",
+        "rule": "A reasoning's count of self marriages is the number of the reasoning's marriages that are self links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Marriages",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Marriages",
+            "field": "IsSelfLink",
+            "label": "is self link"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.CountOfReversedParenthoods": {
+        "table": "Reasoning",
+        "field": "CountOfReversedParenthoods",
+        "kind": "rollup",
+        "rule": "A reasoning's count of reversed parenthoods is the number of the reasoning's parenthoods that are reversed.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Parenthoods",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Parenthoods",
+            "field": "IsReversed",
+            "label": "is reversed"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.CountOfSelfParenthoods": {
+        "table": "Reasoning",
+        "field": "CountOfSelfParenthoods",
+        "kind": "rollup",
+        "rule": "A reasoning's count of self parenthoods is the number of the reasoning's parenthoods that are self links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Parenthoods",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Parenthoods",
+            "field": "IsSelfLink",
+            "label": "is self link"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.CountOfBigSchools": {
+        "table": "Reasoning",
+        "field": "CountOfBigSchools",
+        "kind": "rollup",
+        "rule": "A reasoning's count of big schools is the number of the reasoning's individuals that are big schools.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null
+      },
       "Reasoning.IsConsistent": {
         "table": "Reasoning",
         "field": "IsConsistent",
         "kind": "formula",
-        "rule": "A reasoning is considered consistent if the count of contradictions is 0.",
+        "rule": "A reasoning is considered consistent if all of the following hold: the count of contradictions is 0 and the count of axiom violations is 0.",
         "mechanical": false,
         "refs": [
           {
             "table": "Reasoning",
             "field": "CountOfContradictions",
             "label": "count of contradictions"
+          },
+          {
+            "table": "Reasoning",
+            "field": "CountOfAxiomViolations",
+            "label": "count of axiom violations"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A reasoning is considered consistent if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the count of contradictions is 0"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of axiom violations is 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Reasoning.CountOfPendingAncestries": {
         "table": "Reasoning",
@@ -3094,6 +3354,136 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Individuals.BigSchoolMoreThan": {
+        "table": "Individuals",
+        "field": "BigSchoolMoreThan",
+        "kind": "lookup",
+        "rule": "An individual's big school more than — taken from the linked reasoning.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "BigSchoolMoreThan",
+            "label": "big school more than"
+          },
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
+      "Individuals.IsBigSchool": {
+        "table": "Individuals",
+        "field": "IsBigSchool",
+        "kind": "formula",
+        "rule": "An individual is considered a big school if the IF of the AND of the is school and the student count is greater than the big school more than and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentCount",
+            "label": "student count"
+          },
+          {
+            "table": "Individuals",
+            "field": "BigSchoolMoreThan",
+            "label": "big school more than"
+          }
+        ],
+        "structure": null
+      },
+      "Individuals.BigSchoolEnrollmentCount": {
+        "table": "Individuals",
+        "field": "BigSchoolEnrollmentCount",
+        "kind": "rollup",
+        "rule": "An individual's big school enrollment count is the number of the individual's enrollments that are school is big.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Enrollments",
+            "field": "Student",
+            "label": "student"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "Enrollments",
+            "field": "SchoolIsBig",
+            "label": "school is big"
+          }
+        ],
+        "structure": null
+      },
+      "Individuals.AttendsBigSchool": {
+        "table": "Individuals",
+        "field": "AttendsBigSchool",
+        "kind": "formula",
+        "rule": "An individual is considered to attend a big school if the IF of the big school enrollment count is greater than 0 and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "BigSchoolEnrollmentCount",
+            "label": "big school enrollment count"
+          }
+        ],
+        "structure": null
+      },
+      "Individuals.IsStudent": {
+        "table": "Individuals",
+        "field": "IsStudent",
+        "kind": "formula",
+        "rule": "An individual is considered a student if the IF of the AND of the is person and the role is “Student” and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          },
+          {
+            "table": "Individuals",
+            "field": "Role",
+            "label": "role"
+          }
+        ],
+        "structure": null
+      },
+      "Individuals.IsPersonAndSchool": {
+        "table": "Individuals",
+        "field": "IsPersonAndSchool",
+        "kind": "formula",
+        "rule": "An individual is considered a person and school if the IF of the AND of the is person and the is school and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null
+      },
       "Parenthoods.Name": {
         "table": "Parenthoods",
         "field": "Name",
@@ -3507,6 +3897,86 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Parenthoods.IsSelfLink": {
+        "table": "Parenthoods",
+        "field": "IsSelfLink",
+        "kind": "formula",
+        "rule": "A parenthood is considered a self link if the IF of the AND of the parent of holds and the parent is the child and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Parenthoods",
+            "field": "ParentOfHolds",
+            "label": "parent of holds"
+          },
+          {
+            "table": "Parenthoods",
+            "field": "Parent",
+            "label": "parent"
+          },
+          {
+            "table": "Parenthoods",
+            "field": "Child",
+            "label": "child"
+          }
+        ],
+        "structure": null
+      },
+      "Parenthoods.ReverseRowCount": {
+        "table": "Parenthoods",
+        "field": "ReverseRowCount",
+        "kind": "rollup",
+        "rule": "A parenthood's reverse row count is the number of the parenthood's parenthoods that are parent of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Parenthoods",
+            "field": "ParentChildKey",
+            "label": "parent child key"
+          },
+          {
+            "table": "Parenthoods",
+            "field": "ChildParentKey",
+            "label": "child parent key"
+          },
+          {
+            "table": "Parenthoods",
+            "field": "ParentOfHolds",
+            "label": "parent of holds"
+          }
+        ],
+        "structure": null
+      },
+      "Parenthoods.IsReversed": {
+        "table": "Parenthoods",
+        "field": "IsReversed",
+        "kind": "formula",
+        "rule": "A parenthood is considered reversed if the IF of the AND of the parent of holds; the reverse row count is greater than 0; and the parent is not the child and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Parenthoods",
+            "field": "ParentOfHolds",
+            "label": "parent of holds"
+          },
+          {
+            "table": "Parenthoods",
+            "field": "ReverseRowCount",
+            "label": "reverse row count"
+          },
+          {
+            "table": "Parenthoods",
+            "field": "Parent",
+            "label": "parent"
+          },
+          {
+            "table": "Parenthoods",
+            "field": "Child",
+            "label": "child"
+          }
+        ],
+        "structure": null
+      },
       "Marriages.Name": {
         "table": "Marriages",
         "field": "Name",
@@ -3748,6 +4218,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Marriages",
             "field": "PartnerALabel",
             "label": "partner a label"
+          }
+        ],
+        "structure": null
+      },
+      "Marriages.IsSelfLink": {
+        "table": "Marriages",
+        "field": "IsSelfLink",
+        "kind": "formula",
+        "rule": "A marriage is considered a self link if the IF of the partner a is the partner b and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Marriages",
+            "field": "PartnerA",
+            "label": "partner a"
+          },
+          {
+            "table": "Marriages",
+            "field": "PartnerB",
+            "label": "partner b"
           }
         ],
         "structure": null
@@ -3997,6 +4487,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Friendships.IsSelfLink": {
+        "table": "Friendships",
+        "field": "IsSelfLink",
+        "kind": "formula",
+        "rule": "A friendship is considered a self link if the IF of the friend a is the friend b and true.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Friendships",
+            "field": "FriendA",
+            "label": "friend a"
+          },
+          {
+            "table": "Friendships",
+            "field": "FriendB",
+            "label": "friend b"
+          }
+        ],
+        "structure": null
+      },
       "Enrollments.Name": {
         "table": "Enrollments",
         "field": "Name",
@@ -4053,6 +4563,31 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "Label",
             "label": "label"
+          },
+          {
+            "table": "Enrollments",
+            "field": "School",
+            "label": "school"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null
+      },
+      "Enrollments.SchoolIsBig": {
+        "table": "Enrollments",
+        "field": "SchoolIsBig",
+        "kind": "lookup",
+        "rule": "An enrollment's school is big is true when the enrollment's school is a big school.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
           },
           {
             "table": "Enrollments",
@@ -6412,7 +6947,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Reasoning": [
-        "A reasoning **must** have a label, and record whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; and whether it is on."
+        "A reasoning **must** have a label and a big school more than, and record whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; and whether it is on."
       ],
       "Portraits": [
         "A portrait **must** have a display name; a page; an image; a crop; a width; a height; and a sort order."
@@ -6486,7 +7021,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A page text **must** have a text."
       ],
       "Vocabularies": [
-        "A vocabulary **must** have a label; a namespace; and a sort order."
+        "A vocabulary **must** have a label; a namespace; and a sort order, and record whether it is omits ontology header; whether it is omits labels; and whether it is omits individual declarations."
       ],
       "VocabularyLinks": [
         "A vocabulary link **must** reference exactly one vocabulary.",
@@ -6524,4 +7059,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "601afb52d5a02327" };
+}, stamp: "c876b7edb0387b2f" };

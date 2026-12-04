@@ -29,7 +29,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? CueRequiresEscalation
         {
-            get => F.AsBool(F.Memo(this, "CueRequiresEscalation", () => F.Lookup<StepCue>(this, "StepCues", "StepCueId", __c => __c.StepCues, __r => F.Of(__r.StepCueId), F.Of(this.StepCue), __r => F.Of(__r.RequiresEscalation)))); set { }
+            get => F.AsBool(F.Memo(this, "CueRequiresEscalation", () => F.Lookup<StepCue>(this, "StepCues", "StepCueId", __c => __c.StepCues, __r => F.Of(__r.StepCueId), F.Of(this.StepCue), __r => F.Of(__r.RequiresEscalation), __r => F.Of(__r.StepCueId)))); set { }
         }
 
         // Formula IsUnescalatedDangerCue (rulebook: =AND({{CueRequiresEscalation}}, {{WasEscalated}} = FALSE))
@@ -58,14 +58,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? OwnerOrganization
         {
-            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.OwnerOrganization)))); set { }
+            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<StepExecution>(this, "StepExecutions", "StepExecutionId", __c => __c.StepExecutions, __r => F.Of(__r.StepExecutionId), F.Of(this.StepExecution), __r => F.Of(__r.OwnerOrganization), __r => F.Of(__r.StepExecutionId)))); set { }
         }
 
         // Formula CueSignalsIncompleteStep (rulebook: =INDEX(StepCues!{{SignalsIncompleteStep}}, MATCH({{StepCue}}, StepCues!{{StepCueId}}, 0)))
         [NotMapped]
         public bool? CueSignalsIncompleteStep
         {
-            get => F.AsBool(F.Memo(this, "CueSignalsIncompleteStep", () => F.Lookup<StepCue>(this, "StepCues", "StepCueId", __c => __c.StepCues, __r => F.Of(__r.StepCueId), F.Of(this.StepCue), __r => F.Of(__r.SignalsIncompleteStep)))); set { }
+            get => F.AsBool(F.Memo(this, "CueSignalsIncompleteStep", () => F.Lookup<StepCue>(this, "StepCues", "StepCueId", __c => __c.StepCues, __r => F.Of(__r.StepCueId), F.Of(this.StepCue), __r => F.Of(__r.SignalsIncompleteStep), __r => F.Of(__r.StepCueId)))); set { }
         }
 
         public DateTimeOffset? AcknowledgedAt { get; set; }

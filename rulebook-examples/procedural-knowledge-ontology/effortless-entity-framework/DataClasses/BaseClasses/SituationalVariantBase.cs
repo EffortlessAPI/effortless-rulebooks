@@ -30,14 +30,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? ScopeDimensionCount
         {
-            get => F.AsInt(F.Memo(this, "ScopeDimensionCount", () => F.Integer(F.Lookup<ApplicabilityScope>(this, "ApplicabilityScopes", "ApplicabilityScopeId", __c => __c.ApplicabilityScopes, __r => F.Of(__r.ApplicabilityScopeId), F.Of(this.ApplicabilityScope), __r => F.Of(__r.DimensionCount))))); set { }
+            get => F.AsInt(F.Memo(this, "ScopeDimensionCount", () => F.Integer(F.Lookup<ApplicabilityScope>(this, "ApplicabilityScopes", "ApplicabilityScopeId", __c => __c.ApplicabilityScopes, __r => F.Of(__r.ApplicabilityScopeId), F.Of(this.ApplicabilityScope), __r => F.Of(__r.DimensionCount), __r => F.Of(__r.ApplicabilityScopeId))))); set { }
         }
 
         // Formula ScopeStatesConditions (rulebook: =INDEX(ApplicabilityScopes!{{StatesConditions}}, MATCH({{ApplicabilityScope}}, ApplicabilityScopes!{{ApplicabilityScopeId}}, 0)))
         [NotMapped]
         public bool? ScopeStatesConditions
         {
-            get => F.AsBool(F.Memo(this, "ScopeStatesConditions", () => F.Lookup<ApplicabilityScope>(this, "ApplicabilityScopes", "ApplicabilityScopeId", __c => __c.ApplicabilityScopes, __r => F.Of(__r.ApplicabilityScopeId), F.Of(this.ApplicabilityScope), __r => F.Of(__r.StatesConditions)))); set { }
+            get => F.AsBool(F.Memo(this, "ScopeStatesConditions", () => F.Lookup<ApplicabilityScope>(this, "ApplicabilityScopes", "ApplicabilityScopeId", __c => __c.ApplicabilityScopes, __r => F.Of(__r.ApplicabilityScopeId), F.Of(this.ApplicabilityScope), __r => F.Of(__r.StatesConditions), __r => F.Of(__r.ApplicabilityScopeId)))); set { }
         }
 
         // Formula HasNoApplicabilityDimension (rulebook: =OR({{ApplicabilityScope}} = "", {{ScopeDimensionCount}} = 0))

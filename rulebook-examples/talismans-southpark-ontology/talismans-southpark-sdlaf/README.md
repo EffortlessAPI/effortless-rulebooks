@@ -89,6 +89,16 @@ stated outright the two mechanisms must give the same answer, and
 [`testing/test_sdlaf.py`](testing/test_sdlaf.py) holds the rounds to the closure on a line of
 five parents.
 
+**Postgres also lists every link as a reader of the database would ask for it.** Because the
+`ERBTables` rows say a marriage and a friendship are symmetric and a parenthood has the inverse
+`isChildOf`, `rulebook-to-postgres` (since v2026.12.04.0140) writes `vw_marriages_inferred`,
+`vw_friendships_inferred` and `vw_parenthoods_inferred` beside the ordinary views: one row per
+(subject, object), each saying where it came from (`inferred_by`: `stated`, `inverse` or
+`symmetric`). Randy's marriage to Sharon is one stored row, and its view answers both
+"Randy isSpouseOf Sharon" (stated) and "Sharon isSpouseOf Randy" (symmetric). These views apply no
+rule switch: they are what the declarations mean, for SQL that does not want to know which end was
+stored. The rule fields above stay the answer the page shows.
+
 Beyond her page, each individual carries what a model makes cheap: `ChildCount`,
 `ParentCount`, `GrandchildCount`, `GrandparentCount`, `DescendantCount`, `AncestorCount`,
 `SpouseCount`, `FriendCount`, `SchoolCount` and `StudentCount`. A card's count of a link is the

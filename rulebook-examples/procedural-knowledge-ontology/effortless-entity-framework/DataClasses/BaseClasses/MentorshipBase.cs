@@ -32,7 +32,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), __r => F.Of(__r.EvaluationContextId)))); set { }
         }
 
         public string? MentorshipForm { get; set; }
@@ -63,7 +63,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? CommunityLabel
         {
-            get => F.AsString(F.Memo(this, "CommunityLabel", () => F.Lookup<CommunitiesOfPractice>(this, "CommunitiesOfPractice", "CommunityOfPracticeId", __c => __c.CommunitiesOfPractice, __r => F.Of(__r.CommunityOfPracticeId), F.Of(this.CommunityOfPractice), __r => F.Of(__r.Label)))); set { }
+            get => F.AsString(F.Memo(this, "CommunityLabel", () => F.Lookup<CommunitiesOfPractice>(this, "CommunitiesOfPractice", "CommunityOfPracticeId", __c => __c.CommunitiesOfPractice, __r => F.Of(__r.CommunityOfPracticeId), F.Of(this.CommunityOfPractice), __r => F.Of(__r.Label), __r => F.Of(__r.CommunityOfPracticeId)))); set { }
         }
 
 

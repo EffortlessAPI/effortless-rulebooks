@@ -19,10 +19,10 @@ INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addit
 VALUES ('inverse', 'Inverse', 'A parent link also gives a child link between the same two people.', FALSE, 1, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
 INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
-VALUES ('symmetric', 'Symmetric', 'A friend link or a spouse link is true for both people.', FALSE, 2, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
+VALUES ('symmetric', 'Symmetric', 'A friend link or a spouse link is true for both people.', FALSE, 3, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
 INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
-VALUES ('chain', 'Property chain', 'A parent of a parent is a grandparent.', FALSE, 3, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
+VALUES ('chain', 'Property chain', 'A parent of a parent is a grandparent.', FALSE, 2, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
 
 INSERT INTO rules (rule_id, label, explanation, is_enabled, sort_order, is_addition)
 VALUES ('domain', 'Domain and range', 'An attends, has grade level or has role statement implies that its subject is a Person. The place attended is a School. This rule adds no role or grade value.', FALSE, 4, FALSE) ON CONFLICT (rule_id) DO UPDATE SET label = EXCLUDED.label, explanation = EXCLUDED.explanation, is_enabled = EXCLUDED.is_enabled, sort_order = EXCLUDED.sort_order, is_addition = EXCLUDED.is_addition;
@@ -3583,10 +3583,34 @@ INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, voc
 VALUES ('isFriendOf~rel:friendOf', NULL, 'isFriendOf', 'rdfs:subPropertyOf', 'rel', 'friendOf', 16) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
-VALUES ('isAncestorOf~rel:ancestorOf', NULL, 'isAncestorOf', 'rdfs:subPropertyOf', 'rel', 'ancestorOf', 17) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
-
-INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, vocabulary, local_name, sort_order)
 VALUES ('hasAge~foaf:age', NULL, 'hasAge', 'rdfs:subPropertyOf', 'foaf', 'age', 18) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
+-- CompetencyQuestions: Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world.
+-- ----------------------------------------------------------------------------
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-01', 'Is Stan a child of Randy?', 'Stan', 'isChildOf', 'Randy', 'holds', 'inverse', 'The inverse rule: a parent link read the other way.', 1) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-02', 'Is Sharon Randy''s spouse?', 'Sharon', 'isSpouseOf', 'Randy', 'holds', 'symmetric', 'The symmetric rule: a marriage holds both ways.', 2) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-03', 'Is Kyle Stan''s friend?', 'Kyle', 'isFriendOf', 'Stan', 'holds', 'symmetric', 'The symmetric rule: a friendship holds both ways.', 3) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-04', 'Is Marvin Stan''s grandparent?', 'Marvin', 'isGrandparentOf', 'Stan', 'holds', 'chain', 'The property chain: a parent of a parent is a grandparent.', 4) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-05', 'Is South Park Elementary a school?', 'SouthParkElementary', 'isA', 'School', 'holds', 'domain', 'Domain and range: what Stan attends is a school.', 5) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-06', 'Is Randy Stan''s spouse?', 'Randy', 'isSpouseOf', 'Stan', 'does-not-hold', 'disjoint', 'Disjoint properties: no one is both the parent and the spouse of the same person, and Randy is Stan''s parent.', 6) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-07', 'Is Marvin Randy''s spouse?', 'Marvin', 'isSpouseOf', 'Randy', 'does-not-hold', 'disjoint', 'Disjoint properties: Marvin is Randy''s parent, so he is not his spouse.', 7) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-08', 'Is Sharon Stan''s parent?', 'Sharon', 'isParentOf', 'Stan', 'not-known', 'inverse,symmetric,chain,domain,disjoint', 'The open world: nothing says she is, and nothing says she is not; with every rule on, the answer stays unknown.', 8) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- Scenarios: The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order.
@@ -4420,13 +4444,13 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-behind-folded', 'The {count} tables behind the page are one line each: pick one under Go to and it opens.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-label', 'One town, four ways:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-label', 'One town, two sides of one coin:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-1', '1 · Talisman''s explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-1', 'Talisman''s explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-1-hint', 'Talisman''s page, rebuilt on the rulebook: hover a dotted value for the rule behind it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-1-hint', 'One side of the coin: Talisman''s page, rebuilt on the rulebook. Hover a dotted value for the rule behind it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-2', '2 · The ontology form') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4435,7 +4459,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-2-hint', 'Things, properties and statements: one row per fact, as the graph draws them.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-3', '3 · The concept form') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-3', '1 · The concept form') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-3-hint', 'Ordinary tables: one per class, one per relationship, a column per value.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4597,22 +4621,40 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-heading-sdlaf', 'The model''s rulebook file') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-4', '4 · The town as a model') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-4', 'The town: a rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-4-hint', 'The same facts as people, families and schools, with everything that follows about each.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-4-hint', 'The other side of the coin: the same town, said only as what it is (people, families, schools), with everything that follows about each.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-1-short', '1 · Explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-1-short', 'Explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-2-short', '2 · Ontology') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-3-short', '3 · Concepts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-3-short', '1 · Concepts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-4-short', '4 · Model') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('step-4-short', 'The town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-5', '3 · OWL and SHACL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-5-short', '3 · OWL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-5-hint', 'The end of the line: the town written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('step-down-label', 'Down the line:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('flip', 'Flip') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('flip-hint', 'Turn the coin over: the same town, from the other side.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-changed', 'Changed since you last looked here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4639,7 +4681,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('peek-redrawn', 'Redrawn {time}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('peek-open-tab', 'Open it as tab 1') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('peek-open-tab', 'Open Talisman''s explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('back-to', 'Back to {tab}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4678,7 +4720,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('incomplete-note', 'The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('rules-added-note', 'Two more rules, added by this rebuild. Her page has the five above.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('rules-added-note', 'Three more rules, added by this rebuild. Her page has the five above.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('focus-descendants', 'descendants') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

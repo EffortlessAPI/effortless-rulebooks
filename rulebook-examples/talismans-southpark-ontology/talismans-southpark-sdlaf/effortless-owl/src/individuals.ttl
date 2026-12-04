@@ -1,6 +1,7 @@
 @prefix south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#> .
 @prefix erb: <https://effortlessapi.com/ns/erb#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
 # === Individuals: Ancestries ===
@@ -2290,7 +2291,8 @@ south-park-ontology-in-sdlaf:Individuals.IsAssertedPerson a south-park-ontology-
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "IsAssertedPerson" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
-    south-park-ontology-in-sdlaf:typeOf "Person" .
+    south-park-ontology-in-sdlaf:typeOf "Person" ;
+    south-park-ontology-in-sdlaf:disjointClasses "School" .
 
 south-park-ontology-in-sdlaf:Individuals.IsAssertedSchool a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsAssertedSchool" ;
@@ -2330,14 +2332,39 @@ south-park-ontology-in-sdlaf:Individuals.Reasoning a south-park-ontology-in-sdla
     south-park-ontology-in-sdlaf:fieldName "Reasoning" ;
     south-park-ontology-in-sdlaf:ontologyRole "none" .
 
-south-park-ontology-in-sdlaf:Individuals.IsAssertedStudent a south-park-ontology-in-sdlaf:ERBFields ;
-    erb:key "Individuals.IsAssertedStudent" ;
-    south-park-ontology-in-sdlaf:eRBFieldId "Individuals.IsAssertedStudent" ;
+south-park-ontology-in-sdlaf:Individuals.IsStudent a south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Individuals.IsStudent" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Individuals.IsStudent" ;
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
-    south-park-ontology-in-sdlaf:fieldName "IsAssertedStudent" ;
+    south-park-ontology-in-sdlaf:fieldName "IsStudent" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
     south-park-ontology-in-sdlaf:typeOf "Student" ;
-    south-park-ontology-in-sdlaf:subClassOf "Person" .
+    south-park-ontology-in-sdlaf:intersectionOf "Person" ;
+    south-park-ontology-in-sdlaf:onProperty "hasRole" ;
+    south-park-ontology-in-sdlaf:hasValue "Student" .
+
+south-park-ontology-in-sdlaf:Individuals.IsBigSchool a south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Individuals.IsBigSchool" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Individuals.IsBigSchool" ;
+    south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
+    south-park-ontology-in-sdlaf:fieldName "IsBigSchool" ;
+    south-park-ontology-in-sdlaf:ontologyRole "type" ;
+    south-park-ontology-in-sdlaf:typeOf "BigSchool" ;
+    south-park-ontology-in-sdlaf:intersectionOf "School" ;
+    south-park-ontology-in-sdlaf:onProperty "attends" ;
+    south-park-ontology-in-sdlaf:onInverse true ;
+    south-park-ontology-in-sdlaf:moreThanFrom "Reasoning.BigSchoolMoreThan" ;
+    south-park-ontology-in-sdlaf:onClass "Person" .
+
+south-park-ontology-in-sdlaf:Individuals.AttendsBigSchool a south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Individuals.AttendsBigSchool" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Individuals.AttendsBigSchool" ;
+    south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
+    south-park-ontology-in-sdlaf:fieldName "AttendsBigSchool" ;
+    south-park-ontology-in-sdlaf:ontologyRole "type" ;
+    south-park-ontology-in-sdlaf:typeOf "BigSchoolStudent" ;
+    south-park-ontology-in-sdlaf:onProperty "attends" ;
+    south-park-ontology-in-sdlaf:someValuesFrom "BigSchool" .
 
 # === Individuals: ERBTables ===
 
@@ -2345,7 +2372,8 @@ south-park-ontology-in-sdlaf:Individuals a south-park-ontology-in-sdlaf:ERBTable
     erb:key "Individuals" ;
     south-park-ontology-in-sdlaf:eRBTableId "Individuals" ;
     south-park-ontology-in-sdlaf:tableName "Individuals" ;
-    south-park-ontology-in-sdlaf:ontologyRole "individuals" .
+    south-park-ontology-in-sdlaf:ontologyRole "individuals" ;
+    south-park-ontology-in-sdlaf:rowsAreDistinct true .
 
 south-park-ontology-in-sdlaf:Parenthoods a south-park-ontology-in-sdlaf:ERBTables ;
     erb:key "Parenthoods" ;
@@ -2359,7 +2387,9 @@ south-park-ontology-in-sdlaf:Parenthoods a south-park-ontology-in-sdlaf:ERBTable
     south-park-ontology-in-sdlaf:inverseLabel "isChildOf" ;
     south-park-ontology-in-sdlaf:inverseStatedField "IsStatedAsChildOf" ;
     south-park-ontology-in-sdlaf:subPropertyOf "isAncestorOf" ;
-    south-park-ontology-in-sdlaf:disjointWith "isSpouseOf" .
+    south-park-ontology-in-sdlaf:disjointWith "isSpouseOf" ;
+    south-park-ontology-in-sdlaf:isIrreflexive true ;
+    south-park-ontology-in-sdlaf:isAsymmetric true .
 
 south-park-ontology-in-sdlaf:Marriages a south-park-ontology-in-sdlaf:ERBTables ;
     erb:key "Marriages" ;
@@ -2369,7 +2399,8 @@ south-park-ontology-in-sdlaf:Marriages a south-park-ontology-in-sdlaf:ERBTables 
     south-park-ontology-in-sdlaf:ontologyLabel "isSpouseOf" ;
     south-park-ontology-in-sdlaf:subjectField "PartnerA" ;
     south-park-ontology-in-sdlaf:objectField "PartnerB" ;
-    south-park-ontology-in-sdlaf:isSymmetric true .
+    south-park-ontology-in-sdlaf:isSymmetric true ;
+    south-park-ontology-in-sdlaf:isIrreflexive true .
 
 south-park-ontology-in-sdlaf:Friendships a south-park-ontology-in-sdlaf:ERBTables ;
     erb:key "Friendships" ;
@@ -2379,7 +2410,8 @@ south-park-ontology-in-sdlaf:Friendships a south-park-ontology-in-sdlaf:ERBTable
     south-park-ontology-in-sdlaf:ontologyLabel "isFriendOf" ;
     south-park-ontology-in-sdlaf:subjectField "FriendA" ;
     south-park-ontology-in-sdlaf:objectField "FriendB" ;
-    south-park-ontology-in-sdlaf:isSymmetric true .
+    south-park-ontology-in-sdlaf:isSymmetric true ;
+    south-park-ontology-in-sdlaf:isIrreflexive true .
 
 south-park-ontology-in-sdlaf:Enrollments a south-park-ontology-in-sdlaf:ERBTables ;
     erb:key "Enrollments" ;
@@ -2409,7 +2441,8 @@ south-park-ontology-in-sdlaf:Ancestries a south-park-ontology-in-sdlaf:ERBTables
     south-park-ontology-in-sdlaf:subjectField "Ancestor" ;
     south-park-ontology-in-sdlaf:objectField "Descendant" ;
     south-park-ontology-in-sdlaf:statedField "IsStated" ;
-    south-park-ontology-in-sdlaf:isTransitive true .
+    south-park-ontology-in-sdlaf:isTransitive true ;
+    south-park-ontology-in-sdlaf:isIrreflexive true .
 
 south-park-ontology-in-sdlaf:GradeLevelRecords a south-park-ontology-in-sdlaf:ERBTables ;
     erb:key "GradeLevelRecords" ;
@@ -2607,6 +2640,7 @@ south-park-ontology-in-sdlaf:isAncestorOf a south-park-ontology-in-sdlaf:FactPat
     south-park-ontology-in-sdlaf:kind "link" ;
     south-park-ontology-in-sdlaf:property "isAncestorOf" ;
     south-park-ontology-in-sdlaf:wording "is ancestor of" ;
+    south-park-ontology-in-sdlaf:inverseWording "is descendant of" ;
     south-park-ontology-in-sdlaf:tableName "Ancestries" ;
     south-park-ontology-in-sdlaf:subjectField "Ancestor" ;
     south-park-ontology-in-sdlaf:objectField "Descendant" ;
@@ -2644,6 +2678,7 @@ south-park-ontology-in-sdlaf:attends a south-park-ontology-in-sdlaf:FactPatterns
     south-park-ontology-in-sdlaf:kind "link" ;
     south-park-ontology-in-sdlaf:property "attends" ;
     south-park-ontology-in-sdlaf:wording "attends" ;
+    south-park-ontology-in-sdlaf:inverseWording "is attended by" ;
     south-park-ontology-in-sdlaf:tableName "Enrollments" ;
     south-park-ontology-in-sdlaf:subjectField "Student" ;
     south-park-ontology-in-sdlaf:objectField "School" ;
@@ -2782,6 +2817,7 @@ south-park-ontology-in-sdlaf:concluded-isGrandparentOf a south-park-ontology-in-
     south-park-ontology-in-sdlaf:kind "conclusion" ;
     south-park-ontology-in-sdlaf:property "isGrandparentOf" ;
     south-park-ontology-in-sdlaf:wording "is grandparent of" ;
+    south-park-ontology-in-sdlaf:inverseWording "is grandchild of" ;
     south-park-ontology-in-sdlaf:tableName "Grandparenthoods" ;
     south-park-ontology-in-sdlaf:subjectField "Grandparent" ;
     south-park-ontology-in-sdlaf:objectField "Grandchild" ;
@@ -2797,6 +2833,7 @@ south-park-ontology-in-sdlaf:concluded-isAncestorOf-subproperty a south-park-ont
     south-park-ontology-in-sdlaf:kind "conclusion" ;
     south-park-ontology-in-sdlaf:property "isAncestorOf" ;
     south-park-ontology-in-sdlaf:wording "is ancestor of" ;
+    south-park-ontology-in-sdlaf:inverseWording "is descendant of" ;
     south-park-ontology-in-sdlaf:tableName "Ancestries" ;
     south-park-ontology-in-sdlaf:subjectField "Ancestor" ;
     south-park-ontology-in-sdlaf:objectField "Descendant" ;
@@ -2812,6 +2849,7 @@ south-park-ontology-in-sdlaf:concluded-isAncestorOf-transitive a south-park-onto
     south-park-ontology-in-sdlaf:kind "conclusion" ;
     south-park-ontology-in-sdlaf:property "isAncestorOf" ;
     south-park-ontology-in-sdlaf:wording "is ancestor of" ;
+    south-park-ontology-in-sdlaf:inverseWording "is descendant of" ;
     south-park-ontology-in-sdlaf:tableName "Ancestries" ;
     south-park-ontology-in-sdlaf:subjectField "Ancestor" ;
     south-park-ontology-in-sdlaf:objectField "Descendant" ;
@@ -2998,6 +3036,57 @@ south-park-ontology-in-sdlaf:properties a south-park-ontology-in-sdlaf:FactPatte
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 40 .
 
+south-park-ontology-in-sdlaf:defined-isA-Student a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "defined:isA:Student" ;
+    south-park-ontology-in-sdlaf:factPatternId "defined:isA:Student" ;
+    south-park-ontology-in-sdlaf:kind "defined" ;
+    south-park-ontology-in-sdlaf:property "isA" ;
+    south-park-ontology-in-sdlaf:objectClass "Student" ;
+    south-park-ontology-in-sdlaf:wording "is a" ;
+    south-park-ontology-in-sdlaf:tableName "Individuals" ;
+    south-park-ontology-in-sdlaf:subjectField "IndividualId" ;
+    south-park-ontology-in-sdlaf:flagField "IsStudent" ;
+    south-park-ontology-in-sdlaf:isAddition true ;
+    south-park-ontology-in-sdlaf:sortOrder 41 .
+
+south-park-ontology-in-sdlaf:defined-isA-BigSchool a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "defined:isA:BigSchool" ;
+    south-park-ontology-in-sdlaf:factPatternId "defined:isA:BigSchool" ;
+    south-park-ontology-in-sdlaf:kind "defined" ;
+    south-park-ontology-in-sdlaf:property "isA" ;
+    south-park-ontology-in-sdlaf:objectClass "BigSchool" ;
+    south-park-ontology-in-sdlaf:wording "is a" ;
+    south-park-ontology-in-sdlaf:tableName "Individuals" ;
+    south-park-ontology-in-sdlaf:subjectField "IndividualId" ;
+    south-park-ontology-in-sdlaf:flagField "IsBigSchool" ;
+    south-park-ontology-in-sdlaf:countField "CountOfBigSchools" ;
+    south-park-ontology-in-sdlaf:isAddition true ;
+    south-park-ontology-in-sdlaf:sortOrder 42 .
+
+south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "defined:isA:BigSchoolStudent" ;
+    south-park-ontology-in-sdlaf:factPatternId "defined:isA:BigSchoolStudent" ;
+    south-park-ontology-in-sdlaf:kind "defined" ;
+    south-park-ontology-in-sdlaf:property "isA" ;
+    south-park-ontology-in-sdlaf:objectClass "BigSchoolStudent" ;
+    south-park-ontology-in-sdlaf:wording "is a" ;
+    south-park-ontology-in-sdlaf:tableName "Individuals" ;
+    south-park-ontology-in-sdlaf:subjectField "IndividualId" ;
+    south-park-ontology-in-sdlaf:flagField "AttendsBigSchool" ;
+    south-park-ontology-in-sdlaf:isAddition true ;
+    south-park-ontology-in-sdlaf:sortOrder 43 .
+
+south-park-ontology-in-sdlaf:FactPatterns-setting-BigSchoolMoreThan a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "setting:BigSchoolMoreThan" ;
+    south-park-ontology-in-sdlaf:factPatternId "setting:BigSchoolMoreThan" ;
+    south-park-ontology-in-sdlaf:kind "setting" ;
+    south-park-ontology-in-sdlaf:property "BigSchoolMoreThan" ;
+    south-park-ontology-in-sdlaf:wording "A big school has more students than" ;
+    south-park-ontology-in-sdlaf:tableName "Reasoning" ;
+    south-park-ontology-in-sdlaf:objectField "BigSchoolMoreThan" ;
+    south-park-ontology-in-sdlaf:isAddition true ;
+    south-park-ontology-in-sdlaf:sortOrder 44 .
+
 # === Individuals: Friendships ===
 
 south-park-ontology-in-sdlaf:Stan-isFriendOf-Kyle a south-park-ontology-in-sdlaf:Friendships ;
@@ -3078,8 +3167,7 @@ south-park-ontology-in-sdlaf:Individuals-Marvin a south-park-ontology-in-sdlaf:I
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-Marvin ;
     south-park-ontology-in-sdlaf:isAssertedPerson false ;
-    south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false .
+    south-park-ontology-in-sdlaf:isAssertedSchool false .
 
 south-park-ontology-in-sdlaf:Individuals-Randy a south-park-ontology-in-sdlaf:Individuals ;
     erb:key "Randy" ;
@@ -3089,8 +3177,7 @@ south-park-ontology-in-sdlaf:Individuals-Randy a south-park-ontology-in-sdlaf:In
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-Randy ;
     south-park-ontology-in-sdlaf:isAssertedPerson false ;
-    south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false .
+    south-park-ontology-in-sdlaf:isAssertedSchool false .
 
 south-park-ontology-in-sdlaf:Individuals-Sharon a south-park-ontology-in-sdlaf:Individuals ;
     erb:key "Sharon" ;
@@ -3100,8 +3187,7 @@ south-park-ontology-in-sdlaf:Individuals-Sharon a south-park-ontology-in-sdlaf:I
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-Sharon ;
     south-park-ontology-in-sdlaf:isAssertedPerson false ;
-    south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false .
+    south-park-ontology-in-sdlaf:isAssertedSchool false .
 
 south-park-ontology-in-sdlaf:Individuals-Stan a south-park-ontology-in-sdlaf:Individuals ;
     erb:key "Stan" ;
@@ -3112,7 +3198,6 @@ south-park-ontology-in-sdlaf:Individuals-Stan a south-park-ontology-in-sdlaf:Ind
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-Stan ;
     south-park-ontology-in-sdlaf:isAssertedPerson true ;
     south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false ;
     south-park-ontology-in-sdlaf:age 10 .
 
 south-park-ontology-in-sdlaf:Individuals-Shelly a south-park-ontology-in-sdlaf:Individuals ;
@@ -3123,8 +3208,7 @@ south-park-ontology-in-sdlaf:Individuals-Shelly a south-park-ontology-in-sdlaf:I
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-Shelly ;
     south-park-ontology-in-sdlaf:isAssertedPerson false ;
-    south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false .
+    south-park-ontology-in-sdlaf:isAssertedSchool false .
 
 south-park-ontology-in-sdlaf:Individuals-Kyle a south-park-ontology-in-sdlaf:Individuals ;
     erb:key "Kyle" ;
@@ -3134,8 +3218,7 @@ south-park-ontology-in-sdlaf:Individuals-Kyle a south-park-ontology-in-sdlaf:Ind
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-Kyle ;
     south-park-ontology-in-sdlaf:isAssertedPerson false ;
-    south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false .
+    south-park-ontology-in-sdlaf:isAssertedSchool false .
 
 south-park-ontology-in-sdlaf:Individuals-SouthParkElementary a south-park-ontology-in-sdlaf:Individuals ;
     erb:key "SouthParkElementary" ;
@@ -3145,8 +3228,7 @@ south-park-ontology-in-sdlaf:Individuals-SouthParkElementary a south-park-ontolo
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-SouthParkElementary ;
     south-park-ontology-in-sdlaf:isAssertedPerson false ;
-    south-park-ontology-in-sdlaf:isAssertedSchool false ;
-    south-park-ontology-in-sdlaf:isAssertedStudent false .
+    south-park-ontology-in-sdlaf:isAssertedSchool false .
 
 # === Individuals: Marriages ===
 
@@ -3162,12 +3244,12 @@ south-park-ontology-in-sdlaf:Randy-isSpouseOf-Sharon a south-park-ontology-in-sd
 south-park-ontology-in-sdlaf:title a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "title" ;
     south-park-ontology-in-sdlaf:pageTextId "title" ;
-    south-park-ontology-in-sdlaf:text "South Park, as a model" .
+    south-park-ontology-in-sdlaf:text "South Park, from the other side of the coin" .
 
 south-park-ontology-in-sdlaf:lede a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "lede" ;
     south-park-ontology-in-sdlaf:pageTextId "lede" ;
-    south-park-ontology-in-sdlaf:text "The same facts as Talisman's explainer states, held the way a business holds them: people, parenthoods, marriages, friendships and enrollments. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her page and the ontology's tables change with it." .
+    south-park-ontology-in-sdlaf:text "The same town as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it." .
 
 south-park-ontology-in-sdlaf:engine-label a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "engine-label" ;
@@ -3789,11 +3871,6 @@ south-park-ontology-in-sdlaf:grid-candidates a south-park-ontology-in-sdlaf:Page
     south-park-ontology-in-sdlaf:pageTextId "grid-candidates" ;
     south-park-ontology-in-sdlaf:text "{count} candidate rows" .
 
-south-park-ontology-in-sdlaf:tab-ontology a south-park-ontology-in-sdlaf:PageTexts ;
-    erb:key "tab-ontology" ;
-    south-park-ontology-in-sdlaf:pageTextId "tab-ontology" ;
-    south-park-ontology-in-sdlaf:text "The town as an ontology" .
-
 south-park-ontology-in-sdlaf:ontology-hint a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-hint" ;
     south-park-ontology-in-sdlaf:pageTextId "ontology-hint" ;
@@ -4004,6 +4081,71 @@ south-park-ontology-in-sdlaf:link-cancel a south-park-ontology-in-sdlaf:PageText
     south-park-ontology-in-sdlaf:pageTextId "link-cancel" ;
     south-park-ontology-in-sdlaf:text "Cancel" .
 
+south-park-ontology-in-sdlaf:owl-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "owl-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "owl-title" ;
+    south-park-ontology-in-sdlaf:text "The end of the line: the town as OWL and SHACL" .
+
+south-park-ontology-in-sdlaf:owl-lede a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "owl-lede" ;
+    south-park-ontology-in-sdlaf:pageTextId "owl-lede" ;
+    south-park-ontology-in-sdlaf:text "The same town, written by the build from its rulebook: OWL 2 for what a reasoner may conclude in an open world, SHACL for what must be checked against the rows in hand. Nobody writes these files; change the town and they follow." .
+
+south-park-ontology-in-sdlaf:owl-files-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "owl-files-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "owl-files-title" ;
+    south-park-ontology-in-sdlaf:text "The files themselves" .
+
+south-park-ontology-in-sdlaf:onto-irreflexive a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "onto-irreflexive" ;
+    south-park-ontology-in-sdlaf:pageTextId "onto-irreflexive" ;
+    south-park-ontology-in-sdlaf:text "irreflexive: nobody to themselves" .
+
+south-park-ontology-in-sdlaf:onto-asymmetric a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "onto-asymmetric" ;
+    south-park-ontology-in-sdlaf:pageTextId "onto-asymmetric" ;
+    south-park-ontology-in-sdlaf:text "asymmetric: never both ways" .
+
+south-park-ontology-in-sdlaf:class-name-Student a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "class-name-Student" ;
+    south-park-ontology-in-sdlaf:pageTextId "class-name-Student" ;
+    south-park-ontology-in-sdlaf:text "Student" .
+
+south-park-ontology-in-sdlaf:class-name-BigSchool a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "class-name-BigSchool" ;
+    south-park-ontology-in-sdlaf:pageTextId "class-name-BigSchool" ;
+    south-park-ontology-in-sdlaf:text "Big school" .
+
+south-park-ontology-in-sdlaf:class-name-BigSchoolStudent a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "class-name-BigSchoolStudent" ;
+    south-park-ontology-in-sdlaf:pageTextId "class-name-BigSchoolStudent" ;
+    south-park-ontology-in-sdlaf:text "At a big school" .
+
+south-park-ontology-in-sdlaf:class-defined a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "class-defined" ;
+    south-park-ontology-in-sdlaf:pageTextId "class-defined" ;
+    south-park-ontology-in-sdlaf:text "Defined by the town: concluded from what it is, never stated. Talisman's explainer has no word for it." .
+
+south-park-ontology-in-sdlaf:defined-tag a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "defined-tag" ;
+    south-park-ontology-in-sdlaf:pageTextId "defined-tag" ;
+    south-park-ontology-in-sdlaf:text "defined" .
+
+south-park-ontology-in-sdlaf:PageTexts-setting-BigSchoolMoreThan a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "setting-BigSchoolMoreThan" ;
+    south-park-ontology-in-sdlaf:pageTextId "setting-BigSchoolMoreThan" ;
+    south-park-ontology-in-sdlaf:text "A big school has more students than" .
+
+south-park-ontology-in-sdlaf:settings-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "settings-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "settings-title" ;
+    south-park-ontology-in-sdlaf:text "The town's settings: values the rules read, never lines of code" .
+
+south-park-ontology-in-sdlaf:link-instead a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "link-instead" ;
+    south-park-ontology-in-sdlaf:pageTextId "link-instead" ;
+    south-park-ontology-in-sdlaf:text "{sentence}, instead of {old}" .
+
 # === Individuals: Parenthoods ===
 
 south-park-ontology-in-sdlaf:Marvin-isParentOf-Randy a south-park-ontology-in-sdlaf:Parenthoods ;
@@ -4184,6 +4326,7 @@ south-park-ontology-in-sdlaf:south-park a south-park-ontology-in-sdlaf:Reasoning
     erb:key "south-park" ;
     south-park-ontology-in-sdlaf:reasoningId "south-park" ;
     south-park-ontology-in-sdlaf:label "South Park" ;
+    south-park-ontology-in-sdlaf:bigSchoolMoreThan 3 ;
     south-park-ontology-in-sdlaf:inverseIsOn false ;
     south-park-ontology-in-sdlaf:symmetricIsOn false ;
     south-park-ontology-in-sdlaf:chainIsOn false ;
@@ -4211,7 +4354,10 @@ south-park-ontology-in-sdlaf:explainer a south-park-ontology-in-sdlaf:Vocabulari
     south-park-ontology-in-sdlaf:label "Jessica Talisman's explainer model" ;
     south-park-ontology-in-sdlaf:namespace "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#" ;
     south-park-ontology-in-sdlaf:homepage "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/" ;
-    south-park-ontology-in-sdlaf:sortOrder 1 .
+    south-park-ontology-in-sdlaf:sortOrder 1 ;
+    south-park-ontology-in-sdlaf:omitsOntologyHeader true ;
+    south-park-ontology-in-sdlaf:omitsLabels true ;
+    south-park-ontology-in-sdlaf:omitsIndividualDeclarations true .
 
 south-park-ontology-in-sdlaf:schema a south-park-ontology-in-sdlaf:Vocabularies ;
     erb:key "schema" ;
@@ -4219,7 +4365,10 @@ south-park-ontology-in-sdlaf:schema a south-park-ontology-in-sdlaf:Vocabularies 
     south-park-ontology-in-sdlaf:label "Schema.org" ;
     south-park-ontology-in-sdlaf:namespace "https://schema.org/" ;
     south-park-ontology-in-sdlaf:homepage "https://schema.org/" ;
-    south-park-ontology-in-sdlaf:sortOrder 2 .
+    south-park-ontology-in-sdlaf:sortOrder 2 ;
+    south-park-ontology-in-sdlaf:omitsOntologyHeader false ;
+    south-park-ontology-in-sdlaf:omitsLabels false ;
+    south-park-ontology-in-sdlaf:omitsIndividualDeclarations false .
 
 south-park-ontology-in-sdlaf:foaf a south-park-ontology-in-sdlaf:Vocabularies ;
     erb:key "foaf" ;
@@ -4227,7 +4376,10 @@ south-park-ontology-in-sdlaf:foaf a south-park-ontology-in-sdlaf:Vocabularies ;
     south-park-ontology-in-sdlaf:label "FOAF (Friend of a Friend)" ;
     south-park-ontology-in-sdlaf:namespace "http://xmlns.com/foaf/0.1/" ;
     south-park-ontology-in-sdlaf:homepage "http://xmlns.com/foaf/spec/" ;
-    south-park-ontology-in-sdlaf:sortOrder 3 .
+    south-park-ontology-in-sdlaf:sortOrder 3 ;
+    south-park-ontology-in-sdlaf:omitsOntologyHeader false ;
+    south-park-ontology-in-sdlaf:omitsLabels false ;
+    south-park-ontology-in-sdlaf:omitsIndividualDeclarations false .
 
 south-park-ontology-in-sdlaf:rel a south-park-ontology-in-sdlaf:Vocabularies ;
     erb:key "rel" ;
@@ -4235,7 +4387,10 @@ south-park-ontology-in-sdlaf:rel a south-park-ontology-in-sdlaf:Vocabularies ;
     south-park-ontology-in-sdlaf:label "RELATIONSHIP" ;
     south-park-ontology-in-sdlaf:namespace "http://purl.org/vocab/relationship/" ;
     south-park-ontology-in-sdlaf:homepage "http://purl.org/vocab/relationship/" ;
-    south-park-ontology-in-sdlaf:sortOrder 4 .
+    south-park-ontology-in-sdlaf:sortOrder 4 ;
+    south-park-ontology-in-sdlaf:omitsOntologyHeader false ;
+    south-park-ontology-in-sdlaf:omitsLabels false ;
+    south-park-ontology-in-sdlaf:omitsIndividualDeclarations false .
 
 # === Individuals: VocabularyLinks ===
 
@@ -4383,15 +4538,6 @@ south-park-ontology-in-sdlaf:isFriendOf-rel-friendOf a south-park-ontology-in-sd
     south-park-ontology-in-sdlaf:localName "friendOf" ;
     south-park-ontology-in-sdlaf:sortOrder 16 .
 
-south-park-ontology-in-sdlaf:isAncestorOf-rel-ancestorOf a south-park-ontology-in-sdlaf:VocabularyLinks ;
-    erb:key "isAncestorOf~rel:ancestorOf" ;
-    south-park-ontology-in-sdlaf:vocabularyLinkId "isAncestorOf~rel:ancestorOf" ;
-    south-park-ontology-in-sdlaf:property "isAncestorOf" ;
-    south-park-ontology-in-sdlaf:relation "rdfs:subPropertyOf" ;
-    south-park-ontology-in-sdlaf:vocabulary south-park-ontology-in-sdlaf:rel ;
-    south-park-ontology-in-sdlaf:localName "ancestorOf" ;
-    south-park-ontology-in-sdlaf:sortOrder 17 .
-
 south-park-ontology-in-sdlaf:hasAge-foaf-age a south-park-ontology-in-sdlaf:VocabularyLinks ;
     erb:key "hasAge~foaf:age" ;
     south-park-ontology-in-sdlaf:vocabularyLinkId "hasAge~foaf:age" ;
@@ -4462,11 +4608,11 @@ south-park-ontology-in-sdlaf:a-student-is-a-person a south-park-ontology-in-sdla
     erb:key "a-student-is-a-person" ;
     south-park-ontology-in-sdlaf:worldCaseId "a-student-is-a-person" ;
     south-park-ontology-in-sdlaf:title "A kind of a kind" ;
-    south-park-ontology-in-sdlaf:question "What if a new boy, Butters, moves to town, and all that is stated about him is that he is a Student?" ;
-    south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\", \"IsAssertedStudent\": true}}]" ;
-    south-park-ontology-in-sdlaf:openWorldSays "Butters is a Person too: a Student is a kind of Person (rdfs:subClassOf), and OWL 2 RL's subclass rule (cax-sco) concludes it." ;
-    south-park-ontology-in-sdlaf:closedWorldSays "Nothing new to check: the rows hold only that Butters is a Student." ;
-    south-park-ontology-in-sdlaf:lesson "A class hierarchy is the core of most ontologies: membership flows up it in the open world, and a check over the rows sees only what was stated." ;
+    south-park-ontology-in-sdlaf:question "What if a new boy, Butters, moves to town, and all that is stated about him is that his role is Student?" ;
+    south-park-ontology-in-sdlaf:edits "[{\"op\": \"insert\", \"table\": \"Individuals\", \"values\": {\"IndividualId\": \"Butters\", \"Label\": \"Butters\", \"Reasoning\": \"south-park\"}}, {\"op\": \"insert\", \"table\": \"RoleRecords\", \"values\": {\"RoleRecordId\": \"Butters|hasRole|case-1\", \"Individual\": \"Butters\", \"Role\": \"Student\", \"StatedSeq\": 1, \"IsOn\": true, \"Reasoning\": \"south-park\"}}]" ;
+    south-park-ontology-in-sdlaf:openWorldSays "Butters is a Person (whoever has a role is a Person: the domain of hasRole), and so a Student: a Student is defined as a Person whose role is Student (owl:equivalentClass with owl:hasValue), and a reasoner concludes both." ;
+    south-park-ontology-in-sdlaf:closedWorldSays "Nothing new to check: the rows hold one role for Butters, the one in effect." ;
+    south-park-ontology-in-sdlaf:lesson "A defined class is concluded, never stated: say what someone is in the words of the town (a role), and the class follows." ;
     south-park-ontology-in-sdlaf:sortOrder 6 .
 
 # === Junction-projected base edges (transitive closure seeds) ===

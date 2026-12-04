@@ -65,8 +65,8 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
 |---|---|---|---|---|---|---|
 | Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
-| Symmetric | A friend link or a spouse link is true for both people. | false | 2 | false | Symmetric | 0 |
-| Property chain | A parent of a parent is a grandparent. | false | 3 | false | Property chain | 0 |
+| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric | 0 |
+| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain | 0 |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -471,6 +471,29 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan | explainer:Stan | Stan | Stan is explainer:Stan |
 
 _ƒ, hesaplanan bir sütunu gösterir._
+
+</details>
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | Tanımlı bir öznitelik. | _The question in words._ |
+| Subject | Tanımlı bir öznitelik. | _What the question asks about._ |
+| Property | Tanımlı bir öznitelik. | _The link or kind asked about (isA for "is a")._ |
+| Object | Tanımlı bir öznitelik. | _The thing or class asked about._ |
+| Expected | Tanımlı bir öznitelik. | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | Tanımlı bir öznitelik. | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | Tanımlı bir öznitelik. | _What in Talisman's explainer the question comes from._ |
+| Sort Order | Tanımlı bir öznitelik. | _Position in the list._ |
+
+<details open>
+<summary>Örnek veri</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
 
 </details>
 
@@ -1021,6 +1044,8 @@ _ƒ, hesaplanan bir sütunu gösterir._
 - Her **vocabulary link** kaydı bir **thing** kaydına referans verebilir
 - Her **vocabulary link** kaydı bir **property** kaydına referans verebilir
 - Her **vocabulary link** kaydı tam olarak bir **vocabulary** kaydına referans verir
+- Her **competency question** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **competency question** kaydı tam olarak bir **property** kaydına referans verir
 - Her **scenario** kaydı tam olarak bir **graph** kaydına referans verir
 - Her **scenario fact change** kaydı tam olarak bir **scenario** kaydına referans verir
 - Her **scenario fact change** kaydı tam olarak bir **thing** kaydına referans verir
@@ -1083,6 +1108,10 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 - “vocabulary” kaydı, “label” alanı, “namespace” alanı ve “sort order” alanı dolu olmak **zorundadır**.
 - “vocabulary link” kaydı, tam olarak bir “vocabulary” kaydına referans vermek **zorundadır**.
 - “vocabulary link” kaydı, “relation” alanı, “local name” alanı ve “sort order” alanı dolu olmak **zorundadır**.
+- “competency question” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “competency question” kaydı, tam olarak bir “property” kaydına referans vermek **zorundadır**.
+- “competency question” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “competency question” kaydı, “question” alanı, “expected” alanı, “rules on” alanı, “source” alanı ve “sort order” alanı dolu olmak **zorundadır**.
 - “scenario” kaydı, tam olarak bir “graph” kaydına referans vermek **zorundadır**.
 - “scenario” kaydı, “label” alanı, “sort order” alanı, “button group” alanı ve “fact baseline” alanı dolu olmak, ayrıca “primary” olup olmadığı bilgisini, “clears selection” olarak işaretli olup olmadığı bilgisini ve “clears form message” olarak işaretli olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “scenario fact change” kaydı, tam olarak bir “scenario” kaydına referans vermek **zorundadır**.

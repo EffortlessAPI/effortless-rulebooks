@@ -18,7 +18,7 @@ or the file itself.
 
 A 25-minute walk through this project. It builds an ontology from an empty graph in Talisman's
 explainer, one fact and one rule at a time. Then it shows where those facts and rules are written
-down, changes the town from all four tabs, a general purpose rulebook editor and an Excel
+down, changes the town from every tab, a general purpose rulebook editor and an Excel
 workbook, and follows one change back through every tab. (It was filmed before the OWL file, the
 HermiT check and the ancestor rules below existed.) If you work with ontologies,
 [For ontologists](#for-ontologists) below says what this is in your terms, and what it is not.
@@ -34,21 +34,28 @@ python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db   #
 ./start.sh --editor                                                            # optional: the rulebook editor, http://localhost:43612 (the admin's link starts it too)
 ```
 
-## Four sides of one town
+## Two sides of one coin, and the forms down the line
 
-The app is four tabs over the same facts, from her page to the model. The header at the top of
-every page switches between them.
+Talisman's explainer and the town are two sides of one coin: the same town, seen from either side. **Flip**
+in the header turns one over to the other. After them, down the line, are the same facts in the forms an
+ontologist works in, ending at the OWL and SHACL the build writes.
 
-1. **Talisman's explainer.** Her page as she built it: the facts, the five rules, the conclusions,
-   computed from the ontology rulebook. Hover a dotted value for the rule behind it. Three rules this
-   rebuild added (Subproperty, Transitive, Subclass) are listed under hers, marked as ours and switched off.
-2. **The ontology form.** Every table of the ontology rulebook: things, properties, statements.
-3. **The concept form.** The same ontology as ordinary tables: a table per class, a table or a
+- **Talisman's explainer.** Her page as she built it: the facts, the five rules, the conclusions,
+  computed from the ontology rulebook. Hover a dotted value for the rule behind it. Three rules this
+  rebuild added (Subproperty, Transitive, Subclass) are listed under hers, marked as ours and switched off.
+- **The town: a rulebook.** The other side of the coin: the same facts said only as what the town is
+  ([talismans-southpark-sdlaf/](talismans-southpark-sdlaf/README.md)): people, parenthoods,
+  marriages, friendships and enrollments, with each rule a formula and a profile of
+  everything that follows about each person.
+
+Down the line:
+
+1. **The concept form.** The same ontology as ordinary tables: a table per class, a table or a
    column per property.
-4. **The town as a model.** The same facts held the way a business holds them
-   ([talismans-southpark-sdlaf/](talismans-southpark-sdlaf/README.md)): people, parenthoods,
-   marriages, friendships and enrollments, with each rule a formula and a profile of
-   everything that follows about each person.
+2. **The ontology form.** Every table of the ontology rulebook: things, properties, statements.
+3. **OWL and SHACL** (`/owl.html`). The town as `rulebook-to-ontology` writes it from the live rows: each
+   property with its axioms, what a reasoner concludes in the open world (OWL 2 RL), what the SHACL checks find
+   in the closed world, the town's world cases asked of both, and the two files themselves.
 
 Change a fact on any tab and the others show it; a tab that has not shown the change yet
 carries a dot. **Graph** in the header keeps her graph open beside the other tabs and draws it
@@ -97,8 +104,11 @@ name itself (the family properties, the other individuals) is in a namespace of 
 **Links to wider vocabularies are rows**, each read against the outside term's own definition: Person is a subclass
 of `schema:Person` and `foaf:Person`, School of `schema:School`; `isParentOf` is a subproperty of `schema:children`,
 `isChildOf` of `schema:parent`, `isSpouseOf` of `schema:spouse` and `rel:spouseOf`, `isFriendOf` of `foaf:knows` and
-`rel:friendOf`, `isAncestorOf` of `rel:ancestorOf`, `hasAge` of `foaf:age`. RELATIONSHIP's `parentOf`, `childOf` and
-`grandparentOf` are left out on purpose: their definitions point the other way from how they read. No rule here
+`rel:friendOf`, `hasAge` of `foaf:age`. RELATIONSHIP's family terms (`parentOf`, `childOf`, `grandparentOf`,
+`ancestorOf`) are left out on purpose: the vocabulary words them from opposite sides (`ancestorOf`: "A person who is a
+descendant of this person"; `parentOf`: "A person who has given birth to or nurtured and raised this person"), so
+whichever way one is read, another of them points the other way, and a link to a term whose own source cannot settle
+its direction is not safe. Its `spouseOf` and `friendOf` are symmetric, so direction does not matter for them. No rule here
 concludes a fact in an outside vocabulary; a reasoner reading the file does (`Randy schema:spouse Sharon`).
 
 **And it reads OWL.** More, **Import OWL** (the tool `oss-owl-to-ontology-rulebook`) takes a Turtle file in: its
@@ -163,6 +173,30 @@ nothing of this project, and what it entails is held against what the rulebook c
 
 HermiT runs through ROBOT in Docker ([`orchestration/owl_reasoner.py`](../../orchestration/owl_reasoner.py)); it is
 the answer key and never an engine: nothing it says goes into the rulebook.
+
+**Competency questions.** HermiT agreeing with the rulebook shows the rules are compiled faithfully, not that they
+mean what the town means. So the rulebook also carries the questions an ontologist would ask (its `CompetencyQuestions`
+table), written from what Talisman's explainer teaches, not from the axioms: is Stan a child of Randy, is Marvin Stan's
+grandparent, is South Park Elementary a school, is Randy Stan's spouse (no: he is his parent, and her disjoint rule
+says no one is both), is Sharon Stan's parent (not known: nothing says so either way). Each says the answer it expects
+(holds, does not hold, not known) and the rules it is asked with. `POST /api/owl/ask` (and `python3
+orchestration/owl_reasoner.py ask <ontology.json>`) answers each three ways:
+
+- **HermiT**: entailed is holds; the fact added makes the ontology inconsistent is does not hold; neither is not known.
+- **The engine**: the rulebook is open world, so it answers holds or not known, never "does not hold". A question that
+  does not hold is graded as "the engine does not hold it".
+- **SHACL's closed world**, over the facts as stated and after OWL 2 RL's rules: present or absent. This is reported,
+  not graded: the closed world has no "not known", and South Park Elementary is absent as a school until the range
+  rule has run, which is the point of asking it.
+
+With her five rules on, all eight agree on each engine ([`testing/app/owl-reasoner.test.mjs`](testing/app/owl-reasoner.test.mjs)).
+
+**Her model, exactly.** The town model writes, beside its own ontology, the Turtle her page offers and nothing else
+(`talismans-southpark-sdlaf/ontology/talismans-southpark-sdlaf-rulebook.explainer.ttl`, from `rulebook-to-ontology -p
+profile=exact-source` and its `Vocabularies` row, which says her file has no header, no labels and no individual
+declarations). It is graph-identical to hers, and
+[`testing/ontology/test_town_is_her_ontology.py`](testing/ontology/test_town_is_her_ontology.py) downloads her page each
+time to hold it so.
 
 ### Where it differs from OWL, exactly
 
@@ -570,7 +604,7 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Things` | 9 | The individuals and classes; a new name becomes a row here |
 | `Portraits`, `PortraitAliases` | 13, 32 | Her Fandom portraits and the names each answers to |
 | `Properties`, `PropertyAxioms` | 11, 5 | Her ten properties and `isAncestorOf`, and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
-| `Vocabularies`, `VocabularyLinks` | 4, 18 | The outside vocabularies, and which term IS or is linked to which of theirs |
+| `Vocabularies`, `VocabularyLinks` | 4, 17 | The outside vocabularies, and which term IS or is linked to which of theirs |
 | `Statements` | 312 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
 | `Firings` | 717 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
 | `DisjointChecks` | 42 | Every pair the disjoint rule watches |

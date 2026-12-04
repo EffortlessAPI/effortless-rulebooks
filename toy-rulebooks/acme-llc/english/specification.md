@@ -1,70 +1,48 @@
 # ACME, LLC Rulebook Specification
 
 ## Overview
-This rulebook defines the customer data structure for ACME, LLC, including raw input fields and calculated fields that derive important identifiers from customer information. The calculated fields are designed to automatically update based on changes to the raw input fields, ensuring that the data remains consistent across all generated outputs.
+This rulebook outlines the structure and calculations for managing customer data at ACME, LLC. It includes raw input fields for customer information and derived fields that compute identifiers based on these inputs. The derived fields ensure that customer identifiers are consistently updated based on changes to raw data.
 
-## Customer Entity
+## Customers Entity
 
-### Input Fields (Type: Raw)
+### Input Fields
+The following fields are considered raw inputs for the Customers entity:
+
 1. **CustomerId**
-   - **Type**: String
-   - **Description**: A unique identifier for each customer.
+   - **Type:** string
+   - **Description:** A unique identifier for the customer.
 
 2. **EmailAddress**
-   - **Type**: String
-   - **Description**: The customer's email address.
+   - **Type:** string
+   - **Description:** The customer's email address.
 
 3. **FirstName**
-   - **Type**: String
-   - **Description**: The first name of the customer, used to create the full name.
+   - **Type:** string
+   - **Description:** The first name of the customer, used to create the full name.
 
 4. **LastName**
-   - **Type**: String
-   - **Description**: The last name of the customer, used to create the full name.
+   - **Type:** string
+   - **Description:** The last name of the customer, used to create the full name.
 
-### Calculated Fields
+### Derived Fields
+The following fields are calculated based on the input fields:
+
 1. **Name**
-   - **Type**: Calculated
-   - **Description**: An identifier for the customer derived from their email address.
-   - **Computation**: The `Name` is computed by replacing the "@" character in the `EmailAddress` with a "-" character.
-   - **Original Formula**: `=SUBSTITUTE({{EmailAddress}}, "@", "-")`
-   - **Example**: For a customer with `EmailAddress = "bob@gmail.com"`, the computed `Name` would be `bob-gmail.com`.
+   - **Type:** calculated
+   - **Description:** An identifier for the customer derived from their email address.
+   - **Computation:** The `Name` is computed by replacing the "@" character in the `EmailAddress` with a "-". 
+   - **Original Formula:** `=SUBSTITUTE({{EmailAddress}}, "@", "-")`
+   - **Example:** For a customer with `EmailAddress = "bob@gmail.com"`, the `Name` would be computed as `bob-gmail.com`.
 
 2. **FullName**
-   - **Type**: Calculated
-   - **Description**: The full name of the customer, created by concatenating the first and last names.
-   - **Computation**: The `FullName` is computed by combining the `FirstName` and `LastName` fields with a space in between.
-   - **Original Formula**: `={{FirstName}} & " " & {{LastName}}`
-   - **Example**: For a customer with `FirstName = "Bobby"` and `LastName = "Smith"`, the computed `FullName` would be `Bobby Smith`.
+   - **Type:** calculated
+   - **Description:** The full name of the customer, created by concatenating the first and last names.
+   - **Computation:** The `FullName` is computed by combining the `FirstName` and `LastName` with a space in between.
+   - **Original Formula:** `={{FirstName}} & " " & {{LastName}}`
+   - **Example:** For a customer with `FirstName = "Bobby"` and `LastName = "Smith"`, the `FullName` would be computed as `Bobby Smith`.
 
-### Data Examples
-Here are a few examples of how the raw input fields translate into the calculated fields:
+### Summary of Derived Fields
+- **Name**: Derived from the `EmailAddress` by replacing "@" with "-".
+- **FullName**: Derived from the combination of `FirstName` and `LastName` with a space.
 
-- **Customer 1**:
-  - **CustomerId**: `bob-gmail-com`
-  - **EmailAddress**: `bob@gmail.com`
-  - **FirstName**: `Bobby`
-  - **LastName**: `Smith`
-  - **Calculated Fields**:
-    - **Name**: `bob-gmail.com`
-    - **FullName**: `Bobby Smith`
-
-- **Customer 2**:
-  - **CustomerId**: `jimmy-gmail-com`
-  - **EmailAddress**: `jimmy@gmail.com`
-  - **FirstName**: `Jimmy`
-  - **LastName**: `Doe`
-  - **Calculated Fields**:
-    - **Name**: `jimmy-gmail.com`
-    - **FullName**: `Jimmy Doe`
-
-- **Customer 3**:
-  - **CustomerId**: `mary-gmail-com`
-  - **EmailAddress**: `mary@gmail.com`
-  - **FirstName**: `Mary`
-  - **LastName**: `Jones`
-  - **Calculated Fields**:
-    - **Name**: `mary-gmail.com`
-    - **FullName**: `Mary Jones`
-
-This specification provides a clear understanding of how to compute the derived fields for the customer entity in ACME, LLC's rulebook, ensuring that all calculations are based on the defined raw input fields.
+By following this specification, one can accurately compute the `Name` and `FullName` for each customer based on their raw input fields without needing to reference the original formulas.

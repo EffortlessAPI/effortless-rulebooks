@@ -40,7 +40,9 @@ function hermitHere() {
   } catch (e) { return e.message; }
 }
 // HermiT's own words for a file outside OWL 2 DL's restrictions on properties.
-const NOT_DL = /Non-simple property|cyclic dependency involving property/;
+// Since 2026-12-03 the platform checks the OWL 2 DL profile before it asks HermiT (an irregular chain HermiT would
+// answer incompletely), and says so in the profile check's words.
+const NOT_DL = /outside OWL 2 DL|Non-simple property|cyclic dependency involving property/;
 
 async function walk(app, engine, seed, tally, steps) {
   const { random, pick } = seeded(seed);
@@ -204,11 +206,33 @@ test('what OWL 2 DL forbids, HermiT refuses in its own words, and the page still
     r = await api('POST', '/api/owl/check');
     assert.equal(r.ran, false);
     assert.match(r.reason, NOT_DL);
-    assert.match(r.message, /^HermiT could not be asked: HermiT did not reason over the file: Non-simple property/);
+    assert.match(r.message, /^HermiT could not be asked: The file is outside OWL 2 DL, so HermiT's answer would not be complete: Use of non-simple property/);
     const page = await api('GET', '/api/page');
     assert.equal(page.graph.is_consistent, true, 'the rulebook has no such restriction, and goes on computing');
   } finally { app.stop(); }
 });
+
+// Ontology loop 6: the competency questions (CompetencyQuestions, written from her explainer, not from the axioms),
+// asked with her five rules on through each engine. HermiT gives the answer an ontologist expects to every one; each
+// engine holds what holds and nothing that does not (open world: it never says FALSE, so "does not hold" is "not known").
+for (const engine of ['typescript', 'postgres', 'owl']) {
+  test(`the competency questions, asked through ${engine} and HermiT`, { skip }, async () => {
+    const app = await startApp({ engine, port: PORT });
+    try {
+      const { api } = app;
+      let r = await api('POST', '/api/owl/ask');
+      assert.deepEqual([r.ran, r.asked, r.skipped], [true, 0, 8], 'her seed starts with every rule off: no question is asked without its rules');
+      for (const rule of ['inverse', 'symmetric', 'chain', 'domain', 'disjoint']) await api('POST', `/api/rules/${rule}/switch`, { on: true });
+      r = await api('POST', '/api/owl/ask');
+      assert.equal(r.asked, 8);
+      assert.ok(r.agree, JSON.stringify(r.questions.filter((q) => !(q.hermitAgrees && q.engineAgrees))));
+      const by = Object.fromEntries(r.questions.map((q) => [q.id, [q.expected, q.hermit, q.engine]]));
+      assert.deepEqual(by['cq-04'], ['holds', 'holds', 'holds'], 'Marvin is grandparent of Stan');
+      assert.deepEqual(by['cq-06'], ['does-not-hold', 'does-not-hold', 'not-known'], 'Randy is Stan\'s parent, so not his spouse');
+      assert.deepEqual(by['cq-08'], ['not-known', 'not-known', 'not-known'], 'nothing says Sharon is or is not Stan\'s parent');
+    } finally { app.stop(); }
+  });
+}
 
 for (const engine of ['typescript', 'postgres', 'owl']) {
   // The slow engine takes one short walk: the three are held to each other, value for value, by Compare.

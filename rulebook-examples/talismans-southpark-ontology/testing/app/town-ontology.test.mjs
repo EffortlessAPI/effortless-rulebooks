@@ -64,16 +64,14 @@ test('the town as an ontology: her property kinds come from the town, and the tw
   }
 });
 
-test('the town as an ontology, in the page: the tab draws the properties and a case asks both worlds', async () => {
+test('the town as an ontology, at the end of the line (tab 5): the properties, and a case asks both worlds', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/owl.html?backend=typescript`);
   try {
-    await page.until(`document.querySelectorAll('#cards .person').length === 7`, 'the town page has loaded');
-    await page.run(`document.querySelector('#tabs [data-tab="ontology"]').click()`);
     await page.until(`document.querySelectorAll('#ontology-terms li').length >= 10`, 'a line per property');
     assert.match(await page.run(`document.querySelector('#ontology-terms').textContent`), /inverse of/);
     // .fx is the explainer's class for a formula (monospace): a chip of ours named so was drawn as code (2026-12-02)
-    assert.equal(await page.run(`document.querySelectorAll('#tab-ontology .fx').length`), 0, 'no chip carries the explainer\'s .fx class');
+    assert.equal(await page.run(`document.querySelectorAll('#owl-page .fx').length`), 0, 'no chip carries the explainer\'s .fx class');
     assert.match(await page.run(`getComputedStyle(document.querySelector('#ontology-terms .chip.functional')).fontFamily`), /^(?!.*mono)/i, 'the functional chip is in the page\'s own type');
     assert.match(await page.run(`document.querySelector('#ontology-worlds').textContent`), /attends/);
     // Owner, 2026-12-03: "remove the ERBTables from the owl presentation - and instead, frame it as just
@@ -87,11 +85,14 @@ test('the town as an ontology, in the page: the tab draws the properties and a c
     // Owner, 2026-12-03: the closed world is a choice of the engine that reads the facts, never of the rulebook ("Not 'So a
     // database would simply store the row' ... the rulebook itself doesn't make that choice"), and the tab frames the town
     // in its own words, not in the names of the tables that store it.
-    const tab = await page.run(`document.querySelector('#tab-ontology').textContent`);
+    const tab = await page.run(`document.querySelector('#owl-page').textContent`);
     assert.doesNotMatch(tab, /ERBTables|ERBFields/, 'the tab never names the tables that store the model');
     assert.doesNotMatch(tab, /a database would store/, 'the closed world is not said to be what a database is');
     assert.match(await page.run(`document.querySelector('[data-case-id="disjoint-contradiction"] .case-answer').textContent`), /the rulebook itself does not make that choice/);
     assert.equal(await page.run(`document.getElementById('message').classList.contains('bad') ? document.getElementById('message').textContent : ''`), '', 'no error is shown');
+    // The files themselves are on the page: the OWL a reasoner reads and the SHACL that checks the rows.
+    await page.until(`/owl:Ontology/.test(document.getElementById('owl-text').textContent)`, 'the OWL file is shown');
+    await page.until(`/sh:NodeShape|sh:property/.test(document.getElementById('shapes-text').textContent)`, 'the SHACL file is shown');
   } finally {
     app.stop();
     await page.close();
