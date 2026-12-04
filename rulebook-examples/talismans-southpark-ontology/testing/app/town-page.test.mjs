@@ -64,6 +64,38 @@ test('the town: tick a rule, state a fact from a card, and her page shows both',
   }
 });
 
+// Hovering a rule lights what it concluded everywhere on the page, not only in the tree (owner, 2026-12-04: "hover over
+// each rule and it can highlight those rows"): the cards' concluded chips and the rows of What follows.
+test('the town: hovering a rule lights its conclusions on the cards and in What follows, and only its own', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
+  try {
+    await page.until(`document.querySelectorAll('#cards .person').length === 7`);
+    await page.run(`document.querySelector('#rules input[data-rule="InverseIsOn"]').click()`);
+    await page.until(`document.querySelectorAll('#inferences li[data-light]').length === 3`);
+    await page.run(`document.querySelector('#rules input[data-rule="SymmetricIsOn"]').click()`);
+    await page.until(`document.querySelectorAll('#inferences li[data-light]').length === 5`, 'three child links and two mirrored links');
+    const hover = (sel) => page.run(`document.querySelector(${JSON.stringify(sel)}).dispatchEvent(new PointerEvent('pointerover', { bubbles: true }))`);
+    const lit = () => page.run(`({ rows: [...document.querySelectorAll('#inferences li.rule-lit')].map((li) => li.dataset.rules), chips: [...document.querySelectorAll('#cards .chip.concluded.rule-lit')].map((c) => c.dataset.rules), dimmed: document.body.classList.contains('rule-lighting') })`);
+    await hover('#rules li[data-light="rule:symmetric"]');
+    let l = await lit();
+    assert.equal(l.dimmed, true, 'the page steps back while a rule is hovered');
+    assert.equal(l.rows.length, 2, 'the two rows the Symmetric rule concluded');
+    assert.ok(l.rows.every((r) => r.split(' ').includes('symmetric')) && l.chips.every((r) => r.split(' ').includes('symmetric')), 'and nothing it did not conclude');
+    assert.ok(l.chips.length >= 1, 'its chips on the cards light too');
+    await hover('#rules li[data-light="rule:inverse"]');
+    l = await lit();
+    assert.equal(l.rows.length, 3, 'the Inverse rule lights its own three');
+    await hover('.town-title h1');
+    l = await lit();
+    assert.equal(l.dimmed, false, 'and nothing is lit once the pointer leaves the rules');
+    assert.equal(l.rows.length + l.chips.length, 0);
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
 // The two rules this rebuild added (2026-12-01): listed apart from her five, and what they conclude is on the
 // cards, in the list of what follows, on the Relationships tab and on her page.
 test('the town: the two added rules stand apart from her five, and the ancestors they conclude show here and on her page', async () => {

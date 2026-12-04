@@ -65,6 +65,9 @@ svg#graph { margin-top: 6px; max-height: 640px; }
 svg.lighting .edge:not(.lit) { opacity: 0.14; }
 svg.lighting .node:not(.lit) { opacity: 0.4; }
 svg.lighting .edge.lit path:not(.hit) { stroke-width: 3; }
+/* a rule hovered: what it concluded stands out on the cards and in What follows, everything else it did not conclude steps back */
+body.rule-lighting .chip.concluded:not(.rule-lit), body.rule-lighting #inferences li:not(.rule-lit) { opacity: 0.3; }
+.chip.rule-lit, #inferences li.rule-lit { box-shadow: 0 0 0 2px var(--fx), 0 0 12px color-mix(in srgb, var(--fx) 45%, transparent); }
 .edge.con.fresh { animation: arrive 0.9s ease-out; }
 @keyframes arrive { 0% { opacity: 0; } 35% { opacity: 1; filter: drop-shadow(0 0 5px var(--fx)); } 100% { filter: none; } }
 @media (prefers-reduced-motion: reduce) { .edge.con.fresh { animation: none; } }
