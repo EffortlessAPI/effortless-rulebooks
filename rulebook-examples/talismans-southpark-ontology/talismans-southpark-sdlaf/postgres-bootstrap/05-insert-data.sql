@@ -1674,17 +1674,17 @@ VALUES ('Individuals.AttendsBigSchool', 'Individuals', 'AttendsBigSchool', 'type
 -- ----------------------------------------------------------------------------
 -- Vocabularies: The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none.
 -- ----------------------------------------------------------------------------
-INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order)
-VALUES ('explainer', 'Jessica Talisman''s explainer model', 'https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#', 'https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/', 1) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order;
+INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order, omits_ontology_header, omits_labels, omits_individual_declarations)
+VALUES ('explainer', 'Jessica Talisman''s explainer model', 'https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#', 'https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/', 1, TRUE, TRUE, TRUE) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order, omits_ontology_header = EXCLUDED.omits_ontology_header, omits_labels = EXCLUDED.omits_labels, omits_individual_declarations = EXCLUDED.omits_individual_declarations;
 
-INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order)
-VALUES ('schema', 'Schema.org', 'https://schema.org/', 'https://schema.org/', 2) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order;
+INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order, omits_ontology_header, omits_labels, omits_individual_declarations)
+VALUES ('schema', 'Schema.org', 'https://schema.org/', 'https://schema.org/', 2, FALSE, FALSE, FALSE) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order, omits_ontology_header = EXCLUDED.omits_ontology_header, omits_labels = EXCLUDED.omits_labels, omits_individual_declarations = EXCLUDED.omits_individual_declarations;
 
-INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order)
-VALUES ('foaf', 'FOAF (Friend of a Friend)', 'http://xmlns.com/foaf/0.1/', 'http://xmlns.com/foaf/spec/', 3) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order;
+INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order, omits_ontology_header, omits_labels, omits_individual_declarations)
+VALUES ('foaf', 'FOAF (Friend of a Friend)', 'http://xmlns.com/foaf/0.1/', 'http://xmlns.com/foaf/spec/', 3, FALSE, FALSE, FALSE) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order, omits_ontology_header = EXCLUDED.omits_ontology_header, omits_labels = EXCLUDED.omits_labels, omits_individual_declarations = EXCLUDED.omits_individual_declarations;
 
-INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order)
-VALUES ('rel', 'RELATIONSHIP', 'http://purl.org/vocab/relationship/', 'http://purl.org/vocab/relationship/', 4) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order;
+INSERT INTO vocabularies (vocabulary_id, label, namespace, homepage, sort_order, omits_ontology_header, omits_labels, omits_individual_declarations)
+VALUES ('rel', 'RELATIONSHIP', 'http://purl.org/vocab/relationship/', 'http://purl.org/vocab/relationship/', 4, FALSE, FALSE, FALSE) ON CONFLICT (vocabulary_id) DO UPDATE SET label = EXCLUDED.label, namespace = EXCLUDED.namespace, homepage = EXCLUDED.homepage, sort_order = EXCLUDED.sort_order, omits_ontology_header = EXCLUDED.omits_ontology_header, omits_labels = EXCLUDED.omits_labels, omits_individual_declarations = EXCLUDED.omits_individual_declarations;
 
 -- ----------------------------------------------------------------------------
 -- VocabularyLinks: How this ontology's terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation 'is'); every other term is written in this ontology's own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary's term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL.

@@ -3586,6 +3586,33 @@ INSERT INTO vocabulary_links (vocabulary_link_id, thing, property, relation, voc
 VALUES ('hasAge~foaf:age', NULL, 'hasAge', 'rdfs:subPropertyOf', 'foaf', 'age', 18) ON CONFLICT (vocabulary_link_id) DO UPDATE SET thing = EXCLUDED.thing, property = EXCLUDED.property, relation = EXCLUDED.relation, vocabulary = EXCLUDED.vocabulary, local_name = EXCLUDED.local_name, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
+-- CompetencyQuestions: Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world.
+-- ----------------------------------------------------------------------------
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-01', 'Is Stan a child of Randy?', 'Stan', 'isChildOf', 'Randy', 'holds', 'inverse', 'The inverse rule: a parent link read the other way.', 1) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-02', 'Is Sharon Randy''s spouse?', 'Sharon', 'isSpouseOf', 'Randy', 'holds', 'symmetric', 'The symmetric rule: a marriage holds both ways.', 2) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-03', 'Is Kyle Stan''s friend?', 'Kyle', 'isFriendOf', 'Stan', 'holds', 'symmetric', 'The symmetric rule: a friendship holds both ways.', 3) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-04', 'Is Marvin Stan''s grandparent?', 'Marvin', 'isGrandparentOf', 'Stan', 'holds', 'chain', 'The property chain: a parent of a parent is a grandparent.', 4) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-05', 'Is South Park Elementary a school?', 'SouthParkElementary', 'isA', 'School', 'holds', 'domain', 'Domain and range: what Stan attends is a school.', 5) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-06', 'Is Randy Stan''s spouse?', 'Randy', 'isSpouseOf', 'Stan', 'does-not-hold', 'disjoint', 'Disjoint properties: no one is both the parent and the spouse of the same person, and Randy is Stan''s parent.', 6) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-07', 'Is Marvin Randy''s spouse?', 'Marvin', 'isSpouseOf', 'Randy', 'does-not-hold', 'disjoint', 'Disjoint properties: Marvin is Randy''s parent, so he is not his spouse.', 7) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO competency_questions (competency_question_id, question, subject, property, object, expected, rules_on, source, sort_order)
+VALUES ('cq-08', 'Is Sharon Stan''s parent?', 'Sharon', 'isParentOf', 'Stan', 'not-known', 'inverse,symmetric,chain,domain,disjoint', 'The open world: nothing says she is, and nothing says she is not; with every rule on, the answer stays unknown.', 8) ON CONFLICT (competency_question_id) DO UPDATE SET question = EXCLUDED.question, subject = EXCLUDED.subject, property = EXCLUDED.property, object = EXCLUDED.object, expected = EXCLUDED.expected, rules_on = EXCLUDED.rules_on, source = EXCLUDED.source, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
 -- Scenarios: The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order.
 -- ----------------------------------------------------------------------------
 INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)

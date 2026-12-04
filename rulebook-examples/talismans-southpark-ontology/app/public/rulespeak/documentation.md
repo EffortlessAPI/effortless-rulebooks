@@ -476,6 +476,29 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | A defined attribute. | _The question in words._ |
+| Subject | A defined attribute. | _What the question asks about._ |
+| Property | A defined attribute. | _The link or kind asked about (isA for "is a")._ |
+| Object | A defined attribute. | _The thing or class asked about._ |
+| Expected | A defined attribute. | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | A defined attribute. | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | A defined attribute. | _What in Talisman's explainer the question comes from._ |
+| Sort Order | A defined attribute. | _Position in the list._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
 | **Scenario** | The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order. | — |
 | Graph | A defined attribute. | _The graph._ |
 | Label | A defined attribute. | _The button's text._ |
@@ -1021,6 +1044,8 @@ _ƒ marks a computed column._
 - a **vocabulary link** may reference one **thing**
 - a **vocabulary link** may reference one **property**
 - a **vocabulary link** references exactly one **vocabulary**
+- a **competency question** references exactly one **thing**
+- a **competency question** references exactly one **property**
 - a **scenario** references exactly one **graph**
 - a **scenario fact change** references exactly one **scenario**
 - a **scenario fact change** references exactly one **thing**
@@ -1083,6 +1108,10 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A vocabulary **must** have a label; a namespace; and a sort order.
 - A vocabulary link **must** reference exactly one vocabulary.
 - A vocabulary link **must** have a relation; a local name; and a sort order.
+- A competency question **must** reference exactly one thing as its subject.
+- A competency question **must** reference exactly one property.
+- A competency question **must** reference exactly one thing as its object.
+- A competency question **must** have a question; an expected; a rules on; a source; and a sort order.
 - A scenario **must** reference exactly one graph.
 - A scenario **must** have a label; a sort order; a button group; and a fact baseline, and record whether it is primary; whether it is clears selection; and whether it is clears form message.
 - A scenario fact change **must** reference exactly one scenario.

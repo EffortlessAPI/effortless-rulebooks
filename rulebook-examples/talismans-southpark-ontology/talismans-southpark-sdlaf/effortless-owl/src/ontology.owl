@@ -1288,6 +1288,24 @@ south-park-ontology-in-sdlaf:objectText a owl:DatatypeProperty ;
     rdfs:label "ObjectText" ;
     rdfs:comment "The object's key, or the value." .
 
+south-park-ontology-in-sdlaf:omitsIndividualDeclarations a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Vocabularies ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "OmitsIndividualDeclarations" ;
+    rdfs:comment "TRUE when the published model types its individuals by their class without declaring them owl:NamedIndividual, so the town's copy declares none." .
+
+south-park-ontology-in-sdlaf:omitsLabels a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Vocabularies ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "OmitsLabels" ;
+    rdfs:comment "TRUE when the published model gives its terms no rdfs:label, so the town's copy of it gives none." .
+
+south-park-ontology-in-sdlaf:omitsOntologyHeader a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Vocabularies ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "OmitsOntologyHeader" ;
+    rdfs:comment "TRUE when the vocabulary's published model has no owl:Ontology header, so the town's copy of it (rulebook-to-ontology -p profile=exact-source) has none either." .
+
 south-park-ontology-in-sdlaf:onClass a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
     rdfs:range xsd:string ;

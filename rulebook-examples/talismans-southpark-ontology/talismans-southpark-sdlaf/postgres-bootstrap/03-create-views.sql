@@ -579,7 +579,10 @@ SELECT
   t.label,                                                                      -- The vocabulary's name.
   t.namespace,                                                                  -- The IRI every term of the vocabulary starts with.
   t.homepage,                                                                   -- Where the vocabulary is described.
-  t.sort_order                                                                  -- Position in the list.
+  t.sort_order,                                                                 -- Position in the list.
+  t.omits_ontology_header,                                                      -- TRUE when the vocabulary's published model has no owl:Ontology header, so the town's copy of it (rulebook-to-ontology -p profile=exact-source) has none either.
+  t.omits_labels,                                                               -- TRUE when the published model gives its terms no rdfs:label, so the town's copy of it gives none.
+  t.omits_individual_declarations                                               -- TRUE when the published model types its individuals by their class without declaring them owl:NamedIndividual, so the town's copy declares none.
 FROM vocabularies t;
 
 -- ----------------------------------------------------------------------------

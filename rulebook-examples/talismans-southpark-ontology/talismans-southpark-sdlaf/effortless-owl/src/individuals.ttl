@@ -4354,7 +4354,10 @@ south-park-ontology-in-sdlaf:explainer a south-park-ontology-in-sdlaf:Vocabulari
     south-park-ontology-in-sdlaf:label "Jessica Talisman's explainer model" ;
     south-park-ontology-in-sdlaf:namespace "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#" ;
     south-park-ontology-in-sdlaf:homepage "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/" ;
-    south-park-ontology-in-sdlaf:sortOrder 1 .
+    south-park-ontology-in-sdlaf:sortOrder 1 ;
+    south-park-ontology-in-sdlaf:omitsOntologyHeader true ;
+    south-park-ontology-in-sdlaf:omitsLabels true ;
+    south-park-ontology-in-sdlaf:omitsIndividualDeclarations true .
 
 south-park-ontology-in-sdlaf:schema a south-park-ontology-in-sdlaf:Vocabularies ;
     erb:key "schema" ;
@@ -4362,7 +4365,10 @@ south-park-ontology-in-sdlaf:schema a south-park-ontology-in-sdlaf:Vocabularies 
     south-park-ontology-in-sdlaf:label "Schema.org" ;
     south-park-ontology-in-sdlaf:namespace "https://schema.org/" ;
     south-park-ontology-in-sdlaf:homepage "https://schema.org/" ;
-    south-park-ontology-in-sdlaf:sortOrder 2 .
+    south-park-ontology-in-sdlaf:sortOrder 2 ;
+    south-park-ontology-in-sdlaf:omitsOntologyHeader false ;
+    south-park-ontology-in-sdlaf:omitsLabels false ;
+    south-park-ontology-in-sdlaf:omitsIndividualDeclarations false .
 
 south-park-ontology-in-sdlaf:foaf a south-park-ontology-in-sdlaf:Vocabularies ;
     erb:key "foaf" ;
@@ -4370,7 +4376,10 @@ south-park-ontology-in-sdlaf:foaf a south-park-ontology-in-sdlaf:Vocabularies ;
     south-park-ontology-in-sdlaf:label "FOAF (Friend of a Friend)" ;
     south-park-ontology-in-sdlaf:namespace "http://xmlns.com/foaf/0.1/" ;
     south-park-ontology-in-sdlaf:homepage "http://xmlns.com/foaf/spec/" ;
-    south-park-ontology-in-sdlaf:sortOrder 3 .
+    south-park-ontology-in-sdlaf:sortOrder 3 ;
+    south-park-ontology-in-sdlaf:omitsOntologyHeader false ;
+    south-park-ontology-in-sdlaf:omitsLabels false ;
+    south-park-ontology-in-sdlaf:omitsIndividualDeclarations false .
 
 south-park-ontology-in-sdlaf:rel a south-park-ontology-in-sdlaf:Vocabularies ;
     erb:key "rel" ;
@@ -4378,7 +4387,10 @@ south-park-ontology-in-sdlaf:rel a south-park-ontology-in-sdlaf:Vocabularies ;
     south-park-ontology-in-sdlaf:label "RELATIONSHIP" ;
     south-park-ontology-in-sdlaf:namespace "http://purl.org/vocab/relationship/" ;
     south-park-ontology-in-sdlaf:homepage "http://purl.org/vocab/relationship/" ;
-    south-park-ontology-in-sdlaf:sortOrder 4 .
+    south-park-ontology-in-sdlaf:sortOrder 4 ;
+    south-park-ontology-in-sdlaf:omitsOntologyHeader false ;
+    south-park-ontology-in-sdlaf:omitsLabels false ;
+    south-park-ontology-in-sdlaf:omitsIndividualDeclarations false .
 
 # === Individuals: VocabularyLinks ===
 

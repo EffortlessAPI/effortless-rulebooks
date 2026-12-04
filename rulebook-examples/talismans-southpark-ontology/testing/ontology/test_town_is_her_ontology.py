@@ -104,6 +104,29 @@ def test_the_town_holds_her_whole_ontology():
     assert structure and all("owl#AllDifferent" in repr(t[0]) for t in structure), "the only structure the town adds is its owl:AllDifferent"
 
 
+def her_page_model():
+    """The Turtle model her page offers for download, read out of her page as it is now (the root's own reader)."""
+    import importlib.util
+    path = PROJECT.parents[1] / "scripts" / "tests" / "test_ontology_owl.py"
+    spec = importlib.util.spec_from_file_location("test_ontology_owl", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return Graph().parse(data=module.her_turtle(), format="turtle")
+
+
+def test_the_town_writes_her_model_exactly():
+    """Ontology loop 7: the town's build writes, beside its own ontology, her published model and nothing else
+    (-p profile=exact-source, the explainer vocabulary's Omits... columns): graph-identical to the Turtle her page
+    offers, so the town is the whole truth and her model is one projection of it, exactly."""
+    from rdflib.compare import isomorphic
+    written = town_graph("talismans-southpark-sdlaf-rulebook.explainer.ttl")
+    hers = her_page_model()
+    if not isomorphic(written, hers):
+        _, only_town, only_hers = graph_diff(to_isomorphic(written), to_isomorphic(hers))
+        raise AssertionError("the town's copy of her model differs from her page's:\n  only the town's: "
+                             + "\n  ".join(map(str, sorted(only_town))) + "\n  only hers: " + "\n  ".join(map(str, sorted(only_hers))))
+
+
 def test_every_term_says_where_in_the_town_it_came_from():
     town = town_graph()
     for term in (SP.hasAge,):

@@ -145,6 +145,18 @@ def from_turtle(turtle: str) -> dict:
     data_props = sorted({p for p in g.subjects(RDF.type, OWL.DatatypeProperty) if isinstance(p, URIRef) and not outside(p)}, key=str)
     individuals = sorted({i for i in g.subjects(RDF.type, OWL.NamedIndividual) if isinstance(i, URIRef) and not outside(i)},
                          key=str)
+    # A file that declares no individual (OWL 2 does not require the declaration; many hand-written models leave it
+    # out) still names them: what is typed by one of its classes, and what its own properties are said of or link to.
+    # They are rows like any other, and __meta__ declares_individuals false writes them back without a declaration.
+    # A file that declares some is read by its declarations alone, as before.
+    if not individuals:
+        terms = set(classes) | set(obj_props) | set(data_props)
+        named = {s for c in classes for s in g.subjects(RDF.type, c)}
+        named |= {s for p in obj_props + data_props for s in g.subjects(p, None)}
+        named |= {x for p in obj_props for x in g.objects(None, p)}
+        individuals = sorted({i for i in named if isinstance(i, URIRef) and i not in terms and not outside(i)}, key=str)
+        if individuals:
+            meta.append(("declares_individuals", "false"))
     for c in classes:
         term_id(c, "class")
         take((c, RDF.type, OWL.Class))

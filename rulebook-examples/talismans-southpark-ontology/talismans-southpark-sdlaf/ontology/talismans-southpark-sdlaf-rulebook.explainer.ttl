@@ -1,0 +1,26 @@
+@prefix explainer: <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+explainer:Person a owl:Class .
+
+explainer:School a owl:Class .
+
+explainer:attends a owl:ObjectProperty ;
+    rdfs:domain explainer:Person ;
+    rdfs:range explainer:School .
+
+explainer:hasGradeLevel a owl:DatatypeProperty ;
+    rdfs:domain explainer:Person ;
+    rdfs:range xsd:integer .
+
+explainer:hasRole a owl:DatatypeProperty ;
+    rdfs:domain explainer:Person ;
+    rdfs:range xsd:string .
+
+explainer:Stan a explainer:Person ;
+    explainer:attends explainer:SouthParkElementary ;
+    explainer:hasGradeLevel "4"^^xsd:integer ;
+    explainer:hasRole "Student"^^xsd:string .

@@ -76,6 +76,7 @@ import {
   erbNotFound,
   erbWhen,
   erbDatevalue,
+  erbDate,
   erbLower,
   erbUpper,
   erbTrim,
@@ -2539,6 +2540,12 @@ export interface VocabulariesRow {
   homepage: string | null;
   /** Position in the list. */
   sort_order: number;
+  /** TRUE when the vocabulary's published model has no owl:Ontology header, so the town's copy of it (rulebook-to-ontology -p profile=exact-source) has none either. */
+  omits_ontology_header: boolean | null;
+  /** TRUE when the published model gives its terms no rdfs:label, so the town's copy of it gives none. */
+  omits_labels: boolean | null;
+  /** TRUE when the published model types its individuals by their class without declaring them owl:NamedIndividual, so the town's copy declares none. */
+  omits_individual_declarations: boolean | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -2548,6 +2555,9 @@ const vocabulariesFieldTypes: Record<string, FieldType> = {
   namespace: "string",
   homepage: "*string",
   sort_order: "int",
+  omits_ontology_header: "*bool",
+  omits_labels: "*bool",
+  omits_individual_declarations: "*bool",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -3017,8 +3027,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Vocabularies", file: "vocabularies", rulebookRows: 4, fields: vocabulariesFieldTypes,
-    columns: { vocabulary_id: "VocabularyId", label: "Label", namespace: "Namespace", homepage: "Homepage", sort_order: "SortOrder" },
-    stored: ["vocabulary_id", "label", "namespace", "homepage", "sort_order"],
+    columns: { vocabulary_id: "VocabularyId", label: "Label", namespace: "Namespace", homepage: "Homepage", sort_order: "SortOrder", omits_ontology_header: "OmitsOntologyHeader", omits_labels: "OmitsLabels", omits_individual_declarations: "OmitsIndividualDeclarations" },
+    stored: ["vocabulary_id", "label", "namespace", "homepage", "sort_order", "omits_ontology_header", "omits_labels", "omits_individual_declarations"],
     compute: (row: any) => computeVocabularies(row as VocabulariesRow),
     calcs: [],
     lookups: [],

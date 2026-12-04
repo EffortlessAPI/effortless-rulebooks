@@ -964,6 +964,25 @@ export function computeVocabularyLinks(tc) {
 export function loadVocabularyLinksRows(file) {
     return loadRows(file, { fields: vocabularyLinksFieldTypes });
 }
+const competencyQuestionsFieldTypes = {
+    competency_question_id: "string",
+    question: "string",
+    subject: "string",
+    property: "string",
+    object: "string",
+    expected: "string",
+    rules_on: "string",
+    source: "string",
+    sort_order: "int",
+};
+/** Computes every calculated field of the row in dependency order. */
+export function computeCompetencyQuestions(tc) {
+    return tc;
+}
+/** Reads CompetencyQuestions rows from a JSON array file. */
+export function loadCompetencyQuestionsRows(file) {
+    return loadRows(file, { fields: competencyQuestionsFieldTypes });
+}
 const scenariosFieldTypes = {
     scenario_id: "string",
     graph: "string",
@@ -1850,6 +1869,13 @@ export const erbTables = [
             { field: "thing_label", target: "things", ret: "label", key: "thing", match: "thing_id" },
             { field: "property_label", target: "properties", ret: "label", key: "property", match: "property_id" },
         ],
+        aggregations: [] },
+    { name: "CompetencyQuestions", file: "competency_questions", rulebookRows: 8, fields: competencyQuestionsFieldTypes,
+        columns: { competency_question_id: "CompetencyQuestionId", question: "Question", subject: "Subject", property: "Property", object: "Object", expected: "Expected", rules_on: "RulesOn", source: "Source", sort_order: "SortOrder" },
+        stored: ["competency_question_id", "question", "subject", "property", "object", "expected", "rules_on", "source", "sort_order"],
+        compute: (row) => computeCompetencyQuestions(row),
+        calcs: [],
+        lookups: [],
         aggregations: [] },
     { name: "Scenarios", file: "scenarios", rulebookRows: 7, fields: scenariosFieldTypes,
         columns: { scenario_id: "ScenarioId", graph: "Graph", label: "Label", note: "Note", sort_order: "SortOrder", button_group: "ButtonGroup", is_primary: "IsPrimary", fact_baseline: "FactBaseline", layout: "Layout", clears_selection: "ClearsSelection", clears_form_message: "ClearsFormMessage", name: "Name", graph_has_facts_to_add: "GraphHasFactsToAdd", is_available: "IsAvailable" },

@@ -21,6 +21,11 @@ erb:key a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "key" .
 
+# === Class: CompetencyQuestions ===
+talismans-south-park-ontology-explainer:CompetencyQuestions a owl:Class ;
+    rdfs:label "CompetencyQuestions" ;
+    rdfs:comment "Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world." .
+
 # === Class: DisjointChecks ===
 talismans-south-park-ontology-explainer:DisjointChecks a owl:Class ;
     rdfs:label "DisjointChecks" ;
@@ -356,6 +361,12 @@ talismans-south-park-ontology-explainer:clearsSelection a owl:DatatypeProperty ;
 talismans-south-park-ontology-explainer:clientVisible a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "ClientVisible" .
+
+talismans-south-park-ontology-explainer:competencyQuestionId a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    rdfs:range xsd:string ;
+    rdfs:label "CompetencyQuestionId" ;
+    rdfs:comment "Key of the question." .
 
 talismans-south-park-ontology-explainer:complexityWeight a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBEffortClasses ;
@@ -786,6 +797,12 @@ talismans-south-park-ontology-explainer:engineId a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "EngineId" ;
     rdfs:comment "Key of the engine; the page sends it with every request." .
+
+talismans-south-park-ontology-explainer:expected a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    rdfs:range xsd:string ;
+    rdfs:label "Expected" ;
+    rdfs:comment "The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)." .
 
 talismans-south-park-ontology-explainer:explanation a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Rules ;
@@ -1504,6 +1521,12 @@ talismans-south-park-ontology-explainer:number a owl:DatatypeProperty ;
     rdfs:label "Number" ;
     rdfs:comment "The version's number, 2 or more (version 1 is the rulebook file). A Save whose rows say what a kept version says is that version again and adds no row." .
 
+talismans-south-park-ontology-explainer:object a owl:ObjectProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    rdfs:range talismans-south-park-ontology-explainer:Things ;
+    rdfs:label "Object" ;
+    rdfs:comment "The thing or class asked about." .
+
 talismans-south-park-ontology-explainer:objectKey a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ScenarioFactChanges ;
     rdfs:range xsd:string ;
@@ -1730,6 +1753,12 @@ talismans-south-park-ontology-explainer:propertyRangeClass a owl:DatatypePropert
     rdfs:label "PropertyRangeClass" ;
     rdfs:comment "Order 1. The property's range class." .
 
+talismans-south-park-ontology-explainer:question a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    rdfs:range xsd:string ;
+    rdfs:label "Question" ;
+    rdfs:comment "The question in words." .
+
 talismans-south-park-ontology-explainer:quotedPrice a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBBuildPhases ;
     rdfs:range xsd:decimal ;
@@ -1851,6 +1880,12 @@ talismans-south-park-ontology-explainer:rulebookVersionId a owl:DatatypeProperty
     rdfs:range xsd:string ;
     rdfs:label "RulebookVersionId" ;
     rdfs:comment "Key of the row: an id the app gives each saved version." .
+
+talismans-south-park-ontology-explainer:rulesOn a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    rdfs:range xsd:string ;
+    rdfs:label "RulesOn" ;
+    rdfs:comment "The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on." .
 
 talismans-south-park-ontology-explainer:savedAt a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:RulebookVersions ;
@@ -2248,6 +2283,17 @@ talismans-south-park-ontology-explainer:yearlyAmount a owl:DatatypeProperty ;
     rdfs:comment "For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only." .
 
 # === What the schema says about each table's rows ===
+talismans-south-park-ontology-explainer:CompetencyQuestions
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:subject ; owl:someValuesFrom talismans-south-park-ontology-explainer:Things ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:property ; owl:someValuesFrom talismans-south-park-ontology-explainer:Properties ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:property ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:object ; owl:someValuesFrom talismans-south-park-ontology-explainer:Things ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:cq-01 talismans-south-park-ontology-explainer:cq-02 talismans-south-park-ontology-explainer:cq-03 talismans-south-park-ontology-explainer:cq-04 talismans-south-park-ontology-explainer:cq-05 talismans-south-park-ontology-explainer:cq-06 talismans-south-park-ontology-explainer:cq-07 talismans-south-park-ontology-explainer:cq-08 ) .
+
 talismans-south-park-ontology-explainer:DisjointChecks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:graph ; owl:someValuesFrom talismans-south-park-ontology-explainer:Graphs ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:graph ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -2508,6 +2554,104 @@ talismans-south-park-ontology-explainer:VocabularyLinks
 # ============================================================================
 # The rows
 # ============================================================================
+
+# === Individuals: CompetencyQuestions ===
+
+talismans-south-park-ontology-explainer:cq-01 a owl:NamedIndividual , talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-01" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-01" ;
+    talismans-south-park-ontology-explainer:question "Is Stan a child of Randy?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "inverse" ;
+    talismans-south-park-ontology-explainer:source "The inverse rule: a parent link read the other way." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 .
+
+talismans-south-park-ontology-explainer:cq-02 a owl:NamedIndividual , talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-02" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-02" ;
+    talismans-south-park-ontology-explainer:question "Is Sharon Randy's spouse?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "symmetric" ;
+    talismans-south-park-ontology-explainer:source "The symmetric rule: a marriage holds both ways." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 .
+
+talismans-south-park-ontology-explainer:cq-03 a owl:NamedIndividual , talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-03" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-03" ;
+    talismans-south-park-ontology-explainer:question "Is Kyle Stan's friend?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "symmetric" ;
+    talismans-south-park-ontology-explainer:source "The symmetric rule: a friendship holds both ways." ;
+    talismans-south-park-ontology-explainer:sortOrder 3 .
+
+talismans-south-park-ontology-explainer:cq-04 a owl:NamedIndividual , talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-04" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-04" ;
+    talismans-south-park-ontology-explainer:question "Is Marvin Stan's grandparent?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "chain" ;
+    talismans-south-park-ontology-explainer:source "The property chain: a parent of a parent is a grandparent." ;
+    talismans-south-park-ontology-explainer:sortOrder 4 .
+
+talismans-south-park-ontology-explainer:cq-05 a owl:NamedIndividual , talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-05" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-05" ;
+    talismans-south-park-ontology-explainer:question "Is South Park Elementary a school?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:School ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "domain" ;
+    talismans-south-park-ontology-explainer:source "Domain and range: what Stan attends is a school." ;
+    talismans-south-park-ontology-explainer:sortOrder 5 .
+
+talismans-south-park-ontology-explainer:cq-06 a owl:NamedIndividual , talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-06" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-06" ;
+    talismans-south-park-ontology-explainer:question "Is Randy Stan's spouse?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:expected "does-not-hold" ;
+    talismans-south-park-ontology-explainer:rulesOn "disjoint" ;
+    talismans-south-park-ontology-explainer:source "Disjoint properties: no one is both the parent and the spouse of the same person, and Randy is Stan's parent." ;
+    talismans-south-park-ontology-explainer:sortOrder 6 .
+
+talismans-south-park-ontology-explainer:cq-07 a owl:NamedIndividual , talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-07" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-07" ;
+    talismans-south-park-ontology-explainer:question "Is Marvin Randy's spouse?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:expected "does-not-hold" ;
+    talismans-south-park-ontology-explainer:rulesOn "disjoint" ;
+    talismans-south-park-ontology-explainer:source "Disjoint properties: Marvin is Randy's parent, so he is not his spouse." ;
+    talismans-south-park-ontology-explainer:sortOrder 7 .
+
+talismans-south-park-ontology-explainer:cq-08 a owl:NamedIndividual , talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-08" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-08" ;
+    talismans-south-park-ontology-explainer:question "Is Sharon Stan's parent?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:expected "not-known" ;
+    talismans-south-park-ontology-explainer:rulesOn "inverse,symmetric,chain,domain,disjoint" ;
+    talismans-south-park-ontology-explainer:source "The open world: nothing says she is, and nothing says she is not; with every rule on, the answer stays unknown." ;
+    talismans-south-park-ontology-explainer:sortOrder 8 .
 
 # === Individuals: DisjointChecks ===
 

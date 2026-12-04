@@ -476,6 +476,29 @@ _ƒ обозначает вычисляемый столбец._
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | Определённый атрибут. | _The question in words._ |
+| Subject | Определённый атрибут. | _What the question asks about._ |
+| Property | Определённый атрибут. | _The link or kind asked about (isA for "is a")._ |
+| Object | Определённый атрибут. | _The thing or class asked about._ |
+| Expected | Определённый атрибут. | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | Определённый атрибут. | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | Определённый атрибут. | _What in Talisman's explainer the question comes from._ |
+| Sort Order | Определённый атрибут. | _Position in the list._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
 | **Scenario** | The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order. | — |
 | Graph | Определённый атрибут. | _The graph._ |
 | Label | Определённый атрибут. | _The button's text._ |
@@ -1021,6 +1044,8 @@ _ƒ обозначает вычисляемый столбец._
 - **vocabulary link** может ссылаться на один **thing**
 - **vocabulary link** может ссылаться на один **property**
 - **vocabulary link** ссылается ровно на один **vocabulary**
+- **competency question** ссылается ровно на один **thing**
+- **competency question** ссылается ровно на один **property**
 - **scenario** ссылается ровно на один **graph**
 - **scenario fact change** ссылается ровно на один **scenario**
 - **scenario fact change** ссылается ровно на один **thing**
@@ -1083,6 +1108,10 @@ _Оперативные правила формулируют, что бизне
 - Vocabulary **обязан** иметь label; namespace; и sort order.
 - Vocabulary link **обязан** ссылаться ровно на один «vocabulary».
 - Vocabulary link **обязан** иметь relation; local name; и sort order.
+- Competency question **обязан** ссылаться ровно на один «thing» в роли «subject».
+- Competency question **обязан** ссылаться ровно на один «property».
+- Competency question **обязан** ссылаться ровно на один «thing» в роли «object».
+- Competency question **обязан** иметь question; expected; rules on; source; и sort order.
 - Scenario **обязан** ссылаться ровно на один «graph».
 - Scenario **обязан** иметь label; sort order; button group; и fact baseline, а также фиксировать то, он является «primary» ли; то, он является «clears selection» ли; и то, он является «clears form message» ли.
 - Scenario fact change **обязан** ссылаться ровно на один «scenario».

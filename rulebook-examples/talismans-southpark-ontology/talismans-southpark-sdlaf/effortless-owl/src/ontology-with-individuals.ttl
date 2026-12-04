@@ -1289,6 +1289,24 @@ south-park-ontology-in-sdlaf:objectText a owl:DatatypeProperty ;
     rdfs:label "ObjectText" ;
     rdfs:comment "The object's key, or the value." .
 
+south-park-ontology-in-sdlaf:omitsIndividualDeclarations a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Vocabularies ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "OmitsIndividualDeclarations" ;
+    rdfs:comment "TRUE when the published model types its individuals by their class without declaring them owl:NamedIndividual, so the town's copy declares none." .
+
+south-park-ontology-in-sdlaf:omitsLabels a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Vocabularies ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "OmitsLabels" ;
+    rdfs:comment "TRUE when the published model gives its terms no rdfs:label, so the town's copy of it gives none." .
+
+south-park-ontology-in-sdlaf:omitsOntologyHeader a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Vocabularies ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "OmitsOntologyHeader" ;
+    rdfs:comment "TRUE when the vocabulary's published model has no owl:Ontology header, so the town's copy of it (rulebook-to-ontology -p profile=exact-source) has none either." .
+
 south-park-ontology-in-sdlaf:onClass a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
     rdfs:range xsd:string ;
@@ -6378,7 +6396,10 @@ south-park-ontology-in-sdlaf:explainer a owl:NamedIndividual , south-park-ontolo
     south-park-ontology-in-sdlaf:label "Jessica Talisman's explainer model" ;
     south-park-ontology-in-sdlaf:namespace "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#" ;
     south-park-ontology-in-sdlaf:homepage "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/" ;
-    south-park-ontology-in-sdlaf:sortOrder 1 .
+    south-park-ontology-in-sdlaf:sortOrder 1 ;
+    south-park-ontology-in-sdlaf:omitsOntologyHeader true ;
+    south-park-ontology-in-sdlaf:omitsLabels true ;
+    south-park-ontology-in-sdlaf:omitsIndividualDeclarations true .
 
 south-park-ontology-in-sdlaf:schema a owl:NamedIndividual , south-park-ontology-in-sdlaf:Vocabularies ;
     erb:key "schema" ;
@@ -6386,7 +6407,10 @@ south-park-ontology-in-sdlaf:schema a owl:NamedIndividual , south-park-ontology-
     south-park-ontology-in-sdlaf:label "Schema.org" ;
     south-park-ontology-in-sdlaf:namespace "https://schema.org/" ;
     south-park-ontology-in-sdlaf:homepage "https://schema.org/" ;
-    south-park-ontology-in-sdlaf:sortOrder 2 .
+    south-park-ontology-in-sdlaf:sortOrder 2 ;
+    south-park-ontology-in-sdlaf:omitsOntologyHeader false ;
+    south-park-ontology-in-sdlaf:omitsLabels false ;
+    south-park-ontology-in-sdlaf:omitsIndividualDeclarations false .
 
 south-park-ontology-in-sdlaf:foaf a owl:NamedIndividual , south-park-ontology-in-sdlaf:Vocabularies ;
     erb:key "foaf" ;
@@ -6394,7 +6418,10 @@ south-park-ontology-in-sdlaf:foaf a owl:NamedIndividual , south-park-ontology-in
     south-park-ontology-in-sdlaf:label "FOAF (Friend of a Friend)" ;
     south-park-ontology-in-sdlaf:namespace "http://xmlns.com/foaf/0.1/" ;
     south-park-ontology-in-sdlaf:homepage "http://xmlns.com/foaf/spec/" ;
-    south-park-ontology-in-sdlaf:sortOrder 3 .
+    south-park-ontology-in-sdlaf:sortOrder 3 ;
+    south-park-ontology-in-sdlaf:omitsOntologyHeader false ;
+    south-park-ontology-in-sdlaf:omitsLabels false ;
+    south-park-ontology-in-sdlaf:omitsIndividualDeclarations false .
 
 south-park-ontology-in-sdlaf:rel a owl:NamedIndividual , south-park-ontology-in-sdlaf:Vocabularies ;
     erb:key "rel" ;
@@ -6402,7 +6429,10 @@ south-park-ontology-in-sdlaf:rel a owl:NamedIndividual , south-park-ontology-in-
     south-park-ontology-in-sdlaf:label "RELATIONSHIP" ;
     south-park-ontology-in-sdlaf:namespace "http://purl.org/vocab/relationship/" ;
     south-park-ontology-in-sdlaf:homepage "http://purl.org/vocab/relationship/" ;
-    south-park-ontology-in-sdlaf:sortOrder 4 .
+    south-park-ontology-in-sdlaf:sortOrder 4 ;
+    south-park-ontology-in-sdlaf:omitsOntologyHeader false ;
+    south-park-ontology-in-sdlaf:omitsLabels false ;
+    south-park-ontology-in-sdlaf:omitsIndividualDeclarations false .
 
 # === Individuals: VocabularyLinks ===
 

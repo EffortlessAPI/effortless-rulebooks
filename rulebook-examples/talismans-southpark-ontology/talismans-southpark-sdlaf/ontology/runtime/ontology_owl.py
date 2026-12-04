@@ -627,19 +627,27 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
         return [(rel, objects + [thing(broader)]) if rel == "rdfs:subClassOf" else (rel, objects) for rel, objects in pairs] \
             if any(rel == "rdfs:subClassOf" for rel, _ in pairs) else pairs + [("rdfs:subClassOf", [thing(broader)])]
 
+    # __meta__ declares_individuals false: the ontology was read from a file that names its individuals without
+    # declaring them (OWL 2 does not require it), and is written back the same way.
+    declares = o.meta.get("declares_individuals", "true")
+    if declares not in ("true", "false"):
+        raise OntologyFormError(f"__meta__ declares_individuals is {declares!r}: true or false")
+
     def thing_block(t: dict) -> str:
         tid = t["ThingId"]
         is_class = t["Kind"] == "class"
-        kinds = ["owl:Class"] if is_class else ["owl:NamedIndividual"]
+        kinds = ["owl:Class"] if is_class else (["owl:NamedIndividual"] if declares == "true" else [])
         if is_class and tid in about:
             kinds.append("owl:NamedIndividual")
         page = None if is_class or of._blank(t.get("Portrait")) else o.portrait_page.get(t["Portrait"])
-        return block(thing(tid), [
+        pairs = [
             ("a", kinds + types.get(tid, [])),
             ("rdfs:label", [_string(t["Label"])] if not of._blank(t.get("Label")) else []),
             ("rdfs:seeAlso", [f"<{_check_iri(page, f'The portrait page of {tid}')}>"] if not of._blank(page) else []),
             *_with_own_subclass(links(o.thing_links.get(tid, []), CLASS_LINKS if is_class else INDIVIDUAL_LINKS), t),
-            *said.get(tid, {}).items()])
+            *said.get(tid, {}).items()]
+        # An undeclared individual nothing is said of is named only where it is linked to.
+        return block(thing(tid), pairs) if any(objects for _, objects in pairs) else ""
 
     out.append("# Classes\n\n" + "\n".join(thing_block(t) for t in o.things if t["Kind"] == "class"))
 
@@ -893,10 +901,20 @@ def exact_source(rulebook: dict, vocabulary: str, namespace: str | None = None, 
         lines = [f"    {p} {', '.join(objects)}" for p, objects in pairs if objects]
         return f"{subject} {lines[0].strip()}" + "".join(f" ;\n{line}" for line in lines[1:]) + " .\n"
 
-    def labelled(iri):
-        return [("rdfs:label", [_string(label[iri])] if iri in label else [])]
+    # What the source leaves out when it is published (Vocabularies OmitsOntologyHeader, OmitsLabels,
+    # OmitsIndividualDeclarations; a blank or missing column is FALSE): written back the way it was published.
+    source = o.vocabulary[vocabulary]
+    omits = {name: source.get(name) is True for name in ("OmitsOntologyHeader", "OmitsLabels", "OmitsIndividualDeclarations")}
+    for name in omits:
+        if source.get(name) not in (None, "", True, False):
+            raise OntologyFormError(f"Vocabularies {vocabulary} {name} is {source.get(name)!r}: a yes/no")
 
-    out = ["".join(f"@prefix {p}: <{ns}> .\n" for p, ns in prefixes), f"<{base.rstrip('#/')}> a owl:Ontology .\n"]
+    def labelled(iri):
+        return [("rdfs:label", [_string(label[iri])] if iri in label and not omits["OmitsLabels"] else [])]
+
+    out = ["".join(f"@prefix {p}: <{ns}> .\n" for p, ns in prefixes)]
+    if not omits["OmitsOntologyHeader"]:
+        out.append(f"<{base.rstrip('#/')}> a owl:Ontology .\n")
     classes = [t for t in o.things if t["Kind"] == "class" and of_thing(t["ThingId"])]
     out += [block(term(of_thing(t["ThingId"])), [("a", ["owl:Class"]), *labelled(of_thing(t["ThingId"]))]) for t in classes]
     for p in o.properties:
@@ -937,7 +955,10 @@ def exact_source(rulebook: dict, vocabulary: str, namespace: str | None = None, 
         if t["Kind"] != "individual" or iri is None:
             continue
         facts = said.get(iri, {})
-        out.append(block(term(iri), [("a", ["owl:NamedIndividual"] + facts.pop("a", [])), *labelled(iri), *facts.items()]))
+        pairs = [("a", ([] if omits["OmitsIndividualDeclarations"] else ["owl:NamedIndividual"]) + facts.pop("a", [])),
+                 *labelled(iri), *facts.items()]
+        if any(objects for _, objects in pairs):      # one said nothing of is named only where it is linked to
+            out.append(block(term(iri), pairs))
     return "\n".join(out)
 
 

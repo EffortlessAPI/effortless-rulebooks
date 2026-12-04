@@ -48,6 +48,31 @@ RETURNS TEXT AS $$
               ELSE n::text END;
 $$ LANGUAGE sql IMMUTABLE;
 
+-- The calendar date of a value in erbTimezone (DAYS). NULL in, NULL out.
+CREATE OR REPLACE FUNCTION erb_calendar_date(d DATE)
+RETURNS DATE AS $$
+  SELECT d;
+$$ LANGUAGE sql IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION erb_calendar_date(ts TIMESTAMPTZ)
+RETURNS DATE AS $$
+  SELECT (ts AT TIME ZONE 'UTC')::date;
+$$ LANGUAGE sql IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION erb_calendar_date(ts TIMESTAMP)
+RETURNS DATE AS $$
+  SELECT ts::date;
+$$ LANGUAGE sql IMMUTABLE;
+
+CREATE OR REPLACE FUNCTION erb_calendar_date(t TEXT)
+RETURNS DATE AS $$
+  SELECT CASE
+    WHEN NULLIF(btrim(t), '') IS NULL THEN NULL
+    WHEN btrim(t) ~ '^\d{4}-\d{2}-\d{2}$' THEN btrim(t)::date
+    WHEN btrim(t) ~ '^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?\s*(Z|z|[+-]\d{2}(:?\d{2})?)$' THEN (btrim(t)::timestamptz AT TIME ZONE 'UTC')::date
+    ELSE btrim(t)::timestamp::date END;
+$$ LANGUAGE sql STABLE;
+
 -- TEXT(value, date format): docs/ERB-TEXT-FUNCTION.md. fmt is a TO_CHAR pattern the
 -- translator built from the checked format. Dates format in erbTimezone.
 CREATE OR REPLACE FUNCTION erb_text_date(ts TIMESTAMPTZ, fmt TEXT)
@@ -2760,6 +2785,33 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_vocabularies_sort_order(p_vocabulary_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (SELECT sort_order FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_vocabularies_omits_ontology_header
+-- Helper function: Get OmitsOntologyHeader from Vocabularies by VocabularyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_vocabularies_omits_ontology_header(p_vocabulary_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT omits_ontology_header FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_vocabularies_omits_labels
+-- Helper function: Get OmitsLabels from Vocabularies by VocabularyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_vocabularies_omits_labels(p_vocabulary_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT omits_labels FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_vocabularies_omits_individual_declarations
+-- Helper function: Get OmitsIndividualDeclarations from Vocabularies by VocabularyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_vocabularies_omits_individual_declarations(p_vocabulary_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT omits_individual_declarations FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
 $$ LANGUAGE sql STABLE;
 
 -- ============================================================================

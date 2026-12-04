@@ -1120,6 +1120,7 @@ _RUNTIME_FUNCTIONS = {
     'EOMONTH': ('erb_eomonth', (2,)),
     'DATEADD': ('erb_dateadd', (3,)),
     'DATEVALUE': ('erb_datevalue', (1,)),
+    'DATE': ('erb_date', (3,)),
     'DATESTR': ('erb_datestr', (1,)),
     'DATETIME_PARSE': ('erb_datetime_parse', (1, 2, 3)),
     'DATETIME_FORMAT': ('erb_datetime_format', (2,)),

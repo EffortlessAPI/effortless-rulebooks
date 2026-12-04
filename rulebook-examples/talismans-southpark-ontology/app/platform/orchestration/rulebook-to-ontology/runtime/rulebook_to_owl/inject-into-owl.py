@@ -802,6 +802,32 @@ def _date_plus_days(date: str, days: str) -> str:
     return f'(STRDT(SUBSTR(STR({date}), 1, 10), xsd:date) + {duration})'
 
 
+def _trunc_sparql(q: str) -> str:
+    """A number cut toward zero (Excel's DATE parts, Postgres trunc())."""
+    return f'IF(({q}) >= 0, FLOOR({q}), CEIL({q}))'
+
+
+def _date_sparql(year: str, month: str, day: str) -> str:
+    """DATE(year, month, day) as Excel and Postgres make it (docs/ERB-BUILD-PARAMETERS.md):
+    the parts cut toward zero, a month outside 1-12 rolls into the year, a day outside
+    the month rolls through the calendar (DATE(2024, 13, 1) = 2025-01-01,
+    DATE(2024, 3, 0) = 2024-02-29). The first of the rolled month is written as text,
+    then (1 - day) days are taken off it as a duration. It is a subtraction on purpose:
+    pyoxigraph 0.5.13 answers no value for some date + duration whose parts it folds
+    as constants (DATE(1999, 25, 31) did), and answers every such subtraction.
+    A blank or non-number part is an error in the arithmetic, so the value is unbound:
+    blank."""
+    months = f'({_trunc_sparql(year)} * 12 + {_trunc_sparql(month)} - 1)'
+    y = f'FLOOR({months} / 12)'
+    m = f'({months} - 12 * {y} + 1)'
+    first = (f'STRDT(CONCAT(SUBSTR(STR(xsd:integer(10000 + {y})), 2), "-", '
+             f'SUBSTR(STR(xsd:integer(100 + {m})), 2), "-01"), xsd:date)')
+    back = f'(1 - {_trunc_sparql(day)})'
+    duration = (f'STRDT(CONCAT(IF({back} < 0, "-", ""), "P", STR(xsd:integer(ABS({back}))), "D"), '
+                f'xsd:dayTimeDuration)')
+    return f'({first} - {duration})'
+
+
 def compile_to_sparql(expr: ExprNode, field_bindings: Dict[str, str] = None,
                        field_types: Optional[Dict[str, str]] = None) -> str:
     """Compile an expression node to a SPARQL expression."""
@@ -1305,6 +1331,23 @@ def compile_to_sparql(expr: ExprNode, field_bindings: Dict[str, str] = None,
                 return f'"{DEMO_NOW_DATE}"^^xsd:date'
             # Date-only "now". xsd:date(NOW()) keeps the comparison date-grained.
             return 'xsd:date(NOW())'
+
+        if expr.name == 'DATE':
+            # DATE(year, month, day), rolling over as Excel does (_date_sparql).
+            if len(expr.args) != 3:
+                raise ValueError("DATE requires 3 arguments (year, month, day)")
+            return _date_sparql(*(compile_to_sparql(a, field_bindings, field_types) for a in expr.args))
+
+        if expr.name == 'DATEVALUE':
+            # DATEVALUE of a date is its calendar date. Of text it is not supported
+            # here (it stays "Unknown function", as before).
+            if len(expr.args) != 1:
+                raise ValueError("DATEVALUE requires 1 argument")
+            if not _is_date_expr(expr.args[0], field_types):
+                raise ValueError("DATEVALUE of text is not supported in the OWL substrate; "
+                                 "only DATEVALUE of a date")
+            arg = compile_to_sparql(expr.args[0], field_bindings, field_types)
+            return f'STRDT(SUBSTR(STR({arg}), 1, 10), xsd:date)'
 
         if expr.name == 'DATEDIFF':
             # DATEDIFF(end, start, unit) — alias of DATETIME_DIFF; reuse it.
@@ -3008,6 +3051,44 @@ def _contains_aggregation(expr: ExprNode) -> bool:
     return False
 
 
+def _is_target_key(table: str, column: str) -> bool:
+    """True when `column` is `table`'s primary key: a MATCH on it finds at most one row, by erb:key."""
+    pk = TABLE_PK_FIELD.get(table)
+    return pk is None or pk == column
+
+
+def _first_match_lookup(state: Dict[str, Any], local_field: str, target_table: str,
+                        match_column: str, result_column: str) -> str:
+    """MATCH({{local_field}}, Target!{{match_column}}, 0) on a column that is not the target's key, and the
+    result column of the row it finds (docs/ERB-BUILD-PARAMETERS.md, fixed rules; 2026-12-03).
+
+    The key is compared with the column MATCH names, stored or derived (a derived column is a property the
+    rules have already put on the target row), as text: a value that is a row (an edge) by that row's key.
+    Several rows may match; the first in the order of the target's key (the code-point order of erb:key, the
+    byte order Postgres's COLLATE "C" uses) is taken. A blank key, or one the local row does not have,
+    matches nothing, even a row whose column is blank.
+
+    One OPTIONAL holds it all: the sub-SELECT finds the least matching key per $this (and projects $this,
+    SHACL 5.3.1), and the target row with that key gives the result. Until 2026-12-03 INDEX ignored the MATCH
+    column and always joined on the target's key, and LOOKUP gave every matching row's value."""
+    n = state['counter'][0]; state['counter'][0] += 1
+    v = f'?fm{n}'
+    local_prop = prop(state['local_table'], local_field)
+    target_class = cls(target_table)
+    state['triples'].append(
+        f'{INDENT}OPTIONAL {{ {{ SELECT $this (MIN({v}_pk) AS {v}_first) WHERE {{ '
+        f'$this a {cls(state["local_table"])} ; {local_prop} {v}_k . '
+        f'OPTIONAL {{ {v}_k {KEY_PROP} {v}_kk . }} BIND(COALESCE({v}_kk, STR({v}_k)) AS {v}_key) '
+        f'FILTER({v}_key != "") '
+        f'{v}_t a {target_class} ; {prop(target_table, match_column)} {v}_m ; {KEY_PROP} {v}_pk . '
+        f'OPTIONAL {{ {v}_m {KEY_PROP} {v}_mk . }} '
+        f'FILTER(COALESCE({v}_mk, STR({v}_m)) = {v}_key) '
+        f'}} GROUP BY $this }} '
+        f'{v}_row {KEY_PROP} {v}_first ; a {target_class} . '
+        f'OPTIONAL {{ {v}_row {prop(target_table, result_column)} {v}_r . }} }}')
+    return f'{v}_r'
+
+
 def _compile_lookup_value(expr: ExprNode, state: Dict[str, Any]) -> str:
     """Recursively lower a lookup formula to a SPARQL value expression,
     appending any join triples to state['triples'] and collecting the
@@ -3147,6 +3228,11 @@ def _compile_lookup_value(expr: ExprNode, state: Dict[str, Any]) -> str:
         if lookup_ref.table != result_ref.table:
             raise ValueError("LOOKUP lookup/result columns must name the same table")
         target_table = lookup_ref.table
+        lookup_key = expr.args[0]
+        if isinstance(lookup_key, QualifiedRef) and lookup_key.table == state.get('local_table'):
+            lookup_key = FieldRef(name=lookup_key.column)
+        if isinstance(lookup_key, FieldRef) and not _is_target_key(target_table, lookup_ref.column):
+            return _first_match_lookup(state, lookup_key.name, target_table, lookup_ref.column, result_ref.column)
         target_class = f'{cls(target_table)}'
         lookup_prop = prop(target_table, lookup_ref.column)
         result_prop = prop(target_table, result_ref.column)
@@ -3195,6 +3281,9 @@ def _compile_lookup_value(expr: ExprNode, state: Dict[str, Any]) -> str:
         target_pk_ref = match_call.args[1]
         if not isinstance(target_pk_ref, QualifiedRef):
             raise ValueError("MATCH lookup-array must be Target!{{PK}}")
+        if target_pk_ref.table == result_ref.table and not _is_target_key(target_pk_ref.table, target_pk_ref.column):
+            return _first_match_lookup(state, local_key.name, target_pk_ref.table,
+                                       target_pk_ref.column, result_ref.column)
 
         # Resolve the target individual by MATCHING ITS PRIMARY-KEY VALUE, not by
         # dereferencing the local key as an object-property edge. This is the only

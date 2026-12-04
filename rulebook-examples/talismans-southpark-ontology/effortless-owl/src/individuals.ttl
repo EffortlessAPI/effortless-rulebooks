@@ -3,6 +3,104 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# === Individuals: CompetencyQuestions ===
+
+talismans-south-park-ontology-explainer:cq-01 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-01" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-01" ;
+    talismans-south-park-ontology-explainer:question "Is Stan a child of Randy?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "inverse" ;
+    talismans-south-park-ontology-explainer:source "The inverse rule: a parent link read the other way." ;
+    talismans-south-park-ontology-explainer:sortOrder 1 .
+
+talismans-south-park-ontology-explainer:cq-02 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-02" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-02" ;
+    talismans-south-park-ontology-explainer:question "Is Sharon Randy's spouse?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "symmetric" ;
+    talismans-south-park-ontology-explainer:source "The symmetric rule: a marriage holds both ways." ;
+    talismans-south-park-ontology-explainer:sortOrder 2 .
+
+talismans-south-park-ontology-explainer:cq-03 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-03" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-03" ;
+    talismans-south-park-ontology-explainer:question "Is Kyle Stan's friend?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "symmetric" ;
+    talismans-south-park-ontology-explainer:source "The symmetric rule: a friendship holds both ways." ;
+    talismans-south-park-ontology-explainer:sortOrder 3 .
+
+talismans-south-park-ontology-explainer:cq-04 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-04" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-04" ;
+    talismans-south-park-ontology-explainer:question "Is Marvin Stan's grandparent?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "chain" ;
+    talismans-south-park-ontology-explainer:source "The property chain: a parent of a parent is a grandparent." ;
+    talismans-south-park-ontology-explainer:sortOrder 4 .
+
+talismans-south-park-ontology-explainer:cq-05 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-05" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-05" ;
+    talismans-south-park-ontology-explainer:question "Is South Park Elementary a school?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:School ;
+    talismans-south-park-ontology-explainer:expected "holds" ;
+    talismans-south-park-ontology-explainer:rulesOn "domain" ;
+    talismans-south-park-ontology-explainer:source "Domain and range: what Stan attends is a school." ;
+    talismans-south-park-ontology-explainer:sortOrder 5 .
+
+talismans-south-park-ontology-explainer:cq-06 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-06" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-06" ;
+    talismans-south-park-ontology-explainer:question "Is Randy Stan's spouse?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:expected "does-not-hold" ;
+    talismans-south-park-ontology-explainer:rulesOn "disjoint" ;
+    talismans-south-park-ontology-explainer:source "Disjoint properties: no one is both the parent and the spouse of the same person, and Randy is Stan's parent." ;
+    talismans-south-park-ontology-explainer:sortOrder 6 .
+
+talismans-south-park-ontology-explainer:cq-07 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-07" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-07" ;
+    talismans-south-park-ontology-explainer:question "Is Marvin Randy's spouse?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:expected "does-not-hold" ;
+    talismans-south-park-ontology-explainer:rulesOn "disjoint" ;
+    talismans-south-park-ontology-explainer:source "Disjoint properties: Marvin is Randy's parent, so he is not his spouse." ;
+    talismans-south-park-ontology-explainer:sortOrder 7 .
+
+talismans-south-park-ontology-explainer:cq-08 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
+    erb:key "cq-08" ;
+    talismans-south-park-ontology-explainer:competencyQuestionId "cq-08" ;
+    talismans-south-park-ontology-explainer:question "Is Sharon Stan's parent?" ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
+    talismans-south-park-ontology-explainer:object talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:expected "not-known" ;
+    talismans-south-park-ontology-explainer:rulesOn "inverse,symmetric,chain,domain,disjoint" ;
+    talismans-south-park-ontology-explainer:source "The open world: nothing says she is, and nothing says she is not; with every rule on, the answer stays unknown." ;
+    talismans-south-park-ontology-explainer:sortOrder 8 .
+
 # === Individuals: DisjointChecks ===
 
 talismans-south-park-ontology-explainer:Marvin-isParentOf-Randy-isSpouseOf a talismans-south-park-ontology-explainer:DisjointChecks ;

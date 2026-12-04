@@ -76,6 +76,7 @@ import {
   erbNotFound,
   erbWhen,
   erbDatevalue,
+  erbDate,
   erbLower,
   erbUpper,
   erbTrim,
@@ -1839,6 +1840,56 @@ export function loadVocabularyLinksRows(file: string): VocabularyLinksRow[] {
 }
 
 // =============================================================================
+// COMPETENCYQUESTIONS TABLE
+// Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world.
+// =============================================================================
+
+/** A row in the CompetencyQuestions table. */
+export interface CompetencyQuestionsRow {
+  /** Key of the question. */
+  competency_question_id: string;
+  /** The question in words. */
+  question: string;
+  /** What the question asks about. */
+  subject: string;
+  /** The link or kind asked about (isA for "is a"). */
+  property: string;
+  /** The thing or class asked about. */
+  object: string;
+  /** The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way). */
+  expected: string;
+  /** The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on. */
+  rules_on: string;
+  /** What in Talisman's explainer the question comes from. */
+  source: string;
+  /** Position in the list. */
+  sort_order: number;
+  _erb_errors?: Record<string, string>;
+}
+
+const competencyQuestionsFieldTypes: Record<string, FieldType> = {
+  competency_question_id: "string",
+  question: "string",
+  subject: "string",
+  property: "string",
+  object: "string",
+  expected: "string",
+  rules_on: "string",
+  source: "string",
+  sort_order: "int",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeCompetencyQuestions(tc: CompetencyQuestionsRow): CompetencyQuestionsRow {
+  return tc;
+}
+
+/** Reads CompetencyQuestions rows from a JSON array file. */
+export function loadCompetencyQuestionsRows(file: string): CompetencyQuestionsRow[] {
+  return loadRows(file, { fields: competencyQuestionsFieldTypes }) as unknown as CompetencyQuestionsRow[];
+}
+
+// =============================================================================
 // SCENARIOS TABLE
 // The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order.
 // =============================================================================
@@ -3529,6 +3580,13 @@ export const erbTables: TableSpec[] = [
       { field: "namespace", target: "vocabularies", ret: "namespace", key: "vocabulary", match: "vocabulary_id" },
       { field: "thing_label", target: "things", ret: "label", key: "thing", match: "thing_id" },
       { field: "property_label", target: "properties", ret: "label", key: "property", match: "property_id" },],
+    aggregations: [] },
+  { name: "CompetencyQuestions", file: "competency_questions", rulebookRows: 8, fields: competencyQuestionsFieldTypes,
+    columns: { competency_question_id: "CompetencyQuestionId", question: "Question", subject: "Subject", property: "Property", object: "Object", expected: "Expected", rules_on: "RulesOn", source: "Source", sort_order: "SortOrder" },
+    stored: ["competency_question_id", "question", "subject", "property", "object", "expected", "rules_on", "source", "sort_order"],
+    compute: (row: any) => computeCompetencyQuestions(row as CompetencyQuestionsRow),
+    calcs: [],
+    lookups: [],
     aggregations: [] },
   { name: "Scenarios", file: "scenarios", rulebookRows: 7, fields: scenariosFieldTypes,
     columns: { scenario_id: "ScenarioId", graph: "Graph", label: "Label", note: "Note", sort_order: "SortOrder", button_group: "ButtonGroup", is_primary: "IsPrimary", fact_baseline: "FactBaseline", layout: "Layout", clears_selection: "ClearsSelection", clears_form_message: "ClearsFormMessage", name: "Name", graph_has_facts_to_add: "GraphHasFactsToAdd", is_available: "IsAvailable" },
