@@ -36,7 +36,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? OwnerHasNoHolder
         {
-            get => F.AsBool(F.Memo(this, "OwnerHasNoHolder", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.HasNoCurrentHolder)))); set { }
+            get => F.AsBool(F.Memo(this, "OwnerHasNoHolder", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.OwnerRole), __r => F.Of(__r.HasNoCurrentHolder), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula IsUnownedOrEmptyStage (rulebook: =OR({{OwnerRole}} = "", {{OwnerHasNoHolder}}, {{StepCount}} = 0))

@@ -60,14 +60,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? BroaderTermParent
         {
-            get => F.AsString(F.Memo(this, "BroaderTermParent", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.BroaderTerm), __r => F.Of(__r.BroaderTerm)))); set { }
+            get => F.AsString(F.Memo(this, "BroaderTermParent", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.BroaderTerm), __r => F.Of(__r.BroaderTerm), __r => F.Of(__r.VocabularyTermId)))); set { }
         }
 
         // Formula SchemeGovernedDimension (rulebook: =INDEX(Vocabularies!{{GovernedDimension}}, MATCH({{Vocabulary}}, Vocabularies!{{VocabularyId}}, 0)))
         [NotMapped]
         public string? SchemeGovernedDimension
         {
-            get => F.AsString(F.Memo(this, "SchemeGovernedDimension", () => F.Lookup<Vocabulary>(this, "Vocabularies", "VocabularyId", __c => __c.Vocabularies, __r => F.Of(__r.VocabularyId), F.Of(this.Vocabulary), __r => F.Of(__r.GovernedDimension)))); set { }
+            get => F.AsString(F.Memo(this, "SchemeGovernedDimension", () => F.Lookup<Vocabulary>(this, "Vocabularies", "VocabularyId", __c => __c.Vocabularies, __r => F.Of(__r.VocabularyId), F.Of(this.Vocabulary), __r => F.Of(__r.GovernedDimension), __r => F.Of(__r.VocabularyId)))); set { }
         }
 
         public string? ConceptIri { get; set; }
@@ -77,7 +77,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? IntroducedReleaseIssuedAt
         {
-            get => F.AsDateTime(F.Memo(this, "IntroducedReleaseIssuedAt", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.IntroducedInRelease), __r => F.Of(__r.IssuedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "IntroducedReleaseIssuedAt", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.IntroducedInRelease), __r => F.Of(__r.IssuedAt), __r => F.Of(__r.RulebookReleaseId)))); set { }
         }
 
         public DateTimeOffset? DefinitionRevisedAt { get; set; }

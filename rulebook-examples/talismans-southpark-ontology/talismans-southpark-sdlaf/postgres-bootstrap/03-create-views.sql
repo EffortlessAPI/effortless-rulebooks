@@ -42,6 +42,7 @@ SELECT
   t.reasoning_id,                                                               -- Key of the world.
   calc_reasoning_name(t.reasoning_id) AS name,                                  -- The world's name.
   t.label,                                                                      -- The name the page shows.
+  t.big_school_more_than,                                                       -- A setting of the town: a school with more than this many students is a big school.
   t.inverse_is_on,                                                              -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   t.symmetric_is_on,                                                            -- Her Symmetric rule: a marriage or a friendship is true for both people.
   t.chain_is_on,                                                                -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -74,7 +75,14 @@ SELECT
   calc_reasoning_count_of_ancestors_through_others(t.reasoning_id) AS count_of_ancestors_through_others,-- Ancestors the Transitive rule concludes: an ancestor of an ancestor.
   calc_reasoning_count_of_conclusions(t.reasoning_id) AS count_of_conclusions,  -- Every fact the rules conclude that nobody stated.
   calc_reasoning_count_of_contradictions(t.reasoning_id) AS count_of_contradictions,-- Parenthoods the Disjoint rule objects to.
-  calc_reasoning_is_consistent(t.reasoning_id) AS is_consistent,                -- No contradiction is found.
+  calc_reasoning_count_of_person_schools(t.reasoning_id) AS count_of_person_schools,-- Individuals that are both a person and a school.
+  calc_reasoning_count_of_axiom_violations(t.reasoning_id) AS count_of_axiom_violations,-- What the ontology's own axioms forbid and the rows state anyway: self links, parenthoods both ways, a person that is a school. Her explainer refuses a self link without a word; here it is counted.
+  calc_reasoning_count_of_self_friendships(t.reasoning_id) AS count_of_self_friendships,-- Friendships of someone with themselves.
+  calc_reasoning_count_of_self_marriages(t.reasoning_id) AS count_of_self_marriages,-- Marriages of someone with themselves.
+  calc_reasoning_count_of_reversed_parenthoods(t.reasoning_id) AS count_of_reversed_parenthoods,-- Parenthoods that run both ways between two people.
+  calc_reasoning_count_of_self_parenthoods(t.reasoning_id) AS count_of_self_parenthoods,-- Parenthoods of someone with themselves.
+  calc_reasoning_count_of_big_schools(t.reasoning_id) AS count_of_big_schools,  -- How many big schools the town has.
+  calc_reasoning_is_consistent(t.reasoning_id) AS is_consistent,                -- No contradiction of her disjoint rule, and nothing the ontology's axioms forbid.
   calc_reasoning_count_of_pending_ancestries(t.reasoning_id) AS count_of_pending_ancestries,-- Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links).
   calc_reasoning_is_complete(t.reasoning_id) AS is_complete,                    -- True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too.
   calc_reasoning_summary(t.reasoning_id) AS summary                             -- The whole world in one line.
@@ -121,7 +129,6 @@ SELECT
   calc_individuals_domain_range_is_on(t.individual_id) AS domain_range_is_on,   -- The Domain and range rule's switch.
   t.is_asserted_person,                                                         -- Stated: this individual is a Person (her isA Person).
   t.is_asserted_school,                                                         -- Stated: this individual is a School (her isA School).
-  t.is_asserted_student,                                                        -- Stated to be a Student: a class her ontology does not have, which the town says is a kind of Person (ERBFields). Read as an ontology, the subclass rule makes every Student a Person.
   t.age,                                                                        -- Stated age (her hasAge).
   calc_individuals_has_age(t.individual_id) AS has_age,                         -- An age is stated.
   calc_individuals_stated_fact_count(t.individual_id) AS stated_fact_count,     -- Facts stated on this row itself.
@@ -160,7 +167,13 @@ SELECT
   calc_individuals_spouse_count(t.individual_id) AS spouse_count,               -- The is spouse of links this individual's card lists: the marriages it stated, and those stated by the other partner that the Symmetric rule concludes for it.
   calc_individuals_stated_friend_count(t.individual_id) AS stated_friend_count, -- Friendships this individual stated.
   calc_individuals_mirrored_friend_count(t.individual_id) AS mirrored_friend_count,-- Friendships stated by the other friend that the Symmetric rule mirrors to this one.
-  calc_individuals_friend_count(t.individual_id) AS friend_count                -- The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.
+  calc_individuals_friend_count(t.individual_id) AS friend_count,               -- The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.
+  calc_individuals_big_school_more_than(t.individual_id) AS big_school_more_than,-- The town's setting BigSchoolMoreThan, from the one Reasoning row.
+  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with more students than the town's setting. Open world: TRUE, or not known.
+  calc_individuals_big_school_enrollment_count(t.individual_id) AS big_school_enrollment_count,-- How many big schools this individual attends.
+  calc_individuals_attends_big_school(t.individual_id) AS attends_big_school,   -- Attends at least one big school.
+  calc_individuals_is_student(t.individual_id) AS is_student,                   -- A student: a person whose role in effect is Student. In the ontology, Student is defined as exactly that (Person and hasRole value "Student").
+  calc_individuals_is_person_and_school(t.individual_id) AS is_person_and_school-- A contradiction: nothing is both a person and a school (the classes are disjoint).
 FROM individuals t;
 
 -- ----------------------------------------------------------------------------
@@ -192,7 +205,10 @@ SELECT
   calc_parenthoods_spouse_as_stated_count(t.parenthood_id) AS spouse_as_stated_count,-- Marriages stated from this parent to this child.
   calc_parenthoods_spouse_as_mirrored_count(t.parenthood_id) AS spouse_as_mirrored_count,-- Marriages stated from this child to this parent, which the Symmetric rule mirrors.
   calc_parenthoods_parent_is_spouse_of_child(t.parenthood_id) AS parent_is_spouse_of_child,-- The parent is also the child's spouse: stated, or mirrored by the Symmetric rule.
-  calc_parenthoods_is_contradiction(t.parenthood_id) AS is_contradiction        -- The Disjoint rule objects: the parent is also the spouse of the same person.
+  calc_parenthoods_is_contradiction(t.parenthood_id) AS is_contradiction,       -- The Disjoint rule objects: the parent is also the spouse of the same person.
+  calc_parenthoods_is_self_link(t.parenthood_id) AS is_self_link,               -- A contradiction: nobody is their own parent (isParentOf is irreflexive).
+  calc_parenthoods_reverse_row_count(t.parenthood_id) AS reverse_row_count,     -- How many parenthoods run the other way between the same two people and hold as parent of.
+  calc_parenthoods_is_reversed(t.parenthood_id) AS is_reversed                  -- A contradiction: two people cannot each be the other's parent (isParentOf is asymmetric).
 FROM parenthoods t;
 
 -- ----------------------------------------------------------------------------
@@ -217,7 +233,8 @@ SELECT
   calc_marriages_is_only_statement(t.marriage_id) AS is_only_statement,         -- This is the only row for this pair.
   calc_marriages_mirror_holds(t.marriage_id) AS mirror_holds,                   -- Her isSpouseOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.
   calc_marriages_mirror_is_concluded(t.marriage_id) AS mirror_is_concluded,     -- The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.
-  calc_marriages_mirror_sentence(t.marriage_id) AS mirror_sentence              -- The mirrored fact in words.
+  calc_marriages_mirror_sentence(t.marriage_id) AS mirror_sentence,             -- The mirrored fact in words.
+  calc_marriages_is_self_link(t.marriage_id) AS is_self_link                    -- A contradiction: nobody is linked to themselves this way (the property is irreflexive).
 FROM marriages t;
 
 -- ----------------------------------------------------------------------------
@@ -242,7 +259,8 @@ SELECT
   calc_friendships_is_only_statement(t.friendship_id) AS is_only_statement,     -- This is the only row for this pair.
   calc_friendships_mirror_holds(t.friendship_id) AS mirror_holds,               -- Her isFriendOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.
   calc_friendships_mirror_is_concluded(t.friendship_id) AS mirror_is_concluded, -- The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.
-  calc_friendships_mirror_sentence(t.friendship_id) AS mirror_sentence          -- The mirrored fact in words.
+  calc_friendships_mirror_sentence(t.friendship_id) AS mirror_sentence,         -- The mirrored fact in words.
+  calc_friendships_is_self_link(t.friendship_id) AS is_self_link                -- A contradiction: nobody is linked to themselves this way (the property is irreflexive).
 FROM friendships t;
 
 -- ----------------------------------------------------------------------------
@@ -258,7 +276,8 @@ SELECT
   t.student,                                                                    -- Who attends.
   t.school,                                                                     -- The place attended.
   calc_enrollments_student_label(t.enrollment_id) AS student_label,             -- The student's name.
-  calc_enrollments_school_label(t.enrollment_id) AS school_label                -- The place's name.
+  calc_enrollments_school_label(t.enrollment_id) AS school_label,               -- The place's name.
+  calc_enrollments_school_is_big(t.enrollment_id) AS school_is_big              -- Whether the school attended is a big school.
 FROM enrollments t;
 
 -- ----------------------------------------------------------------------------
@@ -464,6 +483,7 @@ SELECT
   t.property,                                                                   -- Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other).
   t.object_class,                                                               -- For isA: the class.
   t.wording,                                                                    -- The fact in words, between subject and object.
+  t.inverse_wording,                                                            -- How the fact reads from its object's side, for a card that lists it there (South Park Elementary: is attended by Stan). Blank: the object's card does not list it.
   t.table_name,                                                                 -- The table of this model that holds it.
   t.subject_field,                                                              -- The field holding the fact's subject. Blank: the row itself is the subject.
   t.object_field,                                                               -- The field holding the fact's object or value.
@@ -517,7 +537,10 @@ SELECT
   t.disjoint_with,                                                              -- A property that never links the same pair (owl:propertyDisjointWith).
   t.chain_of,                                                                   -- The two properties whose chain gives this one (owl:propertyChainAxiom), comma-separated.
   t.domain_class,                                                               -- The class of what the property is said of (rdfs:domain).
-  t.range_class                                                                 -- The class of what the property links to (rdfs:range).
+  t.range_class,                                                                -- The class of what the property links to (rdfs:range).
+  t.is_irreflexive,                                                             -- rulebook-to-ontology column IsIrreflexive.
+  t.is_asymmetric,                                                              -- rulebook-to-ontology column IsAsymmetric.
+  t.rows_are_distinct                                                           -- rulebook-to-ontology column RowsAreDistinct.
 FROM erb_tables t;
 
 -- ----------------------------------------------------------------------------
@@ -534,7 +557,15 @@ SELECT
   t.ontology_label,                                                             -- The property the field is in the ontology, and so its IRI.
   t.type_of,                                                                    -- For a type field: the class a TRUE value says the individual belongs to.
   t.value_field,                                                                -- For a seeAlso link: the field of the linked row holding the page.
-  t.sub_class_of                                                                -- For a type field: the class its class is a kind of (rdfs:subClassOf).
+  t.sub_class_of,                                                               -- For a type field: the class its class is a kind of (rdfs:subClassOf).
+  t.intersection_of,                                                            -- rulebook-to-ontology column IntersectionOf.
+  t.on_property,                                                                -- rulebook-to-ontology column OnProperty.
+  t.on_inverse,                                                                 -- rulebook-to-ontology column OnInverse.
+  t.has_value,                                                                  -- rulebook-to-ontology column HasValue.
+  t.some_values_from,                                                           -- rulebook-to-ontology column SomeValuesFrom.
+  t.more_than_from,                                                             -- rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).
+  t.on_class,                                                                   -- rulebook-to-ontology column OnClass.
+  t.disjoint_classes                                                            -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
 FROM erb_fields t;
 
 -- ----------------------------------------------------------------------------
@@ -548,7 +579,10 @@ SELECT
   t.label,                                                                      -- The vocabulary's name.
   t.namespace,                                                                  -- The IRI every term of the vocabulary starts with.
   t.homepage,                                                                   -- Where the vocabulary is described.
-  t.sort_order                                                                  -- Position in the list.
+  t.sort_order,                                                                 -- Position in the list.
+  t.omits_ontology_header,                                                      -- TRUE when the vocabulary's published model has no owl:Ontology header, so the town's copy of it (rulebook-to-ontology -p profile=exact-source) has none either.
+  t.omits_labels,                                                               -- TRUE when the published model gives its terms no rdfs:label, so the town's copy of it gives none.
+  t.omits_individual_declarations                                               -- TRUE when the published model types its individuals by their class without declaring them owl:NamedIndividual, so the town's copy declares none.
 FROM vocabularies t;
 
 -- ----------------------------------------------------------------------------
@@ -634,4 +668,58 @@ SELECT
 FROM closure cl
 GROUP BY cl.from_id, cl.to_id;
 
+
+-- ----------------------------------------------------------------------------
+-- vw_*_inferred: every fact of a relationship declared symmetric or with an inverse
+-- by the rulebook's ERBTables rows, stated or inferred, one row per (subject, object).
+-- inferred_by: stated, else inverse, else symmetric. Additive: vw_<table> is unchanged.
+-- ----------------------------------------------------------------------------
+-- vw_parenthoods_inferred: isParentOf (ERBTables Parenthoods: relationship; inverse isChildOf)
+DROP VIEW IF EXISTS vw_parenthoods_inferred CASCADE;
+CREATE VIEW vw_parenthoods_inferred WITH (security_invoker = ON) AS
+WITH facts AS (
+    SELECT v.parent AS s, v.child AS o, 'Parenthoods'::text AS source_table, v.parenthood_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
+      FROM vw_parenthoods v WHERE v.is_stated_as_parent_of IS TRUE
+    UNION ALL
+    SELECT v.parent AS s, v.child AS o, 'Parenthoods'::text AS source_table, v.parenthood_id::text AS source_id, 'inverse'::text AS inferred_by, 2 AS erb_rank
+      FROM vw_parenthoods v WHERE v.is_stated_as_child_of IS TRUE
+), every_fact AS (
+    SELECT s, o, source_table, source_id, inferred_by, erb_rank FROM facts
+)
+SELECT DISTINCT ON (s, o) s AS parent, o AS child, source_table, source_id, inferred_by
+  FROM every_fact
+ WHERE s IS NOT NULL AND s::text <> '' AND o IS NOT NULL AND o::text <> ''
+ ORDER BY s, o, erb_rank, source_table, source_id;
+
+-- vw_marriages_inferred: isSpouseOf (ERBTables Marriages: relationship; symmetric)
+DROP VIEW IF EXISTS vw_marriages_inferred CASCADE;
+CREATE VIEW vw_marriages_inferred WITH (security_invoker = ON) AS
+WITH facts AS (
+    SELECT v.partner_a AS s, v.partner_b AS o, 'Marriages'::text AS source_table, v.marriage_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
+      FROM vw_marriages v
+), every_fact AS (
+    SELECT s, o, source_table, source_id, inferred_by, erb_rank FROM facts
+    UNION ALL
+    SELECT o, s, source_table, source_id, 'symmetric'::text, 3 FROM facts
+)
+SELECT DISTINCT ON (s, o) s AS partner_a, o AS partner_b, source_table, source_id, inferred_by
+  FROM every_fact
+ WHERE s IS NOT NULL AND s::text <> '' AND o IS NOT NULL AND o::text <> ''
+ ORDER BY s, o, erb_rank, source_table, source_id;
+
+-- vw_friendships_inferred: isFriendOf (ERBTables Friendships: relationship; symmetric)
+DROP VIEW IF EXISTS vw_friendships_inferred CASCADE;
+CREATE VIEW vw_friendships_inferred WITH (security_invoker = ON) AS
+WITH facts AS (
+    SELECT v.friend_a AS s, v.friend_b AS o, 'Friendships'::text AS source_table, v.friendship_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
+      FROM vw_friendships v
+), every_fact AS (
+    SELECT s, o, source_table, source_id, inferred_by, erb_rank FROM facts
+    UNION ALL
+    SELECT o, s, source_table, source_id, 'symmetric'::text, 3 FROM facts
+)
+SELECT DISTINCT ON (s, o) s AS friend_a, o AS friend_b, source_table, source_id, inferred_by
+  FROM every_fact
+ WHERE s IS NOT NULL AND s::text <> '' AND o IS NOT NULL AND o::text <> ''
+ ORDER BY s, o, erb_rank, source_table, source_id;
 

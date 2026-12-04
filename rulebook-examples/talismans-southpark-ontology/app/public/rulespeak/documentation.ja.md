@@ -64,8 +64,8 @@ _ƒ は計算列を示します。_
 | Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
 |---|---|---|---|---|---|---|
 | Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
-| Symmetric | A friend link or a spouse link is true for both people. | false | 2 | false | Symmetric | 0 |
-| Property chain | A parent of a parent is a grandparent. | false | 3 | false | Property chain | 0 |
+| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric | 0 |
+| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain | 0 |
 
 _ƒ は計算列を示します。_
 
@@ -470,6 +470,29 @@ _ƒ は計算列を示します。_
 | is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan | explainer:Stan | Stan | Stan is explainer:Stan |
 
 _ƒ は計算列を示します。_
+
+</details>
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
+| Question | 定義済みの属性。 | _The question in words._ |
+| Subject | 定義済みの属性。 | _What the question asks about._ |
+| Property | 定義済みの属性。 | _The link or kind asked about (isA for "is a")._ |
+| Object | 定義済みの属性。 | _The thing or class asked about._ |
+| Expected | 定義済みの属性。 | _The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way)._ |
+| Rules on | 定義済みの属性。 | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
+| Source | 定義済みの属性。 | _What in Talisman's explainer the question comes from._ |
+| Sort Order | 定義済みの属性。 | _Position in the list._ |
+
+<details open>
+<summary>サンプルデータ</summary>
+
+| Question | Expected | Rules on | Source | Sort Order |
+|---|---|---|---|---|
+| Is Stan a child of Randy? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
+| Is Sharon Randy's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
+| Is Kyle Stan's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
 
 </details>
 
@@ -1020,6 +1043,8 @@ _ƒ は計算列を示します。_
 - **vocabulary link**は**thing**を 1 件参照できます
 - **vocabulary link**は**property**を 1 件参照できます
 - **vocabulary link**は**vocabulary**をちょうど 1 件参照します
+- **competency question**は**thing**をちょうど 1 件参照します
+- **competency question**は**property**をちょうど 1 件参照します
 - **scenario**は**graph**をちょうど 1 件参照します
 - **scenario fact change**は**scenario**をちょうど 1 件参照します
 - **scenario fact change**は**thing**をちょうど 1 件参照します
@@ -1082,6 +1107,10 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - vocabularyは label、namespace、およびsort order を持た**なければなりません**。
 - vocabulary linkは「vocabulary」をちょうど 1 件参照し**なければなりません**。
 - vocabulary linkは relation、local name、およびsort order を持た**なければなりません**。
+- competency questionは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- competency questionは「property」をちょうど 1 件参照し**なければなりません**。
+- competency questionは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- competency questionは question、expected、rules on、source、およびsort order を持た**なければなりません**。
 - scenarioは「graph」をちょうど 1 件参照し**なければなりません**。
 - scenarioは label、sort order、button group、およびfact baseline を持た、かつ 「Primary」であるかどうか、「Clears Selection」であるかどうか、および「Clears Form Message」であるかどうかを記録し**なければなりません**。
 - scenario fact changeは「scenario」をちょうど 1 件参照し**なければなりません**。

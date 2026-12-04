@@ -224,20 +224,6 @@
     "name": "is friend of rdfs:subPropertyOf rel:friendOf"
   },
   {
-    "vocabulary_link_id": "isAncestorOf~rel:ancestorOf",
-    "relation": "rdfs:subPropertyOf",
-    "local_name": "ancestorOf",
-    "sort_order": 17,
-    "property": "isAncestorOf",
-    "vocabulary": "rel",
-    "namespace": "http://purl.org/vocab/relationship/",
-    "property_label": "is ancestor of",
-    "iri": "http://purl.org/vocab/relationship/ancestorOf",
-    "curie": "rel:ancestorOf",
-    "term_label": "is ancestor of",
-    "name": "is ancestor of rdfs:subPropertyOf rel:ancestorOf"
-  },
-  {
     "vocabulary_link_id": "hasAge~foaf:age",
     "relation": "rdfs:subPropertyOf",
     "local_name": "age",

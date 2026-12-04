@@ -33,7 +33,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), __r => F.Of(__r.EvaluationContextId)))); set { }
         }
 
         // Formula IsCurrent (rulebook: =AND({{ValidFrom}} <= {{AsOfInstant}}, OR({{ValidTo}} = "", {{ValidTo}} > {{AsOfInstant}})))
@@ -47,56 +47,56 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? StewardAgent
         {
-            get => F.AsString(F.Memo(this, "StewardAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.StewardRole), __r => F.Of(__r.CurrentAgent)))); set { }
+            get => F.AsString(F.Memo(this, "StewardAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.StewardRole), __r => F.Of(__r.CurrentAgent), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula AuthorityAgent (rulebook: =INDEX(Roles!{{CurrentAgent}}, MATCH({{AuthorityRole}}, Roles!{{RoleId}}, 0)))
         [NotMapped]
         public string? AuthorityAgent
         {
-            get => F.AsString(F.Memo(this, "AuthorityAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AuthorityRole), __r => F.Of(__r.CurrentAgent)))); set { }
+            get => F.AsString(F.Memo(this, "AuthorityAgent", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AuthorityRole), __r => F.Of(__r.CurrentAgent), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula AuthorityOrganization (rulebook: =INDEX(Roles!{{Organization}}, MATCH({{AuthorityRole}}, Roles!{{RoleId}}, 0)))
         [NotMapped]
         public string? AuthorityOrganization
         {
-            get => F.AsString(F.Memo(this, "AuthorityOrganization", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AuthorityRole), __r => F.Of(__r.Organization)))); set { }
+            get => F.AsString(F.Memo(this, "AuthorityOrganization", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.AuthorityRole), __r => F.Of(__r.Organization), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula ModelKind (rulebook: =INDEX(GovernedModels!{{ModelKind}}, MATCH({{GovernedModel}}, GovernedModels!{{GovernedModelId}}, 0)))
         [NotMapped]
         public string? ModelKind
         {
-            get => F.AsString(F.Memo(this, "ModelKind", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.ModelKind)))); set { }
+            get => F.AsString(F.Memo(this, "ModelKind", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.ModelKind), __r => F.Of(__r.GovernedModelId)))); set { }
         }
 
         // Formula ModelDomainOwner (rulebook: =INDEX(GovernedModels!{{DomainOwningOrganization}}, MATCH({{GovernedModel}}, GovernedModels!{{GovernedModelId}}, 0)))
         [NotMapped]
         public string? ModelDomainOwner
         {
-            get => F.AsString(F.Memo(this, "ModelDomainOwner", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.DomainOwningOrganization)))); set { }
+            get => F.AsString(F.Memo(this, "ModelDomainOwner", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.DomainOwningOrganization), __r => F.Of(__r.GovernedModelId)))); set { }
         }
 
         // Formula ModelHeadcount (rulebook: =INDEX(GovernedModels!{{OrganizationHeadcount}}, MATCH({{GovernedModel}}, GovernedModels!{{GovernedModelId}}, 0)))
         [NotMapped]
         public int? ModelHeadcount
         {
-            get => F.AsInt(F.Memo(this, "ModelHeadcount", () => F.Integer(F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.OrganizationHeadcount))))); set { }
+            get => F.AsInt(F.Memo(this, "ModelHeadcount", () => F.Integer(F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.OrganizationHeadcount), __r => F.Of(__r.GovernedModelId))))); set { }
         }
 
         // Formula ModelToolingOwnerRole (rulebook: =INDEX(GovernedModels!{{ToolingOwnerRole}}, MATCH({{GovernedModel}}, GovernedModels!{{GovernedModelId}}, 0)))
         [NotMapped]
         public string? ModelToolingOwnerRole
         {
-            get => F.AsString(F.Memo(this, "ModelToolingOwnerRole", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.ToolingOwnerRole)))); set { }
+            get => F.AsString(F.Memo(this, "ModelToolingOwnerRole", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.ToolingOwnerRole), __r => F.Of(__r.GovernedModelId)))); set { }
         }
 
         // Formula ModelFirstControlAdoptedAt (rulebook: =INDEX(GovernedModels!{{FirstControlAdoptedAt}}, MATCH({{GovernedModel}}, GovernedModels!{{GovernedModelId}}, 0)))
         [NotMapped]
         public DateTimeOffset? ModelFirstControlAdoptedAt
         {
-            get => F.AsDateTime(F.Memo(this, "ModelFirstControlAdoptedAt", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.FirstControlAdoptedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "ModelFirstControlAdoptedAt", () => F.Lookup<GovernedModel>(this, "GovernedModels", "GovernedModelId", __c => __c.GovernedModels, __r => F.Of(__r.GovernedModelId), F.Of(this.GovernedModel), __r => F.Of(__r.FirstControlAdoptedAt), __r => F.Of(__r.GovernedModelId)))); set { }
         }
 
         // Formula IsStewardUnwritten (rulebook: =OR({{StewardRole}} = "", {{StewardResponsibilities}} = ""))

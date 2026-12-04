@@ -30,7 +30,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? VersionIsFitNow
         {
-            get => F.AsBool(F.Memo(this, "VersionIsFitNow", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.ProcedureExecution), __r => F.Of(__r.ExecutedVersionIsFit)))); set { }
+            get => F.AsBool(F.Memo(this, "VersionIsFitNow", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.ProcedureExecution), __r => F.Of(__r.ExecutedVersionIsFit), __r => F.Of(__r.ProcedureExecutionId)))); set { }
         }
 
         // Formula FitnessVerdictHasDrifted (rulebook: =NOT({{VersionWasFitAtSigning}} = {{VersionIsFitNow}}))
@@ -44,7 +44,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? AssuranceGradeNow
         {
-            get => F.AsString(F.Memo(this, "AssuranceGradeNow", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.ProcedureExecution), __r => F.Of(__r.AssuranceGrade)))); set { }
+            get => F.AsString(F.Memo(this, "AssuranceGradeNow", () => F.Lookup<ProcedureExecution>(this, "ProcedureExecutions", "ProcedureExecutionId", __c => __c.ProcedureExecutions, __r => F.Of(__r.ProcedureExecutionId), F.Of(this.ProcedureExecution), __r => F.Of(__r.AssuranceGrade), __r => F.Of(__r.ProcedureExecutionId)))); set { }
         }
 
         // Formula AssuranceGradeHasDrifted (rulebook: =NOT({{AssuranceGradeAtSigning}} = {{AssuranceGradeNow}}))

@@ -7,7 +7,7 @@ containerized rulebook editor/viewer for any Effortless project:
   CLI, baked once at image-build time.
 - `container-entrypoint.sh` -- boot sequence: start `boot-server.js`
   immediately (before anything else), start Postgres, run `effortless build`
-  (rulebook -> SQL -> API -> UI -> RuleSpeak® -> XLSX export),
+  (rulebook -> SQL -> API -> UI -> RuleSpeak® -> XLSX export, unless the rulebook switches it off),
   start the generated API + UI, then watch the mounted rulebook (and the
   boot page's Rebuild button) for changes and rebuild.
 - `boot-server.js` -- owns the external UI port for the container's whole
@@ -28,7 +28,9 @@ containerized rulebook editor/viewer for any Effortless project:
   explainer finds it and computes its witness: one row's values down to the
   stored ones),
   `rulebook-to-rulespeak` (the core languages, via `languages=en,de,ja,hi`), and
-  `rulebook-to-xlsx`.
+  `rulebook-to-xlsx` (on by default; `_meta.erb.modules.excel.enabled: false`
+  in the rulebook switches it off before every build, and `boot-server.js`
+  then runs that one step when someone asks for the workbook).
 - `edit-rulebook.sh` -- thin launcher, generated INTO the rulebook's own
   folder (see Parameters below), not alongside the other files. Runs
   `docker build` against the Dockerfile at TOOL_DIR (wherever this tool was
@@ -300,8 +302,11 @@ everything this stack generates from the rulebook, as tabs alongside Tables:
   you're already using; the document's own in-page language selector still
   works independently if you want to compare languages side by side.
 - **Export** -- a one-click download of the Excel workbook snapshot
-  (`rulebook-to-xlsx`'s output), one sheet per table, regenerated on every
-  build.
+  (`rulebook-to-xlsx`'s output), one sheet per table, made by every build. A
+  project whose rulebook switches it off (`_meta.erb.modules.excel.enabled:
+  false`, the Admin page's switch for that step) gets it on demand: the first
+  download after the rulebook changes runs the step (the page says so while it
+  runs, and shows the tool's own error if it fails).
 
 These two are served by `boot-server.js`'s static-file routes
 (`/__tools/rulespeak/...`, `/__tools/xlsx/...`) -- not by the Vite dev server

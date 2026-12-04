@@ -30,14 +30,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? PrecedingStage
         {
-            get => F.AsString(F.Memo(this, "PrecedingStage", () => F.Lookup<CapabilityDecline>(this, "CapabilityDeclines", "CapabilityDeclineId", __c => __c.CapabilityDeclines, __r => F.Of(__r.CapabilityDeclineId), F.Of(this.PrecedingStageDecline), __r => F.Of(__r.Stage)))); set { }
+            get => F.AsString(F.Memo(this, "PrecedingStage", () => F.Lookup<CapabilityDecline>(this, "CapabilityDeclines", "CapabilityDeclineId", __c => __c.CapabilityDeclines, __r => F.Of(__r.CapabilityDeclineId), F.Of(this.PrecedingStageDecline), __r => F.Of(__r.Stage), __r => F.Of(__r.CapabilityDeclineId)))); set { }
         }
 
         // Formula PrecedingDeclineStartedAt (rulebook: =INDEX(CapabilityDeclines!{{DeclineStartedAt}}, MATCH({{PrecedingStageDecline}}, CapabilityDeclines!{{CapabilityDeclineId}}, 0)))
         [NotMapped]
         public DateTimeOffset? PrecedingDeclineStartedAt
         {
-            get => F.AsDateTime(F.Memo(this, "PrecedingDeclineStartedAt", () => F.Lookup<CapabilityDecline>(this, "CapabilityDeclines", "CapabilityDeclineId", __c => __c.CapabilityDeclines, __r => F.Of(__r.CapabilityDeclineId), F.Of(this.PrecedingStageDecline), __r => F.Of(__r.DeclineStartedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "PrecedingDeclineStartedAt", () => F.Lookup<CapabilityDecline>(this, "CapabilityDeclines", "CapabilityDeclineId", __c => __c.CapabilityDeclines, __r => F.Of(__r.CapabilityDeclineId), F.Of(this.PrecedingStageDecline), __r => F.Of(__r.DeclineStartedAt), __r => F.Of(__r.CapabilityDeclineId)))); set { }
         }
 
         // Formula FollowsPrecedingStageDecline (rulebook: =AND({{PrecedingStageDecline}} <> "", {{PrecedingDeclineStartedAt}} < {{DeclineStartedAt}}, OR(AND({{Stage}} = "EngineerTraining", {{PrecedingStage}} = "FacilityInvestment"), AND({{Stage}} = "KnowHowUpkeep", {{PrecedingStage}} = "EngineerTraining"))))

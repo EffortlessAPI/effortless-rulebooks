@@ -44,7 +44,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? ToStepExpectedMinutes
         {
-            get => F.AsInt(F.Memo(this, "ToStepExpectedMinutes", () => F.Integer(F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.ToStep), __r => F.Of(__r.ExpectedDurationMinutes))))); set { }
+            get => F.AsInt(F.Memo(this, "ToStepExpectedMinutes", () => F.Integer(F.Lookup<Step>(this, "Steps", "StepId", __c => __c.Steps, __r => F.Of(__r.StepId), F.Of(this.ToStep), __r => F.Of(__r.ExpectedDurationMinutes), __r => F.Of(__r.StepId))))); set { }
         }
 
         // Formula IsBottleneck (rulebook: =AND({{ToStepExpectedMinutes}} > 0, {{MedianWaitMinutes}} > 4 * {{ToStepExpectedMinutes}}))

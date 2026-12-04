@@ -4,19 +4,19 @@
 
 | Metric | Value |
 |--------|-------|
-| Total Fields Tested | 56426 |
-| Passed | 56426 |
+| Total Fields Tested | 56431 |
+| Passed | 56431 |
 | Failed | 0 |
 | Score | 100.0% |
-| Duration | 26s |
+| Duration | 24s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
-| Scalar (calculated) | 22188 | 22188 | 100.0% |
-| Lookup (INDEX/MATCH) | 30108 | 30108 | 100.0% |
-| Aggregation (COUNTIFS/SUMIFS) | 4130 | 4130 | 100.0% |
+| Scalar (calculated) | 22194 | 22194 | 100.0% |
+| Lookup (INDEX/MATCH) | 30106 | 30106 | 100.0% |
+| Aggregation (COUNTIFS/SUMIFS) | 4131 | 4131 | 100.0% |
 
 ## Results by Entity
 
@@ -27,12 +27,12 @@
 
 ### rules
 
-- Fields: 14/14 (100.0%)
+- Fields: 16/16 (100.0%)
 - Computed columns: name, count_of_firings
 
 ### firing_kinds
 
-- Fields: 16/16 (100.0%)
+- Fields: 18/18 (100.0%)
 - Computed columns: name, rule_enabled
 
 ### things
@@ -82,7 +82,7 @@
 
 ### vocabulary_links
 
-- Fields: 126/126 (100.0%)
+- Fields: 119/119 (100.0%)
 - Computed columns: namespace, thing_label, property_label, iri, curie, term_label, name
 
 ### scenarios
@@ -97,7 +97,7 @@
 
 ### scenario_rule_settings
 
-- Fields: 14/14 (100.0%)
+- Fields: 16/16 (100.0%)
 - Computed columns: name
 
 ### node_layouts
@@ -112,7 +112,7 @@
 
 ### page_texts
 
-- Fields: 314/314 (100.0%)
+- Fields: 320/320 (100.0%)
 - Computed columns: name
 
 ### engines

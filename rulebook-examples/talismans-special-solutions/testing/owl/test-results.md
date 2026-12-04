@@ -5,16 +5,16 @@
 | Metric | Value |
 |--------|-------|
 | Total Fields Tested | 691 |
-| Passed | 691 |
-| Failed | 0 |
-| Score | 100.0% |
+| Passed | 690 |
+| Failed | 1 |
+| Score | 99.9% |
 | Duration | < 1s |
 
 ## Score by Field Class
 
 | Class | Passed | Tested | Score |
 |-------|--------|--------|-------|
-| Scalar (calculated) | 609 | 609 | 100.0% |
+| Scalar (calculated) | 608 | 609 | 99.8% |
 | Lookup (INDEX/MATCH) | 48 | 48 | 100.0% |
 | Aggregation (COUNTIFS/SUMIFS) | 34 | 34 | 100.0% |
 
@@ -22,8 +22,12 @@
 
 ### workflows
 
-- Fields: 37/37 (100.0%)
+- Fields: 36/37 (97.3%)
 - Computed columns: relative_path, iri, name, count_of_non_proposed_steps, has_more_than1_step, count_ai_steps, count_human_steps, count_human_required_steps, count_approval_consistency_violations, has_consistency_violation, has_ai_agent_step, months_since_modified, is_stale, is_stale_and_has_ai_agent, count_derivation_links, count_legal_owned_steps, count_engineering_owned_steps, involves_engineering_and_legal, count_inferred_precedence_pairs, count_asserted_precedence_pairs, count_of_precedence_closure_pairs, count_roles_with_bad_filler_cardinality, count_agent_type_changes, count_compliance_audit_changes, count_approval_gate_steps, count_gates_without_human_approver, count_workflow_artifacts, count_roles_with_escalation_violation, count_unconsumed_datasets, cq1_satisfied, cq2_satisfied, cq3_satisfied, cq4_satisfied, cq5_satisfied, cq6_satisfied, cq7_satisfied, cq8_satisfied
+
+| PK | Field | Expected | Actual |
+|-----|-------|----------|--------|
+| production-deployment | months_since_modified | 7 | 8 |
 
 ### workflow_steps
 

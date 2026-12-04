@@ -723,9 +723,10 @@ function countOperand(v, fn) {
         fail(`${fn} expects an integer count, got ${pyRepr(v)}`);
     return Math.trunc(v.n);
 }
-export function erbLower(v) { return vS(textOperand(v, "LOWER").toLowerCase()); }
-export function erbUpper(v) { return vS(textOperand(v, "UPPER").toUpperCase()); }
-export function erbTrim(v) { return vS(textOperand(v, "TRIM").replace(/^ +| +$/g, "")); }
+// LOWER, UPPER and TRIM of a blank are blank, as in the oracle (LOWER(NULL) is NULL) and erb_trim; they read "".
+export function erbLower(v) { return v.k === KNull ? Null : vS(textOperand(v, "LOWER").toLowerCase()); }
+export function erbUpper(v) { return v.k === KNull ? Null : vS(textOperand(v, "UPPER").toUpperCase()); }
+export function erbTrim(v) { return v.k === KNull ? Null : vS(textOperand(v, "TRIM").replace(/^ +| +$/g, "")); }
 export function erbLen(v) { return vI(Array.from(textOperand(v, "LEN")).length); }
 /** Clamps like a Python slice with non-negative-normalised bounds. */
 function pySlice(r, lo, hi) {
@@ -894,6 +895,22 @@ export function erbDatevalue(v) {
     if (!date)
         return fail(`DATEVALUE: invalid input syntax for type date: ${pyRepr(v)}`);
     return vT(date);
+}
+/** DATE(year, month, day): (MAKE_DATE(TRUNC(y), 1, 1) + (TRUNC(m) - 1) months + (TRUNC(d) - 1)
+ *  days)::date. Each part is truncated toward zero, and a month or day outside its range rolls
+ *  over, as in Excel: DATE(2024, 13, 1) is 2025-01-01 and DATE(2024, 3, 0) is 2024-02-29. A blank
+ *  part, or one that is not a number, makes the date blank. */
+export function erbDate(year, month, day) {
+    const parts = [];
+    for (const v of [year, month, day]) {
+        const n = toNumber(v);
+        if (!n || !Number.isFinite(n.n))
+            return Null;
+        parts.push(Math.trunc(n.n));
+    }
+    const [y, m, d] = parts;
+    // makeTime sets the year, then the month, then the day, rolling each over in turn.
+    return vT(makeTime(y, m, d, 0, 0, 0, 0, 0));
 }
 /** (a, b) as instants when one is a date or timestamp a formula computed and the other
  *  is one too, or text that starts YYYY-MM-DD (a stored date). A reading with no time is
@@ -1247,6 +1264,22 @@ function outputRow(row, spec) {
         out._erb_errors = row._erb_errors;
     return out;
 }
+/** Two texts by code point, as Postgres COLLATE "C" orders them; a missing one last. */
+function byCodePoint(a, b) {
+    if (a === null || b === null)
+        return a === b ? 0 : a === null ? 1 : -1;
+    const x = Array.from(a), y = Array.from(b);
+    for (let i = 0; i < x.length && i < y.length; i++) {
+        const d = x[i].codePointAt(0) - y[i].codePointAt(0);
+        if (d !== 0)
+            return d;
+    }
+    return x.length - y.length;
+}
+/** A blank MATCH key, or a blank match value, matches nothing (NULL = NULL is never true). */
+function isBlankMatch(v) {
+    return v.k === KNull || (v.k === KStr && v.s === "");
+}
 class Dataset {
     specs;
     byFile = new Map();
@@ -1286,6 +1319,45 @@ class Dataset {
         row[field] = WRITERS[type](v);
     }
     // ───────────── lookups ─────────────
+    /** The target's rows by their match value (the last row of equal values wins).
+     *  A stored match field never changes while the dataset computes, so its index
+     *  is built once and shared by every lookup through it; a derived one is built
+     *  for the call. */
+    lookupIndexes = new Map();
+    /**
+     * The rows of a lookup's target by their match value. MATCH on a column that is not the key takes the first
+     * match in the order of the target's key (`order`), as text by code point, and a blank match value matches
+     * nothing (docs/ERB-BUILD-PARAMETERS.md, fixed rules, 2026-12-03: the oracle's ORDER BY key COLLATE "C"
+     * LIMIT 1). Until then the last row listed won.
+     */
+    lookupIndex(file, match, target, order) {
+        const spec = this.closures.has(file) ? undefined : this.byFile.get(file);
+        const kept = spec !== undefined && spec.stored.includes(match) ? `${file}.${match}` : null;
+        const known = kept === null ? undefined : this.lookupIndexes.get(kept);
+        if (known)
+            return known;
+        const index = new Map();
+        let rows = target.rows;
+        if (order) {
+            const text = new Map();
+            for (const row of rows) {
+                const v = target.get(row, order);
+                text.set(row, v.k === KNull ? null : erbText(v).s);
+            }
+            rows = [...rows].sort((a, b) => byCodePoint(text.get(a), text.get(b)));
+        }
+        for (const t of rows) {
+            const pk = target.get(t, match);
+            if (isBlankMatch(pk))
+                continue;
+            const k = lookupKey(pk);
+            if (!index.has(k))
+                index.set(k, t);
+        }
+        if (kept !== null)
+            this.lookupIndexes.set(kept, index);
+        return index;
+    }
     computeLookup(lookup, owner, rows) {
         const failAll = (message) => {
             for (const r of rows) {
@@ -1299,21 +1371,16 @@ class Dataset {
         }
         try {
             const target = this.tableRows(lookup.target);
-            const index = new Map();
-            for (const t of target.rows) {
-                const pk = target.get(t, lookup.match);
-                if (pk.k === KNull)
-                    continue;
-                index.set(lookupKey(pk), target.get(t, lookup.ret));
-            }
+            const index = this.lookupIndex(lookup.target, lookup.match, target, lookup.order);
+            const ret = lookup.ret;
             // A lookup whose link is empty, or names no row, is BLANK (docs/ERB-BUILD-PARAMETERS.md, fixed
             // rules, 2026-12-02). Until then it rendered "the blank-join value": the target field's formula
             // on an all-NULL row, as a LEFT JOIN evaluates a calculated column.
             const get = this.accessor(owner);
             for (const r of rows) {
                 const key = get(r, lookup.key);
-                const found = key.k !== KNull ? index.get(lookupKey(key)) : undefined;
-                this.set(owner, r, lookup.field, found ?? Null);
+                const found = !isBlankMatch(key) ? index.get(lookupKey(key)) : undefined;
+                this.set(owner, r, lookup.field, found === undefined ? Null : target.get(found, ret));
             }
         }
         catch (e) {
@@ -1487,7 +1554,8 @@ function criteriaKey(values) {
             return null;
         keys.push(key);
     }
-    return JSON.stringify(keys);
+    // One matcher's keys all have the same length, so one value needs no wrapping.
+    return keys.length === 1 ? keys[0] : JSON.stringify(keys);
 }
 function criterionMatches(c, cell, recordField) {
     switch (c.kind) {
@@ -1550,14 +1618,132 @@ function materializeClosure(d, spec) {
     }));
     return { rows, get: (row, field) => row[field] ?? Null };
 }
+/**
+ * Every derived field of the loaded tables, in an order where each comes after
+ * everything it reads, so one pass computes the dataset. A field's inputs are
+ * named by the specs themselves: a lookup reads its key and the target's
+ * return and match fields, an aggregation the aggregated table's criteria and
+ * target fields and the record's criteria fields (and, through a closure view,
+ * the edge fields that build it), a calculated field its `deps`. A field that is
+ * stored, or on a table not loaded, is an input and needs no step.
+ *
+ * Null when no such order exists: a field reads itself (an aggregation over its
+ * own column, which reads the rows before it as they are written), the fields
+ * read each other in a circle, or a formula could not be read. erbCompute then
+ * repeats every field until nothing changes, as it always did.
+ */
+function schedule(d, closures) {
+    const nodes = new Map();
+    const order = [];
+    const add = (id, step, reads) => { nodes.set(id, { step, reads }); order.push(id); };
+    const closureByView = new Map(closures.map(c => [c.view, c]));
+    for (const c of closures) {
+        const reads = [`${c.source}.${c.from}`, `${c.source}.${c.to}`];
+        if (c.filter !== null)
+            reads.push(`${c.source}.${c.filter}`);
+        add(`closure:${c.view}`, { kind: "closure", closure: c }, reads);
+    }
+    const aggregateReads = (agg, owner) => {
+        if (agg.error)
+            return [];
+        if (agg.op === "COMPOSITE") {
+            if (!agg.scalarReads)
+                return null;
+            const reads = agg.scalarReads.map(f => `${owner.file}.${f}`);
+            for (const part of agg.parts ?? []) {
+                const partReads = aggregateReads(part, owner);
+                if (partReads === null)
+                    return null;
+                reads.push(...partReads);
+            }
+            return reads;
+        }
+        const table = agg.table;
+        const reads = [];
+        if (closureByView.has(table))
+            reads.push(`closure:${table}`);
+        else {
+            if (agg.target)
+                reads.push(`${table}.${agg.target}`);
+            for (const c of agg.criteria ?? [])
+                reads.push(`${table}.${c.range}`);
+        }
+        for (const c of agg.criteria ?? [])
+            if (c.kind === "field")
+                reads.push(`${owner.file}.${c.field}`);
+        return reads;
+    };
+    for (const spec of d.specs) {
+        if (!d.rows.has(spec.file))
+            continue;
+        for (const lookup of spec.lookups) {
+            const reads = lookup.error ? [] : [`${spec.file}.${lookup.key}`, `${lookup.target}.${lookup.ret}`, `${lookup.target}.${lookup.match}`];
+            add(`${spec.file}.${lookup.field}`, { kind: "lookup", spec, lookup }, reads);
+        }
+        for (const agg of spec.aggregations) {
+            const reads = aggregateReads(agg, spec);
+            if (reads === null)
+                return null;
+            add(`${spec.file}.${agg.field}`, { kind: "aggregation", spec, agg }, reads);
+        }
+        for (const calc of spec.calcs) {
+            if (calc.deps === null)
+                return null;
+            add(`${spec.file}.${calc.field}`, { kind: "calc", spec, calc }, calc.deps.map(f => `${spec.file}.${f}`));
+        }
+    }
+    // Depth-first, in declaration order: a field is placed after what it reads.
+    const placed = new Set();
+    const visiting = new Set();
+    const steps = [];
+    const place = (id) => {
+        if (placed.has(id))
+            return true;
+        if (visiting.has(id))
+            return false;
+        const node = nodes.get(id);
+        if (!node)
+            return true;
+        visiting.add(id);
+        for (const read of node.reads)
+            if (!place(read))
+                return false;
+        visiting.delete(id);
+        placed.add(id);
+        steps.push(node.step);
+        return true;
+    };
+    for (const id of order)
+        if (!place(id))
+            return null;
+    return steps;
+}
+function runStep(d, step) {
+    switch (step.kind) {
+        case "closure":
+            d.closures.set(step.closure.view, materializeClosure(d, step.closure));
+            return;
+        case "lookup":
+            d.computeLookup(step.lookup, step.spec, d.rows.get(step.spec.file));
+            return;
+        case "aggregation":
+            d.computeAggregation(step.agg, step.spec, d.rows.get(step.spec.file));
+            return;
+        case "calc":
+            for (const r of d.rows.get(step.spec.file))
+                step.calc.run(r);
+            return;
+    }
+}
 // ───────────────────────────── the run ─────────────────────────────
 function fatal(message) {
     process.stderr.write(`FATAL: ${message}\n`);
     process.exit(1);
 }
 /**
- * Computes lookups, aggregations and calculations across the whole dataset until
- * nothing changes. `input` holds each table's stored rows under its `file` name,
+ * Computes lookups, aggregations and calculations across the whole dataset: in
+ * one pass, each field after what it reads (`schedule`), or, when the fields
+ * leave no such order, again and again until nothing changes. `input` holds each table's stored rows under its `file` name,
  * as plain objects keyed by snake_case field name. A table absent from `input`
  * reads as empty when the rulebook declares it empty, and is otherwise left
  * unloaded, so anything that reads it fails naming the gap. Throws ErbError;
@@ -1600,10 +1786,16 @@ export function erbCompute(specs, closures, calculatedFieldCount, input) {
         d.closures.set(c.view, closure);
         closurePairs.set(c.view, closure.rows.length);
     }
+    const steps = schedule(d, closures);
+    let passes = 0;
+    if (steps !== null) {
+        passes = 1;
+        for (const step of steps)
+            runStep(d, step);
+    }
     const maxPasses = computed + calculatedFieldCount + 2;
     let previous = "";
-    let passes = 0;
-    for (;;) {
+    while (steps === null) {
         passes++;
         if (passes > maxPasses)
             fail(`the dataset did not settle within ${maxPasses} passes — the field dependencies are cyclic.`);

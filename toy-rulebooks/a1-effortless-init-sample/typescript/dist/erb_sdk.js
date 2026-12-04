@@ -40,6 +40,9 @@ export const erbTables = [
         columns: { hello_who_id: "HelloWhoId", name: "Name", introduction: "Introduction" },
         stored: ["hello_who_id", "name"],
         compute: (row) => computeHelloWhos(row),
+        calcs: [
+            { field: "introduction", deps: ["name"], run: (tc) => calcGuard(tc, helloWhosFieldTypes, "introduction", () => { tc.introduction = calcHelloWhosIntroduction(tc); }) },
+        ],
         lookups: [],
         aggregations: [] },
 ];

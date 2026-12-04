@@ -28,7 +28,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? CurrentAgentKind
         {
-            get => F.AsString(F.Memo(this, "CurrentAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CurrentAgent), __r => F.Of(__r.AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "CurrentAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CurrentAgent), __r => F.Of(__r.AgentKind), __r => F.Of(__r.AgentId)))); set { }
         }
 
         public string? Responsibility { get; set; }
@@ -65,7 +65,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? CurrentAssignmentValidFrom
         {
-            get => F.AsDateTime(F.Memo(this, "CurrentAssignmentValidFrom", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.CurrentAssignment), __r => F.Of(__r.ValidFrom)))); set { }
+            get => F.AsDateTime(F.Memo(this, "CurrentAssignmentValidFrom", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.CurrentAssignment), __r => F.Of(__r.ValidFrom), __r => F.Of(__r.RoleAssignmentId)))); set { }
         }
 
         // Formula IsNonHumanHeld (rulebook: =NOT({{CurrentAgentKind}} = "Human"))
@@ -145,7 +145,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? SpecializedRoleFamily
         {
-            get => F.AsString(F.Memo(this, "SpecializedRoleFamily", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.SpecializesRole), __r => F.Of(__r.RoleFamily)))); set { }
+            get => F.AsString(F.Memo(this, "SpecializedRoleFamily", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.SpecializesRole), __r => F.Of(__r.RoleFamily), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula SpecializationCount (rulebook: =COUNTIFS(Roles!{{SpecializesRole}}, Roles!{{RoleId}}))
@@ -173,7 +173,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? OrganizationType
         {
-            get => F.AsString(F.Memo(this, "OrganizationType", () => F.Lookup<Organization>(this, "Organizations", "OrganizationId", __c => __c.Organizations, __r => F.Of(__r.OrganizationId), F.Of(this.Organization), __r => F.Of(__r.OrganizationType)))); set { }
+            get => F.AsString(F.Memo(this, "OrganizationType", () => F.Lookup<Organization>(this, "Organizations", "OrganizationId", __c => __c.Organizations, __r => F.Of(__r.OrganizationId), F.Of(this.Organization), __r => F.Of(__r.OrganizationType), __r => F.Of(__r.OrganizationId)))); set { }
         }
 
         // Formula IsNotHousedInDepartment (rulebook: ={{OrganizationType}} <> "Department")
@@ -230,14 +230,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? CurrentHolderName
         {
-            get => F.AsString(F.Memo(this, "CurrentHolderName", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CurrentAgent), __r => F.Of(__r.DisplayName)))); set { }
+            get => F.AsString(F.Memo(this, "CurrentHolderName", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.CurrentAgent), __r => F.Of(__r.DisplayName), __r => F.Of(__r.AgentId)))); set { }
         }
 
         // Formula BackupRoleHolder (rulebook: =INDEX(Roles!{{CurrentAgent}}, MATCH({{EscalationBackupRole}}, Roles!{{RoleId}}, 0)))
         [NotMapped]
         public string? BackupRoleHolder
         {
-            get => F.AsString(F.Memo(this, "BackupRoleHolder", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.EscalationBackupRole), __r => F.Of(__r.CurrentAgent)))); set { }
+            get => F.AsString(F.Memo(this, "BackupRoleHolder", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.EscalationBackupRole), __r => F.Of(__r.CurrentAgent), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula HasEscalationBackup (rulebook: ={{EscalationBackupRole}} <> "")

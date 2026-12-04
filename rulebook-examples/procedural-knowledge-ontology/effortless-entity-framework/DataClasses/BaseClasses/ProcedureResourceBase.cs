@@ -35,7 +35,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? ResourceModifiedAt
         {
-            get => F.AsDateTime(F.Memo(this, "ResourceModifiedAt", () => F.Lookup<Resource>(this, "Resources", "ResourceId", __c => __c.Resources, __r => F.Of(__r.ResourceId), F.Of(this.Resource), __r => F.Of(__r.ModifiedAt)))); set { }
+            get => F.AsDateTime(F.Memo(this, "ResourceModifiedAt", () => F.Lookup<Resource>(this, "Resources", "ResourceId", __c => __c.Resources, __r => F.Of(__r.ResourceId), F.Of(this.Resource), __r => F.Of(__r.ModifiedAt), __r => F.Of(__r.ResourceId)))); set { }
         }
 
 

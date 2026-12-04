@@ -14,7 +14,7 @@
     "label": "Symmetric",
     "explanation": "A friend link or a spouse link is true for both people.",
     "is_enabled": false,
-    "sort_order": 2,
+    "sort_order": 3,
     "is_addition": false,
     "name": "Symmetric",
     "count_of_firings": 0.0
@@ -24,7 +24,7 @@
     "label": "Property chain",
     "explanation": "A parent of a parent is a grandparent.",
     "is_enabled": false,
-    "sort_order": 3,
+    "sort_order": 2,
     "is_addition": false,
     "name": "Property chain",
     "count_of_firings": 0.0
@@ -68,5 +68,15 @@
     "is_addition": true,
     "name": "Transitive",
     "count_of_firings": 0.0
+  },
+  {
+    "rule_id": "subclass",
+    "label": "Subclass",
+    "explanation": "A member of a class is a member of the class it is a kind of.",
+    "is_enabled": false,
+    "sort_order": 8,
+    "is_addition": true,
+    "name": "Subclass",
+    "count_of_firings": 0
   }
 ]

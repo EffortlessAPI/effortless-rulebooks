@@ -677,6 +677,14 @@ AXIOM_FIELDS = (
                      "propertyDisjointWith). Several are separated by ', '."),
 )
 AXIOM_NAMES = tuple(name for name, _ in AXIOM_FIELDS)
+# The axioms about one property alone that conclude nothing (OWL irreflexive and asymmetric properties): a fact that
+# breaks one is a contradiction. One PropertyAxioms row each, keyed kind:property, with no First or Second; in the
+# concept form a yes/no column, there only when some property has one. No rule of the model fires for them, so they
+# need no FiringKinds row.
+CHARACTERISTIC_AXIOMS = {"IsIrreflexive": "irreflexive", "IsAsymmetric": "asymmetric"}
+CHARACTERISTIC_DESCRIPTIONS = {
+    "IsIrreflexive": "Nothing has this link to itself (OWL IrreflexiveProperty): a fact that says so is a contradiction.",
+    "IsAsymmetric": "When A has this link to B, B never has it to A (OWL AsymmetricProperty)."}
 # The axioms a property can have several of: one PropertyAxioms row each, of this kind, keyed
 # kind:property~other, and in the concept form one cell naming the others.
 LIST_AXIOMS = {"SubPropertyOf": "subproperty", "DisjointWith": "disjoint"}
@@ -817,9 +825,10 @@ ERB_MIRRORED = ("ERBTableId", "TableName", "ERBFieldId", "ERBTable", "FieldName"
                 "Datatype", "IsPrimaryKey", "IsMetaTable", "Description")
 
 
-def _erb_schemas(native: dict) -> tuple:
+def _erb_schemas(native: dict, characteristics=()) -> tuple:
     """ERBTables and ERBFields: the Schema module's fields, then the model's own attribute
-    fields (a class's, a property's), then the axioms."""
+    fields (a class's, a property's), then the axioms, then the yes/no columns of the
+    ``characteristics`` (of CHARACTERISTIC_AXIOMS) the ontology has."""
     def attribute(f, note):
         field = {"name": f["name"], "datatype": f.get("datatype", "string"), "type": f["type"],
                  "nullable": True, "Description": note}
@@ -845,7 +854,9 @@ def _erb_schemas(native: dict) -> tuple:
                 where[f["name"]] = len(out)
                 out.append(attribute(f, note))
         return out + [{"name": name, "datatype": "string", "type": "raw", "nullable": True,
-                       "Description": description} for name, description in AXIOM_FIELDS]
+                       "Description": description} for name, description in AXIOM_FIELDS] \
+            + [{"name": name, "datatype": "boolean", "type": "raw", "nullable": True,
+                "Description": CHARACTERISTIC_DESCRIPTIONS[name]} for name in CHARACTERISTIC_AXIOMS if name in characteristics]
 
     return (merged(SCHEMA_MODULE_TABLE_FIELDS, (("class", native["class_attrs"]), ("property", native["prop_attrs"]))),
             merged(SCHEMA_MODULE_FIELD_FIELDS, (("property", native["prop_attrs"]),)))
@@ -1086,6 +1097,9 @@ def _extract_native(onto: dict) -> dict:
         elif kind == "chain" and second is not None and mine["ChainFirst"] is None:
             expected = f"chain:{pid}"
             mine["ChainFirst"], mine["ChainSecond"] = first, second
+        elif kind in CHARACTERISTIC_AXIOMS.values() and first is None and second is None:
+            column = next(name for name, k in CHARACTERISTIC_AXIOMS.items() if k == kind)
+            expected, mine[column] = f"{kind}:{pid}", True
         elif kind in LIST_AXIOMS.values() and second is None:
             column = next(name for name, k in LIST_AXIOMS.items() if k == kind)
             expected = f"{kind}:{pid}~{first}"
@@ -1101,16 +1115,19 @@ def _extract_native(onto: dict) -> dict:
         if a["PropertyAxiomId"] != expected:
             raise OntologyFormError(f"Axiom {a['PropertyAxiomId']} would come back as {expected}")
 
+    characteristics = [name for name in CHARACTERISTIC_AXIOMS if any(mine.get(name) for mine in axiom_of.values())]
+
     def property_attributes(p):
         out = {f["name"]: p.get(f["name"]) for f in native["prop_attrs"]}
         mine = axiom_of[p["PropertyId"]]
-        out.update({**mine, **{column: LINK_SEPARATOR.join(mine[column]) if mine[column] else None
-                               for column in LIST_AXIOMS}})
+        out.update({**{k: v for k, v in mine.items() if k in AXIOM_NAMES},
+                    **{column: LINK_SEPARATOR.join(mine[column]) if mine[column] else None for column in LIST_AXIOMS},
+                    **{column: mine.get(column) is True for column in characteristics}})
         return out
 
     # The mirror: a row per table and a row per field, with the attributes on the rows of
     # the classes, the properties and the columns that are properties.
-    tables_schema, fields_schema = _erb_schemas(native)
+    tables_schema, fields_schema = _erb_schemas(native, characteristics)
     tables[ERB_TABLES] = {"Description": "", "schema": tables_schema, "data": []}
     tables[ERB_FIELDS] = {"Description": "", "schema": fields_schema, "data": []}
     class_row = {c["ThingId"]: {f["name"]: c.get(f["name"]) for f in native["class_attrs"]} for c in classes}
@@ -1293,7 +1310,7 @@ def _read_concepts(concepts: dict, native: dict) -> dict:
     # The attribute rows. ERBTables and ERBFields mirror every table and field; the ontology
     # reads the rows of its classes, its properties and its property columns, and of those
     # only its own columns. A row about a table or a field that is not there says nothing.
-    tables_schema, fields_schema = _erb_schemas(native)
+    tables_schema, fields_schema = _erb_schemas(native, tuple(CHARACTERISTIC_AXIOMS))
     table_columns, field_columns = _attribute_names(native)
     for name, schema, needed in ((ERB_TABLES, tables_schema, table_columns),
                                  (ERB_FIELDS, fields_schema, field_columns)):
@@ -1423,7 +1440,7 @@ def _inject_concepts(concepts: dict, base: dict) -> dict:
             if named is not None and named not in properties:
                 raise OntologyFormError(f"{pid}: its {kind} axiom names {named!r}, which is not a "
                                         f"property (a property's table, or a column that is one)")
-        if kind not in kinds:
+        if kind not in kinds and kind not in CHARACTERISTIC_AXIOMS.values():
             raise OntologyFormError(f"The ontology model has no {kind} rule (FiringKinds)")
         axioms[aid] = {"PropertyAxiomId": aid, "Kind": kind, "Property": pid, "First": first,
                        "Second": second}
@@ -1441,6 +1458,9 @@ def _inject_concepts(concepts: dict, base: dict) -> dict:
             raise OntologyFormError(f"{pid}: a chain has a ChainFirst and a ChainSecond; one is blank")
         if first is not None:
             axiom(f"chain:{pid}", "chain", pid, first, second)
+        for column, kind in CHARACTERISTIC_AXIOMS.items():
+            if attributes.get(column) is True:
+                axiom(f"{kind}:{pid}", kind, pid, None, None)
         for column, kind in LIST_AXIOMS.items():
             named = attributes.get(column)
             if _blank(named):

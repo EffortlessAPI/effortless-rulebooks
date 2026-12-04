@@ -24,8 +24,8 @@
       "RelativePath": "/effortless-postgres",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/simpsons-paradox-rulebook.json -p memoize_repeated_calls=true -p database=erb_simpsons_paradox",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0230",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-02-0230-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.2239",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-03-2239-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Generate Postgres schema + seed data from the rulebook"
     },
     {
@@ -51,8 +51,8 @@
       "RelativePath": "/owl",
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook/simpsons-paradox-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0441",
-      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-02-0441-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.03.2305",
+      "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-03-2305-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Generate OWL ontology + SHACL rules from the rulebook"
     },
     {
@@ -102,8 +102,8 @@
       "RelativePath": "/effortless-rulebook",
       "CommandLine": "effortless-rulebook-editor -i simpsons-paradox-rulebook.json -p rulebookPath=simpsons-paradox-rulebook.json -p dockerfilePath=docker/Dockerfile",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1442",
-      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-11-27-1442-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.03.1759",
+      "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-03-1759-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     }
   ],
   "ShowHidden": false,

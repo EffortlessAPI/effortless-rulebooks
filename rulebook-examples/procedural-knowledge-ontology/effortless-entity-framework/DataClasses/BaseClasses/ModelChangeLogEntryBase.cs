@@ -35,21 +35,21 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? MotivatingQuestion
         {
-            get => F.AsString(F.Memo(this, "MotivatingQuestion", () => F.Lookup<ModelChangeRequest>(this, "ModelChangeRequests", "ModelChangeRequestId", __c => __c.ModelChangeRequests, __r => F.Of(__r.ModelChangeRequestId), F.Of(this.ModelChangeRequest), __r => F.Of(__r.MotivatingQuestion)))); set { }
+            get => F.AsString(F.Memo(this, "MotivatingQuestion", () => F.Lookup<ModelChangeRequest>(this, "ModelChangeRequests", "ModelChangeRequestId", __c => __c.ModelChangeRequests, __r => F.Of(__r.ModelChangeRequestId), F.Of(this.ModelChangeRequest), __r => F.Of(__r.MotivatingQuestion), __r => F.Of(__r.ModelChangeRequestId)))); set { }
         }
 
         // Formula ReleaseVersion (rulebook: =INDEX(RulebookReleases!{{RulebookVersion}}, MATCH({{Release}}, RulebookReleases!{{RulebookReleaseId}}, 0)))
         [NotMapped]
         public string? ReleaseVersion
         {
-            get => F.AsString(F.Memo(this, "ReleaseVersion", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.Release), __r => F.Of(__r.RulebookVersion)))); set { }
+            get => F.AsString(F.Memo(this, "ReleaseVersion", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.Release), __r => F.Of(__r.RulebookVersion), __r => F.Of(__r.RulebookReleaseId)))); set { }
         }
 
         // Formula ReleaseDecisionUndocumented (rulebook: =INDEX(RulebookReleases!{{IsUndocumentedVersionDecision}}, MATCH({{Release}}, RulebookReleases!{{RulebookReleaseId}}, 0)))
         [NotMapped]
         public bool? ReleaseDecisionUndocumented
         {
-            get => F.AsBool(F.Memo(this, "ReleaseDecisionUndocumented", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.Release), __r => F.Of(__r.IsUndocumentedVersionDecision)))); set { }
+            get => F.AsBool(F.Memo(this, "ReleaseDecisionUndocumented", () => F.Lookup<RulebookRelease>(this, "RulebookReleases", "RulebookReleaseId", __c => __c.RulebookReleases, __r => F.Of(__r.RulebookReleaseId), F.Of(this.Release), __r => F.Of(__r.IsUndocumentedVersionDecision), __r => F.Of(__r.RulebookReleaseId)))); set { }
         }
 
         // Formula AltersLogicalModel (rulebook: =OR({{ChangeLayer}} = "Schema", {{ChangeLayer}} = "Vocabulary"))

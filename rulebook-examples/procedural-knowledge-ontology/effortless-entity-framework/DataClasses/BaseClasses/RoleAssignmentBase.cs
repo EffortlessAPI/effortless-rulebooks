@@ -31,7 +31,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), __r => F.Of(__r.EvaluationContextId)))); set { }
         }
 
         // Formula IsCurrent (rulebook: =AND({{ValidFrom}} <= {{AsOfInstant}}, OR({{ValidTo}} = "", {{ValidTo}} > {{AsOfInstant}})))
@@ -87,7 +87,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? AgentKind
         {
-            get => F.AsString(F.Memo(this, "AgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.Agent), __r => F.Of(__r.AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "AgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.Agent), __r => F.Of(__r.AgentKind), __r => F.Of(__r.AgentId)))); set { }
         }
 
         // Formula IsNonHumanAssignment (rulebook: =NOT({{AgentKind}} = "Human"))
@@ -101,7 +101,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? PredecessorAgentKind
         {
-            get => F.AsString(F.Memo(this, "PredecessorAgentKind", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.SupersedesAssignment), __r => F.Of(__r.AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "PredecessorAgentKind", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.SupersedesAssignment), __r => F.Of(__r.AgentKind), __r => F.Of(__r.RoleAssignmentId)))); set { }
         }
 
         // Formula IsHumanToNonHumanHandover (rulebook: =AND({{PredecessorAgentKind}} = "Human", {{IsNonHumanAssignment}}))
@@ -150,7 +150,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public decimal? PredecessorOverrideRatePercent
         {
-            get => F.AsDecimal(F.Memo(this, "PredecessorOverrideRatePercent", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.SupersedesAssignment), __r => F.Of(__r.OverrideRatePercent)))); set { }
+            get => F.AsDecimal(F.Memo(this, "PredecessorOverrideRatePercent", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.SupersedesAssignment), __r => F.Of(__r.OverrideRatePercent), __r => F.Of(__r.RoleAssignmentId)))); set { }
         }
 
         // Formula QualityRegressedVsPredecessor (rulebook: =AND({{SupersedesAssignment}} <> "", {{OverrideRatePercent}} > {{PredecessorOverrideRatePercent}}))
@@ -172,7 +172,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public decimal? PredecessorDecisionCount
         {
-            get => F.AsDecimal(F.Memo(this, "PredecessorDecisionCount", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.SupersedesAssignment), __r => F.Of(__r.DecisionCount)))); set { }
+            get => F.AsDecimal(F.Memo(this, "PredecessorDecisionCount", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.SupersedesAssignment), __r => F.Of(__r.DecisionCount), __r => F.Of(__r.RoleAssignmentId)))); set { }
         }
 
         // Formula HasSufficientSample (rulebook: ={{DecisionCount}} >= {{MinimumDecisionsForComparison}})
@@ -295,7 +295,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? HasUngroundedGoverningBoundary
         {
-            get => F.AsBool(F.Memo(this, "HasUngroundedGoverningBoundary", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.Role), __r => F.Of(__r.IsGovernedByLapsedAuthority)))); set { }
+            get => F.AsBool(F.Memo(this, "HasUngroundedGoverningBoundary", () => F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.Role), __r => F.Of(__r.IsGovernedByLapsedAuthority), __r => F.Of(__r.RoleId)))); set { }
         }
 
         // Formula SuspensionConditionMet (rulebook: =OR({{ExceedsTolerableErrorRate}}, OR({{HasAnyBoundaryViolation}}, {{HasUngroundedGoverningBoundary}})))
@@ -360,7 +360,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ScopedVersionStatus
         {
-            get => F.AsString(F.Memo(this, "ScopedVersionStatus", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ForProcedureVersion), __r => F.Of(__r.Status)))); set { }
+            get => F.AsString(F.Memo(this, "ScopedVersionStatus", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ForProcedureVersion), __r => F.Of(__r.Status), __r => F.Of(__r.ProcedureVersionId)))); set { }
         }
 
         // Formula IsScopedToRetiredVersion (rulebook: =AND({{IsCurrent}}, OR({{ScopedVersionStatus}} = "Deprecated", {{ScopedVersionStatus}} = "Archived")))
@@ -374,7 +374,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? PredecessorValidTo
         {
-            get => F.AsDateTime(F.Memo(this, "PredecessorValidTo", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.SupersedesAssignment), __r => F.Of(__r.ValidTo)))); set { }
+            get => F.AsDateTime(F.Memo(this, "PredecessorValidTo", () => F.Lookup<RoleAssignment>(this, "RoleAssignments", "RoleAssignmentId", __c => __c.RoleAssignments, __r => F.Of(__r.RoleAssignmentId), F.Of(this.SupersedesAssignment), __r => F.Of(__r.ValidTo), __r => F.Of(__r.RoleAssignmentId)))); set { }
         }
 
         // Formula PredecessorLacksValidityEnd (rulebook: =AND({{SupersedesAssignment}} <> "", {{PredecessorValidTo}} = ""))
@@ -388,7 +388,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? AgentVersionKey
         {
-            get => F.AsString(F.Memo(this, "AgentVersionKey", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.Agent), __r => F.Of(__r.VersionOrEmploymentKey)))); set { }
+            get => F.AsString(F.Memo(this, "AgentVersionKey", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.Agent), __r => F.Of(__r.VersionOrEmploymentKey), __r => F.Of(__r.AgentId)))); set { }
         }
 
         // Formula AgentRolePairKey (rulebook: ={{Agent}} & "|" & {{Role}})
@@ -409,7 +409,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public int? RoleApprovalStepCount
         {
-            get => F.AsInt(F.Memo(this, "RoleApprovalStepCount", () => F.Integer(F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.Role), __r => F.Of(__r.ApprovalStepCount))))); set { }
+            get => F.AsInt(F.Memo(this, "RoleApprovalStepCount", () => F.Integer(F.Lookup<Role>(this, "Roles", "RoleId", __c => __c.Roles, __r => F.Of(__r.RoleId), F.Of(this.Role), __r => F.Of(__r.ApprovalStepCount), __r => F.Of(__r.RoleId))))); set { }
         }
 
         // Formula ReceivesApprovalNoticesNow (rulebook: =AND({{CoversNow}}, {{RoleApprovalStepCount}} > 0))
