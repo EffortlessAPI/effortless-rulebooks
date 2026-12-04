@@ -477,6 +477,8 @@
   }
 
   // ---- the people: a profile each, drawn from the patterns
+  // A card starts as small as a business card; its state-a-fact form and buttons are one fold, kept open across redraws.
+  const openMore = new Set();
   function card(row) {
     const t = things(), id = String(row[t.key]);
     const classes = classesOf(row).map(({ c, state, conclusion }) => (state === 'defined'
@@ -557,16 +559,18 @@
       ${clashes}
       ${stats ? `<dl class="tiles">${stats}</dl>` : ''}
       ${facts}
-      <form class="person-actions" data-add>
-        <span class="wording">${esc(T('add-fact-title'))}</span>
-        <select aria-label="${esc(T('add-fact-what'))}">${choices}</select>
-        <input type="text" list="names" placeholder="${esc(T('add-fact-placeholder'))}" aria-label="${esc(T('add-fact-placeholder'))}">
-        <button type="submit" class="small">${esc(T('add-fact-button'))}</button>
-      </form>
-      <div class="person-foot">
-        <button type="button" class="small" data-details>${esc(T('details-button'))}</button>
-        <button type="button" class="small danger" data-remove-person>${esc(T('remove-person'))}</button>
-      </div>
+      <details class="person-more" data-more="${esc(id)}"${openMore.has(id) ? ' open' : ''}>
+        <summary>${esc(T('add-fact-title'))}</summary>
+        <form class="person-actions" data-add>
+          <select aria-label="${esc(T('add-fact-what'))}">${choices}</select>
+          <input type="text" list="names" placeholder="${esc(T('add-fact-placeholder'))}" aria-label="${esc(T('add-fact-placeholder'))}">
+          <button type="submit" class="small">${esc(T('add-fact-button'))}</button>
+        </form>
+        <div class="person-foot">
+          <button type="button" class="small" data-details>${esc(T('details-button'))}</button>
+          <button type="button" class="small danger" data-remove-person>${esc(T('remove-person'))}</button>
+        </div>
+      </details>
     </article>`;
   }
   function renderPeople() {
@@ -983,6 +987,8 @@
   }, true);
   // Opening a folded table of candidates draws it (toggle does not bubble: it is caught on the way down).
   document.addEventListener('toggle', (e) => {
+    const more = e.target.dataset?.more;
+    if (more !== undefined) { if (e.target.open) openMore.add(more); else openMore.delete(more); return; }
     const name = e.target.dataset?.grid;
     if (!name || e.target.open === openGrids.has(name)) return;
     if (e.target.open) openGrids.add(name); else openGrids.delete(name);
