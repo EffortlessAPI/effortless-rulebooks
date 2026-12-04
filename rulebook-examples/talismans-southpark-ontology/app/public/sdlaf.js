@@ -86,6 +86,8 @@
   const gates = (p) => kind('switch').filter((s) => s.Property === p.Rule);
   const rollup = (p) => worldTable().fields.find((f) => f.name === p.CountField);
   const ruleNames = (rules) => rules.map((r) => r.Wording).join(', ');
+  // the rules behind a concluded chip or row, as the ids a rule switch lights (data-light="rule:<id>"): hovering a rule lights them
+  const ruleAttr = (rules) => ` data-rules="${esc((rules || []).map((r) => r.Property).join(' '))}"`;
   const ruleIds = (rules) => rules.map((r) => r.Property).join(' ');
 
   // ---- the facts of the view: every stated link, every concluded one, every contradiction.
@@ -388,6 +390,10 @@
       g.classList.toggle('lit', lit.has(g));
       g.classList.toggle('hot', what === 'who' && g.getAttribute('data-node') === value);
     }
+    // A rule hovered lights what it concluded on the cards and in What follows, not only in the tree.
+    const rule = what === 'rule' ? value : null;
+    document.body.classList.toggle('rule-lighting', !!rule);
+    for (const el of document.querySelectorAll('.chip[data-rules], #inferences li[data-rules]')) el.classList.toggle('rule-lit', !!rule && el.dataset.rules.split(' ').includes(rule));
   }
 
   // Picking somebody: the graph marks them and who they are linked to, and their card comes into view.
@@ -463,7 +469,7 @@
       const rules = pattern ? F.rulesOf.get(pattern.FactPatternId) : [];
       const sentence = triple(nameOf(s), pattern ? pattern.Wording : p, pattern && !isBlank(pattern.ObjectClass) ? pattern.ObjectClass : nameOf(o));
       const key = fact ? fact.key : (pattern && !isBlank(pattern.ObjectClass) ? s : null);
-      return `<li data-light="fact:${esc(id)}">${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>`;
+      return `<li data-light="fact:${esc(id)}"${ruleAttr(rules)}>${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>`;
     });
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
 
@@ -483,7 +489,7 @@
     const t = things(), id = String(row[t.key]);
     const classes = classesOf(row).map(({ c, state, conclusion }) => (state === 'defined'
       ? `<span class="chip defined" title="${esc(T('class-defined'))}" data-defined="${esc(c.ObjectClass)}">${dag(c.TableName, c.FlagField, id, esc(className(c)))}<small>${esc(T('defined-tag'))}</small></span>`
-      : `<button type="button" class="chip ${state}" data-flag="${esc(c.FlagField)}" data-on="${state === 'stated' ? '0' : '1'}" title="${esc(T(`class-${state}`))}">${state === 'concluded' ? dag(conclusion.TableName, conclusion.FlagField, id, esc(c.ObjectClass)) : esc(c.ObjectClass)}` +
+      : `<button type="button" class="chip ${state}" data-flag="${esc(c.FlagField)}" data-on="${state === 'stated' ? '0' : '1'}" title="${esc(T(`class-${state}`))}"${state === 'concluded' ? ruleAttr(F.rulesOf.get(conclusion.FactPatternId)) : ''}>${state === 'concluded' ? dag(conclusion.TableName, conclusion.FlagField, id, esc(c.ObjectClass)) : esc(c.ObjectClass)}` +
       (state === 'off' ? '' : `<small>${esc(T(state === 'stated' ? 'stated-tag' : 'concluded-tag'))}</small>`) + '</button>')).join('');
     const wording = [...new Set(kind('class').map((c) => c.Wording))].join(' / ');
 
@@ -504,7 +510,7 @@
       const bad = f.bad ? ' bad' : '';
       put(f.p, f.state === 'stated'
         ? `<span class="chip stated${bad}" title="${esc(T('stated-tag'))}">${avatar(person(f.o), 'mini')}${esc(nameOf(f.o))}<button type="button" class="x" data-unstate="${esc(f.p.FactPatternId)}" data-key="${esc(f.key)}" aria-label="${esc(T('remove'))}">×</button></span>`
-        : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}">${avatar(person(f.o), 'mini')}${dag(f.p.TableName, f.p.FlagField, f.key, esc(nameOf(f.o)))}<small>${esc(T('concluded-tag'))}</small></span>`);
+        : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}"${ruleAttr(f.rules)}>${avatar(person(f.o), 'mini')}${dag(f.p.TableName, f.p.FlagField, f.key, esc(nameOf(f.o)))}<small>${esc(T('concluded-tag'))}</small></span>`);
     }
     // A fact read from its object's side (FactPatterns InverseWording): the school lists who attends it, a grandchild
     // its grandparents, so a card's count is always of what it lists.
@@ -513,7 +519,7 @@
       const bad = f.bad ? ' bad' : '';
       lineIn(f.p.TableName, f.p.InverseWording).push(f.state === 'stated'
         ? `<span class="chip stated${bad}" title="${esc(T('stated-tag'))}">${avatar(person(f.s), 'mini')}${esc(nameOf(f.s))}</span>`
-        : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}">${avatar(person(f.s), 'mini')}${dag(f.p.TableName, f.p.FlagField, f.key, esc(nameOf(f.s)))}<small>${esc(T('concluded-tag'))}</small></span>`);
+        : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}"${ruleAttr(f.rules)}>${avatar(person(f.s), 'mini')}${dag(f.p.TableName, f.p.FlagField, f.key, esc(nameOf(f.s)))}<small>${esc(T('concluded-tag'))}</small></span>`);
     }
     for (const p of kind('record')) {
       const tt = table(p.TableName);
