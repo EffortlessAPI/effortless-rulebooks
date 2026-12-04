@@ -24,7 +24,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |---|---|---|
 | Marvin | 1 | — |
 | Randy | 2 | — |
-| Sharon | 3 | — |
+| Stan | 3 | — |
 
 </details>
 
@@ -33,15 +33,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Tanımlı bir öznitelik. | _The individual's row in Things._ |
 | Is Asserted | Doğru olma koşulu: boş metin. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
-| has Grade Level | Tanımlı bir öznitelik. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Role | Tanımlı bir öznitelik. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Örnek veri</summary>
 
-| Is Asserted | has Grade Level | has Role |
-|---|---|---|
-| true | 4 | Student |
+| Is Asserted |
+|---|
+| true |
 
 </details>
 
@@ -57,6 +55,23 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+
+</details>
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Tanımlı bir öznitelik. | _The individual's row in Things._ |
+| Is Asserted | Doğru olma koşulu: boş metin. | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Grade Level | Tanımlı bir öznitelik. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Role | Tanımlı bir öznitelik. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>Örnek veri</summary>
+
+| Is Asserted | has Grade Level | has Role |
+|---|---|---|
+| false | 4 | Student |
 
 </details>
 
@@ -221,11 +236,12 @@ _ƒ, hesaplanan bir sütunu gösterir._
 - Her **thing** kaydı bir **portrait** kaydına referans verebilir
 - Her **person** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **school** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **student** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **is parent of** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **is child of** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **is spouse of** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **is friend of** kaydı tam olarak bir **thing** kaydına referans verir
-- Her **attend** kaydı tam olarak bir **person** kaydına referans verir
+- Her **attend** kaydı tam olarak bir **student** kaydına referans verir
 - Her **attend** kaydı tam olarak bir **school** kaydına referans verir
 - Her **has age** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **is grandparent of** kaydı tam olarak bir **thing** kaydına referans verir
@@ -248,6 +264,8 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 - “person” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “school” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “school” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**.
+- “student” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “student” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “is parent of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is parent of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is child of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
@@ -256,7 +274,7 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 - “is spouse of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is friend of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is friend of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
-- “attend” kaydı, “subject” alanı aracılığıyla tam olarak bir “person” kaydına referans vermek **zorundadır**.
+- “attend” kaydı, “subject” alanı aracılığıyla tam olarak bir “student” kaydına referans vermek **zorundadır**.
 - “attend” kaydı, “object” alanı aracılığıyla tam olarak bir “school” kaydına referans vermek **zorundadır**.
 - “has age” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “has age” kaydı, “value” alanı dolu olmak **zorundadır**.

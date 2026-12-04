@@ -23,7 +23,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |---|---|---|
 | Marvin | 1 | — |
 | Randy | 2 | — |
-| Sharon | 3 | — |
+| Stan | 3 | — |
 
 </details>
 
@@ -32,15 +32,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | 定義済みの属性。 | _The individual's row in Things._ |
 | Is Asserted | 空文字列とき真。 | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
-| has Grade Level | 定義済みの属性。 | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Role | 定義済みの属性。 | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Is Asserted | has Grade Level | has Role |
-|---|---|---|
-| true | 4 | Student |
+| Is Asserted |
+|---|
+| true |
 
 </details>
 
@@ -56,6 +54,23 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+
+</details>
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | 定義済みの属性。 | _The individual's row in Things._ |
+| Is Asserted | 空文字列とき真。 | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Grade Level | 定義済みの属性。 | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Role | 定義済みの属性。 | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>サンプルデータ</summary>
+
+| Is Asserted | has Grade Level | has Role |
+|---|---|---|
+| false | 4 | Student |
 
 </details>
 
@@ -220,11 +235,12 @@ _ƒ は計算列を示します。_
 - **thing**は**portrait**を 1 件参照できます
 - **person**は**thing**をちょうど 1 件参照します
 - **school**は**thing**をちょうど 1 件参照します
+- **student**は**thing**をちょうど 1 件参照します
 - **is parent of**は**thing**をちょうど 1 件参照します
 - **is child of**は**thing**をちょうど 1 件参照します
 - **is spouse of**は**thing**をちょうど 1 件参照します
 - **is friend of**は**thing**をちょうど 1 件参照します
-- **attend**は**person**をちょうど 1 件参照します
+- **attend**は**student**をちょうど 1 件参照します
 - **attend**は**school**をちょうど 1 件参照します
 - **has age**は**thing**をちょうど 1 件参照します
 - **is grandparent of**は**thing**をちょうど 1 件参照します
@@ -247,6 +263,8 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - personは 「Asserted」であるかどうかを記録し**なければなりません**。
 - schoolは「thing」をちょうど 1 件参照し**なければなりません**。
 - schoolは 「Asserted」であるかどうかを記録し**なければなりません**。
+- studentは「thing」をちょうど 1 件参照し**なければなりません**。
+- studentは 「Asserted」であるかどうかを記録し**なければなりません**。
 - is parent ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is parent ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is child ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
@@ -255,7 +273,7 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - is spouse ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is friend ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is friend ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
-- attendは、subjectとして「person」をちょうど 1 件参照し**なければなりません**。
+- attendは、subjectとして「student」をちょうど 1 件参照し**なければなりません**。
 - attendは、objectとして「school」をちょうど 1 件参照し**なければなりません**。
 - has ageは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - has ageは value を持た**なければなりません**。
