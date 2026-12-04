@@ -103,12 +103,23 @@ def reason(turtle_text: str) -> dict:
         out.mkdir()
         (src / "ontology.ttl").write_text(turtle_text, encoding="utf-8")
         try:
-            done = runner._robot(src, out, "reason", "--reasoner", "hermit",
+            # The OWL 2 DL profile first, in the same ROBOT run: HermiT does not check that the property hierarchy is
+            # regular (a chain that feeds itself through an inverse), and over such a file it answers, incompletely
+            # (2026-12-03: it entailed a parent of b and b a parent of c, and not the grandparent the chain says).
+            done = runner._robot(src, out, "validate-profile", "--profile", "DL", "--input", "/work/ontology.ttl",
+                                 "--output", "/out/profile.txt",
+                                 "reason", "--reasoner", "hermit",
                                  "--axiom-generators", "ClassAssertion PropertyAssertion",
-                                 "--input", "/work/ontology.ttl", "--output", "/out/reasoned.ttl")
+                                 "--output", "/out/reasoned.ttl")
         except runner._RobotCouldNotFinish as e:
             return {"ran": False, "reason": str(e)}
         log = done.stdout + done.stderr
+        if "PROFILE VIOLATION" in log:
+            report = (out / "profile.txt").read_text(encoding="utf-8") if (out / "profile.txt").is_file() else log
+            found = sorted({line.split(" [")[0].strip() for line in report.splitlines()
+                            if line.strip() and not line.startswith(("OWL 2 DL Profile Report", "PROFILE VIOLATION"))})
+            return {"ran": False, "refused": True,
+                    "reason": "The file is outside OWL 2 DL, so HermiT's answer would not be complete: " + "; ".join(found)[:600]}
         result = {"ran": True, "reasoner": "HermiT, through ROBOT"}
         if "inconsistent" in log.lower():
             return {**result, "consistent": False, "assertions": []}

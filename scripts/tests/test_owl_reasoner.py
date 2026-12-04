@@ -75,7 +75,25 @@ class Reason(unittest.TestCase):
 """)
         self.assertFalse(r["ran"])
         self.assertTrue(r["refused"])
-        self.assertIn("Non-simple property", r["reason"])
+        self.assertIn("outside OWL 2 DL", r["reason"])
+        self.assertIn("non-simple property", r["reason"])
+
+    def test_a_chain_that_feeds_itself_through_an_inverse_is_not_answered(self):
+        """Outside OWL 2 DL (the property hierarchy is not regular), and HermiT does not say so: it reasons anyway and
+        leaves out what the chain entails. Found 2026-12-03 by the South Park walk: ancestor is a subproperty of the
+        inverse of child, which is parent, and ancestor is parent then ancestor; HermiT entailed a parent of b and b a
+        parent of c, and not that a is grandparent of c. ROBOT's OWL 2 DL profile check names the cycle."""
+        r = owl_reasoner.reason(HEAD + """
+:parent a owl:ObjectProperty ; owl:inverseOf :child .
+:child a owl:ObjectProperty .
+:ancestor a owl:ObjectProperty ; rdfs:subPropertyOf [ owl:inverseOf :child ] ;
+    owl:propertyChainAxiom ( :parent :ancestor ) .
+:grand a owl:ObjectProperty ; owl:propertyChainAxiom ( :parent :parent ) .
+:a :parent :b . :b :ancestor :c .
+""")
+        self.assertFalse(r["ran"], r)
+        self.assertTrue(r["refused"])
+        self.assertIn("chain causes cycle", r["reason"])
 
     def test_a_symmetric_transitive_property_links_a_thing_to_itself(self):
         r = owl_reasoner.reason(HEAD + ":friend a owl:ObjectProperty , owl:SymmetricProperty , owl:TransitiveProperty .\n:a :friend :b .\n")

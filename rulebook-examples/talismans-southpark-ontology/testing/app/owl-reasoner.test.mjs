@@ -40,7 +40,9 @@ function hermitHere() {
   } catch (e) { return e.message; }
 }
 // HermiT's own words for a file outside OWL 2 DL's restrictions on properties.
-const NOT_DL = /Non-simple property|cyclic dependency involving property/;
+// Since 2026-12-03 the platform checks the OWL 2 DL profile before it asks HermiT (an irregular chain HermiT would
+// answer incompletely), and says so in the profile check's words.
+const NOT_DL = /outside OWL 2 DL|Non-simple property|cyclic dependency involving property/;
 
 async function walk(app, engine, seed, tally, steps) {
   const { random, pick } = seeded(seed);
@@ -204,7 +206,7 @@ test('what OWL 2 DL forbids, HermiT refuses in its own words, and the page still
     r = await api('POST', '/api/owl/check');
     assert.equal(r.ran, false);
     assert.match(r.reason, NOT_DL);
-    assert.match(r.message, /^HermiT could not be asked: HermiT did not reason over the file: Non-simple property/);
+    assert.match(r.message, /^HermiT could not be asked: The file is outside OWL 2 DL, so HermiT's answer would not be complete: Use of non-simple property/);
     const page = await api('GET', '/api/page');
     assert.equal(page.graph.is_consistent, true, 'the rulebook has no such restriction, and goes on computing');
   } finally { app.stop(); }
