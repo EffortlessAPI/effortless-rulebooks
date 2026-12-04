@@ -104,9 +104,9 @@ test('the town: the two added rules stand apart from her five, and the ancestors
   const concluded = `document.querySelectorAll('#inferences li[data-light]').length`;
   try {
     await page.until(`document.querySelectorAll('#cards .person').length === 7`);
-    // Her five switches, a line saying whose the next ones are, then the two.
+    // Her five switches, a line saying whose the next ones are, then the three (Subclass since 2026-12-04: a Student is a kind of Person).
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#rules > li')].map((li) => li.querySelector('input')?.dataset.rule ?? li.querySelector('input')?.dataset.setting ?? li.textContent.trim())`),
-      ['InverseIsOn', 'SymmetricIsOn', 'ChainIsOn', 'DomainRangeIsOn', 'DisjointIsOn', 'Two more rules, added by this rebuild', 'SubpropertyIsOn', 'TransitiveIsOn',
+      ['InverseIsOn', 'SymmetricIsOn', 'ChainIsOn', 'DomainRangeIsOn', 'DisjointIsOn', 'Three more rules, added by this rebuild', 'SubpropertyIsOn', 'TransitiveIsOn', 'SubclassIsOn',
         // and the town's settings, which are values the rules read (2026-12-03)
         "The town's settings: values the rules read, never lines of code", 'BigSchoolMoreThan']);
 
@@ -123,8 +123,7 @@ test('the town: the two added rules stand apart from her five, and the ancestors
     const tiles = await page.run(`Object.fromEntries([...document.querySelectorAll('.person[data-id="Marvin"] .tiles > div')].map((d) => [d.querySelector('dt').textContent, parseInt(d.querySelector('dd').textContent, 10)]))`);   // the explainer adds its own mark beside the number
     assert.equal(tiles.Descendants, 3);
     const herPage = await app.api('GET', '/api/page');
-    // The town switches the two it has a switch for; Subclass (added 2026-12-02) stays off: the town says a class
-    // hierarchy in ERBFields, not as one of her rule switches.
+    // The town switches the two that were clicked; Subclass (a switch of the town's too since 2026-12-04) stays off.
     assert.deepEqual(herPage.addedRules.map((r) => [r.rule_id, r.is_enabled]), [['subproperty', true], ['transitive', true], ['subclass', false]]);
     assert.ok(herPage.edges.some((e) => e.statement_id === 'Marvin|isAncestorOf|Stan' && e.is_conclusion), 'her graph draws the ancestor');
 

@@ -110,9 +110,10 @@ test('every rule, on its own and all together, concludes the same in both', asyn
   const rules = w.hub.rows('Rules').map((r) => r.RuleId);
   // Her five, and the two this rebuild added: a parent is an ancestor (three parents), and an ancestor of an ancestor
   // is an ancestor (alone it has nothing to start from).
-  // Subclass (added 2026-12-02) concludes nothing here: her seed has no class with a broader class, and the town says
-  // its class hierarchy in ERBFields, which reaches the ontology as OWL, not as one of her rule switches.
-  const expected = { inverse: 3, symmetric: 2, chain: 2, domain: 1, disjoint: 0, subproperty: 3, transitive: 0, subclass: 0 };
+  // Domain and range concludes Stan a Student (this rebuild's swap: her page concludes Person, which Stan is stated to
+  // be, owner 2026-12-04) and South Park Elementary a School. Subclass alone concludes nothing: nobody is a Student
+  // until the Domain and range rule says so, and Stan, the one Student then, is stated a Person.
+  const expected = { inverse: 3, symmetric: 2, chain: 2, domain: 2, disjoint: 0, subproperty: 3, transitive: 0, subclass: 0 };
   assert.deepEqual(rules.slice().sort(), Object.keys(expected).sort(), 'the rules her ontology has');
   for (const rule of rules) {
     for (const r of rules) w.explainer.switchRule(r, r === rule);
@@ -120,10 +121,18 @@ test('every rule, on its own and all together, concludes the same in both', asyn
     assert.equal(now.counts[1], expected[rule], `${rule} alone`);
   }
   for (const r of rules) w.explainer.switchRule(r, !w.hub.need('Rules', r).IsAddition);
-  assert.deepEqual((await agree(w, 'with her five rules on')).counts, [10, 8, 0]);
+  assert.deepEqual((await agree(w, 'with her five rules on')).counts, [10, 9, 0]);
   for (const r of rules) w.explainer.switchRule(r, true);
   // Three parents and Marvin's two grandchildren are ancestors too.
-  assert.deepEqual((await agree(w, 'with every rule on')).counts, [10, 13, 0]);
+  assert.deepEqual((await agree(w, 'with every rule on')).counts, [10, 14, 0]);
+  // A Student nobody said was a Person: Shelly attends the school, so the Domain and range rule makes her a Student,
+  // and the Subclass rule a Person. Both rulebooks say so.
+  await w.explainer.addFact(w.hers, { subject: 'Shelly', property: 'attends', object: 'South Park Elementary' });
+  const shelly = await agree(w, 'after Shelly attends the school, with every rule on');
+  assert.ok(shelly.conclusions.includes('Shelly|isA|Student') && shelly.conclusions.includes('Shelly|isA|Person'), 'Shelly is a Student, and so a Person');
+  w.explainer.switchRule('subclass', false);
+  const noSubclass = await agree(w, 'with the Subclass rule off');
+  assert.ok(noSubclass.conclusions.includes('Shelly|isA|Student') && !noSubclass.conclusions.includes('Shelly|isA|Person'), 'a Student, and Person is not known');
 });
 
 // The two rules this rebuild added. A closure cannot be the Transitive RULE in the model (its workbook cannot close
@@ -430,7 +439,7 @@ test('the model on Postgres: the app reads it, and its engines agree on every va
       { op: 'insert', table: 'Marriages', values: { MarriageId: 'new', Reasoning: 'south-park', PartnerA: 'Stan', PartnerB: 'Randy' } }] });
     let town = await app.api('GET', '/api/sdlaf');
     assert.equal(town.engine, 'postgres');
-    assert.equal(town.tables.Reasoning.rows[0].Summary, '11 stated facts, 9 conclusions, 1 contradictions');
+    assert.equal(town.tables.Reasoning.rows[0].Summary, '11 stated facts, 10 conclusions, 1 contradictions');
     assert.deepEqual(town.contradictions, ['Randy|isParentOf|Stan~isSpouseOf']);
     let marvin = town.tables.Individuals.rows.find((r) => r.IndividualId === 'Marvin');
     assert.deepEqual([marvin.DescendantCount, marvin.GrandchildCount, marvin.Age], [0, 2, null], 'no descendants until the two added rules are on, and a blank age stays blank');

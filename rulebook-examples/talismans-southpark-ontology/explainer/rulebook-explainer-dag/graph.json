@@ -71390,16 +71390,16 @@
         "NodeLayoutId": "default:Student",
         "Layout": "default",
         "NodeKey": "Student",
-        "X": 95,
-        "Y": 300,
+        "X": 120,
+        "Y": 430,
         "Name": "default:Student"
       },
       {
         "NodeLayoutId": "stan-details:Student",
         "Layout": "stan-details",
         "NodeKey": "Student",
-        "X": 195,
-        "Y": 420,
+        "X": 40,
+        "Y": 260,
         "Name": "stan-details:Student"
       }
     ]

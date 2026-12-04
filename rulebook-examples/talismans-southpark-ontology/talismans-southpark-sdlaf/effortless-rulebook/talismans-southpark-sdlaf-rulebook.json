@@ -933,7 +933,7 @@
       {"PageTextId": "reset-confirm", "Text": "Go back to version 1, the town as the repo has it, and delete every later version on this machine? Unsaved changes are lost too."},
       {"PageTextId": "detail-other", "Text": "Stated, with no column of its own"},
       {"PageTextId": "detail-other-rule", "Text": "Her property {property}: an other fact here until it gets a column or a table of its own."},
-      {"PageTextId": "rules-added-title", "Text": "Two more rules, added by this rebuild"},
+      {"PageTextId": "rules-added-title", "Text": "Three more rules, added by this rebuild"},
       {"PageTextId": "incomplete-note", "Text": "Not finished: {count} {what}. The rules are applied six times over and these need more. What is shown is right; the list is not complete."},
       {"PageTextId": "group-Ancestries", "Text": "Family"},
       {"PageTextId": "grid-candidates", "Text": "{count} candidate rows"},
